@@ -1,14 +1,12 @@
-import 'dart:async';
+import 'package:flutter/services.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 
-import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_interface.dart';
-import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
-import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
-
-/// The two Safini Pro products in App Store Connect (SAF-212).
+/// The two Safini Pro products in App Store Connect (SAF-212). A price test
+/// can point an offering at other products; the paywall only cares about the
+/// period each package sells.
 class ProProducts {
   static const String monthly = 'pro.monthly';
   static const String yearly = 'pro.yearly';
-  static const Set<String> all = {monthly, yearly};
 
   const ProProducts._();
 }
@@ -26,19 +24,22 @@ class ProTrial {
   final ProTrialUnit unit;
 }
 
-/// One product as the App Store prices it for this Apple ID's storefront.
+/// One plan as the App Store prices it for this Apple ID's storefront.
 class ProOffer {
   const ProOffer({
     required this.productId,
+    required this.period,
     required this.price,
     required this.rawPrice,
     required this.currencyCode,
     this.trial,
+    this.handle,
   });
 
   final String productId;
+  final ProPeriod period;
 
-  /// Localized by the App Store, currency included: `$66.99`, `39 990,00 ₸`.
+  /// Localized by the App Store, currency included: `$59.99`, `39 990,00 ₸`.
   final String price;
   final double rawPrice;
   final String currencyCode;
@@ -46,169 +47,133 @@ class ProOffer {
   /// Null when the plan has no free trial or this Apple ID already used one.
   final ProTrial? trial;
 
-  ProPeriod get period =>
-      productId == ProProducts.yearly ? ProPeriod.year : ProPeriod.month;
-}
-
-enum StoreUpdateKind { purchased, restored, pending, canceled, failed }
-
-/// A transaction StoreKit reported: a purchase, a restore, a renewal while
-/// the app was closed, or one left unfinished last time.
-class StoreUpdate {
-  const StoreUpdate({
-    required this.kind,
-    required this.productId,
-    this.signedTransaction = '',
-    this.handle,
-  });
-
-  final StoreUpdateKind kind;
-  final String productId;
-
-  /// StoreKit 2 `jwsRepresentation`, what the server verifies.
-  final String signedTransaction;
-
-  /// The plugin's own object, needed to finish the transaction.
+  /// The store's own object for this plan, needed to buy it.
   final Object? handle;
 }
+
+enum PurchaseOutcome { purchased, pending, canceled }
 
 /// What the paywall needs from the App Store. iOS only: the Android parent
 /// app sells nothing (Google Play has no Kyrgyz merchants, SAF-216).
 abstract class ProStore {
-  Stream<List<StoreUpdate>> get updates;
+  /// Every purchase from here on is paid by [userId], the signed-in parent.
+  Future<void> useAccount(String userId);
 
+  /// The plans to show, from the offering this Apple ID is in.
   Future<List<ProOffer>> offers();
 
-  /// Opens Apple's purchase sheet. The result arrives on [updates].
-  Future<void> buy(ProOffer offer, {required String accountToken});
+  /// Opens Apple's purchase sheet. Throws when the purchase failed.
+  Future<PurchaseOutcome> buy(ProOffer offer);
 
-  /// Asks StoreKit to resend this Apple ID's current subscriptions.
-  Future<void> restore();
-
-  /// Transactions bought but never finished, for example because the server
-  /// could not be reached. StoreKit refuses a new purchase of the same product
-  /// while one is waiting, so they are delivered before every purchase.
-  Future<List<StoreUpdate>> unfinished();
-
-  /// Tells StoreKit the purchase was delivered. Until then it keeps
-  /// resending the transaction on every launch.
-  Future<void> finish(StoreUpdate update);
+  /// True when this Apple ID holds an active Safini Pro subscription.
+  Future<bool> restore();
 }
 
-class AppStoreProStore implements ProStore {
-  AppStoreProStore() {
-    InAppPurchaseStoreKitPlatform.registerPlatform();
-  }
+/// Buys through RevenueCat (SAF-295), so plans, prices and trials change from
+/// RevenueCat's dashboard and its experiments, without an app release.
+///
+/// The RevenueCat app user id is the paying parent's user id. RevenueCat
+/// passes a UUID app user id to StoreKit 2 as the appAccountToken, so Apple's
+/// server notifications (forwarded by RevenueCat to the API) name the payer.
+/// The API makes their family Pro and stays the only judge of it.
+class RevenueCatProStore implements ProStore {
+  RevenueCatProStore(this._apiKey);
 
-  InAppPurchasePlatform get _store => InAppPurchasePlatform.instance;
-  final Map<String, ProductDetails> _products = {};
+  final String _apiKey;
+  String? _userId;
 
   @override
-  Stream<List<StoreUpdate>> get updates =>
-      _store.purchaseStream.map((purchases) => purchases.map(_update).toList());
-
-  StoreUpdate _update(PurchaseDetails purchase) => StoreUpdate(
-    kind: switch (purchase.status) {
-      PurchaseStatus.purchased => StoreUpdateKind.purchased,
-      PurchaseStatus.restored => StoreUpdateKind.restored,
-      PurchaseStatus.pending => StoreUpdateKind.pending,
-      PurchaseStatus.canceled => StoreUpdateKind.canceled,
-      PurchaseStatus.error => StoreUpdateKind.failed,
-    },
-    productId: purchase.productID,
-    signedTransaction: purchase.verificationData.serverVerificationData,
-    handle: purchase,
-  );
+  Future<void> useAccount(String userId) async {
+    if (userId == _userId) return;
+    if (_apiKey.isEmpty) throw StateError('REVENUECAT_IOS_KEY is not set');
+    if (await Purchases.isConfigured) {
+      await Purchases.logIn(userId);
+    } else {
+      await Purchases.configure(
+        PurchasesConfiguration(_apiKey)
+          ..appUserID = userId
+          ..storeKitVersion = StoreKitVersion.storeKit2,
+      );
+    }
+    _userId = userId;
+  }
 
   @override
   Future<List<ProOffer>> offers() async {
-    if (!await _store.isAvailable()) return const [];
-    final response = await _store.queryProductDetails(ProProducts.all);
-    for (final product in response.productDetails) {
-      _products[product.id] = product;
-    }
+    final offering = (await Purchases.getOfferings()).current;
+    if (offering == null) return const [];
+    final packages = [
+      if (offering.annual case final annual?) (ProPeriod.year, annual),
+      if (offering.monthly case final monthly?) (ProPeriod.month, monthly),
+    ];
+    final eligibility =
+        await Purchases.checkTrialOrIntroductoryPriceEligibility([
+          for (final (_, package) in packages) package.storeProduct.identifier,
+        ]);
     return [
-      for (final product in response.productDetails)
+      for (final (period, package) in packages)
         ProOffer(
-          productId: product.id,
-          price: product.price,
-          rawPrice: product.rawPrice,
-          currencyCode: product.currencyCode,
-          trial: await _trial(product),
+          productId: package.storeProduct.identifier,
+          period: period,
+          price: package.storeProduct.priceString,
+          rawPrice: package.storeProduct.price,
+          currencyCode: package.storeProduct.currencyCode,
+          trial: _trial(
+            package.storeProduct,
+            eligibility[package.storeProduct.identifier]?.status,
+          ),
+          handle: package,
         ),
     ];
   }
 
-  /// Monthly has a week free and yearly a month (App Store Connect). The
-  /// plugin lists the introductory offer among the promotional ones.
-  Future<ProTrial?> _trial(ProductDetails product) async {
-    if (product is! AppStoreProduct2Details) return null;
-    final offers = product.sk2Product.subscription?.promotionalOffers ?? [];
-    final free = offers
-        .where(
-          (offer) =>
-              offer.type == SK2SubscriptionOfferType.introductory &&
-              offer.paymentMode == SK2SubscriptionOfferPaymentMode.freeTrial,
-        )
-        .firstOrNull;
-    if (free == null) return null;
-    try {
-      if (!await SK2Product.isIntroductoryOfferEligible(product.id)) {
-        return null;
-      }
-    } catch (_) {
-      // Unknown eligibility: promise nothing rather than a trial Apple
-      // then refuses.
+  /// Unknown eligibility promises nothing rather than a trial Apple then
+  /// refuses.
+  static ProTrial? _trial(
+    StoreProduct product,
+    IntroEligibilityStatus? status,
+  ) {
+    final intro = product.introductoryPrice;
+    if (intro == null ||
+        intro.price > 0 ||
+        status != IntroEligibilityStatus.introEligibilityStatusEligible) {
       return null;
     }
-    return ProTrial(
-      free.period.value * free.periodCount,
-      switch (free.period.unit) {
-        SK2SubscriptionPeriodUnit.day => ProTrialUnit.day,
-        SK2SubscriptionPeriodUnit.week => ProTrialUnit.week,
-        SK2SubscriptionPeriodUnit.month => ProTrialUnit.month,
-        SK2SubscriptionPeriodUnit.year => ProTrialUnit.year,
-      },
-    );
+    final unit = switch (intro.periodUnit) {
+      PeriodUnit.day => ProTrialUnit.day,
+      PeriodUnit.week => ProTrialUnit.week,
+      PeriodUnit.month => ProTrialUnit.month,
+      PeriodUnit.year => ProTrialUnit.year,
+      PeriodUnit.unknown => null,
+    };
+    if (unit == null) return null;
+    return ProTrial(intro.periodNumberOfUnits * intro.cycles, unit);
   }
 
   @override
-  Future<void> buy(ProOffer offer, {required String accountToken}) async {
-    final product = _products[offer.productId];
-    if (product == null) throw StateError('Unknown product ${offer.productId}');
-    await _store.buyNonConsumable(
-      purchaseParam: PurchaseParam(
-        productDetails: product,
-        applicationUserName: accountToken,
-      ),
-    );
-  }
-
-  @override
-  Future<void> restore() => _store.restorePurchases();
-
-  @override
-  Future<List<StoreUpdate>> unfinished() async {
-    final transactions = await SK2Transaction.unfinishedTransactions();
-    return [
-      for (final transaction in transactions)
-        if (ProProducts.all.contains(transaction.productId))
-          StoreUpdate(
-            kind: StoreUpdateKind.purchased,
-            productId: transaction.productId,
-            signedTransaction: transaction.receiptData ?? '',
-            handle: transaction,
-          ),
-    ];
-  }
-
-  @override
-  Future<void> finish(StoreUpdate update) async {
-    final handle = update.handle;
-    if (handle is SK2Transaction) {
-      await SK2Transaction.finish(int.parse(handle.id));
-    } else if (handle is PurchaseDetails && handle.purchaseID != null) {
-      await _store.completePurchase(handle);
+  Future<PurchaseOutcome> buy(ProOffer offer) async {
+    final package = offer.handle;
+    if (package is! Package) {
+      throw StateError('Unknown plan ${offer.productId}');
     }
+    try {
+      await Purchases.purchase(PurchaseParams.package(package));
+      return PurchaseOutcome.purchased;
+    } on PlatformException catch (error) {
+      switch (PurchasesErrorHelper.getErrorCode(error)) {
+        case PurchasesErrorCode.purchaseCancelledError:
+          return PurchaseOutcome.canceled;
+        case PurchasesErrorCode.paymentPendingError:
+          return PurchaseOutcome.pending;
+        default:
+          rethrow;
+      }
+    }
+  }
+
+  @override
+  Future<bool> restore() async {
+    final customer = await Purchases.restorePurchases();
+    return customer.activeSubscriptions.isNotEmpty;
   }
 }

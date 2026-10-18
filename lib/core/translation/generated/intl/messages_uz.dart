@@ -1941,6 +1941,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "prizesFor": m137,
     "prizesTab": MessageLookupByLibrary.simpleMessage("Sovgʻalar"),
+    "proActivating": MessageLookupByLibrary.simpleMessage(
+      "Toʻlov qabul qilindi. Pro bir daqiqada yoqiladi.",
+    ),
     "proActiveTitle": MessageLookupByLibrary.simpleMessage(
       "Oilangizda Safini Pro bor",
     ),
@@ -1984,8 +1987,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "proNothingToRestore": MessageLookupByLibrary.simpleMessage(
       "Bu Apple ID da Safini Pro obunasi yoʻq.",
     ),
-    "proOtherFamily": MessageLookupByLibrary.simpleMessage(
-      "Bu Apple ID obunasi Safinidagi boshqa oilaga tegishli.",
+    "proPaidByOtherParent": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro uchun oilangizdagi boshqa ota-ona toʻlaydi. Obunani faqat u oʻzgartira yoki bekor qila oladi.",
     ),
     "proPaymentIssue": MessageLookupByLibrary.simpleMessage(
       "Apple kartangizdan pul yecha olmadi. Pro saqlanib qolishi uchun kartani yangilang.",

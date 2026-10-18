@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
 
-/// The family's Safini Pro plan as the server sees it (SAF-208). Pro belongs
-/// to the family, so both parents read the same plan whoever paid.
+/// The family's Safini Pro plan as the server sees it (SAF-208). The family is
+/// Pro when any of its parents pays (SAF-295) or it holds a grant, so every
+/// parent reads the same plan; each sees their own subscription first.
 class FamilyPlan {
   const FamilyPlan({
     required this.isPro,
@@ -13,6 +14,7 @@ class FamilyPlan {
     this.expiresAt,
     this.willRenew = false,
     this.manageUrl,
+    this.payer,
   });
 
   static const FamilyPlan free = FamilyPlan(isPro: false);
@@ -22,15 +24,23 @@ class FamilyPlan {
   /// `active`, `in_grace_period`, `in_billing_retry`, `expired`, `revoked`.
   final String? status;
 
-  /// `apple`, `paddle`, `finik` or `manual`.
+  /// `apple`, `paddle`, `promo` or `manual`.
   final String? source;
   final String? productId;
   final bool isTrial;
   final DateTime? expiresAt;
   final bool willRenew;
 
-  /// Set only for App Store purchases: Apple's own subscriptions page.
+  /// Set only for App Store purchases the viewer can manage: Apple's own
+  /// subscriptions page.
   final String? manageUrl;
+
+  /// Whose subscription this is: `you`, `other_parent` or `family` (a grant
+  /// or an older purchase).
+  final String? payer;
+
+  /// Another parent's App Store subscription: only they can change it.
+  bool get paidByOtherParent => payer == 'other_parent';
 
   /// The card failed and Apple is retrying: Pro is off until it is fixed.
   bool get needsPaymentFix => status == 'in_billing_retry';
@@ -46,6 +56,7 @@ class FamilyPlan {
       expiresAt: expires is String ? DateTime.tryParse(expires) : null,
       willRenew: json['will_renew'] == true,
       manageUrl: json['manage_url'] as String?,
+      payer: json['payer'] as String?,
     );
   }
 }
@@ -59,23 +70,6 @@ class PlanApi {
 
   Future<FamilyPlan> current() async {
     final response = await _dio.get(ApiConst.familySubscription);
-    return FamilyPlan.fromJson(_map(response.data));
-  }
-
-  /// StoreKit buys with this id as `appAccountToken`, which ties the purchase
-  /// to the family on the server.
-  Future<String> familyId() async {
-    final response = await _dio.get(ApiConst.currentFamily);
-    return _map(response.data)['id'] as String;
-  }
-
-  /// Hands Apple's signed transaction to the server, which checks Apple's
-  /// signature and answers with the family's plan.
-  Future<FamilyPlan> recordAppleTransaction(String signedTransaction) async {
-    final response = await _dio.post(
-      ApiConst.appleTransactions,
-      data: {'signed_transaction': signedTransaction},
-    );
     return FamilyPlan.fromJson(_map(response.data));
   }
 

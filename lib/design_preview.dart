@@ -247,6 +247,11 @@ class _GalleryState extends State<_Gallery> {
       (context) => PaywallScreen(cubit: _PreviewPro.active),
     ),
     _Entry(
+      'Safini Pro · paid by another parent',
+      AppColors.bgParent,
+      (context) => PaywallScreen(cubit: _PreviewPro.otherParent),
+    ),
+    _Entry(
       'Safini Pro · Android',
       AppColors.bgParent,
       (context) => PaywallScreen(cubit: _PreviewPro.android),
@@ -707,40 +712,35 @@ class _Switcher extends StatelessWidget {
   }
 }
 
-/// App Store prices as App Store Connect has them (SAF-212), without StoreKit.
+/// The SAF-294 prices, without the App Store.
 class _PreviewStore implements ProStore {
   @override
-  Stream<List<StoreUpdate>> get updates => const Stream.empty();
+  Future<void> useAccount(String userId) async {}
 
   @override
   Future<List<ProOffer>> offers() async => const [
     ProOffer(
-      productId: ProProducts.monthly,
-      price: r'$6.99',
-      rawPrice: 6.99,
+      productId: ProProducts.yearly,
+      period: ProPeriod.year,
+      price: r'$59.99',
+      rawPrice: 59.99,
       currencyCode: 'USD',
       trial: ProTrial(1, ProTrialUnit.week),
     ),
     ProOffer(
-      productId: ProProducts.yearly,
-      price: r'$66.99',
-      rawPrice: 66.99,
+      productId: ProProducts.monthly,
+      period: ProPeriod.month,
+      price: r'$9.99',
+      rawPrice: 9.99,
       currencyCode: 'USD',
-      trial: ProTrial(1, ProTrialUnit.month),
     ),
   ];
 
   @override
-  Future<void> buy(ProOffer offer, {required String accountToken}) async {}
+  Future<PurchaseOutcome> buy(ProOffer offer) async => PurchaseOutcome.canceled;
 
   @override
-  Future<void> restore() async {}
-
-  @override
-  Future<List<StoreUpdate>> unfinished() async => const [];
-
-  @override
-  Future<void> finish(StoreUpdate update) async {}
+  Future<bool> restore() async => false;
 }
 
 class _PreviewPlans extends PlanApi {
@@ -752,16 +752,23 @@ class _PreviewPlans extends PlanApi {
   Future<FamilyPlan> current() async => plan;
 }
 
+const _previewParent = '00000000-0000-4000-8000-000000000000';
+
 class _PreviewPro {
   static final ProCubit free = ProCubit(
     api: _PreviewPlans(FamilyPlan.free),
+    currentUserId: () => _previewParent,
     store: _PreviewStore(),
   );
 
   /// Android buys on safini.fun, so the page links there.
-  static final ProCubit android = ProCubit(api: _PreviewPlans(FamilyPlan.free));
+  static final ProCubit android = ProCubit(
+    api: _PreviewPlans(FamilyPlan.free),
+    currentUserId: () => _previewParent,
+  );
 
   static final ProCubit active = ProCubit(
+    currentUserId: () => _previewParent,
     api: _PreviewPlans(
       FamilyPlan(
         isPro: true,
@@ -770,6 +777,22 @@ class _PreviewPro {
         productId: ProProducts.yearly,
         willRenew: true,
         expiresAt: DateTime(2027, 10, 8),
+      ),
+    ),
+    store: _PreviewStore(),
+  );
+
+  static final ProCubit otherParent = ProCubit(
+    currentUserId: () => _previewParent,
+    api: _PreviewPlans(
+      FamilyPlan(
+        isPro: true,
+        status: 'active',
+        source: 'apple',
+        productId: ProProducts.yearly,
+        willRenew: true,
+        expiresAt: DateTime(2027, 10, 8),
+        payer: 'other_parent',
       ),
     ),
     store: _PreviewStore(),

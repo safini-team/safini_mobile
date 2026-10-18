@@ -24,6 +24,7 @@ class SupabaseConfig {
     'GOOGLE_WEB_CLIENT_ID': String.fromEnvironment('GOOGLE_WEB_CLIENT_ID'),
     'GOOGLE_IOS_CLIENT_ID': String.fromEnvironment('GOOGLE_IOS_CLIENT_ID'),
     'GOOGLE_ANDROID_CLIENT_ID': String.fromEnvironment('GOOGLE_ANDROID_CLIENT_ID'),
+    'REVENUECAT_IOS_KEY': String.fromEnvironment('REVENUECAT_IOS_KEY'),
   };
 
   static String _env(String key, {String defaultValue = ''}) {
@@ -55,6 +56,10 @@ class SupabaseConfig {
   /// Android OAuth client ID from Google Cloud (package name + SHA-1 must match).
   /// Not always passed to `google_sign_in`; kept for reference and tooling.
   static String get googleAndroidClientId => _env('GOOGLE_ANDROID_CLIENT_ID');
+
+  /// RevenueCat's public iOS SDK key (`appl_...`, SAF-295). Meant to ship in
+  /// the app; RevenueCat's secret keys never do.
+  static String get revenueCatIosKey => _env('REVENUECAT_IOS_KEY');
 
   static bool get isSupabaseConfigured => url.isNotEmpty && anonKey.isNotEmpty;
 

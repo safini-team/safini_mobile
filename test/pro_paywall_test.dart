@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -11,16 +9,18 @@ import 'package:safini/features/subscription/paywall_screen.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/features/subscription/pro_store.dart';
 
-const _familyId = '5e1b8c1a-2c49-4bb3-9f62-6c3b2f1c0d11';
+const _parentId = '5e1b8c1a-2c49-4bb3-9f62-6c3b2f1c0d11';
 
 const _monthly = ProOffer(
   productId: ProProducts.monthly,
+  period: ProPeriod.month,
   price: r'$6.99',
   rawPrice: 6.99,
   currencyCode: 'USD',
 );
 const _yearly = ProOffer(
   productId: ProProducts.yearly,
+  period: ProPeriod.year,
   price: r'$66.99',
   rawPrice: 66.99,
   currencyCode: 'USD',
@@ -38,16 +38,22 @@ class _FakeApi extends PlanApi {
   _FakeApi() : super(Dio());
 
   FamilyPlan plan = FamilyPlan.free;
-  final posted = <String>[];
+  int checks = 0;
 
-  /// Thrown by the next post instead of answering.
-  Object? failWith;
-
-  @override
-  Future<FamilyPlan> current() async => plan;
+  /// Plan reads left before Apple's notification reaches the server; null
+  /// while nothing was bought.
+  int? notifiedAfter;
 
   @override
-  Future<String> familyId() async => _familyId;
+  Future<FamilyPlan> current() async {
+    checks++;
+    final left = notifiedAfter;
+    if (left != null) {
+      if (left <= 0) plan = _pro;
+      notifiedAfter = left - 1;
+    }
+    return plan;
+  }
 
   final promos = <String>[];
 
@@ -75,61 +81,50 @@ class _FakeApi extends PlanApi {
     links.add((manage, lang));
     return 'https://safini.fun/account/?lang=$lang#t=token';
   }
-
-  @override
-  Future<FamilyPlan> recordAppleTransaction(String signedTransaction) async {
-    posted.add(signedTransaction);
-    final error = failWith;
-    if (error != null) throw error;
-    return plan = _pro;
-  }
 }
 
 class _FakeStore implements ProStore {
-  final controller = StreamController<List<StoreUpdate>>.broadcast();
-  final finished = <String>[];
-  final bought = <(String, String)>[];
-  List<StoreUpdate> leftovers = [];
-  List<StoreUpdate> entitlements = [];
+  _FakeStore(this.api);
+
+  final _FakeApi api;
+  final accounts = <String>[];
+  final bought = <String>[];
   List<ProOffer> catalog = const [_monthly, _yearly];
+  PurchaseOutcome outcome = PurchaseOutcome.purchased;
+  Object? failWith;
+
+  /// How many plan reads it takes the server to see a purchase.
+  int notificationLag = 0;
+  bool ownsPro = false;
 
   @override
-  Stream<List<StoreUpdate>> get updates => controller.stream;
+  Future<void> useAccount(String userId) async => accounts.add(userId);
 
   @override
   Future<List<ProOffer>> offers() async => catalog;
 
   @override
-  Future<void> buy(ProOffer offer, {required String accountToken}) async {
-    bought.add((offer.productId, accountToken));
-    controller.add([_update(offer.productId, 'jws-${offer.productId}')]);
+  Future<PurchaseOutcome> buy(ProOffer offer) async {
+    final error = failWith;
+    if (error != null) throw error;
+    bought.add(offer.productId);
+    if (outcome == PurchaseOutcome.purchased) {
+      api.notifiedAfter = notificationLag;
+    }
+    return outcome;
   }
 
   @override
-  Future<void> restore() async => controller.add(entitlements);
-
-  @override
-  Future<List<StoreUpdate>> unfinished() async {
-    final left = leftovers;
-    leftovers = [];
-    return left;
+  Future<bool> restore() async {
+    if (ownsPro) api.notifiedAfter = notificationLag;
+    return ownsPro;
   }
-
-  @override
-  Future<void> finish(StoreUpdate update) async =>
-      finished.add(update.signedTransaction);
 }
 
-StoreUpdate _update(
-  String productId,
-  String jws, {
-  StoreUpdateKind kind = StoreUpdateKind.purchased,
-}) => StoreUpdate(kind: kind, productId: productId, signedTransaction: jws);
-
 DioException _status(int code, {String? detail}) => DioException(
-  requestOptions: RequestOptions(path: '/v1/billing/apple/transactions'),
+  requestOptions: RequestOptions(path: '/v1/billing/promo-codes/redeem'),
   response: Response(
-    requestOptions: RequestOptions(path: '/v1/billing/apple/transactions'),
+    requestOptions: RequestOptions(path: '/v1/billing/promo-codes/redeem'),
     statusCode: code,
     data: detail == null ? null : {'detail': detail},
   ),
@@ -137,17 +132,21 @@ DioException _status(int code, {String? detail}) => DioException(
 
 Future<(ProCubit, _FakeApi, _FakeStore)> _started({
   List<ProOffer>? catalog,
+  String? Function()? signedIn,
 }) async {
   final api = _FakeApi();
-  final store = _FakeStore();
+  final store = _FakeStore(api);
   if (catalog != null) store.catalog = catalog;
-  final cubit = ProCubit(api: api, store: store);
+  final cubit = ProCubit(
+    api: api,
+    currentUserId: signedIn ?? () => _parentId,
+    store: store,
+    confirmWaits: List.filled(4, Duration.zero),
+  );
   await cubit.start();
   await cubit.loadOffers();
   return (cubit, api, store);
 }
-
-Future<void> _settle() => Future<void>.delayed(Duration.zero);
 
 Widget _host(Widget child) => MaterialApp(
   theme: AppTheme.light,
@@ -200,96 +199,112 @@ void main() {
   });
 
   group('buying Pro', () {
+    test('buys as the signed-in parent and waits for the server', () async {
+      final (cubit, _, store) = await _started();
+
+      await cubit.buy(ProPeriod.year);
+
+      expect(store.accounts, everyElement(_parentId));
+      expect(store.bought, [ProProducts.yearly]);
+      expect(cubit.state.isPro, isTrue);
+      expect(cubit.state.busy, isFalse);
+      expect(cubit.state.notice, ProNotice.welcome);
+    });
+
+    test('keeps checking while Apple\'s notification is on its way', () async {
+      final (cubit, api, store) = await _started();
+      store.notificationLag = 2;
+      final before = api.checks;
+
+      await cubit.buy(ProPeriod.month);
+
+      expect(api.checks - before, 3);
+      expect(cubit.state.isPro, isTrue);
+      expect(cubit.state.notice, ProNotice.welcome);
+    });
+
     test(
-      'buys for the family, has the server verify it, then finishes',
+      'says Pro is on its way when the server is slower than that',
       () async {
-        final (cubit, api, store) = await _started();
+        final (cubit, _, store) = await _started();
+        store.notificationLag = 100;
 
         await cubit.buy(ProPeriod.year);
-        await _settle();
 
-        expect(store.bought, [(ProProducts.yearly, _familyId)]);
-        expect(api.posted, ['jws-pro.yearly']);
-        expect(store.finished, ['jws-pro.yearly']);
-        expect(cubit.state.isPro, isTrue);
+        expect(cubit.state.isPro, isFalse);
         expect(cubit.state.busy, isFalse);
-        expect(cubit.state.notice, ProNotice.welcome);
+        expect(cubit.state.notice, ProNotice.activating);
       },
     );
 
-    test('keeps the transaction when the server cannot be reached', () async {
+    test('a cancelled sheet changes nothing', () async {
       final (cubit, api, store) = await _started();
-      api.failWith = _status(503);
-
-      await cubit.buy(ProPeriod.month);
-      await _settle();
-
-      // Unfinished, StoreKit hands it back next launch.
-      expect(api.posted, ['jws-pro.monthly']);
-      expect(store.finished, isEmpty);
-      expect(cubit.state.isPro, isFalse);
-      expect(cubit.state.notice, ProNotice.failed);
-    });
-
-    test('finishes a purchase that belongs to another family', () async {
-      final (cubit, api, store) = await _started();
-      api.failWith = _status(409);
+      store.outcome = PurchaseOutcome.canceled;
+      final before = api.checks;
 
       await cubit.buy(ProPeriod.year);
-      await _settle();
 
-      expect(store.finished, ['jws-pro.yearly']);
-      expect(cubit.state.notice, ProNotice.otherFamily);
-    });
-
-    test('delivers leftovers before the next purchase', () async {
-      final (cubit, api, store) = await _started();
-      store.leftovers = [_update(ProProducts.monthly, 'jws-left-over')];
-
-      await cubit.buy(ProPeriod.year);
-      await _settle();
-
-      expect(api.posted.first, 'jws-left-over');
-      expect(store.finished, contains('jws-left-over'));
-    });
-
-    test('a renewal while the app is open updates the plan quietly', () async {
-      final (cubit, _, store) = await _started();
-
-      store.controller.add([_update(ProProducts.yearly, 'jws-renewal')]);
-      await _settle();
-
-      expect(cubit.state.isPro, isTrue);
+      expect(api.checks, before);
+      expect(cubit.state.busy, isFalse);
       expect(cubit.state.notice, ProNotice.none);
+    });
+
+    test('Ask to Buy waits for the approval', () async {
+      final (cubit, _, store) = await _started();
+      store.outcome = PurchaseOutcome.pending;
+
+      await cubit.buy(ProPeriod.year);
+
+      expect(cubit.state.isPro, isFalse);
+      expect(cubit.state.notice, ProNotice.pending);
+    });
+
+    test('buys as whoever is signed in now, not who was before', () async {
+      String? parent = _parentId;
+      final (cubit, _, store) = await _started(signedIn: () => parent);
+
+      parent = 'a2d4f1e0-7b1c-4d2a-9c3e-1f2a3b4c5d6e';
+      await cubit.buy(ProPeriod.year);
+
+      expect(store.accounts.last, parent);
+    });
+
+    test('nobody signed in sees no plans and buys nothing', () async {
+      final (cubit, _, store) = await _started(signedIn: () => null);
+
+      await cubit.buy(ProPeriod.year);
+
+      expect(cubit.state.offersFailed, isTrue);
+      expect(store.bought, isEmpty);
+    });
+
+    test('a store error is reported', () async {
+      final (cubit, _, store) = await _started();
+      store.failWith = StateError('StoreKit said no');
+
+      await cubit.buy(ProPeriod.year);
+
+      expect(cubit.state.busy, isFalse);
+      expect(cubit.state.notice, ProNotice.failed);
     });
   });
 
   group('restoring', () {
-    test('sends what the Apple ID owns to the server', () async {
-      final (cubit, api, store) = await _started();
-      store.entitlements = [
-        _update(
-          ProProducts.yearly,
-          'jws-restored',
-          kind: StoreUpdateKind.restored,
-        ),
-      ];
+    test('a subscription on the Apple ID brings Pro back', () async {
+      final (cubit, _, store) = await _started();
+      store.ownsPro = true;
 
       await cubit.restore();
-      await _settle();
 
-      expect(api.posted, ['jws-restored']);
       expect(cubit.state.isPro, isTrue);
       expect(cubit.state.notice, ProNotice.restored);
     });
 
     test('says so when there is nothing to restore', () async {
-      final (cubit, api, _) = await _started();
+      final (cubit, _, _) = await _started();
 
       await cubit.restore();
-      await _settle();
 
-      expect(api.posted, isEmpty);
       expect(cubit.state.notice, ProNotice.nothingToRestore);
       expect(cubit.state.busy, isFalse);
     });
@@ -326,6 +341,7 @@ void main() {
         catalog: const [
           ProOffer(
             productId: ProProducts.monthly,
+            period: ProPeriod.month,
             price: r'$6.99',
             rawPrice: 6.99,
             currencyCode: 'USD',
@@ -333,6 +349,7 @@ void main() {
           ),
           ProOffer(
             productId: ProProducts.yearly,
+            period: ProPeriod.year,
             price: r'$66.99',
             rawPrice: 66.99,
             currencyCode: 'USD',
@@ -384,6 +401,35 @@ void main() {
       expect(find.text('Manage subscription'), findsOneWidget);
       expect(find.text('Subscribe'), findsNothing);
     });
+
+    testWidgets('another parent\'s subscription shows who pays, not Manage', (
+      tester,
+    ) async {
+      final (cubit, api, _) = await _started();
+      api.plan = FamilyPlan.fromJson({
+        'plan': 'pro',
+        'status': 'active',
+        'source': 'apple',
+        'product_id': 'pro.yearly',
+        'will_renew': true,
+        'manage_url': null,
+        'payer': 'other_parent',
+      });
+      await cubit.refresh();
+
+      await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Your family has Safini Pro'), findsOneWidget);
+      expect(
+        find.text(
+          'Another parent in your family pays for Safini Pro. '
+          'Only they can change or cancel it.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Manage subscription'), findsNothing);
+    });
   });
 
   group('promo codes', () {
@@ -426,7 +472,7 @@ void main() {
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       final api = _FakeApi();
-      final cubit = ProCubit(api: api);
+      final cubit = ProCubit(api: api, currentUserId: () => _parentId);
       await cubit.start();
 
       await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
@@ -447,7 +493,7 @@ void main() {
 
     test('Android asks the server for a signed-in website link', () async {
       final api = _FakeApi();
-      final cubit = ProCubit(api: api);
+      final cubit = ProCubit(api: api, currentUserId: () => _parentId);
 
       final url = await cubit.webLink(manage: false, lang: 'ky');
 

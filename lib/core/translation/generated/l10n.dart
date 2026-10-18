@@ -7803,11 +7803,21 @@ class S {
     );
   }
 
-  /// `This Apple ID's subscription belongs to another Safini family.`
-  String get proOtherFamily {
+  /// `Payment received. Pro turns on in a minute.`
+  String get proActivating {
     return Intl.message(
-      'This Apple ID\'s subscription belongs to another Safini family.',
-      name: 'proOtherFamily',
+      'Payment received. Pro turns on in a minute.',
+      name: 'proActivating',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Another parent in your family pays for Safini Pro. Only they can change or cancel it.`
+  String get proPaidByOtherParent {
+    return Intl.message(
+      'Another parent in your family pays for Safini Pro. Only they can change or cancel it.',
+      name: 'proPaidByOtherParent',
       desc: '',
       args: [],
     );

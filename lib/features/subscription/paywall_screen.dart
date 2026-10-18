@@ -106,8 +106,8 @@ class _PaywallViewState extends State<_PaywallView>
         AppSnackBar.info(context, s.proPending);
       case ProNotice.failed:
         AppSnackBar.error(context, s.proFailed);
-      case ProNotice.otherFamily:
-        AppSnackBar.error(context, s.proOtherFamily);
+      case ProNotice.activating:
+        AppSnackBar.info(context, s.proActivating);
       case ProNotice.promoApplied:
         AppSnackBar.success(context, s.promoApplied);
       case ProNotice.none:
@@ -545,14 +545,19 @@ class _ActivePlan extends StatelessWidget {
         ),
         const SizedBox(height: 18),
         const _Features(),
-        if (plan.source == 'paddle' && Platform.isAndroid) ...[
+        if (plan.paidByOtherParent) ...[
+          const SizedBox(height: 18),
+          Text(
+            s.proPaidByOtherParent,
+            style: AppText.body.copyWith(color: AppColors.textSecondary),
+          ),
+        ] else if (plan.source == 'paddle' && Platform.isAndroid) ...[
           const SizedBox(height: 18),
           DsPrimaryButton.secondary(
             label: s.proManageOnWeb,
             onTap: () => openProOnWeb(context, manage: true),
           ),
-        ],
-        if (plan.source == 'apple') ...[
+        ] else if (plan.source == 'apple') ...[
           const SizedBox(height: 18),
           DsPrimaryButton.secondary(
             label: s.proManage,
