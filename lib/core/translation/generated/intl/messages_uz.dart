@@ -1987,6 +1987,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "proNothingToRestore": MessageLookupByLibrary.simpleMessage(
       "Bu Apple ID da Safini Pro obunasi yoʻq.",
     ),
+    "proPaidByOtherParent": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro uchun oilangizdagi boshqa ota-ona toʻlaydi. Obunani faqat u oʻzgartira yoki bekor qila oladi.",
+    ),
     "proPaymentIssue": MessageLookupByLibrary.simpleMessage(
       "Apple kartangizdan pul yecha olmadi. Pro saqlanib qolishi uchun kartani yangilang.",
     ),

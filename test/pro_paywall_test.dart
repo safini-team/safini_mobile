@@ -9,7 +9,7 @@ import 'package:safini/features/subscription/paywall_screen.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/features/subscription/pro_store.dart';
 
-const _familyId = '5e1b8c1a-2c49-4bb3-9f62-6c3b2f1c0d11';
+const _parentId = '5e1b8c1a-2c49-4bb3-9f62-6c3b2f1c0d11';
 
 const _monthly = ProOffer(
   productId: ProProducts.monthly,
@@ -55,9 +55,6 @@ class _FakeApi extends PlanApi {
     return plan;
   }
 
-  @override
-  Future<String> familyId() async => _familyId;
-
   final promos = <String>[];
 
   /// Thrown by the next redeem instead of answering.
@@ -90,7 +87,7 @@ class _FakeStore implements ProStore {
   _FakeStore(this.api);
 
   final _FakeApi api;
-  final families = <String>[];
+  final accounts = <String>[];
   final bought = <String>[];
   List<ProOffer> catalog = const [_monthly, _yearly];
   PurchaseOutcome outcome = PurchaseOutcome.purchased;
@@ -101,7 +98,7 @@ class _FakeStore implements ProStore {
   bool ownsPro = false;
 
   @override
-  Future<void> useFamily(String familyId) async => families.add(familyId);
+  Future<void> useAccount(String userId) async => accounts.add(userId);
 
   @override
   Future<List<ProOffer>> offers() async => catalog;
@@ -135,12 +132,14 @@ DioException _status(int code, {String? detail}) => DioException(
 
 Future<(ProCubit, _FakeApi, _FakeStore)> _started({
   List<ProOffer>? catalog,
+  String? Function()? signedIn,
 }) async {
   final api = _FakeApi();
   final store = _FakeStore(api);
   if (catalog != null) store.catalog = catalog;
   final cubit = ProCubit(
     api: api,
+    currentUserId: signedIn ?? () => _parentId,
     store: store,
     confirmWaits: List.filled(4, Duration.zero),
   );
@@ -200,12 +199,12 @@ void main() {
   });
 
   group('buying Pro', () {
-    test('buys as the family and waits for the server to see it', () async {
+    test('buys as the signed-in parent and waits for the server', () async {
       final (cubit, _, store) = await _started();
 
       await cubit.buy(ProPeriod.year);
 
-      expect(store.families, everyElement(_familyId));
+      expect(store.accounts, everyElement(_parentId));
       expect(store.bought, [ProProducts.yearly]);
       expect(cubit.state.isPro, isTrue);
       expect(cubit.state.busy, isFalse);
@@ -258,6 +257,25 @@ void main() {
 
       expect(cubit.state.isPro, isFalse);
       expect(cubit.state.notice, ProNotice.pending);
+    });
+
+    test('buys as whoever is signed in now, not who was before', () async {
+      String? parent = _parentId;
+      final (cubit, _, store) = await _started(signedIn: () => parent);
+
+      parent = 'a2d4f1e0-7b1c-4d2a-9c3e-1f2a3b4c5d6e';
+      await cubit.buy(ProPeriod.year);
+
+      expect(store.accounts.last, parent);
+    });
+
+    test('nobody signed in sees no plans and buys nothing', () async {
+      final (cubit, _, store) = await _started(signedIn: () => null);
+
+      await cubit.buy(ProPeriod.year);
+
+      expect(cubit.state.offersFailed, isTrue);
+      expect(store.bought, isEmpty);
     });
 
     test('a store error is reported', () async {
@@ -383,6 +401,35 @@ void main() {
       expect(find.text('Manage subscription'), findsOneWidget);
       expect(find.text('Subscribe'), findsNothing);
     });
+
+    testWidgets('another parent\'s subscription shows who pays, not Manage', (
+      tester,
+    ) async {
+      final (cubit, api, _) = await _started();
+      api.plan = FamilyPlan.fromJson({
+        'plan': 'pro',
+        'status': 'active',
+        'source': 'apple',
+        'product_id': 'pro.yearly',
+        'will_renew': true,
+        'manage_url': null,
+        'payer': 'other_parent',
+      });
+      await cubit.refresh();
+
+      await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Your family has Safini Pro'), findsOneWidget);
+      expect(
+        find.text(
+          'Another parent in your family pays for Safini Pro. '
+          'Only they can change or cancel it.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Manage subscription'), findsNothing);
+    });
   });
 
   group('promo codes', () {
@@ -425,7 +472,7 @@ void main() {
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       final api = _FakeApi();
-      final cubit = ProCubit(api: api);
+      final cubit = ProCubit(api: api, currentUserId: () => _parentId);
       await cubit.start();
 
       await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
@@ -446,7 +493,7 @@ void main() {
 
     test('Android asks the server for a signed-in website link', () async {
       final api = _FakeApi();
-      final cubit = ProCubit(api: api);
+      final cubit = ProCubit(api: api, currentUserId: () => _parentId);
 
       final url = await cubit.webLink(manage: false, lang: 'ky');
 

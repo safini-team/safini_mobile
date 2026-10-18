@@ -90,10 +90,12 @@ class ProState {
 /// The store says what Apple charged; the server decides whether the family
 /// is Pro. Apple tells the server about every purchase, renewal and refund
 /// (through RevenueCat, SAF-295), so after a purchase the cubit only waits
-/// for the server to see it.
+/// for the server to see it. A purchase belongs to the parent who makes it
+/// and makes whichever family they are in Pro.
 class ProCubit extends Cubit<ProState> {
   ProCubit({
     required PlanApi api,
+    required this.currentUserId,
     ProStore? store,
     this.confirmWaits = const [
       Duration.zero,
@@ -112,6 +114,10 @@ class ProCubit extends Cubit<ProState> {
 
   /// Null where the app sells nothing (Android).
   final ProStore? _store;
+
+  /// The signed-in parent, read at every purchase: the cubit outlives a
+  /// sign-out, so it never keeps one.
+  final String? Function() currentUserId;
 
   /// Pauses before each check that the server has seen a purchase.
   final List<Duration> confirmWaits;
@@ -135,7 +141,7 @@ class ProCubit extends Cubit<ProState> {
     if (store == null || state.loadingOffers) return;
     emit(state.copyWith(loadingOffers: true, offersFailed: false));
     try {
-      await _useFamily(store);
+      await _useAccount(store);
       final offers = await store.offers();
       if (isClosed) return;
       emit(
@@ -158,7 +164,7 @@ class ProCubit extends Cubit<ProState> {
     if (store == null || offer == null || state.busy) return;
     emit(state.copyWith(busy: true));
     try {
-      await _useFamily(store);
+      await _useAccount(store);
       switch (await store.buy(offer)) {
         case PurchaseOutcome.purchased:
           await _confirm(ProNotice.welcome);
@@ -177,7 +183,7 @@ class ProCubit extends Cubit<ProState> {
     if (store == null || state.busy) return;
     emit(state.copyWith(busy: true));
     try {
-      await _useFamily(store);
+      await _useAccount(store);
       if (await store.restore()) {
         await _confirm(ProNotice.restored);
       } else if (!isClosed) {
@@ -236,14 +242,11 @@ class ProCubit extends Cubit<ProState> {
     };
   }
 
-  /// Purchases are tied to the family the server says this parent is in,
-  /// asked once per cubit (a new sign-in makes a new cubit).
-  Future<void> _useFamily(ProStore store) async {
-    _familyId ??= await _api.familyId();
-    await store.useFamily(_familyId!);
+  Future<void> _useAccount(ProStore store) async {
+    final userId = currentUserId();
+    if (userId == null) throw StateError('No parent is signed in');
+    await store.useAccount(userId);
   }
-
-  String? _familyId;
 
   /// Waits for Apple's notification to reach the server. It usually takes a
   /// few seconds; past [confirmWaits] the parent is told Pro is on its way

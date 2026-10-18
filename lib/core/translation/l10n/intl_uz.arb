@@ -930,6 +930,7 @@
   "proPending": "Tasdiq kutilmoqda. Tasdiqlangach Pro yoqiladi.",
   "proFailed": "Xarid amalga oshmadi. Qayta urinib koʻring.",
   "proActivating": "Toʻlov qabul qilindi. Pro bir daqiqada yoqiladi.",
+  "proPaidByOtherParent": "Safini Pro uchun oilangizdagi boshqa ota-ona toʻlaydi. Obunani faqat u oʻzgartira yoki bekor qila oladi.",
   "freeLimitTitle": "Bepul tarif chegarasi",
   "freeLimitChildren": "Bepul tarifda bitta farzand. Safini Pro bilan oiladagi barcha farzandlarni qoʻshishingiz mumkin.",
   "freeLimitApps": "Bepul tarifda har bir farzand uchun beshta ilovani cheklash mumkin. Safini Pro bilan barcha ilovalarni cheklay olasiz.",

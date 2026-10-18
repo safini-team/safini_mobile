@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:safini/core/app/app_router.dart';
 import 'package:safini/core/app_icons/app_icon_cache.dart';
 import 'package:safini/core/config/supabase_config.dart';
@@ -107,6 +108,7 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
     getIt.registerLazySingleton<ProCubit>(
       () => ProCubit(
         api: getIt<PlanApi>(),
+        currentUserId: () => Supabase.instance.client.auth.currentUser?.id,
         store: !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS
             ? RevenueCatProStore(SupabaseConfig.revenueCatIosKey)
             : null,

@@ -1887,6 +1887,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "proNothingToRestore": MessageLookupByLibrary.simpleMessage(
       "No Safini Pro subscription on this Apple ID.",
     ),
+    "proPaidByOtherParent": MessageLookupByLibrary.simpleMessage(
+      "Another parent in your family pays for Safini Pro. Only they can change or cancel it.",
+    ),
     "proPaymentIssue": MessageLookupByLibrary.simpleMessage(
       "Apple couldn\'t charge your card. Update it to keep Pro.",
     ),

@@ -545,14 +545,19 @@ class _ActivePlan extends StatelessWidget {
         ),
         const SizedBox(height: 18),
         const _Features(),
-        if (plan.source == 'paddle' && Platform.isAndroid) ...[
+        if (plan.paidByOtherParent) ...[
+          const SizedBox(height: 18),
+          Text(
+            s.proPaidByOtherParent,
+            style: AppText.body.copyWith(color: AppColors.textSecondary),
+          ),
+        ] else if (plan.source == 'paddle' && Platform.isAndroid) ...[
           const SizedBox(height: 18),
           DsPrimaryButton.secondary(
             label: s.proManageOnWeb,
             onTap: () => openProOnWeb(context, manage: true),
           ),
-        ],
-        if (plan.source == 'apple') ...[
+        ] else if (plan.source == 'apple') ...[
           const SizedBox(height: 18),
           DsPrimaryButton.secondary(
             label: s.proManage,

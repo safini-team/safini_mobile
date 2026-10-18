@@ -247,6 +247,11 @@ class _GalleryState extends State<_Gallery> {
       (context) => PaywallScreen(cubit: _PreviewPro.active),
     ),
     _Entry(
+      'Safini Pro · paid by another parent',
+      AppColors.bgParent,
+      (context) => PaywallScreen(cubit: _PreviewPro.otherParent),
+    ),
+    _Entry(
       'Safini Pro · Android',
       AppColors.bgParent,
       (context) => PaywallScreen(cubit: _PreviewPro.android),
@@ -710,7 +715,7 @@ class _Switcher extends StatelessWidget {
 /// The SAF-294 prices, without the App Store.
 class _PreviewStore implements ProStore {
   @override
-  Future<void> useFamily(String familyId) async {}
+  Future<void> useAccount(String userId) async {}
 
   @override
   Future<List<ProOffer>> offers() async => const [
@@ -745,21 +750,25 @@ class _PreviewPlans extends PlanApi {
 
   @override
   Future<FamilyPlan> current() async => plan;
-
-  @override
-  Future<String> familyId() async => '00000000-0000-4000-8000-000000000000';
 }
+
+const _previewParent = '00000000-0000-4000-8000-000000000000';
 
 class _PreviewPro {
   static final ProCubit free = ProCubit(
     api: _PreviewPlans(FamilyPlan.free),
+    currentUserId: () => _previewParent,
     store: _PreviewStore(),
   );
 
   /// Android buys on safini.fun, so the page links there.
-  static final ProCubit android = ProCubit(api: _PreviewPlans(FamilyPlan.free));
+  static final ProCubit android = ProCubit(
+    api: _PreviewPlans(FamilyPlan.free),
+    currentUserId: () => _previewParent,
+  );
 
   static final ProCubit active = ProCubit(
+    currentUserId: () => _previewParent,
     api: _PreviewPlans(
       FamilyPlan(
         isPro: true,
@@ -768,6 +777,22 @@ class _PreviewPro {
         productId: ProProducts.yearly,
         willRenew: true,
         expiresAt: DateTime(2027, 10, 8),
+      ),
+    ),
+    store: _PreviewStore(),
+  );
+
+  static final ProCubit otherParent = ProCubit(
+    currentUserId: () => _previewParent,
+    api: _PreviewPlans(
+      FamilyPlan(
+        isPro: true,
+        status: 'active',
+        source: 'apple',
+        productId: ProProducts.yearly,
+        willRenew: true,
+        expiresAt: DateTime(2027, 10, 8),
+        payer: 'other_parent',
       ),
     ),
     store: _PreviewStore(),

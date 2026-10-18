@@ -7813,6 +7813,16 @@ class S {
     );
   }
 
+  /// `Another parent in your family pays for Safini Pro. Only they can change or cancel it.`
+  String get proPaidByOtherParent {
+    return Intl.message(
+      'Another parent in your family pays for Safini Pro. Only they can change or cancel it.',
+      name: 'proPaidByOtherParent',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `That's the free plan's limit`
   String get freeLimitTitle {
     return Intl.message(

@@ -56,8 +56,8 @@ enum PurchaseOutcome { purchased, pending, canceled }
 /// What the paywall needs from the App Store. iOS only: the Android parent
 /// app sells nothing (Google Play has no Kyrgyz merchants, SAF-216).
 abstract class ProStore {
-  /// Every purchase from here on belongs to [familyId].
-  Future<void> useFamily(String familyId);
+  /// Every purchase from here on is paid by [userId], the signed-in parent.
+  Future<void> useAccount(String userId);
 
   /// The plans to show, from the offering this Apple ID is in.
   Future<List<ProOffer>> offers();
@@ -72,30 +72,30 @@ abstract class ProStore {
 /// Buys through RevenueCat (SAF-295), so plans, prices and trials change from
 /// RevenueCat's dashboard and its experiments, without an app release.
 ///
-/// The RevenueCat app user id is the family id. RevenueCat passes a UUID app
-/// user id to StoreKit 2 as the appAccountToken, and Apple's server
-/// notifications (forwarded by RevenueCat to the API) find the family through
-/// it. The API stays the only judge of whether a family is Pro.
+/// The RevenueCat app user id is the paying parent's user id. RevenueCat
+/// passes a UUID app user id to StoreKit 2 as the appAccountToken, so Apple's
+/// server notifications (forwarded by RevenueCat to the API) name the payer.
+/// The API makes their family Pro and stays the only judge of it.
 class RevenueCatProStore implements ProStore {
   RevenueCatProStore(this._apiKey);
 
   final String _apiKey;
-  String? _familyId;
+  String? _userId;
 
   @override
-  Future<void> useFamily(String familyId) async {
-    if (familyId == _familyId) return;
+  Future<void> useAccount(String userId) async {
+    if (userId == _userId) return;
     if (_apiKey.isEmpty) throw StateError('REVENUECAT_IOS_KEY is not set');
     if (await Purchases.isConfigured) {
-      await Purchases.logIn(familyId);
+      await Purchases.logIn(userId);
     } else {
       await Purchases.configure(
         PurchasesConfiguration(_apiKey)
-          ..appUserID = familyId
+          ..appUserID = userId
           ..storeKitVersion = StoreKitVersion.storeKit2,
       );
     }
-    _familyId = familyId;
+    _userId = userId;
   }
 
   @override
