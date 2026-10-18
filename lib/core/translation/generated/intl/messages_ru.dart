@@ -1573,6 +1573,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "nameYourFamily": MessageLookupByLibrary.simpleMessage(
       "Назовите так, чтобы узнала вся семья. Пригласить участников можно после создания.",
     ),
+    "navBack": MessageLookupByLibrary.simpleMessage("Назад"),
     "needsPhotoProof": MessageLookupByLibrary.simpleMessage("Нужно фото"),
     "needsYourReview": MessageLookupByLibrary.simpleMessage("Требует проверки"),
     "networkError": MessageLookupByLibrary.simpleMessage(

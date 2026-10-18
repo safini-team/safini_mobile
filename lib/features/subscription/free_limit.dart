@@ -1,12 +1,13 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
+import 'package:safini/features/subscription/paywall_screen.dart';
 
 /// The free plan's limits (SAF-158). Past one the server answers `402` and
 /// names it in `X-Safini-Limit`.
@@ -92,7 +93,7 @@ Future<void> showFreeLimitSheet(
             label: s.freeLimitSeePro,
             onTap: () {
               Navigator.of(sheetContext).pop();
-              context.router.push(const NamedRoute('paywall'));
+              openPaywall(context, ProPlacement.freeLimit);
             },
           ),
           const SizedBox(height: 10),

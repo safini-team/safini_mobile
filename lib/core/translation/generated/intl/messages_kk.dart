@@ -1611,6 +1611,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "nameYourFamily": MessageLookupByLibrary.simpleMessage(
       "Бүкіл отбасы танитын атау қойыңыз. Құрылғаннан кейін мүшелерді шақыра аласыз.",
     ),
+    "navBack": MessageLookupByLibrary.simpleMessage("Артқа"),
     "needsPhotoProof": MessageLookupByLibrary.simpleMessage("Фото керек"),
     "needsYourReview": MessageLookupByLibrary.simpleMessage(
       "Тексеруіңізді күтеді",

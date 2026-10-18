@@ -1621,6 +1621,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "nameYourFamily": MessageLookupByLibrary.simpleMessage(
       "Бүт үй-бүлө тааный турган ат коюңуз. Түзүлгөндөн кийин мүчөлөрдү чакыра аласыз.",
     ),
+    "navBack": MessageLookupByLibrary.simpleMessage("Артка"),
     "needsPhotoProof": MessageLookupByLibrary.simpleMessage("Сүрөт керек"),
     "needsYourReview": MessageLookupByLibrary.simpleMessage(
       "Текшерүүңүздү күтөт",

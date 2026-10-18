@@ -28,6 +28,8 @@ import 'package:safini/features/parent/presentation/cubit/app_lock/parent_app_lo
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
+import 'package:safini/features/subscription/paywall_screen.dart';
 
 /// Parent · Settings, pushed from My family. Follows the artboard, including
 /// the Alerts block, whose switches are stored per account on the server.
@@ -231,7 +233,7 @@ class _ProRow extends StatelessWidget {
           _ => null,
         };
         return DsRow(
-          onTap: () => context.router.push(const NamedRoute('paywall')),
+          onTap: () => openPaywall(context, ProPlacement.settings),
           title: s.proTitle,
           subtitle: subtitle,
           verticalPadding: 15,

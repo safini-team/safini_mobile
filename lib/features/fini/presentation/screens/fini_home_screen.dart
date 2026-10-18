@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/di/injection.dart';
@@ -31,6 +30,8 @@ import 'package:safini/features/parent/presentation/screens/monitor/parent_today
     show formatHm;
 import 'package:safini/features/parent/presentation/widgets/family/oldest_first.dart';
 import 'package:safini/features/parent/presentation/widgets/family/open_add_child.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
+import 'package:safini/features/subscription/paywall_screen.dart';
 
 /// Where a child stands for Fini, from the family row and today's usage.
 enum FiniChildReach { notConnected, iphone, android }
@@ -214,7 +215,7 @@ class _FiniHomeScreenState extends State<FiniHomeScreen> {
             title: s.finiPausedTitle,
             body: s.finiPausedBody,
             action: s.finiKeepWithPro,
-            onAction: () => context.router.push(const NamedRoute('paywall')),
+            onAction: () => openPaywall(context, ProPlacement.finiPaused),
           ),
         ),
       ];

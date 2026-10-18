@@ -19,6 +19,7 @@ import 'package:safini/features/parent/presentation/screens/family/add_child_pag
 import 'package:safini/features/parent/presentation/screens/main/parent_main_screen.dart';
 import 'package:safini/features/parent/presentation/screens/app_lock/parent_app_lock_settings_screen.dart';
 import 'package:safini/features/parent/presentation/screens/settings/parent_settings_screen.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/paywall_screen.dart';
 
 class AppRouter {
@@ -96,7 +97,11 @@ class AppRouter {
       NamedRouteDef(
         name: 'paywall',
         path: '/safini-pro',
-        builder: (context, data) => const PaywallScreen(),
+        builder: (context, data) => PaywallScreen(
+          placement: data.argsAs<ProPlacement>(
+            orElse: () => ProPlacement.settings,
+          ),
+        ),
       ),
       NamedRouteDef(
         name: 'parentAppLock',
