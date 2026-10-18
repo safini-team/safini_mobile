@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/features/subscription/family_plan.dart';
@@ -14,7 +12,7 @@ enum ProNotice {
   nothingToRestore,
   pending,
   failed,
-  otherFamily,
+  activating,
   promoApplied,
 }
 
@@ -89,37 +87,39 @@ class ProState {
 
 /// Safini Pro for the signed-in parent's family (SAF-213).
 ///
-/// StoreKit says what Apple charged; the server decides whether the family is
-/// Pro. Every transaction goes to the server and is finished only once the
-/// server took it, so a dropped connection never loses a purchase: StoreKit
-/// hands the unfinished one back on the next launch.
+/// The store says what Apple charged; the server decides whether the family
+/// is Pro. Apple tells the server about every purchase, renewal and refund
+/// (through RevenueCat, SAF-295), so after a purchase the cubit only waits
+/// for the server to see it.
 class ProCubit extends Cubit<ProState> {
-  ProCubit({required PlanApi api, ProStore? store})
-    : _api = api,
-      _store = store,
-      super(const ProState());
+  ProCubit({
+    required PlanApi api,
+    ProStore? store,
+    this.confirmWaits = const [
+      Duration.zero,
+      Duration(seconds: 1),
+      Duration(seconds: 2),
+      Duration(seconds: 3),
+      Duration(seconds: 5),
+      Duration(seconds: 8),
+      Duration(seconds: 13),
+    ],
+  }) : _api = api,
+       _store = store,
+       super(const ProState());
 
   final PlanApi _api;
 
   /// Null where the app sells nothing (Android).
   final ProStore? _store;
-  StreamSubscription<List<StoreUpdate>>? _updates;
-  String? _familyId;
-  bool _restoring = false;
+
+  /// Pauses before each check that the server has seen a purchase.
+  final List<Duration> confirmWaits;
 
   bool get canSell => _store != null;
 
-  /// Called when a parent's home opens: listens for renewals and purchases
-  /// from other devices, delivers leftovers, and reads the plan.
-  Future<void> start() async {
-    final store = _store;
-    if (store != null && _updates == null) {
-      _updates = store.updates.listen(_onUpdates);
-    }
-    _familyId = null;
-    await refresh();
-    await _deliverUnfinished();
-  }
+  /// Called when a parent's home opens.
+  Future<void> start() => refresh();
 
   Future<void> refresh() async {
     try {
@@ -135,6 +135,7 @@ class ProCubit extends Cubit<ProState> {
     if (store == null || state.loadingOffers) return;
     emit(state.copyWith(loadingOffers: true, offersFailed: false));
     try {
+      await _useFamily(store);
       final offers = await store.offers();
       if (isClosed) return;
       emit(
@@ -157,9 +158,15 @@ class ProCubit extends Cubit<ProState> {
     if (store == null || offer == null || state.busy) return;
     emit(state.copyWith(busy: true));
     try {
-      await _deliverUnfinished();
-      _familyId ??= await _api.familyId();
-      await store.buy(offer, accountToken: _familyId!);
+      await _useFamily(store);
+      switch (await store.buy(offer)) {
+        case PurchaseOutcome.purchased:
+          await _confirm(ProNotice.welcome);
+        case PurchaseOutcome.pending:
+          if (!isClosed) emit(state.withNotice(ProNotice.pending));
+        case PurchaseOutcome.canceled:
+          if (!isClosed) emit(state.copyWith(busy: false));
+      }
     } catch (_) {
       if (!isClosed) emit(state.withNotice(ProNotice.failed));
     }
@@ -169,11 +176,14 @@ class ProCubit extends Cubit<ProState> {
     final store = _store;
     if (store == null || state.busy) return;
     emit(state.copyWith(busy: true));
-    _restoring = true;
     try {
-      await store.restore();
+      await _useFamily(store);
+      if (await store.restore()) {
+        await _confirm(ProNotice.restored);
+      } else if (!isClosed) {
+        emit(state.withNotice(ProNotice.nothingToRestore));
+      }
     } catch (_) {
-      _restoring = false;
       if (!isClosed) emit(state.withNotice(ProNotice.failed));
     }
   }
@@ -226,77 +236,32 @@ class ProCubit extends Cubit<ProState> {
     };
   }
 
-  Future<void> _onUpdates(List<StoreUpdate> updates) async {
-    if (_restoring && updates.isEmpty) {
-      _restoring = false;
-      emit(state.withNotice(ProNotice.nothingToRestore));
-      return;
-    }
-    for (final update in updates) {
-      if (!ProProducts.all.contains(update.productId)) continue;
-      switch (update.kind) {
-        case StoreUpdateKind.purchased:
-        case StoreUpdateKind.restored:
-          // A renewal or a purchase on another device updates the plan
-          // without a message; only what the parent just tapped gets one.
-          await _deliver(update, quiet: !state.busy && !_restoring);
-        case StoreUpdateKind.pending:
-          emit(state.withNotice(ProNotice.pending));
-        case StoreUpdateKind.canceled:
-          emit(state.copyWith(busy: false));
-        case StoreUpdateKind.failed:
-          emit(state.withNotice(ProNotice.failed));
-      }
-    }
-    _restoring = false;
+  /// Purchases are tied to the family the server says this parent is in,
+  /// asked once per cubit (a new sign-in makes a new cubit).
+  Future<void> _useFamily(ProStore store) async {
+    _familyId ??= await _api.familyId();
+    await store.useFamily(_familyId!);
   }
 
-  Future<void> _deliverUnfinished() async {
-    final store = _store;
-    if (store == null) return;
-    try {
-      for (final update in await store.unfinished()) {
-        await _deliver(update, quiet: true);
-      }
-    } catch (_) {
-      // Transaction.updates hands them over at the next launch anyway.
-    }
-  }
+  String? _familyId;
 
-  Future<void> _deliver(StoreUpdate update, {bool quiet = false}) async {
-    final store = _store!;
-    final restoring = _restoring || update.kind == StoreUpdateKind.restored;
-    try {
-      final plan = await _api.recordAppleTransaction(update.signedTransaction);
-      await store.finish(update);
+  /// Waits for Apple's notification to reach the server. It usually takes a
+  /// few seconds; past [confirmWaits] the parent is told Pro is on its way
+  /// and the next refresh picks it up.
+  Future<void> _confirm(ProNotice success) async {
+    for (final wait in confirmWaits) {
+      await Future<void>.delayed(wait);
       if (isClosed) return;
-      if (quiet) {
-        emit(state.copyWith(plan: plan));
-      } else {
-        emit(
-          state.withNotice(
-            restoring ? ProNotice.restored : ProNotice.welcome,
-            plan: plan,
-          ),
-        );
+      try {
+        final plan = await _api.current();
+        if (plan.isPro) {
+          if (!isClosed) emit(state.withNotice(success, plan: plan));
+          return;
+        }
+      } catch (_) {
+        // A missed check is retried at the next pause.
       }
-    } on DioException catch (error) {
-      if (error.response?.statusCode == 409) {
-        // Bought for another Safini family. Retrying can never succeed, so
-        // the transaction is finished instead of resent forever.
-        await store.finish(update);
-        if (!isClosed) emit(state.withNotice(ProNotice.otherFamily));
-        return;
-      }
-      if (!isClosed && !quiet) emit(state.withNotice(ProNotice.failed));
-    } catch (_) {
-      if (!isClosed && !quiet) emit(state.withNotice(ProNotice.failed));
     }
-  }
-
-  @override
-  Future<void> close() async {
-    await _updates?.cancel();
-    return super.close();
+    if (!isClosed) emit(state.withNotice(ProNotice.activating));
   }
 }

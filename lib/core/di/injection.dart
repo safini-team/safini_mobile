@@ -6,6 +6,7 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:safini/core/app/app_router.dart';
 import 'package:safini/core/app_icons/app_icon_cache.dart';
+import 'package:safini/core/config/supabase_config.dart';
 import 'package:safini/core/network/dio_network.dart';
 import 'package:safini/core/notifications/push_service.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
@@ -107,7 +108,7 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
       () => ProCubit(
         api: getIt<PlanApi>(),
         store: !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS
-            ? AppStoreProStore()
+            ? RevenueCatProStore(SupabaseConfig.revenueCatIosKey)
             : null,
       ),
     );

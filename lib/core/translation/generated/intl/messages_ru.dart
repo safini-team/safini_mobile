@@ -1870,6 +1870,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "prizesFor": m137,
     "prizesTab": MessageLookupByLibrary.simpleMessage("Подарки"),
+    "proActivating": MessageLookupByLibrary.simpleMessage(
+      "Оплата прошла. Pro включится через минуту.",
+    ),
     "proActiveTitle": MessageLookupByLibrary.simpleMessage(
       "У вашей семьи Safini Pro",
     ),
@@ -1912,9 +1915,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "proMonthly": MessageLookupByLibrary.simpleMessage("Помесячно"),
     "proNothingToRestore": MessageLookupByLibrary.simpleMessage(
       "На этом Apple ID нет подписки Safini Pro.",
-    ),
-    "proOtherFamily": MessageLookupByLibrary.simpleMessage(
-      "Подписка этого Apple ID принадлежит другой семье в Safini.",
     ),
     "proPaymentIssue": MessageLookupByLibrary.simpleMessage(
       "Apple не смог списать оплату. Обновите карту, чтобы сохранить Pro.",

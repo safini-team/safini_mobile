@@ -62,21 +62,11 @@ class PlanApi {
     return FamilyPlan.fromJson(_map(response.data));
   }
 
-  /// StoreKit buys with this id as `appAccountToken`, which ties the purchase
-  /// to the family on the server.
+  /// Purchases are made as this family: RevenueCat hands it to StoreKit as
+  /// `appAccountToken`, which ties the purchase to the family on the server.
   Future<String> familyId() async {
     final response = await _dio.get(ApiConst.currentFamily);
     return _map(response.data)['id'] as String;
-  }
-
-  /// Hands Apple's signed transaction to the server, which checks Apple's
-  /// signature and answers with the family's plan.
-  Future<FamilyPlan> recordAppleTransaction(String signedTransaction) async {
-    final response = await _dio.post(
-      ApiConst.appleTransactions,
-      data: {'signed_transaction': signedTransaction},
-    );
-    return FamilyPlan.fromJson(_map(response.data));
   }
 
   /// Redeems a promo code for the family. The plan comes back with
