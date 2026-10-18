@@ -28,6 +28,7 @@ import 'package:safini/features/signout/signout_request.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/features/subscription/pro_store.dart';
+import 'package:safini/features/intro/intro_store.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -113,6 +114,14 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
             ? RevenueCatProStore(SupabaseConfig.revenueCatIosKey)
             : null,
       ),
+    );
+  }
+
+  // Onboarding answers before sign-in (SAF-298).
+  if (!getIt.isRegistered<IntroStore>() &&
+      getIt.isRegistered<SharedPreferences>()) {
+    getIt.registerLazySingleton<IntroStore>(
+      () => IntroStore(getIt<SharedPreferences>()),
     );
   }
 

@@ -10057,6 +10057,838 @@ class S {
       args: [],
     );
   }
+
+  /// `{name} · today`
+  String introPreviewToday(Object name) {
+    return Intl.message(
+      '$name · today',
+      name: 'introPreviewToday',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `+15 coins`
+  String get introPreviewCoins {
+    return Intl.message(
+      '+15 coins',
+      name: 'introPreviewCoins',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1h 15m of 2h used`
+  String get introPreviewUsed {
+    return Intl.message(
+      '1h 15m of 2h used',
+      name: 'introPreviewUsed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Homework done ✓`
+  String get introPreviewHomework {
+    return Intl.message(
+      'Homework done ✓',
+      name: 'introPreviewHomework',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Screen time without the fights.`
+  String get introWelcomeTitle {
+    return Intl.message(
+      'Screen time without the fights.',
+      name: 'introWelcomeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Kids earn their screen time with real tasks. You set the rules once, Fini runs them every day.`
+  String get introWelcomeBody {
+    return Intl.message(
+      'Kids earn their screen time with real tasks. You set the rules once, Fini runs them every day.',
+      name: 'introWelcomeBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Make a plan for my child`
+  String get introMakePlan {
+    return Intl.message(
+      'Make a plan for my child',
+      name: 'introMakePlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I already have an account`
+  String get introHaveAccount {
+    return Intl.message(
+      'I already have an account',
+      name: 'introHaveAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{step} of {total}`
+  String introStepOf(Object step, Object total) {
+    return Intl.message(
+      '$step of $total',
+      name: 'introStepOf',
+      desc: '',
+      args: [step, total],
+    );
+  }
+
+  /// `Hi, I'm Fini. Three quick questions and I'll build a plan that fits your family.`
+  String get introFiniHello {
+    return Intl.message(
+      'Hi, I\'m Fini. Three quick questions and I\'ll build a plan that fits your family.',
+      name: 'introFiniHello',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Who is the plan for?`
+  String get introWhoTitle {
+    return Intl.message(
+      'Who is the plan for?',
+      name: 'introWhoTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Age`
+  String get introAge {
+    return Intl.message('Age', name: 'introAge', desc: '', args: []);
+  }
+
+  /// `How long is {name} on screens on a school day?`
+  String introScreenTimeTitle(Object name) {
+    return Intl.message(
+      'How long is $name on screens on a school day?',
+      name: 'introScreenTimeTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `A guess is fine. Fini measures the real number once {name}'s phone is connected.`
+  String introScreenTimeBody(Object name) {
+    return Intl.message(
+      'A guess is fine. Fini measures the real number once $name\'s phone is connected.',
+      name: 'introScreenTimeBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Under 2 hours`
+  String get introUnderTwo {
+    return Intl.message(
+      'Under 2 hours',
+      name: 'introUnderTwo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2 to 4 hours`
+  String get introTwoToFour {
+    return Intl.message(
+      '2 to 4 hours',
+      name: 'introTwoToFour',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `4 to 6 hours`
+  String get introFourToSix {
+    return Intl.message(
+      '4 to 6 hours',
+      name: 'introFourToSix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More than 6 hours`
+  String get introOverSix {
+    return Intl.message(
+      'More than 6 hours',
+      name: 'introOverSix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What's the hardest part right now?`
+  String get introPainTitle {
+    return Intl.message(
+      'What\'s the hardest part right now?',
+      name: 'introPainTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick all that apply. Each one becomes a goal Fini runs.`
+  String get introPainSub {
+    return Intl.message(
+      'Pick all that apply. Each one becomes a goal Fini runs.',
+      name: 'introPainSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Build my plan`
+  String get introBuildMyPlan {
+    return Intl.message(
+      'Build my plan',
+      name: 'introBuildMyPlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Let's be honest for a second`
+  String get introHonest {
+    return Intl.message(
+      'Let\'s be honest for a second',
+      name: 'introHonest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `At {time} a day, {name} will spend`
+  String introTruthLead(Object time, Object name) {
+    return Intl.message(
+      'At $time a day, $name will spend',
+      name: 'introTruthLead',
+      desc: '',
+      args: [time, name],
+    );
+  }
+
+  /// `{years} years`
+  String introYears(Object years) {
+    return Intl.message(
+      '$years years',
+      name: 'introYears',
+      desc: '',
+      args: [years],
+    );
+  }
+
+  /// `on screens, day and night, before turning 18.`
+  String get introTruthTail {
+    return Intl.message(
+      'on screens, day and night, before turning 18.',
+      name: 'introTruthTail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `THE GOOD NEWS`
+  String get introGoodNews {
+    return Intl.message(
+      'THE GOOD NEWS',
+      name: 'introGoodNews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{A plan gives {name} back about 1 hour a week for sleep, school and friends.} other{A plan gives {name} back about {count} hours a week for sleep, school and friends.}}`
+  String introGoodNewsBody(num count, Object name) {
+    return Intl.plural(
+      count,
+      one:
+          'A plan gives $name back about 1 hour a week for sleep, school and friends.',
+      other:
+          'A plan gives $name back about $count hours a week for sleep, school and friends.',
+      name: 'introGoodNewsBody',
+      desc: '',
+      args: [count, name],
+    );
+  }
+
+  /// `From your answer: {now} a day from age {age} to 18. A plan of {target} a day frees {freed} a day, 7 days a week.`
+  String introTruthMath(Object now, Object age, Object target, Object freed) {
+    return Intl.message(
+      'From your answer: $now a day from age $age to 18. A plan of $target a day frees $freed a day, 7 days a week.',
+      name: 'introTruthMath',
+      desc: '',
+      args: [now, age, target, freed],
+    );
+  }
+
+  /// `Set {name}'s goals`
+  String introSetGoals(Object name) {
+    return Intl.message(
+      'Set $name\'s goals',
+      name: 'introSetGoals',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Fini filled these in for a {band} year old. Change anything, it's one tap.`
+  String introGoalsSub(Object band) {
+    return Intl.message(
+      'Fini filled these in for a $band year old. Change anything, it\'s one tap.',
+      name: 'introGoalsSub',
+      desc: '',
+      args: [band],
+    );
+  }
+
+  /// `Fun apps by {date}`
+  String introFunAppsBy(Object date) {
+    return Intl.message(
+      'Fun apps by $date',
+      name: 'introFunAppsBy',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Fun apps from tomorrow`
+  String get introFunAppsNow {
+    return Intl.message(
+      'Fun apps from tomorrow',
+      name: 'introFunAppsNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bold`
+  String get introBadgeBold {
+    return Intl.message('Bold', name: 'introBadgeBold', desc: '', args: []);
+  }
+
+  /// `Recommended`
+  String get introBadgeRecommended {
+    return Intl.message(
+      'Recommended',
+      name: 'introBadgeRecommended',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gentle`
+  String get introBadgeGentle {
+    return Intl.message('Gentle', name: 'introBadgeGentle', desc: '', args: []);
+  }
+
+  /// `Calls, messages, maps and learning apps like Duolingo never count.`
+  String get introNeverCount {
+    return Intl.message(
+      'Calls, messages, maps and learning apps like Duolingo never count.',
+      name: 'introNeverCount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How fast should Fini go?`
+  String get introPaceTitle {
+    return Intl.message(
+      'How fast should Fini go?',
+      name: 'introPaceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini lowers the limit a little every Monday, so {name} has time to adjust. Start gentle, you can speed up any week.`
+  String introPaceBody(Object name) {
+    return Intl.message(
+      'Fini lowers the limit a little every Monday, so $name has time to adjust. Start gentle, you can speed up any week.',
+      name: 'introPaceBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Gentle`
+  String get introPaceGentle {
+    return Intl.message('Gentle', name: 'introPaceGentle', desc: '', args: []);
+  }
+
+  /// `{count, plural, one{A small step every Monday, 1 week} other{A small step every Monday, {count} weeks}}`
+  String introPaceGentleSub(num count) {
+    return Intl.plural(
+      count,
+      one: 'A small step every Monday, 1 week',
+      other: 'A small step every Monday, $count weeks',
+      name: 'introPaceGentleSub',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Steady`
+  String get introPaceSteady {
+    return Intl.message('Steady', name: 'introPaceSteady', desc: '', args: []);
+  }
+
+  /// `{count, plural, one{Bigger steps, 1 week} other{Bigger steps, {count} weeks}}`
+  String introPaceSteadySub(num count) {
+    return Intl.plural(
+      count,
+      one: 'Bigger steps, 1 week',
+      other: 'Bigger steps, $count weeks',
+      name: 'introPaceSteadySub',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Right away`
+  String get introPaceNow {
+    return Intl.message('Right away', name: 'introPaceNow', desc: '', args: []);
+  }
+
+  /// `From tomorrow. Expect a bumpy first week`
+  String get introPaceNowSub {
+    return Intl.message(
+      'From tomorrow. Expect a bumpy first week',
+      name: 'introPaceNowSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} reaches {time} a day`
+  String introReaches(Object name, Object time) {
+    return Intl.message(
+      '$name reaches $time a day',
+      name: 'introReaches',
+      desc: '',
+      args: [name, time],
+    );
+  }
+
+  /// `by {date}`
+  String introByDate(Object date) {
+    return Intl.message(
+      'by $date',
+      name: 'introByDate',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `from tomorrow`
+  String get introFromTomorrow {
+    return Intl.message(
+      'from tomorrow',
+      name: 'introFromTomorrow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Build the plan`
+  String get introBuildPlanFor {
+    return Intl.message(
+      'Build the plan',
+      name: 'introBuildPlanFor',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini is building the plan`
+  String get introBuilding {
+    return Intl.message(
+      'Fini is building the plan',
+      name: 'introBuilding',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The plan is ready`
+  String get introPlanReady {
+    return Intl.message(
+      'The plan is ready',
+      name: 'introPlanReady',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reading your answers`
+  String get introRowAnswers {
+    return Intl.message(
+      'Reading your answers',
+      name: 'introRowAnswers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Limits for ages {band}`
+  String introRowAge(Object band) {
+    return Intl.message(
+      'Limits for ages $band',
+      name: 'introRowAge',
+      desc: '',
+      args: [band],
+    );
+  }
+
+  /// `loaded`
+  String get introRowAgeNote {
+    return Intl.message('loaded', name: 'introRowAgeNote', desc: '', args: []);
+  }
+
+  /// `Sorting apps by goal`
+  String get introRowSort {
+    return Intl.message(
+      'Sorting apps by goal',
+      name: 'introRowSort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{1 goal} other{{count} goals}}`
+  String introGoalCount(num count) {
+    return Intl.plural(
+      count,
+      one: '1 goal',
+      other: '$count goals',
+      name: 'introGoalCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Monday steps, {from} to {to}`
+  String introRowSteps(Object from, Object to) {
+    return Intl.message(
+      'Monday steps, $from to $to',
+      name: 'introRowSteps',
+      desc: '',
+      args: [from, to],
+    );
+  }
+
+  /// `{count, plural, one{1 week} other{{count} weeks}}`
+  String introWeekCount(num count) {
+    return Intl.plural(
+      count,
+      one: '1 week',
+      other: '$count weeks',
+      name: 'introWeekCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `See the plan`
+  String get introSeePlan {
+    return Intl.message(
+      'See the plan',
+      name: 'introSeePlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{time} a day by {date}`
+  String introPlanHeadline(Object time, Object date) {
+    return Intl.message(
+      '$time a day by $date',
+      name: 'introPlanHeadline',
+      desc: '',
+      args: [time, date],
+    );
+  }
+
+  /// `{time} a day from tomorrow`
+  String introPlanHeadlineNow(Object time) {
+    return Intl.message(
+      '$time a day from tomorrow',
+      name: 'introPlanHeadlineNow',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `One small step every Monday. Here's what each goal does.`
+  String get introPlanSub {
+    return Intl.message(
+      'One small step every Monday. Here\'s what each goal does.',
+      name: 'introPlanSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Now`
+  String get introNow {
+    return Intl.message('Now', name: 'introNow', desc: '', args: []);
+  }
+
+  /// `"Now" is your guess. Fini uses {name}'s real numbers once the phone is connected.`
+  String introGuessNote(Object name) {
+    return Intl.message(
+      '"Now" is your guess. Fini uses $name\'s real numbers once the phone is connected.',
+      name: 'introGuessNote',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Calls and messages to family still work.`
+  String get introWindowHow {
+    return Intl.message(
+      'Calls and messages to family still work.',
+      name: 'introWindowHow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Earn extra time`
+  String get introEarnTitle {
+    return Intl.message(
+      'Earn extra time',
+      name: 'introEarnTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Up to 30 minutes a day`
+  String get introEarnRule {
+    return Intl.message(
+      'Up to 30 minutes a day',
+      name: 'introEarnRule',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tasks pay coins, coins buy minutes.`
+  String get introEarnHow {
+    return Intl.message(
+      'Tasks pay coins, coins buy minutes.',
+      name: 'introEarnHow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How the plan runs`
+  String get introHowTitle {
+    return Intl.message(
+      'How the plan runs',
+      name: 'introHowTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You set it up once. After that it takes about a minute a day.`
+  String get introHowSub {
+    return Intl.message(
+      'You set it up once. After that it takes about a minute a day.',
+      name: 'introHowSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `TODAY · 2 MINUTES`
+  String get introHowTodayWhen {
+    return Intl.message(
+      'TODAY · 2 MINUTES',
+      name: 'introHowTodayWhen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connect {name}'s phone`
+  String introHowTodayTitle(Object name) {
+    return Intl.message(
+      'Connect $name\'s phone',
+      name: 'introHowTodayTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Install Safini on {name}'s phone and scan the code. The plan starts right away.`
+  String introHowTodayBody(Object name) {
+    return Intl.message(
+      'Install Safini on $name\'s phone and scan the code. The plan starts right away.',
+      name: 'introHowTodayBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `EVERY MONDAY`
+  String get introHowMondayWhen {
+    return Intl.message(
+      'EVERY MONDAY',
+      name: 'introHowMondayWhen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini takes one small step`
+  String get introHowMondayTitle {
+    return Intl.message(
+      'Fini takes one small step',
+      name: 'introHowMondayTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Limits come down a little each week. You get a short report every Sunday.`
+  String get introHowMondayBody {
+    return Intl.message(
+      'Limits come down a little each week. You get a short report every Sunday.',
+      name: 'introHowMondayBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `EVERY DAY`
+  String get introHowDailyWhen {
+    return Intl.message(
+      'EVERY DAY',
+      name: 'introHowDailyWhen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} earns extra time`
+  String introHowDailyTitle(Object name) {
+    return Intl.message(
+      '$name earns extra time',
+      name: 'introHowDailyTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Finished tasks pay coins. You approve with one tap, {name} spends them on minutes or gifts.`
+  String introHowDailyBody(Object name) {
+    return Intl.message(
+      'Finished tasks pay coins. You approve with one tap, $name spends them on minutes or gifts.',
+      name: 'introHowDailyBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `You're always in charge. Change a limit or give extra time in one tap.`
+  String get introInCharge {
+    return Intl.message(
+      'You\'re always in charge. Change a limit or give extra time in one tap.',
+      name: 'introInCharge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save the plan`
+  String get introSavePlan {
+    return Intl.message(
+      'Save the plan',
+      name: 'introSavePlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name}'s plan`
+  String introPlanCardTitle(Object name) {
+    return Intl.message(
+      '$name\'s plan',
+      name: 'introPlanCardTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `{from} → {to} a day · {goals}`
+  String introPlanSummary(Object from, Object to, Object goals) {
+    return Intl.message(
+      '$from → $to a day · $goals',
+      name: 'introPlanSummary',
+      desc: '',
+      args: [from, to, goals],
+    );
+  }
+
+  /// `Save the plan to your account`
+  String get introSaveTitle {
+    return Intl.message(
+      'Save the plan to your account',
+      name: 'introSaveTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We create your family from it, so there's nothing to fill in twice.`
+  String get introSaveBody {
+    return Intl.message(
+      'We create your family from it, so there\'s nothing to fill in twice.',
+      name: 'introSaveBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Setting up the plan…`
+  String get introSettingUp {
+    return Intl.message(
+      'Setting up the plan…',
+      name: 'introSettingUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The plan is saved on this phone. Check the connection and try again.`
+  String get introSetupFailed {
+    return Intl.message(
+      'The plan is saved on this phone. Check the connection and try again.',
+      name: 'introSetupFailed',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

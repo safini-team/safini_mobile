@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
@@ -18,7 +17,7 @@ import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/core/utils/widgets/language_sheet.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
-import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
+import 'package:safini/features/intro/after_sign_in.dart';
 
 /// Sign-in, laid out like the Welcome artboard: logo and wordmark up top, the
 /// platform's own sign-in first (Apple on iOS, Google on Android), then email
@@ -249,30 +248,7 @@ class _LoginView extends StatelessWidget {
   Future<void> _routeAuthenticated(
     BuildContext context,
     String? accountType,
-  ) async {
-    switch (accountType) {
-      case 'parent':
-        await _routeParent(context);
-      case 'child':
-        if (!context.mounted) return;
-        context.router.replace(const NamedRoute('childHome'));
-      default:
-        if (!context.mounted) return;
-        context.router.replace(const NamedRoute('roleSelection'));
-    }
-  }
-
-  Future<void> _routeParent(BuildContext context) async {
-    await context.read<ParentFamilyCubit>().loadCurrentFamily(refresh: true);
-    if (!context.mounted) return;
-
-    final auth = context.read<AuthSessionCubit>().state;
-    if (auth.status == AuthSessionStatus.unauthenticated) {
-      context.router.replace(const NamedRoute('login'));
-      return;
-    }
-    context.router.replace(const NamedRoute('parentHome'));
-  }
+  ) => routeSignedIn(context, accountType);
 }
 
 class _EmailSignInSheet extends StatefulWidget {

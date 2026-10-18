@@ -142,14 +142,14 @@ class FiniOnboarding {
 
   /// The bodies of `POST /children/{id}/fini/goals`, one per picked goal.
   /// Budgets use the steady pace board D promises ("about a quarter less
-  /// each week").
-  List<Map<String, dynamic>> goalBodies() => [
+  /// each week") unless the parent picked another one (SAF-298).
+  List<Map<String, dynamic>> goalBodies({FiniPace pace = FiniPace.steady}) => [
     for (final intent in picked)
       if (!specFor(intent).comingSoon)
         switch (tuneKindFor(intent)) {
           TuneKind.minutes => specFor(
             intent,
-          ).createBody(minutes: minutesFor(intent), pace: FiniPace.steady),
+          ).createBody(minutes: minutesFor(intent), pace: pace),
           TuneKind.window => specFor(
             intent,
           ).createBody(start: windowFor(intent).$1, end: windowFor(intent).$2),
