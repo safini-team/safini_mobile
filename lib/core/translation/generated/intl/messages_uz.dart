@@ -1638,6 +1638,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "nameYourFamily": MessageLookupByLibrary.simpleMessage(
       "Butun oila taniydigan nom bering. Yaratgandan keyin odamlarni taklif qilasiz.",
     ),
+    "navBack": MessageLookupByLibrary.simpleMessage("Orqaga"),
     "needsPhotoProof": MessageLookupByLibrary.simpleMessage("Foto kerak"),
     "needsYourReview": MessageLookupByLibrary.simpleMessage("Tekshirish kerak"),
     "networkError": MessageLookupByLibrary.simpleMessage(

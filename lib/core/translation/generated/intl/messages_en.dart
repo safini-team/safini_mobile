@@ -1550,6 +1550,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "nameYourFamily": MessageLookupByLibrary.simpleMessage(
       "Name it something the whole family recognises. You can invite people once it exists.",
     ),
+    "navBack": MessageLookupByLibrary.simpleMessage("Back"),
     "needsPhotoProof": MessageLookupByLibrary.simpleMessage(
       "Needs photo proof",
     ),

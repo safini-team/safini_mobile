@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
 
 /// The two Safini Pro products in App Store Connect (SAF-212). A price test
 /// can point an offering at other products; the paywall only cares about the
@@ -53,14 +54,34 @@ class ProOffer {
 
 enum PurchaseOutcome { purchased, pending, canceled }
 
+/// What RevenueCat serves one placement: the plans, and how to show them.
+class ProOffering {
+  const ProOffering({
+    this.offers = const [],
+    this.config = PaywallConfig.defaults,
+    this.handle,
+  });
+
+  final List<ProOffer> offers;
+  final PaywallConfig config;
+
+  /// The store's own offering, needed to show a RevenueCat-built paywall.
+  final Object? handle;
+}
+
 /// What the paywall needs from the App Store. iOS only: the Android parent
 /// app sells nothing (Google Play has no Kyrgyz merchants, SAF-216).
 abstract class ProStore {
+  /// Starts the store before anyone signs in, so an experiment can pick
+  /// this phone's onboarding and paywall from the first screen (SAF-297).
+  Future<void> start();
+
   /// Every purchase from here on is paid by [userId], the signed-in parent.
   Future<void> useAccount(String userId);
 
-  /// The plans to show, from the offering this Apple ID is in.
-  Future<List<ProOffer>> offers();
+  /// The plans and paywall config RevenueCat serves [placement] on this
+  /// phone.
+  Future<ProOffering> offering(ProPlacement placement);
 
   /// Opens Apple's purchase sheet. Throws when the purchase failed.
   Future<PurchaseOutcome> buy(ProOffer offer);
@@ -76,11 +97,25 @@ abstract class ProStore {
 /// passes a UUID app user id to StoreKit 2 as the appAccountToken, so Apple's
 /// server notifications (forwarded by RevenueCat to the API) name the payer.
 /// The API makes their family Pro and stays the only judge of it.
+///
+/// Before sign-in RevenueCat runs on an anonymous id, so onboarding can be in
+/// an experiment; signing in links that id to the parent (`logIn`), and the
+/// experiment follows them. Nothing is ever bought anonymously.
 class RevenueCatProStore implements ProStore {
   RevenueCatProStore(this._apiKey);
 
   final String _apiKey;
   String? _userId;
+
+  @override
+  Future<void> start() async {
+    if (await Purchases.isConfigured) return;
+    if (_apiKey.isEmpty) throw StateError('REVENUECAT_IOS_KEY is not set');
+    await Purchases.configure(
+      PurchasesConfiguration(_apiKey)
+        ..storeKitVersion = StoreKitVersion.storeKit2,
+    );
+  }
 
   @override
   Future<void> useAccount(String userId) async {
@@ -99,9 +134,19 @@ class RevenueCatProStore implements ProStore {
   }
 
   @override
-  Future<List<ProOffer>> offers() async {
-    final offering = (await Purchases.getOfferings()).current;
-    if (offering == null) return const [];
+  Future<ProOffering> offering(ProPlacement placement) async {
+    final offering =
+        await Purchases.getCurrentOfferingForPlacement(placement.id) ??
+        (await Purchases.getOfferings()).current;
+    if (offering == null) return const ProOffering();
+    return ProOffering(
+      offers: await _offers(offering),
+      config: PaywallConfig.fromMetadata(offering.metadata),
+      handle: offering,
+    );
+  }
+
+  Future<List<ProOffer>> _offers(Offering offering) async {
     final packages = [
       if (offering.annual case final annual?) (ProPeriod.year, annual),
       if (offering.monthly case final monthly?) (ProPeriod.month, monthly),

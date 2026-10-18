@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/features/subscription/family_plan.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/pro_store.dart';
 
 /// One-shot messages for the paywall; [ProState.noticeSeq] makes a repeat
@@ -23,6 +24,9 @@ class ProState {
   const ProState({
     this.plan,
     this.offers = const [],
+    this.placement,
+    this.config = PaywallConfig.defaults,
+    this.offering,
     this.loadingOffers = false,
     this.offersFailed = false,
     this.busy = false,
@@ -33,6 +37,13 @@ class ProState {
   /// Null until the server answered.
   final FamilyPlan? plan;
   final List<ProOffer> offers;
+
+  /// The placement [offers] and [config] were loaded for; null before.
+  final ProPlacement? placement;
+  final PaywallConfig config;
+
+  /// The store's offering behind [offers], for a RevenueCat-built paywall.
+  final Object? offering;
   final bool loadingOffers;
   final bool offersFailed;
 
@@ -61,13 +72,17 @@ class ProState {
 
   ProState copyWith({
     FamilyPlan? plan,
-    List<ProOffer>? offers,
+    ProOffering? offering,
+    ProPlacement? placement,
     bool? loadingOffers,
     bool? offersFailed,
     bool? busy,
   }) => ProState(
     plan: plan ?? this.plan,
-    offers: offers ?? this.offers,
+    offers: offering?.offers ?? offers,
+    placement: placement ?? this.placement,
+    config: offering?.config ?? config,
+    offering: offering != null ? offering.handle : this.offering,
     loadingOffers: loadingOffers ?? this.loadingOffers,
     offersFailed: offersFailed ?? this.offersFailed,
     busy: busy ?? this.busy,
@@ -78,6 +93,9 @@ class ProState {
   ProState withNotice(ProNotice notice, {FamilyPlan? plan}) => ProState(
     plan: plan ?? this.plan,
     offers: offers,
+    placement: placement,
+    config: config,
+    offering: offering,
     loadingOffers: loadingOffers,
     offersFailed: offersFailed,
     notice: notice,
@@ -124,6 +142,16 @@ class ProCubit extends Cubit<ProState> {
 
   bool get canSell => _store != null;
 
+  /// Called once at launch: starts the store before anyone signs in, so
+  /// RevenueCat can put this phone in an experiment from the first screen.
+  Future<void> boot() async {
+    try {
+      await _store?.start();
+    } catch (_) {
+      // Paywalls retry when they open.
+    }
+  }
+
   /// Called when a parent's home opens.
   Future<void> start() => refresh();
 
@@ -136,19 +164,35 @@ class ProCubit extends Cubit<ProState> {
     }
   }
 
-  Future<void> loadOffers() async {
+  /// The plans and paywall config for [placement]. Before sign-in they load
+  /// on the anonymous id, so onboarding reads its config; buying still needs
+  /// a signed-in parent.
+  Future<void> loadOffers({
+    ProPlacement placement = ProPlacement.settings,
+  }) async {
     final store = _store;
     if (store == null || state.loadingOffers) return;
-    emit(state.copyWith(loadingOffers: true, offersFailed: false));
+    emit(
+      state.copyWith(
+        placement: placement,
+        loadingOffers: true,
+        offersFailed: false,
+      ),
+    );
     try {
-      await _useAccount(store);
-      final offers = await store.offers();
+      final userId = currentUserId();
+      if (userId == null) {
+        await store.start();
+      } else {
+        await store.useAccount(userId);
+      }
+      final offering = await store.offering(placement);
       if (isClosed) return;
       emit(
         state.copyWith(
-          offers: offers,
+          offering: offering,
           loadingOffers: false,
-          offersFailed: offers.isEmpty,
+          offersFailed: offering.offers.isEmpty,
         ),
       );
     } catch (_) {
@@ -241,6 +285,12 @@ class ProCubit extends Cubit<ProState> {
       _ => PromoError.failed,
     };
   }
+
+  /// A RevenueCat-built paywall bought or restored on its own; wait for the
+  /// server like after our own purchase.
+  Future<void> purchasedOnPaywall() => _confirm(ProNotice.welcome);
+
+  Future<void> restoredOnPaywall() => _confirm(ProNotice.restored);
 
   Future<void> _useAccount(ProStore store) async {
     final userId = currentUserId();

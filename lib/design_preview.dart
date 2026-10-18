@@ -50,6 +50,7 @@ import 'package:safini/features/parent/presentation/screens/monitor/parent_today
 import 'package:safini/features/parent/presentation/screens/tasks/parent_tasks_view.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/free_limit.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/paywall_screen.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/features/subscription/pro_store.dart';
@@ -240,6 +241,14 @@ class _GalleryState extends State<_Gallery> {
       'Safini Pro · paywall',
       AppColors.bgParent,
       (context) => PaywallScreen(cubit: _PreviewPro.free),
+    ),
+    _Entry(
+      'Safini Pro · from the free limit',
+      AppColors.bgParent,
+      (context) => PaywallScreen(
+        cubit: _PreviewPro.free,
+        placement: ProPlacement.freeLimit,
+      ),
     ),
     _Entry(
       'Safini Pro · active',
@@ -715,26 +724,14 @@ class _Switcher extends StatelessWidget {
 /// The SAF-294 prices, without the App Store.
 class _PreviewStore implements ProStore {
   @override
+  Future<void> start() async {}
+
+  @override
   Future<void> useAccount(String userId) async {}
 
   @override
-  Future<List<ProOffer>> offers() async => const [
-    ProOffer(
-      productId: ProProducts.yearly,
-      period: ProPeriod.year,
-      price: r'$59.99',
-      rawPrice: 59.99,
-      currencyCode: 'USD',
-      trial: ProTrial(1, ProTrialUnit.week),
-    ),
-    ProOffer(
-      productId: ProProducts.monthly,
-      period: ProPeriod.month,
-      price: r'$9.99',
-      rawPrice: 9.99,
-      currencyCode: 'USD',
-    ),
-  ];
+  Future<ProOffering> offering(ProPlacement placement) async =>
+      const ProOffering(offers: _previewOffers);
 
   @override
   Future<PurchaseOutcome> buy(ProOffer offer) async => PurchaseOutcome.canceled;
@@ -742,6 +739,24 @@ class _PreviewStore implements ProStore {
   @override
   Future<bool> restore() async => false;
 }
+
+const _previewOffers = [
+  ProOffer(
+    productId: ProProducts.yearly,
+    period: ProPeriod.year,
+    price: r'$59.99',
+    rawPrice: 59.99,
+    currencyCode: 'USD',
+    trial: ProTrial(1, ProTrialUnit.week),
+  ),
+  ProOffer(
+    productId: ProProducts.monthly,
+    period: ProPeriod.month,
+    price: r'$9.99',
+    rawPrice: 9.99,
+    currencyCode: 'USD',
+  ),
+];
 
 class _PreviewPlans extends PlanApi {
   _PreviewPlans(this.plan) : super(Dio());

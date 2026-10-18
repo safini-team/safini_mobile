@@ -284,6 +284,7 @@
   "taskRejectedMessage": "Task rejected.",
   "reviewNoteHint": "Optional",
   "settings": "Settings",
+  "navBack": "Back",
   "editProfile": "Edit Profile",
   "logout": "Logout",
   "myFamily": "My Family",

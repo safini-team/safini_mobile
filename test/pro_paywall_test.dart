@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/theme/app_theme.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/features/subscription/family_plan.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/paywall_screen.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/features/subscription/pro_store.dart';
@@ -89,7 +90,10 @@ class _FakeStore implements ProStore {
   final _FakeApi api;
   final accounts = <String>[];
   final bought = <String>[];
+  final placements = <ProPlacement>[];
+  int anonymousStarts = 0;
   List<ProOffer> catalog = const [_monthly, _yearly];
+  Map<String, Object?> metadata = const {};
   PurchaseOutcome outcome = PurchaseOutcome.purchased;
   Object? failWith;
 
@@ -98,10 +102,19 @@ class _FakeStore implements ProStore {
   bool ownsPro = false;
 
   @override
+  Future<void> start() async => anonymousStarts++;
+
+  @override
   Future<void> useAccount(String userId) async => accounts.add(userId);
 
   @override
-  Future<List<ProOffer>> offers() async => catalog;
+  Future<ProOffering> offering(ProPlacement placement) async {
+    placements.add(placement);
+    return ProOffering(
+      offers: catalog,
+      config: PaywallConfig.fromMetadata(metadata),
+    );
+  }
 
   @override
   Future<PurchaseOutcome> buy(ProOffer offer) async {
@@ -119,6 +132,13 @@ class _FakeStore implements ProStore {
     if (ownsPro) api.notifiedAfter = notificationLag;
     return ownsPro;
   }
+}
+
+class _BrokenStore extends _FakeStore {
+  _BrokenStore() : super(_FakeApi());
+
+  @override
+  Future<void> start() async => throw StateError('no network');
 }
 
 DioException _status(int code, {String? detail}) => DioException(
@@ -269,14 +289,20 @@ void main() {
       expect(store.accounts.last, parent);
     });
 
-    test('nobody signed in sees no plans and buys nothing', () async {
-      final (cubit, _, store) = await _started(signedIn: () => null);
+    test(
+      'before sign-in plans load anonymously but nothing is bought',
+      () async {
+        final (cubit, _, store) = await _started(signedIn: () => null);
 
-      await cubit.buy(ProPeriod.year);
+        await cubit.buy(ProPeriod.year);
 
-      expect(cubit.state.offersFailed, isTrue);
-      expect(store.bought, isEmpty);
-    });
+        expect(store.anonymousStarts, 1);
+        expect(store.accounts, isEmpty);
+        expect(cubit.state.offers, hasLength(2));
+        expect(store.bought, isEmpty);
+        expect(cubit.state.notice, ProNotice.failed);
+      },
+    );
 
     test('a store error is reported', () async {
       final (cubit, _, store) = await _started();
@@ -286,6 +312,69 @@ void main() {
 
       expect(cubit.state.busy, isFalse);
       expect(cubit.state.notice, ProNotice.failed);
+    });
+  });
+
+  group('placements (SAF-297)', () {
+    test('each paywall asks RevenueCat for its own placement', () async {
+      final (cubit, _, store) = await _started();
+
+      await cubit.loadOffers(placement: ProPlacement.freeLimit);
+
+      expect(store.placements, [ProPlacement.settings, ProPlacement.freeLimit]);
+      expect(cubit.state.placement, ProPlacement.freeLimit);
+    });
+
+    test('the offering metadata configures the paywall', () async {
+      final api = _FakeApi();
+      final store = _FakeStore(api)
+        ..metadata = const {
+          'layout': 'short',
+          'paywall': 'rc',
+          'close_delay_s': 5,
+          'default_period': 'month',
+        };
+      final cubit = ProCubit(
+        api: api,
+        currentUserId: () => _parentId,
+        store: store,
+      );
+
+      await cubit.loadOffers(placement: ProPlacement.onboarding);
+
+      final config = cubit.state.config;
+      expect(config.layout, PaywallLayout.short);
+      expect(config.renderer, PaywallRenderer.revenueCat);
+      expect(config.closeDelay, const Duration(seconds: 5));
+      expect(config.defaultPeriod, ProPeriod.month);
+    });
+
+    test('missing, unknown or wrong values keep the defaults', () {
+      final config = PaywallConfig.fromMetadata(const {
+        'layout': 'giant',
+        'paywall': 42,
+        'close_delay_s': -1,
+        'default_period': 'week',
+      });
+
+      expect(config.layout, PaywallLayout.long);
+      expect(config.renderer, PaywallRenderer.native);
+      expect(config.closeDelay, const Duration(seconds: 3));
+      expect(config.defaultPeriod, ProPeriod.year);
+      expect(
+        PaywallConfig.fromMetadata(const {'close_delay_s': 600}).closeDelay,
+        PaywallConfig.maxCloseDelay,
+      );
+    });
+
+    test('a store that is down at launch does not crash the app', () async {
+      final cubit = ProCubit(
+        api: _FakeApi(),
+        currentUserId: () => null,
+        store: _BrokenStore(),
+      );
+
+      await cubit.boot();
     });
   });
 
@@ -366,6 +455,55 @@ void main() {
       expect(find.text('Start free trial'), findsOneWidget);
       expect(find.text('Subscribe'), findsNothing);
       expect(find.textContaining('Nothing is charged during'), findsOneWidget);
+    });
+
+    testWidgets('the back button names where the paywall opened from', (
+      tester,
+    ) async {
+      final (cubit, _, _) = await _started();
+
+      await tester.pumpWidget(
+        _host(PaywallScreen(cubit: cubit, placement: ProPlacement.freeLimit)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Back'), findsOneWidget);
+      expect(find.text('Settings'), findsNothing);
+      expect(cubit.state.placement, ProPlacement.freeLimit);
+    });
+
+    testWidgets('RevenueCat picks the plan selected first', (tester) async {
+      tester.view.physicalSize = const Size(1170, 3600);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final (cubit, _, store) = await _started(
+        catalog: const [
+          _monthly,
+          ProOffer(
+            productId: ProProducts.yearly,
+            period: ProPeriod.year,
+            price: r'$66.99',
+            rawPrice: 66.99,
+            currencyCode: 'USD',
+            trial: ProTrial(1, ProTrialUnit.week),
+          ),
+        ],
+      );
+      store.metadata = const {'default_period': 'month'};
+      await cubit.loadOffers(placement: ProPlacement.freeLimit);
+
+      await tester.pumpWidget(
+        _host(PaywallScreen(cubit: cubit, placement: ProPlacement.freeLimit)),
+      );
+      await tester.pumpAndSettle();
+
+      // The monthly plan has no trial, so the button says Subscribe.
+      expect(find.text('Subscribe'), findsOneWidget);
+      await tester.tap(find.text('Subscribe'));
+      await tester.pumpAndSettle();
+      expect(store.bought, [ProProducts.monthly]);
+      // Let the welcome toast go away.
+      await tester.pump(const Duration(seconds: 3));
     });
 
     testWidgets('a family on its trial sees when it ends', (tester) async {

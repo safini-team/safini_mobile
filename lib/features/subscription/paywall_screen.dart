@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:purchases_flutter/purchases_flutter.dart' show Offering;
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -15,8 +16,10 @@ import 'package:safini/core/utils/constants/app_constants.dart';
 import 'package:safini/core/utils/widgets/app_snack_bar.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/subscription/family_plan.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/features/subscription/pro_store.dart';
+import 'package:safini/features/subscription/revenuecat_paywall.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Apple's subscriptions page, where only the subscriber can cancel.
@@ -46,23 +49,35 @@ Future<void> openProOnWeb(BuildContext context, {bool manage = false}) async {
   }
 }
 
+/// Opens the paywall for [placement], so RevenueCat serves that spot's
+/// offering and the back button names where the parent came from.
+Future<void> openPaywall(BuildContext context, ProPlacement placement) =>
+    context.router.push(NamedRoute('paywall', args: placement));
+
 class PaywallScreen extends StatelessWidget {
-  const PaywallScreen({super.key, this.cubit});
+  const PaywallScreen({
+    super.key,
+    this.cubit,
+    this.placement = ProPlacement.settings,
+  });
 
   /// Injected by tests; the app uses the shared one.
   final ProCubit? cubit;
+  final ProPlacement placement;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
       value: cubit ?? getIt<ProCubit>(),
-      child: const _PaywallView(),
+      child: _PaywallView(placement: placement),
     );
   }
 }
 
 class _PaywallView extends StatefulWidget {
-  const _PaywallView();
+  const _PaywallView({required this.placement});
+
+  final ProPlacement placement;
 
   @override
   State<_PaywallView> createState() => _PaywallViewState();
@@ -70,7 +85,10 @@ class _PaywallView extends StatefulWidget {
 
 class _PaywallViewState extends State<_PaywallView>
     with WidgetsBindingObserver {
-  ProPeriod _period = ProPeriod.year;
+  /// The plan the parent tapped; until then the one RevenueCat preselects.
+  ProPeriod? _picked;
+
+  ProPeriod _period(ProState state) => _picked ?? state.config.defaultPeriod;
 
   @override
   void initState() {
@@ -78,8 +96,16 @@ class _PaywallViewState extends State<_PaywallView>
     WidgetsBinding.instance.addObserver(this);
     final pro = context.read<ProCubit>();
     pro.refresh();
-    if (pro.state.offers.isEmpty) pro.loadOffers();
+    if (pro.state.offers.isEmpty || pro.state.placement != widget.placement) {
+      pro.loadOffers(placement: widget.placement);
+    }
   }
+
+  String _backLabel(S s) => switch (widget.placement) {
+    ProPlacement.settings => s.settings,
+    ProPlacement.finiPaused => 'Fini',
+    ProPlacement.onboarding || ProPlacement.freeLimit => s.navBack,
+  };
 
   @override
   void dispose() {
@@ -118,91 +144,108 @@ class _PaywallViewState extends State<_PaywallView>
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
+    final pro = context.read<ProCubit>();
 
     return Scaffold(
       backgroundColor: AppColors.bgParent,
       body: BlocConsumer<ProCubit, ProState>(
         listenWhen: (previous, next) => previous.noticeSeq != next.noticeSeq,
         listener: _onNotice,
-        builder: (context, state) => Column(
-          children: [
-            DsNavBar(
-              title: s.proTitle,
-              backLabel: s.settings,
-              onBack: () => context.router.maybePop(),
-            ),
-            Expanded(
-              child: ListView(
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(
-                  AppSpacing.gutter,
-                  12,
-                  AppSpacing.gutter,
-                  32 + MediaQuery.viewPaddingOf(context).bottom,
-                ),
-                children: state.isPro
-                    ? [_ActivePlan(plan: state.plan!)]
-                    : [
-                        Text(s.proHeadline, style: AppText.title1),
-                        const SizedBox(height: 8),
-                        Text(s.proLede, style: AppText.bodyRegular),
-                        const SizedBox(height: 20),
-                        const _Features(),
-                        const SizedBox(height: 22),
-                        if (context.read<ProCubit>().canSell) ...[
-                          _Plans(
-                            state: state,
-                            selected: _period,
-                            onSelect: (period) =>
-                                setState(() => _period = period),
-                          ),
-                          const SizedBox(height: 18),
-                          DsPrimaryButton(
-                            label: state.offer(_period)?.trial != null
-                                ? s.proStartTrial
-                                : s.proSubscribe,
-                            busy: state.busy,
-                            enabled:
-                                state.offer(_period) != null && !state.busy,
-                            onTap: () => context.read<ProCubit>().buy(_period),
-                          ),
-                          const SizedBox(height: 14),
-                          if (state.offer(_period)?.trial != null) ...[
+        builder: (context, state) {
+          final rcOffering = state.offering;
+          if (state.config.renderer == PaywallRenderer.revenueCat &&
+              rcOffering is Offering &&
+              pro.canSell &&
+              pro.currentUserId() != null &&
+              !state.isPro) {
+            return RevenueCatPaywall(
+              offering: rcOffering,
+              onPurchased: pro.purchasedOnPaywall,
+              onRestored: pro.restoredOnPaywall,
+              onClose: () => context.router.maybePop(),
+            );
+          }
+          final period = _period(state);
+          return Column(
+            children: [
+              DsNavBar(
+                title: s.proTitle,
+                backLabel: _backLabel(s),
+                onBack: () => context.router.maybePop(),
+              ),
+              Expanded(
+                child: ListView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.fromLTRB(
+                    AppSpacing.gutter,
+                    12,
+                    AppSpacing.gutter,
+                    32 + MediaQuery.viewPaddingOf(context).bottom,
+                  ),
+                  children: state.isPro
+                      ? [_ActivePlan(plan: state.plan!)]
+                      : [
+                          Text(s.proHeadline, style: AppText.title1),
+                          const SizedBox(height: 8),
+                          Text(s.proLede, style: AppText.bodyRegular),
+                          const SizedBox(height: 20),
+                          const _Features(),
+                          const SizedBox(height: 22),
+                          if (context.read<ProCubit>().canSell) ...[
+                            _Plans(
+                              state: state,
+                              selected: period,
+                              onSelect: (period) =>
+                                  setState(() => _picked = period),
+                            ),
+                            const SizedBox(height: 18),
+                            DsPrimaryButton(
+                              label: state.offer(period)?.trial != null
+                                  ? s.proStartTrial
+                                  : s.proSubscribe,
+                              busy: state.busy,
+                              enabled:
+                                  state.offer(period) != null && !state.busy,
+                              onTap: () => context.read<ProCubit>().buy(period),
+                            ),
+                            const SizedBox(height: 14),
+                            if (state.offer(period)?.trial != null) ...[
+                              Text(
+                                s.proLegalTrial,
+                                style: AppText.footnote,
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 6),
+                            ],
                             Text(
-                              s.proLegalTrial,
+                              s.proLegal,
                               style: AppText.footnote,
                               textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 10),
+                            _LegalLinks(
+                              onRestore: state.busy
+                                  ? null
+                                  : () => context.read<ProCubit>().restore(),
+                            ),
+                          ] else ...[
+                            Text(s.proWebLede, style: AppText.bodyRegular),
+                            const SizedBox(height: 14),
+                            DsPrimaryButton(
+                              label: s.proBuyOnWeb,
+                              busy: state.busy,
+                              enabled: !state.busy,
+                              onTap: () => openProOnWeb(context),
+                            ),
                           ],
-                          Text(
-                            s.proLegal,
-                            style: AppText.footnote,
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 10),
-                          _LegalLinks(
-                            onRestore: state.busy
-                                ? null
-                                : () => context.read<ProCubit>().restore(),
-                          ),
-                        ] else ...[
-                          Text(s.proWebLede, style: AppText.bodyRegular),
-                          const SizedBox(height: 14),
-                          DsPrimaryButton(
-                            label: s.proBuyOnWeb,
-                            busy: state.busy,
-                            enabled: !state.busy,
-                            onTap: () => openProOnWeb(context),
-                          ),
+                          const SizedBox(height: 22),
+                          const _PromoCode(),
                         ],
-                        const SizedBox(height: 22),
-                        const _PromoCode(),
-                      ],
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -277,7 +320,9 @@ class _Plans extends StatelessWidget {
               Expanded(child: Text(s.proStoreUnavailable, style: AppText.body)),
               DsInlineButton.quiet(
                 label: s.tryAgain,
-                onTap: () => context.read<ProCubit>().loadOffers(),
+                onTap: () => context.read<ProCubit>().loadOffers(
+                  placement: state.placement ?? ProPlacement.settings,
+                ),
               ),
             ],
           ),

@@ -1666,6 +1666,11 @@ class S {
     return Intl.message('Settings', name: 'settings', desc: '', args: []);
   }
 
+  /// `Back`
+  String get navBack {
+    return Intl.message('Back', name: 'navBack', desc: '', args: []);
+  }
+
   /// `Edit Profile`
   String get editProfile {
     return Intl.message(
