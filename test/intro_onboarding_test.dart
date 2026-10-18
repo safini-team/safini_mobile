@@ -96,11 +96,15 @@ void main() {
     });
 
     test('the plan steps down from the guess to the picked budgets', () {
-      // Age 8: games 30 min + scrolling 15 min by default.
-      expect(_mark.targetMinutes, 45);
+      // Age 7 to 9: games 1 h + scrolling 1 h to start.
+      expect(_mark.targetMinutes, 120);
       expect(_mark.steps.first, 300);
-      expect(_mark.steps.last, 45);
-      expect(_mark.hoursFreedAWeek, 30);
+      expect(_mark.steps.last, 120);
+      expect(_mark.hoursFreedAWeek, 21);
+    });
+
+    test('the gentle default lands in six weeks, like the canvas', () {
+      expect(_mark.weeks, 6);
     });
 
     test('steps start on the next Monday, one a week', () {
@@ -115,7 +119,7 @@ void main() {
     test('right away is one step, from tomorrow', () {
       final now = _mark.copyWith(pace: FiniPace.now);
 
-      expect(now.steps, [300, 45]);
+      expect(now.steps, [300, 120]);
       expect(now.stepDates(_today), [DateTime(2026, 10, 19)]);
     });
 
@@ -134,6 +138,7 @@ void main() {
       );
 
       expect(bedtimeOnly.targetMinutes, 180);
+      expect(bedtimeOnly.budgets, isEmpty);
     });
 
     test('goals go to the API at the chosen pace', () {
@@ -144,7 +149,7 @@ void main() {
 
       expect(bodies, hasLength(4));
       expect(games['pace'], 'gentle');
-      expect(games['minutes_per_day'], 30);
+      expect(games['minutes_per_day'], 60);
     });
 
     test('YouTube is shown but not set up while it is coming soon', () {

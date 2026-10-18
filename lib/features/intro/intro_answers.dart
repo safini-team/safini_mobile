@@ -21,15 +21,20 @@ enum IntroStep {
 /// The age chips. The child is created with the band's middle age, which is
 /// what Fini's suggested limits are keyed on.
 enum AgeBand {
-  young(5, '4-6'),
-  middle(8, '7-9'),
-  older(11, '10-12'),
-  teen(14, '13+');
+  young(5, '4-6', 30),
+  middle(8, '7-9', 60),
+  older(11, '10-12', 60),
+  teen(14, '13+', 90);
 
-  const AgeBand(this.age, this.label);
+  const AgeBand(this.age, this.label, this.budgetMinutes);
 
   final int age;
   final String label;
+
+  /// Where each budget (games, scrolling) starts on the goals screen: a
+  /// first target a family can live with, so the plan lands in about six
+  /// gentle weeks rather than Fini's long-run suggestion.
+  final int budgetMinutes;
 }
 
 /// "How long on screens on a school day", as minutes a day.
@@ -79,7 +84,11 @@ class IntroAnswers {
       for (final intent in picked)
         if (!specFor(intent).comingSoon) intent,
     ],
-    minutes: minutes,
+    minutes: {
+      for (final intent in picked)
+        if (tuneKindFor(intent) == TuneKind.minutes) intent: age.budgetMinutes,
+      ...minutes,
+    },
     windows: windows,
   );
 
@@ -89,14 +98,11 @@ class IntroAnswers {
       if (tuneKindFor(intent) == TuneKind.minutes) intent,
   ];
 
-  /// Where the fun apps end up, a day: the picked budgets together, or the
-  /// age's suggestion for games and scrolling when no budget was picked.
+  /// Where the fun apps end up, a day: the picked budgets together, or two
+  /// of the age's budgets when no budget was picked.
   int get targetMinutes {
     final goals = budgets;
-    if (goals.isEmpty) {
-      final defaults = AgeDefaults.forAge(age.age);
-      return defaults.gamesMinutes + defaults.scrollingMinutes;
-    }
+    if (goals.isEmpty) return age.budgetMinutes * 2;
     return goals.fold(0, (sum, intent) => sum + fini.minutesFor(intent));
   }
 
