@@ -2055,7 +2055,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obSkip": MessageLookupByLibrary.simpleMessage("O‘tkazib yuborish"),
     "obSoundsGood": MessageLookupByLibrary.simpleMessage("Zo‘r"),
     "obStartTrial": MessageLookupByLibrary.simpleMessage(
-      "14 kun bepul boshlash",
+      "7 kun bepul boshlash",
     ),
     "obSuggested": m145,
     "obTheirPhone": MessageLookupByLibrary.simpleMessage("Uning telefoni"),
@@ -2070,9 +2070,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obTrialSub": MessageLookupByLibrary.simpleMessage(
       "Karta kerak emas. Fini rejani olib boradi, siz faqat kuzatib turasiz.",
     ),
-    "obTrialTitle": MessageLookupByLibrary.simpleMessage(
-      "14 kunlik Fini bepul",
-    ),
+    "obTrialTitle": MessageLookupByLibrary.simpleMessage("7 kunlik Fini bepul"),
     "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
       "Barcha farzandlar uchun Fini’ning barcha imkoniyatlari",
     ),

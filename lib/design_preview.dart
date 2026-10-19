@@ -8,6 +8,9 @@
 // Not part of the shipped app - `main.dart` never imports it.
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:safini/features/fini/onboarding/fini_onboarding_page.dart';
+import 'package:safini/features/fini/onboarding/fini_onboarding_cubit.dart';
+import 'package:safini/features/fini/onboarding/fini_onboarding.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -237,6 +240,24 @@ class _GalleryState extends State<_Gallery> {
   bool _switcherOpen = false;
 
   static final List<_Entry> _entries = [
+    _Entry(
+      'Fini onboarding · trial (Android)',
+      AppColors.bgParent,
+      (context) => BlocProvider(
+        create: (_) => FiniOnboardingCubit(
+          repo: FiniDemoRepository(FiniDemoState.androidChildWithUsage),
+          createChild: ({required name, required age, gender}) async => 'c1',
+          resume: FiniOnboarding(
+            step: OnboardingStep.trial,
+            childId: 'c1',
+            name: Localizations.localeOf(context).languageCode == 'ru'
+                ? 'Аня'
+                : 'Mark',
+          ),
+        ),
+        child: FiniOnboardingFlow(onDone: () {}, onLeave: () {}),
+      ),
+    ),
     _Entry(
       'Safini Pro · paywall',
       AppColors.bgParent,

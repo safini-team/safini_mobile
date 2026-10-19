@@ -13,6 +13,7 @@ import 'package:safini/core/theme/app_shadows.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
+import 'package:safini/features/intro/intro_store.dart';
 import 'package:safini/features/onboarding/fini.dart';
 import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
     show formatHm;
@@ -29,7 +30,8 @@ enum _TrialStep { tryFree, remind, paywall }
 /// Safini Pro free", "we'll remind you" with the notification prompt, then
 /// the paywall for the `onboarding` placement. Without a free trial for this
 /// Apple ID the paywall comes straight away. Closing it, or buying, opens
-/// the parent's home.
+/// the parent's home. A hard paywall (SAF-302) has no close, and opens again
+/// on the next launch until the family has Pro.
 class TrialFlowPage extends StatefulWidget {
   const TrialFlowPage({super.key, this.plan, this.cubit, this.today});
 
@@ -47,7 +49,15 @@ class TrialFlowPage extends StatefulWidget {
 
 class _TrialFlowPageState extends State<TrialFlowPage> {
   late final ProCubit _pro = widget.cubit ?? getIt<ProCubit>();
-  _TrialStep _step = _TrialStep.tryFree;
+  late final IntroStore? _intro = getIt.isRegistered<IntroStore>()
+      ? getIt<IntroStore>()
+      : null;
+
+  /// Back for a hard paywall nobody bought: no need to explain the trial
+  /// again.
+  late _TrialStep _step = _intro?.paywallDue ?? false
+      ? _TrialStep.paywall
+      : _TrialStep.tryFree;
 
   @override
   void initState() {
@@ -57,6 +67,7 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
 
   void _home() {
     if (!mounted) return;
+    unawaited(_intro?.setPaywallDue(false));
     context.router.replaceAll([const NamedRoute('parentHome')]);
   }
 
@@ -89,6 +100,7 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
             canPop: false,
             onPopInvokedWithResult: (didPop, _) {
               if (didPop) return;
+              if (state.config.hard && step == _TrialStep.paywall) return;
               setState(
                 () => _step = switch (_step) {
                   _TrialStep.paywall => _TrialStep.remind,
@@ -128,13 +140,18 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
 
   Widget _paywall(ProState state) {
     final offering = state.offering;
+    final hard = state.config.hard;
+    if (hard && !(_intro?.paywallDue ?? true)) {
+      unawaited(_intro?.setPaywallDue(true));
+    }
+    final onClose = hard ? null : _home;
     if (state.config.renderer == PaywallRenderer.revenueCat &&
         offering is Offering) {
       return RevenueCatPaywall(
         offering: offering,
         onPurchased: _pro.purchasedOnPaywall,
         onRestored: _pro.restoredOnPaywall,
-        onClose: _home,
+        onClose: onClose,
         variables: {if (widget.plan != null) 'child_name': widget.plan!.name},
       );
     }
@@ -143,7 +160,7 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
       closeDelay: state.config.closeDelay,
       plan: widget.plan,
       today: widget.today,
-      onClose: _home,
+      onClose: onClose,
       footer: Padding(
         padding: const EdgeInsets.only(top: 10),
         child: ProLegalLinks(

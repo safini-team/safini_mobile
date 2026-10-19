@@ -23,14 +23,15 @@ class RevenueCatPaywall extends StatelessWidget {
   final Offering offering;
   final VoidCallback onPurchased;
   final VoidCallback onRestored;
-  final VoidCallback onClose;
+  /// Null on a hard paywall: RevenueCat shows no close button.
+  final VoidCallback? onClose;
   final Map<String, String> variables;
 
   @override
   Widget build(BuildContext context) {
     return PaywallView(
       offering: offering,
-      displayCloseButton: true,
+      displayCloseButton: onClose != null,
       customVariables: {
         for (final MapEntry(:key, :value) in variables.entries)
           key: CustomVariableValue.string(value),

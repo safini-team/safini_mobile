@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/theme/app_theme.dart';
@@ -368,12 +369,19 @@ void main() {
 
       expect(config.layout, PaywallLayout.long);
       expect(config.renderer, PaywallRenderer.native);
-      expect(config.closeDelay, const Duration(seconds: 3));
+      expect(config.closeDelay, const Duration(seconds: 5));
       expect(config.defaultPeriod, ProPeriod.year);
+      expect(config.hard, isFalse);
       expect(
         PaywallConfig.fromMetadata(const {'close_delay_s': 600}).closeDelay,
         PaywallConfig.maxCloseDelay,
       );
+    });
+
+    test('only a real true makes the paywall hard', () {
+      expect(PaywallConfig.fromMetadata(const {'hard': true}).hard, isTrue);
+      expect(PaywallConfig.fromMetadata(const {'hard': 'yes'}).hard, isFalse);
+      expect(PaywallConfig.defaults.hard, isFalse);
     });
 
     test('a store that is down at launch does not crash the app', () async {
@@ -511,6 +519,37 @@ void main() {
       expect(find.text('Free vs Safini Pro'), findsNothing);
       expect(find.text('Questions parents ask'), findsNothing);
       expect(find.text(r'$5.58 a month'), findsOneWidget);
+    });
+
+    testWidgets('a hard paywall never shows a close button', (tester) async {
+      tester.view.physicalSize = const Size(1170, 3600);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final (cubit, _, _) = await _started();
+      await cubit.loadOffers(placement: ProPlacement.onboarding);
+
+      Widget paywall({VoidCallback? onClose}) => _host(
+        BlocProvider.value(
+          value: cubit,
+          child: ProPaywallV3(
+            layout: PaywallLayout.long,
+            closeDelay: const Duration(seconds: 5),
+            onClose: onClose,
+          ),
+        ),
+      );
+
+      final close = find.byWidgetPredicate(
+        (w) => w is Semantics && w.properties.identifier == 'paywall.close',
+      );
+
+      await tester.pumpWidget(paywall(onClose: () {}));
+      await tester.pump(const Duration(seconds: 6));
+      expect(close, findsOneWidget);
+
+      await tester.pumpWidget(paywall());
+      await tester.pump(const Duration(seconds: 6));
+      expect(close, findsNothing);
     });
 
     testWidgets('RevenueCat picks the plan selected first', (tester) async {

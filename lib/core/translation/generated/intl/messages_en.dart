@@ -1967,7 +1967,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obScreensOff": MessageLookupByLibrary.simpleMessage("Screens off"),
     "obSkip": MessageLookupByLibrary.simpleMessage("Skip"),
     "obSoundsGood": MessageLookupByLibrary.simpleMessage("Sounds good"),
-    "obStartTrial": MessageLookupByLibrary.simpleMessage("Start 14 days free"),
+    "obStartTrial": MessageLookupByLibrary.simpleMessage("Start 7 days free"),
     "obSuggested": m145,
     "obTheirPhone": MessageLookupByLibrary.simpleMessage("Their phone"),
     "obTrialDay": m146,
@@ -1982,7 +1982,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "No card needed. Fini runs the plan, you just check in.",
     ),
     "obTrialTitle": MessageLookupByLibrary.simpleMessage(
-      "14 days of Fini for free",
+      "7 days of Fini for free",
     ),
     "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
       "Every Fini feature, for every child",
