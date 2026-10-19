@@ -115,6 +115,14 @@ finish with exactly two goals. `E2E_OPEN_WEB=true` on Android also presses the
 real web button. Inspect the browser checkout, then return to Safini within
 three minutes; the test verifies that returning without payment retains Free.
 Opening a page alone is not evidence of a successful Paddle transaction.
+The driver writes `results.json` and rejects a run unless the assertions and
+account deletion both finished, even if the framework reports an early success.
+
+Paddle's live Checkout configuration must have the approved default payment link
+`https://safini.fun/account/`. Without it, the SDK opens a generic error screen
+and the browser console reports `transaction_default_checkout_url_not_set`.
+Verify the actual monthly and yearly forms, including the regional prices,
+without submitting a live payment.
 
 For an iPhone where Xcode's debug launch cannot attach, build the same test with
 `flutter build ios --profile --target=integration_test/onboarding_test.dart`,

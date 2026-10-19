@@ -61,17 +61,19 @@ void main() {
     var passed = false;
     var cleaned = false;
     Future<void> report({bool finished = false}) async {
+      final result = {
+        'platform': Platform.operatingSystem,
+        'passed': passed,
+        'finished': finished,
+        'account_deleted': cleaned,
+        'checks': checks.toList(),
+      };
+      (binding.reportData ??= {})['onboarding'] = result;
       if (output == null) return;
       await output.create(recursive: true);
-      await File('${output.path}/results.json').writeAsString(
-        jsonEncode({
-          'platform': Platform.operatingSystem,
-          'passed': passed,
-          'finished': finished,
-          'account_deleted': cleaned,
-          'checks': checks,
-        }),
-      );
+      await File(
+        '${output.path}/results.json',
+      ).writeAsString(jsonEncode(result));
     }
 
     Future<void> checkpoint(String name) async {
