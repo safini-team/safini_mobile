@@ -266,6 +266,23 @@ void main() {
       expect(store.pending, isNull);
     });
 
+    test('on iPhone no Fini trial starts: the App Store trial is the one '
+        '(SAF-309)', () async {
+      final store = await _store();
+      await store.save(_mark);
+      final port = _FakePort();
+      final setup = IntroSetup(
+        port: port,
+        store: store,
+        startsFiniTrial: false,
+      );
+
+      await setup.run(_mark);
+
+      expect(port.created, hasLength(4));
+      expect(port.trials, 0);
+    });
+
     test('a retry after a dropped connection doubles nothing', () async {
       final store = await _store();
       await store.save(_mark);

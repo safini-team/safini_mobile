@@ -7,6 +7,7 @@ import 'package:safini/core/theme/app_theme.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
+import 'package:safini/features/intro/trial_flow_page.dart';
 import 'package:safini/features/subscription/paywall_screen.dart';
 import 'package:safini/features/subscription/paywall_v3.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
@@ -222,6 +223,26 @@ void main() {
       final (cubit, _, _) = await _started();
 
       expect(cubit.state.yearlySavingPercent, 20);
+    });
+  });
+
+  group('onboarding paywall (SAF-309)', () {
+    test('lets a parent in once paid, even before the server knows', () async {
+      final (cubit, api, store) = await _started();
+      store.notificationLag = 99;
+      await cubit.buy(ProPeriod.year);
+
+      expect(cubit.state.notice, ProNotice.activating);
+      expect(paidFor(cubit.state), isTrue);
+    });
+
+    test('keeps a parent whose purchase failed on the paywall', () async {
+      final (cubit, _, store) = await _started();
+      store.failWith = Exception('declined');
+      await cubit.buy(ProPeriod.year);
+
+      expect(cubit.state.notice, ProNotice.failed);
+      expect(paidFor(cubit.state), isFalse);
     });
   });
 

@@ -71,6 +71,14 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
     context.router.replaceAll([const NamedRoute('parentHome')]);
   }
 
+  /// Pro on the server, or bought and still on its way there: either way
+  /// the parent paid, so even a hard paywall lets them in; the home screen
+  /// reads the plan again. Everything else is said and the paywall stays.
+  void _onProChange(BuildContext context, ProState state) {
+    if (state.notice != ProNotice.none) showProNotice(context, state.notice);
+    if (paidFor(state)) _home();
+  }
+
   Future<void> _askForNotifications() async {
     if (getIt.isRegistered<PushService>()) {
       final locale = Localizations.localeOf(context).languageCode;
@@ -88,8 +96,10 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
     return BlocProvider.value(
       value: _pro,
       child: BlocConsumer<ProCubit, ProState>(
-        listenWhen: (previous, next) => !previous.isPro && next.isPro,
-        listener: (context, _) => _home(),
+        listenWhen: (previous, next) =>
+            (!previous.isPro && next.isPro) ||
+            previous.noticeSeq != next.noticeSeq,
+        listener: _onProChange,
         builder: (context, state) {
           final trial = state.offer(ProPeriod.year)?.trial;
           // No free trial for this Apple ID: nothing to explain first.
@@ -170,6 +180,12 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
     );
   }
 }
+
+/// The onboarding paywall lets a parent in once Pro is on, or once they
+/// paid and the server has not caught up yet.
+@visibleForTesting
+bool paidFor(ProState state) =>
+    state.isPro || state.notice == ProNotice.activating;
 
 /// 12 · "We want you to try Safini Pro for free", over a phone showing the
 /// plan running.

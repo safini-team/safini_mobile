@@ -230,6 +230,7 @@ class _ProRow extends StatelessWidget {
         final String? subtitle = switch (plan) {
           null => null,
           FamilyPlan(isPro: false) => s.proSettingsFree,
+          FamilyPlan(isTrial: true) when date != null => s.proTrialUntil(date),
           FamilyPlan(willRenew: true) when date != null => s.proRenewsOn(date),
           _ when date != null => s.proActiveUntil(date),
           _ => null,

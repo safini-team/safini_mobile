@@ -49,6 +49,7 @@ class _IntroSetupPageState extends State<IntroSetupPage> {
     final plan = PaywallPlan.fromAnswers(answers, DateTime.now());
     final setup = IntroSetup(
       store: store,
+      startsFiniTrial: !sells,
       port: _AppPort(
         family: family,
         fini: getIt<FiniRepository>(),
