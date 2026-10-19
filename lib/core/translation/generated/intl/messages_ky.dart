@@ -1636,7 +1636,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Экран убактысына уруксат берүү",
     ),
     "iosScreenTimeChoose": MessageLookupByLibrary.simpleMessage(
-      "Ар бир эреже үчүн Apple терезесинен тиешелүү колдонмону тандаңыз. Категорияны эмес, так бир колдонмону тандаңыз. Тандоону баштапкы абалга келтирүү үчүн ата-энең Жөндөөлөрдөн Safini уруксатын жокко чыгарышы керек.",
+      "Ар бир эреже үчүн Apple терезесинен тиешелүү колдонмону тандаңыз. Категорияны эмес, так бир колдонмону тандаңыз. Сакталган тандоону өзгөртүү үчүн Жөндөөлөрдөн Safini\'нин Экран убактысына уруксатын жокко чыгарып, кайра уруксат бериңиз.",
     ),
     "iosScreenTimeDone": MessageLookupByLibrary.simpleMessage("Даяр"),
     "iosScreenTimeErrorCanceled": MessageLookupByLibrary.simpleMessage(
@@ -1646,7 +1646,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Экран убактысына уруксат алуу мүмкүн болгон жок. Кайра аракет кылыңыз.",
     ),
     "iosScreenTimeErrorInvalidAccount": MessageLookupByLibrary.simpleMessage(
-      "Бул Apple Account Экран убактысына уруксат бере албайт. Баланын өз Apple Account\'у менен кириңиз же аны Apple Family Sharing\'ге кошууну ата-энеден сураңыз.",
+      "Бул Apple Account Экран убактысына уруксат бере албайт. Бул түзмөктөгү Apple Account жана Экран убактысы жөндөөлөрүн текшерип, кайра аракет кылыңыз.",
     ),
     "iosScreenTimeErrorNetwork": MessageLookupByLibrary.simpleMessage(
       "Экран убактысына уруксатты ырастоо үчүн Apple менен байланышуу мүмкүн болгон жок. Байланышты текшерип, кайталаңыз.",
@@ -1658,7 +1658,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Бул түзмөктө Экран убактысы жеткиликсиз. Аны Жөндөөлөрдөн күйгүзүп, кайра аракет кылыңыз.",
     ),
     "iosScreenTimeFamily": MessageLookupByLibrary.simpleMessage(
-      "Бул iPhone же iPad\'та жардам берүүсүн ата-энеңден сура. Ата-эненин Apple Family Sharing тобундагы баланын Apple Account\'у менен кир. Ата-энең Экран убактысына уруксатты жактырышы керек.",
+      "Бул iPhone же iPad\'та Экран убактысына уруксат бериңиз жана Apple сурамын ырастаңыз. Apple Family Sharing тобу талап кылынбайт. Түзмөктүн колдонуучусу уруксатты жокко чыгарып же Safini\'ни өчүрө алат.",
     ),
     "iosScreenTimeLinked": MessageLookupByLibrary.simpleMessage(
       "Ушул түзмөктө байланышты",

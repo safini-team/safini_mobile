@@ -5187,10 +5187,10 @@ class S {
     );
   }
 
-  /// `Ask your parent to help on this iPhone or iPad. Sign in with the child’s Apple Account in the parent’s Apple Family Sharing group. Your parent must approve Screen Time access.`
+  /// `Allow Screen Time on this iPhone or iPad and confirm Apple’s authorization prompt. Apple Family Sharing is not required. The device user can revoke access or remove Safini.`
   String get iosScreenTimeFamily {
     return Intl.message(
-      'Ask your parent to help on this iPhone or iPad. Sign in with the child’s Apple Account in the parent’s Apple Family Sharing group. Your parent must approve Screen Time access.',
+      'Allow Screen Time on this iPhone or iPad and confirm Apple’s authorization prompt. Apple Family Sharing is not required. The device user can revoke access or remove Safini.',
       name: 'iosScreenTimeFamily',
       desc: '',
       args: [],
@@ -5217,10 +5217,10 @@ class S {
     );
   }
 
-  /// `For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. Saved links can only be reset after your parent revokes Safini access in Settings.`
+  /// `For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. To change a saved link, revoke Safini’s Screen Time access in Settings, then authorize again.`
   String get iosScreenTimeChoose {
     return Intl.message(
-      'For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. Saved links can only be reset after your parent revokes Safini access in Settings.',
+      'For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. To change a saved link, revoke Safini’s Screen Time access in Settings, then authorize again.',
       name: 'iosScreenTimeChoose',
       desc: '',
       args: [],
@@ -5382,10 +5382,10 @@ class S {
     );
   }
 
-  /// `This Apple Account cannot grant Screen Time access. Sign in with the child’s own Apple Account, or ask a parent to add it to Apple Family Sharing.`
+  /// `This Apple Account cannot grant Screen Time access. Check the Apple Account and Screen Time settings on this device, then try again.`
   String get iosScreenTimeErrorInvalidAccount {
     return Intl.message(
-      'This Apple Account cannot grant Screen Time access. Sign in with the child’s own Apple Account, or ask a parent to add it to Apple Family Sharing.',
+      'This Apple Account cannot grant Screen Time access. Check the Apple Account and Screen Time settings on this device, then try again.',
       name: 'iosScreenTimeErrorInvalidAccount',
       desc: '',
       args: [],

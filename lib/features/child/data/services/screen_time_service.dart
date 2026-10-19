@@ -34,7 +34,8 @@ enum ScreenTimeAuthStatus {
 
 /// Which Family Sharing role authorizes Screen Time.
 enum ScreenTimeMember {
-  /// Self-control on this device — no Family Sharing required. Best for dev.
+  /// Device-user approval without Apple Family Sharing. Safini uses this mode;
+  /// the device user can revoke access or remove the app.
   individual,
 
   /// A child device enrolled in Family Sharing (parent approves).

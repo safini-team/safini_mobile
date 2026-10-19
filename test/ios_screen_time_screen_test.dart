@@ -95,7 +95,7 @@ void main() {
       },
     );
   }
-  for (final locale in ['en', 'ru', 'uz']) {
+  for (final locale in ['en', 'ru', 'uz', 'ky', 'kk']) {
     testWidgets(
       'Screen Time setup fits a small screen with large $locale text',
       (tester) async {

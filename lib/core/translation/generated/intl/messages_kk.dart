@@ -1630,7 +1630,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Экран уақытына рұқсат беру",
     ),
     "iosScreenTimeChoose": MessageLookupByLibrary.simpleMessage(
-      "Әр ереже үшін Apple терезесінен сәйкес қолданбаны таңдаңыз. Санатты емес, нақты бір қолданбаны таңдаңыз. Таңдауды қалпына келтіру үшін ата-анаң Баптаулардан Safini рұқсатын қайтарып алуы керек.",
+      "Әр ереже үшін Apple терезесінен сәйкес қолданбаны таңдаңыз. Санатты емес, нақты бір қолданбаны таңдаңыз. Сақталған таңдауды өзгерту үшін Баптауларда Safini-дің Экран уақытына рұқсатын қайтарып алып, қайта рұқсат беріңіз.",
     ),
     "iosScreenTimeDone": MessageLookupByLibrary.simpleMessage("Дайын"),
     "iosScreenTimeErrorCanceled": MessageLookupByLibrary.simpleMessage(
@@ -1640,7 +1640,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Экран уақытына рұқсат алу мүмкін болмады. Қайталап көріңіз.",
     ),
     "iosScreenTimeErrorInvalidAccount": MessageLookupByLibrary.simpleMessage(
-      "Бұл Apple Account Экран уақытына рұқсат бере алмайды. Баланың өз Apple Account-ымен кіріңіз немесе оны Apple Family Sharing-ке қосуды ата-анадан сұраңыз.",
+      "Бұл Apple Account Экран уақытына рұқсат бере алмайды. Осы құрылғыдағы Apple Account пен Экран уақыты баптауларын тексеріп, қайталап көріңіз.",
     ),
     "iosScreenTimeErrorNetwork": MessageLookupByLibrary.simpleMessage(
       "Экран уақытына рұқсатты растау үшін Apple-мен байланысу мүмкін болмады. Байланысты тексеріп, қайталаңыз.",
@@ -1652,7 +1652,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Осы құрылғыда Экран уақыты қолжетімсіз. Оны Баптаулардан қосып, қайталап көріңіз.",
     ),
     "iosScreenTimeFamily": MessageLookupByLibrary.simpleMessage(
-      "Осы iPhone немесе iPad-та көмектесуін ата-анаңнан сұра. Ата-ананың Apple Family Sharing тобындағы баланың Apple Account-ымен кір. Ата-анаң Экран уақытына рұқсатты мақұлдауы керек.",
+      "Осы iPhone немесе iPad-та Экран уақытына рұқсат беріп, Apple сұрауын растаңыз. Apple Family Sharing тобы қажет емес. Құрылғы пайдаланушысы рұқсатты қайтарып ала немесе Safini-ді жоя алады.",
     ),
     "iosScreenTimeLinked": MessageLookupByLibrary.simpleMessage(
       "Осы құрылғыда байланысты",

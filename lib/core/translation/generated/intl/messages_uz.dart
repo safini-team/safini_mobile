@@ -1642,7 +1642,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ekran vaqtiga ruxsat berish",
     ),
     "iosScreenTimeChoose": MessageLookupByLibrary.simpleMessage(
-      "Har bir qoida uchun Apple oynasida mos ilovani tanlang. Toifa emas, faqat bitta ilova tanlang. Tanlovni tiklash uchun ota-ona Sozlamalarda Safini ruxsatini bekor qilishi kerak.",
+      "Har bir qoida uchun Apple oynasida mos ilovani tanlang. Toifa emas, faqat bitta ilova tanlang. Saqlangan tanlovni o‘zgartirish uchun Sozlamalarda Safini’ning Ekran vaqti ruxsatini bekor qiling va qayta ruxsat bering.",
     ),
     "iosScreenTimeDone": MessageLookupByLibrary.simpleMessage("Tayyor"),
     "iosScreenTimeErrorCanceled": MessageLookupByLibrary.simpleMessage(
@@ -1652,7 +1652,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ekran vaqtiga ruxsat olinmadi. Qayta urinib ko‘ring.",
     ),
     "iosScreenTimeErrorInvalidAccount": MessageLookupByLibrary.simpleMessage(
-      "Bu Apple Account Ekran vaqtiga ruxsat bera olmaydi. Bolaning o‘z Apple Account’i bilan kiring yoki ota-onadan uni Apple oilaviy guruhiga qo‘shishni so‘rang.",
+      "Bu Apple Account Ekran vaqtiga ruxsat bera olmaydi. Shu qurilmadagi Apple Account va Ekran vaqti sozlamalarini tekshirib, qayta urinib ko‘ring.",
     ),
     "iosScreenTimeErrorNetwork": MessageLookupByLibrary.simpleMessage(
       "Ruxsatni tasdiqlash uchun Apple bilan bog‘lanib bo‘lmadi. Aloqani tekshirib, qayta urinib ko‘ring.",
@@ -1664,7 +1664,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bu qurilmada Ekran vaqti mavjud emas. Sozlamalarda Ekran vaqtini yoqing va qayta urinib ko‘ring.",
     ),
     "iosScreenTimeFamily": MessageLookupByLibrary.simpleMessage(
-      "Ota-onangizdan shu iPhone yoki iPad’da yordam so‘rang. Ota-onangizning Apple oilaviy guruhidagi bola Apple Account’i bilan kiring. Ekran vaqtiga ruxsatni ota-ona tasdiqlashi kerak.",
+      "Shu iPhone yoki iPad’da Ekran vaqtiga ruxsat bering va Apple so‘rovini tasdiqlang. Apple oilaviy guruhi shart emas. Qurilma foydalanuvchisi ruxsatni bekor qilishi yoki Safini’ni o‘chirishi mumkin.",
     ),
     "iosScreenTimeLinked": MessageLookupByLibrary.simpleMessage(
       "Shu qurilmaga bog‘langan",

@@ -13,9 +13,9 @@ class Native extends ScreenTimeService {
   ScreenTimeMember? member;
   final List<ScreenTimeMember> authorizeCalls = [];
 
-  /// When set, `.child` authorization throws a `ScreenTimeException` with this
-  /// code, the way Apple rejects a device that is not in a Family Sharing group.
-  String? childAuthFailure;
+  /// When set, authorization throws a `ScreenTimeException` with this
+  /// code when the device user cannot complete standalone authorization.
+  String? authFailure;
   Map<String, dynamic> status = {
     'authorization': 'approved',
     'child_id': 'child',
@@ -51,8 +51,8 @@ class Native extends ScreenTimeService {
   }) async {
     this.member = member;
     authorizeCalls.add(member);
-    if (member == ScreenTimeMember.child && childAuthFailure != null) {
-      throw ScreenTimeException(childAuthFailure!, 'rejected');
+    if (authFailure != null) {
+      throw ScreenTimeException(authFailure!, 'rejected');
     }
     return ScreenTimeAuthStatus.approved;
   }
@@ -227,30 +227,30 @@ void main() {
     },
   );
   test(
-    'authorization explicitly requires Apple child/parent approval',
+    'authorization explicitly uses standalone device-user approval',
     () async {
       await cubit.start('child');
       await cubit.authorize();
-      expect(native.member, ScreenTimeMember.child);
+      expect(native.member, ScreenTimeMember.individual);
     },
   );
   test(
-    'a device outside Family Sharing requires a child Apple Account',
+    'a standalone authorization rejection is surfaced without changing roles',
     () async {
-      native.childAuthFailure = 'invalid_account';
+      native.authFailure = 'invalid_account';
       await cubit.start('child');
       await cubit.authorize();
-      expect(native.authorizeCalls, [ScreenTimeMember.child]);
+      expect(native.authorizeCalls, [ScreenTimeMember.individual]);
       expect(cubit.state.errorCode, 'invalid_account');
     },
   );
   test(
     'a non-account authorization failure is surfaced, not retried',
     () async {
-      native.childAuthFailure = 'restricted';
+      native.authFailure = 'restricted';
       await cubit.start('child');
       await cubit.authorize();
-      expect(native.authorizeCalls, [ScreenTimeMember.child]);
+      expect(native.authorizeCalls, [ScreenTimeMember.individual]);
       expect(cubit.state.errorCode, 'restricted');
     },
   );

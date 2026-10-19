@@ -16,9 +16,10 @@ for verification required before lifting the release gate.
 - Native setup: one app token is linked locally to each app rule. Apple does
   not tell Safini the selected app's identity; the supervising parent must choose
   the matching app. Categories, websites and overlapping selections are rejected.
-- Authorization requests the Apple child account; an account outside the
-  parent's Family Sharing group shows a setup error rather than self-approval.
-- Links cannot be edited while authorized. The parent first revokes Safini's
+- Authorization uses `.individual`: the device user approves Apple’s prompt.
+  Apple Family Sharing and a child Apple Account are not required. This is
+  revocable self-control: the user can remove Safini or revoke access.
+- Links cannot be edited while authorized. The device user first revokes Safini's
   access in Apple Settings, then authorizes and links again. Signing out preserves
   enforcement. An authorized device cannot silently switch child accounts.
 - `ScreenTimeMonitor` enforces daily per-app and aggregate limits through a named

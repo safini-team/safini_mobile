@@ -1571,7 +1571,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Allow Screen Time",
     ),
     "iosScreenTimeChoose": MessageLookupByLibrary.simpleMessage(
-      "For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. Saved links can only be reset after your parent revokes Safini access in Settings.",
+      "For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. To change a saved link, revoke Safini’s Screen Time access in Settings, then authorize again.",
     ),
     "iosScreenTimeDone": MessageLookupByLibrary.simpleMessage("Done"),
     "iosScreenTimeErrorCanceled": MessageLookupByLibrary.simpleMessage(
@@ -1581,7 +1581,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Screen Time access could not be granted. Try again.",
     ),
     "iosScreenTimeErrorInvalidAccount": MessageLookupByLibrary.simpleMessage(
-      "This Apple Account cannot grant Screen Time access. Sign in with the child’s own Apple Account, or ask a parent to add it to Apple Family Sharing.",
+      "This Apple Account cannot grant Screen Time access. Check the Apple Account and Screen Time settings on this device, then try again.",
     ),
     "iosScreenTimeErrorNetwork": MessageLookupByLibrary.simpleMessage(
       "Could not reach Apple to confirm Screen Time access. Check your connection and try again.",
@@ -1593,7 +1593,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Screen Time is unavailable on this device. Turn Screen Time on in Settings, then try again.",
     ),
     "iosScreenTimeFamily": MessageLookupByLibrary.simpleMessage(
-      "Ask your parent to help on this iPhone or iPad. Sign in with the child’s Apple Account in the parent’s Apple Family Sharing group. Your parent must approve Screen Time access.",
+      "Allow Screen Time on this iPhone or iPad and confirm Apple’s authorization prompt. Apple Family Sharing is not required. The device user can revoke access or remove Safini.",
     ),
     "iosScreenTimeLinked": MessageLookupByLibrary.simpleMessage(
       "Linked on this device",

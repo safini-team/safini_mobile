@@ -22,14 +22,15 @@ Deploy the companion API migration and routes before distributing this build.
 ## Real-device verification (required before submission)
 
 Simulator compilation checks wiring; it cannot validate Screen Time behavior.
-Use a real iPhone or iPad with a child Apple Account in the supervising parent's
-Apple Family Sharing group. A Safini family invite alone does not establish that
-Apple relationship. Provide the reviewer both Safini test accounts and explain
-this device prerequisite in App Review Information.
+Use a real iPhone or iPad signed into the device user’s Apple Account. Safini
+requests `.individual` authorization; no Apple Family Sharing group is required.
+The user can revoke access or remove Safini, so this mode does not provide
+Apple’s child-mode removal protection. Provide the reviewer the existing Safini
+test accounts and explain standalone authorization in App Review Information.
 
 1. Parent signs into Safini and adds at least one rule under Limits.
 2. Child signs in / claims their profile. Screen Time setup opens automatically.
-3. Tap Allow Screen Time; the Apple Family Sharing parent approves.
+3. Tap Allow Screen Time; the device user approves Apple’s authorization prompt.
 4. Tap the rule and select its matching installed app in Apple's picker.
    Select exactly one app, not the category. Completing all links opens child mode.
 5. Child opens Me → Screen Time → View activity report. Today and 7 days display
@@ -53,9 +54,10 @@ this device prerequisite in App Review Information.
 ## App Review Notes (adapt after real-device verification)
 
 Safini includes Apple Screen Time functionality. On the child's iPhone/iPad,
-complete the Screen Time setup after signing in: Allow Screen Time → parent
-approval → select the matching app for each parent-configured rule. The child
-Apple Account must be in the parent's Apple Family Sharing group.
+complete the Screen Time setup after signing in: Allow Screen Time → device-user
+approval → select the matching app for each Safini parent-configured rule. An
+Apple Family Sharing group is not required. The device user can revoke access
+or remove the app; Safini does not claim uninstall-resistant enforcement.
 
 Navigate to Me → Screen Time → View activity report to view today's or the last
 seven days' activity. Rules are configured in the parent's Limits tab and sync

@@ -1590,7 +1590,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Разрешить экранное время",
     ),
     "iosScreenTimeChoose": MessageLookupByLibrary.simpleMessage(
-      "Для каждого правила выберите соответствующее приложение в окне Apple. Выберите одно приложение, а не категорию. Чтобы сбросить выбор, родитель должен отозвать доступ Safini в Настройках.",
+      "Для каждого правила выберите соответствующее приложение в окне Apple. Выберите одно приложение, а не категорию. Чтобы изменить сохранённый выбор, отзовите доступ Safini к Экранному времени в Настройках и разрешите его снова.",
     ),
     "iosScreenTimeDone": MessageLookupByLibrary.simpleMessage("Готово"),
     "iosScreenTimeErrorCanceled": MessageLookupByLibrary.simpleMessage(
@@ -1600,7 +1600,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не удалось получить доступ к Экранному времени. Попробуйте ещё раз.",
     ),
     "iosScreenTimeErrorInvalidAccount": MessageLookupByLibrary.simpleMessage(
-      "Этот Apple Account не может выдать доступ к Экранному времени. Войдите под Apple Account ребёнка или попросите родителя добавить его в семейную группу Apple.",
+      "Этот Apple Account не может выдать доступ к Экранному времени. Проверьте Apple Account и настройки Экранного времени на этом устройстве и попробуйте снова.",
     ),
     "iosScreenTimeErrorNetwork": MessageLookupByLibrary.simpleMessage(
       "Не удалось связаться с Apple для подтверждения доступа. Проверьте соединение и повторите попытку.",
@@ -1612,7 +1612,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Экранное время недоступно на этом устройстве. Включите Экранное время в Настройках и повторите попытку.",
     ),
     "iosScreenTimeFamily": MessageLookupByLibrary.simpleMessage(
-      "Попросите родителя помочь на этом iPhone или iPad. Войдите в Apple Account ребёнка, который входит в семейную группу Apple родителя. Родитель должен одобрить доступ к Экранному времени.",
+      "Разрешите Экранное время на этом iPhone или iPad и подтвердите запрос Apple. Семейная группа Apple не нужна. Пользователь устройства может отозвать доступ или удалить Safini.",
     ),
     "iosScreenTimeLinked": MessageLookupByLibrary.simpleMessage(
       "Связано на этом устройстве",

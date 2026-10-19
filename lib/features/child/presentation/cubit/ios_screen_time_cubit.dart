@@ -164,7 +164,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
 
   Future<void> authorize() async {
     await _action(() async {
-      await native.requestAuthorization(member: ScreenTimeMember.child);
+      await native.requestAuthorization(member: ScreenTimeMember.individual);
     });
   }
 

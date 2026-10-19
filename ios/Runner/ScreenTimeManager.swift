@@ -40,7 +40,7 @@ final class ScreenTimeManager {
   /// Requests Screen Time authorization.
   ///
   /// - `member`: `"individual"` (self-control, no Family Sharing needed — best for
-  ///   dev testing) or `"child"` (parent-managed device enrolled in Family Sharing).
+  ///   standalone Safini setup) or `"child"` (an Apple Family Sharing child).
   ///
   /// Must run on the main actor: the Screen Time helper rejects off-main calls
   /// with "Couldn't communicate with a helper application".
@@ -192,7 +192,7 @@ extension ScreenTimeManager {
     let authorized = authorizationStatus() == "approved"
     if let previous = shared.policy, previous.child_id != incoming.child_id {
       guard !authorized else {
-        throw NSError(domain: "Safini", code: 2, userInfo: [NSLocalizedDescriptionKey: "Ask your parent to revoke Safini's Screen Time access in Settings before changing the child account on this device."])
+        throw NSError(domain: "Safini", code: 2, userInfo: [NSLocalizedDescriptionKey: "Revoke Safini's Screen Time access in Settings before changing the Safini child account on this device."])
       }
       shared.resetAfterRevocation()
     }
@@ -242,7 +242,7 @@ extension ScreenTimeManager {
     let shared = ScreenTimeStore()
     guard authorizationStatus() == "approved", shared.policy?.apps.contains(where: { $0.app_slug == slug }) == true,
           shared.selections[slug] == nil, let presenter = Self.topViewController() else {
-      completion(.failure(NSError(domain: "Safini", code: 3, userInfo: [NSLocalizedDescriptionKey: "Authorize Screen Time and select an unlinked app. To change a saved selection, ask your parent to revoke access in Settings first."])))
+      completion(.failure(NSError(domain: "Safini", code: 3, userInfo: [NSLocalizedDescriptionKey: "Authorize Screen Time and select an unlinked app. To change a saved selection, revoke access in Settings first."])))
       return
     }
     var hosting: UIViewController?
