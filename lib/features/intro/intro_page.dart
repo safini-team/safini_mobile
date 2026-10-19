@@ -2,6 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:safini/features/common/auth/presentation/pages/child_coming_soon_page.dart';
+import 'package:safini/core/config/platform_support.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart';
@@ -198,6 +200,17 @@ class _Welcome extends StatelessWidget {
               label: s.introMakePlan,
               onTap: context.read<IntroCubit>().next,
             ),
+            const SizedBox(height: 10),
+            Semantics(
+              identifier: 'intro.child',
+              container: true,
+              child: DsPrimaryButton(
+                key: const ValueKey('intro.child'),
+                label: s.introImAChild,
+                background: AppColors.info,
+                onTap: () => _startAsChild(context),
+              ),
+            ),
             const SizedBox(height: 6),
             Semantics(
               identifier: 'intro.signIn',
@@ -215,6 +228,38 @@ class _Welcome extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A child holding the phone skips the parent's plan: sign in, then enter the
+/// parent's code (SAF-307). Where child mode is still gated (iPhone release
+/// builds) it explains that instead, like the role picker does.
+Future<void> _startAsChild(BuildContext context) async {
+  if (!isChildModeAvailable) {
+    final s = S.of(context);
+    await showDsSheet<void>(
+      context: context,
+      builder: (sheetContext) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ChildComingSoonMessage(s: s, compact: true),
+          const SizedBox(height: 22),
+          DsPrimaryButton(
+            label: s.ok,
+            onTap: () => Navigator.of(sheetContext).pop(),
+          ),
+        ],
+      ),
+    );
+    return;
+  }
+  final router = context.router;
+  if (getIt.isRegistered<IntroStore>()) {
+    final store = getIt<IntroStore>();
+    await store.clear();
+    await store.setWantsChild(true);
+  }
+  router.push(const NamedRoute('login'));
 }
 
 /// A day of the plan, as the parent will see it: time used against the

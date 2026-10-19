@@ -4,13 +4,11 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/config/supabase_config.dart';
-import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
 import 'package:safini/features/intro/after_sign_in.dart';
-import 'package:safini/features/intro/intro_store.dart';
 
 @RoutePage()
 class SplashScreen extends StatefulWidget {
@@ -86,11 +84,9 @@ class _SplashScreenState extends State<SplashScreen>
     switch (state.status) {
       case AuthSessionStatus.unauthenticated:
       case AuthSessionStatus.signInError:
-        // A phone nobody signed in on opens on the onboarding (SAF-298).
-        final firstTime =
-            getIt.isRegistered<IntroStore>() &&
-            !getIt<IntroStore>().signedInBefore;
-        context.router.replace(NamedRoute(firstTime ? 'intro' : 'login'));
+        // Signed out always opens the onboarding, even on a phone someone
+        // signed in on before (SAF-306); its welcome links to sign-in.
+        context.router.replace(const NamedRoute('intro'));
         break;
 
       case AuthSessionStatus.authenticated:

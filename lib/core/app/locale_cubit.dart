@@ -31,6 +31,7 @@ class LocaleCubit extends Cubit<Locale?> {
   static const String _chosenKey = 'app_locale_chosen';
   static const String _accountKey = 'app_locale_account';
   static const String _userPrefix = 'app_locale_for_';
+  static const String _signedOutKey = 'app_locale_signed_out';
 
   final SharedPreferences? _prefs;
 
@@ -49,8 +50,9 @@ class LocaleCubit extends Cubit<Locale?> {
       if (pinned != null) return pinned;
     }
     final chosen = prefs.getBool(_chosenKey) ?? false;
-    if (!chosen) return null;
-    return _localeIfSupported(prefs.getString(_key));
+    if (chosen) return _localeIfSupported(prefs.getString(_key));
+    // Signed out after a session: the onboarding keeps that language.
+    return _localeIfSupported(prefs.getString(_signedOutKey));
   }
 
   /// Picks the language for a device that reports [deviceLocales], in its own
@@ -124,12 +126,20 @@ class LocaleCubit extends Cubit<Locale?> {
     await _prefs?.setString(_userKey(userId), assigned.languageCode);
   }
 
-  /// Drop the in-memory override so the login screen follows the phone.
-  /// Per-account pins stay in preferences.
+  /// Sign-out. The onboarding the parent lands on keeps the language they
+  /// just used (SAF-306), even after a restart, but only for display: it is
+  /// not an explicit pick, so a different account signing in next is still
+  /// assigned from the device. Per-account pins stay in preferences.
   Future<void> unbindAccount() async {
+    final last = state;
     await _prefs?.remove(_accountKey);
     await _prefs?.remove(_key);
     await _prefs?.remove(_chosenKey);
-    emit(null);
+    if (last == null) {
+      await _prefs?.remove(_signedOutKey);
+    } else {
+      await _prefs?.setString(_signedOutKey, last.languageCode);
+    }
+    emit(last);
   }
 }

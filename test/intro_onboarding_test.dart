@@ -300,6 +300,17 @@ void main() {
       await store.setPaywallDue(false);
       expect(store.paywallDue, isFalse);
     });
+
+    test('"I\'m a child" is remembered until sign-in uses it', () async {
+      final store = await _store();
+      expect(store.wantsChild, isFalse);
+
+      await store.setWantsChild(true);
+      expect(store.wantsChild, isTrue);
+
+      await store.setWantsChild(false);
+      expect(store.wantsChild, isFalse);
+    });
   });
 
   group('the screens', () {
@@ -319,6 +330,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Screen time without the fights.'), findsOneWidget);
       expect(find.text('Mark · today'), findsOneWidget);
+      // A child holding the phone has its own way in (SAF-307).
+      expect(find.text("I'm a child"), findsOneWidget);
 
       await tester.tap(find.text('Make a plan for my child'));
       await settle();

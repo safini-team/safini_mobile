@@ -10153,6 +10153,16 @@ class S {
     );
   }
 
+  /// `I'm a child`
+  String get introImAChild {
+    return Intl.message(
+      'I\'m a child',
+      name: 'introImAChild',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `{step} of {total}`
   String introStepOf(Object step, Object total) {
     return Intl.message(

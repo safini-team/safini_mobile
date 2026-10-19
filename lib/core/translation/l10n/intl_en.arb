@@ -1329,6 +1329,7 @@
   "introWelcomeBody": "Kids earn their screen time with real tasks. You set the rules once, Fini runs them every day.",
   "introMakePlan": "Make a plan for my child",
   "introHaveAccount": "I already have an account",
+  "introImAChild": "I'm a child",
   "introStepOf": "{step} of {total}",
   "introFiniHello": "Hi, I'm Fini. Three quick questions and I'll build a plan that fits your family.",
   "introWhoTitle": "Who is the plan for?",

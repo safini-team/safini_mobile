@@ -1527,6 +1527,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "introHowTodayWhen": MessageLookupByLibrary.simpleMessage(
       "БҮГҮН · 2 МҮНӨТ",
     ),
+    "introImAChild": MessageLookupByLibrary.simpleMessage("Мен баламын"),
     "introInCharge": MessageLookupByLibrary.simpleMessage(
       "Чечим дайыма сизде. Лимитти өзгөртүү же кошумча убакыт берүү бир басуу менен.",
     ),
