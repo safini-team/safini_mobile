@@ -148,6 +148,30 @@ void main() {
     expect(gateway.refreshCalls, 0);
   });
 
+  test('a stalled refresh releases callers and a later retry works', () async {
+    final gateway = _FakeGateway(
+      AuthSessionSnapshot(
+        accessToken: 'expired',
+        expiresAt: epochAfter(const Duration(seconds: -1)),
+      ),
+    )..refreshCompleter = Completer<AuthSessionSnapshot>();
+    final tokens = SupabaseAuthTokenProvider(
+      gateway,
+      now: () => now,
+      refreshTimeout: const Duration(milliseconds: 20),
+    );
+
+    await expectLater(tokens.getAccessToken(), throwsA(isA<TimeoutException>()));
+    expect(tokens.hasSession, isTrue);
+    gateway.refreshCompleter = null;
+    gateway.refreshedSession = AuthSessionSnapshot(
+      accessToken: 'recovered',
+      expiresAt: epochAfter(const Duration(hours: 1)),
+    );
+    expect(await tokens.getAccessToken(), 'recovered');
+    expect(gateway.refreshCalls, 2);
+  });
+
   test(
     'authenticated HTTP retries a 401 once with the refreshed token',
     () async {

@@ -38,6 +38,7 @@ class ProState {
     this.loadingOffers = false,
     this.offersFailed = false,
     this.busy = false,
+    this.awaitingConfirmation = false,
     this.notice = ProNotice.none,
     this.noticeSeq = 0,
   });
@@ -57,6 +58,7 @@ class ProState {
 
   /// A purchase or restore is in flight.
   final bool busy;
+  final bool awaitingConfirmation;
   final ProNotice notice;
   final int noticeSeq;
 
@@ -85,6 +87,7 @@ class ProState {
     bool? loadingOffers,
     bool? offersFailed,
     bool? busy,
+    bool? awaitingConfirmation,
   }) => ProState(
     plan: plan ?? this.plan,
     offers: offering?.offers ?? offers,
@@ -94,6 +97,7 @@ class ProState {
     loadingOffers: loadingOffers ?? this.loadingOffers,
     offersFailed: offersFailed ?? this.offersFailed,
     busy: busy ?? this.busy,
+    awaitingConfirmation: awaitingConfirmation ?? this.awaitingConfirmation,
     notice: notice,
     noticeSeq: noticeSeq,
   );
@@ -106,6 +110,7 @@ class ProState {
     offering: offering,
     loadingOffers: loadingOffers,
     offersFailed: offersFailed,
+    awaitingConfirmation: awaitingConfirmation && !(plan?.isPro ?? isPro),
     notice: notice,
     noticeSeq: noticeSeq + 1,
   );
@@ -123,6 +128,7 @@ class ProCubit extends Cubit<ProState> {
     required PlanApi api,
     required this.currentUserId,
     ProStore? store,
+    this.preparationTimeout = const Duration(seconds: 30),
     this.confirmWaits = const [
       Duration.zero,
       Duration(seconds: 1),
@@ -134,7 +140,9 @@ class ProCubit extends Cubit<ProState> {
     ],
   }) : _api = api,
        _store = store,
-       super(const ProState());
+       super(const ProState()) {
+    _accountId = currentUserId();
+  }
 
   final PlanApi _api;
 
@@ -148,13 +156,53 @@ class ProCubit extends Cubit<ProState> {
   /// Pauses before each check that the server has seen a purchase.
   final List<Duration> confirmWaits;
 
+  /// Store identity and catalog calls must release the paywall for retry.
+  /// The native purchase/restore sheet can wait for the parent's response.
+  final Duration preparationTimeout;
+
+  String? _accountId;
+  int _session = 0;
+  int _offerRequest = 0;
+  int _planRequest = 0;
+  Timer? _confirmationTimer;
+
+  /// Invalidate work still running for the previous parent, including a
+  /// purchase sheet or a plan request that finishes after sign-out.
+  void reset() {
+    _confirmationTimer?.cancel();
+    _session++;
+    _offerRequest++;
+    _planRequest++;
+    _accountId = currentUserId();
+    if (!isClosed) emit(const ProState());
+  }
+
+  int _sessionNow() {
+    if (_accountId != currentUserId()) reset();
+    return _session;
+  }
+
+  bool _isCurrent(int session) =>
+      !isClosed && session == _session && _accountId == currentUserId();
+
+  int get sessionVersion => _session;
+
+  bool isCurrentSession(int session) => _isCurrent(session);
+
   bool get canSell => _store != null;
 
   /// Called once at launch: starts the store before anyone signs in, so
   /// RevenueCat can put this phone in an experiment from the first screen.
   Future<void> boot() async {
     try {
-      await _store?.start();
+      final store = _store;
+      if (store == null) return;
+      final userId = currentUserId();
+      if (userId == null) {
+        await store.start().timeout(preparationTimeout);
+      } else {
+        await store.useAccount(userId).timeout(preparationTimeout);
+      }
     } catch (_) {
       // Paywalls retry when they open.
     }
@@ -164,9 +212,18 @@ class ProCubit extends Cubit<ProState> {
   Future<void> start() => refresh();
 
   Future<void> refresh() async {
+    final session = _sessionNow();
+    final request = ++_planRequest;
+    if (currentUserId() == null) return;
     try {
       final plan = await _api.current();
-      if (!isClosed) emit(state.copyWith(plan: plan));
+      if (_isCurrent(session) && request == _planRequest) {
+        if (plan.isPro) _confirmationTimer?.cancel();
+        emit(state.copyWith(
+          plan: plan,
+          awaitingConfirmation: state.awaitingConfirmation && !plan.isPro,
+        ));
+      }
     } catch (_) {
       // The plan stays as it was; the next open tries again.
     }
@@ -178,11 +235,18 @@ class ProCubit extends Cubit<ProState> {
   Future<void> loadOffers({
     ProPlacement placement = ProPlacement.settings,
   }) async {
+    final session = _sessionNow();
     final store = _store;
-    if (store == null || state.loadingOffers) return;
+    if (store == null) return;
+    final request = ++_offerRequest;
     emit(
       state.copyWith(
         placement: placement,
+        offering: ProOffering(
+          config: state.placement == placement
+              ? state.config
+              : PaywallConfig.defaults,
+        ),
         loadingOffers: true,
         offersFailed: false,
       ),
@@ -190,12 +254,13 @@ class ProCubit extends Cubit<ProState> {
     try {
       final userId = currentUserId();
       if (userId == null) {
-        await store.start();
+        await store.start().timeout(preparationTimeout);
       } else {
-        await store.useAccount(userId);
+        await store.useAccount(userId).timeout(preparationTimeout);
       }
-      final offering = await store.offering(placement);
-      if (isClosed) return;
+      if (!_isCurrent(session) || request != _offerRequest) return;
+      final offering = await store.offering(placement).timeout(preparationTimeout);
+      if (!_isCurrent(session) || request != _offerRequest) return;
       emit(
         state.copyWith(
           offering: offering,
@@ -204,45 +269,60 @@ class ProCubit extends Cubit<ProState> {
         ),
       );
     } catch (_) {
-      if (!isClosed) {
+      if (_isCurrent(session) && request == _offerRequest) {
         emit(state.copyWith(loadingOffers: false, offersFailed: true));
       }
     }
   }
 
   Future<void> buy(ProPeriod period) async {
+    final session = _sessionNow();
     final store = _store;
     final offer = state.offer(period);
-    if (store == null || offer == null || state.busy) return;
+    if (store == null || offer == null || state.busy || state.isPro ||
+        state.awaitingConfirmation || state.loadingOffers || state.offersFailed) {
+      return;
+    }
     emit(state.copyWith(busy: true));
     try {
+      // A family may have become Pro on another parent's device while this
+      // paywall was open. Check before asking Apple to charge again.
+      final plan = await _api.current();
+      if (!_isCurrent(session)) return;
+      if (plan.isPro) {
+        emit(state.copyWith(plan: plan, busy: false));
+        return;
+      }
       await _useAccount(store);
+      if (!_isCurrent(session)) return;
       switch (await store.buy(offer)) {
         case PurchaseOutcome.purchased:
-          await _confirm(ProNotice.welcome);
+          if (_isCurrent(session)) await _confirm(ProNotice.welcome, session);
         case PurchaseOutcome.pending:
-          if (!isClosed) emit(state.withNotice(ProNotice.pending));
+          if (_isCurrent(session)) emit(state.withNotice(ProNotice.pending));
         case PurchaseOutcome.canceled:
-          if (!isClosed) emit(state.copyWith(busy: false));
+          if (_isCurrent(session)) emit(state.copyWith(busy: false));
       }
     } catch (_) {
-      if (!isClosed) emit(state.withNotice(ProNotice.failed));
+      if (_isCurrent(session)) emit(state.withNotice(ProNotice.failed));
     }
   }
 
   Future<void> restore() async {
+    final session = _sessionNow();
     final store = _store;
     if (store == null || state.busy) return;
     emit(state.copyWith(busy: true));
     try {
       await _useAccount(store);
+      if (!_isCurrent(session)) return;
       if (await store.restore()) {
-        await _confirm(ProNotice.restored);
-      } else if (!isClosed) {
+        if (_isCurrent(session)) await _confirm(ProNotice.restored, session);
+      } else if (_isCurrent(session)) {
         emit(state.withNotice(ProNotice.nothingToRestore));
       }
     } catch (_) {
-      if (!isClosed) emit(state.withNotice(ProNotice.failed));
+      if (_isCurrent(session)) emit(state.withNotice(ProNotice.failed));
     }
   }
 
@@ -250,10 +330,12 @@ class ProCubit extends Cubit<ProState> {
   /// store or it could not open; the caller then falls back to the App
   /// Store link.
   Future<bool> manage() async {
+    final session = _sessionNow();
     final store = _store;
     if (store == null) return false;
     try {
       await _useAccount(store);
+      if (!_isCurrent(session)) return false;
       await store.manage();
       return true;
     } catch (_) {
@@ -261,14 +343,14 @@ class ProCubit extends Cubit<ProState> {
     } finally {
       // Back from the sheet: a cancel or resubscribe reaches the server
       // through Apple's notification within seconds.
-      unawaited(_refreshSoon());
+      if (_isCurrent(session)) unawaited(_refreshSoon(session));
     }
   }
 
-  Future<void> _refreshSoon() async {
+  Future<void> _refreshSoon(int session) async {
     for (final wait in const [Duration(seconds: 2), Duration(seconds: 6)]) {
       await Future<void>.delayed(wait);
-      if (isClosed) return;
+      if (!_isCurrent(session)) return;
       await refresh();
     }
   }
@@ -276,32 +358,36 @@ class ProCubit extends Cubit<ProState> {
   /// Android buys and manages Pro on safini.fun (SAF-216). Null when the
   /// link could not be made.
   Future<String?> webLink({required bool manage, required String lang}) async {
+    final session = _sessionNow();
     if (state.busy) return null;
     emit(state.copyWith(busy: true));
     try {
-      return await _api.webLink(manage: manage, lang: lang);
+      final url = await _api.webLink(manage: manage, lang: lang);
+      return _isCurrent(session) ? url : null;
     } catch (_) {
       return null;
     } finally {
-      if (!isClosed) emit(state.copyWith(busy: false));
+      if (_isCurrent(session)) emit(state.copyWith(busy: false));
     }
   }
 
   /// Works on every platform: the code gives the family Pro on the server,
   /// so nothing goes through a store. Null means it worked.
   Future<PromoError?> redeemPromo(String code) async {
-    if (state.busy) return null;
+    final session = _sessionNow();
+    if (state.busy) return PromoError.failed;
     if (code.trim().isEmpty) return PromoError.invalid;
     emit(state.copyWith(busy: true));
     try {
       final plan = await _api.redeemPromo(code.trim());
-      if (!isClosed) emit(state.withNotice(ProNotice.promoApplied, plan: plan));
+      if (!_isCurrent(session)) return PromoError.failed;
+      emit(state.withNotice(ProNotice.promoApplied, plan: plan));
       return null;
     } on DioException catch (error) {
-      if (!isClosed) emit(state.copyWith(busy: false));
+      if (_isCurrent(session)) emit(state.copyWith(busy: false));
       return _promoError(error);
     } catch (_) {
-      if (!isClosed) emit(state.copyWith(busy: false));
+      if (_isCurrent(session)) emit(state.copyWith(busy: false));
       return PromoError.failed;
     }
   }
@@ -323,33 +409,75 @@ class ProCubit extends Cubit<ProState> {
 
   /// A RevenueCat-built paywall bought or restored on its own; wait for the
   /// server like after our own purchase.
-  Future<void> purchasedOnPaywall() => _confirm(ProNotice.welcome);
+  Future<void> purchasedOnPaywall() =>
+      _confirm(ProNotice.welcome, _sessionNow());
 
-  Future<void> restoredOnPaywall() => _confirm(ProNotice.restored);
+  Future<void> restoredOnPaywall({bool hasPro = true}) async {
+    if (!hasPro) {
+      emit(state.withNotice(ProNotice.nothingToRestore));
+      return;
+    }
+    await _confirm(ProNotice.restored, _sessionNow());
+  }
+
+  void paywallFailed() => emit(state.withNotice(ProNotice.failed));
+
+  void paywallPending() => emit(state.withNotice(ProNotice.pending));
+
+  void paywallPurchaseStarted() => emit(state.copyWith(busy: true));
+
+  void paywallPurchaseCancelled() => emit(state.copyWith(busy: false));
 
   Future<void> _useAccount(ProStore store) async {
     final userId = currentUserId();
     if (userId == null) throw StateError('No parent is signed in');
-    await store.useAccount(userId);
+    await store.useAccount(userId).timeout(preparationTimeout);
   }
 
   /// Waits for Apple's notification to reach the server. It usually takes a
   /// few seconds; past [confirmWaits] the parent is told Pro is on its way
   /// and the next refresh picks it up.
-  Future<void> _confirm(ProNotice success) async {
+  Future<void> _confirm(ProNotice success, int session) async {
+    if (!_isCurrent(session)) return;
+    emit(state.copyWith(busy: true, awaitingConfirmation: true));
     for (final wait in confirmWaits) {
       await Future<void>.delayed(wait);
-      if (isClosed) return;
+      if (!_isCurrent(session)) return;
+      if (state.isPro) {
+        emit(state.withNotice(success));
+        return;
+      }
       try {
         final plan = await _api.current();
         if (plan.isPro) {
-          if (!isClosed) emit(state.withNotice(success, plan: plan));
+          if (_isCurrent(session)) {
+            _planRequest++;
+            emit(state.withNotice(success, plan: plan));
+          }
           return;
         }
       } catch (_) {
         // A missed check is retried at the next pause.
       }
     }
-    if (!isClosed) emit(state.withNotice(ProNotice.activating));
+    if (_isCurrent(session)) {
+      emit(state.withNotice(ProNotice.activating));
+      _confirmationTimer?.cancel();
+      // Keep reconciling after the parent leaves the paywall. A slow webhook
+      // must not leave an already-paid family showing Free until relaunch.
+      _confirmationTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
+        if (!_isCurrent(session) || !state.awaitingConfirmation || timer.tick >= 24) {
+          timer.cancel();
+          return;
+        }
+        unawaited(refresh());
+      });
+    }
+  }
+
+  @override
+  Future<void> close() {
+    _confirmationTimer?.cancel();
+    return super.close();
   }
 }

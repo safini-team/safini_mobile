@@ -18,6 +18,7 @@ import 'package:safini/features/common/auth/presentation/cubit/auth_session_stat
 import 'package:safini/features/common/auth/presentation/cubit/child_claim_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/app_lock/parent_app_lock_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
+import 'package:safini/features/subscription/pro_cubit.dart';
 
 /// Manages the entire authentication lifecycle:
 ///
@@ -300,6 +301,7 @@ class AuthSessionCubit extends Cubit<AuthSessionState> {
   // ── Sign out ───────────────────────────────────────────────────────────
 
   Future<void> signOut() async {
+    if (getIt.isRegistered<ProCubit>()) getIt<ProCubit>().reset();
     if (getIt.isRegistered<IosScreenTimeCubit>()) {
       getIt<IosScreenTimeCubit>().endSession();
     }

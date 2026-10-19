@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -147,6 +149,25 @@ class _BrokenStore extends _FakeStore {
 
   @override
   Future<void> start() async => throw StateError('no network');
+
+  @override
+  Future<void> useAccount(String userId) async => throw StateError('no network');
+}
+
+class _DelayedApi extends _FakeApi {
+  final response = Completer<FamilyPlan>();
+
+  @override
+  Future<FamilyPlan> current() => response.future;
+}
+
+class _DelayedStore extends _FakeStore {
+  _DelayedStore(super.api);
+  final responses = <ProPlacement, Completer<ProOffering>>{};
+
+  @override
+  Future<ProOffering> offering(ProPlacement placement) =>
+      (responses[placement] = Completer<ProOffering>()).future;
 }
 
 DioException _status(int code, {String? detail}) => DioException(
@@ -227,6 +248,31 @@ void main() {
   });
 
   group('onboarding paywall (SAF-309)', () {
+    testWidgets('a failed first load exposes retry instead of a dead end', (
+      tester,
+    ) async {
+      final cubit = ProCubit(
+        api: _FakeApi(),
+        currentUserId: () => _parentId,
+        store: _BrokenStore(),
+      );
+      // Signed-in identity fails too, as it would offline.
+      await tester.pumpWidget(_host(TrialFlowPage(cubit: cubit)));
+      await tester.pumpAndSettle();
+      expect(find.text(S.current.tryAgain), findsOneWidget);
+      expect(find.text(S.current.proStoreUnavailable), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await cubit.close();
+    });
+
+    test('an empty RevenueCat restore never lets an unpaid parent in', () async {
+      final (cubit, api, _) = await _started();
+      final before = api.checks;
+      await cubit.restoredOnPaywall(hasPro: false);
+      expect(cubit.state.notice, ProNotice.nothingToRestore);
+      expect(paidFor(cubit.state), isFalse);
+      expect(api.checks, before);
+    });
     test('lets a parent in once paid, even before the server knows', () async {
       final (cubit, api, store) = await _started();
       store.notificationLag = 99;
@@ -274,7 +320,7 @@ void main() {
 
       await cubit.buy(ProPeriod.month);
 
-      expect(api.checks - before, 3);
+      expect(api.checks - before, 4);
       expect(cubit.state.isPro, isTrue);
       expect(cubit.state.notice, ProNotice.welcome);
     });
@@ -300,7 +346,7 @@ void main() {
 
       await cubit.buy(ProPeriod.year);
 
-      expect(api.checks, before);
+      expect(api.checks, before + 1);
       expect(cubit.state.busy, isFalse);
       expect(cubit.state.notice, ProNotice.none);
     });
@@ -320,6 +366,8 @@ void main() {
       final (cubit, _, store) = await _started(signedIn: () => parent);
 
       parent = 'a2d4f1e0-7b1c-4d2a-9c3e-1f2a3b4c5d6e';
+      // A new account must fetch its own prices and trial eligibility.
+      await cubit.loadOffers();
       await cubit.buy(ProPeriod.year);
 
       expect(store.accounts.last, parent);
@@ -348,6 +396,119 @@ void main() {
 
       expect(cubit.state.busy, isFalse);
       expect(cubit.state.notice, ProNotice.failed);
+    });
+  });
+
+  group('account and request isolation', () {
+    test('sign-out clears Pro and ignores a late previous plan', () async {
+      final api = _DelayedApi();
+      String? parent = _parentId;
+      final cubit = ProCubit(api: api, currentUserId: () => parent);
+      final loading = cubit.refresh();
+      parent = null;
+      cubit.reset();
+      api.response.complete(_pro);
+      await loading;
+      expect(cubit.state.plan, isNull);
+      expect(cubit.state.isPro, isFalse);
+      await cubit.close();
+    });
+
+    test('a slow placement cannot replace the paywall opened afterwards', () async {
+      final api = _FakeApi();
+      final store = _DelayedStore(api);
+      final cubit = ProCubit(
+        api: api, currentUserId: () => _parentId, store: store,
+      );
+      final first = cubit.loadOffers(placement: ProPlacement.onboarding);
+      await Future<void>.delayed(Duration.zero);
+      final second = cubit.loadOffers(placement: ProPlacement.settings);
+      await Future<void>.delayed(Duration.zero);
+      store.responses[ProPlacement.settings]!.complete(
+        const ProOffering(offers: [_monthly]),
+      );
+      await second;
+      store.responses[ProPlacement.onboarding]!.complete(
+        const ProOffering(offers: [_yearly]),
+      );
+      await first;
+      expect(cubit.state.placement, ProPlacement.settings);
+      expect(cubit.state.offers.single, _monthly);
+      await cubit.close();
+    });
+
+    test('a stalled catalog releases retry and its late result is ignored', () async {
+      final api = _FakeApi();
+      final store = _DelayedStore(api);
+      final cubit = ProCubit(
+        api: api, currentUserId: () => _parentId, store: store,
+        preparationTimeout: const Duration(milliseconds: 20),
+      );
+      final first = cubit.loadOffers();
+      await Future<void>.delayed(Duration.zero);
+      final late = store.responses[ProPlacement.settings]!;
+      await first;
+      expect(cubit.state.loadingOffers, isFalse);
+      expect(cubit.state.offersFailed, isTrue);
+      final retry = cubit.loadOffers();
+      await Future<void>.delayed(Duration.zero);
+      store.responses[ProPlacement.settings]!.complete(
+        const ProOffering(offers: [_monthly]),
+      );
+      await retry;
+      late.complete(const ProOffering(offers: [_yearly]));
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.offersFailed, isFalse);
+      expect(cubit.state.offers.single, _monthly);
+      await cubit.close();
+    });
+
+    test('a paid parent cannot buy again while the webhook is delayed', () async {
+      final (cubit, api, store) = await _started();
+      store.notificationLag = 99;
+      await cubit.buy(ProPeriod.year);
+      await cubit.buy(ProPeriod.year);
+      expect(store.bought, hasLength(1));
+      expect(cubit.state.awaitingConfirmation, isTrue);
+      api.notifiedAfter = 0;
+      await cubit.refresh();
+      expect(cubit.state.isPro, isTrue);
+      expect(cubit.state.awaitingConfirmation, isFalse);
+    });
+
+    testWidgets('a late webhook updates Pro without reopening the paywall', (
+      tester,
+    ) async {
+      final (cubit, api, store) = await _started();
+      store.notificationLag = 99;
+      final purchase = cubit.buy(ProPeriod.year);
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(Duration.zero);
+      }
+      await purchase;
+      expect(cubit.state.awaitingConfirmation, isTrue);
+      api.notifiedAfter = 0;
+      await tester.pump(const Duration(seconds: 5));
+      expect(cubit.state.isPro, isTrue);
+      expect(cubit.state.awaitingConfirmation, isFalse);
+      await cubit.close();
+    });
+
+    test('another parent already pays: no additional purchase', () async {
+      final (cubit, api, store) = await _started();
+      api.plan = const FamilyPlan(isPro: true, payer: 'other_parent');
+      await cubit.refresh();
+      await cubit.buy(ProPeriod.year);
+      expect(store.bought, isEmpty);
+    });
+
+    test('a family upgraded elsewhere is checked again before charging', () async {
+      final (cubit, api, store) = await _started();
+      api.plan = const FamilyPlan(isPro: true, payer: 'other_parent');
+      await cubit.buy(ProPeriod.year);
+      expect(store.bought, isEmpty);
+      expect(cubit.state.isPro, isTrue);
+      expect(cubit.state.busy, isFalse);
     });
   });
 
