@@ -7,7 +7,6 @@ import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
     show formatHm, formatHmTight;
 
-const int _defaultBudgetMinutes = 240;
 const int _budgetStepMinutes = 30;
 const int _maximumBudgetMinutes = 1440;
 
@@ -39,9 +38,14 @@ class OverallBudgetSummary extends StatelessWidget {
       return Text(s.budgetUnavailable, style: AppText.meta);
     }
 
-    final limit = limitMinutes ?? _defaultBudgetMinutes;
+    final hasLimit = limitMinutes != null;
+    final limit = limitMinutes ?? 0;
     final remaining = remainingMinutes ?? (limit - usedMinutes).clamp(0, limit);
-    final progress = limit == 0 ? 1.0 : (usedMinutes / limit).clamp(0.0, 1.0);
+    final progress = !hasLimit
+        ? 0.0
+        : limit == 0
+        ? 1.0
+        : (usedMinutes / limit).clamp(0.0, 1.0);
     final reset = nextResetAt;
     final resetLabel = reset == null
         ? null
@@ -71,7 +75,10 @@ class OverallBudgetSummary extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 2),
-              Text(s.ofTotal(formatHmTight(s, limit)), style: AppText.micro),
+              Text(
+                hasLimit ? s.ofTotal(formatHmTight(s, limit)) : s.noLimitLabel,
+                style: AppText.micro,
+              ),
             ],
           ),
         ),
@@ -86,6 +93,8 @@ class OverallBudgetSummary extends StatelessWidget {
               Text(
                 !usageAvailable
                     ? s.budgetUsageUnknown
+                    : !hasLimit
+                    ? s.noDailyLimit
                     : remaining == 0
                     ? s.budgetNoFreeTime
                     : s.timeLeft(formatHm(s, remaining)),
@@ -94,7 +103,7 @@ class OverallBudgetSummary extends StatelessWidget {
               const SizedBox(height: 5),
               if (topApp.isNotEmpty)
                 Text(s.mostOfItIn(topApp), style: AppText.meta),
-              if (remaining == 0 && resetLabel != null) ...[
+              if (hasLimit && remaining == 0 && resetLabel != null) ...[
                 const SizedBox(height: 5),
                 Text(s.budgetPausedUntil(resetLabel), style: AppText.meta),
               ],
@@ -107,8 +116,8 @@ class OverallBudgetSummary extends StatelessWidget {
 }
 
 /// The Limits control follows the iOS card pattern: value, stepper, progress.
-/// A missing legacy budget starts at four hours on the control; the first
-/// adjustment persists the chosen value through the existing API.
+/// An absent budget stays visibly unlimited. The first increase creates a
+/// thirty-minute budget through the API.
 class OverallBudgetCard extends StatefulWidget {
   const OverallBudgetCard({
     super.key,
@@ -136,21 +145,21 @@ class OverallBudgetCard extends StatefulWidget {
 class _OverallBudgetCardState extends State<OverallBudgetCard> {
   bool _saving = false;
   String? _error;
-  late int _displayLimit;
+  int? _displayLimit;
 
-  int get _limit => _displayLimit;
+  int get _limit => _displayLimit ?? 0;
 
   @override
   void initState() {
     super.initState();
-    _displayLimit = widget.limitMinutes ?? _defaultBudgetMinutes;
+    _displayLimit = widget.limitMinutes;
   }
 
   @override
   void didUpdateWidget(covariant OverallBudgetCard oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.limitMinutes != oldWidget.limitMinutes) {
-      _displayLimit = widget.limitMinutes ?? _defaultBudgetMinutes;
+      _displayLimit = widget.limitMinutes;
     }
   }
 
@@ -181,6 +190,7 @@ class _OverallBudgetCardState extends State<OverallBudgetCard> {
     }
 
     final limit = _limit;
+    final hasLimit = _displayLimit != null;
     final remaining =
         widget.remainingMinutes ?? (limit - widget.usedMinutes).clamp(0, limit);
     final progress = limit == 0
@@ -211,10 +221,10 @@ class _OverallBudgetCardState extends State<OverallBudgetCard> {
                         AnimatedSwitcher(
                           duration: const Duration(milliseconds: 180),
                           child: Text(
-                            formatHm(s, limit),
-                            key: ValueKey(limit),
+                            hasLimit ? formatHm(s, limit) : s.noDailyLimit,
+                            key: ValueKey(_displayLimit),
                             style: AppText.title2.copyWith(
-                              fontSize: 34,
+                              fontSize: hasLimit ? 34 : 24,
                               letterSpacing: -0.8,
                               color: AppColors.textOnPrimary,
                             ),
@@ -239,12 +249,13 @@ class _OverallBudgetCardState extends State<OverallBudgetCard> {
               ),
               const SizedBox(height: 20),
               if (widget.usageAvailable) ...[
-                DsProgressBar(
-                  progress: progress,
-                  height: 8,
-                  trackColor: const Color(0x29FFFFFF),
-                  color: AppColors.primaryPale,
-                ),
+                if (hasLimit)
+                  DsProgressBar(
+                    progress: progress,
+                    height: 8,
+                    trackColor: const Color(0x29FFFFFF),
+                    color: AppColors.primaryPale,
+                  ),
                 const SizedBox(height: 10),
                 Row(
                   children: [
@@ -256,12 +267,13 @@ class _OverallBudgetCardState extends State<OverallBudgetCard> {
                         ),
                       ),
                     ),
-                    Text(
-                      s.timeLeft(formatHm(s, remaining)),
-                      style: AppText.meta.copyWith(
-                        color: const Color(0xC7FFFFFF),
+                    if (hasLimit)
+                      Text(
+                        s.timeLeft(formatHm(s, remaining)),
+                        style: AppText.meta.copyWith(
+                          color: const Color(0xC7FFFFFF),
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ] else

@@ -58,13 +58,15 @@ void main() {
     },
   );
 
-  testWidgets('legacy no-cap state starts from a four-hour allowance', (
+  testWidgets('no saved cap never claims a four-hour allowance or time left', (
     tester,
   ) async {
     await pumpBudget(tester);
-    expect(find.text('4 h'), findsOneWidget);
+    expect(find.text('No daily limit'), findsOneWidget);
+    expect(find.text('4 h'), findsNothing);
     expect(find.text('43 m used'), findsOneWidget);
-    expect(find.text('3 h 17 m left'), findsOneWidget);
+    expect(find.text('3 h 17 m left'), findsNothing);
+    expect(find.byType(DsProgressBar), findsNothing);
     expect(find.byType(Switch), findsNothing);
     expect(find.byType(DsStepper), findsOneWidget);
   });
@@ -77,6 +79,70 @@ void main() {
     expect(find.text('21 m left'), findsOneWidget);
     expect(find.text('47 m left'), findsNothing);
   });
+
+  testWidgets('Today with no cap does not invent a total or remaining time', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const [
+          S.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: S.delegate.supportedLocales,
+        home: const Scaffold(
+          body: OverallBudgetSummary(
+            limitMinutes: null,
+            usedMinutes: 43,
+            remainingMinutes: null,
+            usageAvailable: true,
+            topApp: '',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('No limit'), findsOneWidget);
+    expect(find.text('No daily limit'), findsOneWidget);
+    expect(find.textContaining('left'), findsNothing);
+    expect(find.textContaining('4h'), findsNothing);
+  });
+
+  testWidgets('a failed first save leaves the cap visibly unset', (
+    tester,
+  ) async {
+    await pumpBudget(
+      tester,
+      available: false,
+      save: (_) async => 'Could not save',
+    );
+    await tester.tap(find.text('+'));
+    await tester.pumpAndSettle();
+    expect(find.text('No daily limit'), findsOneWidget);
+    expect(find.text('Could not save'), findsOneWidget);
+    expect(find.text('4 h 30 m'), findsNothing);
+  });
+
+  for (final language in ['en', 'ru', 'uz', 'ky', 'kk']) {
+    testWidgets('unset budget fits large $language text on a narrow screen', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      await pumpBudget(tester, available: false, language: language);
+      expect(find.text(S.current.noDailyLimit), findsOneWidget);
+      expect(find.text('4 h'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('limit details stay behind a labeled disclosure', (tester) async {
     await pumpBudget(tester, limit: 180, remaining: 137);
@@ -117,11 +183,12 @@ void main() {
 
     await tester.tap(find.text('+'));
     await tester.pumpAndSettle();
-    expect(saved, [270]);
+    expect(saved, [30]);
+    expect(find.text('30 m'), findsOneWidget);
 
     await tester.tap(find.text('−'));
     await tester.pumpAndSettle();
-    expect(saved, [270, 240]);
+    expect(saved, [30, 0]);
   });
 
   testWidgets('zero can only increase and remains formatted as minutes', (
