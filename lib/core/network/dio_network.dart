@@ -87,6 +87,9 @@ class DioNetwork {
   static BaseOptions _baseOptions(String url) {
     return BaseOptions(
       baseUrl: url,
+      connectTimeout: const Duration(seconds: 15),
+      sendTimeout: const Duration(seconds: 30),
+      receiveTimeout: const Duration(seconds: 30),
       validateStatus: (status) => status != null && status < 300,
       responseType: ResponseType.json,
     );

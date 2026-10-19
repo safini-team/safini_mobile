@@ -69,13 +69,17 @@ def main():
     parser.add_argument('mode', choices=['prepare', 'cleanup'])
     parser.add_argument('--ssh-host', required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--apple-sandbox', action='store_true',
+        help='Prepare accounts for a development-signed physical Apple test')
     args = parser.parse_args()
     if args.mode == 'prepare':
         if args.output.exists():
             parser.error('Output already exists; clean up that run first')
-        test_key = os.environ.get('REVENUECAT_TEST_KEY', '')
-        if not test_key.startswith('test_'):
-            parser.error('REVENUECAT_TEST_KEY must be a Test Store key')
+        key_name = 'REVENUECAT_IOS_KEY' if args.apple_sandbox else 'REVENUECAT_TEST_KEY'
+        store_key = os.environ.get(key_name, '')
+        prefix = 'appl_' if args.apple_sandbox else 'test_'
+        if not store_key.startswith(prefix):
+            parser.error(key_name+' must start with '+prefix)
         payload = {'mode':args.mode, 'run':uuid.uuid4().hex}
     else:
         payload = json.loads(args.output.read_text())
@@ -88,7 +92,9 @@ def main():
         input=json.dumps(payload), capture_output=True, text=True, check=True)
     if args.mode == 'prepare':
         data = json.loads(result.stdout)
-        data['REVENUECAT_IOS_KEY'] = test_key
+        data['REVENUECAT_IOS_KEY'] = store_key
+        if args.apple_sandbox:
+            data['E2E_APPLE_SANDBOX'] = True
         for label, user in zip(['A', 'B', 'C'], data['users']):
             data['E2E_EMAIL_'+label] = user['email']
             data['E2E_PASSWORD_'+label] = user['password']

@@ -12,11 +12,14 @@ flutter test test/pro_paywall_test.dart test/revenuecat_store_test.dart \
   test/revenuecat_paywall_test.dart \
   test/auth_session_cubit_test.dart test/intro_onboarding_test.dart
 flutter analyze
+flutter test test/network_timeout_test.dart test/auth_token_provider_test.dart
 ```
 
 These cover identity changes, late responses, placement races, failed offer
 loading, duplicate purchase prevention during webhook lag, second-parent access,
 trial copy, native store identity serialization and the `safini_pro` entitlement.
+The network checks use a real connected-but-stalled HTTP server, and verify
+that a timeout releases callers and a later retry succeeds without signing out.
 
 ## Real RevenueCat → webhook → API test
 
@@ -64,6 +67,30 @@ webhook is in flight.
 
 Test Store cannot reproduce a shared Apple ID receipt. These require an iPhone
 or an Apple sandbox setup with the platform SDK key:
+
+`integration_test/apple_payments_test.dart` automates the real paywall, API
+activation, same-account restore, account deletion, receipt transfer to a fresh
+parent, and cancellation status with access retained until expiry. It requires
+a development-signed iPhone build and an Apple sandbox tester. The operator
+confirms Apple's purchase sheet and cancels in the in-app Manage sheet.
+
+```sh
+export REVENUECAT_IOS_KEY=appl_...
+python3 tool/payments/accounts.py prepare --apple-sandbox --ssh-host ubuntu@HOST \
+  --output /tmp/apple-payment-e2e.json
+FLUTTER_LLDB_DEBUGGING=true flutter test integration_test/apple_payments_test.dart \
+  -d IPHONE_UDID --dart-define-from-file=/tmp/apple-payment-e2e.json \
+  --reporter expanded
+python3 tool/payments/accounts.py cleanup --ssh-host ubuntu@HOST \
+  --output /tmp/apple-payment-e2e.json
+rm /tmp/apple-payment-e2e.json
+```
+
+An SDK restore alone never passes: the deployed API must return Apple Pro for
+the new parent. Cancellation must clear `will_renew` while access and a future
+expiration remain. All three disposable users are deleted in teardown.
+
+Additional manual cases:
 
 1. Buy with disposable parent A; verify its family becomes Pro.
 2. Restore on another device as A; verify the same family remains Pro.

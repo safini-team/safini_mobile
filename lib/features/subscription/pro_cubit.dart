@@ -128,6 +128,7 @@ class ProCubit extends Cubit<ProState> {
     required PlanApi api,
     required this.currentUserId,
     ProStore? store,
+    this.preparationTimeout = const Duration(seconds: 30),
     this.confirmWaits = const [
       Duration.zero,
       Duration(seconds: 1),
@@ -154,6 +155,10 @@ class ProCubit extends Cubit<ProState> {
 
   /// Pauses before each check that the server has seen a purchase.
   final List<Duration> confirmWaits;
+
+  /// Store identity and catalog calls must release the paywall for retry.
+  /// The native purchase/restore sheet can wait for the parent's response.
+  final Duration preparationTimeout;
 
   String? _accountId;
   int _session = 0;
@@ -194,9 +199,9 @@ class ProCubit extends Cubit<ProState> {
       if (store == null) return;
       final userId = currentUserId();
       if (userId == null) {
-        await store.start();
+        await store.start().timeout(preparationTimeout);
       } else {
-        await store.useAccount(userId);
+        await store.useAccount(userId).timeout(preparationTimeout);
       }
     } catch (_) {
       // Paywalls retry when they open.
@@ -249,12 +254,12 @@ class ProCubit extends Cubit<ProState> {
     try {
       final userId = currentUserId();
       if (userId == null) {
-        await store.start();
+        await store.start().timeout(preparationTimeout);
       } else {
-        await store.useAccount(userId);
+        await store.useAccount(userId).timeout(preparationTimeout);
       }
       if (!_isCurrent(session) || request != _offerRequest) return;
-      final offering = await store.offering(placement);
+      final offering = await store.offering(placement).timeout(preparationTimeout);
       if (!_isCurrent(session) || request != _offerRequest) return;
       emit(
         state.copyWith(
@@ -426,7 +431,7 @@ class ProCubit extends Cubit<ProState> {
   Future<void> _useAccount(ProStore store) async {
     final userId = currentUserId();
     if (userId == null) throw StateError('No parent is signed in');
-    await store.useAccount(userId);
+    await store.useAccount(userId).timeout(preparationTimeout);
   }
 
   /// Waits for Apple's notification to reach the server. It usually takes a

@@ -437,6 +437,32 @@ void main() {
       await cubit.close();
     });
 
+    test('a stalled catalog releases retry and its late result is ignored', () async {
+      final api = _FakeApi();
+      final store = _DelayedStore(api);
+      final cubit = ProCubit(
+        api: api, currentUserId: () => _parentId, store: store,
+        preparationTimeout: const Duration(milliseconds: 20),
+      );
+      final first = cubit.loadOffers();
+      await Future<void>.delayed(Duration.zero);
+      final late = store.responses[ProPlacement.settings]!;
+      await first;
+      expect(cubit.state.loadingOffers, isFalse);
+      expect(cubit.state.offersFailed, isTrue);
+      final retry = cubit.loadOffers();
+      await Future<void>.delayed(Duration.zero);
+      store.responses[ProPlacement.settings]!.complete(
+        const ProOffering(offers: [_monthly]),
+      );
+      await retry;
+      late.complete(const ProOffering(offers: [_yearly]));
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.offersFailed, isFalse);
+      expect(cubit.state.offers.single, _monthly);
+      await cubit.close();
+    });
+
     test('a paid parent cannot buy again while the webhook is delayed', () async {
       final (cubit, api, store) = await _started();
       store.notificationLag = 99;
