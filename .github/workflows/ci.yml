@@ -4,109 +4,43 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Release preflight: run all checks regardless of the changed paths.
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  version-guard:
-    name: Store version stays on main
+  checks:
+    name: PR checks
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
+    outputs:
+      flutter: ${{ steps.plan.outputs.flutter }}
+      android: ${{ steps.plan.outputs.android }}
+      ios: ${{ steps.plan.outputs.ios }}
+      swift: ${{ steps.plan.outputs.swift }}
+      localization: ${{ steps.plan.outputs.localization }}
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - name: Compare pubspec.yaml version to origin/main
+      - name: Verify check selection and failure handling
+        run: python3 -m unittest discover -s scripts/ci -p 'test_*.py'
+      - name: Select checks from the complete diff
+        id: plan
+        run: python3 scripts/ci/plan.py plan
+      - name: Store version stays on main
+        if: steps.plan.outputs.version == 'true'
         env:
           VERSION_CHECK_PR: ${{ github.event_name == 'pull_request' && '1' || '0' }}
         run: make version-check
-
-  analyze-and-test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-
-    steps:
-      - uses: actions/checkout@v5
-
-      # Pinned rather than tracking `stable`: the suite asserts artboard
-      # values, and a Flutter bump that changes text metrics should fail on a
-      # deliberate version bump, not on whatever shipped that morning.
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.47.1
-          channel: stable
-          cache: true
-
-      - run: flutter --version
-
-      - name: Fetch dependencies
-        run: flutter pub get
-
-      # The generated delegate is committed, and the analyzer skips it, so a
-      # forgotten `make generate` after an .arb edit would otherwise ship a
-      # missing string. Regeneration is byte-reproducible, so any diff is real.
-      - name: Verify generated localisations are in sync
-        run: |
-          dart run intl_utils:generate
-          git diff --exit-code --stat lib/core/translation/generated \
-            || { echo "::error::lib/core/translation/generated is stale - run 'make generate' and commit the result"; exit 1; }
-
-      # en is the template; a key added to it and forgotten in ru or uz ships
-      # as a blank string in that language, and nothing else catches it.
-      - name: Check .arb key parity across en / ru / uz
-        run: |
-          python3 - <<'PY'
-          import json, sys
-          locales = ("en", "ru", "uz")
-          keys = {}
-          for loc in locales:
-              with open(f"lib/core/translation/l10n/intl_{loc}.arb", encoding="utf-8") as handle:
-                  keys[loc] = {k for k in json.load(handle) if not k.startswith("@")}
-          base = keys["en"]
-          failed = False
-          for loc in locales[1:]:
-              missing = sorted(base - keys[loc])
-              extra = sorted(keys[loc] - base)
-              if missing:
-                  print(f"::error::intl_{loc}.arb is missing {len(missing)} keys: {missing[:10]}")
-                  failed = True
-              if extra:
-                  print(f"::error::intl_{loc}.arb has {len(extra)} keys en does not: {extra[:10]}")
-                  failed = True
-          print(f"{len(base)} strings per locale")
-          sys.exit(1 if failed else 0)
-          PY
-
-      - name: Analyze
-        run: flutter analyze
-
-      - name: Test
-        run: flutter test --reporter=expanded
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Android build and native policy tests
-        run: |
-          # Flutter creates the ignored Gradle wrapper/local SDK configuration.
-          flutter build apk --debug
-          android/gradlew -p android :app:testDebugUnitTest :app:assembleDebugAndroidTest
-
-  openapi-drift:
-    name: Vendored OpenAPI matches production
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    # The vendored spec sat two versions behind for months, and the app shipped
-    # calls to endpoints that had already been deleted. This is the guard for
-    # that class of bug.
-    steps:
-      - uses: actions/checkout@v5
-
-      - name: Compare lib/api_reference/api.json with api.safini.fun
+      - name: Vendored OpenAPI matches production
+        if: steps.plan.outputs.openapi == 'true'
         run: |
           if ! curl -fsS --max-time 30 https://api.safini.fun/openapi.json -o /tmp/live.json; then
             echo "::warning::Could not reach api.safini.fun; skipping the drift check."
@@ -114,7 +48,6 @@ jobs:
           fi
           python3 - <<'PY'
           import json, sys
-
           def routes(path):
               with open(path, encoding="utf-8") as handle:
                   spec = json.load(handle)
@@ -123,19 +56,122 @@ jobs:
                   for route, methods in spec["paths"].items()
                   for method in methods
               }
-
           live_version, live = routes("/tmp/live.json")
           vendored_version, vendored = routes("lib/api_reference/api.json")
-
-          stale = sorted(vendored - live)
-          missing = sorted(live - vendored)
+          stale, missing = sorted(vendored - live), sorted(live - vendored)
           for route in stale:
               print(f"::error::vendored spec still describes {route}, which the API no longer serves")
           for route in missing:
               print(f"::error::live API serves {route}, which the vendored spec does not describe")
           if stale or missing:
-              print(f"vendored {vendored_version}, live {live_version}")
-              print("Refresh: make openapi")
+              print(f"vendored {vendored_version}, live {live_version}; refresh: make openapi")
               sys.exit(1)
           print(f"In sync at {live_version}: {len(live)} routes")
           PY
+
+  analyze-and-test:
+    name: Flutter analysis and tests
+    needs: checks
+    if: needs.checks.outputs.flutter == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      # Pin the SDK: changing text metrics must be a deliberate upgrade.
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.1
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Verify generated localisations are in sync
+        if: needs.checks.outputs.localization == 'true'
+        run: |
+          dart run intl_utils:generate
+          git diff --exit-code --stat lib/core/translation/generated \
+            || { echo "::error::Generated localisations are stale; run make generate"; exit 1; }
+      - name: Check .arb key parity across en / ru / uz
+        if: needs.checks.outputs.localization == 'true'
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          keys = {}
+          for loc in ("en", "ru", "uz"):
+              with open(f"lib/core/translation/l10n/intl_{loc}.arb", encoding="utf-8") as handle:
+                  keys[loc] = {k for k in json.load(handle) if not k.startswith("@")}
+          failed = False
+          for loc in ("ru", "uz"):
+              missing, extra = sorted(keys["en"] - keys[loc]), sorted(keys[loc] - keys["en"])
+              if missing or extra:
+                  print(f"::error::intl_{loc}.arb missing: {missing[:10]}; extra: {extra[:10]}")
+                  failed = True
+          print(f"{len(keys['en'])} strings per locale")
+          sys.exit(failed)
+          PY
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub --reporter=expanded
+
+  android:
+    name: Android build and policy tests
+    needs: checks
+    if: needs.checks.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.1
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      # One ABI is enough for a compile smoke check; store builds remain multi-ABI.
+      # Flutter also creates the ignored wrapper and local SDK configuration.
+      - run: flutter build apk --debug --no-pub --target-platform android-arm64
+        env:
+          GRADLE_OPTS: -Dorg.gradle.caching=true
+      - name: Native unit tests and device-test APK compilation
+        run: android/gradlew -p android -Ptarget-platform=android-arm64 --build-cache :app:testDebugUnitTest :app:assembleDebugAndroidTest
+
+  native:
+    name: iOS build and policy tests
+    needs: checks
+    if: needs.checks.outputs.ios == 'true' || needs.checks.outputs.swift == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Swift policy tests
+        if: needs.checks.outputs.swift == 'true'
+        run: swift test
+      - uses: subosito/flutter-action@v2
+        if: needs.checks.outputs.ios == 'true'
+        with:
+          flutter-version: 3.47.1
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        if: needs.checks.outputs.ios == 'true'
+      - name: Compile app and Screen Time extensions without distribution signing
+        if: needs.checks.outputs.ios == 'true'
+        run: flutter build ios --release --no-codesign --no-pub
+
+  result:
+    name: CI
+    if: always()
+    needs: [checks, analyze-and-test, android, native]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v5
+      - name: Require every selected check to succeed
+        env:
+          CI_NEEDS: ${{ toJSON(needs) }}
+        run: python3 scripts/ci/plan.py verify
