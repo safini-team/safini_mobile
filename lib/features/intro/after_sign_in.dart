@@ -6,6 +6,7 @@ import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubi
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
 import 'package:safini/features/intro/intro_store.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
+import 'package:safini/features/subscription/pro_cubit.dart';
 
 /// Where a signed-in account goes: the child or parent home, the role
 /// chooser for a new account, or, when this phone holds onboarding answers
@@ -37,6 +38,10 @@ Future<void> routeSignedIn(BuildContext context, String? accountType) async {
       }
       // An existing family keeps what it has; the answers were for a new one.
       if (pending != null) await store?.clear();
+      if (store != null && store.paywallDue && await _stillNeedsPro()) {
+        router.replaceAll([const NamedRoute('trial')]);
+        return;
+      }
       router.replace(const NamedRoute('parentHome'));
     default:
       if (pending != null) {
@@ -45,4 +50,18 @@ Future<void> routeSignedIn(BuildContext context, String? accountType) async {
         router.replace(const NamedRoute('roleSelection'));
       }
   }
+}
+
+/// A hard paywall was left open (SAF-302): it comes back unless the family
+/// got Pro since, from this phone or another parent.
+Future<bool> _stillNeedsPro() async {
+  if (!sellsInApp()) return false;
+  final pro = getIt<ProCubit>();
+  await pro.refresh();
+  if (pro.state.plan == null) return false;
+  if (pro.state.isPro) {
+    await getIt<IntroStore>().setPaywallDue(false);
+    return false;
+  }
+  return true;
 }

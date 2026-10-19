@@ -96,10 +96,12 @@ class ProPaywallV3 extends StatefulWidget {
   });
 
   final PaywallLayout layout;
-  final VoidCallback onClose;
+
+  /// Null on a hard paywall: there is no close button at all.
+  final VoidCallback? onClose;
   final PaywallPlan? plan;
 
-  /// The close button fades in after this (canvas: 3 s in onboarding).
+  /// The close button fades in after this (5 s in onboarding).
   final Duration closeDelay;
 
   /// Restore, terms, privacy and the promo code, from the screen around it.
@@ -161,6 +163,7 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
   // ── shared parts ──
 
   Widget _close() {
+    if (widget.onClose == null) return const SizedBox(width: 44, height: 44);
     return AnimatedOpacity(
       opacity: _canClose ? 1 : 0,
       duration: const Duration(milliseconds: 400),
