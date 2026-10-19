@@ -30,8 +30,9 @@ class Native extends ScreenTimeService {
   };
   @override
   Future<Map<String, dynamic>> releaseStatus() async {
-    if (statusUnavailable)
+    if (statusUnavailable) {
       throw const ScreenTimeException('unavailable', 'no native observation');
+    }
     return status;
   }
 
