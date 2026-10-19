@@ -172,20 +172,24 @@ void main() {
     expect(adapter.calls, greaterThan(before));
   });
 
-  testWidgets('iOS stays quiet when Screen Time is healthy and recent', (
-    tester,
-  ) async {
-    adapter.ios = {
-      'platform': 'ios',
-      'authorization': 'approved',
-      'monitoring_active': true,
-      'updated_at': DateTime.now().toUtc().toIso8601String(),
-    };
-    await pumpCard(tester, 'child-ios-ok');
-    expect(find.byType(ListTile), findsNothing);
-    expect(find.text('iOS Screen Time · last reported status'), findsNothing);
-    expect(find.textContaining('Monitoring configured'), findsNothing);
-  });
+  testWidgets(
+    'iOS shows the last reported monitoring status even when recent',
+    (tester) async {
+      adapter.ios = {
+        'platform': 'ios',
+        'authorization': 'approved',
+        'monitoring_active': true,
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
+      };
+      await pumpCard(tester, 'child-ios-ok');
+      expect(find.byType(ListTile), findsOneWidget);
+      expect(
+        find.text('iOS Screen Time · last reported status'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Monitoring configured'), findsOneWidget);
+    },
+  );
 
   testWidgets('iOS status stays compact and below the notch', (tester) async {
     adapter.ios = {
@@ -235,6 +239,23 @@ void main() {
       tester.getTopLeft(find.byType(ListTile)).dy,
       greaterThanOrEqualTo(47),
     );
+  });
+
+  testWidgets('failed refresh labels the last known iOS report as unverified', (
+    tester,
+  ) async {
+    adapter.ios = {
+      'platform': 'ios',
+      'authorization': 'approved',
+      'monitoring_active': true,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    };
+    await pumpCard(tester, 'child-ios');
+    adapter.code = 500;
+    await tester.tap(find.byType(ListTile));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Could not check protection'), findsOneWidget);
+    expect(find.text('iOS Screen Time · last reported status'), findsOneWidget);
   });
 
   testWidgets('iOS without Screen Time says limits are off and what to do', (

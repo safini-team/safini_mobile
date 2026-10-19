@@ -8,6 +8,7 @@ class Native extends ScreenTimeService {
   @override
   bool get isSupported => true;
   int installations = 0;
+  ScreenTimeException? configurationFailure;
   ScreenTimeMember? member;
   final List<ScreenTimeMember> authorizeCalls = [];
 
@@ -33,6 +34,7 @@ class Native extends ScreenTimeService {
     Map<String, dynamic> policy,
   ) async {
     installations++;
+    if (configurationFailure != null) throw configurationFailure!;
     return status;
   }
 
@@ -111,6 +113,7 @@ void main() {
     await cubit.refresh();
     expect(cubit.state.ready, isTrue);
     expect(cubit.state.syncFailed, isTrue);
+    expect(cubit.canPurchase('child', 'roblox'), isFalse);
     expect(native.installations, 1);
   });
   test(
@@ -123,6 +126,85 @@ void main() {
       };
       await cubit.start('child');
       expect(cubit.state.ready, isFalse);
+    },
+  );
+  test(
+    'cold offline start restores installed rules without allowing redemption',
+    () async {
+      native.status = {
+        ...native.status,
+        'rules': [
+          {'app_slug': 'roblox', 'display_name': 'Roblox', 'is_blocked': false},
+        ],
+      };
+      dio.interceptors.clear();
+      dio.interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (r, h) => h.reject(DioException(requestOptions: r)),
+        ),
+      );
+      await cubit.start('child');
+      expect(cubit.state.ready, isTrue);
+      expect(cubit.state.rules.single['app_slug'], 'roblox');
+      expect(cubit.state.syncFailed, isTrue);
+      expect(cubit.canPurchase('child', 'roblox'), isFalse);
+    },
+  );
+  test(
+    'a failed policy fetch still reports revocation to the parent',
+    () async {
+      native.status = {
+        ...native.status,
+        'authorization': 'denied',
+        'monitoring_active': false,
+      };
+      dio.interceptors.clear();
+      dio.interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (r, h) {
+            requests.add(r);
+            if (r.method == 'GET') {
+              h.reject(DioException(requestOptions: r));
+            } else {
+              h.resolve(Response(requestOptions: r, data: {}));
+            }
+          },
+        ),
+      );
+      await cubit.start('child');
+      expect(requests.last.method, 'PUT');
+      expect(requests.last.data['authorization'], 'denied');
+      expect(cubit.state.ready, isFalse);
+      expect(cubit.state.syncFailed, isTrue);
+    },
+  );
+  test(
+    'failed native installation reports the installed policy and requires retry',
+    () async {
+      native.configurationFailure = const ScreenTimeException(
+        'policy_failed',
+        'monitor unavailable',
+      );
+      native.status = {
+        ...native.status,
+        'all_mapped': false,
+        'monitoring_active': false,
+        'rules': [],
+      };
+      await cubit.start('child');
+      expect(requests.last.method, 'PUT');
+      expect(requests.last.data['monitoring_active'], isFalse);
+      expect(cubit.state.rules, isEmpty);
+      expect(cubit.state.errorCode, 'policy_failed');
+      expect(cubit.canPurchase('child', 'roblox'), isFalse);
+    },
+  );
+  test(
+    'a partial selection cannot spend coins even with an active schedule',
+    () async {
+      native.status = {...native.status, 'all_mapped': false};
+      await cubit.start('child');
+      expect(cubit.canPurchase('child', 'roblox'), isFalse);
     },
   );
   test(
@@ -143,13 +225,16 @@ void main() {
       expect(cubit.state.errorCode, 'invalid_account');
     },
   );
-  test('a non-account authorization failure is surfaced, not retried', () async {
-    native.childAuthFailure = 'restricted';
-    await cubit.start('child');
-    await cubit.authorize();
-    expect(native.authorizeCalls, [ScreenTimeMember.child]);
-    expect(cubit.state.errorCode, 'restricted');
-  });
+  test(
+    'a non-account authorization failure is surfaced, not retried',
+    () async {
+      native.childAuthFailure = 'restricted';
+      await cubit.start('child');
+      await cubit.authorize();
+      expect(native.authorizeCalls, [ScreenTimeMember.child]);
+      expect(cubit.state.errorCode, 'restricted');
+    },
+  );
   test(
     'late policy response after sign-out cannot reinstall the old child policy',
     () async {

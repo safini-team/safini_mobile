@@ -85,9 +85,20 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
     );
     Map<String, dynamic> status = previous.status;
     List<Map<String, dynamic>> rules = previous.rules;
+    Object? failure;
+    void readStatus(Map<String, dynamic> value) {
+      // A cached policy belongs to a child, not to whichever session happens
+      // to be open now. Never report or spend against another child's policy.
+      status = value['child_id'] == childId ? value : {};
+      if (status['rules'] case final List cached) {
+        rules = cached.map((r) => Map<String, dynamic>.from(r as Map)).toList();
+      } else if (status.isEmpty) {
+        rules = [];
+      }
+    }
+
     try {
-      status = await native.releaseStatus();
-      if (status["child_id"] != childId) status = {};
+      readStatus(await native.releaseStatus());
       if (generation != _generation) return;
       final response = await dio.get<Map<String, dynamic>>(
         '/v1/children/$childId/screen-time-policy',
@@ -97,42 +108,55 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       if (policy['child_id'] != childId) {
         throw StateError('Policy child mismatch');
       }
-      rules = (policy['apps'] as List)
+      final incomingRules = (policy['apps'] as List)
           .map((r) => Map<String, dynamic>.from(r as Map))
           .toList();
-      status = await native.configurePolicy(policy);
+      readStatus(await native.configurePolicy(policy));
       if (generation != _generation) return;
-      // Explicit allowlist: never forward mapped slugs, Apple tokens or report data.
-      await dio.put(
-        '/v1/children/$childId/screen-time-status',
-        data: {
-          'platform': 'ios',
-          for (final key in [
-            'authorization',
-            'selected_applications',
-            'selected_categories',
-            'shield_active',
-            'monitoring_active',
-          ])
-            key: status[key],
-        },
-      );
-      if (generation == _generation) {
-        emit(IosScreenTimeState(status: status, rules: rules));
-      }
+      if (status.isEmpty) throw StateError('Native policy child mismatch');
+      rules = incomingRules;
     } catch (e) {
-      if (generation == _generation) {
-        emit(
-          IosScreenTimeState(
-            status: status,
-            rules: rules,
-            syncFailed: true,
-            error: e is ScreenTimeException ? e.message : null,
-            errorCode: e is ScreenTimeException ? e.code : null,
-          ),
-        );
+      failure = e;
+      // Installation may have rolled back. Report what is actually installed,
+      // even when the policy endpoint or the monitor could not be updated.
+      try {
+        readStatus(await native.releaseStatus());
+      } catch (_) {
+        // Keep the last observation; purchases remain disabled on sync failure.
       }
     }
+    if (generation != _generation) return;
+    if (status.isNotEmpty) {
+      try {
+        // Explicit allowlist: never forward mapped slugs, Apple tokens or report data.
+        await dio.put(
+          '/v1/children/$childId/screen-time-status',
+          data: {
+            'platform': 'ios',
+            for (final key in [
+              'authorization',
+              'selected_applications',
+              'selected_categories',
+              'shield_active',
+              'monitoring_active',
+            ])
+              key: status[key],
+          },
+        );
+      } catch (e) {
+        failure ??= e;
+      }
+    }
+    if (generation != _generation || isClosed) return;
+    emit(
+      IosScreenTimeState(
+        status: status,
+        rules: rules,
+        syncFailed: failure != null,
+        error: failure is ScreenTimeException ? failure.message : null,
+        errorCode: failure is ScreenTimeException ? failure.code : null,
+      ),
+    );
   }
 
   Future<void> authorize() async {
@@ -173,7 +197,9 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
 
   bool canPurchase(String childId, String slug) =>
       _childId == childId &&
-      state.authorized &&
+      !state.busy &&
+      !state.syncFailed &&
+      state.ready &&
       state.monitoring &&
       state.mapped.contains(slug) &&
       state.status["global_blocked"] != true &&

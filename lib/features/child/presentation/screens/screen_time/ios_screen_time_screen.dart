@@ -34,11 +34,22 @@ class _IosScreenTimeGateState extends State<IosScreenTimeGate>
   }
 
   Future<void> _start() async {
-    final profile = await getIt<ProfileController>().fetchMe();
-    if (!mounted) return;
-    final id = profile.fold((_) => null, (p) => p.childId);
-    setState(() => _profileFailed = id == null);
-    if (id != null) await cubit.start(id);
+    final session = context.read<AuthSessionCubit>();
+    final userId = session.state.userId;
+    try {
+      final profile = await getIt<ProfileController>().fetchMe();
+      if (!mounted || session.state.userId != userId) return;
+      // The profile repository can return its offline cache. A cache from a
+      // previous account must never bind this session to that account's child.
+      final id = profile.fold(
+        (_) => null,
+        (p) => userId != null && p.userId == userId ? p.childId : null,
+      );
+      setState(() => _profileFailed = id == null);
+      if (id != null) await cubit.start(id);
+    } catch (_) {
+      if (mounted) setState(() => _profileFailed = true);
+    }
   }
 
   @override

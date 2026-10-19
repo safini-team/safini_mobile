@@ -216,16 +216,23 @@ extension ScreenTimeManager {
     let authorized = authorizationStatus() == "approved"
     let mapped = shared.selections
     let slugs = shared.policy?.apps.compactMap { mapped[$0.app_slug]?.applicationTokens.isEmpty == false ? $0.app_slug : nil } ?? []
+    let allMapped = shared.policy.map { $0.apps.allSatisfy { mapped[$0.app_slug]?.applicationTokens.isEmpty == false } } ?? false
     if authorized { shared.refreshShields() }
     return [
       "child_id": shared.policy?.child_id ?? "",
       "policy_loaded": shared.policy != nil,
-      "all_mapped": shared.policy.map { $0.apps.allSatisfy { mapped[$0.app_slug]?.applicationTokens.isEmpty == false } } ?? false,
+      "all_mapped": allMapped,
+      // Local policy metadata lets a previously paired child reopen offline.
+      // No selections or activity report data are included.
+      "rules": shared.policy?.apps.map { rule -> [String: Any] in
+        ["app_slug": rule.app_slug, "display_name": rule.display_name,
+         "is_blocked": rule.is_blocked, "is_limited": rule.is_limited]
+      } ?? [],
       "authorization": authorizationStatus(),
       "selected_applications": shared.allApplications.count,
       "selected_categories": 0,
       "shield_active": authorized && shared.defaults.bool(forKey: "shieldActive"),
-      "monitoring_active": authorized && DeviceActivityCenter().activities.contains(ScreenTimeStore.activity),
+      "monitoring_active": authorized && allMapped && DeviceActivityCenter().activities.contains(ScreenTimeStore.activity),
       "global_blocked": shared.policy?.global_limit_minutes.map { $0 == 0 || shared.reached("@global", minutes: $0) } ?? false,
       "mapped_slugs": slugs,
     ]
