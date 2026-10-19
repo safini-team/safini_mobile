@@ -9,6 +9,7 @@ class Native extends ScreenTimeService {
   bool get isSupported => true;
   int installations = 0;
   ScreenTimeException? configurationFailure;
+  bool statusUnavailable = false;
   ScreenTimeMember? member;
   final List<ScreenTimeMember> authorizeCalls = [];
 
@@ -28,7 +29,12 @@ class Native extends ScreenTimeService {
     'private_token': 'never-upload',
   };
   @override
-  Future<Map<String, dynamic>> releaseStatus() async => status;
+  Future<Map<String, dynamic>> releaseStatus() async {
+    if (statusUnavailable)
+      throw const ScreenTimeException('unavailable', 'no native observation');
+    return status;
+  }
+
   @override
   Future<Map<String, dynamic>> configurePolicy(
     Map<String, dynamic> policy,
@@ -116,6 +122,18 @@ void main() {
     expect(cubit.canPurchase('child', 'roblox'), isFalse);
     expect(native.installations, 1);
   });
+  test(
+    'native observation failure cannot give an old report a fresh server timestamp',
+    () async {
+      await cubit.start('child');
+      final before = requests.length;
+      native.statusUnavailable = true;
+      await cubit.refresh();
+      expect(requests.length, before);
+      expect(cubit.state.syncFailed, isTrue);
+      expect(cubit.canPurchase('child', 'roblox'), isFalse);
+    },
+  );
   test(
     'authorization without a configured policy cannot bypass setup',
     () async {

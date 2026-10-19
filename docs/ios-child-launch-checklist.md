@@ -24,7 +24,8 @@ production configuration change is part of this work.
 - Native installed-rule metadata restores the child setup state after a cold
   offline start. Apple selections and detailed usage never enter that metadata.
 - The child can report its actual native state even if policy retrieval or
-  installation fails. Partial app linking reports monitoring as incomplete.
+  installation fails. A native observation failure never uploads an old snapshot
+  with a new server timestamp. Partial app linking reports monitoring as incomplete.
 - The child gate rejects an offline profile cached for another authenticated
   user and exposes retry if profile retrieval throws.
 - The parent always sees the last iOS monitoring observation and timestamp.
@@ -40,11 +41,11 @@ production configuration change is part of this work.
 | --- | --- | --- |
 | Swift policy baseline and regression suite | PASS: 11 tests | `swift test --scratch-path /private/tmp/safini-ios-child-validation/swift-build`; expiry at Bishkek midnight, zero cap, manual/global precedence, earned extension, independent callbacks, restart persistence, legacy data, removing rules and overflow. This tests native policy logic, not Apple callback delivery. |
 | Focused Flutter suite | PASS: 44 tests at first run | Setup EN/RU/UZ with large text, authorization rejection, pairing watch, token allowlist, offline sync, account changes, parent status, redemption guards. More regression cases added for the full run. |
-| Full Flutter suite | PASS: 939 passed, 1 skipped | Log: `/private/tmp/safini-ios-child-validation/flutter-full.log`. |
+| Full Flutter suite | PASS: 939 passed, 1 skipped; subsequent status-freshness suite 14 passed | Log: `/private/tmp/safini-ios-child-validation/flutter-full.log`. |
 | Flutter analysis | PASS at first run | Local Flutter 3.47.0 / Dart 3.13.0; CI pins Flutter 3.47.1. Rerun after final edits. |
 | Public API route/schema check | PASS | Live OpenAPI 0.1.3 exposes policy GET and status GET/PUT. Status rejects additional properties and accepts authorization/counts/shield/monitoring fields. This does not establish runtime authorization or a successful authenticated request. |
-| Unsigned native/app compilation | Pending | Xcode 27.0; dedicated DerivedData and `build/ios-child-validation`. |
-| UI on iPhone 14 Pro Max simulator | Pending | User supplied simulator `4E941E3B-D8DA-40EB-A30C-E032EDD62FFD`, iOS 26.5, Apple Account signed in. Preserve its data and account. |
+| Unsigned native/app compilation | PASS: simulator app + monitor/report | Xcode 27.0; dedicated DerivedData and `build/ios-child-validation`. Hardware release build pending. |
+| UI on iPhone 14 Pro Max simulator | PARTIAL: preview child entry reaches login; Apple sign-in returns authorization error 1000 on unsigned build | User supplied simulator `4E941E3B-D8DA-40EB-A30C-E032EDD62FFD`, iOS 26.5, Apple Account signed in. Preserve its data and account. |
 | Dedicated blank child simulator | Created | Device set `/private/tmp/safini-ios-child-validation/simulators`, device `CBC23245-D6B1-4535-A5A9-8B607B59AA7D`. No existing simulator reset. |
 | Android parent device | Unavailable | `adb devices -l` returned no devices. Shared parent widget tests run on the Flutter host; this is not an Android end-to-end pass. |
 | Physical child iPhone | Unavailable for this run | A personal iPhone is connected, but is not designated for child-account QA. User requested simulators first. No install, account change or reset on that phone. |
@@ -54,6 +55,12 @@ selected evidence before temporary storage is cleaned. Existing `pubspec.yaml`
 version bump and untracked SwiftPM resolution files are excluded from the PR.
 
 ## Signed physical child iPhone matrix (all unchecked)
+
+The current release gate prevents the stock release child journey. First run
+this matrix on a signed physical-device debug preview with
+`--dart-define=IOS_CHILD_MODE_PREVIEW=true`. Physical results may justify a
+separate gate-removal candidate; repeat the journey on that signed release
+candidate before release approval. No simulator-only gate-removal is acceptable.
 
 Use an approved **non-production QA family** and a child Apple Account in the
 supervising guardian's Apple Family Sharing group. Record app commit, version,

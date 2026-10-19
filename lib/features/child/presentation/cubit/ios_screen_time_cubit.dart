@@ -86,10 +86,12 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
     Map<String, dynamic> status = previous.status;
     List<Map<String, dynamic>> rules = previous.rules;
     Object? failure;
+    bool observedNativeStatus = false;
     void readStatus(Map<String, dynamic> value) {
       // A cached policy belongs to a child, not to whichever session happens
       // to be open now. Never report or spend against another child's policy.
       status = value['child_id'] == childId ? value : {};
+      observedNativeStatus = status.isNotEmpty;
       if (status['rules'] case final List cached) {
         rules = cached.map((r) => Map<String, dynamic>.from(r as Map)).toList();
       } else if (status.isEmpty) {
@@ -119,6 +121,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       failure = e;
       // Installation may have rolled back. Report what is actually installed,
       // even when the policy endpoint or the monitor could not be updated.
+      observedNativeStatus = false;
       try {
         readStatus(await native.releaseStatus());
       } catch (_) {
@@ -126,7 +129,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       }
     }
     if (generation != _generation) return;
-    if (status.isNotEmpty) {
+    if (observedNativeStatus && status.isNotEmpty) {
       try {
         // Explicit allowlist: never forward mapped slugs, Apple tokens or report data.
         await dio.put(
