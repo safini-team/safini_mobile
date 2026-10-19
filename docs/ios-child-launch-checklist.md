@@ -1,188 +1,206 @@
 # iPhone child campaign launch checklist
 
-Audited **2026-10-19** against `50c90f2`; final code candidate `7698e02`.
-Drafts: [standalone authorization and sync](https://github.com/safini-team/safini_mobile/pull/197),
-[branded shields](https://github.com/safini-team/safini_mobile/pull/198), and
-[iPhone parent catalog and campaign evidence](https://github.com/safini-team/safini_mobile/pull/202), stacked in that order.
+Updated **2026-10-20**. Original audit: `50c90f2`; final code revision: `df3043fef2eac260b80911f5c6b9983ce5a6b9f6`.
+Drafts are stacked: [#197 authorization/sync/status](https://github.com/safini-team/safini_mobile/pull/197),
+[#198 branded shields](https://github.com/safini-team/safini_mobile/pull/198),
+[#202 parent rules and simulator fixes](https://github.com/safini-team/safini_mobile/pull/202).
 
-**Launch decision: BLOCKED.** Keep `lib/core/config/platform_support.dart` gated.
-The preview flag only works in debug. Simulator results cannot authorize gate
-removal. No merge, deployment, store submission or production configuration
-change is included in these drafts.
+**Release decision: BLOCKED.** Keep `lib/core/config/platform_support.dart` gated.
+`IOS_CHILD_MODE_PREVIEW=true` enables debug QA only. Individual authorization
+worked on the designated simulator, but no target app could be selected there.
+No actual shield, timed allowance or successful redemption has been proved.
+No merge, deploy, store submission or production configuration change is authorized.
 
 ## Linear reconciliation
 
-| Issue | Current implementation / issue status | Remaining release evidence |
+Read against current code and issue state on October 20; older descriptions are
+not used as proof that implementation is absent.
+
+| Issue | Current state | Work / remaining evidence |
 | --- | --- | --- |
-| [SAF-259](https://linear.app/safini-team/issue/SAF-259) | Todo. Release child entry remains gated in role selection, intro and child routing. | Signed physical child-iPhone matrix below; no qualifying recording was attached at audit. |
-| [SAF-154](https://linear.app/safini-team/issue/SAF-154) | Done. Old “nothing sent” description is stale: native status upload and parent display already exist (PR #83). This work hardens freshness and failed-refresh feedback. | Both parent platforms with a signed child; endpoint access controls and failure/revocation observations. |
-| [SAF-156](https://linear.app/safini-team/issue/SAF-156) | Done. Old iOS no-op description is stale: policy mapping, monitor and Managed Settings store already exist (PR #83). This work hardens persistence and fixes the unreachable iPhone parent rule picker. | Actual shields, thresholds, offline/reboot/midnight behavior and earned extensions. |
-| [SAF-155](https://linear.app/safini-team/issue/SAF-155) | Todo. Monitor/App Group/system shields already exist. New ShieldConfiguration and ShieldAction targets complete the remaining implementation scope. | Signed-device appearance/actions and distribution grants for both new targets. |
+| [SAF-259](https://linear.app/safini-team/issue/SAF-259) | Todo; release child entry is gated. | Signed physical matrix below remains the release blocker. |
+| [SAF-154](https://linear.app/safini-team/issue/SAF-154) | Done; native status upload and parent display already exist in PR #83. The old “nothing sent” description is stale. | #197 hardens child identity, freshness and failure reporting. Observe a signed child from both parent platforms. |
+| [SAF-156](https://linear.app/safini-team/issue/SAF-156) | Done; mapping, Device Activity and Managed Settings already exist in PR #83. The old iOS no-op description is stale. | Persistence/preflight fixes and reachable parent catalog are prepared. Real thresholds/shields remain unverified. |
+| [SAF-155](https://linear.app/safini-team/issue/SAF-155) | Todo; monitor/App Group/system shields already exist. | #198 adds configuration/action extensions. Their appearance, actions and distribution grants still need physical validation. |
 
 ## Fixes prepared
 
-- Request standalone `.individual` authorization. EN/RU/UZ/KY/KK setup/error copy
-  no longer requires Apple Family Sharing or a child Apple Account. The device
-  user can revoke access or remove Safini; uninstall resistance is not promised.
-- Require current successful policy/native preflight before redemption. A
-  successful purchase followed by failed sync retries syncing without another
-  debit. Installed safe rule metadata restores setup after offline reopening.
-- Bind cached profiles and native state to the authenticated child. Profile
-  failures expose retry. Failed native observation cannot refresh an old parent
-  report's timestamp; status upload uses an explicit six-field allowlist.
-- Always show the last iOS observation/timestamp on the parent and mark a failed
-  refresh unverified. Partial app linking does not report complete monitoring.
-- Persist native callbacks in independent date/event keys, retaining legacy
-  reached thresholds. Native policy tests cover expiry, precedence and overflow.
-- Embed branded configuration/action extensions with all five locales. Close
-  closes the restricted app without granting time or clearing restrictions.
-  Neither new extension has an App Group or networking.
-- Give iPhone parents the existing app catalog instead of an installed-app list
-  Apple does not expose. Catalog defaults and existing settings are preserved;
-  changing the selected child cannot redirect a save. Device report times choose
-  the picker when an old Android inventory remains. Android enforcement is unchanged.
+- Standalone `.individual` authorization and EN/RU/UZ/KY/KK setup/error copy.
+  No Apple Family Sharing or child Apple Account is required. The device user can
+  revoke permission or remove Safini; removal resistance is not promised.
+- Current policy/native preflight before iOS redemption, single in-flight purchase,
+  and sync retry after a successful debit without asking the child to buy again.
+  Cached policy and profiles are bound to the authenticated child.
+- Truthful parent observations: partial mapping is incomplete; native failures
+  cannot give an old report a new timestamp. Only six operational fields upload;
+  Apple tokens and Device Activity report history stay native.
+- Date/event-specific native threshold persistence, bonus expiry and precedence.
+  Branded shield configuration/action extensions include all five locales; Close
+  never grants time. Neither new extension has networking or an App Group.
+- iPhone parents can choose from the app catalog. Existing rule settings survive,
+  and switching children cannot redirect an in-flight save.
+- Simulator-discovered fixes: category-only selection now explains how to choose
+  one app without claiming authorization failed; inactive retained rules no longer
+  trap the child in setup; reactivating a restriction requires mapping/monitoring
+  again; an uncapped offer cannot debit coins.
+- Child-shell shutdown guards discard late profile/friends/store results. Closing
+  during preflight cannot submit a delayed purchase; an old purchase response
+  cannot overwrite a new session's wallet. These fix exceptions observed during
+  the real integration run.
+- Parent Today/Limits no longer invent a four-hour budget when the API cap is
+  null. No-cap states show no daily limit and no remaining allowance. A first
+  increase explicitly saves 30 minutes; failed saves keep the no-cap display.
+  Android enforcement, analytics infrastructure and billing are unchanged.
 
-## Verified automated results
+## Automated validation
 
-| Check | Result | Evidence and limits |
+| Check | Verified result | Evidence / boundary |
 | --- | --- | --- |
-| Full Flutter suite | **955 passed, 1 skipped** | `flutter-catalog-full.log`; final catalog candidate, all five locales. |
-| Flutter analysis | **PASS, no issues** | `catalog-analysis.log`. Local Flutter 3.47.0 / Dart 3.13; CI pins 3.47.1. |
-| Catalog/platform regressions | **16 passed** | `catalog-tests.log`: real rule-write path with fake API, catalog defaults, preservation, search, retry, child-switch isolation, timestamp routing, Android picker and large text at 320×568 in five locales. |
-| Swift policy tests | **11 passed** | `swift-tests.log`; base/bonus thresholds, Bishkek midnight expiry, zero cap, manual/global precedence, independent callbacks, restart persistence, legacy data, rule removal, overflow. Does not prove Apple delivers callbacks. |
-| Native iOS XCTest | **3 passed on designated 14 PM simulator** | `native-ios-tests.xcresult`, `xcode-native-tests.log`: event decoding, invalid policy preserves installed state, embedded extension versions. Native implementation unchanged by catalog follow-up. |
-| Native compilation | **PASS** | Debug preview app plus all four extensions: `xcode-final-preview.log`. Final unsigned arm64 release including catalog: `xcode-catalog-release.log`. Version 1.1.2 (38); release has no preview define. |
-| Packaging and resources | **PASS** | All five bundle IDs, versions, extension points and shield locales checked on built products. Five native strings/plists lint; both shield sources SDK type-check; Ruby target generator is idempotent. |
-| Signing validator negative check | **PASS, rejects unsigned release** | XML entitlement parser checked on a local ad-hoc copy. Actual signed distribution grants/profiles remain unverified. |
-| CI | **#197 and #198 PASS** | [#197 at 4ed6fc7](https://github.com/safini-team/safini_mobile/actions/runs/39273105941), [#198 at 18c43de](https://github.com/safini-team/safini_mobile/actions/runs/39273118528). Check #202 for its current revision. |
+| Full Flutter suite | **975 passed, 1 skipped** | `simulator-e2e/launch-full-flutter.log`; Flutter 3.47.0 / Dart 3.13. |
+| Flutter analysis | **PASS** | `simulator-e2e/launch-analysis.log`, no issues. |
+| Focused child lifecycle/setup/purchase tests | **40 passed** | `simulator-e2e/lifecycle-flutter-tests.log`; selection copy in five locales, disposal and purchase races. |
+| Parent budget display/layout | **20 passed** | `simulator-e2e/budget-display-tests.log` and final full suite; no saved cap, server remaining, failed save, zero cap, five locales at 320×568 / 1.5 text scale. |
+| Parent catalog/platform regressions | **16 passed** | `catalog-tests.log`; save path, preservation, search/retry, child isolation, platform routing, large text. |
+| Swift policy tests | **12 passed** | `simulator-e2e/active-rules-swift-tests.log`; base/bonus thresholds, family midnight expiry, zero/manual/global precedence, restart persistence, rule removal, inactive mapping, overflow. Pure tests do not prove Apple callbacks. |
+| Native XCTest | **4 passed** | `simulator-e2e/launch-native-tests.xcresult`; App Group and UUID-owned private Keychain item, event decoding, invalid policy preservation, embedded versions. No user credential/session read. |
+| Live child integration | **PASS, inactive and restored active rule** | Sanitized reports under `ios-child-validation`; normal authenticated app clients, normal status upload, no policy writes, no fabricated Apple tokens. Full final logs have no post-test disposal exceptions. |
+| Debug simulator build | **PASS, all five bundles** | Effective simulator grants checked with `--simulator`. Normal `lib/main.dart` preview restored on both designated devices. |
+| Unsigned arm64 release | **PASS, all five bundles** | `simulator-e2e/launch-release-build.log`, no preview define; packaging validator passes. This is compilation evidence only. |
+| Validator negative checks | **PASS** | Unsigned simulator rejected for missing effective grants; unsigned release rejected by `--distribution`. No distribution approval is inferred. |
+| CI | Check current draft heads | Earlier #197/#198/#202 revisions passed; final #202 status is recorded in its PR checks. |
 
-Local logs/results are under `/private/tmp/safini-ios-child-validation`.
-Preserve needed native result bundles before temporary storage is cleaned.
+Logs and xcresults are local under `/private/tmp/safini-ios-child-validation`.
+Preserve required evidence before temporary files are cleaned. Raw logs, passwords,
+invites, auth sessions and Apple tokens are excluded from the drafts.
 
-## Verified simulator/API journey
+## Actual simulator/API journey
 
-- [x] Real demo parent login on the dedicated Android API 36 emulator
-  (`SafiniCampaignParentQA_01a1546c`, `emulator-5588`). Secure storage initialized;
-  no PIN overlay; Limits and Family opened. Initial family had zero children.
-- [x] Parent onboarding board A created **iOS Campaign QA 1019**, child ID
-  `a13cc2db-e4f1-4154-90c1-bce92a61034b`. No existing connection was moved and no
-  goal/trial/billing step was run. Initial app-usage GET contained zero rules.
-- [x] Demo child email login and invite claim on **Safini Campaign Child Pairing
-  QA**, `4B3B552D-7290-43BC-A544-A550855D0F97`, iPhone 14 Pro Max / iOS 26.5.
-  The #197/#198 debug preview reached standalone Screen Time setup. Closing and
-  relaunching Safini kept pairing and returned to setup without another code.
-- [x] Allow Screen Time returned **“Screen Time access could not be granted.
-  Try again.”** No Apple approval or token linking occurred. This fresh simulator
-  is unsigned and has no Apple Account; the rejection is not a real-device result.
-- [x] Android parent received the correct child's iOS status:
-  `authorization=notDetermined`, selected counts 0, shields/monitoring false,
-  with a fresh server timestamp. The parent warns that limits are not working
-  and directs detailed usage viewing to the child's device.
-- [x] Live catalog YouTube rule saved at its **45-minute** default. Manual block
-  and unblock persisted through the actual parent UI/API. Child foreground sync
-  was exercised; native linking/installed enforcement remains unverified.
+Fixed roles: **14 PM** (`4E941E3B-D8DA-40EB-A30C-E032EDD62FFD`) is the child;
+**Safini Campaign Parent Only QA** (`4B3B552D-7290-43BC-A544-A550855D0F97`)
+is parent-only. Both are iPhone 14 Pro Max / iOS 26.5. The user's Apple Account
+and app data on 14 PM were preserved. Demo email credentials were explicitly
+authorized; no password is recorded here.
 
-[Captured parent status/rule screen](ios-child-validation/android-parent-ios-status.png)
-and [safe result fields](ios-child-validation/android-parent-results.json).
-The QA profile and unblocked YouTube rule remain for continuation; private invite
-codes and temporary credential inputs are excluded from evidence and PRs.
+- [x] Real Android parent login/pairing/rule/status smoke passed on task-owned
+  `SafiniCampaignParentQA_01a1546c` (`emulator-5588`, API 36). Created only the QA
+  child **iOS Campaign QA 1019** (`a13cc2db-e4f1-4154-90c1-bce92a61034b`).
+  The normal Android app was restored after testing; the task emulator is now
+  shut down with its data preserved. No Android enforcement was changed.
+- [x] Parent iPhone normal email login, secure storage, Today/Family/Limits,
+  rule saves and reward approval work. Earlier unsigned-build Keychain `-34018`
+  was resolved by correct simulator packaging, without bypassing the PIN gate.
+- [x] Child email login restored the intended pairing. The actual Apple
+  authorization sheet appeared; the user approved Safini and completed Apple
+  authentication directly. Native `.individual` authorization is **approved**.
+  No family group was configured.
+- [x] Child-only shutdown/boot/relaunch retained pairing and authorization.
+  This proves route/grant persistence only, not counters or shield survival.
+- [x] Parent YouTube add/block/unblock/cap/offer saves persisted. Foreground
+  child policy sync and parent observed timestamps advanced. No app was mapped,
+  so the parent reported **Setup needs attention**, never active protection.
+- [x] With no active app restriction and API global cap **null**, child setup
+  opens tasks after the fix. Live native report: approved, policy loaded,
+  all-required-apps mapped vacuously, selected apps 0, monitor/shield false.
+- [x] Child held the **simulator** task complete; parent saw one review pending,
+  approved it, then showed 1/1 tasks and **100 coins**. Child also showed
+  **100 coins** and completion. Photo proof and Fini auto-approval were off.
+- [x] Child tried the inactive 100-coin time offer. Preflight rejected it with
+  “Screen Time must be configured and the daily cap must allow more time.”
+  Balance stayed **100**. This is a negative redemption check, not a time grant.
+- [x] Restored and reopened the QA YouTube rule: **45-minute daily cap**, manual
+  block off, purchases on, **100 coins → 30 minutes**. Overall cap remains
+  **null**. Child foreground sync returns to app-linking setup because the active
+  rule has no token. Earned balance remains 100.
+- [x] Category-only selection is rejected with actionable selection copy while
+  the Apple grant stays approved. Five-locale regressions pass.
+- [ ] **App selection blocked in this runtime:** native picker has categories
+  but no individual app rows. Entertainment/Other do not expand to apps;
+  searches for installed Safari and Safini stay empty after real app usage and
+  a child-only reboot. Actual YouTube is not installed. No token was fabricated
+  or substituted. Consequently shields, elapsed thresholds, successful redemption,
+  re-shielding, offline enforcement and real midnight remain unproved.
 
-The normal Android `lib/main.dart` app was restored after a second passing
-parent smoke run using `--keep-app-running`. Parent login and the QA child
-survived the package replacement and app relaunch. The earlier return to intro
-was test-runner cleanup: Flutter drive normally uninstalls the tested app.
-No session-storage change was needed. The dedicated emulator is left in parent
-Today, with Android's notification permission choice pending.
-[Normal parent app handoff](ios-child-validation/android-parent-normal-ready.png);
-`android-parent-handoff.log` records the passing repeat. The restored APK contains
-no integration harness or embedded QA credential defines.
+[Earlier Android parent status](ios-child-validation/android-parent-ios-status.png)
+and [safe Android result fields](ios-child-validation/android-parent-results.json).
+Final sanitized follow-up: [simulator results](ios-child-validation/simulator-e2e-results.json),
+[inactive-rule report](ios-child-validation/child-setup-inactive-rules.json), and
+[restored-rule report](ios-child-validation/child-setup-restored-rule.json).
 
-Fresh parent iPhone login also accepted the README credentials. The unsigned
-preview hit Keychain `-34018` at the parent PIN gate; a separate ad-hoc signing
-copy was rejected at launch, then the working preview was restored. No PIN
-bypass or source/release entitlement change was added. A physical parent can use
-the App Store app for pairing/rules/rewards; record its version. The new parent
-catalog/status UI needs a preview build.
+## Required signed physical child-iPhone validation
 
-## Signed physical child-iPhone matrix — all still unchecked
+Use a designated physical iPhone with the user's standalone Apple Account and
+approved Safini QA family. Start with a signed debug preview. A separate reviewed
+gate-removal candidate must later pass again as the exact signed release build.
+An App Store parent may exercise existing pairing/rules/rewards; record its
+version. New catalog/status UI requires the candidate parent build.
 
-First use a signed debug preview with `IOS_CHILD_MODE_PREVIEW=true`. Physical
-results may justify a separate gate-removal candidate; repeat on that signed
-release candidate before release approval. Use the device user's standalone
-Apple Account and designated Safini QA accounts. No iCloud Family Sharing group
-or guardian/child Apple-account relationship is required.
+For each row record commit, build/version, every target's signing/profile grants,
+iPhone/iOS, family timezone, parent platform/version, exact times and redacted
+recording. Repeat parent operations with iPhone and Android where available.
 
-For every row, record commit, app version/build, signing identity/profile grants,
-iPhone model/iOS, Safini family timezone, parent platform/version, exact times,
-and dated recordings. Repeat parent operations with iPhone and Android where
-available; the existing Android emulator can be the parent. Only move this
-task's QA binding when transferring to the designated physical child phone.
-
-| Check | Exact missing evidence / expected result |
+| Check | Exact evidence still missing |
 | --- | --- |
-| Pairing | Physical child claims intended invite; parent connected; expired/used code rejected; cold restart retains correct child. Both screens, codes/account details redacted. Simulator pairing above is partial evidence only. |
-| Authorization | Successful `.individual` device-user approval, deny/cancel/revoke/retry on a signed phone, correct parent status. Record that the user can revoke/remove the app; never claim removal protection. |
-| App selection | Link one matching installed app per rule. Reject empty/category/website/duplicate selection; all links complete; saved links cannot change while authorized. Picker recording and mapped rows. |
-| Parent rules | Add/block/unblock/change/lower/remove per-app caps, remove all rules, add an unmapped rule. Record parent save, child foreground sync, actual shield/release and parent observation on both platforms. |
-| Daily/global caps | Low per-app cap, zero cap and aggregate cap; global/manual block overrides bonus; unselected apps stay outside coverage. Timed target-app use and extension shield with Safini force-quit. |
-| Earn/redeem | Task completion/parent approval, balance, one ledger redemption, extended threshold and re-shield. Force post-purchase sync failure, retry, prove one debit/grant. No raw auth/Apple token evidence. |
-| Parent status | Approved/denied/revoked, partial/full linking and monitor failure reach the right child; timestamps advance; stale/offline observations never imply current protection. No fabricated iOS usage zeros. |
-| Offline | Download rules, disconnect child, kill/reopen. Cached shields/limits persist; redemption cannot proceed; parent change waits until reconnect/foreground sync. Record recovery. |
-| Termination/reboot | Cross threshold with Safini killed; reboot dedicated phone; verify shield/accounting before opening Safini, without duplicate allowance. Simulator route persistence is not this check. |
-| Midnight/timezone | Stay offline across actual family midnight with Safini closed: bonus expires, base resets, zero-base blocks again, manual blocks remain. Repeat with differing phone timezone and a DST family timezone. No simulator clock change counts. |
-| Sign-out/account change | Sign-out preserves restrictions; another child cannot inherit authorized mappings. Device-user revocation permits clean relinking. Record before/after. |
-| Privacy/access | Verify authenticated policy/status/redemption access restrictions and QA payloads. Only six operational status fields; no Apple tokens, selections or usage-report data in API/logs/analytics. |
-| Reports/shields | Today and seven-day local reports; branded shield appearance and every button in EN/RU/UZ/KY/KK on a real blocked app. Buttons must never remove restrictions. |
+| Signing | Distribution Family Controls approval and matching profiles for Runner, ScreenTimeMonitor, ScreenTimeReport, ShieldConfiguration and ShieldAction. Run `--distribution` on the exact export. Source entitlements/unsigned products are insufficient. |
+| Pairing | Physical phone claims intended invite; expired/used codes rejected; correct child retained after cold restart. Record both screens with codes redacted. |
+| Authorization | Standalone approve, deny/cancel, revoke and retry on signed phone; correct parent reports. Record revocable/removable limitation. |
+| App selection | Real matching app token per rule; reject empty/category/website/duplicates; complete linking; revoke/re-authorize for relinking. No surrogate tokens. |
+| Parent rules | Add/block/unblock/lower/remove caps; remove all restrictions; add an unmapped rule. Parent save → foreground child sync → actual shield/release → correct parent observation. |
+| Daily/global limits | Timed low per-app cap, zero cap and aggregate cap; manual/global block overrides bonus; unselected apps outside coverage. Cross threshold with Safini force-quit. |
+| Earn/redeem | Existing simulator earning check repeated on phone; successful debit recorded once in ledger, extended native threshold, re-shield after allowance. Post-purchase sync failure/retry must not debit twice. |
+| Parent status | Approved/denied/revoked, partial/full mapping and monitor failure; right child and truthful timestamps; stale/offline status never claims current protection. Both parent platforms. |
+| Offline | Download rules, disconnect child, kill/reopen; cached shields/limits persist; redemption rejected; new parent rules wait for reconnect/foreground sync; verify recovery. |
+| Termination/reboot | Cross threshold while Safini is killed; reboot phone, verify shield/accounting before opening Safini; no duplicate allowance. Simulator route persistence is insufficient. |
+| Midnight/timezone | Offline across actual family midnight with Safini closed: bonus expires, base resets, zero-base reblocks, manual blocks remain. Repeat differing phone timezone and DST family timezone. Clock manipulation does not count. |
+| Sign-out/account change | Sign-out preserves restrictions; another child cannot inherit mappings; device-user revocation permits clean relinking. |
+| Privacy/access | Confirm authenticated policy/status/redemption access controls. Only six operational fields upload; no Apple tokens, report history or selections in API/logs/analytics. |
+| Reports/shields | Real Today/seven-day local report; branded shield appearance and every button in EN/RU/UZ/KY/KK. Buttons never remove restrictions. |
 
-## Required human actions
+## Human launch actions
 
-- [ ] Designate a physical child iPhone with a standalone Apple Account. The
-  connected personal iPhone has not been installed, reset or reconfigured.
-- [ ] Provide/verify signing for Runner, ScreenTimeMonitor, ScreenTimeReport,
-  ShieldConfiguration and ShieldAction. Confirm Family Controls **distribution**
-  approval and matching profiles for all five bundle IDs, including the new
-  targets. App Group `group.com.safini.app` belongs only to Runner and monitor;
-  report/configuration/action have none. Runner retains Sign in with Apple.
-- [ ] Run `python3 scripts/ios/check_screen_time_bundle.py /path/to/Runner.app
-  --distribution` on the exact exported candidate. Inspect every embedded target;
-  source entitlement files and unsigned builds are insufficient.
-- [ ] Complete and attach the dated physical matrix to SAF-259, linking the exact
-  signed build. Obtain release-owner approval of the verified limitations.
-- [ ] Only then prepare a separate reviewed gate-removal change and rerun signed
-  release validation. This task does not merge, deploy or submit a store build.
-- [ ] Campaign messaging must match verified combinations: limits apply per
-  device to linked apps; new rules need foreground sync; detailed iOS usage stays
-  on the child; standalone authorization is revocable/removable. A campaign
-  promising iPhone child enforcement must wait for physical sign-off.
+- [ ] Designate the physical child phone. The connected personal iPhone was not
+  installed, reset or reconfigured.
+- [ ] Verify signing/Family Controls approvals for all five IDs. App Group
+  `group.com.safini.app` belongs only to Runner and monitor; Runner retains
+  Sign in with Apple. Do not add groups/networking to report/configuration/action.
+- [ ] Complete the matrix and attach dated evidence to SAF-259 for the exact
+  signed build. Obtain release-owner sign-off on supported combinations.
+- [ ] Prepare a separately reviewed gate-removal change only after physical
+  results justify it; repeat on the signed release candidate. Do not release
+  these debug previews or treat a simulator grant as release approval.
+- [ ] Campaign claims must match proven behavior: device-local linked apps,
+  foreground sync for new rules, local detailed usage, revocable standalone
+  authorization. iPhone child enforcement claims must wait for physical sign-off.
 
-## Workspace and reproducibility
+## Workspace / reproduction
 
-No existing simulator was reset. The user's Apple-signed-in 14 PM
-`4E941E3B-D8DA-40EB-A30C-E032EDD62FFD` was preserved; its unsigned Apple sign-in
-returned error 1000, so fresh QA used approved demo email credentials instead.
-Earlier task-only parent simulators `D4D0CCD0-120A-48A8-A71B-4C7AFD2D82C3` and
-`B1D082AB-3ECF-4F18-BB25-FE72B01D380E`, plus the task-only custom-set child
-`CBC23245-D6B1-4535-A5A9-8B607B59AA7D`, are shut down.
+Source and builds are isolated in `/private/tmp/safini-ios-child-validation`.
+No existing simulator was reset; only designated/task-owned simulators were
+started/stopped. Other developers' devices, the primary `main` checkout/index,
+version edits, generated screenshots and SwiftPM files were preserved. Task
+commits use a private Git index; no raw sign-in session was read. The separate
+QA Screen Time probe was never authorized or used to invent app tokens.
 
-The primary checkout was externally changed to `main` (`204b75e`, iOS locale
-metadata follow-up) after code tests/builds. It was left untouched. Final parent
-build inputs are exported from exact task commit `7698e02` under the dedicated
-build directory. Evidence commits update only the task branch through a private
-Git index. Existing `pubspec.yaml` version changes, SwiftPM resolution files and
-regenerated unrelated screenshots remain unstaged/excluded; automatic approval
-review rejected discarding those screenshots. No raw sign-in session was read.
-
-Read-only parent smoke source is `integration_test/ios_parent_status_smoke_test.dart`;
-explicitly authorized credentials must be supplied privately through Dart defines.
-Screenshots are in ignored `artifacts/screenshots/ios-child-parent`. Native checks:
+Simulator builds must use normal Xcode simulator signing:
+`CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES`.
+`CODE_SIGNING_ALLOWED=NO` omits effective `__TEXT,__entitlements`; post-signing an
+unsigned executable does not restore them. Explicitly set
+`FLUTTER_TARGET=lib/main.dart` when restoring normal apps after Flutter drive.
+Use dedicated destinations, DerivedData/build paths, and
+`-parallel-testing-enabled NO`. Never erase/shutdown all simulators.
 
 ```sh
+flutter analyze --no-pub
+flutter test --no-pub
 swift test --scratch-path /private/tmp/safini-ios-child-validation/swift-build
-python3 scripts/ios/check_screen_time_bundle.py /path/to/Runner.app --distribution
+python3 scripts/ios/check_screen_time_bundle.py /path/to/simulator/Runner.app --simulator
+python3 scripts/ios/check_screen_time_bundle.py /path/to/exported/Runner.app --distribution
 ```
 
-Simulator/Xcode/Gradle runs must use dedicated devices and output directories.
-Never use `simctl erase all`, `shutdown all`, or reset another developer's device.
+Live policy/status observation test: `integration_test/ios_child_setup_smoke_test.dart`, driver
+`test_driver/ios_child_setup_driver.dart`. It uses the already authenticated QA
+install, refuses other accounts/children, saves only allowlisted report fields,
+and never changes rules. Normal app status uploads still run. The Android parent smoke is
+`integration_test/ios_parent_status_smoke_test.dart`.
 
 Apple references: [standalone authorization](https://developer.apple.com/documentation/familycontrols/authorizationcenter/requestauthorization(for:)),
 [Device Activity events](https://developer.apple.com/documentation/deviceactivity/deviceactivityevent),
