@@ -1,9 +1,10 @@
 # iOS Screen Time
 
 The native implementation replaces the former debug-only prototype. As of
-2026-09-30, release iOS child entry clearly says kid mode is coming soon.
-The iOS simulator exercised invite claiming and policy retrieval from the API.
-Apple child authorization, app-token linking, monitoring, shields and bonus
+2026-10-19, release iOS child entry remains gated. A prior simulator audit
+exercised invite claiming and policy retrieval; the current campaign run has
+not completed authenticated pairing. Apple standalone authorization, app-token
+linking, monitoring, shields and bonus
 redemption still need a signed real-device test. Parent mode remains available
 on iPhone for a child using Android. Debug builds can open iOS child mode with
 `--dart-define=IOS_CHILD_MODE_PREVIEW=true`. See `ios_screen_time_review.md`
@@ -57,4 +58,7 @@ The parent cannot read the child's detailed iOS usage through Safini's backend.
 
 No EU-only usage-export API or related entitlement is requested. This release
 uses the standard privacy-preserving Screen Time reporting and controls APIs.
-Shield appearance uses Apple's standard screen.
+Shield appearance uses Apple's native shield with Safini colours and EN/RU/UZ/KY/KK
+guidance from the ShieldConfiguration extension. ShieldAction closes the blocked
+app without changing restrictions. Both require their own Family Controls
+distribution approval; appearance and button behaviour remain physical-device QA.

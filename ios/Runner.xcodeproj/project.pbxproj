@@ -8,14 +8,20 @@
 
 /* Begin PBXBuildFile section */
 		052ABF19137D71CCA80D9D6A /* ScreenTimeReportHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E78432CA11CE133F2034364 /* ScreenTimeReportHost.swift */; };
+		0C80C97E632C08ED3E70EB2C /* ShieldConfiguration.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = F3737F7E2056AD8F998E9E93 /* ShieldConfiguration.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		1D3139470F1277DEE873B51A /* ScreenTimeMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C4E6A7D512E2A6B8BB9342E /* ScreenTimeMonitor.swift */; };
+		2230367C731C05C15CAD0D74 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 82E26E5D021D1A95E1CECE57 /* Localizable.strings */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		47C74D7C50F07E0851ED2A1F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 464238173710E86DC0826C7D /* Foundation.framework */; };
 		67EF30CE38DF945FA269086D /* ScreenTimeReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668C35205C69E98CBEF267A9 /* ScreenTimeReport.swift */; };
 		6A04C90F06C105DF8CB696E8 /* ScreenTimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 597EE795E7E9A73E2433D67C /* ScreenTimePolicy.swift */; };
+		71090B8878E31F851E3DEB98 /* ShieldAction.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = B8B32AB28F9B9646D87B3175 /* ShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
+		77817A4E760C7C7870DA6A87 /* ShieldActionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840D499020004DEFC8AFC5AB /* ShieldActionExtension.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
+		7EA838E84D747CF3897E293C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 464238173710E86DC0826C7D /* Foundation.framework */; };
 		843B8563429834FBB120C74A /* ScreenTimePolicyModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DC508C2919BEDF04EBADA4 /* ScreenTimePolicyModel.swift */; };
 		88704E58F7540B57A5AA9F89 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92F465A0979D0B1D32726A0A /* Pods_Runner.framework */; };
 		8BE3F7618C868F7D6B441B4A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 464238173710E86DC0826C7D /* Foundation.framework */; };
@@ -26,6 +32,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		B7A1C0DE1A2B3C4D5E6F0001 /* ScreenTimeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A1C0DE1A2B3C4D5E6F0002 /* ScreenTimeManager.swift */; };
 		C77590DCFCFBF8E61534C060 /* ScreenTimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 597EE795E7E9A73E2433D67C /* ScreenTimePolicy.swift */; };
+		C9C1CC725661E03E3A412579 /* ShieldConfigurationExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F57DAC5A45F3803C48A796C /* ShieldConfigurationExtension.swift */; };
 		CF56E12FA2F29E58BA8119FE /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5D5BCC3AB77E80F244F015BF /* Pods_RunnerTests.framework */; };
 		CF80D82536508E9F308B096A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 464238173710E86DC0826C7D /* Foundation.framework */; };
 		ED322CF6CAE454CC25DCCDAF /* ScreenTimeMonitor.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 0BD0B35329351AB92E900CC8 /* ScreenTimeMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -47,12 +54,26 @@
 			remoteGlobalIDString = A1BF4D089777D5FF6F4B0486;
 			remoteInfo = ScreenTimeMonitor;
 		};
+		62B890DE9FD3EA19C177FA07 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 305944AD7867F4291777EB2E;
+			remoteInfo = ShieldAction;
+		};
 		6B8715EC980110CB4DFEA472 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 42BF13C131C21C56F2B76613;
 			remoteInfo = ScreenTimeReport;
+		};
+		D192B93BFEF600618FFAF8C6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CB0206BB875C95B63A524E95;
+			remoteInfo = ShieldConfiguration;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -85,6 +106,8 @@
 			dstSubfolderSpec = 13;
 			files = (
 				ED322CF6CAE454CC25DCCDAF /* ScreenTimeMonitor.appex in Embed App Extensions */,
+				0C80C97E632C08ED3E70EB2C /* ShieldConfiguration.appex in Embed App Extensions */,
+				71090B8878E31F851E3DEB98 /* ShieldAction.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -92,7 +115,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		068ACBC5F44AE9456D7C519B /* ru */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0BD0B35329351AB92E900CC8 /* ScreenTimeMonitor.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ScreenTimeMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0F57DAC5A45F3803C48A796C /* ShieldConfigurationExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShieldConfigurationExtension.swift; sourceTree = "<group>"; };
 		1224B0D3B60744106A82040A /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
@@ -102,14 +127,19 @@
 		3E78432CA11CE133F2034364 /* ScreenTimeReportHost.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenTimeReportHost.swift; sourceTree = "<group>"; };
 		3EE5544BD347ED24203B0942 /* ScreenTimeReport.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = ScreenTimeReport.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		464238173710E86DC0826C7D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		525BC0FFCFACCA8965579B59 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		55FF632CEFDD6328BC578DC2 /* ky */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ky; path = ky.lproj/Localizable.strings; sourceTree = "<group>"; };
 		597EE795E7E9A73E2433D67C /* ScreenTimePolicy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenTimePolicy.swift; sourceTree = "<group>"; };
 		5B8300DA8C98D11938C5DE06 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 		5D5BCC3AB77E80F244F015BF /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		61073619A80797BEE60CB2BF /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		668C35205C69E98CBEF267A9 /* ScreenTimeReport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenTimeReport.swift; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
+		840D499020004DEFC8AFC5AB /* ShieldActionExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShieldActionExtension.swift; sourceTree = "<group>"; };
+		8C2CCD9D7046A253B850BE9F /* kk */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = kk; path = kk.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8C4E6A7D512E2A6B8BB9342E /* ScreenTimeMonitor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenTimeMonitor.swift; sourceTree = "<group>"; };
 		92F465A0979D0B1D32726A0A /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		96C689D8CC68B0419604BE83 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
@@ -120,21 +150,43 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9A6EF445BD00A86567E0A228 /* uz */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = uz; path = uz.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B7A1C0DE1A2B3C4D5E6F0002 /* ScreenTimeManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScreenTimeManager.swift; sourceTree = "<group>"; };
 		B7A1C0DE1A2B3C4D5E6F0003 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
+		B855E6B06730984DE31204DD /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B8B32AB28F9B9646D87B3175 /* ShieldAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C170DA2F37DB4BFCFC938037 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
+		CC05762C4C696F2E4B64C35A /* ShieldAction.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = ShieldAction.entitlements; sourceTree = "<group>"; };
 		CE264024DA2268A6F02363FE /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		DBA7348A81F6CB0B85278DD4 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		E3825DCBD285905568F1C440 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		EC94BEEBAD95DE5CB94E8829 /* ShieldConfiguration.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = ShieldConfiguration.entitlements; sourceTree = "<group>"; };
+		F3737F7E2056AD8F998E9E93 /* ShieldConfiguration.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShieldConfiguration.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F8DC508C2919BEDF04EBADA4 /* ScreenTimePolicyModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenTimePolicyModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		3E7AE7BA8D9A114E56BCC98D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47C74D7C50F07E0851ED2A1F /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		58FD788AFA89EF5AB729004A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				8BE3F7618C868F7D6B441B4A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E8F9A21319E82E01AE45845 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7EA838E84D747CF3897E293C /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -232,6 +284,8 @@
 				FC2BCD29F3B7B96917426E25 /* ScreenTimeMonitor */,
 				A93DE796C636DBDA5A80D7F2 /* ScreenTimeReport */,
 				36C077844CF256EF4D32BA7E /* Pods */,
+				FE554F9590E9D48F0278A7EE /* ShieldConfiguration */,
+				CB6923AC3267FDC90B2DCBE1 /* ShieldAction */,
 			);
 			sourceTree = "<group>";
 		};
@@ -242,6 +296,8 @@
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
 				0BD0B35329351AB92E900CC8 /* ScreenTimeMonitor.appex */,
 				3EE5544BD347ED24203B0942 /* ScreenTimeReport.appex */,
+				F3737F7E2056AD8F998E9E93 /* ShieldConfiguration.appex */,
+				B8B32AB28F9B9646D87B3175 /* ShieldAction.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -274,6 +330,17 @@
 			path = ScreenTimeReport;
 			sourceTree = "<group>";
 		};
+		CB6923AC3267FDC90B2DCBE1 /* ShieldAction */ = {
+			isa = PBXGroup;
+			children = (
+				840D499020004DEFC8AFC5AB /* ShieldActionExtension.swift */,
+				61073619A80797BEE60CB2BF /* Info.plist */,
+				CC05762C4C696F2E4B64C35A /* ShieldAction.entitlements */,
+			);
+			name = ShieldAction;
+			path = ShieldAction;
+			sourceTree = "<group>";
+		};
 		DF1DDB0FCC55E20E7961EF6A /* iOS */ = {
 			isa = PBXGroup;
 			children = (
@@ -291,9 +358,38 @@
 			path = ScreenTimeMonitor;
 			sourceTree = "<group>";
 		};
+		FE554F9590E9D48F0278A7EE /* ShieldConfiguration */ = {
+			isa = PBXGroup;
+			children = (
+				0F57DAC5A45F3803C48A796C /* ShieldConfigurationExtension.swift */,
+				B855E6B06730984DE31204DD /* Info.plist */,
+				EC94BEEBAD95DE5CB94E8829 /* ShieldConfiguration.entitlements */,
+				82E26E5D021D1A95E1CECE57 /* Localizable.strings */,
+			);
+			name = ShieldConfiguration;
+			path = ShieldConfiguration;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		305944AD7867F4291777EB2E /* ShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D423DA89CDAFFB6A0F29538F /* Build configuration list for PBXNativeTarget "ShieldAction" */;
+			buildPhases = (
+				9557F9D019C661EF74AD2F1C /* Sources */,
+				3E7AE7BA8D9A114E56BCC98D /* Frameworks */,
+				F0F1FB7C6CA46987158E342B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShieldAction;
+			productName = ShieldAction;
+			productReference = B8B32AB28F9B9646D87B3175 /* ShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		331C8080294A63A400263BE5 /* RunnerTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 331C8087294A63A400263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */;
@@ -350,6 +446,8 @@
 			dependencies = (
 				8E59EED86EFE2E0846CBBAB3 /* PBXTargetDependency */,
 				0721612853252031A8E827B5 /* PBXTargetDependency */,
+				3642E27324EF395DBBA8B111 /* PBXTargetDependency */,
+				34313E330B5B2F5FE398A024 /* PBXTargetDependency */,
 			);
 			name = Runner;
 			packageProductDependencies = (
@@ -374,6 +472,23 @@
 			name = ScreenTimeMonitor;
 			productName = ScreenTimeMonitor;
 			productReference = 0BD0B35329351AB92E900CC8 /* ScreenTimeMonitor.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CB0206BB875C95B63A524E95 /* ShieldConfiguration */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 257E6F9274FFEBD2393A48BA /* Build configuration list for PBXNativeTarget "ShieldConfiguration" */;
+			buildPhases = (
+				5F5F34A773834950B23616CD /* Sources */,
+				5E8F9A21319E82E01AE45845 /* Frameworks */,
+				988CA87B17114596CE2816E2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShieldConfiguration;
+			productName = ShieldConfiguration;
+			productReference = F3737F7E2056AD8F998E9E93 /* ShieldConfiguration.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -403,6 +518,10 @@
 			knownRegions = (
 				en,
 				Base,
+				ru,
+				uz,
+				ky,
+				kk,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
@@ -416,6 +535,8 @@
 				331C8080294A63A400263BE5 /* RunnerTests */,
 				A1BF4D089777D5FF6F4B0486 /* ScreenTimeMonitor */,
 				42BF13C131C21C56F2B76613 /* ScreenTimeReport */,
+				CB0206BB875C95B63A524E95 /* ShieldConfiguration */,
+				305944AD7867F4291777EB2E /* ShieldAction */,
 			);
 		};
 /* End PBXProject section */
@@ -444,6 +565,21 @@
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 				8ED5276EF6F79A46C0E1CF83 /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		988CA87B17114596CE2816E2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2230367C731C05C15CAD0D74 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0F1FB7C6CA46987158E342B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -559,11 +695,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5F5F34A773834950B23616CD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C9C1CC725661E03E3A412579 /* ShieldConfigurationExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6864EB12DB14F0535E0F3BE7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				67EF30CE38DF945FA269086D /* ScreenTimeReport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9557F9D019C661EF74AD2F1C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77817A4E760C7C7870DA6A87 /* ShieldActionExtension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -604,6 +756,18 @@
 			target = 97C146ED1CF9000F007C117D /* Runner */;
 			targetProxy = 331C8085294A63A400263BE5 /* PBXContainerItemProxy */;
 		};
+		34313E330B5B2F5FE398A024 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ShieldAction;
+			target = 305944AD7867F4291777EB2E /* ShieldAction */;
+			targetProxy = 62B890DE9FD3EA19C177FA07 /* PBXContainerItemProxy */;
+		};
+		3642E27324EF395DBBA8B111 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ShieldConfiguration;
+			target = CB0206BB875C95B63A524E95 /* ShieldConfiguration */;
+			targetProxy = D192B93BFEF600618FFAF8C6 /* PBXContainerItemProxy */;
+		};
 		8E59EED86EFE2E0846CBBAB3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = ScreenTimeMonitor;
@@ -613,6 +777,18 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
+		82E26E5D021D1A95E1CECE57 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				525BC0FFCFACCA8965579B59 /* en */,
+				068ACBC5F44AE9456D7C519B /* ru */,
+				9A6EF445BD00A86567E0A228 /* uz */,
+				55FF632CEFDD6328BC578DC2 /* ky */,
+				8C2CCD9D7046A253B850BE9F /* kk */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
 		97C146FA1CF9000F007C117D /* Main.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -659,6 +835,35 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		0E886DAC862A1F276DAFEE6A /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ShieldAction/ShieldAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X3B4RJS8GN;
+				INFOPLIST_FILE = ShieldAction/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.safini.app.ShieldAction;
+				PRODUCT_MODULE_NAME = ShieldAction;
+				PRODUCT_NAME = ShieldAction;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profile;
 		};
 		249021D3217E4FDB00AE95B9 /* Profile */ = {
 			isa = XCBuildConfiguration;
@@ -785,6 +990,64 @@
 			};
 			name = Profile;
 		};
+		4D1D62C12AE89AE27E63AC95 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ShieldConfiguration/ShieldConfiguration.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X3B4RJS8GN;
+				INFOPLIST_FILE = ShieldConfiguration/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.safini.app.ShieldConfiguration;
+				PRODUCT_MODULE_NAME = ShieldConfiguration;
+				PRODUCT_NAME = ShieldConfiguration;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Profile;
+		};
+		5C8A18518C27B07A38E5D1F5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ShieldAction/ShieldAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X3B4RJS8GN;
+				INFOPLIST_FILE = ShieldAction/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.safini.app.ShieldAction;
+				PRODUCT_MODULE_NAME = ShieldAction;
+				PRODUCT_NAME = ShieldAction;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		7E3E8D5CED77A925603BDF16 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
@@ -814,6 +1077,34 @@
 			};
 			name = Release;
 		};
+		7FC1DA24A99A80E5F566B601 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ShieldAction/ShieldAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X3B4RJS8GN;
+				INFOPLIST_FILE = ShieldAction/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.safini.app.ShieldAction;
+				PRODUCT_MODULE_NAME = ShieldAction;
+				PRODUCT_NAME = ShieldAction;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		8265D4D06808243A289E846C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
@@ -841,6 +1132,35 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		8425FF21267998689DB0D9A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ShieldConfiguration/ShieldConfiguration.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X3B4RJS8GN;
+				INFOPLIST_FILE = ShieldConfiguration/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.safini.app.ShieldConfiguration;
+				PRODUCT_MODULE_NAME = ShieldConfiguration;
+				PRODUCT_NAME = ShieldConfiguration;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
 		};
 		91C46DAC2544DCB785A6AD96 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -870,6 +1190,34 @@
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
+		};
+		946EA6B948BD4D4A5355E8E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ShieldConfiguration/ShieldConfiguration.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = X3B4RJS8GN;
+				INFOPLIST_FILE = ShieldConfiguration/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.safini.app.ShieldConfiguration;
+				PRODUCT_MODULE_NAME = ShieldConfiguration;
+				PRODUCT_NAME = ShieldConfiguration;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
 		};
 		97C147031CF9000F007C117D /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -1090,6 +1438,16 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		257E6F9274FFEBD2393A48BA /* Build configuration list for PBXNativeTarget "ShieldConfiguration" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8425FF21267998689DB0D9A5 /* Release */,
+				946EA6B948BD4D4A5355E8E3 /* Debug */,
+				4D1D62C12AE89AE27E63AC95 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		331C8087294A63A400263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1136,6 +1494,16 @@
 				7E3E8D5CED77A925603BDF16 /* Release */,
 				8265D4D06808243A289E846C /* Debug */,
 				EE682C3D1231D1912A888DEF /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D423DA89CDAFFB6A0F29538F /* Build configuration list for PBXNativeTarget "ShieldAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C8A18518C27B07A38E5D1F5 /* Release */,
+				7FC1DA24A99A80E5F566B601 /* Debug */,
+				0E886DAC862A1F276DAFEE6A /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

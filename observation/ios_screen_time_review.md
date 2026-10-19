@@ -2,22 +2,40 @@
 
 ## Before signing
 
-Register/approve Family Controls **distribution** for all three bundle IDs:
+Register/approve Family Controls **distribution** for all five bundle IDs:
 
 - `com.safini.app`
 - `com.safini.app.ScreenTimeMonitor`
 - `com.safini.app.ScreenTimeReport`
+- `com.safini.app.ShieldConfiguration`
+- `com.safini.app.ShieldAction`
 
 Register App Group `group.com.safini.app` and attach it to Runner and
 ScreenTimeMonitor only. Refresh provisioning profiles. The report extension
 intentionally has no App Group. Do not add the EU-only app-and-website-usage
 entitlement. Keep Sign in with Apple enabled on Runner.
 
-The Xcode project includes both extension targets and embeds them in Runner.
+The Xcode project includes four extension targets and embeds them in Runner.
 They inherit the app version/build number from Flutter/Generated.xcconfig.
 Increment the build number before the next App Store upload.
 
-Deploy the companion API migration and routes before distributing this build.
+Validate the exported app before device QA:
+
+```sh
+python3 scripts/ios/check_screen_time_bundle.py /path/to/Runner.app --distribution
+```
+
+Without `--distribution`, this checks packaging only. A successful unsigned or
+ad-hoc simulator check does not prove distribution approval or enforcement.
+The branded configuration/action extensions have no App Group or networking.
+Their Close button closes the restricted app and never grants time or clears a
+shield. Open Safini separately to earn/redeem time; manual/global caps still apply.
+
+Verify the existing policy, status and redemption routes with the designated
+QA accounts before distributing this build. The campaign audit found the public
+route schemas present; authenticated runtime access remains unverified. See
+[the launch checklist](../docs/ios-child-launch-checklist.md) for current evidence.
+Backend deployment is outside this validation task.
 
 ## Real-device verification (required before submission)
 
