@@ -7878,10 +7878,10 @@ class S {
     );
   }
 
-  /// `On Android, Safini Pro is bought on safini.fun.`
+  /// `Plans are managed in your Safini account.`
   String get freeLimitWeb {
     return Intl.message(
-      'On Android, Safini Pro is bought on safini.fun.',
+      'Plans are managed in your Safini account.',
       name: 'freeLimitWeb',
       desc: '',
       args: [],
@@ -8061,19 +8061,34 @@ class S {
     );
   }
 
-  /// `On Android, Safini Pro is bought on safini.fun. You stay signed in, so it takes a minute. Have a promo code? Enter it below.`
+  /// `Your plan and payments are managed in your Safini account. You stay signed in. Have a promo code? Enter it below.`
   String get proWebLede {
     return Intl.message(
-      'On Android, Safini Pro is bought on safini.fun. You stay signed in, so it takes a minute. Have a promo code? Enter it below.',
+      'Your plan and payments are managed in your Safini account. You stay signed in. Have a promo code? Enter it below.',
       name: 'proWebLede',
       desc: '',
       args: [],
     );
   }
 
-  /// `Get Pro`
+  /// `Manage account`
   String get proBuyOnWeb {
-    return Intl.message('Get Pro', name: 'proBuyOnWeb', desc: '', args: []);
+    return Intl.message(
+      'Manage account',
+      name: 'proBuyOnWeb',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Plan and account`
+  String get planAccountTitle {
+    return Intl.message(
+      'Plan and account',
+      name: 'planAccountTitle',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Manage on safini.fun`

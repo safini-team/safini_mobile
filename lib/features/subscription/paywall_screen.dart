@@ -184,7 +184,8 @@ class _PaywallViewState extends State<_PaywallView>
           return Column(
             children: [
               DsNavBar(
-                title: s.proTitle,
+                // Android manages the plan on the web (SAF-304).
+                title: pro.canSell ? s.proTitle : s.planAccountTitle,
                 backLabel: _backLabel(s),
                 onBack: () => context.router.maybePop(),
               ),
