@@ -105,9 +105,19 @@
   "primary_checkout_and_index_preserved": true,
   "physical_child_validation": "Not performed; signed physical iPhone and exact distribution grants still required",
   "remaining_blockers": [
+    "Retry with Apple App & Website Activity enabled is pending specific privacy confirmation; it is currently off. Empty picker is not a conclusive simulator limitation.",
     "Native simulator picker does not enumerate individual apps; actual YouTube is not installed.",
     "No matching real app token, actual shield, elapsed threshold, successful allowance or re-shield evidence.",
     "No offline enforcement, force-quit/reboot counter persistence or real family-midnight/DST evidence.",
     "Signed physical matrix and distribution approval/profiles for all five targets."
-  ]
+  ],
+  "apple_screen_time_settings_observation": {
+    "safini_screen_time_access": true,
+    "app_and_website_activity_enabled": false,
+    "setting_changed": false,
+    "specific_privacy_confirmation": "pending",
+    "causes_empty_picker": "unverified hypothesis",
+    "next_simulator_check": "After explicit approval, enable activity reporting, inspect cross-device sharing, generate local usage and retry a matching installed app rule."
+  },
+  "temporary_probe_removed": true
 }

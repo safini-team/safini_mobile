@@ -113,6 +113,17 @@ authorized; no password is recorded here.
   rule has no token. Earned balance remains 100.
 - [x] Category-only selection is rejected with actionable selection copy while
   the Apple grant stays approved. Five-locale regressions pass.
+- [x] Read-only Apple Settings check: **Apps With Screen Time Access → Safini
+  is on**, but **App & Website Activity is off** (Apple shows its Turn On setup).
+  It was left off; a specific privacy confirmation is pending before enabling
+  reporting. Whether this changes picker enumeration has **not been tested**.
+  Do not interpret the empty picker as a conclusive simulator limitation yet.
+  [Apple's activity-reporting setup](https://support.apple.com/en-gb/guide/iphone/iphbfa595995/18.0/ios/18.0).
+- [ ] **Next simulator check:** after explicit approval, enable App & Website
+  Activity on 14 PM, inspect/preserve cross-device sharing, generate local usage,
+  and retry the picker. If a matching installed catalog app is available (for
+  example Safari), use that app's own rule; do not map a YouTube rule to Safari.
+  No setting change, app mapping or resulting enforcement is proved by this note.
 - [ ] **App selection blocked in this runtime:** native picker has categories
   but no individual app rows. Entertainment/Other do not expand to apps;
   searches for installed Safari and Safini stay empty after real app usage and
@@ -157,6 +168,11 @@ recording. Repeat parent operations with iPhone and Android where available.
 
 ## Human launch actions
 
+- [ ] Confirm the pending Apple App & Website Activity change on 14 PM if the
+  simulator investigation should continue. It enables usage reporting; the
+  computer-use policy requires confirmation at this privacy change. General
+  earlier permission does not replace that action-time confirmation. No Apple
+  Account, Screen Time sharing or reporting setting was changed during inspection.
 - [ ] Designate the physical child phone. The connected personal iPhone was not
   installed, reset or reconfigured.
 - [ ] Verify signing/Family Controls approvals for all five IDs. App Group
