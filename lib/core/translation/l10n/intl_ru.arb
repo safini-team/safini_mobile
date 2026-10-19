@@ -1418,5 +1418,9 @@
   "pwClose": "Закрыть",
   "finiNeedsProTitle": "Fini ведёт план с Safini Pro",
   "finiNeedsProBody": "Лимиты и задания уже работают. Начните пробный период, и Fini будет снижать лимиты каждый понедельник.",
-  "finiTryPro": "Попробовать Safini Pro бесплатно"
+  "finiTryPro": "Попробовать Safini Pro бесплатно",
+  "iosAppCatalogBody": "Выберите приложение из каталога Safini. Затем {name} свяжет его с установленным приложением в настройке экранного времени на своём iPhone.",
+  "iosAppCatalogSearchHint": "Поиск по каталогу приложений",
+  "iosAppCatalogNoMatch": "По вашему запросу ничего не найдено.",
+  "appRuleChildChanged": "Выбран другой ребёнок. Закройте правило и откройте его снова."
 }

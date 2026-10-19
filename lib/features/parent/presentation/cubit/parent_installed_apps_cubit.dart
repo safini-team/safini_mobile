@@ -38,13 +38,19 @@ class ParentInstalledAppsCubit extends Cubit<ParentInstalledAppsState> {
         }
       },
       (snapshot) async {
-        final sorted = [...snapshot.apps]..sort(
-          (a, b) =>
-              a.appName.toLowerCase().compareTo(b.appName.toLowerCase()),
-        );
+        final sorted = [...snapshot.apps]
+          ..sort(
+            (a, b) =>
+                a.appName.toLowerCase().compareTo(b.appName.toLowerCase()),
+          );
+        // An old Android inventory can remain after moving to an iPhone.
+        // Compare report times before choosing the parent picker.
         // An iPhone never syncs apps, so "when they open Safini the apps show
         // up" would have the parent waiting forever (SAF-191).
-        final ios = sorted.isEmpty && await _service.isIosDevice(childId);
+        final ios = await _service.isIosDevice(
+          childId,
+          installedAppsUpdatedAt: snapshot.updatedAt,
+        );
         if (isClosed) return;
         emit(
           ParentInstalledAppsLoaded(
@@ -57,6 +63,5 @@ class ParentInstalledAppsCubit extends Cubit<ParentInstalledAppsState> {
     );
   }
 
-  Future<void> refresh() =>
-      _childId == null ? Future.value() : load(_childId!);
+  Future<void> refresh() => _childId == null ? Future.value() : load(_childId!);
 }

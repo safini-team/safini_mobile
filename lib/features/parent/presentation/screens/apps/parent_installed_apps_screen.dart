@@ -15,6 +15,8 @@ import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
 import 'package:safini/features/parent/data/app_data.dart';
 import 'package:safini/features/parent/domain/models/child_app_usage_model.dart';
+import 'package:safini/features/parent/domain/repositories/i_parent_app_usage_repository.dart';
+import 'package:safini/features/parent/presentation/screens/apps/ios_app_catalog_view.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_apps_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_installed_apps_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_installed_apps_state.dart';
@@ -43,14 +45,18 @@ class ParentInstalledAppsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<ParentInstalledAppsCubit>()..load(childId),
-      child: _ParentInstalledAppsView(childName: childName),
+      child: _ParentInstalledAppsView(childId: childId, childName: childName),
     );
   }
 }
 
 class _ParentInstalledAppsView extends StatelessWidget {
-  const _ParentInstalledAppsView({required this.childName});
+  const _ParentInstalledAppsView({
+    required this.childId,
+    required this.childName,
+  });
 
+  final String childId;
   final String childName;
 
   @override
@@ -78,11 +84,17 @@ class _ParentInstalledAppsView extends StatelessWidget {
                         return _ErrorState(message: state.message);
                       }
                       if (state is ParentInstalledAppsLoaded) {
+                        if (state.iosDevice) {
+                          return IosAppCatalogView(
+                            childId: childId,
+                            childName: childName,
+                            repository: getIt<IParentAppUsageRepository>(),
+                          );
+                        }
                         if (state.isEmpty) {
                           return _EmptyState(
                             childName: childName,
                             endpointMissing: state.endpointMissing,
-                            iosDevice: state.iosDevice,
                           );
                         }
                         return _AppsList(
@@ -361,27 +373,15 @@ class _InstalledAppRow extends StatelessWidget {
 }
 
 class _EmptyState extends StatelessWidget {
-  const _EmptyState({
-    required this.childName,
-    this.endpointMissing = false,
-    this.iosDevice = false,
-  });
+  const _EmptyState({required this.childName, this.endpointMissing = false});
 
   final String childName;
   final bool endpointMissing;
-  final bool iosDevice;
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
 
-    if (iosDevice) {
-      return _CenteredCard(
-        emoji: '📱',
-        title: s.installedAppsIosTitle,
-        body: s.installedAppsIosBody(childName),
-      );
-    }
     return _CenteredCard(
       emoji: '📱',
       title: s.installedAppsEmptyTitle,

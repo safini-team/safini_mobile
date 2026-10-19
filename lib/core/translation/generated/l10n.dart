@@ -11463,6 +11463,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Choose an app from Safini’s catalog. {name} links the matching installed app in Screen Time setup on their iPhone.`
+  String iosAppCatalogBody(Object name) {
+    return Intl.message(
+      'Choose an app from Safini’s catalog. $name links the matching installed app in Screen Time setup on their iPhone.',
+      name: 'iosAppCatalogBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Search app catalog`
+  String get iosAppCatalogSearchHint {
+    return Intl.message(
+      'Search app catalog',
+      name: 'iosAppCatalogSearchHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No apps match your search.`
+  String get iosAppCatalogNoMatch {
+    return Intl.message(
+      'No apps match your search.',
+      name: 'iosAppCatalogNoMatch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The selected child changed. Close this rule and open it again.`
+  String get appRuleChildChanged {
+    return Intl.message(
+      'The selected child changed. Close this rule and open it again.',
+      name: 'appRuleChildChanged',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

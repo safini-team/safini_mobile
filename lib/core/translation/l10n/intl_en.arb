@@ -1464,5 +1464,9 @@
   "pwClose": "Close",
   "finiNeedsProTitle": "Fini runs the plan with Safini Pro",
   "finiNeedsProBody": "Your limits and tasks already work. Start the free trial and Fini steps the plan down every Monday.",
-  "finiTryPro": "Try Safini Pro free"
+  "finiTryPro": "Try Safini Pro free",
+  "iosAppCatalogBody": "Choose an app from Safini’s catalog. {name} links the matching installed app in Screen Time setup on their iPhone.",
+  "iosAppCatalogSearchHint": "Search app catalog",
+  "iosAppCatalogNoMatch": "No apps match your search.",
+  "appRuleChildChanged": "The selected child changed. Close this rule and open it again."
 }

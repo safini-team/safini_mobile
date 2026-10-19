@@ -91,12 +91,21 @@ class ParentAppBlockingService {
   /// Whether the child's phone is an iPhone, from its Screen Time report.
   /// An iPhone never uploads an installed-app list (Apple forbids it), so an
   /// empty list means something different there. Any failure reads as "no".
-  Future<bool> isIosDevice(String childId) async {
+  Future<bool> isIosDevice(
+    String childId, {
+    DateTime? installedAppsUpdatedAt,
+  }) async {
     try {
       final response = await _dio.get<Map<String, dynamic>>(
         ApiConst.childScreenTimeStatus(childId),
       );
-      return response.data?['platform'] == 'ios';
+      if (response.data?['platform'] != 'ios') return false;
+      if (installedAppsUpdatedAt == null) return true;
+      final iosUpdatedAt = DateTime.tryParse(
+        response.data?['updated_at']?.toString() ?? '',
+      );
+      return iosUpdatedAt != null &&
+          !installedAppsUpdatedAt.isAfter(iosUpdatedAt);
     } catch (_) {
       return false;
     }

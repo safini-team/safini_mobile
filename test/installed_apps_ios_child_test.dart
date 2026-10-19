@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
@@ -22,7 +23,10 @@ class _Service extends Fake implements ParentAppBlockingService {
   ) async => Right(InstalledAppsSnapshot(apps: apps));
 
   @override
-  Future<bool> isIosDevice(String childId) async {
+  Future<bool> isIosDevice(
+    String childId, {
+    DateTime? installedAppsUpdatedAt,
+  }) async {
     iosChecks++;
     return ios;
   }
@@ -43,7 +47,7 @@ void main() {
     expect((cubit.state as ParentInstalledAppsLoaded).iosDevice, isFalse);
   });
 
-  test('a synced list skips the iPhone check', () async {
+  test('an Android snapshot checks for a more recent iPhone report', () async {
     final service = _Service(
       ios: false,
       apps: const [
@@ -53,6 +57,59 @@ void main() {
     final cubit = ParentInstalledAppsCubit(service);
     await cubit.load('aziz');
     expect((cubit.state as ParentInstalledAppsLoaded).apps, hasLength(1));
-    expect(service.iosChecks, 0);
+    expect(service.iosChecks, 1);
+    expect((cubit.state as ParentInstalledAppsLoaded).iosDevice, isFalse);
+  });
+  test('a newer iPhone report overrides an old Android inventory', () async {
+    final service = _Service(
+      ios: true,
+      apps: const [
+        InstalledApp(packageName: 'com.android.chrome', appName: 'Chrome'),
+      ],
+    );
+    final cubit = ParentInstalledAppsCubit(service);
+    await cubit.load('qa');
+    expect((cubit.state as ParentInstalledAppsLoaded).iosDevice, isTrue);
+    await cubit.close();
+  });
+
+  test('picker platform follows the latest device observation', () async {
+    var iosDate = '2026-10-19T10:00:00Z';
+    final dio = Dio()
+      ..interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (request, handler) => handler.resolve(
+            Response(
+              requestOptions: request,
+              data: {'platform': 'ios', 'updated_at': iosDate},
+            ),
+          ),
+        ),
+      );
+    final service = ParentAppBlockingService(dio);
+    expect(await service.isIosDevice('qa'), isTrue);
+    expect(
+      await service.isIosDevice(
+        'qa',
+        installedAppsUpdatedAt: DateTime.parse('2026-10-19T09:00:00Z'),
+      ),
+      isTrue,
+    );
+    expect(
+      await service.isIosDevice(
+        'qa',
+        installedAppsUpdatedAt: DateTime.parse('2026-10-19T11:00:00Z'),
+      ),
+      isFalse,
+    );
+    iosDate = 'unknown';
+    expect(
+      await service.isIosDevice(
+        'qa',
+        installedAppsUpdatedAt: DateTime.parse('2026-10-19T09:00:00Z'),
+      ),
+      isFalse,
+    );
+    dio.close();
   });
 }

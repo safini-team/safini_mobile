@@ -1318,5 +1318,9 @@
   "pwClose": "Yopish",
   "finiNeedsProTitle": "Fini rejani Safini Pro bilan yuritadi",
   "finiNeedsProBody": "Limitlar va vazifalar allaqachon ishlaydi. Bepul sinovni boshlang, Fini har dushanba rejani kamaytirib boradi.",
-  "finiTryPro": "Safini Pro’ni bepul sinash"
+  "finiTryPro": "Safini Pro’ni bepul sinash",
+  "iosAppCatalogBody": "Safini katalogidan ilovani tanlang. Keyin {name} uni iPhone qurilmasidagi Ekran vaqti sozlamalarida oʻrnatilgan ilova bilan bogʻlaydi.",
+  "iosAppCatalogSearchHint": "Ilovalar katalogidan qidirish",
+  "iosAppCatalogNoMatch": "Qidiruvingizga mos ilova topilmadi.",
+  "appRuleChildChanged": "Tanlangan bola oʻzgardi. Qoidani yopib, qayta oching."
 }
