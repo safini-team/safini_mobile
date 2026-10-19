@@ -125,8 +125,9 @@ class _ParentMainScreenState extends State<ParentMainScreen>
       ],
       child: BlocListener<AuthSessionCubit, AuthSessionState>(
         listener: (context, state) {
+          // A parent who signs out lands on the onboarding (SAF-306).
           if (state.status == AuthSessionStatus.unauthenticated) {
-            context.router.replaceAll([const NamedRoute('login')]);
+            context.router.replaceAll([const NamedRoute('intro')]);
           }
         },
         child: const _ParentMainView(),

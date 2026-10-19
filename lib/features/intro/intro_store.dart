@@ -12,6 +12,7 @@ class IntroStore {
 
   static const _answersKey = 'intro_answers_v1';
   static const _signedInKey = 'intro_signed_in_before';
+  static const _childKey = 'intro_wants_child';
   static const _paywallDueKey = 'intro_hard_paywall_due';
 
   IntroAnswers? get pending {
@@ -45,4 +46,12 @@ class IntroStore {
   Future<void> setPaywallDue(bool due) => due
       ? _prefs.setBool(_paywallDueKey, true)
       : _prefs.remove(_paywallDueKey);
+
+  /// "I'm a child" was tapped on the welcome (SAF-307): after sign-in a new
+  /// account goes straight to entering the parent's code.
+  bool get wantsChild => _prefs.getBool(_childKey) ?? false;
+
+  Future<void> setWantsChild(bool wants) => wants
+      ? _prefs.setBool(_childKey, true)
+      : _prefs.remove(_childKey);
 }

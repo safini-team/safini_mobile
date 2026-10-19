@@ -124,5 +124,6 @@ Future<void> showAccountDeletionFlow(BuildContext context) async {
     debugPrint('Sign-out after account deletion failed: $error');
   }
   if (!context.mounted) return;
-  router.replaceAll([const NamedRoute('login')]);
+  // Only a parent deletes here; a fresh start opens the onboarding (SAF-306).
+  router.replaceAll([const NamedRoute('intro')]);
 }

@@ -1183,6 +1183,7 @@
   "introWelcomeBody": "Bolalar ekran vaqtini haqiqiy vazifalar bilan topadi. Siz qoidalarni bir marta belgilaysiz, Fini ularni har kuni yuritadi.",
   "introMakePlan": "Farzandim uchun reja tuzish",
   "introHaveAccount": "Menda allaqachon hisob bor",
+  "introImAChild": "Men bolaman",
   "introStepOf": "{step} / {total}",
   "introFiniHello": "Salom, men Fini. Uchta qisqa savol, keyin oilangizga mos reja tuzaman.",
   "introWhoTitle": "Reja kim uchun?",

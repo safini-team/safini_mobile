@@ -1531,6 +1531,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "introHowTodayWhen": MessageLookupByLibrary.simpleMessage(
       "BUGUN · 2 DAQIQA",
     ),
+    "introImAChild": MessageLookupByLibrary.simpleMessage("Men bolaman"),
     "introInCharge": MessageLookupByLibrary.simpleMessage(
       "Qaror doim sizda. Limitni o‘zgartirish yoki qo‘shimcha vaqt berish bitta teginishda.",
     ),

@@ -17,6 +17,8 @@ Future<void> routeSignedIn(BuildContext context, String? accountType) async {
   final store = getIt.isRegistered<IntroStore>() ? getIt<IntroStore>() : null;
   await store?.markSignedIn();
   final pending = store?.pending;
+  final wantsChild = store?.wantsChild ?? false;
+  if (wantsChild) await store?.setWantsChild(false);
 
   switch (accountType) {
     case 'child':
@@ -44,7 +46,10 @@ Future<void> routeSignedIn(BuildContext context, String? accountType) async {
       }
       router.replace(const NamedRoute('parentHome'));
     default:
-      if (pending != null) {
+      // "I'm a child" on the welcome: straight to the parent's code (SAF-307).
+      if (wantsChild) {
+        router.replaceAll([const NamedRoute('enterInviteCode')]);
+      } else if (pending != null) {
         router.replaceAll([const NamedRoute('introSetup')]);
       } else {
         router.replace(const NamedRoute('roleSelection'));
