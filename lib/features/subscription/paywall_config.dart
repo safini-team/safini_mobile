@@ -28,15 +28,20 @@ enum PaywallRenderer { native, revenueCat }
 /// defaults.
 ///
 /// ```json
-/// {"layout": "short", "paywall": "native", "close_delay_s": 3,
-///  "default_period": "year"}
+/// {"layout": "short", "paywall": "native", "close_delay_s": 5,
+///  "default_period": "year", "hard": false}
 /// ```
+///
+/// `"hard": true` is the hard paywall (SAF-302): no close button, and it
+/// comes back on the next launch until the family has Pro. RevenueCat serves
+/// it by App Store country, never by the app's language.
 class PaywallConfig {
   const PaywallConfig({
     this.layout = PaywallLayout.long,
     this.renderer = PaywallRenderer.native,
-    this.closeDelay = const Duration(seconds: 3),
+    this.closeDelay = const Duration(seconds: 5),
     this.defaultPeriod = ProPeriod.year,
+    this.hard = false,
   });
 
   static const PaywallConfig defaults = PaywallConfig();
@@ -71,6 +76,7 @@ class PaywallConfig {
         'month' => ProPeriod.month,
         _ => fallback.defaultPeriod,
       },
+      hard: metadata['hard'] == true,
     );
   }
 
@@ -82,4 +88,7 @@ class PaywallConfig {
 
   /// The plan the paywall selects first.
   final ProPeriod defaultPeriod;
+
+  /// No way out but buying or restoring (SAF-302).
+  final bool hard;
 }

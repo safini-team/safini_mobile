@@ -289,6 +289,17 @@ void main() {
 
       expect(store.signedInBefore, isTrue);
     });
+
+    test('a hard paywall nobody bought stays due until Pro', () async {
+      final store = await _store();
+      expect(store.paywallDue, isFalse);
+
+      await store.setPaywallDue(true);
+      expect(store.paywallDue, isTrue);
+
+      await store.setPaywallDue(false);
+      expect(store.paywallDue, isFalse);
+    });
   });
 
   group('the screens', () {
