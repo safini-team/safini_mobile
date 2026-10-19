@@ -195,9 +195,14 @@ void main() {
 
         await cubit.unbindAccount();
         expect(
-          cubit.state,
-          isNull,
-          reason: 'logout follows the phone until the same account signs in',
+          cubit.state?.languageCode,
+          'en',
+          reason: 'the onboarding after logout keeps the language (SAF-306)',
+        );
+        expect(
+          LocaleCubit(prefs).state?.languageCode,
+          'en',
+          reason: 'and still does after the app restarts',
         );
         expect(
           prefs.getString('app_locale_for_parent-1'),
