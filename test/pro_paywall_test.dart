@@ -659,7 +659,10 @@ void main() {
 
       expect(find.text('Subscribe'), findsNothing);
       expect(find.text('Restore purchases'), findsNothing);
-      expect(find.text('Get Pro'), findsOneWidget);
+      // Neutral wording for Google Play (SAF-304): no buying, no price.
+      expect(find.text('Manage account'), findsOneWidget);
+      expect(find.text('Plan and account'), findsOneWidget);
+      expect(find.textContaining('bought'), findsNothing);
       await tester.enterText(find.byType(TextField), 'friends30');
       await tester.tap(find.text('Apply'));
       await tester.pumpAndSettle();

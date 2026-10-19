@@ -207,7 +207,9 @@ class ParentSettingsScreen extends StatelessWidget {
   }
 }
 
-/// Safini Pro and the family's plan; opens the paywall (SAF-213).
+/// Safini Pro and the family's plan; opens the paywall (SAF-213). Android
+/// sells nothing in the app, so there it reads as the plan and account
+/// (SAF-304).
 class _ProRow extends StatelessWidget {
   const _ProRow();
 
@@ -234,7 +236,7 @@ class _ProRow extends StatelessWidget {
         };
         return DsRow(
           onTap: () => openPaywall(context, ProPlacement.settings),
-          title: s.proTitle,
+          title: sellsInApp() ? s.proTitle : s.planAccountTitle,
           subtitle: subtitle,
           verticalPadding: 15,
           trailing: AppIcons.chevronRight(),

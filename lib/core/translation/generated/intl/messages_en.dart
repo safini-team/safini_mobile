@@ -1207,7 +1207,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "That\'s the free plan\'s limit",
     ),
     "freeLimitWeb": MessageLookupByLibrary.simpleMessage(
-      "On Android, Safini Pro is bought on safini.fun.",
+      "Plans are managed in your Safini account.",
     ),
     "fri": MessageLookupByLibrary.simpleMessage("FRI"),
     "friends": MessageLookupByLibrary.simpleMessage("Friends"),
@@ -2062,6 +2062,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pillCheck": MessageLookupByLibrary.simpleMessage("Check"),
     "pillPaid": MessageLookupByLibrary.simpleMessage("Paid"),
     "pillWaiting": MessageLookupByLibrary.simpleMessage("Waiting"),
+    "planAccountTitle": MessageLookupByLibrary.simpleMessage(
+      "Plan and account",
+    ),
     "planLineAtTarget": m153,
     "planLineEase": m154,
     "planLineJump": m155,
@@ -2127,7 +2130,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Your family has Safini Pro",
     ),
     "proActiveUntil": m167,
-    "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Get Pro"),
+    "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Manage account"),
     "proFailed": MessageLookupByLibrary.simpleMessage(
       "The purchase didn\'t go through. Try again.",
     ),
@@ -2201,7 +2204,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Couldn\'t open safini.fun. Try again.",
     ),
     "proWebLede": MessageLookupByLibrary.simpleMessage(
-      "On Android, Safini Pro is bought on safini.fun. You stay signed in, so it takes a minute. Have a promo code? Enter it below.",
+      "Your plan and payments are managed in your Safini account. You stay signed in. Have a promo code? Enter it below.",
     ),
     "proWelcome": MessageLookupByLibrary.simpleMessage(
       "Welcome to Safini Pro!",

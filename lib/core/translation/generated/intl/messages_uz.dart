@@ -1278,7 +1278,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bepul tarif chegarasi",
     ),
     "freeLimitWeb": MessageLookupByLibrary.simpleMessage(
-      "Androidda Safini Pro safini.fun saytida sotib olinadi.",
+      "Tariflar Safini akkauntingizda boshqariladi.",
     ),
     "fri": MessageLookupByLibrary.simpleMessage("JUM"),
     "friends": MessageLookupByLibrary.simpleMessage("Doʻstlar"),
@@ -2157,6 +2157,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pillCheck": MessageLookupByLibrary.simpleMessage("Tekshir"),
     "pillPaid": MessageLookupByLibrary.simpleMessage("Toʻlangan"),
     "pillWaiting": MessageLookupByLibrary.simpleMessage("Kutmoqda"),
+    "planAccountTitle": MessageLookupByLibrary.simpleMessage(
+      "Tarif va akkaunt",
+    ),
     "planLineAtTarget": m153,
     "planLineEase": m154,
     "planLineJump": m155,
@@ -2224,7 +2227,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Oilangizda Safini Pro bor",
     ),
     "proActiveUntil": m167,
-    "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Proni ulash"),
+    "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Akkauntni boshqarish"),
     "proFailed": MessageLookupByLibrary.simpleMessage(
       "Xarid amalga oshmadi. Qayta urinib koʻring.",
     ),
@@ -2298,7 +2301,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "safini.fun ochilmadi. Qayta urinib koʻring.",
     ),
     "proWebLede": MessageLookupByLibrary.simpleMessage(
-      "Androidda Safini Pro safini.fun saytida sotib olinadi. Qayta kirish shart emas, bir daqiqa vaqt oladi. Promokodingiz bormi? Uni pastga kiriting.",
+      "Tarif va to‘lovlar Safini akkauntingizda boshqariladi. Qayta kirish shart emas. Promokodingiz bormi? Uni pastga kiriting.",
     ),
     "proWelcome": MessageLookupByLibrary.simpleMessage(
       "Safini Proʼga xush kelibsiz!",
