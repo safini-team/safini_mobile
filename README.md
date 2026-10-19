@@ -37,6 +37,11 @@ locale setup are documented in `commands/localization.md`.
 simulator and the Android emulator, plus one contact sheet for the PR. See
 `commands/screenshots.md`.
 
+## Pull requests and CI
+
+See [PR checks](commands/ci.md) for check selection, local validation and full
+release preflight.
+
 ## Store version
 
 `pubspec.yaml` `version:` (`1.0.9+33`) is the only store version. Play
