@@ -2028,7 +2028,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obScreensOff": MessageLookupByLibrary.simpleMessage("Экрандар сөндірулі"),
     "obSkip": MessageLookupByLibrary.simpleMessage("Өткізіп жіберу"),
     "obSoundsGood": MessageLookupByLibrary.simpleMessage("Жарайды"),
-    "obStartTrial": MessageLookupByLibrary.simpleMessage("14 күн тегін бастау"),
+    "obStartTrial": MessageLookupByLibrary.simpleMessage("7 күн тегін бастау"),
     "obSuggested": m145,
     "obTheirPhone": MessageLookupByLibrary.simpleMessage("Баланың телефоны"),
     "obTrialDay": m146,
@@ -2042,7 +2042,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obTrialSub": MessageLookupByLibrary.simpleMessage(
       "Карта керек емес. Fini жоспарды жүргізеді, сіз тек қарап отырасыз.",
     ),
-    "obTrialTitle": MessageLookupByLibrary.simpleMessage("14 күн Fini тегін"),
+    "obTrialTitle": MessageLookupByLibrary.simpleMessage("7 күн Fini тегін"),
     "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
       "Барлық балалар үшін Fini’дің барлық мүмкіндіктері",
     ),

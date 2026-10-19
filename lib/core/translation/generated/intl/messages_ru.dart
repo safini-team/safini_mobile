@@ -1993,7 +1993,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obSkip": MessageLookupByLibrary.simpleMessage("Пропустить"),
     "obSoundsGood": MessageLookupByLibrary.simpleMessage("Отлично"),
     "obStartTrial": MessageLookupByLibrary.simpleMessage(
-      "Начать 14 дней бесплатно",
+      "Начать 7 дней бесплатно",
     ),
     "obSuggested": m145,
     "obTheirPhone": MessageLookupByLibrary.simpleMessage("Телефон ребёнка"),
@@ -2009,7 +2009,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Карта не нужна. Fini ведёт план, вы просто заглядываете.",
     ),
     "obTrialTitle": MessageLookupByLibrary.simpleMessage(
-      "14 дней Fini бесплатно",
+      "7 дней Fini бесплатно",
     ),
     "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
       "Все возможности Fini для всех детей",
