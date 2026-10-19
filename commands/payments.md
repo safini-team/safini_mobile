@@ -90,6 +90,44 @@ An SDK restore alone never passes: the deployed API must return Apple Pro for
 the new parent. Cancellation must clear `will_renew` while access and a future
 expiration remain. All three disposable users are deleted in teardown.
 
+## Full onboarding on iOS and Android
+
+`integration_test/onboarding_test.dart` starts `main.dart`, completes the quiz,
+signs in with a fresh QA user and verifies the deployed family API contains
+exactly one child and the two selected goals. On iOS it requires store offers
+and the Apple paywall without starting Fini's no-card trial. On Android it
+requires the Fini trial, the web account button and an authenticated web link.
+
+Prepare another private manifest with the account helper above, then run:
+
+```sh
+PAYMENT_E2E_OUTPUT=/tmp/onboarding-results flutter drive --debug \
+  --target=integration_test/onboarding_test.dart \
+  --driver=test_driver/integration.dart -d DISPOSABLE_DEVICE_ID \
+  --dart-define-from-file=/tmp/onboarding-e2e.json \
+  --dart-define=E2E_SCREENSHOTS=true \
+  --dart-define=E2E_LOST_GOAL_RESPONSE=true
+```
+
+The lost-response option discards one successful goal-save response after the
+deployed API commits it. The test must show retry, retain the pending plan and
+finish with exactly two goals. `E2E_OPEN_WEB=true` on Android also presses the
+real web button. Inspect the browser checkout, then return to Safini within
+three minutes; the test verifies that returning without payment retains Free.
+Opening a page alone is not evidence of a successful Paddle transaction.
+
+For an iPhone where Xcode's debug launch cannot attach, build the same test with
+`flutter build ios --profile --target=integration_test/onboarding_test.dart`,
+the private defines, and `--dart-define=E2E_DEVICE_REPORT=true`. Install and launch
+with `devicectl`, then copy `tmp/payment-e2e` from the app's data container.
+`results.json` must contain `passed: true`, `finished: true` and
+`account_deleted: true`. The report contains checkpoint names, not credentials.
+Do not build iOS and Android concurrently in the same Flutter checkout.
+
+Always run account cleanup after the test, remove its private manifest, and
+replace any physical-device integration build with a normal `lib/main.dart`
+build without QA defines.
+
 Additional manual cases:
 
 1. Buy with disposable parent A; verify its family becomes Pro.
