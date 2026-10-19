@@ -71,7 +71,7 @@ void main() {
     });
   });
 
-  test('"Start 14 days free" on board E starts the trial', () async {
+  test('"Start 7 days free" on board E starts the trial', () async {
     final repo = _Repo(FiniDemoState.androidChildWithUsage);
     final cubit = FiniOnboardingCubit(
       repo: repo,

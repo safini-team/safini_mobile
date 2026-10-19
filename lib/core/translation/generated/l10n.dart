@@ -9296,10 +9296,10 @@ class S {
     );
   }
 
-  /// `14 days of Fini for free`
+  /// `7 days of Fini for free`
   String get obTrialTitle {
     return Intl.message(
-      '14 days of Fini for free',
+      '7 days of Fini for free',
       name: 'obTrialTitle',
       desc: '',
       args: [],
@@ -9351,10 +9351,10 @@ class S {
     );
   }
 
-  /// `Start 14 days free`
+  /// `Start 7 days free`
   String get obStartTrial {
     return Intl.message(
-      'Start 14 days free',
+      'Start 7 days free',
       name: 'obStartTrial',
       desc: '',
       args: [],

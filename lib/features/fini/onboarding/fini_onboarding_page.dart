@@ -769,8 +769,8 @@ class _TrialBoard extends StatelessWidget {
     final s = S.of(context);
     final rows = [
       (s.finiDayToday, s.obTrialTodayBody),
-      (s.obTrialDay('12'), s.obTrialDay12Body),
-      (s.obTrialDay('14'), s.obTrialDay14Body),
+      (s.obTrialDay('5'), s.obTrialDay12Body),
+      (s.obTrialDay('7'), s.obTrialDay14Body),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
