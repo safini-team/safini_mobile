@@ -10889,6 +10889,525 @@ class S {
       args: [],
     );
   }
+
+  /// `{count, plural, one{1 day} other{{count} days}}`
+  String pwDays(num count) {
+    return Intl.plural(
+      count,
+      one: '1 day',
+      other: '$count days',
+      name: 'pwDays',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, one{1 month} other{{count} months}}`
+  String pwMonths(num count) {
+    return Intl.plural(
+      count,
+      one: '1 month',
+      other: '$count months',
+      name: 'pwMonths',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `We want you to try Safini Pro for free`
+  String get trialTryTitle {
+    return Intl.message(
+      'We want you to try Safini Pro for free',
+      name: 'trialTryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini runs {name}'s plan free for {length}. If it doesn't help at home, you don't pay anything.`
+  String trialTryBody(Object name, Object length) {
+    return Intl.message(
+      'Fini runs $name\'s plan free for $length. If it doesn\'t help at home, you don\'t pay anything.',
+      name: 'trialTryBody',
+      desc: '',
+      args: [name, length],
+    );
+  }
+
+  /// `No payment due now`
+  String get trialNoPayment {
+    return Intl.message(
+      'No payment due now',
+      name: 'trialNoPayment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We'll remind you 2 days before the trial ends`
+  String get trialRemindTitle {
+    return Intl.message(
+      'We\'ll remind you 2 days before the trial ends',
+      name: 'trialRemindTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No surprise charges. Turn on notifications so the reminder reaches you, along with {name}'s task requests.`
+  String trialRemindBody(Object name) {
+    return Intl.message(
+      'No surprise charges. Turn on notifications so the reminder reaches you, along with $name\'s task requests.',
+      name: 'trialRemindBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Trial ends soon`
+  String get trialRemindEnds {
+    return Intl.message(
+      'Trial ends soon',
+      name: 'trialRemindEnds',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{date}, 2 days before`
+  String trialRemindEndsSub(Object date) {
+    return Intl.message(
+      '$date, 2 days before',
+      name: 'trialRemindEndsSub',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `{name} asks for time`
+  String trialRemindTasks(Object name) {
+    return Intl.message(
+      '$name asks for time',
+      name: 'trialRemindTasks',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Approve tasks in one tap`
+  String get trialRemindTasksSub {
+    return Intl.message(
+      'Approve tasks in one tap',
+      name: 'trialRemindTasksSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sunday report`
+  String get trialRemindReport {
+    return Intl.message(
+      'Sunday report',
+      name: 'trialRemindReport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The week, goal by goal`
+  String get trialRemindReportSub {
+    return Intl.message(
+      'The week, goal by goal',
+      name: 'trialRemindReportSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Then tap Allow`
+  String get trialThenAllow {
+    return Intl.message(
+      'Then tap Allow',
+      name: 'trialThenAllow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name}'s plan · {target} a day by {date}`
+  String pwEyebrowPlan(Object name, Object target, Object date) {
+    return Intl.message(
+      '$name\'s plan · $target a day by $date',
+      name: 'pwEyebrowPlan',
+      desc: '',
+      args: [name, target, date],
+    );
+  }
+
+  /// `Start the plan free for {length}`
+  String pwTitlePlanTrial(Object length) {
+    return Intl.message(
+      'Start the plan free for $length',
+      name: 'pwTitlePlanTrial',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `Try Safini Pro free for {length}`
+  String pwTitleTrial(Object length) {
+    return Intl.message(
+      'Try Safini Pro free for $length',
+      name: 'pwTitleTrial',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `Today, {date}`
+  String pwToday(Object date) {
+    return Intl.message(
+      'Today, $date',
+      name: 'pwToday',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Every Pro feature unlocks. Fini starts the plan.`
+  String get pwTodayBody {
+    return Intl.message(
+      'Every Pro feature unlocks. Fini starts the plan.',
+      name: 'pwTodayBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We remind you before the trial ends.`
+  String get pwRemindBody {
+    return Intl.message(
+      'We remind you before the trial ends.',
+      name: 'pwRemindBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{price} for the year. Cancel before then and you pay nothing.`
+  String pwChargeYear(Object price) {
+    return Intl.message(
+      '$price for the year. Cancel before then and you pay nothing.',
+      name: 'pwChargeYear',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{price} for the month. Cancel before then and you pay nothing.`
+  String pwChargeMonth(Object price) {
+    return Intl.message(
+      '$price for the month. Cancel before then and you pay nothing.',
+      name: 'pwChargeMonth',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{length} free`
+  String pwFreeFlag(Object length) {
+    return Intl.message(
+      '$length free',
+      name: 'pwFreeFlag',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `Just {price} a week`
+  String pwPerWeek(Object price) {
+    return Intl.message(
+      'Just $price a week',
+      name: 'pwPerWeek',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{price} a month`
+  String pwPerMonth(Object price) {
+    return Intl.message(
+      '$price a month',
+      name: 'pwPerMonth',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `No free trial, billed monthly`
+  String get pwNoTrialMonthly {
+    return Intl.message(
+      'No free trial, billed monthly',
+      name: 'pwNoTrialMonthly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No free trial`
+  String get pwNoTrial {
+    return Intl.message('No free trial', name: 'pwNoTrial', desc: '', args: []);
+  }
+
+  /// `{length} free, then {price} a year. Cancel any time.`
+  String pwUnderTrialYear(Object length, Object price) {
+    return Intl.message(
+      '$length free, then $price a year. Cancel any time.',
+      name: 'pwUnderTrialYear',
+      desc: '',
+      args: [length, price],
+    );
+  }
+
+  /// `{price} a year. Cancel any time.`
+  String pwUnderYear(Object price) {
+    return Intl.message(
+      '$price a year. Cancel any time.',
+      name: 'pwUnderYear',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{price} a month. Cancel any time.`
+  String pwUnderMonth(Object price) {
+    return Intl.message(
+      '$price a month. Cancel any time.',
+      name: 'pwUnderMonth',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `Secured by Apple`
+  String get pwSecured {
+    return Intl.message(
+      'Secured by Apple',
+      name: 'pwSecured',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What changes for {name}`
+  String pwChangesTitle(Object name) {
+    return Intl.message(
+      'What changes for $name',
+      name: 'pwChangesTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `a day now, by your guess`
+  String get pwNowCard {
+    return Intl.message(
+      'a day now, by your guess',
+      name: 'pwNowCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `a day, extra time earned with tasks`
+  String get pwTargetCard {
+    return Intl.message(
+      'a day, extra time earned with tasks',
+      name: 'pwTargetCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free vs Safini Pro`
+  String get pwCompareTitle {
+    return Intl.message(
+      'Free vs Safini Pro',
+      name: 'pwCompareTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free`
+  String get pwFree {
+    return Intl.message('Free', name: 'pwFree', desc: '', args: []);
+  }
+
+  /// `All`
+  String get pwAll {
+    return Intl.message('All', name: 'pwAll', desc: '', args: []);
+  }
+
+  /// `Fini's weekly plan`
+  String get pwRowFini {
+    return Intl.message(
+      'Fini\'s weekly plan',
+      name: 'pwRowFini',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Children`
+  String get pwRowChildren {
+    return Intl.message('Children', name: 'pwRowChildren', desc: '', args: []);
+  }
+
+  /// `Apps with limits`
+  String get pwRowApps {
+    return Intl.message(
+      'Apps with limits',
+      name: 'pwRowApps',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Repeating tasks`
+  String get pwRowTasks {
+    return Intl.message(
+      'Repeating tasks',
+      name: 'pwRowTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Second parent`
+  String get pwRowParent {
+    return Intl.message(
+      'Second parent',
+      name: 'pwRowParent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sunday report`
+  String get pwRowReport {
+    return Intl.message(
+      'Sunday report',
+      name: 'pwRowReport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Questions parents ask`
+  String get pwFaqTitle {
+    return Intl.message(
+      'Questions parents ask',
+      name: 'pwFaqTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How do I cancel?`
+  String get pwFaqCancelQ {
+    return Intl.message(
+      'How do I cancel?',
+      name: 'pwFaqCancelQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In iPhone Settings, under your name and Subscriptions, in two taps. Cancel before the trial ends and you are never charged.`
+  String get pwFaqCancelA {
+    return Intl.message(
+      'In iPhone Settings, under your name and Subscriptions, in two taps. Cancel before the trial ends and you are never charged.',
+      name: 'pwFaqCancelA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Does the other parent need to pay too?`
+  String get pwFaqPartnerQ {
+    return Intl.message(
+      'Does the other parent need to pay too?',
+      name: 'pwFaqPartnerQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No. Both parents and every child share one Safini Pro.`
+  String get pwFaqPartnerA {
+    return Intl.message(
+      'No. Both parents and every child share one Safini Pro.',
+      name: 'pwFaqPartnerA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What if I stop paying?`
+  String get pwFaqStopQ {
+    return Intl.message(
+      'What if I stop paying?',
+      name: 'pwFaqStopQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini goes back to the free plan. Your limits and tasks keep working, Fini stops stepping the plan down.`
+  String get pwFaqStopA {
+    return Intl.message(
+      'Safini goes back to the free plan. Your limits and tasks keep working, Fini stops stepping the plan down.',
+      name: 'pwFaqStopA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Will my child see the limits?`
+  String get pwFaqKnowQ {
+    return Intl.message(
+      'Will my child see the limits?',
+      name: 'pwFaqKnowQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Yes. They see the daily budget and earn extra time with tasks, so it feels fair, not secret.`
+  String get pwFaqKnowA {
+    return Intl.message(
+      'Yes. They see the daily budget and earn extra time with tasks, so it feels fair, not secret.',
+      name: 'pwFaqKnowA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Calmer evenings, free for {length}`
+  String pwShortTitle(Object length) {
+    return Intl.message(
+      'Calmer evenings, free for $length',
+      name: 'pwShortTitle',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `Close`
+  String get pwClose {
+    return Intl.message('Close', name: 'pwClose', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

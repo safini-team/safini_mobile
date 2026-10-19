@@ -17,8 +17,8 @@ import 'package:safini/core/utils/widgets/app_snack_bar.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
+import 'package:safini/features/subscription/paywall_v3.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
-import 'package:safini/features/subscription/pro_store.dart';
 import 'package:safini/features/subscription/revenuecat_paywall.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -85,11 +85,6 @@ class _PaywallView extends StatefulWidget {
 
 class _PaywallViewState extends State<_PaywallView>
     with WidgetsBindingObserver {
-  /// The plan the parent tapped; until then the one RevenueCat preselects.
-  ProPeriod? _picked;
-
-  ProPeriod _period(ProState state) => _picked ?? state.config.defaultPeriod;
-
   @override
   void initState() {
     super.initState();
@@ -165,7 +160,27 @@ class _PaywallViewState extends State<_PaywallView>
               onClose: () => context.router.maybePop(),
             );
           }
-          final period = _period(state);
+          // iPhone sells through the v3 paywall (SAF-299), 14A or 14B as
+          // RevenueCat says; Android buys on the web below.
+          if (pro.canSell && !state.isPro) {
+            return ProPaywallV3(
+              layout: state.config.layout,
+              onClose: () => context.router.maybePop(),
+              footer: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 10),
+                  ProLegalLinks(
+                    onRestore: state.busy
+                        ? null
+                        : () => context.read<ProCubit>().restore(),
+                  ),
+                  const SizedBox(height: 18),
+                  const ProPromoCode(),
+                ],
+              ),
+            );
+          }
           return Column(
             children: [
               DsNavBar(
@@ -191,55 +206,16 @@ class _PaywallViewState extends State<_PaywallView>
                           const SizedBox(height: 20),
                           const _Features(),
                           const SizedBox(height: 22),
-                          if (context.read<ProCubit>().canSell) ...[
-                            _Plans(
-                              state: state,
-                              selected: period,
-                              onSelect: (period) =>
-                                  setState(() => _picked = period),
-                            ),
-                            const SizedBox(height: 18),
-                            DsPrimaryButton(
-                              label: state.offer(period)?.trial != null
-                                  ? s.proStartTrial
-                                  : s.proSubscribe,
-                              busy: state.busy,
-                              enabled:
-                                  state.offer(period) != null && !state.busy,
-                              onTap: () => context.read<ProCubit>().buy(period),
-                            ),
-                            const SizedBox(height: 14),
-                            if (state.offer(period)?.trial != null) ...[
-                              Text(
-                                s.proLegalTrial,
-                                style: AppText.footnote,
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 6),
-                            ],
-                            Text(
-                              s.proLegal,
-                              style: AppText.footnote,
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 10),
-                            _LegalLinks(
-                              onRestore: state.busy
-                                  ? null
-                                  : () => context.read<ProCubit>().restore(),
-                            ),
-                          ] else ...[
-                            Text(s.proWebLede, style: AppText.bodyRegular),
-                            const SizedBox(height: 14),
-                            DsPrimaryButton(
-                              label: s.proBuyOnWeb,
-                              busy: state.busy,
-                              enabled: !state.busy,
-                              onTap: () => openProOnWeb(context),
-                            ),
-                          ],
+                          Text(s.proWebLede, style: AppText.bodyRegular),
+                          const SizedBox(height: 14),
+                          DsPrimaryButton(
+                            label: s.proBuyOnWeb,
+                            busy: state.busy,
+                            enabled: !state.busy,
+                            onTap: () => openProOnWeb(context),
+                          ),
                           const SizedBox(height: 22),
-                          const _PromoCode(),
+                          const ProPromoCode(),
                         ],
                 ),
               ),
@@ -296,148 +272,16 @@ class _Features extends StatelessWidget {
   }
 }
 
-class _Plans extends StatelessWidget {
-  const _Plans({
-    required this.state,
-    required this.selected,
-    required this.onSelect,
-  });
-
-  final ProState state;
-  final ProPeriod selected;
-  final ValueChanged<ProPeriod> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-
-    if (state.offers.isEmpty) {
-      if (state.offersFailed) {
-        return DsCard(
-          shadow: AppShadows.flat,
-          child: Row(
-            children: [
-              Expanded(child: Text(s.proStoreUnavailable, style: AppText.body)),
-              DsInlineButton.quiet(
-                label: s.tryAgain,
-                onTap: () => context.read<ProCubit>().loadOffers(
-                  placement: state.placement ?? ProPlacement.settings,
-                ),
-              ),
-            ],
-          ),
-        );
-      }
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 30),
-        child: Center(child: CircularProgressIndicator.adaptive()),
-      );
-    }
-
-    final saving = state.yearlySavingPercent;
-    return Column(
-      children: [
-        for (final period in const [ProPeriod.year, ProPeriod.month])
-          if (state.offer(period) case final offer?)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _PlanTile(
-                title: period == ProPeriod.year ? s.proYearly : s.proMonthly,
-                price: _price(s, offer),
-                badge: period == ProPeriod.year && saving != null
-                    ? s.proSave(saving.toString())
-                    : null,
-                selected: selected == period,
-                onTap: () => onSelect(period),
-              ),
-            ),
-      ],
-    );
-  }
-}
-
-/// `$66.99 per year`, or `1 month free, then $66.99 per year` while this
-/// Apple ID can still have the plan's trial.
-String _price(S s, ProOffer offer) {
-  final price = offer.period == ProPeriod.year
-      ? s.proPerYear(offer.price)
-      : s.proPerMonth(offer.price);
-  final trial = offer.trial;
-  if (trial == null) return price;
-  final free = switch (trial.unit) {
-    ProTrialUnit.day => s.proTrialDays(trial.count),
-    ProTrialUnit.week => s.proTrialWeeks(trial.count),
-    ProTrialUnit.month => s.proTrialMonths(trial.count),
-    ProTrialUnit.year => s.proTrialYears(trial.count),
-  };
-  return s.proTrialThen(free, price);
-}
-
-class _PlanTile extends StatelessWidget {
-  const _PlanTile({
-    required this.title,
-    required this.price,
-    required this.selected,
-    required this.onTap,
-    this.badge,
-  });
-
-  final String title;
-  final String price;
-  final String? badge;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: Pressable(
-        onTap: onTap,
-        scale: 0.985,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          decoration: BoxDecoration(
-            color: selected ? AppColors.primaryTint : AppColors.surface,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            border: Border.all(
-              color: selected ? AppColors.primary : AppColors.strokeQuiet,
-              width: selected ? 2 : 1,
-            ),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: AppText.rowTitleStrong),
-                    const SizedBox(height: 3),
-                    Text(price, style: AppText.body),
-                  ],
-                ),
-              ),
-              if (badge != null) DsPill.paid(label: badge!),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// A code the team shared gives the family Pro for a while (API
 /// `POST /v1/billing/promo-codes/redeem`). The only way to Pro on Android.
-class _PromoCode extends StatefulWidget {
-  const _PromoCode();
+class ProPromoCode extends StatefulWidget {
+  const ProPromoCode({super.key});
 
   @override
-  State<_PromoCode> createState() => _PromoCodeState();
+  State<ProPromoCode> createState() => _ProPromoCodeState();
 }
 
-class _PromoCodeState extends State<_PromoCode> {
+class _ProPromoCodeState extends State<ProPromoCode> {
   final _code = TextEditingController();
   PromoError? _error;
 
@@ -512,8 +356,8 @@ class _PromoCodeState extends State<_PromoCode> {
   }
 }
 
-class _LegalLinks extends StatelessWidget {
-  const _LegalLinks({required this.onRestore});
+class ProLegalLinks extends StatelessWidget {
+  const ProLegalLinks({super.key, required this.onRestore});
 
   final VoidCallback? onRestore;
 

@@ -16,6 +16,7 @@ import 'package:safini/features/common/splash/splash_screen.dart';
 import 'package:safini/features/child/presentation/screens/main/child_main_screen.dart';
 import 'package:safini/features/intro/intro_page.dart';
 import 'package:safini/features/intro/intro_setup_page.dart';
+import 'package:safini/features/intro/trial_flow_page.dart';
 import 'package:safini/features/child/presentation/screens/avatar/child_avatar_customizer_screen.dart';
 import 'package:safini/features/parent/presentation/screens/family/add_child_page.dart';
 import 'package:safini/features/parent/presentation/screens/main/parent_main_screen.dart';
@@ -23,6 +24,7 @@ import 'package:safini/features/parent/presentation/screens/app_lock/parent_app_
 import 'package:safini/features/parent/presentation/screens/settings/parent_settings_screen.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/paywall_screen.dart';
+import 'package:safini/features/subscription/paywall_v3.dart';
 
 class AppRouter {
   late final RootStackRouter _router = RootStackRouter.build(
@@ -46,6 +48,12 @@ class AppRouter {
         name: 'introSetup',
         path: '/setting-up',
         builder: (context, data) => const IntroSetupPage(),
+      ),
+      NamedRouteDef(
+        name: 'trial',
+        path: '/try-pro',
+        builder: (context, data) =>
+            TrialFlowPage(plan: data.argsAs<PaywallPlan?>(orElse: () => null)),
       ),
       NamedRouteDef(
         name: 'roleSelection',

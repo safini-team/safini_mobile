@@ -237,6 +237,7 @@ void main() {
           childId: _child,
         ),
         'fini_trial_ending': const PushTarget(PushDestination.parentFini),
+        'store_trial_ending': const PushTarget(PushDestination.parentFini),
         'fini_time_request': const PushTarget(PushDestination.parentFini),
         'fini_report': const PushTarget(PushDestination.parentFini),
         'fini_app_sorted': const PushTarget(PushDestination.parentFini),
