@@ -3,7 +3,8 @@
 Updated **2026-10-20**. Original audit: `50c90f2`; final code revision: `df3043fef2eac260b80911f5c6b9983ce5a6b9f6`.
 Drafts are stacked: [#197 authorization/sync/status](https://github.com/safini-team/safini_mobile/pull/197),
 [#198 branded shields](https://github.com/safini-team/safini_mobile/pull/198),
-[#202 parent rules and simulator fixes](https://github.com/safini-team/safini_mobile/pull/202).
+[#202 parent rules and simulator fixes](https://github.com/safini-team/safini_mobile/pull/202),
+and [#203 launch evidence](https://github.com/safini-team/safini_mobile/pull/203).
 
 **Release decision: BLOCKED.** Keep `lib/core/config/platform_support.dart` gated.
 `IOS_CHILD_MODE_PREVIEW=true` enables debug QA only. Individual authorization
@@ -67,7 +68,7 @@ not used as proof that implementation is absent.
 | Debug simulator build | **PASS, all five bundles** | Effective simulator grants checked with `--simulator`. Normal `lib/main.dart` preview restored on both designated devices. |
 | Unsigned arm64 release | **PASS, all five bundles** | `simulator-e2e/launch-release-build.log`, no preview define; packaging validator passes. This is compilation evidence only. |
 | Validator negative checks | **PASS** | Unsigned simulator rejected for missing effective grants; unsigned release rejected by `--distribution`. No distribution approval is inferred. |
-| CI | Check current draft heads | Earlier #197/#198/#202 revisions passed; final #202 status is recorded in its PR checks. |
+| CI | **#197/#198/#202 PASS** | Final implementation [#202 at 43f4eae](https://github.com/safini-team/safini_mobile/actions/runs/39307563525): Flutter analysis/tests, Swift policy tests and unsigned iOS compilation pass; Android build intentionally skipped. #203 changes documentation only. |
 
 Logs and xcresults are local under `/private/tmp/safini-ios-child-validation`.
 Preserve required evidence before temporary files are cleaned. Raw logs, passwords,

@@ -119,5 +119,13 @@
     "causes_empty_picker": "unverified hypothesis",
     "next_simulator_check": "After explicit approval, enable activity reporting, inspect cross-device sharing, generate local usage and retry a matching installed app rule."
   },
-  "temporary_probe_removed": true
+  "temporary_probe_removed": true,
+  "implementation_ci": {
+    "head": "43f4eae56a4c3c696584f310b7ab4e3f07eb4970",
+    "url": "https://github.com/safini-team/safini_mobile/actions/runs/39307563525",
+    "conclusion": "SUCCESS",
+    "flutter": "SUCCESS",
+    "swift_policy_and_unsigned_ios_build": "SUCCESS",
+    "android_build": "SKIPPED by path selection"
+  }
 }
