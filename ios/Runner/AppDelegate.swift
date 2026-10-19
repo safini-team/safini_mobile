@@ -1,10 +1,12 @@
 import FamilyControls
 import Flutter
+import StoreKit
 import UIKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private static let screenTimeChannelName = "com.safini.app/screen_time"
+  private static let storeChannelName = "com.safini.app/store"
 
   override func application(
     _ application: UIApplication,
@@ -17,6 +19,39 @@ import UIKit
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SafiniScreenTime") {
       setUpScreenTimeChannel(messenger: registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SafiniStore") {
+      setUpStoreChannel(messenger: registrar.messenger())
+    }
+  }
+
+  /// Apple's own subscription sheet, inside the app (SAF-309). It shows the
+  /// Apple ID the App Store buys with, sandbox included; the App Store link
+  /// only ever shows the real Apple ID.
+  private func setUpStoreChannel(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: Self.storeChannelName, binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "showManageSubscriptions" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      Task { @MainActor in
+        guard
+          let scene = UIApplication.shared.connectedScenes
+            .compactMap({ $0 as? UIWindowScene })
+            .first(where: { $0.activationState == .foregroundActive })
+        else {
+          result(FlutterError(code: "no_scene", message: "No active window", details: nil))
+          return
+        }
+        do {
+          try await AppStore.showManageSubscriptions(in: scene)
+          result(nil)
+        } catch {
+          result(
+            FlutterError(code: "manage_failed", message: error.localizedDescription, details: nil))
+        }
+      }
     }
   }
 

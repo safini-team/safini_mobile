@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/di/injection.dart';
@@ -241,6 +243,33 @@ class ProCubit extends Cubit<ProState> {
       }
     } catch (_) {
       if (!isClosed) emit(state.withNotice(ProNotice.failed));
+    }
+  }
+
+  /// Opens Apple's subscription sheet in the app. False when there is no
+  /// store or it could not open; the caller then falls back to the App
+  /// Store link.
+  Future<bool> manage() async {
+    final store = _store;
+    if (store == null) return false;
+    try {
+      await _useAccount(store);
+      await store.manage();
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      // Back from the sheet: a cancel or resubscribe reaches the server
+      // through Apple's notification within seconds.
+      unawaited(_refreshSoon());
+    }
+  }
+
+  Future<void> _refreshSoon() async {
+    for (final wait in const [Duration(seconds: 2), Duration(seconds: 6)]) {
+      await Future<void>.delayed(wait);
+      if (isClosed) return;
+      await refresh();
     }
   }
 

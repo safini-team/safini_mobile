@@ -399,6 +399,17 @@ class _ActivePlan extends StatelessWidget {
 
   final FamilyPlan plan;
 
+  /// Apple's sheet inside the app, so a sandbox (TestFlight) subscription
+  /// can be cancelled too; the App Store link only knows the real Apple ID.
+  Future<void> _manage(BuildContext context) async {
+    final pro = context.read<ProCubit>();
+    if (await pro.manage()) return;
+    await launchUrl(
+      Uri.parse(plan.manageUrl ?? appleManageSubscriptionsUrl),
+      mode: LaunchMode.externalApplication,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
@@ -451,10 +462,7 @@ class _ActivePlan extends StatelessWidget {
           const SizedBox(height: 18),
           DsPrimaryButton.secondary(
             label: s.proManage,
-            onTap: () => launchUrl(
-              Uri.parse(plan.manageUrl ?? appleManageSubscriptionsUrl),
-              mode: LaunchMode.externalApplication,
-            ),
+            onTap: () => _manage(context),
           ),
         ],
       ],

@@ -134,6 +134,11 @@ class _FakeStore implements ProStore {
     if (ownsPro) api.notifiedAfter = notificationLag;
     return ownsPro;
   }
+
+  int manages = 0;
+
+  @override
+  Future<void> manage() async => manages++;
 }
 
 class _BrokenStore extends _FakeStore {
@@ -618,6 +623,22 @@ void main() {
       expect(find.text('Your family has Safini Pro'), findsOneWidget);
       expect(find.text('Manage subscription'), findsOneWidget);
       expect(find.text('Subscribe'), findsNothing);
+    });
+
+    testWidgets('Manage opens Apple\'s sheet in the app (SAF-309)', (
+      tester,
+    ) async {
+      final (cubit, api, store) = await _started();
+      api.plan = _pro;
+      await cubit.refresh();
+
+      await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Manage subscription'));
+      // Back from the sheet the plan is read again, for a cancel.
+      await tester.pump(const Duration(seconds: 9));
+
+      expect(store.manages, 1);
     });
 
     testWidgets('another parent\'s subscription shows who pays, not Manage', (
