@@ -2303,7 +2303,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pwPerMonth": m185,
     "pwPerWeek": m186,
-    "pwPro": MessageLookupByLibrary.simpleMessage("Pro"),
     "pwRemindBody": MessageLookupByLibrary.simpleMessage(
       "Напомним до конца пробного периода.",
     ),

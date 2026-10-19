@@ -12,6 +12,8 @@ import 'package:safini/features/intro/intro_setup.dart';
 import 'package:safini/features/intro/intro_store.dart';
 import 'package:safini/features/onboarding/fini.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
+import 'package:safini/features/subscription/paywall_v3.dart';
+import 'package:safini/features/subscription/pro_cubit.dart';
 
 /// Right after sign-in with onboarding answers on the phone (SAF-298): the
 /// family, the child and Fini's goals are created, then the parent's home
@@ -42,7 +44,11 @@ class _IntroSetupPageState extends State<IntroSetupPage> {
     }
     setState(() => _failed = false);
     final family = context.read<ParentFamilyCubit>();
+    // iPhone goes on to the App Store trial; Android keeps Fini's own.
+    final sells = getIt.isRegistered<ProCubit>() && getIt<ProCubit>().canSell;
+    final plan = PaywallPlan.fromAnswers(answers, DateTime.now());
     final setup = IntroSetup(
+      startFiniTrial: !sells,
       store: store,
       port: _AppPort(
         family: family,
@@ -53,7 +59,11 @@ class _IntroSetupPageState extends State<IntroSetupPage> {
     try {
       await setup.run(answers);
       await family.loadCurrentFamily(refresh: true);
-      router.replaceAll([const NamedRoute('parentHome')]);
+      router.replaceAll([
+        sells
+            ? NamedRoute('trial', args: plan)
+            : const NamedRoute('parentHome'),
+      ]);
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     }

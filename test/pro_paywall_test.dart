@@ -410,14 +410,20 @@ void main() {
       await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
       await tester.pumpAndSettle();
 
-      expect(find.text(r'$66.99 per year'), findsOneWidget);
-      expect(find.text(r'$6.99 per month'), findsOneWidget);
+      // The v3 paywall (SAF-299): both plans, the yearly saving, and the
+      // 3.1.2 terms, restore and links further down.
+      expect(find.text(r'$66.99'), findsOneWidget);
+      expect(find.text(r'$6.99'), findsOneWidget);
       expect(find.text('Save 20%'), findsOneWidget);
-      expect(find.text('Subscribe'), findsOneWidget);
+      expect(find.text('Continue'), findsWidgets);
+      await tester.scrollUntilVisible(
+        find.text('Privacy Policy'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.textContaining('renews automatically'), findsOneWidget);
       expect(find.text('Restore purchases'), findsOneWidget);
       expect(find.text('Terms of Use'), findsOneWidget);
-      expect(find.text('Privacy Policy'), findsOneWidget);
     });
 
     testWidgets('offers the free trial while the Apple ID can have it', (
@@ -450,16 +456,26 @@ void main() {
       await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
       await tester.pumpAndSettle();
 
-      expect(find.text(r'1 month free, then $66.99 per year'), findsOneWidget);
-      expect(find.text(r'1 week free, then $6.99 per month'), findsOneWidget);
-      expect(find.text('Start free trial'), findsOneWidget);
-      expect(find.text('Subscribe'), findsNothing);
+      // The trial's own length and dates, from the App Store offer.
+      expect(find.text('Try Safini Pro free for 1 month'), findsOneWidget);
+      expect(find.text('1 MONTH FREE'), findsOneWidget);
+      expect(find.textContaining('Today, '), findsOneWidget);
+      expect(find.text('We remind you before the trial ends.'), findsOneWidget);
+      expect(
+        find.text(
+          r'$66.99 for the year. Cancel before then and you pay nothing.',
+        ),
+        findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.textContaining('Nothing is charged during'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.textContaining('Nothing is charged during'), findsOneWidget);
     });
 
-    testWidgets('the back button names where the paywall opened from', (
-      tester,
-    ) async {
+    testWidgets('loads its placement and closes with the X', (tester) async {
       final (cubit, _, _) = await _started();
 
       await tester.pumpWidget(
@@ -467,9 +483,25 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Back'), findsOneWidget);
-      expect(find.text('Settings'), findsNothing);
       expect(cubit.state.placement, ProPlacement.freeLimit);
+      expect(find.bySemanticsLabel('Close'), findsOneWidget);
+    });
+
+    testWidgets('RevenueCat can serve the short paywall', (tester) async {
+      tester.view.physicalSize = const Size(1170, 3600);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final (cubit, _, store) = await _started();
+      store.metadata = const {'layout': 'short'};
+      await cubit.loadOffers(placement: ProPlacement.onboarding);
+
+      await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
+      await tester.pumpAndSettle();
+
+      // 14B: the comparison and both plans as cards, no FAQ.
+      expect(find.text('Free vs Safini Pro'), findsNothing);
+      expect(find.text('Questions parents ask'), findsNothing);
+      expect(find.text(r'$5.58 a month'), findsOneWidget);
     });
 
     testWidgets('RevenueCat picks the plan selected first', (tester) async {
@@ -497,9 +529,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // The monthly plan has no trial, so the button says Subscribe.
-      expect(find.text('Subscribe'), findsOneWidget);
-      await tester.tap(find.text('Subscribe'));
+      // The monthly plan is selected, so Continue buys it.
+      expect(find.text('No free trial, billed monthly'), findsOneWidget);
+      await tester.tap(find.text('Continue').first);
       await tester.pumpAndSettle();
       expect(store.bought, [ProProducts.monthly]);
       // Let the welcome toast go away.
@@ -649,6 +681,11 @@ void main() {
 
       await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byType(TextField),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.enterText(find.byType(TextField), 'nope');
       await tester.tap(find.text('Apply'));
       await tester.pumpAndSettle();

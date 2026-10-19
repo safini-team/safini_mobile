@@ -11244,11 +11244,6 @@ class S {
     return Intl.message('Free', name: 'pwFree', desc: '', args: []);
   }
 
-  /// `Pro`
-  String get pwPro {
-    return Intl.message('Pro', name: 'pwPro', desc: '', args: []);
-  }
-
   /// `All`
   String get pwAll {
     return Intl.message('All', name: 'pwAll', desc: '', args: []);

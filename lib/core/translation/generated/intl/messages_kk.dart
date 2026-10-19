@@ -2339,7 +2339,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pwPerMonth": m185,
     "pwPerWeek": m186,
-    "pwPro": MessageLookupByLibrary.simpleMessage("Pro"),
     "pwRemindBody": MessageLookupByLibrary.simpleMessage(
       "Сынақ аяқталардан бұрын ескертеміз.",
     ),

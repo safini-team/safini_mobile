@@ -277,8 +277,9 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                 SizedBox(
                   width: 56,
                   child: Text(
-                    s.pwPro,
+                    s.proTitle,
                     textAlign: TextAlign.center,
+                    maxLines: 2,
                     style: AppText.metaSm.copyWith(
                       fontWeight: FontWeight.w700,
                       color: AppColors.primary,
