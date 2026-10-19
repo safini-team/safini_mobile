@@ -56,6 +56,8 @@ class CheckSelectionTest(unittest.TestCase):
         old = 'name: safini\nversion: 1.0.0+1\ndependencies:\n  flutter: any\n'
         new = old.replace('1.0.0+1', '1.0.1+2')
         self.assertFalse(dependencies_changed(['pubspec.yaml'], old, new))
+        self.assertFalse(dependencies_changed(
+            ['pubspec.yaml'], old.replace('dependencies:', '\ndependencies:'), new))
         self.assertTrue(select(['pubspec.yaml'])['version'])
         self.assertFalse(select(['pubspec.yaml'])['flutter'])
         self.assertTrue(dependencies_changed(['pubspec.yaml'], old, new + 'new: value\n'))

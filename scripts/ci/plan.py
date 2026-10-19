@@ -50,8 +50,11 @@ def dependencies_changed(paths, old_pubspec, new_pubspec):
     if 'pubspec.yaml' not in paths:
         return False
     # A store-version-only bump does not change the plugin graph or Dart code.
-    strip_version = lambda text: re.sub(r'^version:.*\n?', '', text, flags=re.M)
-    return strip_version(old_pubspec) != strip_version(new_pubspec)
+    def without_version(text):
+        # The version bump script also consumes the adjacent blank line.
+        return [line.rstrip() for line in text.splitlines()
+                if line.strip() and not re.match(r'^version:', line)]
+    return without_version(old_pubspec) != without_version(new_pubspec)
 
 
 def git(*args):
