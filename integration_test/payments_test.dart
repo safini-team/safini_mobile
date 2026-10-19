@@ -6,6 +6,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:safini/core/config/supabase_config.dart';
 import 'package:safini/core/theme/app_theme.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
@@ -150,10 +151,17 @@ void main() {
             const Duration(minutes: 6),
           );
           final trialExpiration = pro.state.plan!.expiresAt;
-          while (pro.state.plan!.isTrial &&
-              DateTime.now().isBefore(renewalDeadline)) {
+          bool renewed() =>
+              pro.state.isPro &&
+              !pro.state.plan!.isTrial &&
+              (pro.state.plan!.expiresAt?.isAfter(trialExpiration!) ?? false);
+          // At the boundary the API may briefly return Free while the renewal
+          // webhook is still travelling. That is not a completed renewal.
+          while (!renewed() && DateTime.now().isBefore(renewalDeadline)) {
             await tester.runAsync(() async {
               await Future<void>.delayed(const Duration(seconds: 10));
+              await Purchases.invalidateCustomerInfoCache();
+              await Purchases.getCustomerInfo();
               await pro.refresh();
             });
             await tester.pump();

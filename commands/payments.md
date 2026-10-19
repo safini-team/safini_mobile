@@ -56,7 +56,9 @@ purchase test: the API must return `source: test_store` and Pro.
 Pass `--wait-renewal` to the runner to also wait for the yearly product's
 accelerated one-week trial to renew into a paid subscription (about 5 minutes).
 The check requires the API to clear `is_trial`, retain Pro and auto-renewal,
-and move the expiration forward.
+and move the expiration forward. It refreshes RevenueCat's customer status as
+well as the family API, and tolerates a temporary Free response while the renewal
+webhook is in flight.
 
 ## Apple sandbox checks
 
