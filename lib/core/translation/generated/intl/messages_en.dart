@@ -867,6 +867,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "createTaskSaveButton": MessageLookupByLibrary.simpleMessage("Save"),
     "createTaskSheetTitle": MessageLookupByLibrary.simpleMessage("New Task"),
+    "creatorCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Enter the code from the video or post. It only tells us who sent you here.",
+    ),
+    "creatorCodeHint": MessageLookupByLibrary.simpleMessage("Code"),
+    "creatorCodeSave": MessageLookupByLibrary.simpleMessage("Save"),
+    "creatorCodeSaved": MessageLookupByLibrary.simpleMessage("Code saved"),
+    "creatorCodeTitle": MessageLookupByLibrary.simpleMessage("Blogger\'s code"),
+    "creatorCodeUnknown": MessageLookupByLibrary.simpleMessage(
+      "We don\'t know this code. Check it and try again.",
+    ),
     "customizeAvatar": MessageLookupByLibrary.simpleMessage("Customize Avatar"),
     "dailyAllowanceFor": m22,
     "dailyChore": MessageLookupByLibrary.simpleMessage("Daily Chore"),
@@ -1412,6 +1422,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Fini is building the plan",
     ),
     "introByDate": m85,
+    "introCreatorCode": MessageLookupByLibrary.simpleMessage(
+      "Have a code from a blogger?",
+    ),
     "introEarnHow": MessageLookupByLibrary.simpleMessage(
       "Tasks pay coins, coins buy minutes.",
     ),

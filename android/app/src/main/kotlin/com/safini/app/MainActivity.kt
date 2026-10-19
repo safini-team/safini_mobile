@@ -125,6 +125,10 @@ class MainActivity : FlutterActivity() {
                     }
                 } catch (e: Exception) { result.error("enforcement", e.message, null) }
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.safini.app/install_referrer")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "read") InstallReferrer.read(this, result) else result.notImplemented()
+            }
     }
     private fun syncWhenStarted(result: MethodChannel.Result, attempt: Int) {
         val service = AppBlockForegroundService.instance
