@@ -1459,5 +1459,8 @@
   "pwFaqKnowQ": "Will my child see the limits?",
   "pwFaqKnowA": "Yes. They see the daily budget and earn extra time with tasks, so it feels fair, not secret.",
   "pwShortTitle": "Calmer evenings, free for {length}",
-  "pwClose": "Close"
+  "pwClose": "Close",
+  "finiNeedsProTitle": "Fini runs the plan with Safini Pro",
+  "finiNeedsProBody": "Your limits and tasks already work. Start the free trial and Fini steps the plan down every Monday.",
+  "finiTryPro": "Try Safini Pro free"
 }

@@ -1,8 +1,14 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/di/injection.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/pro_store.dart';
+
+/// True where the app sells Pro itself (iPhone). There the App Store's free
+/// trial is the one trial, so Fini's no-card trial is not offered (SAF-301).
+bool sellsInApp() =>
+    getIt.isRegistered<ProCubit>() && getIt<ProCubit>().canSell;
 
 /// One-shot messages for the paywall; [ProState.noticeSeq] makes a repeat
 /// of the same one show again.

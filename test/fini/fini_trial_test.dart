@@ -86,6 +86,32 @@ void main() {
     expect(repo.starts, 1);
   });
 
+  test('on iPhone the flow ends on the plan, with no Fini trial', () async {
+    final repo = _Repo(FiniDemoState.androidChildWithUsage);
+    final cubit = FiniOnboardingCubit(
+      repo: repo,
+      createChild: ({required name, required age, gender}) async => 'c1',
+      offerTrial: false,
+      resume: const FiniOnboarding(
+        step: OnboardingStep.plan,
+        childId: 'c1',
+        name: 'Mark',
+        picked: [GoalIntent.homework],
+      ),
+    );
+
+    expect(await cubit.next(), isTrue);
+    expect(repo.starts, 0);
+    expect(cubit.state.data.step, OnboardingStep.plan);
+  });
+
+  test('a trial nobody started reads as not started', () {
+    expect(
+      FiniTrial.fromJson(const {'state': 'not_started'}).notStarted,
+      isTrue,
+    );
+  });
+
   test('the day-12 push opens the Fini tab', () {
     final event = PushEvent.fromData({'type': 'fini_trial_ending'});
     expect(event?.type, PushType.finiTrialEnding);

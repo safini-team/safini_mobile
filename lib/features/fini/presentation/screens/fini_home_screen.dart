@@ -32,6 +32,7 @@ import 'package:safini/features/parent/presentation/widgets/family/oldest_first.
 import 'package:safini/features/parent/presentation/widgets/family/open_add_child.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/paywall_screen.dart';
+import 'package:safini/features/subscription/pro_cubit.dart';
 
 /// Where a child stands for Fini, from the family row and today's usage.
 enum FiniChildReach { notConnected, iphone, android }
@@ -222,7 +223,21 @@ class _FiniHomeScreenState extends State<FiniHomeScreen> {
     }
 
     final card = state.pending.firstOrNull;
+    // On iPhone Fini runs with Pro, which the App Store trial gives
+    // (SAF-301); until then it waits, and says how to start it.
+    final needsPro = state.trial.notStarted && sellsInApp();
     return [
+      if (needsPro)
+        SliverToBoxAdapter(
+          child: _MascotCard(
+            key: const ValueKey('fini-needs-pro'),
+            pose: 'point',
+            title: s.finiNeedsProTitle,
+            body: s.finiNeedsProBody,
+            action: s.finiTryPro,
+            onAction: () => openPaywall(context, ProPlacement.finiPaused),
+          ),
+        ),
       SliverToBoxAdapter(
         child: _StatusCard(
           line: reach == FiniChildReach.notConnected

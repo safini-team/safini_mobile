@@ -18,6 +18,7 @@ import 'package:safini/features/fini/presentation/widgets/goal_visuals.dart';
 import 'package:safini/features/onboarding/fini.dart';
 import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
     show formatHm;
+import 'package:safini/features/subscription/pro_cubit.dart';
 
 /// Boards A to E, one question per screen, Fini speaking on each. Needs a
 /// [FiniOnboardingCubit] above it. [onDone] runs after E; [onLeave] when
@@ -847,6 +848,7 @@ Future<void> openFiniOnboarding(
         repo: repo,
         createChild: ({required name, required age, gender}) =>
             throw StateError('the child already exists'),
+        offerTrial: !sellsInApp(),
         resume: FiniOnboarding(
           step: OnboardingStep.goals,
           childId: childId,

@@ -51,12 +51,17 @@ class FiniOnboardingCubit extends Cubit<FiniOnboardingState> {
     required FiniRepository repo,
     required CreateChild createChild,
     FiniOnboarding? resume,
+    this.offerTrial = true,
   }) : _repo = repo,
        _createChild = createChild,
        super(FiniOnboardingState(data: resume ?? const FiniOnboarding()));
 
   final FiniRepository _repo;
   final CreateChild _createChild;
+
+  /// False on iPhone (SAF-301): Fini's no-card trial is not offered there,
+  /// so the flow ends on the plan; the App Store trial runs Fini.
+  final bool offerTrial;
 
   FiniOnboarding get _data => state.data;
 
@@ -115,6 +120,7 @@ class FiniOnboardingCubit extends Cubit<FiniOnboardingState> {
         if (_data.picked.isEmpty) return false;
       case OnboardingStep.plan:
         if (!await _run(_saveGoals)) return false;
+        if (!offerTrial) return true;
       case OnboardingStep.trial:
         if (!await _run(_repo.startTrial)) return false;
       case OnboardingStep.tune:

@@ -1100,6 +1100,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiKeepWithPro": MessageLookupByLibrary.simpleMessage(
       "Продолжить с Fini Pro",
     ),
+    "finiNeedsProBody": MessageLookupByLibrary.simpleMessage(
+      "Лимиты и задания уже работают. Начните пробный период, и Fini будет снижать лимиты каждый понедельник.",
+    ),
+    "finiNeedsProTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini ведёт план с Safini Pro",
+    ),
     "finiNeedsYou": MessageLookupByLibrary.simpleMessage("Нужно ваше решение"),
     "finiNeverNames": MessageLookupByLibrary.simpleMessage(
       "Без имени и фото ребёнка",
@@ -1189,6 +1195,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiSwitchesOn": m58,
     "finiThingsToday": m59,
     "finiTrialPill": m60,
+    "finiTryPro": MessageLookupByLibrary.simpleMessage(
+      "Попробовать Safini Pro бесплатно",
+    ),
     "finiUndo": MessageLookupByLibrary.simpleMessage("Отменить"),
     "finiUsageProof": m61,
     "finiWhatItCanDo": MessageLookupByLibrary.simpleMessage("Что умеет Fini"),

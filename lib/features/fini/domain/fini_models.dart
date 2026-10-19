@@ -440,6 +440,7 @@ class FiniTrial {
 
   bool get paused => state == FiniTrialState.expired;
   bool get inTrial => state == FiniTrialState.trial;
+  bool get notStarted => state == FiniTrialState.notStarted;
 
   factory FiniTrial.fromJson(Map<String, dynamic> json) => FiniTrial(
     state: switch (json['state']) {
