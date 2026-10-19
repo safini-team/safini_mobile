@@ -529,7 +529,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m218(name) => "${name} убакыт сурайт";
 
   static String m219(name, length) =>
-      "Fini планды ${length} акысыз жүргүзөт: ${name}. Үйдө жеңилдебесе, эч нерсе төлөбөйсүз.";
+      "Fini планды ${length} акысыз жүргүзөт: ${name} лимиттерин көрөт, сиз прогрессти көрөсүз. Үйдө жеңилдебесе, эч нерсе төлөбөйсүз.";
 
   static String m220(name) =>
       "Аны ${name} телефонунда «Мен баламын» бөлүмүнө жазыңыз.";

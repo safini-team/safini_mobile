@@ -29,18 +29,10 @@ abstract class IntroSetupPort {
 /// retry after a dropped connection never makes a second family, child or
 /// goal.
 class IntroSetup {
-  IntroSetup({
-    required this.port,
-    required this.store,
-    this.startFiniTrial = true,
-  });
+  IntroSetup({required this.port, required this.store});
 
   final IntroSetupPort port;
   final IntroStore store;
-
-  /// False on iPhone: the App Store's free trial right after setup is the
-  /// one clock there (SAF-299). Android keeps Fini's no-card trial.
-  final bool startFiniTrial;
 
   /// Returns the new child's id. Throws when a step failed; calling again
   /// picks up where it stopped. The answers are cleared once all is done.
@@ -64,12 +56,10 @@ class IntroSetup {
       await port.createGoal(childId, body);
     }
 
-    if (startFiniTrial) {
-      try {
-        await port.startFiniTrial();
-      } catch (_) {
-        // The Fini tab offers the trial again; the plan is saved either way.
-      }
+    try {
+      await port.startFiniTrial();
+    } catch (_) {
+      // The Fini tab offers the trial again; the plan is saved either way.
     }
     await store.clear();
     return childId;

@@ -55,6 +55,21 @@ String trialLength(S s, ProTrial trial) => switch (trial.unit) {
   ProTrialUnit.year => s.pwMonths(trial.count * 12),
 };
 
+/// [amount] in the same format as [template], a store price string: its
+/// currency sign, decimal mark and number of decimals.
+String priceLike(String template, double amount) {
+  final number = RegExp(r'\d[\d\s\u00a0\u202f.,]*\d|\d').firstMatch(template);
+  if (number == null) return amount.toStringAsFixed(2);
+  final digits = number.group(0)!;
+  final decimal = RegExp(r'[.,](\d{1,2})$').firstMatch(digits);
+  final places = decimal?.group(1)?.length ?? 0;
+  var text = amount.toStringAsFixed(places);
+  if (decimal != null && digits[decimal.start] == ',') {
+    text = text.replaceFirst('.', ',');
+  }
+  return template.replaceRange(number.start, number.end, text);
+}
+
 /// The day the first charge lands if the trial is kept.
 DateTime trialEnds(DateTime today, ProTrial trial) {
   final day = DateTime(today.year, today.month, today.day);
@@ -125,11 +140,11 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
         Localizations.localeOf(context).toLanguageTag(),
       ).format(date);
 
+  /// [amount] written the way the App Store wrote [offer]'s price, so a
+  /// weekly price next to `$66.99` reads `$1.29`, and next to
+  /// `39 990,00 ₸` reads `769,04 ₸`.
   String _money(BuildContext context, ProOffer offer, double amount) =>
-      NumberFormat.simpleCurrency(
-        locale: Localizations.localeOf(context).toLanguageTag(),
-        name: offer.currencyCode,
-      ).format(amount);
+      priceLike(offer.price, amount);
 
   @override
   Widget build(BuildContext context) {

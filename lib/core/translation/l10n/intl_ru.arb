@@ -1363,7 +1363,7 @@
   "pwDays": "{count, plural, one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}",
   "pwMonths": "{count, plural, one{{count} месяц} few{{count} месяца} many{{count} месяцев} other{{count} месяца}}",
   "trialTryTitle": "Попробуйте Safini Pro бесплатно",
-  "trialTryBody": "Fini бесплатно ведёт план {length}, его увидит {name}. Если дома не станет легче, вы ничего не платите.",
+  "trialTryBody": "Fini бесплатно ведёт план {length}: {name} видит свои лимиты, вы видите прогресс. Если дома не станет легче, вы ничего не платите.",
   "trialNoPayment": "Сейчас ничего не списывается",
   "trialRemindTitle": "Напомним за 2 дня до конца пробного периода",
   "trialRemindBody": "Никаких неожиданных списаний. Включите уведомления, чтобы получить напоминание и запросы: {name} просит время за задания.",

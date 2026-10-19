@@ -7,6 +7,7 @@ import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/paywall_screen.dart';
+import 'package:safini/features/subscription/paywall_v3.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/features/subscription/pro_store.dart';
 
@@ -215,6 +216,14 @@ void main() {
       final (cubit, _, _) = await _started();
 
       expect(cubit.state.yearlySavingPercent, 20);
+    });
+  });
+
+  group('prices', () {
+    test('a computed price is written like the store wrote the plan', () {
+      expect(priceLike(r'$59.99', 59.99 / 52), r'$1.15');
+      expect(priceLike('39 990,00 ₸', 769.04), '769,04 ₸');
+      expect(priceLike('5990 ₽', 115.2), '115 ₽');
     });
   });
 

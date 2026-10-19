@@ -266,20 +266,6 @@ void main() {
       expect(store.pending, isNull);
     });
 
-    test('on iPhone the App Store trial is the only clock', () async {
-      final store = await _store();
-      final port = _FakePort();
-
-      await IntroSetup(
-        port: port,
-        store: store,
-        startFiniTrial: false,
-      ).run(_mark);
-
-      expect(port.trials, 0);
-      expect(port.created, hasLength(4));
-    });
-
     test('a retry after a dropped connection doubles nothing', () async {
       final store = await _store();
       await store.save(_mark);

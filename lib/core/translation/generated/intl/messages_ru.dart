@@ -528,7 +528,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m218(name) => "${name} просит время";
 
   static String m219(name, length) =>
-      "Fini бесплатно ведёт план ${length}, его увидит ${name}. Если дома не станет легче, вы ничего не платите.";
+      "Fini бесплатно ведёт план ${length}: ${name} видит свои лимиты, вы видите прогресс. Если дома не станет легче, вы ничего не платите.";
 
   static String m220(name) =>
       "Введите его на телефоне ${name} в разделе «Я ребёнок».";

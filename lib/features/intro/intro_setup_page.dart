@@ -44,11 +44,10 @@ class _IntroSetupPageState extends State<IntroSetupPage> {
     }
     setState(() => _failed = false);
     final family = context.read<ParentFamilyCubit>();
-    // iPhone goes on to the App Store trial; Android keeps Fini's own.
+    // iPhone goes on to the App Store trial and paywall (SAF-299).
     final sells = getIt.isRegistered<ProCubit>() && getIt<ProCubit>().canSell;
     final plan = PaywallPlan.fromAnswers(answers, DateTime.now());
     final setup = IntroSetup(
-      startFiniTrial: !sells,
       store: store,
       port: _AppPort(
         family: family,
