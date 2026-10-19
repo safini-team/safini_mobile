@@ -32,8 +32,10 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
   }
 
   Future<void> loadStore() async {
+    if (isClosed) return;
     emit(state.copyWith(isLoading: true, hasLoadError: false));
     final childId = await _resolveChildId();
+    if (isClosed) return;
     if (childId == null) {
       emit(
         state.copyWith(
@@ -54,12 +56,14 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
         .catchError((Object _) => null);
     try {
       final response = await _dio.get(ApiConst.childStore(childId));
+      if (isClosed) return;
       final data = _asMap(response.data);
       final balance = _intValue(data, ['balance', 'coins_balance']);
       if (balance != null) {
         _coins.set(balance);
       }
       final prizeList = await prizes;
+      if (isClosed) return;
       emit(
         state.copyWith(
           appTimeItems: _parseAppTimeItems(data['app_time_offers']),
@@ -71,6 +75,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
         ),
       );
     } catch (_) {
+      if (isClosed) return;
       emit(
         state.copyWith(
           appTimeItems: const [],
@@ -280,7 +285,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
   /// flight, which is the whole guard: the sheet can be reopened and confirmed
   /// again while the first request is still out (SAF-132).
   bool _beginPurchase(String id) {
-    if (state.pendingPurchases.contains(id)) return false;
+    if (isClosed || state.pendingPurchases.contains(id)) return false;
     emit(state.copyWith(pendingPurchases: {...state.pendingPurchases, id}));
     return true;
   }
@@ -293,6 +298,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
   }
 
   Future<void> purchaseAppTimeItem(String id) async {
+    if (isClosed) return;
     final item = state.appTimeItems.firstWhere((i) => i.id == id);
     if (_coins.state < item.cost) {
       emit(state.copyWith(missingCoins: item.cost - _coins.state));
@@ -300,6 +306,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
     }
     if (!_beginPurchase(id)) return;
     final childId = await _resolveChildId();
+    if (isClosed) return;
     if (childId == null) {
       _endPurchase(id);
       return;
@@ -310,6 +317,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
           ? getIt<IosScreenTimeCubit>()
           : null;
       if (ios?.native.isSupported == true) await ios!.refresh();
+      if (isClosed) return;
       if (ios?.native.isSupported == true && !ios!.canPurchase(childId, id)) {
         throw StateError(
           'Screen Time must be configured and the daily cap must allow more time.',
@@ -340,6 +348,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
         // setup screen exposes retry; re-purchasing must not be the remedy.
         if (ios?.native.isSupported == true) await ios!.refresh();
       }
+      if (isClosed) return;
       final updated = state.appTimeItems
           .map(
             (i) => i.id == id
@@ -349,6 +358,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
           .toList();
       emit(state.copyWith(appTimeItems: updated));
     } catch (e) {
+      if (isClosed) return;
       emit(state.copyWith(purchaseError: _purchaseErrorMessage(e)));
     } finally {
       _endPurchase(id);
@@ -396,6 +406,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
   }
 
   void _applyBalanceAfter(dynamic raw, {required int fallbackCost}) {
+    if (isClosed) return;
     final data = _asMap(raw);
     final balanceAfter = _intValue(data, ['balance_after', 'balance']);
     if (balanceAfter != null) {

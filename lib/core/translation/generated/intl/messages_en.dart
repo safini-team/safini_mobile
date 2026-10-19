@@ -1602,6 +1602,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosScreenTimeErrorRestricted": MessageLookupByLibrary.simpleMessage(
       "Screen Time is restricted on this device. A parent or a device management profile has turned it off.",
     ),
+    "iosScreenTimeErrorSelection": MessageLookupByLibrary.simpleMessage(
+      "Choose exactly one app that is not already linked. Leave categories and websites unselected.",
+    ),
     "iosScreenTimeErrorUnavailable": MessageLookupByLibrary.simpleMessage(
       "Screen Time is unavailable on this device. Turn Screen Time on in Settings, then try again.",
     ),

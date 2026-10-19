@@ -1,9 +1,38 @@
 import Flutter
+import Security
 import UIKit
 import XCTest
 @testable import Runner
 
 class RunnerTests: XCTestCase {
+
+  func testTestHostCanUseAppGroupAndPrivateKeychain() throws {
+    let group = try XCTUnwrap(
+      FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.safini.app"),
+      "Build the simulator with Xcode signing enabled; unsigned builds omit simulated grants.")
+    let file = group.appendingPathComponent("qa-storage-\(UUID().uuidString).txt")
+    defer { try? FileManager.default.removeItem(at: file) }
+    let sample = Data("screen-time-qa-storage".utf8)
+    try sample.write(to: file, options: .atomic)
+    XCTAssertEqual(try Data(contentsOf: file), sample)
+
+    // A fresh test-owned item only. Never inspect a user's PIN, session, or token.
+    let item: [String: Any] = [
+      kSecClass as String: kSecClassGenericPassword,
+      kSecAttrService as String: "com.safini.qa.native-storage",
+      kSecAttrAccount as String: UUID().uuidString,
+    ]
+    defer { SecItemDelete(item as CFDictionary) }
+    var insertion = item
+    insertion[kSecValueData as String] = sample
+    insertion[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+    XCTAssertEqual(SecItemAdd(insertion as CFDictionary, nil), errSecSuccess)
+    var query = item
+    query[kSecReturnData as String] = true
+    var value: CFTypeRef?
+    XCTAssertEqual(SecItemCopyMatching(query as CFDictionary, &value), errSecSuccess)
+    XCTAssertEqual(value as? Data, sample)
+  }
 
   func testThresholdEventRoundTripAndMalformedEventRejection() {
     let event = ScreenTimeStore.event("roblox", minutes: 45)

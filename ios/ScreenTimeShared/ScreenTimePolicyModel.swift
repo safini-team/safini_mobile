@@ -15,6 +15,13 @@ struct ScreenTimePolicy: Codable, Equatable {
   let bonus_expires_at: String
   let apps: [Rule]
 
+  // Retained price/rule metadata can be inactive. Only apps whose access can
+  // currently be restricted need a token; an aggregate cap covers every rule.
+  var requiredAppSlugs: Set<String> {
+    Set(apps.filter { global_limit_minutes != nil || $0.is_blocked || $0.is_limited }
+      .map(\.app_slug))
+  }
+
   var timeZone: TimeZone { TimeZone(identifier: family_timezone) ?? .gmt }
   func bonusIsCurrent(at now: Date) -> Bool {
     let formatter = ISO8601DateFormatter()

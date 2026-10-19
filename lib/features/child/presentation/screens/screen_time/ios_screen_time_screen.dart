@@ -120,6 +120,8 @@ String _screenTimeError(S s, String? code) => switch (code) {
   'invalid_account' => s.iosScreenTimeErrorInvalidAccount,
   'canceled' => s.iosScreenTimeErrorCanceled,
   'network' => s.iosScreenTimeErrorNetwork,
+  'invalid_selection' => s.iosScreenTimeErrorSelection,
+  'selection_failed' => s.iosScreenTimeRetry,
   _ => s.iosScreenTimeErrorGeneric,
 };
 

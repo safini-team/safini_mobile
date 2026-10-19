@@ -777,6 +777,7 @@
   "iosScreenTimeErrorInvalidAccount": "This Apple Account cannot grant Screen Time access. Check the Apple Account and Screen Time settings on this device, then try again.",
   "iosScreenTimeErrorCanceled": "Screen Time access was cancelled.",
   "iosScreenTimeErrorNetwork": "Could not reach Apple to confirm Screen Time access. Check your connection and try again.",
+  "iosScreenTimeErrorSelection": "Choose exactly one app that is not already linked. Leave categories and websites unselected.",
   "iosScreenTimeErrorGeneric": "Screen Time access could not be granted. Try again.",
   "showAllAppsCount": "Show all {count} apps",
   "showFewerApps": "Show fewer",

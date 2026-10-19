@@ -5412,6 +5412,16 @@ class S {
     );
   }
 
+  /// `Choose exactly one app that is not already linked. Leave categories and websites unselected.`
+  String get iosScreenTimeErrorSelection {
+    return Intl.message(
+      'Choose exactly one app that is not already linked. Leave categories and websites unselected.',
+      name: 'iosScreenTimeErrorSelection',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Screen Time access could not be granted. Try again.`
   String get iosScreenTimeErrorGeneric {
     return Intl.message(

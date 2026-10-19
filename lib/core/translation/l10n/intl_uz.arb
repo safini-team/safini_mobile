@@ -645,6 +645,7 @@
   "iosScreenTimeErrorInvalidAccount": "Bu Apple Account Ekran vaqtiga ruxsat bera olmaydi. Shu qurilmadagi Apple Account va Ekran vaqti sozlamalarini tekshirib, qayta urinib ko‘ring.",
   "iosScreenTimeErrorCanceled": "Ekran vaqtiga ruxsat so‘rovi bekor qilindi.",
   "iosScreenTimeErrorNetwork": "Ruxsatni tasdiqlash uchun Apple bilan bog‘lanib bo‘lmadi. Aloqani tekshirib, qayta urinib ko‘ring.",
+  "iosScreenTimeErrorSelection": "Hali qoidaga bog‘lanmagan bitta ilovani tanlang. Toifalar va saytlarni tanlamang.",
   "iosScreenTimeErrorGeneric": "Ekran vaqtiga ruxsat olinmadi. Qayta urinib ko‘ring.",
   "showAllAppsCount": "Barcha {count} ta ilovani koʻrsatish",
   "showFewerApps": "Yigʻish",

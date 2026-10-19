@@ -1667,6 +1667,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosScreenTimeErrorRestricted": MessageLookupByLibrary.simpleMessage(
       "Бул түзмөктө Экран убактысы чектелген. Аны ата-эне же түзмөктү башкаруу профили өчүргөн.",
     ),
+    "iosScreenTimeErrorSelection": MessageLookupByLibrary.simpleMessage(
+      "Эрежеге байланыштырыла элек бир гана колдонмону тандаңыз. Категорияларды жана сайттарды тандабаңыз.",
+    ),
     "iosScreenTimeErrorUnavailable": MessageLookupByLibrary.simpleMessage(
       "Бул түзмөктө Экран убактысы жеткиликсиз. Аны Жөндөөлөрдөн күйгүзүп, кайра аракет кылыңыз.",
     ),

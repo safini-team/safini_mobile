@@ -637,6 +637,7 @@
   "iosScreenTimeErrorInvalidAccount": "Бұл Apple Account Экран уақытына рұқсат бере алмайды. Осы құрылғыдағы Apple Account пен Экран уақыты баптауларын тексеріп, қайталап көріңіз.",
   "iosScreenTimeErrorCanceled": "Экран уақытына рұқсат сұрау тоқтатылды.",
   "iosScreenTimeErrorNetwork": "Экран уақытына рұқсатты растау үшін Apple-мен байланысу мүмкін болмады. Байланысты тексеріп, қайталаңыз.",
+  "iosScreenTimeErrorSelection": "Ережеге әлі байланыстырылмаған бір ғана қолданбаны таңдаңыз. Санаттар мен сайттарды таңдамаңыз.",
   "iosScreenTimeErrorGeneric": "Экран уақытына рұқсат алу мүмкін болмады. Қайталап көріңіз.",
   "showAllAppsCount": "Барлық {count} қолданбаны көрсету",
   "showFewerApps": "Жию",

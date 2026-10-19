@@ -1673,6 +1673,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosScreenTimeErrorRestricted": MessageLookupByLibrary.simpleMessage(
       "Bu qurilmada Ekran vaqti cheklangan. Uni ota-ona yoki qurilma boshqaruvi profili o‘chirgan.",
     ),
+    "iosScreenTimeErrorSelection": MessageLookupByLibrary.simpleMessage(
+      "Hali qoidaga bog‘lanmagan bitta ilovani tanlang. Toifalar va saytlarni tanlamang.",
+    ),
     "iosScreenTimeErrorUnavailable": MessageLookupByLibrary.simpleMessage(
       "Bu qurilmada Ekran vaqti mavjud emas. Sozlamalarda Ekran vaqtini yoqing va qayta urinib ko‘ring.",
     ),

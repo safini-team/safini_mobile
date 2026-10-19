@@ -24,6 +24,10 @@ class _SlowAdapter implements HttpClientAdapter {
   final Completer<void> release = Completer<void>();
   bool failPolicy = false;
   bool failPolicyAfterRedeem = false;
+  bool ruleLimited = true;
+  Completer<void>? pendingStore;
+  Completer<void>? pendingPolicy;
+  int storeBalance = 1000;
 
   @override
   Future<ResponseBody> fetch(
@@ -33,11 +37,16 @@ class _SlowAdapter implements HttpClientAdapter {
   ) async {
     requests.add(options);
     if (options.path.endsWith('screen-time-policy')) {
+      await pendingPolicy?.future;
       if (failPolicy) throw DioException(requestOptions: options);
       return _json({
         'child_id': _childId,
         'apps': [
-          {'app_slug': 'roblox', 'display_name': 'Roblox'},
+          {
+            'app_slug': 'roblox',
+            'display_name': 'Roblox',
+            'is_limited': ruleLimited,
+          },
         ],
       });
     }
@@ -50,8 +59,9 @@ class _SlowAdapter implements HttpClientAdapter {
         'grant': {'id': 'grant-1', 'remaining_minutes': 20},
       });
     }
+    if (options.path.endsWith('/store')) await pendingStore?.future;
     return _json({
-      'balance': 1000,
+      'balance': storeBalance,
       'app_time_offers': [
         {
           'app_slug': 'roblox',
@@ -197,6 +207,24 @@ void main() {
       await _settle(() => cubit.state.pendingPurchases.isEmpty);
     });
 
+    test('closing the child shell discards a delayed store balance', () async {
+      final before = adapter.requests
+          .where((r) => r.path.endsWith('/store'))
+          .length;
+      adapter.pendingStore = Completer<void>();
+      adapter.storeBalance = 777;
+      final load = cubit.loadStore();
+      await _settle(
+        () =>
+            adapter.requests.where((r) => r.path.endsWith('/store')).length >
+            before,
+      );
+      await cubit.close();
+      adapter.pendingStore!.complete();
+      await expectLater(load, completes);
+      expect(coins.state, 1000);
+    });
+
     test('a later tap is allowed once the first finished', () async {
       final id = cubit.state.appTimeItems.single.id;
       unawaited(cubit.purchaseAppTimeItem(id));
@@ -225,6 +253,53 @@ void main() {
         expect(adapter.requests.where((r) => r.method == 'POST'), isEmpty);
         expect(coins.state, 1000);
         expect(ios.state.syncFailed, isTrue);
+      },
+    );
+
+    test(
+      'iOS cannot debit an uncapped app even when another monitor is armed',
+      () async {
+        adapter.ruleLimited = false;
+        final ios = IosScreenTimeCubit(_IosNative(), dio);
+        getIt.registerSingleton<IosScreenTimeCubit>(ios);
+        await ios.start(_childId);
+        await cubit.purchaseAppTimeItem('roblox');
+        expect(adapter.requests.where((r) => r.method == 'POST'), isEmpty);
+        expect(coins.state, 1000);
+      },
+    );
+
+    test(
+      'closing during iOS preflight cannot submit a later redemption',
+      () async {
+        final ios = IosScreenTimeCubit(_IosNative(), dio);
+        getIt.registerSingleton<IosScreenTimeCubit>(ios);
+        await ios.start(_childId);
+        final before = adapter.requests.length;
+        adapter.pendingPolicy = Completer<void>();
+        final purchase = cubit.purchaseAppTimeItem('roblox');
+        await _settle(() => adapter.requests.length > before);
+        await cubit.close();
+        adapter.pendingPolicy!.complete();
+        await expectLater(purchase, completes);
+        expect(adapter.requests.where((r) => r.method == 'POST'), isEmpty);
+      },
+    );
+
+    test(
+      'a finished redemption cannot overwrite another session wallet after close',
+      () async {
+        final ios = IosScreenTimeCubit(_IosNative(), dio);
+        getIt.registerSingleton<IosScreenTimeCubit>(ios);
+        await ios.start(_childId);
+        final purchase = cubit.purchaseAppTimeItem('roblox');
+        await _settle(() => adapter.requests.any((r) => r.method == 'POST'));
+        await cubit.close();
+        coins.set(42);
+        adapter.release.complete();
+        await expectLater(purchase, completes);
+        expect(coins.state, 42);
+        expect(adapter.requests.where((r) => r.method == 'POST'), hasLength(1));
       },
     );
 

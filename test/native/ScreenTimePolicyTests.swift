@@ -98,6 +98,25 @@ final class ScreenTimePolicyTests: XCTestCase {
     XCTAssertEqual(p.blockedSlugs(at: Date()) { _, _ in true }, [])
   }
 
+  func testInactiveRulesNeedNoMappingButAggregateCapsStillCoverThem() {
+    let rules: [ScreenTimePolicy.Rule] = [
+      .init(app_slug: "inactive", display_name: "Inactive", is_blocked: false,
+        is_limited: false, daily_limit_minutes: 60, bonus_minutes: 0),
+      .init(app_slug: "blocked", display_name: "Blocked", is_blocked: true,
+        is_limited: false, daily_limit_minutes: 60, bonus_minutes: 0),
+      .init(app_slug: "zero", display_name: "Zero", is_blocked: false,
+        is_limited: true, daily_limit_minutes: 0, bonus_minutes: 0),
+    ]
+    func p(_ cap: Int?) -> ScreenTimePolicy {
+      .init(child_id: "child", family_timezone: "UTC", global_limit_minutes: cap,
+        bonus_expires_at: "invalid", apps: rules)
+    }
+    XCTAssertEqual(p(nil).requiredAppSlugs, ["blocked", "zero"])
+    for cap in [0, 90, 1440] {
+      XCTAssertEqual(p(cap).requiredAppSlugs, ["inactive", "blocked", "zero"])
+    }
+  }
+
   func testLargeBonusCannotOverflowOrExceedOneDay() {
     let p = policy(base: Int.max, bonus: Int.max)
     let now = ISO8601DateFormatter().date(from: p.bonus_expires_at)!.addingTimeInterval(-1)

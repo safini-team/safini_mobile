@@ -24,7 +24,9 @@ final class ScreenTimeStore {
   var allApplications: Set<ApplicationToken> {
     guard let policy else { return [] }
     let mapped = selections
-    return policy.apps.reduce(into: []) { $0.formUnion(mapped[$1.app_slug]?.applicationTokens ?? []) }
+    return policy.requiredAppSlugs.reduce(into: []) {
+      $0.formUnion(mapped[$1]?.applicationTokens ?? [])
+    }
   }
   private var thresholds: ScreenTimeThresholdState {
     ScreenTimeThresholdState(defaults: defaults, timeZone: policy?.timeZone ?? .gmt)
@@ -62,6 +64,11 @@ final class ScreenTimeStore {
   }
   func installMonitoring() throws {
     guard let policy else { return }
+    guard !allApplications.isEmpty else {
+      DeviceActivityCenter().stopMonitoring([Self.activity])
+      refreshShields()
+      return
+    }
     let mapped = selections
     var events: [DeviceActivityEvent.Name: DeviceActivityEvent] = [:]
     func add(_ scope: String, _ minutes: Int, _ tokens: Set<ApplicationToken>) {

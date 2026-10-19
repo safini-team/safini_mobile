@@ -55,6 +55,33 @@ class _TrackingCubit extends IosScreenTimeCubit {
   }
 }
 
+class _SelectionNative extends ScreenTimeService {
+  @override
+  bool get isSupported => true;
+  int selections = 0;
+  final status = <String, dynamic>{
+    'child_id': 'child',
+    'authorization': 'approved',
+    'policy_loaded': true,
+    'all_mapped': false,
+    'mapped_slugs': <String>[],
+    'monitoring_active': false,
+  };
+  @override
+  Future<Map<String, dynamic>> releaseStatus() async => status;
+  @override
+  Future<Map<String, dynamic>> configurePolicy(Map<String, dynamic> _) async =>
+      status;
+  @override
+  Future<Map<String, dynamic>> selectRule(String _) async {
+    selections++;
+    throw const ScreenTimeException(
+      'invalid_selection',
+      'Native developer copy',
+    );
+  }
+}
+
 void main() {
   for (final wrongUser in [false, true]) {
     testWidgets(
@@ -96,6 +123,81 @@ void main() {
     );
   }
   for (final locale in ['en', 'ru', 'uz', 'ky', 'kk']) {
+    testWidgets(
+      'invalid app selection preserves authorization and explains retry in $locale',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 640);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final native = _SelectionNative();
+        final dio = Dio();
+        dio.interceptors.add(
+          InterceptorsWrapper(
+            onRequest: (r, h) {
+              h.resolve(
+                Response(
+                  requestOptions: r,
+                  data: r.method == 'GET'
+                      ? {
+                          'child_id': 'child',
+                          'apps': [
+                            {'app_slug': 'youtube', 'display_name': 'YouTube'},
+                          ],
+                        }
+                      : {},
+                ),
+              );
+            },
+          ),
+        );
+        final cubit = IosScreenTimeCubit(native, dio);
+        await tester.runAsync(() => cubit.start('child'));
+        getIt.registerSingleton<IosScreenTimeCubit>(cubit);
+        addTearDown(() async {
+          await getIt.reset();
+          await cubit.close();
+          dio.close();
+        });
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(locale),
+            supportedLocales: S.delegate.supportedLocales,
+            localizationsDelegates: const [
+              S.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(1.5)),
+              child: child!,
+            ),
+            home: const IosScreenTimeScreen(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(find.text('YouTube'), 180);
+        await tester.tap(find.text('YouTube'));
+        await tester.pumpAndSettle();
+        final context = tester.element(find.byType(IosScreenTimeScreen));
+        final s = S.of(context);
+        await tester.scrollUntilVisible(
+          find.text(s.iosScreenTimeErrorSelection),
+          180,
+        );
+        expect(native.selections, 1);
+        expect(cubit.state.authorized, isTrue);
+        expect(cubit.state.ready, isFalse);
+        expect(find.text(s.iosScreenTimeErrorSelection), findsOneWidget);
+        expect(find.text(s.iosScreenTimeErrorGeneric), findsNothing);
+        expect(find.text(s.iosScreenTimeAllow), findsNothing);
+        expect(find.text('Native developer copy'), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
     testWidgets(
       'Screen Time setup fits a small screen with large $locale text',
       (tester) async {

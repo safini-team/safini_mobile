@@ -63,9 +63,11 @@ void main() {
   late Native native;
   late IosScreenTimeCubit cubit;
   late List<RequestOptions> requests;
+  late bool ruleLimited;
   setUp(() {
     native = Native();
     requests = [];
+    ruleLimited = true;
     dio = Dio();
     dio.interceptors.add(
       InterceptorsWrapper(
@@ -78,7 +80,11 @@ void main() {
                   ? {
                       'child_id': 'child',
                       'apps': [
-                        {'app_slug': 'roblox', 'display_name': 'Roblox'},
+                        {
+                          'app_slug': 'roblox',
+                          'display_name': 'Roblox',
+                          'is_limited': ruleLimited,
+                        },
                       ],
                     }
                   : {},
@@ -123,6 +129,46 @@ void main() {
     expect(cubit.canPurchase('child', 'roblox'), isFalse);
     expect(native.installations, 1);
   });
+  test(
+    'inactive rules open child mode; enabling a cap requires linking again',
+    () async {
+      ruleLimited = false;
+      native.status = {
+        ...native.status,
+        'required_slugs': <String>[],
+        'mapped_slugs': <String>[],
+        'selected_applications': 0,
+        'monitoring_active': false,
+      };
+      await cubit.start('child');
+      expect(cubit.state.ready, isTrue);
+      expect(cubit.canPurchase('child', 'roblox'), isFalse);
+      ruleLimited = true;
+      native.status = {
+        ...native.status,
+        'required_slugs': ['roblox'],
+        'all_mapped': false,
+      };
+      await cubit.refresh();
+      expect(cubit.state.ready, isFalse);
+      expect(cubit.canPurchase('child', 'roblox'), isFalse);
+      native.status = {
+        ...native.status,
+        'all_mapped': true,
+        'mapped_slugs': ['roblox'],
+      };
+      await cubit.refresh();
+      expect(
+        cubit.state.ready,
+        isFalse,
+        reason: 'a link without monitoring is not ready',
+      );
+      native.status = {...native.status, 'monitoring_active': true};
+      await cubit.refresh();
+      expect(cubit.state.ready, isTrue);
+      expect(cubit.canPurchase('child', 'roblox'), isTrue);
+    },
+  );
   test(
     'native observation failure cannot give an old report a fresh server timestamp',
     () async {

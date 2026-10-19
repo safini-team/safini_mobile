@@ -154,10 +154,20 @@ final class ScreenTimeManager {
 
 enum ScreenTimeError: Error, LocalizedError {
   case noPresenter
+  case invalidSelection
+
+  var bridgeCode: String {
+    switch self {
+    case .noPresenter: return "selection_failed"
+    case .invalidSelection: return "invalid_selection"
+    }
+  }
 
   var errorDescription: String? {
     switch self {
     case .noPresenter: return "No view controller available to present the picker."
+    case .invalidSelection:
+      return "Choose exactly one app that has not already been linked. Do not select a whole category or website."
     }
   }
 }
@@ -216,12 +226,16 @@ extension ScreenTimeManager {
     let authorized = authorizationStatus() == "approved"
     let mapped = shared.selections
     let slugs = shared.policy?.apps.compactMap { mapped[$0.app_slug]?.applicationTokens.isEmpty == false ? $0.app_slug : nil } ?? []
-    let allMapped = shared.policy.map { $0.apps.allSatisfy { mapped[$0.app_slug]?.applicationTokens.isEmpty == false } } ?? false
+    let required = shared.policy?.requiredAppSlugs ?? []
+    let allMapped = shared.policy != nil && required.allSatisfy {
+      mapped[$0]?.applicationTokens.isEmpty == false
+    }
     if authorized { shared.refreshShields() }
     return [
       "child_id": shared.policy?.child_id ?? "",
       "policy_loaded": shared.policy != nil,
       "all_mapped": allMapped,
+      "required_slugs": required.sorted(),
       // Local policy metadata lets a previously paired child reopen offline.
       // No selections or activity report data are included.
       "rules": shared.policy?.apps.map { rule -> [String: Any] in
@@ -232,7 +246,7 @@ extension ScreenTimeManager {
       "selected_applications": shared.allApplications.count,
       "selected_categories": 0,
       "shield_active": authorized && shared.defaults.bool(forKey: "shieldActive"),
-      "monitoring_active": authorized && allMapped && DeviceActivityCenter().activities.contains(ScreenTimeStore.activity),
+      "monitoring_active": authorized && !required.isEmpty && allMapped && DeviceActivityCenter().activities.contains(ScreenTimeStore.activity),
       "global_blocked": shared.policy?.global_limit_minutes.map { $0 == 0 || shared.reached("@global", minutes: $0) } ?? false,
       "mapped_slugs": slugs,
     ]
@@ -253,7 +267,7 @@ extension ScreenTimeManager {
       guard selection.applicationTokens.count == 1, selection.categoryTokens.isEmpty,
             selection.webDomainTokens.isEmpty,
             selection.applicationTokens.isDisjoint(with: alreadySelected) else {
-        completion(.failure(NSError(domain: "Safini", code: 4, userInfo: [NSLocalizedDescriptionKey: "Choose exactly one app that has not already been linked. Do not select a whole category or website."])))
+        completion(.failure(ScreenTimeError.invalidSelection))
         return
       }
       let old = shared.selections

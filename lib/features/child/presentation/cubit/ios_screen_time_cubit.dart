@@ -24,12 +24,17 @@ class IosScreenTimeState {
   bool get monitoring => status['monitoring_active'] == true;
   Set<String> get mapped =>
       (status['mapped_slugs'] as List? ?? []).cast<String>().toSet();
+  Set<String> get required =>
+      (status['required_slugs'] as List? ??
+              rules.map((r) => r['app_slug']).toList())
+          .cast<String>()
+          .toSet();
   bool get ready =>
       status["policy_loaded"] == true &&
       status["all_mapped"] == true &&
       authorized &&
-      (rules.isEmpty || monitoring) &&
-      rules.every((r) => mapped.contains(r['app_slug']));
+      (required.isEmpty || monitoring) &&
+      required.every(mapped.contains);
 }
 
 /// Only policy and operational state cross this bridge. Reports stay native.
@@ -206,5 +211,10 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       state.monitoring &&
       state.mapped.contains(slug) &&
       state.status["global_blocked"] != true &&
-      state.rules.any((r) => r["app_slug"] == slug && r["is_blocked"] != true);
+      state.rules.any(
+        (r) =>
+            r["app_slug"] == slug &&
+            r["is_blocked"] != true &&
+            r["is_limited"] == true,
+      );
 }

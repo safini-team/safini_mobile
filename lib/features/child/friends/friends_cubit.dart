@@ -49,14 +49,17 @@ class FriendsCubit extends Cubit<FriendsState> {
   String? _childId;
 
   Future<void> load() async {
+    if (isClosed) return;
     emit(state.copyWith(loading: state.friends.isEmpty, loadFailed: false));
     final childId = await _resolveChildId();
+    if (isClosed) return;
     if (childId == null) {
       emit(state.copyWith(loading: false, loadFailed: true));
       return;
     }
     try {
       final page = await _api.list(childId);
+      if (isClosed) return;
       emit(
         state.copyWith(
           loading: false,
@@ -66,6 +69,7 @@ class FriendsCubit extends Cubit<FriendsState> {
         ),
       );
     } on Exception {
+      if (isClosed) return;
       emit(state.copyWith(loading: false, loadFailed: true));
     }
   }

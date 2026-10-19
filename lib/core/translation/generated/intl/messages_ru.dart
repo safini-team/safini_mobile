@@ -1621,6 +1621,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosScreenTimeErrorRestricted": MessageLookupByLibrary.simpleMessage(
       "Экранное время ограничено на этом устройстве. Его отключил родитель или профиль управления устройством.",
     ),
+    "iosScreenTimeErrorSelection": MessageLookupByLibrary.simpleMessage(
+      "Выберите ровно одно приложение, которое ещё не связано с правилом. Не выбирайте категории и сайты.",
+    ),
     "iosScreenTimeErrorUnavailable": MessageLookupByLibrary.simpleMessage(
       "Экранное время недоступно на этом устройстве. Включите Экранное время в Настройках и повторите попытку.",
     ),
