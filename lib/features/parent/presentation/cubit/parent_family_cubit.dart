@@ -467,7 +467,10 @@ class ParentFamilyCubit extends Cubit<ParentFamilyState> {
   }
 
   Future<void> _handleLoadFailure(Failure failure) async {
-    if (failure is NotFoundFailure && state.family == null) {
+    if (failure is NotFoundFailure) {
+      // A valid session can outlive revoked family membership. Clear the
+      // saved dashboard too, so reopening cannot restore that old family.
+      await _prefs.remove(_familyCacheKey);
       await _persistStage(ParentFamilyStage.decision);
       emit(ParentFamilyState.initial(stage: ParentFamilyStage.decision));
       return;
