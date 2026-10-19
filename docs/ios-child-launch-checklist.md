@@ -87,6 +87,16 @@ and [safe result fields](ios-child-validation/android-parent-results.json).
 The QA profile and unblocked YouTube rule remain for continuation; private invite
 codes and temporary credential inputs are excluded from evidence and PRs.
 
+The normal Android `lib/main.dart` app was restored after a second passing
+parent smoke run using `--keep-app-running`. Parent login and the QA child
+survived the package replacement and app relaunch. The earlier return to intro
+was test-runner cleanup: Flutter drive normally uninstalls the tested app.
+No session-storage change was needed. The dedicated emulator is left in parent
+Today, with Android's notification permission choice pending.
+[Normal parent app handoff](ios-child-validation/android-parent-normal-ready.png);
+`android-parent-handoff.log` records the passing repeat. The restored APK contains
+no integration harness or embedded QA credential defines.
+
 Fresh parent iPhone login also accepted the README credentials. The unsigned
 preview hit Keychain `-34018` at the parent PIN gate; a separate ad-hoc signing
 copy was rejected at launch, then the working preview was restored. No PIN
