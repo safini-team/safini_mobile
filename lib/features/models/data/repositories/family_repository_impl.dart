@@ -213,7 +213,6 @@ class FamilyRepositoryImpl implements IFamilyRepository {
       statusMessages: {
         401: 'Invalid or expired token.',
         403: 'You do not have permission to remove this parent.',
-        404: 'Parent not found.',
         503: 'Service unavailable.',
       },
     );
@@ -356,7 +355,9 @@ class FamilyRepositoryImpl implements IFamilyRepository {
         decoded['detail'],
       ];
       for (final candidate in candidates) {
-        if (candidate is String && candidate.trim().isNotEmpty) {
+        if (candidate is String &&
+            candidate.trim().isNotEmpty &&
+            candidate.trim() != 'Not Found') {
           return candidate.trim();
         }
       }
