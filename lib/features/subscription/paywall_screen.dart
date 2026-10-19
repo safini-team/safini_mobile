@@ -114,27 +114,8 @@ class _PaywallViewState extends State<_PaywallView>
     if (state == AppLifecycleState.resumed) context.read<ProCubit>().refresh();
   }
 
-  void _onNotice(BuildContext context, ProState state) {
-    final s = S.of(context);
-    switch (state.notice) {
-      case ProNotice.welcome:
-        AppSnackBar.success(context, s.proWelcome);
-      case ProNotice.restored:
-        AppSnackBar.success(context, s.proRestored);
-      case ProNotice.nothingToRestore:
-        AppSnackBar.info(context, s.proNothingToRestore);
-      case ProNotice.pending:
-        AppSnackBar.info(context, s.proPending);
-      case ProNotice.failed:
-        AppSnackBar.error(context, s.proFailed);
-      case ProNotice.activating:
-        AppSnackBar.info(context, s.proActivating);
-      case ProNotice.promoApplied:
-        AppSnackBar.success(context, s.promoApplied);
-      case ProNotice.none:
-        break;
-    }
-  }
+  void _onNotice(BuildContext context, ProState state) =>
+      showProNotice(context, state.notice);
 
   @override
   Widget build(BuildContext context) {
@@ -394,10 +375,45 @@ class ProLegalLinks extends StatelessWidget {
   }
 }
 
+/// What a purchase, restore or code came to, as a snack bar. Every paywall
+/// shows the same ones, onboarding's too (SAF-309).
+void showProNotice(BuildContext context, ProNotice notice) {
+  final s = S.of(context);
+  switch (notice) {
+    case ProNotice.welcome:
+      AppSnackBar.success(context, s.proWelcome);
+    case ProNotice.restored:
+      AppSnackBar.success(context, s.proRestored);
+    case ProNotice.nothingToRestore:
+      AppSnackBar.info(context, s.proNothingToRestore);
+    case ProNotice.pending:
+      AppSnackBar.info(context, s.proPending);
+    case ProNotice.failed:
+      AppSnackBar.error(context, s.proFailed);
+    case ProNotice.activating:
+      AppSnackBar.info(context, s.proActivating);
+    case ProNotice.promoApplied:
+      AppSnackBar.success(context, s.promoApplied);
+    case ProNotice.none:
+      break;
+  }
+}
+
 class _ActivePlan extends StatelessWidget {
   const _ActivePlan({required this.plan});
 
   final FamilyPlan plan;
+
+  /// Apple's sheet inside the app, so a sandbox (TestFlight) subscription
+  /// can be cancelled too; the App Store link only knows the real Apple ID.
+  Future<void> _manage(BuildContext context) async {
+    final pro = context.read<ProCubit>();
+    if (await pro.manage()) return;
+    await launchUrl(
+      Uri.parse(plan.manageUrl ?? appleManageSubscriptionsUrl),
+      mode: LaunchMode.externalApplication,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -451,10 +467,7 @@ class _ActivePlan extends StatelessWidget {
           const SizedBox(height: 18),
           DsPrimaryButton.secondary(
             label: s.proManage,
-            onTap: () => launchUrl(
-              Uri.parse(plan.manageUrl ?? appleManageSubscriptionsUrl),
-              mode: LaunchMode.externalApplication,
-            ),
+            onTap: () => _manage(context),
           ),
         ],
       ],

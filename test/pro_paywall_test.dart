@@ -7,6 +7,7 @@ import 'package:safini/core/theme/app_theme.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
+import 'package:safini/features/intro/trial_flow_page.dart';
 import 'package:safini/features/subscription/paywall_screen.dart';
 import 'package:safini/features/subscription/paywall_v3.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
@@ -134,6 +135,11 @@ class _FakeStore implements ProStore {
     if (ownsPro) api.notifiedAfter = notificationLag;
     return ownsPro;
   }
+
+  int manages = 0;
+
+  @override
+  Future<void> manage() async => manages++;
 }
 
 class _BrokenStore extends _FakeStore {
@@ -217,6 +223,26 @@ void main() {
       final (cubit, _, _) = await _started();
 
       expect(cubit.state.yearlySavingPercent, 20);
+    });
+  });
+
+  group('onboarding paywall (SAF-309)', () {
+    test('lets a parent in once paid, even before the server knows', () async {
+      final (cubit, api, store) = await _started();
+      store.notificationLag = 99;
+      await cubit.buy(ProPeriod.year);
+
+      expect(cubit.state.notice, ProNotice.activating);
+      expect(paidFor(cubit.state), isTrue);
+    });
+
+    test('keeps a parent whose purchase failed on the paywall', () async {
+      final (cubit, _, store) = await _started();
+      store.failWith = Exception('declined');
+      await cubit.buy(ProPeriod.year);
+
+      expect(cubit.state.notice, ProNotice.failed);
+      expect(paidFor(cubit.state), isFalse);
     });
   });
 
@@ -618,6 +644,22 @@ void main() {
       expect(find.text('Your family has Safini Pro'), findsOneWidget);
       expect(find.text('Manage subscription'), findsOneWidget);
       expect(find.text('Subscribe'), findsNothing);
+    });
+
+    testWidgets('Manage opens Apple\'s sheet in the app (SAF-309)', (
+      tester,
+    ) async {
+      final (cubit, api, store) = await _started();
+      api.plan = _pro;
+      await cubit.refresh();
+
+      await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Manage subscription'));
+      // Back from the sheet the plan is read again, for a cancel.
+      await tester.pump(const Duration(seconds: 9));
+
+      expect(store.manages, 1);
     });
 
     testWidgets('another parent\'s subscription shows who pays, not Manage', (

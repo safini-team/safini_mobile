@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
@@ -88,6 +89,11 @@ abstract class ProStore {
 
   /// True when this Apple ID holds an active Safini Pro subscription.
   Future<bool> restore();
+
+  /// Opens Apple's own sheet for this Apple ID's subscriptions, inside the
+  /// app. Unlike the App Store link, it shows sandbox subscriptions too
+  /// (SAF-309).
+  Future<void> manage();
 }
 
 /// Buys through RevenueCat (SAF-295), so plans, prices and trials change from
@@ -102,7 +108,11 @@ abstract class ProStore {
 /// an experiment; signing in links that id to the parent (`logIn`), and the
 /// experiment follows them. Nothing is ever bought anonymously.
 class RevenueCatProStore implements ProStore {
-  RevenueCatProStore(this._apiKey);
+  /// RevenueCat's Test Store key (`test_...`) lets a debug build buy on a
+  /// simulator with no Apple ID (SAF-309). A release build configured with it
+  /// crashes, so there it counts as no key at all.
+  RevenueCatProStore(String apiKey)
+    : _apiKey = kReleaseMode && apiKey.startsWith('test_') ? '' : apiKey;
 
   final String _apiKey;
   String? _userId;
@@ -221,4 +231,12 @@ class RevenueCatProStore implements ProStore {
     final customer = await Purchases.restorePurchases();
     return customer.activeSubscriptions.isNotEmpty;
   }
+
+  @override
+  Future<void> manage() =>
+      _storeChannel.invokeMethod<void>('showManageSubscriptions');
+
+  /// AppDelegate.swift: StoreKit's `showManageSubscriptions(in:)`. RevenueCat's
+  /// Flutter SDK has no call for it.
+  static const _storeChannel = MethodChannel('com.safini.app/store');
 }

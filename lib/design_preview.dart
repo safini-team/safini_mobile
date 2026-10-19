@@ -759,6 +759,9 @@ class _PreviewStore implements ProStore {
 
   @override
   Future<bool> restore() async => false;
+
+  @override
+  Future<void> manage() async {}
 }
 
 const _previewOffers = [
