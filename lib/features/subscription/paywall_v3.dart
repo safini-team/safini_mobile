@@ -152,7 +152,10 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
   Widget build(BuildContext context) {
     return BlocBuilder<ProCubit, ProState>(
       builder: (context, state) {
-        final period = _picked ?? state.config.defaultPeriod;
+        final preferred = _picked ?? state.config.defaultPeriod;
+        final period = state.offer(preferred) != null || state.offers.isEmpty
+            ? preferred
+            : state.offers.first.period;
         return widget.layout == PaywallLayout.short
             ? _short(context, state, period)
             : _long(context, state, period);
@@ -203,7 +206,9 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
         key: const ValueKey('paywall.continue'),
         label: s.continueAction,
         busy: state.busy,
-        enabled: state.offer(period) != null && !state.busy,
+        enabled: state.offer(period) != null && !state.busy &&
+            !state.awaitingConfirmation && !state.loadingOffers &&
+            !state.offersFailed,
         onTap: () => context.read<ProCubit>().buy(period),
       ),
     );
@@ -239,6 +244,9 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
   /// Plans not loaded yet, or the store could not be reached.
   Widget? _waiting(ProState state) {
     final s = S.of(context);
+    if (state.awaitingConfirmation) {
+      return DsCard(child: Text(s.proActivating, style: AppText.body));
+    }
     if (state.offers.isNotEmpty) return null;
     if (state.offersFailed) {
       return DsCard(

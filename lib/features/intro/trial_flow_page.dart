@@ -62,6 +62,7 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
   @override
   void initState() {
     super.initState();
+    unawaited(_pro.refresh());
     unawaited(_pro.loadOffers(placement: ProPlacement.onboarding));
   }
 
@@ -103,7 +104,8 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
         builder: (context, state) {
           final trial = state.offer(ProPeriod.year)?.trial;
           // No free trial for this Apple ID: nothing to explain first.
-          final step = state.offers.isNotEmpty && trial == null
+          final step = state.offersFailed ||
+                  (state.offers.isNotEmpty && trial == null)
               ? _TrialStep.paywall
               : _step;
           return PopScope(
@@ -150,17 +152,28 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
 
   Widget _paywall(ProState state) {
     final offering = state.offering;
-    final hard = state.config.hard;
+    final session = _pro.sessionVersion;
+    final hard = state.config.hard ||
+        (state.offers.isEmpty && (_intro?.paywallDue ?? false));
     if (hard && !(_intro?.paywallDue ?? true)) {
       unawaited(_intro?.setPaywallDue(true));
     }
     final onClose = hard ? null : _home;
     if (state.config.renderer == PaywallRenderer.revenueCat &&
+        state.plan != null &&
+        !state.loadingOffers &&
+        !state.offersFailed &&
         offering is Offering) {
       return RevenueCatPaywall(
         offering: offering,
         onPurchased: _pro.purchasedOnPaywall,
         onRestored: _pro.restoredOnPaywall,
+        onError: _pro.paywallFailed,
+        onPending: _pro.paywallPending,
+        onPurchaseStarted: _pro.paywallPurchaseStarted,
+        onPurchaseCancelled: _pro.paywallPurchaseCancelled,
+        isCurrentSession: () => _pro.isCurrentSession(session),
+        busy: state.busy || state.awaitingConfirmation,
         onClose: onClose,
         variables: {if (widget.plan != null) 'child_name': widget.plan!.name},
       );
@@ -212,7 +225,12 @@ class _TryFree extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: Center(child: _Phone(plan: plan)),
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: _Phone(plan: plan),
+                ),
+              ),
             ),
             const SizedBox(height: 14),
             Text(s.trialTryTitle, style: AppText.title1),
@@ -266,7 +284,7 @@ class _Phone extends StatelessWidget {
       angle: -0.035,
       child: Container(
         width: 200,
-        height: 410,
+        height: 470,
         padding: const EdgeInsets.all(7),
         decoration: BoxDecoration(
           color: AppColors.ink,

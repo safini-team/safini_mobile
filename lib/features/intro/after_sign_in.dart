@@ -63,7 +63,6 @@ Future<bool> _stillNeedsPro() async {
   if (!sellsInApp()) return false;
   final pro = getIt<ProCubit>();
   await pro.refresh();
-  if (pro.state.plan == null) return false;
   if (pro.state.isPro) {
     await getIt<IntroStore>().setPaywallDue(false);
     return false;

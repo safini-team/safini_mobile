@@ -21,6 +21,9 @@ Do not reuse this password for real Google accounts or administrative access.
 For App Review, provide the account email and password through App Store
 Connect's private review information, not through source control.
 
+For disposable payment tests, see [Payment QA](commands/payments.md). The test
+runner creates and deletes its own accounts; keep the demo accounts intact.
+
 ## Localization
 
 The app ships in Uzbek (Latin), Russian, English, Kyrgyz and Kazakh. Only

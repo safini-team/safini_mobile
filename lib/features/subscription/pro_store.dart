@@ -116,19 +116,30 @@ class RevenueCatProStore implements ProStore {
 
   final String _apiKey;
   String? _userId;
+  Future<void> _identityWork = Future.value();
+
+  Future<T> _identify<T>(Future<T> Function() action) {
+    final result = _identityWork.then((_) => action());
+    _identityWork = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
+  }
 
   @override
-  Future<void> start() async {
-    if (await Purchases.isConfigured) return;
+  Future<void> start() => _identify(() async {
+    if (await Purchases.isConfigured) {
+      if (!await Purchases.isAnonymous) await Purchases.logOut();
+      _userId = null;
+      return;
+    }
     if (_apiKey.isEmpty) throw StateError('REVENUECAT_IOS_KEY is not set');
     await Purchases.configure(
       PurchasesConfiguration(_apiKey)
         ..storeKitVersion = StoreKitVersion.storeKit2,
     );
-  }
+  });
 
   @override
-  Future<void> useAccount(String userId) async {
+  Future<void> useAccount(String userId) => _identify(() async {
     if (userId == _userId) return;
     if (_apiKey.isEmpty) throw StateError('REVENUECAT_IOS_KEY is not set');
     if (await Purchases.isConfigured) {
@@ -141,7 +152,7 @@ class RevenueCatProStore implements ProStore {
       );
     }
     _userId = userId;
-  }
+  });
 
   @override
   Future<ProOffering> offering(ProPlacement placement) async {
@@ -206,7 +217,7 @@ class RevenueCatProStore implements ProStore {
   }
 
   @override
-  Future<PurchaseOutcome> buy(ProOffer offer) async {
+  Future<PurchaseOutcome> buy(ProOffer offer) => _identify(() async {
     final package = offer.handle;
     if (package is! Package) {
       throw StateError('Unknown plan ${offer.productId}');
@@ -224,13 +235,16 @@ class RevenueCatProStore implements ProStore {
           rethrow;
       }
     }
-  }
+  });
 
   @override
-  Future<bool> restore() async {
+  Future<bool> restore() => _identify(() async {
     final customer = await Purchases.restorePurchases();
-    return customer.activeSubscriptions.isNotEmpty;
-  }
+    return hasProEntitlement(customer);
+  });
+
+  static bool hasProEntitlement(CustomerInfo customer) =>
+      customer.entitlements.active.containsKey('safini_pro');
 
   @override
   Future<void> manage() =>

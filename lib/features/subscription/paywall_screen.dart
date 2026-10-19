@@ -91,9 +91,7 @@ class _PaywallViewState extends State<_PaywallView>
     WidgetsBinding.instance.addObserver(this);
     final pro = context.read<ProCubit>();
     pro.refresh();
-    if (pro.state.offers.isEmpty || pro.state.placement != widget.placement) {
-      pro.loadOffers(placement: widget.placement);
-    }
+    pro.loadOffers(placement: widget.placement);
   }
 
   String _backLabel(S s) => switch (widget.placement) {
@@ -129,15 +127,25 @@ class _PaywallViewState extends State<_PaywallView>
         listener: _onNotice,
         builder: (context, state) {
           final rcOffering = state.offering;
+          final session = pro.sessionVersion;
           if (state.config.renderer == PaywallRenderer.revenueCat &&
               rcOffering is Offering &&
               pro.canSell &&
               pro.currentUserId() != null &&
+              state.plan != null &&
+              !state.loadingOffers &&
+              !state.offersFailed &&
               !state.isPro) {
             return RevenueCatPaywall(
               offering: rcOffering,
               onPurchased: pro.purchasedOnPaywall,
               onRestored: pro.restoredOnPaywall,
+              onError: pro.paywallFailed,
+              onPending: pro.paywallPending,
+              onPurchaseStarted: pro.paywallPurchaseStarted,
+              onPurchaseCancelled: pro.paywallPurchaseCancelled,
+              isCurrentSession: () => pro.isCurrentSession(session),
+              busy: state.busy || state.awaitingConfirmation,
               onClose: () => context.router.maybePop(),
             );
           }
