@@ -11408,6 +11408,36 @@ class S {
   String get pwClose {
     return Intl.message('Close', name: 'pwClose', desc: '', args: []);
   }
+
+  /// `Fini runs the plan with Safini Pro`
+  String get finiNeedsProTitle {
+    return Intl.message(
+      'Fini runs the plan with Safini Pro',
+      name: 'finiNeedsProTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your limits and tasks already work. Start the free trial and Fini steps the plan down every Monday.`
+  String get finiNeedsProBody {
+    return Intl.message(
+      'Your limits and tasks already work. Start the free trial and Fini steps the plan down every Monday.',
+      name: 'finiNeedsProBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Try Safini Pro free`
+  String get finiTryPro {
+    return Intl.message(
+      'Try Safini Pro free',
+      name: 'finiTryPro',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

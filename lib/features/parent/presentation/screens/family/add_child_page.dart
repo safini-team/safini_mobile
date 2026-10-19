@@ -21,6 +21,7 @@ import 'package:safini/features/onboarding/pairing_watch.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
 import 'package:safini/features/parent/presentation/widgets/family/family_sheets.dart';
 import 'package:safini/features/subscription/free_limit.dart';
+import 'package:safini/features/subscription/pro_cubit.dart';
 
 /// Adding a child: the Fini onboarding (boards A to E, SAF-272), then the
 /// pairing code their phone needs.
@@ -38,6 +39,7 @@ class _AddChildPageState extends State<AddChildPage> {
   late final _onboarding = FiniOnboardingCubit(
     repo: getIt<FiniRepository>(),
     createChild: _createChild,
+    offerTrial: !sellsInApp(),
   );
 
   /// Set once board A has created the child.

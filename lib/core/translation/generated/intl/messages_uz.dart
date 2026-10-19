@@ -1134,6 +1134,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiKeepWithPro": MessageLookupByLibrary.simpleMessage(
       "Fini Pro bilan davom etish",
     ),
+    "finiNeedsProBody": MessageLookupByLibrary.simpleMessage(
+      "Limitlar va vazifalar allaqachon ishlaydi. Bepul sinovni boshlang, Fini har dushanba rejani kamaytirib boradi.",
+    ),
+    "finiNeedsProTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini rejani Safini Pro bilan yuritadi",
+    ),
     "finiNeedsYou": MessageLookupByLibrary.simpleMessage("Qaroringiz kerak"),
     "finiNeverNames": MessageLookupByLibrary.simpleMessage(
       "Bolaning ismi va rasmlari yuborilmaydi",
@@ -1229,6 +1235,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiSwitchesOn": m58,
     "finiThingsToday": m59,
     "finiTrialPill": m60,
+    "finiTryPro": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro’ni bepul sinash",
+    ),
     "finiUndo": MessageLookupByLibrary.simpleMessage("Bekor qilish"),
     "finiUsageProof": m61,
     "finiWhatItCanDo": MessageLookupByLibrary.simpleMessage(
