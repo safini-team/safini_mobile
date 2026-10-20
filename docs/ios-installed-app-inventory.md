@@ -17,7 +17,7 @@ Sources: [eligibility](https://developer.apple.com/documentation/familycontrols/
 2. Native code reads the complete available list, rejects partial/malformed
    results, and returns only names and bundle identifiers to Flutter.
 3. The claimed child uploads to `/v1/children/{id}/ios-installed-apps`.
-   Backend [#130](https://github.com/safini-team/safini-api/pull/130) is required.
+   Backend [#130](https://github.com/safini-team/safini-api/pull/130) is deployed.
 4. The server returns stable rule slugs. Native code checks the complete response
    against that actual enumeration and binds the slugs to private Apple tokens.
 5. Updated iOS or Android parent clients show the reported list, its last complete
@@ -29,6 +29,12 @@ Sources: [eligibility](https://developer.apple.com/documentation/familycontrols/
 Phone, Messages, Settings and Safini remain always allowed. Unsupported or
 unapproved devices show setup/eligibility guidance and the existing catalog
 fallback, labeled as such. Old Android snapshots never stand in for iPhone apps.
+Apple documents `Application.localizedDisplayName` as nil outside the shield
+configuration extension. This candidate therefore falls back to the bundle
+identifier when Apple supplies no name; the observed simulator rows use those
+identifiers. It does not promise friendly names or icons for arbitrary apps.
+See [Apple name availability](https://developer.apple.com/documentation/managedsettings/application/localizeddisplayname).
+
 A compatible parent update is required; the current App Store parent cannot
 acquire this new list UI from a backend flag alone.
 
@@ -52,9 +58,10 @@ grants OS permissions. Supply authorized QA credentials through a local
 use `--keep-app-running`; restore normal `lib/main.dart` afterwards.
 
 A successful harness run that reports `permission_required` proves observation,
-not complete inventory or enforcement. Current simulator data-access approval
-is waiting for the person's Apple passcode authentication. No real full inventory
-or visible per-app shield is yet proved by this candidate.
+not complete inventory or enforcement. After the person completed Apple authentication, 14 PM returned 27 real apps.
+The updated parent UI successfully searched every reported identifier, including
+both installed user apps checked independently against the simulator registry.
+Visible per-app enforcement is a separate check.
 
 Before campaign rollout, use a signed physical child iPhone to verify actual
 installed-list completeness including an app outside the catalog; new install

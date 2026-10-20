@@ -42,7 +42,8 @@ class IosScreenTimeState {
       required.every(mapped.contains);
 }
 
-/// Only policy and operational state cross this bridge. Reports stay native.
+/// Policy, operational state and separately authorized inventory metadata sync.
+/// Usage reports and Apple tokens stay native.
 class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
   final ScreenTimeService native;
   final Dio dio;
