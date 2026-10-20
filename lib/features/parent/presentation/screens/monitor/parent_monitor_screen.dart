@@ -511,6 +511,7 @@ class _ParentMonitorView extends StatelessWidget {
           : state.screenTime.usageAvailable,
       iosUsageReport: device?.isIosExport == true,
       usageReportedAt: device?.updatedAt,
+      usageUnavailableReason: device?.unavailableReason,
       configurationAvailable: state.screenTime.configurationAvailable != false,
       kids: [
         for (final kid in state.children)

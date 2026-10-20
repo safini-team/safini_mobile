@@ -100,6 +100,7 @@ class TodayWeek {
 }
 
 class ParentTodayData {
+  final String? usageUnavailableReason;
   final bool iosUsageReport;
   final DateTime? usageReportedAt;
   final bool usageAvailable;
@@ -109,6 +110,7 @@ class ParentTodayData {
     this.configurationAvailable = true,
     this.iosUsageReport = false,
     this.usageReportedAt,
+    this.usageUnavailableReason,
     required this.kids,
     required this.selectedIndex,
     required this.kidName,
@@ -445,6 +447,8 @@ class _ScreenTimeCard extends StatelessWidget {
                 Text(
                   data.usageAvailable
                       ? formatHm(s, data.usedMinutes)
+                      : data.usageUnavailableReason == 'not_synced'
+                      ? s.iosUsageWaitingTitle
                       : s.iosUsageNotSharedTitle,
                   style: AppText.headline,
                 ),
@@ -452,6 +456,8 @@ class _ScreenTimeCard extends StatelessWidget {
                 Text(
                   data.usageAvailable
                       ? s.iosUsageReportedBody
+                      : data.usageUnavailableReason == 'not_synced'
+                      ? s.iosUsageWaitingBody
                       : s.iosUsageNotSharedBody,
                   style: AppText.meta,
                 ),

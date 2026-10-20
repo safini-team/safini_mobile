@@ -42,6 +42,11 @@ class DeviceUsageService {
         return null;
       });
       if (failure != null) return Left(failure);
+      if (days.last.isIosExport && !days.last.usageAvailable) {
+        return const Left(
+          ServerFailure('A complete authorized usage week is not available.'),
+        );
+      }
     }
     return Right(WeekUsage.fromDays(days));
   }

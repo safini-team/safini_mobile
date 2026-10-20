@@ -1841,6 +1841,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosUsageSyncFailed": MessageLookupByLibrary.simpleMessage(
       "Couldn’t update activity. The last report may be out of date. Try again.",
     ),
+    "iosUsageWaitingBody": MessageLookupByLibrary.simpleMessage(
+      "Usage sharing is on, but no report has arrived for today. Open Safini on the child’s iPhone and retry.",
+    ),
+    "iosUsageWaitingTitle": MessageLookupByLibrary.simpleMessage(
+      "Waiting for the iPhone",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage(
       "Join with a code",
     ),

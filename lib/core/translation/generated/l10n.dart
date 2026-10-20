@@ -12153,6 +12153,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Waiting for the iPhone`
+  String get iosUsageWaitingTitle {
+    return Intl.message(
+      'Waiting for the iPhone',
+      name: 'iosUsageWaitingTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Usage sharing is on, but no report has arrived for today. Open Safini on the child’s iPhone and retry.`
+  String get iosUsageWaitingBody {
+    return Intl.message(
+      'Usage sharing is on, but no report has arrived for today. Open Safini on the child’s iPhone and retry.',
+      name: 'iosUsageWaitingBody',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

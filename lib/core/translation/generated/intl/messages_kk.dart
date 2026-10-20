@@ -1901,6 +1901,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosUsageSyncFailed": MessageLookupByLibrary.simpleMessage(
       "Белсенділік жаңартылмады. Соңғы есеп ескірген болуы мүмкін. Қайталап көріңіз.",
     ),
+    "iosUsageWaitingBody": MessageLookupByLibrary.simpleMessage(
+      "Белсенділікті бөлісу қосылған, бірақ бүгінгі есеп әлі келген жоқ. Баланың iPhone-ында Safini-ді ашып, қайталап көріңіз.",
+    ),
+    "iosUsageWaitingTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone есебі күтілуде",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage("Кодпен қосылу"),
     "joinFamilySubtitle": MessageLookupByLibrary.simpleMessage(
       "Екінші ата-анадан алған кодты пайдаланыңыз",

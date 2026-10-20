@@ -1,3 +1,4 @@
+import 'package:safini/features/models/data/services/device_usage_service.dart';
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -215,4 +216,51 @@ void main() {
       expect(zero.updatedAt, isNotNull);
     },
   );
+  test('an unreported iPhone day cannot become a zero-use week bar', () async {
+    final api = Dio();
+    api.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (r, h) {
+          h.resolve(
+            Response(
+              requestOptions: r,
+              data: {
+                'usage_source': 'ios_authorized_export',
+                'usage_available':
+                    r.queryParameters['usage_date'] != '2026-10-18',
+                'usage_date': r.queryParameters['usage_date'],
+                'total_minutes': 0,
+                'apps': [],
+              },
+            ),
+          );
+        },
+      ),
+    );
+    final week = await DeviceUsageService(api).fetchWeek('qa', '2026-10-21');
+    expect(week.isLeft(), true);
+  });
+  test('seven authorized zero-use days are a valid empty week', () async {
+    final api = Dio();
+    api.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (r, h) {
+          h.resolve(
+            Response(
+              requestOptions: r,
+              data: {
+                'usage_source': 'ios_authorized_export',
+                'usage_available': true,
+                'usage_date': r.queryParameters['usage_date'],
+                'total_minutes': 0,
+                'apps': [],
+              },
+            ),
+          );
+        },
+      ),
+    );
+    final week = await DeviceUsageService(api).fetchWeek('qa', '2026-10-21');
+    expect(week.isRight(), true);
+  });
 }

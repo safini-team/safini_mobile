@@ -1915,6 +1915,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosUsageSyncFailed": MessageLookupByLibrary.simpleMessage(
       "Faollik yangilanmadi. Oxirgi hisobot eskirgan bo‘lishi mumkin. Qayta urining.",
     ),
+    "iosUsageWaitingBody": MessageLookupByLibrary.simpleMessage(
+      "Faollikni ulashish yoqilgan, lekin bugungi hisobot hali kelmadi. Bolaning iPhone’ida Safini’ni ochib, qayta urining.",
+    ),
+    "iosUsageWaitingTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone hisoboti kutilmoqda",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage(
       "Kod bilan qoʻshilish",
     ),

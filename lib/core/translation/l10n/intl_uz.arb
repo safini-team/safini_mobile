@@ -1395,5 +1395,7 @@
   "iosUsageNotSharedTitle": "Faollik ulashilmayapti",
   "iosUsageNotSharedBody": "Bolaning iPhone’ida Men → Ekran vaqti bo‘limidan ilova faolligini ulashishni yoqing. Hisobot yo‘qligi foydalanish nol degani emas.",
   "iosUsageManagedBudget": "Boshqariladigan ilovalarning kunlik vaqti: {time}",
-  "iosUsageMissingData": "Ekran vaqtida hozircha faollik hisoboti yo‘q. iPhone sozlamalarida ilova va sayt faolligini tekshiring, biror ilovadan foydalanib, qayta urining."
+  "iosUsageMissingData": "Ekran vaqtida hozircha faollik hisoboti yo‘q. iPhone sozlamalarida ilova va sayt faolligini tekshiring, biror ilovadan foydalanib, qayta urining.",
+  "iosUsageWaitingTitle": "iPhone hisoboti kutilmoqda",
+  "iosUsageWaitingBody": "Faollikni ulashish yoqilgan, lekin bugungi hisobot hali kelmadi. Bolaning iPhone’ida Safini’ni ochib, qayta urining."
 }

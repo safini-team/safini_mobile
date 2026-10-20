@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart';
 
-Widget host({required bool available}) => MaterialApp(
+Widget host({required bool available, String? reason}) => MaterialApp(
   localizationsDelegates: const [
     S.delegate,
     GlobalMaterialLocalizations.delegate,
@@ -15,6 +15,7 @@ Widget host({required bool available}) => MaterialApp(
   home: ParentTodayView(
     data: ParentTodayData(
       iosUsageReport: true,
+      usageUnavailableReason: reason,
       usageAvailable: available,
       kids: const [],
       selectedIndex: 0,
@@ -60,6 +61,16 @@ void main() {
       expect(find.text('0 m'), findsNothing);
       expect(find.textContaining('999'), findsNothing);
       expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets(
+    'enabled sharing waits for a report without asking to enable again',
+    (tester) async {
+      await tester.pumpWidget(host(available: false, reason: 'not_synced'));
+      await tester.pumpAndSettle();
+      expect(find.text('Waiting for the iPhone'), findsOneWidget);
+      expect(find.text('Usage isn’t shared'), findsNothing);
+      expect(find.textContaining('no report has arrived'), findsOneWidget);
     },
   );
   testWidgets(

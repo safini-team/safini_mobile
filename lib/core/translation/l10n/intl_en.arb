@@ -1652,5 +1652,7 @@
       }
     }
   },
-  "iosUsageMissingData": "Screen Time has no activity report available yet. Check App & Website Activity in iPhone Settings, use an app, then try again."
+  "iosUsageMissingData": "Screen Time has no activity report available yet. Check App & Website Activity in iPhone Settings, use an app, then try again.",
+  "iosUsageWaitingTitle": "Waiting for the iPhone",
+  "iosUsageWaitingBody": "Usage sharing is on, but no report has arrived for today. Open Safini on the child’s iPhone and retry."
 }

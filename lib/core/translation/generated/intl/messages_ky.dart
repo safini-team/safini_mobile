@@ -1909,6 +1909,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosUsageSyncFailed": MessageLookupByLibrary.simpleMessage(
       "Активдүүлүк жаңыртылган жок. Акыркы отчёт эски болушу мүмкүн. Кайра аракет кылыңыз.",
     ),
+    "iosUsageWaitingBody": MessageLookupByLibrary.simpleMessage(
+      "Активдүүлүктү бөлүшүү күйгүзүлгөн, бирок бүгүнкү отчёт келе элек. Баланын iPhone’унда Safini’ни ачып, кайра аракет кылыңыз.",
+    ),
+    "iosUsageWaitingTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone отчёту күтүлүүдө",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage(
       "Код менен кошулуу",
     ),

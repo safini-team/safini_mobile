@@ -1861,6 +1861,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosUsageSyncFailed": MessageLookupByLibrary.simpleMessage(
       "Не удалось обновить активность. Последний отчёт может быть устаревшим. Повторите попытку.",
     ),
+    "iosUsageWaitingBody": MessageLookupByLibrary.simpleMessage(
+      "Передача активности включена, но отчёт за сегодня ещё не поступил. Откройте Safini на iPhone ребёнка и повторите попытку.",
+    ),
+    "iosUsageWaitingTitle": MessageLookupByLibrary.simpleMessage(
+      "Ожидаем iPhone",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage("Войти по коду"),
     "joinFamilySubtitle": MessageLookupByLibrary.simpleMessage(
       "Используйте код от второго родителя",
