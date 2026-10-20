@@ -5,11 +5,29 @@ This document supersedes older conclusions in the chronological audit files.
 **Campaign release acceptance is incomplete. Simulator success is not proof of
 iPhone enforcement, and no App Store release has been submitted.**
 
+## Merge and cleanup record
+
+The owner explicitly authorized merging **without waiting for unfinished CI**.
+The validated foundation was merged by #212 at
+`c2aa47965efb590f9c1267053f091f19244681a6`, 2026-10-20T20:07:58Z.
+At merge, PR checks and Flutter analysis/tests had passed; Android CI was running
+and iOS CI was queued for a macOS runner. No failed check was observed. Local
+Flutter/native tests and signed Release/package verification had all passed.
+The [full CI run](https://github.com/safini-team/safini_mobile/actions/runs/39488192825)
+remains the authoritative eventual result; review any later failure before
+campaign/store acceptance. Repository protection settings were not changed.
+
+Twelve older iOS PRs were resolved: #197 and #208 are marked merged through the
+consolidated history; #198, #202–#207 and #209–#211 were closed as superseded
+(including obsolete build-48 #204). No branch was deleted. Only two task drafts
+remain: #213 and #214. The other open mobile PRs (#201 analytics, #125 signing)
+and API #127 analytics are outside this work and were preserved.
+
 ## Code and PR map
 
 | Work | Review target / state |
 | --- | --- |
-| Validated foundation, backend gate, inventory, rules, parent status, native shield, names/logos | [Mobile #212](https://github.com/safini-team/safini_mobile/pull/212), consolidated against `main`; includes #197, #198, #202, #203, #205–#211 and the child Today logo fix |
+| Validated foundation, backend gate, inventory, rules, parent status, native shield, names/logos | [Mobile #212](https://github.com/safini-team/safini_mobile/pull/212), merged into `main` at `c2aa479`; includes #197, #198, #202, #203, #205–#211 and the child Today logo fix |
 | Rich blocked-app screen: balance, time, redemption and tasks | [Mobile #213](https://github.com/safini-team/safini_mobile/pull/213), draft; native presentation transport fails on the physical phone |
 | Explicit authorized iPhone usage export and parent Today display | [Mobile #214](https://github.com/safini-team/safini_mobile/pull/214), draft; signed build/tests pass, real export/parent acceptance pending |
 | Backend mobile flags and operator URL fix | [API #128](https://github.com/safini-team/safini-api/pull/128), [#129](https://github.com/safini-team/safini-api/pull/129), merged and deployed |
@@ -31,7 +49,10 @@ separate work and were not selected for this consolidation.
 - Isolated continuation checkout:
   `/private/tmp/safini-ios-child-validation/remote-flag-20261020/mobile`.
   Draft usage branch: `codex/ios-authorized-usage`; rich screen branch:
-  `codex/ios-blocked-app-details`.
+  `codex/ios-blocked-app-details` (current head `07c36a0215c0d2d79986b24e9e739dd383e97309`).
+  Current usage head: `c5b24020983b67ecc07139f996973b829aaf1447`.
+  Both drafts were rebased onto merged main; comparison with their original
+  tested heads showed **no non-documentation product differences**.
 - API repository: `safini-team/safini-api`; isolated checkout:
   `/private/tmp/safini-ios-child-validation/remote-flag-20261020/api`.
 - Logs/private QA scripts/build products:
@@ -183,6 +204,14 @@ IPA: `docs/ios-child-validation/device-qa/Safini-Child-QA-Release-1.1.2-50-5adf7
 in the preserved shared workspace (not committed); SHA-256
 `64182dc7259a71b681f568f676d12c3304ae39ab0b82fc4ba5ab6d7517891a7b`.
 All five bundled signatures/profile grants and packaging round trip passed.
+
+The consolidated foundation was also rebuilt and packaged at
+`3a14737d4f3d191c9a0fa20650e99471d0f7a1f7` (same tree as merge `c2aa479`):
+`Safini-Child-QA-Release-1.1.2-50-3a14737.ipa`, 22,526,275 bytes, SHA-256
+`7a3ca7f257247038fe326ea95d6b4c4f43294fb3b7ddd22af21f2239d0f6b565`.
+It is saved beside the installed candidate in the shared workspace's
+`docs/ios-child-validation/device-qa/`, with a package receipt; it has **not**
+been installed over the user's phone. It excludes the two incomplete drafts.
 Development signing is not distribution/store acceptance.
 
 ## Devices, QA data and cleanup state

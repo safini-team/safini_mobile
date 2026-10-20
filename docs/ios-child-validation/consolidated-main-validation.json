@@ -33,5 +33,88 @@
   "physical_basic_open_safini_user_confirmed": true,
   "simulator_full_enforcement_verified": false,
   "campaign_release_accepted": false,
-  "canonical_handoff": "../ios-child-handoff.md"
+  "canonical_handoff": "../ios-child-handoff.md",
+  "merge_commit": "c2aa47965efb590f9c1267053f091f19244681a6",
+  "merged_at": "2026-10-20T20:07:58Z",
+  "merged_pr": 212,
+  "owner_instruction": "Merge without waiting for unfinished CI; record status",
+  "ci_at_merge": {
+    "PR checks": "success",
+    "Flutter analysis and tests": "success",
+    "Android build and policy tests": "in_progress",
+    "iOS build and policy tests": "queued"
+  },
+  "ci_run": "https://github.com/safini-team/safini_mobile/actions/runs/39488192825",
+  "protection_settings_changed": false,
+  "closed_or_merged_superseded_prs": [
+    {
+      "number": 197,
+      "state": "MERGED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/197"
+    },
+    {
+      "number": 198,
+      "state": "CLOSED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/198"
+    },
+    {
+      "number": 202,
+      "state": "CLOSED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/202"
+    },
+    {
+      "number": 203,
+      "state": "CLOSED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/203"
+    },
+    {
+      "number": 204,
+      "state": "CLOSED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/204"
+    },
+    {
+      "number": 205,
+      "state": "CLOSED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/205"
+    },
+    {
+      "number": 206,
+      "state": "CLOSED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/206"
+    },
+    {
+      "number": 207,
+      "state": "CLOSED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/207"
+    },
+    {
+      "number": 208,
+      "state": "MERGED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/208"
+    },
+    {
+      "number": 209,
+      "state": "CLOSED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/209"
+    },
+    {
+      "number": 210,
+      "state": "CLOSED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/210"
+    },
+    {
+      "number": 211,
+      "state": "CLOSED",
+      "url": "https://github.com/safini-team/safini_mobile/pull/211"
+    }
+  ],
+  "remaining_task_drafts": [
+    213,
+    214
+  ],
+  "rebased_product_source_unchanged": true,
+  "new_draft_heads": {
+    "213": "07c36a0215c0d2d79986b24e9e739dd383e97309",
+    "214": "c5b24020983b67ecc07139f996973b829aaf1447"
+  }
 }
