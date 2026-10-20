@@ -1,3 +1,6 @@
-"shield.title" = "Time for a break with Safini";
-"shield.body" = "Your family's app rules are active. Open Safini to earn time, or ask your parent for help.";
+"shield.title" = "%@ is resting";
+"shield.body" = "Open Safini to check your time or earn more coins. A parent can switch a paused app back on.";
 "shield.close" = "Close app";
+"shield.open" = "Open Safini";
+"shield.app" = "This app";
+"shield.website" = "This website";

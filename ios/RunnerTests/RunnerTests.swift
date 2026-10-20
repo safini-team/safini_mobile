@@ -1,10 +1,20 @@
 import Flutter
+import ManagedSettings
 import Security
 import UIKit
 import XCTest
 @testable import Runner
 
 class RunnerTests: XCTestCase {
+
+  func testShieldButtonsNavigateWithoutGrantingAccess() {
+    if #available(iOS 26.5, *) {
+      XCTAssertEqual(ShieldActionExtension.response(to: .primaryButtonPressed), .openParentalControlsApp)
+    } else {
+      XCTAssertEqual(ShieldActionExtension.response(to: .primaryButtonPressed), .close)
+    }
+    XCTAssertEqual(ShieldActionExtension.response(to: .secondaryButtonPressed), .close)
+  }
 
   func testTestHostCanUseAppGroupAndPrivateKeychain() throws {
     let group = try XCTUnwrap(
@@ -62,6 +72,15 @@ class RunnerTests: XCTestCase {
       XCTAssertEqual(bundle.bundleIdentifier, "com.safini.app.\(name)")
       XCTAssertEqual(bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String,
         app.object(forInfoDictionaryKey: "CFBundleVersion") as? String)
+      if name == "ShieldConfiguration" {
+        XCTAssertNotNil(UIImage(contentsOfFile: bundle.bundlePath + "/shield-mascot.png"))
+        for language in ["en", "ru", "uz", "ky", "kk"] {
+          let locale = try XCTUnwrap(Bundle(path: bundle.bundlePath + "/\(language).lproj"))
+          for key in ["shield.title", "shield.body", "shield.close", "shield.open", "shield.app", "shield.website"] {
+            XCTAssertNotEqual(locale.localizedString(forKey: key, value: nil, table: nil), key)
+          }
+        }
+      }
     }
     let report = try XCTUnwrap(Bundle(url: app.bundleURL.appendingPathComponent("Extensions/ScreenTimeReport.appex")))
     XCTAssertEqual(report.bundleIdentifier, "com.safini.app.ScreenTimeReport")

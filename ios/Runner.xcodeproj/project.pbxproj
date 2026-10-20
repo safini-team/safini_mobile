@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		61006D03913B49B9B247B4B1 /* shield-mascot.png in Resources */ = {isa = PBXBuildFile; fileRef = 61006D03913B49B9B247B4B2 /* shield-mascot.png */; };
+		61006D03913B49B9B247B4B3 /* ShieldActionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840D499020004DEFC8AFC5AB /* ShieldActionExtension.swift */; };
 		052ABF19137D71CCA80D9D6A /* ScreenTimeReportHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E78432CA11CE133F2034364 /* ScreenTimeReportHost.swift */; };
 		0C80C97E632C08ED3E70EB2C /* ShieldConfiguration.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = F3737F7E2056AD8F998E9E93 /* ShieldConfiguration.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
@@ -115,6 +117,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		61006D03913B49B9B247B4B2 /* shield-mascot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "shield-mascot.png"; sourceTree = "<group>"; };
 		068ACBC5F44AE9456D7C519B /* ru */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0BD0B35329351AB92E900CC8 /* ScreenTimeMonitor.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ScreenTimeMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0F57DAC5A45F3803C48A796C /* ShieldConfigurationExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShieldConfigurationExtension.swift; sourceTree = "<group>"; };
@@ -362,6 +365,7 @@
 			isa = PBXGroup;
 			children = (
 				0F57DAC5A45F3803C48A796C /* ShieldConfigurationExtension.swift */,
+				61006D03913B49B9B247B4B2 /* shield-mascot.png */,
 				B855E6B06730984DE31204DD /* Info.plist */,
 				EC94BEEBAD95DE5CB94E8829 /* ShieldConfiguration.entitlements */,
 				82E26E5D021D1A95E1CECE57 /* Localizable.strings */,
@@ -573,6 +577,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2230367C731C05C15CAD0D74 /* Localizable.strings in Resources */,
+				61006D03913B49B9B247B4B1 /* shield-mascot.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -692,6 +697,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */,
+				61006D03913B49B9B247B4B3 /* ShieldActionExtension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

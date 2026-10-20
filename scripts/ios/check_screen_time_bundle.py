@@ -100,9 +100,10 @@ def check(app: Path, distribution: bool, simulator: bool = False, signed_develop
             actual_point = actual_point or info.get("EXAppExtensionAttributes", {}).get("EXExtensionPointIdentifier")
             require(actual_point == extension_point, f"Extension point mismatch: {identifier}")
         if identifier.endswith(".ShieldConfiguration"):
+            require((bundle / "shield-mascot.png").is_file(), "Shield mascot missing")
             for locale in ("en", "ru", "uz", "ky", "kk"):
                 strings = plistlib.loads((bundle / f"{locale}.lproj/Localizable.strings").read_bytes())
-                require(all(strings.get(key) for key in ("shield.title", "shield.body", "shield.close")),
+                require(all(strings.get(key) for key in ("shield.title", "shield.body", "shield.close", "shield.open", "shield.app", "shield.website")),
                         f"Incomplete shield locale: {locale}")
         if simulator:
             actual = simulator_entitlements(bundle / info["CFBundleExecutable"])

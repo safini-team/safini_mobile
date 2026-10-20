@@ -1,3 +1,6 @@
-"shield.title" = "Safini bilan dam olish vaqti";
-"shield.body" = "Oilangizning ilova qoidalari amal qilmoqda. Vaqt ishlab topish uchun Safini’ni oching yoki ota-onangizdan yordam so‘rang.";
+"shield.title" = "%@ dam olyapti";
+"shield.body" = "Vaqtingni tekshirish yoki ko‘proq tanga ishlash uchun Safini’ni och. Ota-onang to‘xtatilgan ilovani qayta yoqishi mumkin.";
 "shield.close" = "Ilovani yopish";
+"shield.open" = "Safini’ni ochish";
+"shield.app" = "Bu ilova";
+"shield.website" = "Bu sayt";
