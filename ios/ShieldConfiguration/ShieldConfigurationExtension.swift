@@ -9,8 +9,8 @@ import Foundation
 final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
   private func configuration(name: String?, token: ApplicationToken? = nil) -> ShieldConfiguration {
     let name = name?.isEmpty == false ? name! : text("shield.app")
-    let app = token.flatMap { try? JSONEncoder().encode($0).base64EncodedString() }
-      .flatMap { ShieldPresentationStore.shared.app(forTokenKey: $0) }
+    let app = token.flatMap { ShieldPresentationStore.shared.app(for: $0) }
+    ShieldPresentationStore.shared.recordHealth(context: "configuration", token: token, matched: app != nil)
     if let child = app?["child_id"] as? String, let slug = app?["app_slug"] as? String {
       ShieldPresentationStore.shared.saveLabel(childId: child, slug: slug, name: name)
     }

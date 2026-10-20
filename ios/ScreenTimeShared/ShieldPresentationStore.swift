@@ -1,5 +1,6 @@
 import Foundation
 import Security
+import ManagedSettings
 
 /// Device-local presentation only. Never stores auth credentials or activity
 /// reports; the report extension has no entitlement for this Keychain group.
@@ -9,6 +10,7 @@ final class ShieldPresentationStore {
   private let service: String
   private let accessGroup: String?
   private let now: () -> Date
+  private(set) var lastReadStatus: OSStatus = errSecSuccess
 
   init(service: String = "com.safini.app.shield-presentation",
        accessGroup: String? = Bundle.main.object(forInfoDictionaryKey: "SafiniShieldKeychainGroup") as? String,
@@ -31,7 +33,8 @@ final class ShieldPresentationStore {
     query[kSecReturnData as String] = true
     query[kSecMatchLimit as String] = kSecMatchLimitOne
     var value: CFTypeRef?
-    guard SecItemCopyMatching(query as CFDictionary, &value) == errSecSuccess,
+    lastReadStatus = SecItemCopyMatching(query as CFDictionary, &value)
+    guard lastReadStatus == errSecSuccess,
           let data = value as? Data, data.count <= 65_536 else { return nil }
     return (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
   }
@@ -71,6 +74,34 @@ final class ShieldPresentationStore {
           let child = policy["child_id"] as? String,
           let tokens = policy["token_slugs"] as? [String: String], let slug = tokens[key] else { return nil }
     return app(childId: child, slug: slug)
+  }
+
+  /// Apple's tokens are Equatable. Their serialized byte representation is
+  /// opaque and is not an identity contract across extension processes.
+  func app(for token: ApplicationToken) -> [String: Any]? {
+    guard let policy = read("policy"), let child = policy["child_id"] as? String,
+          let tokens = policy["token_slugs"] as? [String: String] else { return nil }
+    for (key, slug) in tokens {
+      guard let data = Data(base64Encoded: key),
+            let saved = try? JSONDecoder().decode(ApplicationToken.self, from: data) else { continue }
+      if saved == token { return app(childId: child, slug: slug) }
+    }
+    return nil
+  }
+
+  /// One bounded support file in this extension's private cache. Contains no
+  /// tokens, identifiers, names, wallet, tasks, credentials or report data.
+  func recordHealth(context: String, token: ApplicationToken?, matched: Bool) {
+    let policy = read("policy")
+    let status = lastReadStatus
+    guard let folder = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return }
+    try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    let health: [String: Any] = ["context": context, "policy_read_status": status,
+      "policy_available": policy != nil,
+      "policy_token_count": (policy?["token_slugs"] as? [String: String])?.count ?? 0,
+      "application_token_available": token != nil, "matched": matched]
+    guard let data = try? JSONSerialization.data(withJSONObject: health) else { return }
+    try? data.write(to: folder.appendingPathComponent("shield-presentation-health.json"), options: .atomic)
   }
 
   func app(childId child: String, slug: String) -> [String: Any]? {
