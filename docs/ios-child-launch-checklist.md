@@ -7,19 +7,24 @@ Drafts are stacked: [#197 authorization/sync/status](https://github.com/safini-t
 [#202 parent rules and simulator fixes](https://github.com/safini-team/safini_mobile/pull/202),
 [#203 launch evidence](https://github.com/safini-team/safini_mobile/pull/203),
 [#205 startup freeze and picker diagnosis](https://github.com/safini-team/safini_mobile/pull/205),
-and the follow-up manual-block/first-start QA draft stacked on #205.
+[#206 manual-block/first-start QA](https://github.com/safini-team/safini_mobile/pull/206),
+and [#207 backend-controlled child gate](https://github.com/safini-team/safini_mobile/pull/207).
 
-**Release decision: BLOCKED.** Keep `lib/core/config/platform_support.dart` gated.
-`IOS_CHILD_MODE_PREVIEW=true` enables debug QA only. Individual authorization
-worked on the designated simulator, but no target app could be selected there.
-No actual shield, timed allowance or successful redemption has been proved.
+**Campaign release decision: BLOCKED pending physical acceptance.** The gate
+is now prepared as backend `ios_child_mode_enabled`, seeded **false**. Compatible
+Debug/Profile/Release builds follow that flag; the old `IOS_CHILD_MODE_PREVIEW`
+no longer bypasses it. The operator may intentionally enable it for QA after
+backend deployment and compatible installation, then set false to close access.
+Individual authorization worked on the designated simulator, but no target app
+could be selected there. No actual shield, timed allowance or successful
+redemption has been proved.
 No merge, deploy, store submission or production configuration change is authorized.
 
 ## Backend gate follow-up — October 20
 
 The requested gate is now prepared as a backend-controlled rollout flag,
 `ios_child_mode_enabled`, seeded **false**, in [backend draft #128](https://github.com/safini-team/safini-api/pull/128).
-The companion mobile draft replaces the compile-time preview bypass in all build
+[Mobile draft #207](https://github.com/safini-team/safini_mobile/pull/207) replaces the compile-time preview bypass in all build
 modes, with launch/resume/foreground refresh and reactive child entry. See the
 [flag operation and rollback guide](ios-child-feature-flag.md). Production has not
 been deployed or changed; missing/failed config keeps compatible iPhone child
@@ -30,7 +35,19 @@ native restrictions. This is not an immediate native unlock command. Signed
 physical enforcement and distribution acceptance below remain required; changing
 the gate mechanism does not satisfy that matrix.
 
-## Final simulator recheck — October 20
+- [x] Backend **881 tests**, required lint, real Postgres migration up/down/up and
+  both backend CI jobs pass. Public config returns only typed declared flags;
+  trusted operators can set true/false without a restart or client write API.
+- [x] Mobile **987 tests pass, one existing skip; analysis clean**.
+- [x] Actual 14 PM route test passes in **120 seconds**: real local backend and
+  Postgres false → true → false changes observed by normal 60-second app polling.
+  QA login, approved authorization, child identity and selection count retained;
+  no production flag, permission or rule was changed.
+
+[Flag operation guide](ios-child-feature-flag.md) ·
+[Sanitized live validation](ios-child-validation/remote-feature-flag-validation.json).
+
+## Earlier child-enforcement simulator recheck — October 20
 
 **The requested complete blocking journey did not pass.** Do not call this
 100% working on Simulator. Parent requests can save successfully while the
@@ -274,8 +291,11 @@ Final sanitized follow-up: [simulator results](ios-child-validation/simulator-e2
 ## Required signed physical child-iPhone validation
 
 Use a designated physical iPhone with the user's standalone Apple Account and
-approved Safini QA family. Start with a signed debug preview. A separate reviewed
-gate-removal candidate must later pass again as the exact signed release build.
+approved Safini QA family. Install the compatible development-signed Release QA
+candidate on a registered phone, with the backend flag endpoint deployed. The
+operator intentionally enables the flag for testing and rolls it back to false
+when finished. Final acceptance must also pass on the exact signed distribution
+export before campaign rollout; a development QA package is insufficient.
 An App Store parent may exercise existing pairing/rules/rewards; record its
 version. New catalog/status UI requires the candidate parent build.
 
@@ -302,8 +322,8 @@ recording. Repeat parent operations with iPhone and Android where available.
 
 ## Human launch actions
 
-- [ ] **User owns physical QA**, as requested. Install the prepared signed Debug
-  preview on a designated registered physical child iPhone and complete the
+- [ ] **User owns physical QA**, as requested. Install the compatible signed
+  Release QA candidate on a designated registered physical iPhone and complete the
   matrix below. No connected personal phone was installed, reset or reconfigured.
 - [ ] Verify signing/Family Controls approvals for all five IDs. Cached valid
   development profiles exist for all five; cached distribution profiles exist
@@ -320,9 +340,11 @@ recording. Repeat parent operations with iPhone and Android where available.
   Sign in with Apple. Do not add groups/networking to report/configuration/action.
 - [ ] Complete the matrix and attach dated evidence to SAF-259 for the exact
   signed build. Obtain release-owner sign-off on supported combinations.
-- [ ] Prepare a separately reviewed gate-removal change only after physical
-  results justify it; repeat on the signed release candidate. Do not release
-  these debug previews or treat a simulator grant as release approval.
+- [ ] Review and deploy the backend flag infrastructure and compatible mobile
+  candidate while the default remains false. The operator may set true for
+  intentional physical QA, then false to close access. Complete acceptance on
+  the exact distribution candidate and obtain release-owner approval before
+  campaign rollout. A simulator grant is not release acceptance.
 - [ ] Campaign claims must match proven behavior: device-local linked apps,
   foreground sync for new rules, local detailed usage, revocable standalone
   authorization. iPhone child enforcement claims must wait for physical sign-off.
