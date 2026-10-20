@@ -267,9 +267,7 @@ class _AppsListState extends State<_AppsList> {
                       _InstalledAppRow(
                         app: app,
                         slug: app.ruleSlug,
-                        configured:
-                            app.ruleSlug != null &&
-                            cubit.ruleForSlug(app.ruleSlug!) != null,
+                        configured: _hasActiveRule(cubit, app),
                         onTap: () => _handleTap(context, app),
                       ),
                   ],
@@ -277,6 +275,12 @@ class _AppsListState extends State<_AppsList> {
         ),
       ],
     );
+  }
+
+  bool _hasActiveRule(ParentAppsCubit cubit, InstalledApp app) {
+    final slug = app.ruleSlug;
+    final rule = slug == null ? null : cubit.ruleForSlug(slug);
+    return rule != null && (rule.isLimited || rule.isBlocked);
   }
 
   /// Opens an existing rule or a draft that is persisted only when saved.
