@@ -49,6 +49,10 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
   final ScreenTimeService native;
   final Dio dio;
   String? _childId;
+
+  /// Bound from the session-verified profile by IosScreenTimeGate. Pairing
+  /// state is intentionally not used: it is empty after an ordinary sign-in.
+  String? get boundChildId => _childId;
   int _generation = 0;
   bool _acting = false;
   Future<void>? _refreshing;

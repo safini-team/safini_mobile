@@ -73,10 +73,12 @@ final class ScreenTimeStore {
         blocked.formUnion(mapped[rule.app_slug]?.applicationTokens ?? [])
       }
     }
+    // Publish before activating Apple's shield: its extension may be invoked
+    // immediately by the setter and must already have the app context.
+    publishShieldPresentation(policy: policy, mapped: mapped, at: now)
     Self.managed.shield.applications = blocked.isEmpty ? nil : blocked
     Self.managed.shield.applicationCategories = nil
     defaults.set(!blocked.isEmpty, forKey: "shieldActive")
-    publishShieldPresentation(policy: policy, mapped: mapped, at: now)
   }
 
   private func publishShieldPresentation(policy: ScreenTimePolicy,
@@ -103,6 +105,9 @@ final class ScreenTimeStore {
     ShieldPresentationStore.shared.savePolicy(["child_id": policy.child_id,
       "next_reset_at": ISO8601DateFormatter().string(from: reset),
       "apps": apps, "token_slugs": tokenSlugs])
+    // Local health only; no tokens, wallet, or task content in diagnostics.
+    defaults.set(ShieldPresentationStore.shared.read("policy")?["child_id"] as? String == policy.child_id,
+      forKey: "shieldPresentationPolicyReady")
   }
   func installMonitoring() throws {
     guard let policy else { return }

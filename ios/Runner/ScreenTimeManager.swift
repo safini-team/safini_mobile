@@ -329,7 +329,9 @@ extension ScreenTimeManager {
       if let name = text(offer["display_name"]) { result["display_name"] = name }
       return result
     }
-    return ShieldPresentationStore.shared.saveContent(childId: child, balance: balance, tasks: tasks, offers: offers)
+    let saved = ShieldPresentationStore.shared.saveContent(childId: child, balance: balance, tasks: tasks, offers: offers)
+    ScreenTimeStore().defaults.set(saved, forKey: "shieldPresentationContentReady")
+    return saved
   }
 
   func shieldAppDetails(childId: String, slug: String) -> [String: Any]? {

@@ -14,7 +14,6 @@ import 'package:safini/features/child/presentation/cubit/coins_cubit.dart';
 import 'package:safini/features/child/presentation/cubit/home/home_cubit.dart';
 import 'package:safini/features/child/presentation/cubit/ios_screen_time_cubit.dart';
 import 'package:safini/features/child/presentation/cubit/reward_store_cubit.dart';
-import 'package:safini/features/common/auth/presentation/cubit/child_claim_cubit.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
 import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 import 'ios_blocked_app_view.dart';
@@ -44,8 +43,7 @@ class _IosBlockedAppScreenState extends State<IosBlockedAppScreen>
   bool get valid =>
       mounted &&
       widget.shellContext.mounted &&
-      widget.shellContext.read<ChildClaimCubit>().state.child?.id ==
-          widget.childId;
+      getIt<IosScreenTimeCubit>().boundChildId == widget.childId;
 
   @override
   void initState() {

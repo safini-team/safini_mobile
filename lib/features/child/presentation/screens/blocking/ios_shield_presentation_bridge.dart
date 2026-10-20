@@ -6,7 +6,7 @@ import 'package:safini/core/di/injection.dart';
 import 'package:safini/features/child/data/services/screen_time_service.dart';
 import 'package:safini/features/child/domain/models/child_today_response.dart';
 import 'package:safini/features/child/presentation/cubit/coins_cubit.dart';
-import 'package:safini/features/common/auth/presentation/cubit/child_claim_cubit.dart';
+import 'package:safini/features/child/presentation/cubit/ios_screen_time_cubit.dart';
 import 'ios_blocked_app_screen.dart';
 
 /// Mounted only inside the child setup gate. It publishes a bounded, local
@@ -23,7 +23,7 @@ class _IosShieldPresentationBridgeState
     extends State<IosShieldPresentationBridge>
     with WidgetsBindingObserver {
   ScreenTimeService get native => getIt<ScreenTimeService>();
-  String? get childId => context.read<ChildClaimCubit>().state.child?.id;
+  String? get childId => getIt<IosScreenTimeCubit>().boundChildId;
   StreamSubscription<int>? _coins;
   Timer? _timer;
   bool _refreshing = false,
