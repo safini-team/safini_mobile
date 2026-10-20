@@ -2,9 +2,11 @@
 
 Usage: python3 scripts/ios/check_screen_time_bundle.py /path/to/Runner.app
 Use --simulator before simulator QA, or --distribution for an exported release.
+Use --signed-development for a development-signed physical QA package.
 This never installs, signs, modifies profiles, or changes a release gate.
 """
 import argparse
+import fnmatch
 import plistlib
 import struct
 import subprocess
@@ -72,7 +74,7 @@ def _simulator_entitlements(data: bytes, binary: Path) -> dict:
     return entitlements
 
 
-def check(app: Path, distribution: bool, simulator: bool = False) -> None:
+def check(app: Path, distribution: bool, simulator: bool = False, signed_development: bool = False) -> None:
     bundles = [
         (app, "com.safini.app", None, True),
         (app / "PlugIns/ScreenTimeMonitor.appex", "com.safini.app.ScreenTimeMonitor",
@@ -86,7 +88,7 @@ def check(app: Path, distribution: bool, simulator: bool = False) -> None:
     ]
     root = plistlib.loads((app / "Info.plist").read_bytes())
     team = None
-    if distribution:
+    if distribution or signed_development:
         subprocess.run(["codesign", "--verify", "--deep", "--strict", str(app)], check=True)
     for bundle, identifier, extension_point, app_group in bundles:
         info = plistlib.loads((bundle / "Info.plist").read_bytes())
@@ -116,6 +118,29 @@ def check(app: Path, distribution: bool, simulator: bool = False) -> None:
                         "Simulated App and Website Usage missing")
                 require(actual.get("com.apple.developer.applesignin") == ["Default"],
                         "Simulated Sign in with Apple missing")
+        if signed_development:
+            actual = plistlib.loads(subprocess.check_output(
+                ["codesign", "-d", "--entitlements", "-", "--xml", str(bundle)], stderr=subprocess.PIPE))
+            profile = plistlib.loads(subprocess.check_output(
+                ["security", "cms", "-D", "-i", str(bundle / "embedded.mobileprovision")],
+                stderr=subprocess.PIPE))["Entitlements"]
+            require(actual.get("com.apple.developer.family-controls") is True,
+                    f"Family Controls missing: {identifier}")
+            require(actual.get("com.apple.security.application-groups", []) ==
+                    (["group.com.safini.app"] if app_group else []), f"App Group mismatch: {identifier}")
+            if extension_point is None:
+                require(actual.get("com.apple.developer.family-controls.app-and-website-usage") is True,
+                        "App and Website Usage missing from signed QA app")
+            for key, value in actual.items():
+                allowed = profile.get(key)
+                if isinstance(value, list):
+                    permitted = isinstance(allowed, list) and all(
+                        any(fnmatch.fnmatchcase(item, pattern) for pattern in allowed) for item in value)
+                elif isinstance(value, str):
+                    permitted = isinstance(allowed, str) and fnmatch.fnmatchcase(value, allowed)
+                else:
+                    permitted = key in profile and value == allowed
+                require(permitted, f"Profile does not permit {key}: {identifier}")
         if distribution:
             subprocess.run(["codesign", "--verify", "--strict", str(bundle)], check=True)
             actual = plistlib.loads(subprocess.check_output(
@@ -144,6 +169,8 @@ def check(app: Path, distribution: bool, simulator: bool = False) -> None:
         print(f"PASS {identifier}: {root['CFBundleShortVersionString']} ({root['CFBundleVersion']})")
     if distribution:
         print("Signed distribution grants checked.")
+    elif signed_development:
+        print("Signed QA grants checked. Distribution approval and device enforcement remain unverified.")
     elif simulator:
         print("Simulator grants checked. This does not prove distribution approval or device enforcement.")
     else:
@@ -156,8 +183,9 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--distribution", action="store_true")
     mode.add_argument("--simulator", action="store_true")
+    mode.add_argument("--signed-development", action="store_true")
     args = parser.parse_args()
     try:
-        check(args.app, args.distribution, args.simulator)
+        check(args.app, args.distribution, args.simulator, args.signed_development)
     except (AssertionError, OSError, KeyError, ValueError, struct.error, subprocess.SubprocessError) as error:
         parser.exit(1, f"FAIL: {error}\n")
