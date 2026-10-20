@@ -10,12 +10,18 @@ class DeviceUsage {
     required this.totalMinutes,
     required this.apps,
     this.usageDate,
+    this.source,
+    this.updatedAt,
+    this.unavailableReason,
   });
 
   /// The family-local day these minutes are for, `YYYY-MM-DD`.
   final String? usageDate;
+  final String? source, unavailableReason;
+  final DateTime? updatedAt;
+  bool get isIosExport => source == 'ios_authorized_export';
 
-  /// False for an iPhone, whose usage stays on the device.
+  /// False when no authorized usage report is available for this day.
   final bool usageAvailable;
   final int totalMinutes;
   final List<DeviceUsageApp> apps;
@@ -30,6 +36,9 @@ class DeviceUsage {
     final apps = json['apps'];
     return DeviceUsage(
       usageDate: json['usage_date'] as String?,
+      source: json['usage_source'] as String?,
+      unavailableReason: json['unavailable_reason'] as String?,
+      updatedAt: DateTime.tryParse(json['updated_at'] as String? ?? ''),
       usageAvailable: json['usage_available'] as bool? ?? true,
       totalMinutes: (json['total_minutes'] as num?)?.toInt() ?? 0,
       apps: apps is List

@@ -755,7 +755,7 @@
   "kidComingSoonIosBody": "Kid mode isn't available on iPhone yet. Set up Safini on your child's Android phone. Parent mode works on iPhone.",
   "iosScreenTimeSetup": "Set up Screen Time",
   "iosScreenTimeFamily": "Allow Screen Time on this iPhone or iPad and confirm Apple’s authorization prompt. Apple Family Sharing is not required. The device user can revoke access or remove Safini.",
-  "iosScreenTimePrivacy": "Usage reports stay on this device. Safini syncs rules and protection status, not your app usage history.",
+  "iosScreenTimePrivacy": "The native usage report stays private. Sharing app activity with your parent is optional and has a separate control.",
   "iosScreenTimeAllow": "Allow Screen Time",
   "iosScreenTimeChoose": "For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. To change a saved link, revoke Safini’s Screen Time access in Settings, then authorize again.",
   "iosScreenTimeLinked": "Linked on this device",
@@ -1480,7 +1480,7 @@
   "iosAppCatalogNoMatch": "No apps match your search.",
   "appRuleChildChanged": "The selected child changed. Close this rule and open it again.",
   "iosInventoryTitle": "Installed apps",
-  "iosInventoryPrivacy": "With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.",
+  "iosInventoryPrivacy": "App-list sharing sends app names and identifiers to your parent. Sharing time spent requires the separate activity control below.",
   "iosInventoryAllow": "Share installed apps",
   "iosInventoryPermission": "Allow app data access to share the installed-app list with your parent.",
   "iosInventoryUnavailable": "Installed-app sharing requires iOS 26.4 or later. Customer access is available in the EU with an EU-region Apple Account.",
@@ -1624,5 +1624,33 @@
     }
   },
   "iosBlockOpenSafini": "Open Safini",
-  "iosBlockOfferChanged": "This offer changed. Check the new price before confirming."
+  "iosBlockOfferChanged": "This offer changed. Check the new price before confirming.",
+  "iosUsageShareTitle": "Share app activity",
+  "iosUsageShareBody": "Let your linked Safini parents see which apps you use and time spent today.",
+  "iosUsageConsent": "Share app names, identifiers and time spent with your linked Safini parents? Updates are sent while Safini is open. Turning off sharing removes shared activity history. Website visits and Apple Account details are excluded. You can stop sharing here.",
+  "iosUsageStopTitle": "Stop usage sharing",
+  "iosUsageStopBody": "Stop sending activity and remove shared usage history from Safini? Saved app restrictions stay active.",
+  "iosUsageEligibility": "Requires iOS 26.4+, Apple data access approval, and an eligible EU device and Apple Account for customer installations.",
+  "iosUsageLastSync": "Last updated at {time}",
+  "iosUsageSyncFailed": "Couldn’t update activity. The last report may be out of date. Try again.",
+  "iosUsageReportedTitle": "REPORTED APP USE",
+  "iosUsageReportedBody": "Time reported by the child’s iPhone. It can take time for Apple to update activity.",
+  "iosUsageNotSharedTitle": "Usage isn’t shared",
+  "iosUsageNotSharedBody": "On the child’s iPhone, open Me → Screen Time and enable app activity sharing. No report does not mean zero use.",
+  "iosUsageManagedBudget": "Managed-app daily budget: {time}",
+  "@iosUsageLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@iosUsageManagedBudget": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "iosUsageMissingData": "Screen Time has no activity report available yet. Check App & Website Activity in iPhone Settings, use an app, then try again."
 }

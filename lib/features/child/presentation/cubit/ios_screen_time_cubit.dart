@@ -1,3 +1,4 @@
+import 'ios_usage_sharing_cubit.dart';
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -44,7 +45,8 @@ class IosScreenTimeState {
 }
 
 /// Policy, operational state and separately authorized inventory metadata sync.
-/// Usage reports and Apple tokens stay native.
+/// DeviceActivityReport data and Apple tokens stay native. An optional separate
+/// cubit handles explicit public-API usage exports.
 class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
   final ScreenTimeService native;
   final Dio dio;
@@ -56,7 +58,9 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
   int _generation = 0;
   bool _acting = false;
   Future<void>? _refreshing;
-  IosScreenTimeCubit(this.native, this.dio) : super(const IosScreenTimeState());
+  final IosUsageSharingCubit? usageSharing;
+  IosScreenTimeCubit(this.native, this.dio, {this.usageSharing})
+    : super(const IosScreenTimeState());
 
   Future<void> start(String childId) async {
     if (_childId != childId) {
@@ -69,6 +73,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
   }
 
   void endSession() {
+    usageSharing?.endSession();
     _generation++;
     _childId = null;
     _refreshing = null;
@@ -133,6 +138,10 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       final incomingRules = (policy['apps'] as List)
           .map((r) => Map<String, dynamic>.from(r as Map))
           .toList();
+      // Optional export work runs independently and cannot hold up enforcement.
+      if (policy['family_timezone'] case final String zone) {
+        usageSharing?.bind(childId, zone);
+      }
       readStatus(await native.configurePolicy(policy));
       if (generation != _generation) return;
       if (status.isEmpty) throw StateError('Native policy child mismatch');

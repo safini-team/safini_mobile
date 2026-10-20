@@ -1,3 +1,7 @@
+import 'package:safini/core/app_icons/ios_app_metadata_cache.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
+import 'package:safini/features/models/domain/models/installed_app.dart';
+
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
@@ -9,9 +13,11 @@ import 'package:safini/features/models/domain/models/device_usage.dart';
 /// Reads where a child's time went today. Parent and child both call it: the
 /// API lets either read their own child.
 class DeviceUsageService {
-  DeviceUsageService(this._dio);
+  DeviceUsageService(this._dio, {IosAppMetadataCache? iosMetadata})
+    : _iosMetadata = iosMetadata ?? IosAppMetadataCache.shared;
 
   final Dio _dio;
+  final IosAppMetadataCache _iosMetadata;
 
   Future<Either<Failure, DeviceUsage>> fetch(String childId) =>
       _fetch(childId, null);
@@ -58,11 +64,44 @@ class DeviceUsageService {
       if (data == null && usageDate == null) {
         return const Right(DeviceUsage.empty);
       }
+      var enriched = data;
+      if (data?['usage_source'] == 'ios_authorized_export' &&
+          data?['apps'] is List) {
+        final rows = (data!['apps'] as List).whereType<Map>().toList();
+        final known = await _iosMetadata.enrich(
+          IosAppInventory(
+            apps: [
+              for (final row in rows)
+                if (row['package_name'] is String)
+                  InstalledApp(
+                    packageName: row['package_name'],
+                    appName:
+                        row['display_name'] as String? ?? row['package_name'],
+                    appSlug: row['app_slug'],
+                  ),
+            ],
+          ),
+        );
+        final byId = {for (final app in known.apps) app.packageName: app};
+        enriched = {
+          ...data,
+          'apps': [
+            for (final row in rows)
+              {
+                ...row,
+                'display_name':
+                    byId[row['package_name']]?.appName ?? row['display_name'],
+                'icon_url':
+                    row['icon_url'] ?? byId[row['package_name']]?.iconUrl,
+              },
+          ],
+        };
+      }
       // A past day is read back under the date it was asked for.
       return Right(
         DeviceUsage.fromJson({
-          ...?data,
-          'usage_date': ?data?['usage_date'] ?? usageDate,
+          ...?enriched,
+          'usage_date': ?enriched?['usage_date'] ?? usageDate,
         }),
       );
     } on DioException catch (e) {

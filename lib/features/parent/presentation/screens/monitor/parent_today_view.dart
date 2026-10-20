@@ -100,11 +100,15 @@ class TodayWeek {
 }
 
 class ParentTodayData {
+  final bool iosUsageReport;
+  final DateTime? usageReportedAt;
   final bool usageAvailable;
   final bool configurationAvailable;
   const ParentTodayData({
     this.usageAvailable = true,
     this.configurationAvailable = true,
+    this.iosUsageReport = false,
+    this.usageReportedAt,
     required this.kids,
     required this.selectedIndex,
     required this.kidName,
@@ -432,15 +436,50 @@ class _ScreenTimeCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          OverallBudgetSummary(
-            limitMinutes: data.limitMinutes,
-            usedMinutes: data.usedMinutes,
-            remainingMinutes: data.remainingMinutes,
-            usageAvailable: data.usageAvailable,
-            topApp: data.topApp,
-            configurationAvailable: data.configurationAvailable,
-            nextResetAt: data.nextResetAt,
-          ),
+          if (data.iosUsageReport)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(s.iosUsageReportedTitle, style: AppText.overline),
+                const SizedBox(height: 8),
+                Text(
+                  data.usageAvailable
+                      ? formatHm(s, data.usedMinutes)
+                      : s.iosUsageNotSharedTitle,
+                  style: AppText.headline,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  data.usageAvailable
+                      ? s.iosUsageReportedBody
+                      : s.iosUsageNotSharedBody,
+                  style: AppText.meta,
+                ),
+                if (data.usageReportedAt case final date?)
+                  Text(
+                    s.iosUsageLastSync(
+                      ('${MaterialLocalizations.of(context).formatShortDate(date.toLocal())} · '
+                          '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(date.toLocal()))}'),
+                    ),
+                    style: AppText.meta,
+                  ),
+                if (data.limitMinutes case final minutes?)
+                  Text(
+                    s.iosUsageManagedBudget(formatHm(s, minutes)),
+                    style: AppText.meta,
+                  ),
+              ],
+            )
+          else
+            OverallBudgetSummary(
+              limitMinutes: data.limitMinutes,
+              usedMinutes: data.usedMinutes,
+              remainingMinutes: data.remainingMinutes,
+              usageAvailable: data.usageAvailable,
+              topApp: data.topApp,
+              configurationAvailable: data.configurationAvailable,
+              nextResetAt: data.nextResetAt,
+            ),
           const SizedBox(height: 18),
           const DsDivider(),
           const SizedBox(height: 14),
