@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/core/config/platform_support.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
@@ -132,7 +133,10 @@ class AppRouter {
   );
 
   RouterConfig<Object> config() {
-    return _router.config(deepLinkBuilder: _deepLink);
+    return _router.config(
+      deepLinkBuilder: _deepLink,
+      navigatorObservers: () => [FunnelRouteObserver()],
+    );
   }
 
   DeepLink _deepLink(PlatformDeepLink deepLink) {

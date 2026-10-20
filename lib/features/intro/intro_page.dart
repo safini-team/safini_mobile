@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/features/common/auth/presentation/pages/child_coming_soon_page.dart';
 import 'package:safini/core/config/platform_support.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,6 +28,7 @@ import 'package:safini/features/fini/onboarding/fini_onboarding.dart';
 import 'package:safini/features/fini/presentation/widgets/goal_tile_grid.dart';
 import 'package:safini/features/fini/presentation/widgets/goal_visuals.dart';
 import 'package:safini/features/intro/after_sign_in.dart';
+import 'package:safini/features/intro/creator_code_sheet.dart';
 import 'package:safini/features/intro/intro_answers.dart';
 import 'package:safini/features/intro/intro_cubit.dart';
 import 'package:safini/features/intro/intro_store.dart';
@@ -234,6 +236,7 @@ class _Welcome extends StatelessWidget {
 /// parent's code (SAF-307). Where child mode is still gated (iPhone release
 /// builds) it explains that instead, like the role picker does.
 Future<void> _startAsChild(BuildContext context) async {
+  trackFunnel(FunnelEvent.roleChosen, step: 'child');
   if (!isChildModeAvailable) {
     final s = S.of(context);
     await showDsSheet<void>(
@@ -1776,6 +1779,24 @@ class _SaveBoard extends StatelessWidget {
         Text(s.introSaveTitle, style: AppText.title1),
         const SizedBox(height: 8),
         Text(s.introSaveBody, style: AppText.subtitle),
+        const SizedBox(height: 12),
+        // SAF-143: the code a creator's video or post gave the parent.
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Semantics(
+            identifier: 'intro.creatorCode',
+            container: true,
+            child: TextButton(
+              key: const ValueKey('intro.creatorCode'),
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              onPressed: () => showCreatorCodeSheet(context),
+              child: Text(
+                s.introCreatorCode,
+                style: AppText.link.copyWith(color: AppColors.primary),
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }

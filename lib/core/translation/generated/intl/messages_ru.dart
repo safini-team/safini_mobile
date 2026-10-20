@@ -882,6 +882,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "createTaskSheetTitle": MessageLookupByLibrary.simpleMessage(
       "Новое задание",
     ),
+    "creatorCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Введите код из видео или поста. Он только показывает, кто рассказал вам о Safini.",
+    ),
+    "creatorCodeHint": MessageLookupByLibrary.simpleMessage("Код"),
+    "creatorCodeSave": MessageLookupByLibrary.simpleMessage("Сохранить"),
+    "creatorCodeSaved": MessageLookupByLibrary.simpleMessage("Код сохранён"),
+    "creatorCodeTitle": MessageLookupByLibrary.simpleMessage("Код блогера"),
+    "creatorCodeUnknown": MessageLookupByLibrary.simpleMessage(
+      "Такого кода нет. Проверьте и попробуйте ещё раз.",
+    ),
     "customizeAvatar": MessageLookupByLibrary.simpleMessage("Настроить аватар"),
     "dailyAllowanceFor": m22,
     "dailyChore": MessageLookupByLibrary.simpleMessage("Ежедневное дело"),
@@ -1433,6 +1443,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Fini составляет план",
     ),
     "introByDate": m85,
+    "introCreatorCode": MessageLookupByLibrary.simpleMessage(
+      "Есть код от блогера?",
+    ),
     "introEarnHow": MessageLookupByLibrary.simpleMessage(
       "Задания приносят монеты, монеты превращаются в минуты.",
     ),

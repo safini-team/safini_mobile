@@ -10153,6 +10153,83 @@ class S {
     );
   }
 
+  /// `Have a code from a blogger?`
+  String get introCreatorCode {
+    return Intl.message(
+      'Have a code from a blogger?',
+      name: 'introCreatorCode',
+      desc:
+          'SAF-143 creator code on the welcome screen. A creator is a blogger who shared Safini.',
+      args: [],
+    );
+  }
+
+  /// `Blogger's code`
+  String get creatorCodeTitle {
+    return Intl.message(
+      'Blogger\'s code',
+      name: 'creatorCodeTitle',
+      desc:
+          'SAF-143 creator code on the welcome screen. A creator is a blogger who shared Safini.',
+      args: [],
+    );
+  }
+
+  /// `Enter the code from the video or post. It only tells us who sent you here.`
+  String get creatorCodeBody {
+    return Intl.message(
+      'Enter the code from the video or post. It only tells us who sent you here.',
+      name: 'creatorCodeBody',
+      desc:
+          'SAF-143 creator code on the welcome screen. A creator is a blogger who shared Safini.',
+      args: [],
+    );
+  }
+
+  /// `Code`
+  String get creatorCodeHint {
+    return Intl.message(
+      'Code',
+      name: 'creatorCodeHint',
+      desc:
+          'SAF-143 creator code on the welcome screen. A creator is a blogger who shared Safini.',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get creatorCodeSave {
+    return Intl.message(
+      'Save',
+      name: 'creatorCodeSave',
+      desc:
+          'SAF-143 creator code on the welcome screen. A creator is a blogger who shared Safini.',
+      args: [],
+    );
+  }
+
+  /// `Code saved`
+  String get creatorCodeSaved {
+    return Intl.message(
+      'Code saved',
+      name: 'creatorCodeSaved',
+      desc:
+          'SAF-143 creator code on the welcome screen. A creator is a blogger who shared Safini.',
+      args: [],
+    );
+  }
+
+  /// `We don't know this code. Check it and try again.`
+  String get creatorCodeUnknown {
+    return Intl.message(
+      'We don\'t know this code. Check it and try again.',
+      name: 'creatorCodeUnknown',
+      desc:
+          'SAF-143 creator code on the welcome screen. A creator is a blogger who shared Safini.',
+      args: [],
+    );
+  }
+
   /// `I'm a child`
   String get introImAChild {
     return Intl.message(

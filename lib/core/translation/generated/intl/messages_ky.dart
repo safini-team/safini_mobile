@@ -886,6 +886,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "createTaskSheetTitle": MessageLookupByLibrary.simpleMessage(
       "Жаңы тапшырма",
     ),
+    "creatorCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Видеодогу же посттогу кодду жазыңыз. Ал Safini жөнүндө сизге ким айтканын гана көрсөтөт.",
+    ),
+    "creatorCodeHint": MessageLookupByLibrary.simpleMessage("Код"),
+    "creatorCodeSave": MessageLookupByLibrary.simpleMessage("Сактоо"),
+    "creatorCodeSaved": MessageLookupByLibrary.simpleMessage("Код сакталды"),
+    "creatorCodeTitle": MessageLookupByLibrary.simpleMessage("Блогердин коду"),
+    "creatorCodeUnknown": MessageLookupByLibrary.simpleMessage(
+      "Мындай код жок. Текшерип, кайра аракет кылыңыз.",
+    ),
     "customizeAvatar": MessageLookupByLibrary.simpleMessage(
       "Аватарды ыңгайлаштыруу",
     ),
@@ -1477,6 +1487,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Fini план түзүп жатат",
     ),
     "introByDate": m85,
+    "introCreatorCode": MessageLookupByLibrary.simpleMessage(
+      "Блогерден код барбы?",
+    ),
     "introEarnHow": MessageLookupByLibrary.simpleMessage(
       "Тапшырмалар тыйын берет, тыйындар мүнөткө айланат.",
     ),

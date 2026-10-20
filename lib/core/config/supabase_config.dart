@@ -25,6 +25,7 @@ class SupabaseConfig {
     'GOOGLE_IOS_CLIENT_ID': String.fromEnvironment('GOOGLE_IOS_CLIENT_ID'),
     'GOOGLE_ANDROID_CLIENT_ID': String.fromEnvironment('GOOGLE_ANDROID_CLIENT_ID'),
     'REVENUECAT_IOS_KEY': String.fromEnvironment('REVENUECAT_IOS_KEY'),
+    'SENTRY_DSN': String.fromEnvironment('SENTRY_DSN'),
   };
 
   static String _env(String key, {String defaultValue = ''}) {
@@ -60,6 +61,10 @@ class SupabaseConfig {
   /// RevenueCat's public iOS SDK key (`appl_...`, SAF-295). Meant to ship in
   /// the app; RevenueCat's secret keys never do.
   static String get revenueCatIosKey => _env('REVENUECAT_IOS_KEY');
+
+  /// Sentry's client DSN for crash reports (SAF-143). Empty: no crash
+  /// reporting at all. A DSN only lets the app send, it reads nothing.
+  static String get sentryDsn => _env('SENTRY_DSN');
 
   static bool get isSupabaseConfigured => url.isNotEmpty && anonKey.isNotEmpty;
 

@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/core/app/locale_cubit.dart';
 import 'package:safini/core/config/platform_support.dart';
 import 'package:safini/core/theme/app_colors.dart';
@@ -70,8 +71,10 @@ class RoleSelectionPage extends StatelessWidget {
                     filled: true,
                     title: s.imAParent,
                     subtitle: s.parentSubtitle,
-                    onTap: () =>
-                        context.router.push(const NamedRoute('familyDecision')),
+                    onTap: () {
+                      trackFunnel(FunnelEvent.roleChosen, step: 'parent');
+                      context.router.push(const NamedRoute('familyDecision'));
+                    },
                   ),
                   const SizedBox(height: 10),
                   DsChoiceCard(
@@ -81,9 +84,12 @@ class RoleSelectionPage extends StatelessWidget {
                         ? s.kidSubtitle
                         : s.kidComingSoonIos,
                     onTap: isChildModeAvailable
-                        ? () => context.router.push(
-                            const NamedRoute('enterInviteCode'),
-                          )
+                        ? () {
+                            trackFunnel(FunnelEvent.roleChosen, step: 'child');
+                            context.router.push(
+                              const NamedRoute('enterInviteCode'),
+                            );
+                          }
                         : () => _showKidComingSoon(context, s),
                   ),
                   const SizedBox(height: 10),

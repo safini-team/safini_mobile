@@ -902,6 +902,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "createTaskSheetTitle": MessageLookupByLibrary.simpleMessage(
       "Yangi topshiriq",
     ),
+    "creatorCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Video yoki postdagi kodni kiriting. U faqat Safini haqida sizga kim aytganini bildiradi.",
+    ),
+    "creatorCodeHint": MessageLookupByLibrary.simpleMessage("Kod"),
+    "creatorCodeSave": MessageLookupByLibrary.simpleMessage("Saqlash"),
+    "creatorCodeSaved": MessageLookupByLibrary.simpleMessage("Kod saqlandi"),
+    "creatorCodeTitle": MessageLookupByLibrary.simpleMessage("Bloger kodi"),
+    "creatorCodeUnknown": MessageLookupByLibrary.simpleMessage(
+      "Bunday kod yo‘q. Tekshirib, qayta urinib ko‘ring.",
+    ),
     "customizeAvatar": MessageLookupByLibrary.simpleMessage("Avatarni sozlash"),
     "dailyAllowanceFor": m22,
     "dailyChore": MessageLookupByLibrary.simpleMessage("Kundalik ish"),
@@ -1481,6 +1491,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introBuildPlanFor": MessageLookupByLibrary.simpleMessage("Reja tuzish"),
     "introBuilding": MessageLookupByLibrary.simpleMessage("Fini reja tuzmoqda"),
     "introByDate": m85,
+    "introCreatorCode": MessageLookupByLibrary.simpleMessage(
+      "Blogerdan kod bormi?",
+    ),
     "introEarnHow": MessageLookupByLibrary.simpleMessage(
       "Vazifalar tanga beradi, tangalar daqiqaga aylanadi.",
     ),

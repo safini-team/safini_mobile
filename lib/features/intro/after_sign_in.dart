@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/analytics/creator_attribution.dart';
+import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
@@ -19,6 +24,9 @@ Future<void> routeSignedIn(BuildContext context, String? accountType) async {
   final pending = store?.pending;
   final wantsChild = store?.wantsChild ?? false;
   if (wantsChild) await store?.setWantsChild(false);
+
+  FunnelAnalytics.shared?.role = accountType == 'child' ? 'child' : 'parent';
+  if (accountType != 'child') unawaited(_sendAttribution());
 
   switch (accountType) {
     case 'child':
@@ -68,4 +76,17 @@ Future<bool> _stillNeedsPro() async {
     return false;
   }
   return true;
+}
+
+/// The creator code or Play referrer this phone came with goes to the
+/// signed-in parent's account once (SAF-143). Never blocks routing.
+Future<void> _sendAttribution() async {
+  if (!getIt.isRegistered<CreatorAttribution>() || !getIt.isRegistered<Dio>()) {
+    return;
+  }
+  final installId = await FunnelAnalytics.shared?.installId();
+  await getIt<CreatorAttribution>().sendAfterSignIn(
+    getIt<Dio>(),
+    installId: installId,
+  );
 }

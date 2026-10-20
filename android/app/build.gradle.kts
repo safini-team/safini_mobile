@@ -88,6 +88,8 @@ flutter {
 }
 
 dependencies {
+    // Play's install referrer: which creator link led to the install (SAF-143).
+    implementation("com.android.installreferrer:installreferrer:2.2")
     testImplementation("junit:junit:4.13.2")
     // Legacy instrumentation APIs belong only to the synthetic test APK.
     androidTestCompileOnly(files(
