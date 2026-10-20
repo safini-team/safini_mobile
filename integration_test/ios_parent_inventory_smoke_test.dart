@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:safini/core/app_icons/app_icon_tile.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/qa_ids.dart';
@@ -126,6 +127,22 @@ void main() {
         reason: 'An enumerated app is missing from parent UI',
       );
     }
+    final artworkApps = inventory.apps.where((item) => item.iconUrl != null);
+    // The simulator-only inventory may contain only system/sideloaded apps.
+    if (artworkApps.isNotEmpty) {
+      final artworkApp = artworkApps.first;
+      await tester.enterText(search, artworkApp.packageName);
+      await until(
+        () => find
+            .descendant(
+              of: find.byType(AppIconTile),
+              matching: find.byType(Image),
+            )
+            .evaluate()
+            .isNotEmpty,
+        'The real app artwork did not render in the parent row',
+      );
+    }
     await tester.enterText(
       search,
       playground?.packageName ?? 'com.apple.mobilesafari',
@@ -161,6 +178,11 @@ void main() {
           .map((item) => item.packageName)
           .toList(),
       'every_reported_app_searchable': true,
+      'friendly_name_count': inventory.apps
+          .where((item) => item.appName != item.packageName)
+          .length,
+      'public_artwork_count': artworkApps.length,
+      'real_artwork_rendered_in_parent_ui': artworkApps.isNotEmpty,
       'outside_catalog_app_visible': inventory.apps.any(
         (item) => item.appSlug?.startsWith('ios:') == true,
       ),

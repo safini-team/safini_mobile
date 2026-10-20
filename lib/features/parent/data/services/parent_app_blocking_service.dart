@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:safini/core/network/dio_error_mapper.dart';
+import 'package:safini/core/app_icons/ios_app_metadata_cache.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
@@ -26,8 +27,13 @@ import 'package:safini/features/parent/domain/models/child_app_usage_model.dart'
 /// redemption settings. Saving a block must preserve those other fields.
 class ParentAppBlockingService {
   final Dio _dio;
+  final IosAppMetadataCache _iosMetadata;
 
-  ParentAppBlockingService(this._dio);
+  ParentAppBlockingService(this._dio)
+    : _iosMetadata = IosAppMetadataCache.shared;
+
+  @visibleForTesting
+  ParentAppBlockingService.withIosMetadata(this._dio, this._iosMetadata);
 
   /// Loads every controlled-app rule + today's usage for [childId].
   Future<Either<Failure, List<ChildAppUsageModel>>> fetchAppRules(
@@ -142,7 +148,8 @@ class ParentAppBlockingService {
       final response = await _dio.get<Map<String, dynamic>>(
         '/v1/children/$childId/ios-installed-apps',
       );
-      return Right(IosAppInventory.fromJson(response.data ?? {}));
+      final inventory = IosAppInventory.fromJson(response.data ?? {});
+      return Right(await _iosMetadata.enrich(inventory));
     } on DioException catch (error) {
       return Left(mapDioError(error, 'Unable to load iPhone installed apps.'));
     } catch (_) {

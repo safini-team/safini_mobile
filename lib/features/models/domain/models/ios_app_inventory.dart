@@ -66,6 +66,9 @@ class IosAppInventory {
                 ? raw['app_slug'] as String
                 : null,
             alwaysAllowed: raw['always_allowed'] == true,
+            iconUrl: raw['icon_url'] is String
+                ? raw['icon_url'] as String
+                : null,
           ),
         );
       }

@@ -344,7 +344,9 @@ class _AppsListState extends State<_AppsList> {
     String fallbackName,
     String? fallbackIconUrl,
   ) {
-    final name = rule.displayName.isEmpty ? fallbackName : rule.displayName;
+    final name = widget.iosDevice || rule.displayName.isEmpty
+        ? fallbackName
+        : rule.displayName;
     return LimitsApp(
       usageAvailable: !widget.iosDevice,
       slug: rule.appSlug,
