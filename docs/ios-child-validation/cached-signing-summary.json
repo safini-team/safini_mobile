@@ -1,0 +1,96 @@
+{
+  "cached_safini_profiles": [
+    {
+      "bundle": "com.safini.app.ScreenTimeMonitor",
+      "family_controls": true,
+      "development": false,
+      "has_device_list": true,
+      "valid_now": true,
+      "expires": "2027-05-14T12:10:06Z"
+    },
+    {
+      "bundle": "com.safini.app",
+      "family_controls": true,
+      "development": false,
+      "has_device_list": true,
+      "valid_now": true,
+      "expires": "2027-05-14T12:10:06Z"
+    },
+    {
+      "bundle": "com.safini.app.ShieldAction",
+      "family_controls": true,
+      "development": true,
+      "has_device_list": true,
+      "valid_now": true,
+      "expires": "2027-10-19T14:15:09Z"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeMonitor",
+      "family_controls": true,
+      "development": false,
+      "has_device_list": false,
+      "valid_now": true,
+      "expires": "2027-05-14T12:10:06Z"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeReport",
+      "family_controls": true,
+      "development": true,
+      "has_device_list": true,
+      "valid_now": true,
+      "expires": "2027-10-09T02:23:51Z"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeMonitor",
+      "family_controls": true,
+      "development": true,
+      "has_device_list": true,
+      "valid_now": true,
+      "expires": "2027-10-09T02:23:47Z"
+    },
+    {
+      "bundle": "com.safini.app",
+      "family_controls": true,
+      "development": true,
+      "has_device_list": true,
+      "valid_now": true,
+      "expires": "2027-10-09T02:23:58Z"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeReport",
+      "family_controls": true,
+      "development": false,
+      "has_device_list": false,
+      "valid_now": true,
+      "expires": "2027-05-14T12:10:06Z"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeReport",
+      "family_controls": true,
+      "development": false,
+      "has_device_list": true,
+      "valid_now": true,
+      "expires": "2027-05-14T12:10:06Z"
+    },
+    {
+      "bundle": "com.safini.app",
+      "family_controls": true,
+      "development": false,
+      "has_device_list": false,
+      "valid_now": true,
+      "expires": "2027-05-14T12:10:06Z"
+    },
+    {
+      "bundle": "com.safini.app.ShieldConfiguration",
+      "family_controls": true,
+      "development": true,
+      "has_device_list": true,
+      "valid_now": true,
+      "expires": "2027-10-19T14:15:06Z"
+    }
+  ],
+  "portal_not_queried": true,
+  "profiles_or_accounts_changed": false,
+  "usable_development_identity": true,
+  "usable_distribution_identity": false
+}

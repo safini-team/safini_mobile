@@ -231,8 +231,8 @@ class _Welcome extends StatelessWidget {
 }
 
 /// A child holding the phone skips the parent's plan: sign in, then enter the
-/// parent's code (SAF-307). Where child mode is still gated (iPhone release
-/// builds) it explains that instead, like the role picker does.
+/// parent's code (SAF-307). When the backend disables iPhone child mode,
+/// it explains that instead, like the role picker does.
 Future<void> _startAsChild(BuildContext context) async {
   if (!isChildModeAvailable) {
     final s = S.of(context);

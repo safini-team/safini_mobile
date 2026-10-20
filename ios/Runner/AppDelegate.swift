@@ -64,6 +64,22 @@ import UIKit
     channel.setMethodCallHandler { call, result in
       let manager = ScreenTimeManager.shared
       switch call.method {
+      case "installedAppInventory":
+        let childId = (call.arguments as? [String: Any])?["child_id"] as? String ?? ""
+        manager.installedAppInventory(childId: childId) { outcome in
+          switch outcome {
+          case .success(let inventory): result(inventory)
+          case .failure: result(FlutterError(code: "inventory_failed", message: "Unable to read this child's installed apps.", details: nil))
+          }
+        }
+      case "bindAppInventory":
+        do {
+          let arguments = call.arguments as? [String: Any] ?? [:]
+          guard let apps = arguments["apps"] as? [[String: String]] else { throw ScreenTimeError.invalidSelection }
+          try manager.bindAppInventory(childId: arguments["child_id"] as? String ?? "",
+            apps: apps)
+          result(manager.releaseStatus())
+        } catch { result(FlutterError(code: "inventory_failed", message: "Unable to link installed apps.", details: nil)) }
       case "configurePolicy":
         do {
           let data = try JSONSerialization.data(withJSONObject: call.arguments ?? [:])
@@ -77,7 +93,9 @@ import UIKit
         manager.selectRule(slug) { outcome in
           switch outcome {
           case .success: result(manager.releaseStatus())
-          case .failure(let error): result(FlutterError(code: "selection_failed", message: error.localizedDescription, details: nil))
+          case .failure(let error):
+            result(FlutterError(code: (error as? ScreenTimeError)?.bridgeCode ?? "selection_failed",
+              message: error.localizedDescription, details: nil))
           }
         }
       case "showReport":

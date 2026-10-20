@@ -19,6 +19,7 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
   Map<String, dynamic>? _ios;
   Timer? _timer;
   bool _loading = false;
+  bool _iosCheckFailed = false;
   @override
   void initState() {
     super.initState();
@@ -33,6 +34,7 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
     if (oldWidget.childId != widget.childId) {
       _status = null;
       _ios = null;
+      _iosCheckFailed = false;
       _load();
     }
   }
@@ -60,6 +62,7 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
             : await _installedAppsUpdatedAt(id);
         if (!mounted || widget.childId != id) return;
         setState(() {
+          _iosCheckFailed = false;
           _ios = _isCurrentIosDevice(iosData, installedAppsUpdatedAt)
               ? iosData
               : null;
@@ -67,6 +70,9 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
         });
         if (_ios != null) return;
       } on DioException catch (_) {
+        if (mounted && widget.childId == id && _ios != null) {
+          setState(() => _iosCheckFailed = true);
+        }
         /* Android and pre-migration API fallback. */
       }
       final response = await getIt<Dio>().get<Map<String, dynamic>>(
@@ -81,6 +87,7 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
       }
     } finally {
       _loading = false;
+      if (mounted && widget.childId != id) unawaited(_load());
     }
   }
 
@@ -110,11 +117,8 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
     if (_ios != null) {
       final s = S.of(context);
       final reported = DateTime.tryParse(_ios!['updated_at']?.toString() ?? '');
-      final recent =
-          reported != null && DateTime.now().difference(reported).inMinutes < 5;
       final authorized = _ios!['authorization'] == 'approved';
       final active = authorized && _ios!['monitoring_active'] == true;
-      if (active && recent) return const SizedBox.shrink();
       // Without Screen Time nothing is limited on the iPhone at all, so say
       // that and what fixes it, not a status label (SAF-191).
       final lastSeen = _iosLastSeen(context, reported);
@@ -126,6 +130,7 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
       final subtitle = [
         ?statusLine,
         if (lastSeen.isNotEmpty) lastSeen,
+        if (_iosCheckFailed) s.enforcementUnknown,
       ].join('\n');
       return _Banner(
         warning: !active,
@@ -171,7 +176,10 @@ class _Banner extends StatelessWidget {
         child: ListTile(
           // Only the icon carries the state colour; the sentence stays ink.
           leading: warning
-              ? const Icon(Icons.warning_amber_rounded, color: AppColors.warning)
+              ? const Icon(
+                  Icons.warning_amber_rounded,
+                  color: AppColors.warning,
+                )
               : const Icon(Icons.info_outline),
           title: Text(title),
           subtitle: subtitle == null ? null : Text(subtitle!),

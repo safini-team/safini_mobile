@@ -622,10 +622,10 @@
   "kidComingSoonIosTitle": "Bola rejimi tez orada iPhone’da ham boʻladi",
   "kidComingSoonIosBody": "Bola rejimi iPhone’da hozircha mavjud emas. Safini’ni bolaning Android telefoniga oʻrnating. Ota-ona rejimi iPhone’da ishlaydi.",
   "iosScreenTimeSetup": "Ekran vaqtini sozlash",
-  "iosScreenTimeFamily": "Ota-onangizdan shu iPhone yoki iPad’da yordam so‘rang. Ota-onangizning Apple oilaviy guruhidagi bola Apple Account’i bilan kiring. Ekran vaqtiga ruxsatni ota-ona tasdiqlashi kerak.",
+  "iosScreenTimeFamily": "Shu iPhone yoki iPad’da Ekran vaqtiga ruxsat bering va Apple so‘rovini tasdiqlang. Apple oilaviy guruhi shart emas. Qurilma foydalanuvchisi ruxsatni bekor qilishi yoki Safini’ni o‘chirishi mumkin.",
   "iosScreenTimePrivacy": "Foydalanish hisobotlari qurilmada qoladi. Safini qoidalar va himoya holatini sinxronlaydi, ilovalardan foydalanish tarixini emas.",
   "iosScreenTimeAllow": "Ekran vaqtiga ruxsat berish",
-  "iosScreenTimeChoose": "Har bir qoida uchun Apple oynasida mos ilovani tanlang. Toifa emas, faqat bitta ilova tanlang. Tanlovni tiklash uchun ota-ona Sozlamalarda Safini ruxsatini bekor qilishi kerak.",
+  "iosScreenTimeChoose": "Har bir qoida uchun Apple oynasida mos ilovani tanlang. Toifa emas, faqat bitta ilova tanlang. Saqlangan tanlovni o‘zgartirish uchun Sozlamalarda Safini’ning Ekran vaqti ruxsatini bekor qiling va qayta ruxsat bering.",
   "iosScreenTimeLinked": "Shu qurilmaga bog‘langan",
   "iosScreenTimeSelect": "Mos ilovani tanlang",
   "iosScreenTimeNoRules": "Ota-onangiz Cheklovlar bo‘limida ilova qoidalarini qo‘shishi mumkin.",
@@ -642,9 +642,10 @@
   "iosScreenTimeLocalUsageShort": "Foydalanish · bolaning qurilmasida",
   "iosScreenTimeErrorRestricted": "Bu qurilmada Ekran vaqti cheklangan. Uni ota-ona yoki qurilma boshqaruvi profili o‘chirgan.",
   "iosScreenTimeErrorUnavailable": "Bu qurilmada Ekran vaqti mavjud emas. Sozlamalarda Ekran vaqtini yoqing va qayta urinib ko‘ring.",
-  "iosScreenTimeErrorInvalidAccount": "Bu Apple Account Ekran vaqtiga ruxsat bera olmaydi. Bolaning o‘z Apple Account’i bilan kiring yoki ota-onadan uni Apple oilaviy guruhiga qo‘shishni so‘rang.",
+  "iosScreenTimeErrorInvalidAccount": "Bu Apple Account Ekran vaqtiga ruxsat bera olmaydi. Shu qurilmadagi Apple Account va Ekran vaqti sozlamalarini tekshirib, qayta urinib ko‘ring.",
   "iosScreenTimeErrorCanceled": "Ekran vaqtiga ruxsat so‘rovi bekor qilindi.",
   "iosScreenTimeErrorNetwork": "Ruxsatni tasdiqlash uchun Apple bilan bog‘lanib bo‘lmadi. Aloqani tekshirib, qayta urinib ko‘ring.",
+  "iosScreenTimeErrorSelection": "Hali qoidaga bog‘lanmagan bitta ilovani tanlang. Toifalar va saytlarni tanlamang.",
   "iosScreenTimeErrorGeneric": "Ekran vaqtiga ruxsat olinmadi. Qayta urinib ko‘ring.",
   "showAllAppsCount": "Barcha {count} ta ilovani koʻrsatish",
   "showFewerApps": "Yigʻish",
@@ -829,7 +830,16 @@
   "appLockDisabled": "Qulf oʻchirildi",
   "appLockChanged": "PIN yangilandi",
   "tourStep": "{step} / {total}",
-  "@tourStep": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}},
+  "@tourStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "tourSkip": "Oʻtkazib yuborish",
   "tourNext": "Keyingi",
   "tourDone": "Tushunarli",
@@ -1318,5 +1328,18 @@
   "pwClose": "Yopish",
   "finiNeedsProTitle": "Fini rejani Safini Pro bilan yuritadi",
   "finiNeedsProBody": "Limitlar va vazifalar allaqachon ishlaydi. Bepul sinovni boshlang, Fini har dushanba rejani kamaytirib boradi.",
-  "finiTryPro": "Safini Pro’ni bepul sinash"
+  "finiTryPro": "Safini Pro’ni bepul sinash",
+  "iosAppCatalogBody": "Safini katalogidan ilovani tanlang. Keyin {name} uni iPhone qurilmasidagi Ekran vaqti sozlamalarida oʻrnatilgan ilova bilan bogʻlaydi.",
+  "iosAppCatalogSearchHint": "Ilovalar katalogidan qidirish",
+  "iosAppCatalogNoMatch": "Qidiruvingizga mos ilova topilmadi.",
+  "appRuleChildChanged": "Tanlangan bola oʻzgardi. Qoidani yopib, qayta oching.",
+  "iosInventoryTitle": "Oʻrnatilgan ilovalar",
+  "iosInventoryPrivacy": "Ruxsatingiz bilan Safini ilova nomlari va identifikatorlarini ota-onangizga yuboradi. Foydalanish hisobotlari shu iPhone’da qoladi.",
+  "iosInventoryAllow": "Ilovalar roʻyxatini ulashish",
+  "iosInventoryPermission": "Roʻyxatni ota-onangiz bilan ulashish uchun ilova maʼlumotlariga ruxsat bering.",
+  "iosInventoryUnavailable": "Roʻyxatni ulashish uchun iOS 26.4 yoki yangiroq versiya kerak. Bu imkoniyat Yevropa Ittifoqida, shu hududdagi Apple hisobida ishlaydi.",
+  "iosInventoryCached": "Bu oxirgi muvaffaqiyatli sinxronlangan roʻyxat. Ruxsatni yangilash uchun bolaning iPhone qurilmasida Safini’ni oching.",
+  "iosInventoryNotInstalled": "Bu iPhone’da oʻrnatilmagan",
+  "iosInventorySetup": "Barcha ilovalarni koʻrish uchun bolaning iPhone qurilmasida roʻyxat ulashishni sozlang. Quyidagi katalog qaysi ilovalar oʻrnatilganini koʻrsatmaydi.",
+  "iosInventoryEmpty": "Bu iPhone oʻrnatilgan ilovalar yoʻqligini bildirdi."
 }

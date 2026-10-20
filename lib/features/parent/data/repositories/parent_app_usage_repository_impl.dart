@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
 import 'package:safini/core/config/supabase_config.dart';
+import 'package:safini/core/app_icons/ios_app_metadata_cache.dart';
+import 'package:safini/features/models/domain/models/installed_app.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 import 'package:safini/core/network/authenticated_http_client.dart';
 import 'package:safini/core/utils/constants/app_constants.dart';
 import 'package:safini/core/utils/child_avatar_look.dart';
@@ -16,8 +19,10 @@ import 'package:safini/features/subscription/free_limit.dart';
 
 class ParentAppUsageRepositoryImpl implements IParentAppUsageRepository {
   final AuthenticatedHttpClient _client;
+  final IosAppMetadataCache _iosMetadata;
 
-  ParentAppUsageRepositoryImpl(this._client);
+  ParentAppUsageRepositoryImpl(this._client, {IosAppMetadataCache? iosMetadata})
+    : _iosMetadata = iosMetadata ?? IosAppMetadataCache.shared;
 
   @override
   Future<Either<Failure, List<CatalogAppModel>>> fetchCatalog() async {
@@ -124,7 +129,7 @@ class ParentAppUsageRepositoryImpl implements IParentAppUsageRepository {
           : ScreenTimeModel.none;
       final apps = decoded['apps'];
       if (apps is List) {
-        final list = apps
+        var list = apps
             .whereType<Map>()
             .map(
               (e) => ChildAppUsageModel.fromJson(
@@ -132,6 +137,38 @@ class ParentAppUsageRepositoryImpl implements IParentAppUsageRepository {
               ),
             )
             .toList();
+        // The API marks iPhone usage private, including curated app rules that
+        // predate the ios: namespace. Android snapshots keep their load path.
+        final privateIosUsage =
+            rawScreenTime is Map && rawScreenTime['usage_available'] == false;
+        if (privateIosUsage ||
+            list.any((app) => app.appSlug.startsWith('ios:'))) {
+          final metadata = _iosMetadata;
+          final decorated = await metadata.enrich(
+            IosAppInventory(
+              apps: [
+                for (final app in list)
+                  if (metadata.bundleForRule(app.appSlug)
+                      case final String bundle)
+                    InstalledApp(
+                      packageName: bundle,
+                      appName: bundle,
+                      appSlug: app.appSlug,
+                    ),
+              ],
+            ),
+          );
+          final bySlug = {for (final app in decorated.apps) app.appSlug: app};
+          list = list.map((app) {
+            final known = bySlug[app.appSlug];
+            return app.copyWith(
+              displayName: known != null && known.appName != known.packageName
+                  ? known.appName
+                  : null,
+              iconUrl: app.iconUrl ?? known?.iconUrl,
+            );
+          }).toList();
+        }
         return Right(ChildAppUsageSnapshot(apps: list, screenTime: screenTime));
       }
       // Response shape is valid but has no apps — treat as empty.

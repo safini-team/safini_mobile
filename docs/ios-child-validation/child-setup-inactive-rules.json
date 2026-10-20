@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "child_id": "a13cc2db-e4f1-4154-90c1-bce92a61034b",
+  "native_status": {
+    "authorization": "approved",
+    "policy_loaded": true,
+    "all_mapped": true,
+    "selected_applications": 0,
+    "selected_categories": 0,
+    "shield_active": false,
+    "monitoring_active": false,
+    "global_blocked": false
+  },
+  "setup_ready": true,
+  "sync_failed": false,
+  "family_timezone": "UTC+06:00",
+  "global_limit_minutes": null,
+  "rules": [
+    {
+      "app_slug": "youtube",
+      "is_blocked": false,
+      "is_limited": false,
+      "daily_limit_minutes": 60,
+      "bonus_minutes": 0
+    }
+  ],
+  "rule_writes": false,
+  "enforcement_proven": false
+}

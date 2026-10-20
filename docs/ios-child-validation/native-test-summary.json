@@ -1,0 +1,49 @@
+{
+  "devicesAndConfigurations": [
+    {
+      "device": {
+        "architecture": "arm64",
+        "deviceId": "4B3B552D-7290-43BC-A544-A550855D0F97",
+        "deviceName": "Safini Campaign Parent Only QA",
+        "modelName": "iPhone 14 Pro Max",
+        "osBuildNumber": "23F77",
+        "osVersion": "26.5",
+        "platform": "iOS Simulator"
+      },
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "passedTests": 4,
+      "skippedTests": 0,
+      "testPlanConfiguration": {
+        "configurationId": "1",
+        "configurationName": "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription": "Runner \u00b7 Built with macOS 26.6.2",
+  "expectedFailures": 0,
+  "failedTests": 0,
+  "finishTime": 1792436132.921,
+  "passedTests": 4,
+  "result": "Passed",
+  "runtimeWarnings": [],
+  "skippedTests": 0,
+  "startTime": 1792436094.889,
+  "statistics": [],
+  "testFailures": [],
+  "title": "Test - Runner",
+  "topInsights": [],
+  "totalTestCount": 4,
+  "source_commit": "df3043fef2eac260b80911f5c6b9983ce5a6b9f6",
+  "enforcement_proven": false,
+  "local_log_sha256": {
+    "launch-native-tests.log": "0d3dd035f7b6825400b79fe8be56c42086935cb67f27ff2d16a1889a72b5e635",
+    "launch-full-flutter.log": "af8cb3b7a1a1941f3a7fbe7560207b47b7d620afbb5a971e92e93e3748a0e826",
+    "launch-analysis.log": "72d386a2a669f0c0d70b1650d4951a9abc05fff4f9470dcd9053ae1f82c0be3b",
+    "launch-release-build.log": "0a46bf89fec8ac0f344fb2688d26b39d3de668ed7d652779eb3032083e44c54f",
+    "launch-release-packaging.log": "bb1042feb3f0db9cb32558dc5193e65ed57357d17f7b81bd3cbea8405beb60f7",
+    "launch-simulator-packaging.log": "40b9d280d8f1ecff930f204d67fa72187b8d7f65e4f57ae55d105f5929217063",
+    "final-child-setup-drive.log": "045660d5906e40054822bd026e059d6ed0730cc840b706526e0afa4511312fa9",
+    "restored-rule-child-setup-drive.log": "49d43a7cb34732ceefbca847ede92ff241c685f5656b5717f7723ab6b6075c39"
+  }
+}

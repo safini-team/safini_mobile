@@ -1,0 +1,66 @@
+{
+  "code_revision": "b95b644a6d7f380b9062066fe032d1c1a5916f9a",
+  "signature_check": "codesign --verify --deep --strict passed",
+  "configuration": "Debug with IOS_CHILD_MODE_PREVIEW=true",
+  "bundles": [
+    {
+      "bundle": "com.safini.app",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "effective_app_group": true,
+      "version": "1.1.2",
+      "build": "38"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeMonitor",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "effective_app_group": true,
+      "version": "1.1.2",
+      "build": "38"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeReport",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "effective_app_group": false,
+      "version": "1.1.2",
+      "build": "38"
+    },
+    {
+      "bundle": "com.safini.app.ShieldConfiguration",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "effective_app_group": false,
+      "version": "1.1.2",
+      "build": "38"
+    },
+    {
+      "bundle": "com.safini.app.ShieldAction",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "effective_app_group": false,
+      "version": "1.1.2",
+      "build": "38"
+    }
+  ],
+  "cached_profile_differences": [
+    {
+      "bundle": "com.safini.app.ScreenTimeReport",
+      "cached_profile_extra_app_group_permission": true,
+      "effective_app_group_access": false,
+      "required_action": "Refresh the report provisioning profile without App Group permission before strict distribution validation."
+    }
+  ],
+  "common_registered_device_count": 4,
+  "installed_on_physical_device": false,
+  "distribution_build": false,
+  "distribution_ready": false,
+  "release_gate_removed": false,
+  "physical_enforcement_proven": false
+}

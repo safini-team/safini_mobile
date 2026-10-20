@@ -30,6 +30,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   ) : super(const ProfileState.initial());
 
   Future<void> loadProfile({claimed_child.ChildModel? fallbackChild}) async {
+    if (isClosed) return;
     debugPrint(
       '[ProfileCubit] loadProfile start | fallbackChild.id=${fallbackChild?.id} '
       '| fallbackChild.nickname=${fallbackChild?.nickname}',
@@ -40,6 +41,7 @@ class ProfileCubit extends Cubit<ProfileState> {
 
     // First get the profile to find the childId
     final profileResult = await _profileRepository.fetchMe();
+    if (isClosed) return;
 
     await profileResult.fold(
       (failure) async {
@@ -79,7 +81,7 @@ class ProfileCubit extends Cubit<ProfileState> {
           // row. Only fall back to the parent-only `/dashboard` chain if it
           // fails (e.g. a parent viewing this screen).
           final loaded = await _loadFromHome(resolvedChildId);
-          if (!loaded) {
+          if (!loaded && !isClosed) {
             await _loadByChildId(resolvedChildId);
           }
         } else {
@@ -96,12 +98,14 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> _loadByChildId(String childId) async {
     debugPrint('[ProfileCubit] loading dashboard for childId=$childId');
     final childResult = await _childController.fetchChildDashboard(childId);
+    if (isClosed) return;
     await childResult.fold(
       (failure) async {
         debugPrint('[ProfileCubit] dashboard failed: $failure');
         // Fallback when /dashboard is unavailable (404 on some environments).
         debugPrint('[ProfileCubit] loading child by id fallback: $childId');
         final byIdResult = await _childController.fetchChild(childId);
+        if (isClosed) return;
         byIdResult.fold(
           (byIdFailure) {
             debugPrint('[ProfileCubit] child by id failed: $byIdFailure');
@@ -129,8 +133,10 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   Future<void> _loadFirstChildFallback() async {
+    if (isClosed) return;
     debugPrint('[ProfileCubit] loading first child fallback from family');
     final childrenResult = await _childController.fetchChildren();
+    if (isClosed) return;
     childrenResult.fold(
       (failure) {
         debugPrint('[ProfileCubit] fetchChildren failed: $failure');

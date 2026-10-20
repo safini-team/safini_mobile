@@ -90,9 +90,10 @@ class AppRouter {
         path: '/child-home',
         // Every way into child mode passes through here - sign-in, a restored
         // session, the invite claim, a deep link - so iOS is gated once.
-        builder: (context, data) => isChildModeAvailable
-            ? const ChildMainScreen()
-            : const ChildComingSoonPage(),
+        builder: (context, data) => ChildModeAvailability(
+          builder: (context, available) =>
+              available ? const ChildMainScreen() : const ChildComingSoonPage(),
+        ),
       ),
       NamedRouteDef(
         name: 'parentHome',

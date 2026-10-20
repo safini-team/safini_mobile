@@ -5187,10 +5187,10 @@ class S {
     );
   }
 
-  /// `Ask your parent to help on this iPhone or iPad. Sign in with the child’s Apple Account in the parent’s Apple Family Sharing group. Your parent must approve Screen Time access.`
+  /// `Allow Screen Time on this iPhone or iPad and confirm Apple’s authorization prompt. Apple Family Sharing is not required. The device user can revoke access or remove Safini.`
   String get iosScreenTimeFamily {
     return Intl.message(
-      'Ask your parent to help on this iPhone or iPad. Sign in with the child’s Apple Account in the parent’s Apple Family Sharing group. Your parent must approve Screen Time access.',
+      'Allow Screen Time on this iPhone or iPad and confirm Apple’s authorization prompt. Apple Family Sharing is not required. The device user can revoke access or remove Safini.',
       name: 'iosScreenTimeFamily',
       desc: '',
       args: [],
@@ -5217,10 +5217,10 @@ class S {
     );
   }
 
-  /// `For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. Saved links can only be reset after your parent revokes Safini access in Settings.`
+  /// `For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. To change a saved link, revoke Safini’s Screen Time access in Settings, then authorize again.`
   String get iosScreenTimeChoose {
     return Intl.message(
-      'For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. Saved links can only be reset after your parent revokes Safini access in Settings.',
+      'For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. To change a saved link, revoke Safini’s Screen Time access in Settings, then authorize again.',
       name: 'iosScreenTimeChoose',
       desc: '',
       args: [],
@@ -5382,10 +5382,10 @@ class S {
     );
   }
 
-  /// `This Apple Account cannot grant Screen Time access. Sign in with the child’s own Apple Account, or ask a parent to add it to Apple Family Sharing.`
+  /// `This Apple Account cannot grant Screen Time access. Check the Apple Account and Screen Time settings on this device, then try again.`
   String get iosScreenTimeErrorInvalidAccount {
     return Intl.message(
-      'This Apple Account cannot grant Screen Time access. Sign in with the child’s own Apple Account, or ask a parent to add it to Apple Family Sharing.',
+      'This Apple Account cannot grant Screen Time access. Check the Apple Account and Screen Time settings on this device, then try again.',
       name: 'iosScreenTimeErrorInvalidAccount',
       desc: '',
       args: [],
@@ -5407,6 +5407,16 @@ class S {
     return Intl.message(
       'Could not reach Apple to confirm Screen Time access. Check your connection and try again.',
       name: 'iosScreenTimeErrorNetwork',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose exactly one app that is not already linked. Leave categories and websites unselected.`
+  String get iosScreenTimeErrorSelection {
+    return Intl.message(
+      'Choose exactly one app that is not already linked. Leave categories and websites unselected.',
+      name: 'iosScreenTimeErrorSelection',
       desc: '',
       args: [],
     );
@@ -11459,6 +11469,136 @@ class S {
     return Intl.message(
       'Try Safini Pro free',
       name: 'finiTryPro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose an app from Safini’s catalog. {name} links the matching installed app in Screen Time setup on their iPhone.`
+  String iosAppCatalogBody(Object name) {
+    return Intl.message(
+      'Choose an app from Safini’s catalog. $name links the matching installed app in Screen Time setup on their iPhone.',
+      name: 'iosAppCatalogBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Search app catalog`
+  String get iosAppCatalogSearchHint {
+    return Intl.message(
+      'Search app catalog',
+      name: 'iosAppCatalogSearchHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No apps match your search.`
+  String get iosAppCatalogNoMatch {
+    return Intl.message(
+      'No apps match your search.',
+      name: 'iosAppCatalogNoMatch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The selected child changed. Close this rule and open it again.`
+  String get appRuleChildChanged {
+    return Intl.message(
+      'The selected child changed. Close this rule and open it again.',
+      name: 'appRuleChildChanged',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Installed apps`
+  String get iosInventoryTitle {
+    return Intl.message(
+      'Installed apps',
+      name: 'iosInventoryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.`
+  String get iosInventoryPrivacy {
+    return Intl.message(
+      'With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.',
+      name: 'iosInventoryPrivacy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share installed apps`
+  String get iosInventoryAllow {
+    return Intl.message(
+      'Share installed apps',
+      name: 'iosInventoryAllow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow app data access to share the installed-app list with your parent.`
+  String get iosInventoryPermission {
+    return Intl.message(
+      'Allow app data access to share the installed-app list with your parent.',
+      name: 'iosInventoryPermission',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Installed-app sharing requires iOS 26.4 or later. Customer access is available in the EU with an EU-region Apple Account.`
+  String get iosInventoryUnavailable {
+    return Intl.message(
+      'Installed-app sharing requires iOS 26.4 or later. Customer access is available in the EU with an EU-region Apple Account.',
+      name: 'iosInventoryUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This is the last successfully synced app list. Open Safini on the child’s iPhone to refresh access.`
+  String get iosInventoryCached {
+    return Intl.message(
+      'This is the last successfully synced app list. Open Safini on the child’s iPhone to refresh access.',
+      name: 'iosInventoryCached',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not installed on this iPhone`
+  String get iosInventoryNotInstalled {
+    return Intl.message(
+      'Not installed on this iPhone',
+      name: 'iosInventoryNotInstalled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set up installed-app sharing on the child’s iPhone to see its full list. The catalog below does not show which apps are installed.`
+  String get iosInventorySetup {
+    return Intl.message(
+      'Set up installed-app sharing on the child’s iPhone to see its full list. The catalog below does not show which apps are installed.',
+      name: 'iosInventorySetup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This iPhone reported no installed apps.`
+  String get iosInventoryEmpty {
+    return Intl.message(
+      'This iPhone reported no installed apps.',
+      name: 'iosInventoryEmpty',
       desc: '',
       args: [],
     );

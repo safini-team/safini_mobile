@@ -2,6 +2,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 
 /// iOS Screen Time authorization state, mirrored from
 /// `AuthorizationCenter.authorizationStatus`.
@@ -34,7 +35,8 @@ enum ScreenTimeAuthStatus {
 
 /// Which Family Sharing role authorizes Screen Time.
 enum ScreenTimeMember {
-  /// Self-control on this device — no Family Sharing required. Best for dev.
+  /// Device-user approval without Apple Family Sharing. Safini uses this mode;
+  /// the device user can revoke access or remove the app.
   individual,
 
   /// A child device enrolled in Family Sharing (parent approves).
@@ -45,8 +47,8 @@ enum ScreenTimeMember {
 }
 
 /// Result of a Screen Time selection or shield state — opaque token *counts*
-/// only. iOS never exposes the underlying app identities (see
-/// `observation/screenzen_research.md`), so there are no names to surface.
+/// only. The separate inventory path requires Apple's additional data-access
+/// permission; ordinary picker tokens do not reveal app identities.
 class ScreenTimeSelection {
   final int applications;
   final int categories;
@@ -83,8 +85,9 @@ class ScreenTimeException implements Exception {
 ///
 /// This is the **iOS** counterpart to [AppBlockService] (which is Android-only).
 /// The two are intentionally separate: the platforms share no primitives — iOS
-/// blocks via Apple's system shield over opaque tokens, with no app list, no
-/// overlay we draw, and no per-app usage we can read.
+/// blocks via Apple's system shield over opaque tokens. The separate inventory
+/// method reads authorized app identities on supported iPhones; usage reports
+/// remain native.
 ///
 /// Until the family-controls entitlement is approved by Apple, every mutating
 /// call throws a [ScreenTimeException]; the app is expected to surface that
@@ -133,6 +136,28 @@ class ScreenTimeService {
       _releaseCall('configurePolicy', policy);
   Future<Map<String, dynamic>> selectRule(String slug) =>
       _releaseCall('selectRule', {'slug': slug});
+
+  Future<IosAppInventory> installedAppInventory(String childId) async {
+    if (!isSupported) return const IosAppInventory(availability: 'unsupported');
+    try {
+      return IosAppInventory.fromJson(
+        await _releaseCall('installedAppInventory', {'child_id': childId}),
+      );
+    } on ScreenTimeException catch (error) {
+      if (error.code == 'missing_plugin') {
+        return const IosAppInventory(availability: 'unsupported');
+      }
+      rethrow;
+    }
+  }
+
+  Future<Map<String, dynamic>> bindAppInventory(
+    String childId,
+    IosAppInventory inventory,
+  ) => _releaseCall('bindAppInventory', {
+    'child_id': childId,
+    'apps': inventory.bindings,
+  });
   Future<void> showReport(Map<String, String> labels) async {
     try {
       await _channel.invokeMethod<void>('showReport', labels);

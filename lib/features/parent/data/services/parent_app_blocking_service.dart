@@ -3,9 +3,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:safini/core/network/dio_error_mapper.dart';
+import 'package:safini/core/app_icons/ios_app_metadata_cache.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 import 'package:safini/features/parent/domain/models/child_app_usage_model.dart';
 
 /// Backend-facing service the **parent** uses to read and configure the
@@ -21,12 +23,17 @@ import 'package:safini/features/parent/domain/models/child_app_usage_model.dart'
 ///  - `GET /v1/children/{child_id}/app-usage`           → current rules + usage
 ///  - `PUT /v1/children/{child_id}/app-rules/{app_slug}` → upsert a rule
 ///
-/// Blocking semantics: the backend has no `is_blocked` field, so a **manual
-/// block** is expressed as `is_enabled = false` on the rule.
+/// Manual blocking uses `is_blocked`, independently of the daily-cap and
+/// redemption settings. Saving a block must preserve those other fields.
 class ParentAppBlockingService {
   final Dio _dio;
+  final IosAppMetadataCache _iosMetadata;
 
-  ParentAppBlockingService(this._dio);
+  ParentAppBlockingService(this._dio)
+    : _iosMetadata = IosAppMetadataCache.shared;
+
+  @visibleForTesting
+  ParentAppBlockingService.withIosMetadata(this._dio, this._iosMetadata);
 
   /// Loads every controlled-app rule + today's usage for [childId].
   Future<Either<Failure, List<ChildAppUsageModel>>> fetchAppRules(
@@ -74,12 +81,12 @@ class ParentAppBlockingService {
     }
   }
 
-  /// Manual block / unblock. Modelled as `is_enabled = !blocked`.
+  /// Changes only manual blocking; retain the cap and redemption settings.
   Future<Either<Failure, Unit>> setBlocked(
     String childId,
     ChildAppUsageModel rule,
     bool blocked,
-  ) => upsertRule(childId, rule.copyWith(isLimited: !blocked));
+  ) => upsertRule(childId, rule.copyWith(isBlocked: blocked));
 
   /// Sets the base daily limit (minutes) for an app.
   Future<Either<Failure, Unit>> setDailyLimit(
@@ -89,14 +96,23 @@ class ParentAppBlockingService {
   ) => upsertRule(childId, rule.copyWith(dailyLimitMinutes: dailyLimitMinutes));
 
   /// Whether the child's phone is an iPhone, from its Screen Time report.
-  /// An iPhone never uploads an installed-app list (Apple forbids it), so an
-  /// empty list means something different there. Any failure reads as "no".
-  Future<bool> isIosDevice(String childId) async {
+  /// iPhone inventory has its own authorized-data endpoint. An older Android
+  /// snapshot must not be presented as the iPhone's list.
+  Future<bool> isIosDevice(
+    String childId, {
+    DateTime? installedAppsUpdatedAt,
+  }) async {
     try {
       final response = await _dio.get<Map<String, dynamic>>(
         ApiConst.childScreenTimeStatus(childId),
       );
-      return response.data?['platform'] == 'ios';
+      if (response.data?['platform'] != 'ios') return false;
+      if (installedAppsUpdatedAt == null) return true;
+      final iosUpdatedAt = DateTime.tryParse(
+        response.data?['updated_at']?.toString() ?? '',
+      );
+      return iosUpdatedAt != null &&
+          !installedAppsUpdatedAt.isAfter(iosUpdatedAt);
     } catch (_) {
       return false;
     }
@@ -122,6 +138,24 @@ class ParentAppBlockingService {
     } catch (e) {
       debugPrint('[ParentAppBlockingService] fetchInstalledApps error: $e');
       return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  Future<Either<Failure, IosAppInventory>> fetchIosInstalledApps(
+    String childId,
+  ) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/v1/children/$childId/ios-installed-apps',
+      );
+      final inventory = IosAppInventory.fromJson(response.data ?? {});
+      return Right(await _iosMetadata.enrich(inventory));
+    } on DioException catch (error) {
+      return Left(mapDioError(error, 'Unable to load iPhone installed apps.'));
+    } catch (_) {
+      return const Left(
+        ServerFailure('Unable to read the iPhone app inventory.'),
+      );
     }
   }
 }

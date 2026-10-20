@@ -41,6 +41,7 @@ Future<void> showAppLimitSheet(
   bool isNew = false,
   List<DayUsage>? week,
   bool startEditing = true,
+  String? expectedChildId,
 }) {
   return showDsSheet<void>(
     context: context,
@@ -51,6 +52,7 @@ Future<void> showAppLimitSheet(
       isNew: isNew,
       week: week,
       startEditing: startEditing,
+      expectedChildId: expectedChildId,
     ),
   );
 }
@@ -63,6 +65,7 @@ class _AppLimitSheet extends StatefulWidget {
     required this.isNew,
     required this.week,
     required this.startEditing,
+    required this.expectedChildId,
   });
 
   final ParentAppsCubit cubit;
@@ -71,6 +74,7 @@ class _AppLimitSheet extends StatefulWidget {
   final bool isNew;
   final List<DayUsage>? week;
   final bool startEditing;
+  final String? expectedChildId;
 
   @override
   State<_AppLimitSheet> createState() => _AppLimitSheetState();
@@ -126,6 +130,11 @@ class _AppLimitSheetState extends State<_AppLimitSheet> {
     required int cost,
     required int reward,
   }) async {
+    if (widget.expectedChildId != null &&
+        widget.cubit.childId != widget.expectedChildId) {
+      AppSnackBar.error(context, S.of(context).appRuleChildChanged);
+      return;
+    }
     final navigator = Navigator.of(context);
     final messengerContext = context;
 

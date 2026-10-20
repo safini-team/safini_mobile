@@ -1,0 +1,111 @@
+{
+  "observed_at": "2026-10-20T19:54:41.157840+00:00",
+  "production_commit": "6d89d157d233cdcbb7febb3df4dbf268f252c1a5",
+  "backend_pr": "https://github.com/safini-team/safini-api/pull/131",
+  "deploy": "https://github.com/safini-team/safini-api/actions/runs/39486542415",
+  "deploy_result": "success",
+  "production_data_or_configuration_writes": false,
+  "public_checks": {
+    "/ping": {
+      "status": 200,
+      "body": {
+        "message": "pong"
+      }
+    },
+    "/v1/health/live": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    "/v1/health/ready": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "checks": {
+          "postgres": {
+            "status": "ok"
+          },
+          "redis": {
+            "status": "disabled"
+          }
+        }
+      }
+    },
+    "/v1/system/version-policy": {
+      "status": 200,
+      "body": {
+        "android": {
+          "min_supported": "1.0.9",
+          "latest_recommended": "1.0.9",
+          "store_url": "https://play.google.com/store/apps/details?id=com.safini.app"
+        },
+        "ios": {
+          "min_supported": "1.1.0",
+          "latest_recommended": "1.1.1",
+          "store_url": "https://apps.apple.com/app/safini/id6761075183"
+        },
+        "message": {
+          "hard_title": "Update required",
+          "hard_body": "This version is no longer supported. Please update to continue.",
+          "soft_title": "Update available",
+          "soft_body": "A newer version improves stability and features."
+        }
+      }
+    },
+    "/v1/system/feature-flags": {
+      "status": 200,
+      "body": {
+        "flags": {
+          "ios_child_mode_enabled": true
+        }
+      }
+    }
+  },
+  "qa_parent_read_checks": {
+    "ios-usage-sharing": {
+      "enabled": false,
+      "consent_id": null,
+      "cache_control": "no-store"
+    },
+    "device-usage": {
+      "usage_date": "2026-10-21",
+      "usage_available": false,
+      "usage_source": "ios_authorized_export",
+      "unavailable_reason": "sharing_disabled",
+      "family_timezone": "UTC+06:00",
+      "total_minutes": 0,
+      "updated_at": null,
+      "received_at": null,
+      "app_count": 0
+    },
+    "app-usage": {
+      "screen_time": {
+        "usage_available": false,
+        "next_reset_at": "2026-10-21T18:00:00Z",
+        "budget_scope": "safini_managed_apps",
+        "configuration_available": true,
+        "enforcement_available": null,
+        "global_limit_minutes": null,
+        "global_used_minutes": 0,
+        "global_remaining_minutes": null
+      },
+      "saved_rule_count": 3
+    },
+    "screen-time-status": {
+      "authorization": "approved",
+      "shield_active": false,
+      "monitoring_active": true,
+      "updated_at": "2026-10-20T19:22:51.795617+00:00"
+    }
+  },
+  "assertions": {
+    "public_health_ok": true,
+    "existing_version_policy_unchanged": true,
+    "global_flag_unchanged_true": true,
+    "sharing_remains_off": true,
+    "missing_activity_remains_unknown": true,
+    "canonical_enforcement_usage_capability_unchanged": true,
+    "personal_usage_read_or_uploaded": false
+  }
+}

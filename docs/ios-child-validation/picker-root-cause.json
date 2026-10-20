@@ -1,0 +1,78 @@
+{
+  "observed_at": "2026-10-20T03:49:50Z",
+  "child_simulator": "4E941E3B-D8DA-40EB-A30C-E032EDD62FFD",
+  "runtime": {
+    "version": "26.5",
+    "build": "23F77"
+  },
+  "authorization": "approved",
+  "app_and_website_activity_enabled": true,
+  "share_across_devices_enabled": false,
+  "diagnostics": [
+    {
+      "component": "UsageTrackingAgent",
+      "at_local": "2026-10-20 09:38:31 +0600",
+      "error": "CloudKit CKContainer.m:748 requires com.apple.developer.icloud-services containing CloudKit or CloudKit-Anonymous.",
+      "crash": "EXC_BREAKPOINT / SIGTRAP; triggered frames begin in CloudKit."
+    },
+    {
+      "component": "UsageTrackingAgent",
+      "inspection": "Effective __TEXT,__entitlements in the installed Apple simulator binary",
+      "icloud_services_entitlement_present": false,
+      "runtime_versions_inspected": [
+        "26.5",
+        "27.0"
+      ]
+    },
+    {
+      "component": "ScreenTimeAgent",
+      "error": "Repeated com.apple.coreduetd.knowledge connection lookup failures (NSCocoaErrorDomain 4099) and Failed to sync usage data."
+    },
+    {
+      "component": "ActivityPickerExtension",
+      "at_local": "2026-10-20 09:48:45 +0600",
+      "error": "Failed to open usage store: Store.plist does not exist."
+    },
+    {
+      "component": "Safini",
+      "trace": "Main thread -> configurePolicy -> DeviceActivity synchronous XPC reply wait while stopping a monitor on an unlinked child."
+    }
+  ],
+  "supported_experiment": {
+    "direct_inline_family_activity_picker": true,
+    "existing_individual_authorization_refreshed": true,
+    "entertainment_expanded_without_app_rows": true,
+    "searches_with_no_results": [
+      "Safari",
+      "Safini"
+    ],
+    "direct_picker_change_retained": false,
+    "fake_tokens_or_inventory_created": false
+  },
+  "implemented_fix": "Skip synchronous DeviceActivity stop/clear before any app selection exists, including policy configuration, initial authorization cleanup and empty monitor installation; retain cleanup for saved selections.",
+  "limits": [
+    "The missing Store.plist and failing Apple agents explain the observed simulator environment; no claim that every Screen Time API is unsupported in every simulator.",
+    "An entitlement added to Safini cannot repair the missing entitlement in a separate Apple system process.",
+    "A signed physical child iPhone remains necessary for actual app selection, shield, allowance, termination, reboot and midnight validation."
+  ],
+  "runtime_mutated": false,
+  "release_gate_removed": false,
+  "enforcement_proven": false,
+  "current_follow_up": {
+    "qa_target_app": "com.safini.qa.Playground",
+    "built_from_local_source": true,
+    "permissions_requested": false,
+    "networking": false,
+    "foreground_seconds_approx": 122,
+    "play_taps": 3,
+    "inventory_result": "No Playground search results; Games expanded without individual app rows after renewed authorization.",
+    "normal_demo_login_restored": true,
+    "screen_time_reauthorization": "Restored; final authenticated native status approved.",
+    "test_runner_correction": "Pass --keep-app-running; default flutter drive cleanup uninstalls the application.",
+    "apple_account_preserved": true,
+    "final_live_policy_reapply_ms": 3,
+    "normal_preview_restored_without_uninstall": true,
+    "child_only_reboot_session_and_picker_access_preserved": true,
+    "parent_status": "Setup needs attention, 11:55 AM (UTC+06); 45-minute YouTube cap; no global cap; wallet 100."
+  }
+}

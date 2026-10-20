@@ -13,6 +13,8 @@ final class ScreenTimeManager {
   private let store = ManagedSettingsStore()
   private let selectionKey = "safini.screenTime.selection"
   private var selection = FamilyActivitySelection()
+  private var inventoryChildId: String?
+  private var inventoryTokens: [String: ApplicationToken] = [:]
 
   private init() {
     restoreSelection()
@@ -40,7 +42,7 @@ final class ScreenTimeManager {
   /// Requests Screen Time authorization.
   ///
   /// - `member`: `"individual"` (self-control, no Family Sharing needed — best for
-  ///   dev testing) or `"child"` (parent-managed device enrolled in Family Sharing).
+  ///   standalone Safini setup) or `"child"` (an Apple Family Sharing child).
   ///
   /// Must run on the main actor: the Screen Time helper rejects off-main calls
   /// with "Couldn't communicate with a helper application".
@@ -66,6 +68,78 @@ final class ScreenTimeManager {
   }
 
   // MARK: - App selection
+
+  /// Apple's additional data-access grant is required. Never serialize tokens
+  /// into the bridge response or turn a failed enumeration into an empty list.
+  func installedAppInventory(childId: String, completion: @escaping (Result<[String: Any], Error>) -> Void) {
+    Task { @MainActor in
+      let shared = ScreenTimeStore()
+      guard shared.policy?.child_id == childId else {
+        completion(.failure(ScreenTimeError.invalidSelection)); return
+      }
+      shared.inventoryAvailable = false
+      inventoryTokens = [:]
+      inventoryChildId = nil
+      guard #available(iOS 26.4, *) else {
+        completion(.success(["availability": "unsupported"])); return
+      }
+      guard AuthorizationCenter.shared.authorizationStatus == .approvedWithDataAccess else {
+        completion(.success(["availability": "permission_required"])); return
+      }
+      do {
+        let applications = try await FamilyActivityData.shared.installedApplications
+        guard shared.policy?.child_id == childId,
+              AuthorizationCenter.shared.authorizationStatus == .approvedWithDataAccess,
+              applications.count <= 1000 else {
+          completion(.success(["availability": "unavailable"])); return
+        }
+        var tokens: [String: ApplicationToken] = [:]
+        var metadata: [[String: String]] = []
+        for application in applications {
+          guard let identifier = application.bundleIdentifier, !identifier.isEmpty,
+                let token = application.token, tokens[identifier] == nil else {
+            completion(.success(["availability": "unavailable"])); return
+          }
+          tokens[identifier] = token
+          metadata.append(["bundle_identifier": identifier,
+            "app_name": String((application.localizedDisplayName ?? identifier).prefix(255))])
+        }
+        inventoryTokens = tokens
+        inventoryChildId = childId
+        completion(.success(["availability": "available", "apps": metadata]))
+      } catch {
+        completion(.success(["availability": "unavailable"]))
+      }
+    }
+  }
+
+  /// The API returns only metadata and rule slugs. Match those to the tokens
+  /// from this actual enumeration, and persist the private mapping locally.
+  func bindAppInventory(childId: String, apps: [[String: String]]) throws {
+    let shared = ScreenTimeStore()
+    guard #available(iOS 26.4, *),
+          AuthorizationCenter.shared.authorizationStatus == .approvedWithDataAccess,
+          shared.policy?.child_id == childId, inventoryChildId == childId,
+          apps.count <= 1000 else { throw ScreenTimeError.invalidSelection }
+    var mappings: [String: FamilyActivitySelection] = [:]
+    let alwaysAllowed = Set(["com.apple.mobilephone", "com.apple.MobileSMS", "com.apple.Preferences", "com.safini.app"])
+    guard Set(apps.compactMap { $0["bundle_identifier"] }) == Set(inventoryTokens.keys).subtracting(alwaysAllowed) else {
+      throw ScreenTimeError.invalidSelection
+    }
+    for app in apps {
+      guard let identifier = app["bundle_identifier"], let slug = app["app_slug"],
+            !slug.isEmpty, slug.count <= 60, mappings[slug] == nil,
+            let token = inventoryTokens[identifier] else { throw ScreenTimeError.invalidSelection }
+      var selection = FamilyActivitySelection()
+      selection.applicationTokens = [token]
+      mappings[slug] = selection
+    }
+    shared.inventorySelections = mappings
+    shared.inventoryChildId = childId
+    shared.inventoryAvailable = true
+    inventoryTokens = [:]
+    inventoryChildId = nil
+  }
 
   /// Presents Apple's `FamilyActivityPicker` on top of the current view
   /// controller. Completion returns the resulting token counts. The selection is
@@ -154,10 +228,20 @@ final class ScreenTimeManager {
 
 enum ScreenTimeError: Error, LocalizedError {
   case noPresenter
+  case invalidSelection
+
+  var bridgeCode: String {
+    switch self {
+    case .noPresenter: return "selection_failed"
+    case .invalidSelection: return "invalid_selection"
+    }
+  }
 
   var errorDescription: String? {
     switch self {
     case .noPresenter: return "No view controller available to present the picker."
+    case .invalidSelection:
+      return "Choose exactly one app that has not already been linked. Do not select a whole category or website."
     }
   }
 }
@@ -192,22 +276,33 @@ extension ScreenTimeManager {
     let authorized = authorizationStatus() == "approved"
     if let previous = shared.policy, previous.child_id != incoming.child_id {
       guard !authorized else {
-        throw NSError(domain: "Safini", code: 2, userInfo: [NSLocalizedDescriptionKey: "Ask your parent to revoke Safini's Screen Time access in Settings before changing the child account on this device."])
+        throw NSError(domain: "Safini", code: 2, userInfo: [NSLocalizedDescriptionKey: "Revoke Safini's Screen Time access in Settings before changing the Safini child account on this device."])
       }
       shared.resetAfterRevocation()
     }
     let previous = shared.policy
+    let previousSelections = shared.selections
+    var mapped = previousSelections
+    if authorized && shared.inventoryAvailable && shared.inventoryChildId == incoming.child_id {
+      for rule in incoming.apps {
+        if let selection = shared.inventorySelections[rule.app_slug] { mapped[rule.app_slug] = selection }
+      }
+    }
+    let mappingsChanged = mapped.contains { key, value in
+      previousSelections[key]?.applicationTokens != value.applicationTokens
+    }
+    shared.selections = mapped
     shared.policy = incoming
     guard authorized else { return }
     if shared.allApplications.isEmpty {
-      DeviceActivityCenter().stopMonitoring([ScreenTimeStore.activity])
-      ScreenTimeStore.managed.clearAllSettings()
+      // Retained selections still need cleanup when their rules are disabled.
+      shared.clearMonitoringForSavedSelections()
       shared.defaults.set(false, forKey: "shieldActive")
       return
     }
-    if previous != incoming || !DeviceActivityCenter().activities.contains(ScreenTimeStore.activity) {
+    if previous != incoming || mappingsChanged || !DeviceActivityCenter().activities.contains(ScreenTimeStore.activity) {
       do { try shared.installMonitoring() }
-      catch { shared.policy = previous; throw error }
+      catch { shared.policy = previous; shared.selections = previousSelections; throw error }
     } else { shared.refreshShields() }
   }
 
@@ -216,16 +311,29 @@ extension ScreenTimeManager {
     let authorized = authorizationStatus() == "approved"
     let mapped = shared.selections
     let slugs = shared.policy?.apps.compactMap { mapped[$0.app_slug]?.applicationTokens.isEmpty == false ? $0.app_slug : nil } ?? []
+    let required = shared.requiredAppSlugs
+    let allMapped = shared.policy != nil && required.allSatisfy {
+      mapped[$0]?.applicationTokens.isEmpty == false
+    }
     if authorized { shared.refreshShields() }
     return [
       "child_id": shared.policy?.child_id ?? "",
       "policy_loaded": shared.policy != nil,
-      "all_mapped": shared.policy.map { $0.apps.allSatisfy { mapped[$0.app_slug]?.applicationTokens.isEmpty == false } } ?? false,
+      "all_mapped": allMapped,
+      "required_slugs": required.sorted(),
+      "inventory_available": shared.inventoryAvailable,
+      "inventory_slugs": shared.inventoryAvailable ? Array(shared.inventorySelections.keys).sorted() : [],
+      // Local policy metadata lets a previously paired child reopen offline.
+      // No selections or activity report data are included.
+      "rules": shared.policy?.apps.map { rule -> [String: Any] in
+        ["app_slug": rule.app_slug, "display_name": rule.display_name,
+         "is_blocked": rule.is_blocked, "is_limited": rule.is_limited]
+      } ?? [],
       "authorization": authorizationStatus(),
       "selected_applications": shared.allApplications.count,
       "selected_categories": 0,
       "shield_active": authorized && shared.defaults.bool(forKey: "shieldActive"),
-      "monitoring_active": authorized && DeviceActivityCenter().activities.contains(ScreenTimeStore.activity),
+      "monitoring_active": authorized && !required.isEmpty && allMapped && DeviceActivityCenter().activities.contains(ScreenTimeStore.activity),
       "global_blocked": shared.policy?.global_limit_minutes.map { $0 == 0 || shared.reached("@global", minutes: $0) } ?? false,
       "mapped_slugs": slugs,
     ]
@@ -235,7 +343,7 @@ extension ScreenTimeManager {
     let shared = ScreenTimeStore()
     guard authorizationStatus() == "approved", shared.policy?.apps.contains(where: { $0.app_slug == slug }) == true,
           shared.selections[slug] == nil, let presenter = Self.topViewController() else {
-      completion(.failure(NSError(domain: "Safini", code: 3, userInfo: [NSLocalizedDescriptionKey: "Authorize Screen Time and select an unlinked app. To change a saved selection, ask your parent to revoke access in Settings first."])))
+      completion(.failure(NSError(domain: "Safini", code: 3, userInfo: [NSLocalizedDescriptionKey: "Authorize Screen Time and select an unlinked app. To change a saved selection, revoke access in Settings first."])))
       return
     }
     var hosting: UIViewController?
@@ -246,7 +354,7 @@ extension ScreenTimeManager {
       guard selection.applicationTokens.count == 1, selection.categoryTokens.isEmpty,
             selection.webDomainTokens.isEmpty,
             selection.applicationTokens.isDisjoint(with: alreadySelected) else {
-        completion(.failure(NSError(domain: "Safini", code: 4, userInfo: [NSLocalizedDescriptionKey: "Choose exactly one app that has not already been linked. Do not select a whole category or website."])))
+        completion(.failure(ScreenTimeError.invalidSelection))
         return
       }
       let old = shared.selections

@@ -1,0 +1,22 @@
+{
+  "family_present": true,
+  "family_child_count": 1,
+  "family_error": null,
+  "parent_mode": true,
+  "limits_open": true,
+  "platform": "android",
+  "rules_changed": true,
+  "qa_connected": true,
+  "catalog_rule_slug": "youtube",
+  "saved_daily_minutes": 45,
+  "manual_block_unblock": true,
+  "ios_status": {
+    "platform": "ios",
+    "authorization": "notDetermined",
+    "selected_applications": 0,
+    "selected_categories": 0,
+    "shield_active": false,
+    "monitoring_active": false,
+    "updated_at": "2026-10-19T15:34:01.424136+00:00"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "child_simulator": "4E941E3B-D8DA-40EB-A30C-E032EDD62FFD",
+  "category_diagnostic": {
+    "genuine_picker_category": "Games",
+    "request_returned_true": true,
+    "qa_app_opened": true,
+    "play_counter_advanced": true,
+    "shield_cleared": true,
+    "cleanup_picker_failed_while_backgrounded": true,
+    "per_app_enforcement_proven": false,
+    "classification_unknown": true
+  },
+  "all_apps_diagnostic": {
+    "api": "ManagedSettingsStore.shield.applicationCategories = .all()",
+    "initial_test_host_status_race": "notDetermined at launch; ordinary app remained approved",
+    "waited_for_approved_authorization": true,
+    "native_request_and_getter_test": "pass",
+    "automatic_clear_seconds": 30,
+    "qa_app_opened_during_window": true,
+    "play_counter_advanced": true,
+    "shield_cleared": true,
+    "visible_enforcement_proven": false
+  },
+  "no_fake_app_tokens": true,
+  "no_apple_runtime_patch": true,
+  "temporary_swift_test_removed": true,
+  "release_gate_changed": false,
+  "physical_devices_touched": false,
+  "primary_reference": "https://developer.apple.com/documentation/managedsettings/shieldsettings/activitycategorypolicy",
+  "logs": {
+    "category-shield-live.log": {
+      "sha256": "c97fa3f3eb204f564de914278d7a5e00956d63795e381c9b03855449d08a629a"
+    },
+    "all-apps-shield-waited.log": {
+      "sha256": "4c56ff9e50a4b8b93412e04ab640eea00a00c434c6b7e53559b388bff909198d"
+    }
+  },
+  "cleanup_verified": {
+    "passed": true,
+    "cleanup_only": true,
+    "shield_cleared": true,
+    "legacy_selection_empty": true,
+    "release_mapping_changed": false,
+    "rule_writes": false
+  },
+  "diagnostic_sources_removed_from_product": true
+}

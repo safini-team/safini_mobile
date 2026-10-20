@@ -1,0 +1,36 @@
+{
+  "fresh_parent_login": true,
+  "catalog_count": 8,
+  "catalog_slugs": [
+    "brawl-stars",
+    "instagram",
+    "minecraft",
+    "roblox",
+    "telegram",
+    "tiktok",
+    "youtube",
+    "youtube-kids"
+  ],
+  "every_catalog_entry_searchable": true,
+  "parent_ui_block_saved": true,
+  "parent_ui_unblock_saved": true,
+  "qa_rule_restored": true,
+  "final_rule": {
+    "is_blocked": false,
+    "is_limited": true,
+    "can_redeem": true,
+    "daily_limit_minutes": 45,
+    "redeem_coin_cost": 100,
+    "redeem_reward_minutes": 30
+  },
+  "installed_ios_inventory_proven": false,
+  "native_enforcement_proven": false,
+  "family_present": true,
+  "family_child_count": 1,
+  "family_error": null,
+  "parent_mode": true,
+  "limits_open": true,
+  "platform": "ios",
+  "rules_changed": true,
+  "original_rules_restored": true
+}
