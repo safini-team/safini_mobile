@@ -28,7 +28,7 @@
   "policy_reapply_ms": 3,
   "rule_writes": false,
   "enforcement_proven": false,
-  "verified_at_utc": "2026-10-20T05:55:00Z",
   "code_revision": "b95b644a6d7f380b9062066fe032d1c1a5916f9a",
-  "runner_keep_app_running": true
+  "runner_keep_app_running": true,
+  "report_written_at_utc": "2026-10-20T05:55:50.454259+00:00"
 }

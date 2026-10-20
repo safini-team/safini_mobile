@@ -1,0 +1,17 @@
+{
+  "draft_head": "a5b5b84ca660275cbf8e2ec8f8961225129b1107",
+  "child_simulator": "4E941E3B-D8DA-40EB-A30C-E032EDD62FFD",
+  "apple_settings_comparison": {
+    "path": "Screen Time > App Limits > Add Limit",
+    "search": "Playground",
+    "results": 0,
+    "next_enabled": false,
+    "saved_limit": false,
+    "returned_to_normal_safini": true
+  },
+  "actual_safini_selection": false,
+  "enforcement_proven": false,
+  "physical_device_installed": false,
+  "production_configuration_changed": false,
+  "observed_local_minute": "2026-10-20 12:04 UTC+06:00"
+}

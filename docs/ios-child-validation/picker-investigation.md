@@ -42,7 +42,12 @@ A small native app built from local source (`com.safini.qa.Playground`) requests
 no permissions and has no networking. Its Play button and counter work. It spent
 about 122 seconds in the foreground, including three Play taps. After restored
 Safini authorization, searching Playground still produced no results; Games
-expanded without any individual application rows. No substitute token was saved.
+expanded without any individual application rows. After another child-only
+reboot, Playground search was still empty. At 12:04 (UTC+06), Apple's own
+Settings → Screen Time → App Limits → Add Limit also returned no Playground
+results and kept Next disabled. The comparison ended without saving a system
+limit. [Comparison receipt](apple-settings-playground.json). No substitute token
+was saved.
 
 The first live regression completed in 6 ms. Flutter drive then uninstalled its
 test app as its default cleanup, removing the demo login and Screen Time grant.

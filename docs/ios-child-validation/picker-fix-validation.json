@@ -57,5 +57,6 @@
     "android_build": "intentionally skipped"
   },
   "signed_development_build": "passed; see signed-device-qa-summary.json for effective grants and cached-profile difference",
-  "live_report": "restored-access-live-regression.json"
+  "live_report": "restored-access-live-regression.json",
+  "latest_main_compatibility": "pass; 51 focused Flutter tests and clean analysis on the conflict-free temporary tree; see latest-main-compatibility.json"
 }

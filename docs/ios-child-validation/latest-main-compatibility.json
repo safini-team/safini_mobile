@@ -1,0 +1,25 @@
+{
+  "current_main": "28f13cea0f8a1800784794c76f7bbdb63a1e8092",
+  "draft_head_tested": "a5b5b84ca660275cbf8e2ec8f8961225129b1107",
+  "conflict_free_temporary_tree": "d2b7fa7e0ed5d0030f035ba064910e1e3c28a183",
+  "branch_merge_or_checkout_change": false,
+  "analysis": "pass; no issues",
+  "focused_flutter_tests": 51,
+  "coverage": [
+    "co-parent removal",
+    "revoked family cache",
+    "iOS child policy/status cubit",
+    "iOS app catalog",
+    "platform routing",
+    "parent operational status"
+  ],
+  "limitation": "Temporary-tree compatibility only; no signed physical enforcement proof.",
+  "logs": {
+    "main-compatibility-analysis.log": {
+      "sha256": "c87e742cecc99a9a9ebc4c8be769d8ccc73a1db80a00b5743357421c6a03a2c5"
+    },
+    "main-compatibility-tests.log": {
+      "sha256": "552cb086b80b6e91987a7450b4d4d3be307c6841a828a3486ac4b951566fa982"
+    }
+  }
+}

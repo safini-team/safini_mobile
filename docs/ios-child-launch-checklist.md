@@ -113,6 +113,7 @@ not used as proof that implementation is absent.
 | Check | Verified result | Evidence / boundary |
 | --- | --- | --- |
 | Full Flutter suite | **975 passed, 1 skipped** | `simulator-e2e/launch-full-flutter.log`; Flutter 3.47.0 / Dart 3.13. |
+| Latest-main compatibility | **51 focused tests PASS; analysis clean** | Current main `28f13ce` combines without conflicts with the draft stack in a temporary tree. Covers newer family-access changes plus child policy/status and parent catalog. No branch merge or checkout change. [Receipt](ios-child-validation/latest-main-compatibility.json). |
 | Flutter analysis | **PASS** | `simulator-e2e/launch-analysis.log`, no issues. |
 | Focused child lifecycle/setup/purchase tests | **40 passed** | `simulator-e2e/lifecycle-flutter-tests.log`; selection copy in five locales, disposal and purchase races. |
 | Parent budget display/layout | **20 passed** | `simulator-e2e/budget-display-tests.log` and final full suite; no saved cap, server remaining, failed save, zero cap, five locales at 320×568 / 1.5 text scale. |
@@ -185,19 +186,21 @@ authorized; no password is recorded here.
   observed outside Safini; this does not establish a universal simulator limitation.
 - [x] Parent still reports **Setup needs attention**, with a fresh **9:25 AM**
   observation, the restored 45-minute rule, no overall cap, and **100 coins**.
-- [x] **Restored-access follow-up, 11:52–11:59 (UTC+06):** final native live
+- [x] **Restored-access follow-up, 11:52–12:04 (UTC+06):** final native live
   policy reapply **3 ms**, authorization approved, no sync failure, no mappings.
   Search for the separate QA Playground remains empty; Games expands with no
   app rows. Normal preview restored without uninstall; child-only reboot retained
   login, pairing and picker access. Parent status advanced to **11:55 AM** and
-  correctly stayed **Setup needs attention**. Balance stays 100.
+  correctly stayed **Setup needs attention**. Balance stays 100. Apple Settings
+  also returns no Playground results with Next disabled; no system limit was saved.
 - [ ] **App selection remains blocked in this iOS 26.5 simulator environment:**
   no matching individual app token is available. Actual YouTube is not installed.
   No token was fabricated or substituted. Shields, elapsed thresholds, successful
   redemption/re-shielding, offline enforcement and real midnight remain unproved.
   The next required evidence is the signed physical child-iPhone matrix below.
 
-[Activity-enabled follow-up receipt](ios-child-validation/activity-enabled-follow-up.json).
+[Activity-enabled follow-up receipt](ios-child-validation/activity-enabled-follow-up.json) ·
+[Apple Settings QA-app comparison](ios-child-validation/apple-settings-playground.json).
 
 [Earlier Android parent status](ios-child-validation/android-parent-ios-status.png)
 and [safe Android result fields](ios-child-validation/android-parent-results.json).
