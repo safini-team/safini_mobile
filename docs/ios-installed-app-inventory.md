@@ -46,7 +46,7 @@ product limitation and must not be described as whole-device Android parity.
 
 ## Validation and physical acceptance
 
-Local automated checks: 998 Flutter tests pass, one existing skip; analysis is
+Local automated checks: 1005 Flutter tests pass, one existing skip; analysis is
 clean; 13 Swift policy tests pass. Tests cover a 25-app child upload and parent
 list/search/edit outside the catalog, stale inventory, logout races, privacy,
 metadata outages, and failed native bindings preventing redemption.
@@ -61,7 +61,26 @@ A successful harness run that reports `permission_required` proves observation,
 not complete inventory or enforcement. After the person completed Apple authentication, 14 PM returned 27 real apps.
 The updated parent UI successfully searched every reported identifier, including
 both installed user apps checked independently against the simulator registry.
-Visible per-app enforcement is a separate check.
+The real parent UI also saved a block for QA Playground outside the catalog.
+After child foreground sync, native status reported one selected application,
+monitoring active and a shield active, and the child UI displayed the block.
+The app nevertheless opened and its Play counter advanced from 31 to 32.
+A second control, Safari, also opened after its own block reached the child.
+**Visible simulator enforcement failed; status is only a device observation.**
+Temporary rules were disabled through the normal API; the original YouTube
+rule and 100-coin wallet were retained. Two new inactive QA rules remain.
+
+New-install propagation passed: the parent's API inventory changed 27 to 28
+when a separate disposable probe was installed. After that probe was uninstalled,
+Apple's successful enumeration still returned its identifier, including after
+app restart and the dedicated child reboot. Removal freshness therefore did not
+pass. Login and the expanded grant survived restart/reboot. Physical customer
+freshness and enforcement remain required acceptance evidence.
+
+Current published main `3c028c6` was integrated in this isolated branch without
+conflicts. The final main-compatible suite has 1005 passes and one existing skip,
+with clean analysis. This incorporates the current family-access fixes and keeps
+main's release version; no shared checkout or GitHub mobile PR was merged.
 
 Before campaign rollout, use a signed physical child iPhone to verify actual
 installed-list completeness including an app outside the catalog; new install
