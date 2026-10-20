@@ -290,283 +290,311 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m114(name) =>
       "Выберите приложение из каталога Safini. Затем ${name} свяжет его с установленным приложением в настройке экранного времени на своём iPhone.";
 
-  static String m115(apps) => "${apps} · на сегодня всё";
+  static String m115(time) => "Вернётся через ${time}";
 
-  static String m116(minutes) => "Попросить у родителя ${minutes}";
+  static String m116(minutes, name) =>
+      "${Intl.plural(minutes, one: 'Это ещё ${minutes} минута в ${name}. Используй её сегодня: в полночь она сгорит.', few: 'Это ещё ${minutes} минуты в ${name}. Используй их сегодня: в полночь они сгорят.', many: 'Это ещё ${minutes} минут в ${name}. Используй их сегодня: в полночь они сгорят.', other: 'Это ещё ${minutes} минуты в ${name}. Используй их сегодня: в полночь они сгорят.')}";
 
-  static String m117(parent, minutes) => "${parent}: да, +${minutes}";
+  static String m117(coins) =>
+      "${Intl.plural(coins, one: 'Потратить ${coins} монету?', few: 'Потратить ${coins} монеты?', many: 'Потратить ${coins} монет?', other: 'Потратить ${coins} монеты?')}";
 
-  static String m118(minutes) => "Да: +${minutes}. Задания сделаны.";
+  static String m118(name) => "Не удалось открыть ${name}";
 
-  static String m119(limit) => "По семейному плану на игры ${limit} в день.";
+  static String m119(used, limit) => "${used} / ${limit} м";
 
-  static String m120(limit) => "По семейному плану ${limit} в день.";
+  static String m120(coins) =>
+      "${Intl.plural(coins, one: 'Ещё ${coins} монета', few: 'Ещё ${coins} монеты', many: 'Ещё ${coins} монет', other: 'Ещё ${coins} монеты')}";
 
-  static String m121(limit) => "По семейному плану на ленты ${limit} в день.";
+  static String m121(name) => "${name} на паузе";
 
-  static String m122(time) => "+${time} за монеты";
+  static String m122(name) => "${name} отдыхает";
 
-  static String m123(name, time) => "${name}: осталось ${time} на сегодня";
+  static String m123(name) => "Можно вернуться в ${name} с экрана «Домой».";
 
-  static String m124(time) => "Снова можно в ${time}";
+  static String m124(minutes) => "Копим на ${minutes} м";
 
-  static String m125(time) => "${time} в день";
+  static String m125(minutes) => "Открыть на ${minutes} м";
 
-  static String m126(time) => "Сегодня осталось ${time}";
+  static String m126(minutes) =>
+      "${Intl.plural(minutes, one: 'Открыта ${minutes} минута', few: 'Открыто ${minutes} минуты', many: 'Открыто ${minutes} минут', other: 'Открыто ${minutes} минуты')}";
 
-  static String m127(step, total) => "${step} из ${total}";
+  static String m127(apps) => "${apps} · на сегодня всё";
 
-  static String m128(name, time) => "${name} использовал ${time} сегодня";
+  static String m128(minutes) => "Попросить у родителя ${minutes}";
 
-  static String m129(time) => "Экраны отдыхают до ${time}";
+  static String m129(parent, minutes) => "${parent}: да, +${minutes}";
 
-  static String m130(time) => "Ужин до ${time}";
+  static String m130(minutes) => "Да: +${minutes}. Задания сделаны.";
 
-  static String m131(time) => "Уроки до ${time}";
+  static String m131(limit) => "По семейному плану на игры ${limit} в день.";
 
-  static String m132(name) => "Приложения ${name}";
+  static String m132(limit) => "По семейному плану ${limit} в день.";
 
-  static String m133(level) => "Герой ${level} уровня";
+  static String m133(limit) => "По семейному плану на ленты ${limit} в день.";
 
-  static String m134(level) => "Уровень ${level}";
+  static String m134(time) => "+${time} за монеты";
 
-  static String m135(name) => "Телефон ${name} · сегодня";
+  static String m135(name, time) => "${name}: осталось ${time} на сегодня";
 
-  static String m136(count) =>
+  static String m136(time) => "Снова можно в ${time}";
+
+  static String m137(time) => "${time} в день";
+
+  static String m138(time) => "Сегодня осталось ${time}";
+
+  static String m139(step, total) => "${step} из ${total}";
+
+  static String m140(name, time) => "${name} использовал ${time} сегодня";
+
+  static String m141(time) => "Экраны отдыхают до ${time}";
+
+  static String m142(time) => "Ужин до ${time}";
+
+  static String m143(time) => "Уроки до ${time}";
+
+  static String m144(name) => "Приложения ${name}";
+
+  static String m145(level) => "Герой ${level} уровня";
+
+  static String m146(level) => "Уровень ${level}";
+
+  static String m147(name) => "Телефон ${name} · сегодня";
+
+  static String m148(count) =>
       "${Intl.plural(count, one: '${count} минута', few: '${count} минуты', many: '${count} минут', other: '${count} минут')}";
 
-  static String m137(minutes) => "${minutes} м осталось";
+  static String m149(minutes) => "${minutes} м осталось";
 
-  static String m138(minutes) => "Осталось ${minutes} м сегодня";
+  static String m150(minutes) => "Осталось ${minutes} м сегодня";
 
-  static String m139(minutes) =>
+  static String m151(minutes) =>
       "${Intl.plural(minutes, one: 'Осталась ${minutes} минута', few: 'Осталось ${minutes} минуты', many: 'Осталось ${minutes} минут', other: 'Осталось ${minutes} минут')}";
 
-  static String m140(count) =>
+  static String m152(count) =>
       "${Intl.plural(count, one: 'Нужна ещё ${count} монета', few: 'Нужно ещё ${count} монеты', many: 'Нужно ещё ${count} монет', other: 'Нужно ещё ${count} монет')}";
 
-  static String m141(app) => "Больше всего - в ${app}";
+  static String m153(app) => "Больше всего - в ${app}";
 
-  static String m142(count) =>
+  static String m154(count) =>
       "${Intl.plural(count, one: '${count} день подряд', few: '${count} дня подряд', many: '${count} дней подряд', other: '${count} дней подряд')}";
 
-  static String m143(name) => "Что вы хотите изменить для ${name}?";
+  static String m155(name) => "Что вы хотите изменить для ${name}?";
 
-  static String m144(from, to) => "С ${from} до ${to} приложения закрыты.";
+  static String m156(from, to) => "С ${from} до ${to} приложения закрыты.";
 
-  static String m145(name) =>
+  static String m157(name) =>
       "Когда телефон ${name} подключится, я изучу обычный день. Пока ничего не меняется.";
 
-  static String m146(age) =>
+  static String m158(age) =>
       "Не уверены? Это наши рекомендации для возраста ${age}. Их можно изменить в любой момент.";
 
-  static String m147(day) => "День ${day}";
+  static String m159(day) => "День ${day}";
 
-  static String m148(name) =>
+  static String m160(name) =>
       "К чему вы хотите прийти. Fini приведёт ${name} к этому шаг за шагом.";
 
-  static String m149(total) => "из ${total}";
+  static String m161(total) => "из ${total}";
 
-  static String m150(name, coins) => "${name} · выплачено ${coins}";
+  static String m162(name, coins) => "${name} · выплачено ${coins}";
 
-  static String m151(name) => "Установите Safini на телефон ${name}";
+  static String m163(name) => "Установите Safini на телефон ${name}";
 
-  static String m152(percent) => "${percent}% до следующего уровня";
+  static String m164(percent) => "${percent}% до следующего уровня";
 
-  static String m153(name) => "Телефон подключён! ${name} на связи.";
+  static String m165(name) => "Телефон подключён! ${name} на связи.";
 
-  static String m154(to) => "Цель действует сразу: ${to} в день.";
+  static String m166(to) => "Цель действует сразу: ${to} в день.";
 
-  static String m155(from, to) =>
+  static String m167(from, to) =>
       "На прошлой неделе ${from} заканчивались каждый день. Ослабить до ${to} на неделю?";
 
-  static String m156(to) =>
+  static String m168(to) =>
       "На прошлой неделе лимит ни разу не закончился. Перейти сразу на ${to} в день?";
 
-  static String m157(to) => "Сразу перешли к цели: ${to} в день.";
+  static String m169(to) => "Сразу перешли к цели: ${to} в день.";
 
-  static String m158(to) => "План начался с ${to} в день после наблюдения.";
+  static String m170(to) => "План начался с ${to} в день после наблюдения.";
 
-  static String m159(from, to, target) =>
+  static String m171(from, to, target) =>
       "Шаг понедельника: с ${from} до ${to} в день, цель ${target}.";
 
-  static String m160(used, limit) => "${used} из ${limit} сегодня";
+  static String m172(used, limit) => "${used} из ${limit} сегодня";
 
-  static String m161(limit) => "${limit} на сегодня израсходовано";
+  static String m173(limit) => "${limit} на сегодня израсходовано";
 
-  static String m162(coins) =>
+  static String m174(coins) =>
       "Отложено: ${coins}. Отметьте «Вручено», когда отдадите.";
 
-  static String m163(name, prize) => "${name} просит: ${prize}";
+  static String m175(name, prize) => "${name} просит: ${prize}";
 
-  static String m164(name) =>
+  static String m176(name) =>
       "Когда ${name} просит подарок, монеты откладываются. Отметьте «Вручено», когда отдадите, или откажите - монеты вернутся.";
 
-  static String m165(name) => "${name} просит этот подарок";
+  static String m177(name) => "${name} просит этот подарок";
 
-  static String m166(name) =>
+  static String m178(name) =>
       "Настоящие подарки, на которые ${name} может копить монеты. Вручаете вы.";
 
-  static String m167(name) => "Подарки: ${name}";
+  static String m179(name) => "Подарки: ${name}";
 
-  static String m168(date) => "Активен до ${date}";
+  static String m180(date) => "Активен до ${date}";
 
-  static String m169(price) => "${price} в месяц";
+  static String m181(price) => "${price} в месяц";
 
-  static String m170(price) => "${price} в год";
+  static String m182(price) => "${price} в год";
 
-  static String m171(date) => "Продлится ${date}";
+  static String m183(date) => "Продлится ${date}";
 
-  static String m172(percent) => "Выгода ${percent}%";
-
-  static String m173(count) =>
-      "${Intl.plural(count, one: '${count} день бесплатно', few: '${count} дня бесплатно', many: '${count} дней бесплатно', other: '${count} дня бесплатно')}";
-
-  static String m174(count) =>
-      "${Intl.plural(count, one: '${count} месяц бесплатно', few: '${count} месяца бесплатно', many: '${count} месяцев бесплатно', other: '${count} месяца бесплатно')}";
-
-  static String m175(trial, price) => "${trial}, затем ${price}";
-
-  static String m176(date) => "Бесплатный период до ${date}";
-
-  static String m177(count) =>
-      "${Intl.plural(count, one: '${count} неделя бесплатно', few: '${count} недели бесплатно', many: '${count} недель бесплатно', other: '${count} недели бесплатно')}";
-
-  static String m178(count) =>
-      "${Intl.plural(count, one: '${count} год бесплатно', few: '${count} года бесплатно', many: '${count} лет бесплатно', other: '${count} года бесплатно')}";
-
-  static String m179(name) => "Что изменится: ${name}";
-
-  static String m180(price) =>
-      "${price} за месяц. Отмените до этого дня, и вы ничего не заплатите.";
-
-  static String m181(price) =>
-      "${price} за год. Отмените до этого дня, и вы ничего не заплатите.";
-
-  static String m182(count) =>
-      "${Intl.plural(count, one: '${count} день', few: '${count} дня', many: '${count} дней', other: '${count} дня')}";
-
-  static String m183(name, target, date) =>
-      "План: ${name} · ${target} в день к ${date}";
-
-  static String m184(length) => "${length} бесплатно";
+  static String m184(percent) => "Выгода ${percent}%";
 
   static String m185(count) =>
+      "${Intl.plural(count, one: '${count} день бесплатно', few: '${count} дня бесплатно', many: '${count} дней бесплатно', other: '${count} дня бесплатно')}";
+
+  static String m186(count) =>
+      "${Intl.plural(count, one: '${count} месяц бесплатно', few: '${count} месяца бесплатно', many: '${count} месяцев бесплатно', other: '${count} месяца бесплатно')}";
+
+  static String m187(trial, price) => "${trial}, затем ${price}";
+
+  static String m188(date) => "Бесплатный период до ${date}";
+
+  static String m189(count) =>
+      "${Intl.plural(count, one: '${count} неделя бесплатно', few: '${count} недели бесплатно', many: '${count} недель бесплатно', other: '${count} недели бесплатно')}";
+
+  static String m190(count) =>
+      "${Intl.plural(count, one: '${count} год бесплатно', few: '${count} года бесплатно', many: '${count} лет бесплатно', other: '${count} года бесплатно')}";
+
+  static String m191(name) => "Что изменится: ${name}";
+
+  static String m192(price) =>
+      "${price} за месяц. Отмените до этого дня, и вы ничего не заплатите.";
+
+  static String m193(price) =>
+      "${price} за год. Отмените до этого дня, и вы ничего не заплатите.";
+
+  static String m194(count) =>
+      "${Intl.plural(count, one: '${count} день', few: '${count} дня', many: '${count} дней', other: '${count} дня')}";
+
+  static String m195(name, target, date) =>
+      "План: ${name} · ${target} в день к ${date}";
+
+  static String m196(length) => "${length} бесплатно";
+
+  static String m197(count) =>
       "${Intl.plural(count, one: '${count} месяц', few: '${count} месяца', many: '${count} месяцев', other: '${count} месяца')}";
 
-  static String m186(price) => "${price} в месяц";
+  static String m198(price) => "${price} в месяц";
 
-  static String m187(price) => "Всего ${price} в неделю";
+  static String m199(price) => "Всего ${price} в неделю";
 
-  static String m188(length) => "Спокойные вечера, бесплатно на ${length}";
+  static String m200(length) => "Спокойные вечера, бесплатно на ${length}";
 
-  static String m189(length) => "Запустите план бесплатно на ${length}";
+  static String m201(length) => "Запустите план бесплатно на ${length}";
 
-  static String m190(length) => "Safini Pro бесплатно на ${length}";
+  static String m202(length) => "Safini Pro бесплатно на ${length}";
 
-  static String m191(date) => "Сегодня, ${date}";
+  static String m203(date) => "Сегодня, ${date}";
 
-  static String m192(price) => "${price} в месяц. Отмена в любой момент.";
+  static String m204(price) => "${price} в месяц. Отмена в любой момент.";
 
-  static String m193(length, price) =>
+  static String m205(length, price) =>
       "${length} бесплатно, затем ${price} в год. Отмена в любой момент.";
 
-  static String m194(price) => "${price} в год. Отмена в любой момент.";
+  static String m206(price) => "${price} в год. Отмена в любой момент.";
 
-  static String m195(name) =>
+  static String m207(name) =>
       "Введите его на новом телефоне ${name} в разделе «Я ребёнок». Монеты, задания и история перейдут туда, а на старом телефоне лимиты перестанут работать.";
 
-  static String m196(cost, time) =>
+  static String m208(cost, time) =>
       "Ребёнок может потратить ${cost} монет, чтобы открыть ${time} сверх дневного лимита.";
 
-  static String m197(minutes) => "осталось ${minutes}м";
+  static String m209(minutes) => "осталось ${minutes}м";
 
-  static String m198(name) =>
+  static String m210(name) =>
       "Это навсегда удалит аккаунт ребёнка «${name}» и все связанные данные: задания, монеты и настройки приложений. Отменить это нельзя.";
 
-  static String m199(name) => "Удалить аккаунт ребёнка «${name}»?";
+  static String m211(name) => "Удалить аккаунт ребёнка «${name}»?";
 
-  static String m200(name) => "Аккаунт ребёнка «${name}» навсегда удалён.";
+  static String m212(name) => "Аккаунт ребёнка «${name}» навсегда удалён.";
 
-  static String m201(name) => "Сохранить для ${name}";
+  static String m213(name) => "Сохранить для ${name}";
 
-  static String m202(name) => "Сохранено для ${name}";
+  static String m214(name) => "Сохранено для ${name}";
 
-  static String m203(count) => "Показать все приложения (${count})";
+  static String m215(count) => "Показать все приложения (${count})";
 
-  static String m204(code) => "Код ${code} · лимиты отключатся";
+  static String m216(code) => "Код ${code} · лимиты отключатся";
 
-  static String m205(name) => "${name} хочет выйти";
+  static String m217(name) => "${name} хочет выйти";
 
-  static String m206(count) =>
+  static String m218(count) =>
       "${Intl.plural(count, one: 'Неверный код. Осталась ${count} попытка.', few: 'Неверный код. Осталось ${count} попытки.', many: 'Неверный код. Осталось ${count} попыток.', other: 'Неверный код. Осталось ${count} попыток.')}";
 
-  static String m207(count) =>
+  static String m219(count) =>
       "${Intl.plural(count, one: '${count} задание', few: '${count} задания', many: '${count} заданий', other: '${count} заданий')}";
 
-  static String m208(app, used, needed) =>
+  static String m220(app, used, needed) =>
       "Fini: ${app}, ${used} из ${needed} сегодня";
 
-  static String m209(note) => "Fini: ${note}";
+  static String m221(note) => "Fini: ${note}";
 
-  static String m210(tasks, coins) => "${tasks} · ${coins}";
+  static String m222(tasks, coins) => "${tasks} · ${coins}";
 
-  static String m211(scope, tasks) => "${scope} · ${tasks}";
+  static String m223(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m212(tasks, coins) => "${tasks} осталось - ${coins} на кону";
+  static String m224(tasks, coins) => "${tasks} осталось - ${coins} на кону";
 
-  static String m213(time) => "${time} осталось";
+  static String m225(time) => "${time} осталось";
 
-  static String m214(time) => "${time} использовано";
+  static String m226(time) => "${time} использовано";
 
-  static String m215(count) => "ещё ${count}";
+  static String m227(count) => "ещё ${count}";
 
-  static String m216(step, total) => "${step} из ${total}";
+  static String m228(step, total) => "${step} из ${total}";
 
-  static String m217(name) =>
+  static String m229(name) =>
       "Никаких неожиданных списаний. Включите уведомления, чтобы получить напоминание и запросы: ${name} просит время за задания.";
 
-  static String m218(date) => "${date}, за 2 дня";
+  static String m230(date) => "${date}, за 2 дня";
 
-  static String m219(name) => "${name} просит время";
+  static String m231(name) => "${name} просит время";
 
-  static String m220(name, length) =>
+  static String m232(name, length) =>
       "Fini бесплатно ведёт план ${length}: ${name} видит свои лимиты, вы видите прогресс. Если дома не станет легче, вы ничего не платите.";
 
-  static String m221(name) =>
+  static String m233(name) =>
       "Введите его на телефоне ${name} в разделе «Я ребёнок».";
 
-  static String m222(used, limit) => "${used} исп. / ${limit} лимит";
+  static String m234(used, limit) => "${used} исп. / ${limit} лимит";
 
-  static String m223(used) => "${used} · без лимита";
+  static String m235(used) => "${used} · без лимита";
 
-  static String m224(used, limit) => "${used} из ${limit}";
+  static String m236(used, limit) => "${used} из ${limit}";
 
-  static String m225(used, limit) => "${used} из ${limit} · превышен";
+  static String m237(used, limit) => "${used} из ${limit} · превышен";
 
-  static String m226(time) => "${time} сегодня";
+  static String m238(time) => "${time} сегодня";
 
-  static String m227(seconds) => "Осталось ${seconds} с";
+  static String m239(seconds) => "Осталось ${seconds} с";
 
-  static String m228(count) =>
+  static String m240(count) =>
       "${Intl.plural(count, one: '${count} ожидает', few: '${count} ожидают', many: '${count} ожидают', other: '${count} ожидают')}";
 
-  static String m229(name) => "Ждём телефон ${name}…";
+  static String m241(name) => "Ждём телефон ${name}…";
 
-  static String m230(name) =>
+  static String m242(name) =>
       "Назначьте цену, и это появится в магазине: ${name}.";
 
-  static String m231(name, prize) => "${name} мечтает: ${prize}";
+  static String m243(name, prize) => "${name} мечтает: ${prize}";
 
-  static String m232(name, coins) => "${name} · ${coins}";
+  static String m244(name, coins) => "${name} · ${coins}";
 
-  static String m233(age) =>
+  static String m245(age) =>
       "${Intl.plural(age, one: '${age} год', few: '${age} года', many: '${age} лет', other: '${age} лет')}";
 
-  static String m234(count) =>
+  static String m246(count) =>
       "${Intl.plural(count, one: 'Нужна ещё ${count} монета.', few: 'Нужно ещё ${count} монеты.', many: 'Нужно ещё ${count} монет.', other: 'Нужно ещё ${count} монет.')}";
 
-  static String m235(name) => "${name} (вы)";
+  static String m247(name) => "${name} (вы)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1599,6 +1627,94 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosAppCatalogSearchHint": MessageLookupByLibrary.simpleMessage(
       "Поиск по каталогу приложений",
     ),
+    "iosBlockAllowanceLabel": MessageLookupByLibrary.simpleMessage(
+      "Время на сегодня",
+    ),
+    "iosBlockBackIn": m115,
+    "iosBlockBalanceUnknown": MessageLookupByLibrary.simpleMessage(
+      "Баланс недоступен",
+    ),
+    "iosBlockCheckActivity": MessageLookupByLibrary.simpleMessage(
+      "Точное использование доступно в отчёте Экранного времени.",
+    ),
+    "iosBlockCoinsOnlyBody": MessageLookupByLibrary.simpleMessage(
+      "Бесплатного времени сегодня нет. Открой немного за монеты.",
+    ),
+    "iosBlockConfirmBody": m116,
+    "iosBlockConfirmNo": MessageLookupByLibrary.simpleMessage("Пока нет"),
+    "iosBlockConfirmTitle": m117,
+    "iosBlockConfirmYes": MessageLookupByLibrary.simpleMessage("Да, открыть"),
+    "iosBlockDayBody": MessageLookupByLibrary.simpleMessage(
+      "Экранное время на сегодня закончилось. Завтра всё снова проснётся.",
+    ),
+    "iosBlockDayTitle": MessageLookupByLibrary.simpleMessage("На сегодня всё"),
+    "iosBlockEarnCoins": MessageLookupByLibrary.simpleMessage(
+      "Заработать монеты в Safini",
+    ),
+    "iosBlockEarnSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Выполни задание в Safini",
+    ),
+    "iosBlockEarnTitle": MessageLookupByLibrary.simpleMessage(
+      "Или заработай ещё монет",
+    ),
+    "iosBlockFailedBody": MessageLookupByLibrary.simpleMessage(
+      "Монеты не списаны. Открой Safini и проверь баланс и лимиты.",
+    ),
+    "iosBlockFailedHint": MessageLookupByLibrary.simpleMessage(
+      "Проверь интернет, баланс и лимиты от родителей.",
+    ),
+    "iosBlockFailedTitle": m118,
+    "iosBlockLastBalance": MessageLookupByLibrary.simpleMessage(
+      "Баланс при последней синхронизации",
+    ),
+    "iosBlockMinutesOf": m119,
+    "iosBlockNeedBody": MessageLookupByLibrary.simpleMessage(
+      "Выполни задание в Safini, чтобы их заработать.",
+    ),
+    "iosBlockNeedTitle": m120,
+    "iosBlockNoTasks": MessageLookupByLibrary.simpleMessage(
+      "Пока нет доступных заданий. Попроси родителя добавить новое.",
+    ),
+    "iosBlockOfferChanged": MessageLookupByLibrary.simpleMessage(
+      "Предложение изменилось. Проверь новую цену перед подтверждением.",
+    ),
+    "iosBlockOfflineBody": MessageLookupByLibrary.simpleMessage(
+      "Монеты в безопасности. Подключись к интернету и попробуй ещё раз.",
+    ),
+    "iosBlockOfflineTitle": MessageLookupByLibrary.simpleMessage(
+      "Нет связи с Safini",
+    ),
+    "iosBlockOpenSafini": MessageLookupByLibrary.simpleMessage(
+      "Открыть Safini",
+    ),
+    "iosBlockPausedBody": MessageLookupByLibrary.simpleMessage(
+      "Родитель поставил приложение на паузу, монетами его не открыть. Попроси включить его снова.",
+    ),
+    "iosBlockPausedTitle": m121,
+    "iosBlockRestingBody": MessageLookupByLibrary.simpleMessage(
+      "Время на сегодня закончилось. Завтра приложение снова проснётся.",
+    ),
+    "iosBlockRestingTitle": m122,
+    "iosBlockReturnHint": m123,
+    "iosBlockSyncPending": MessageLookupByLibrary.simpleMessage(
+      "Время куплено. Оставь Safini открытым, чтобы применить его; не покупай повторно.",
+    ),
+    "iosBlockTaskInstead": MessageLookupByLibrary.simpleMessage(
+      "Или заработай монеты",
+    ),
+    "iosBlockTaskMeanwhile": MessageLookupByLibrary.simpleMessage(
+      "А пока заработай монеты",
+    ),
+    "iosBlockTasksToday": MessageLookupByLibrary.simpleMessage(
+      "Задания на сегодня",
+    ),
+    "iosBlockTowards": m124,
+    "iosBlockUnavailableBody": MessageLookupByLibrary.simpleMessage(
+      "Сегодня приложение закрыто.",
+    ),
+    "iosBlockUnlock": m125,
+    "iosBlockUnlockedTitle": m126,
+    "iosBlockUnlocking": MessageLookupByLibrary.simpleMessage("Открываем…"),
     "iosInventoryAllow": MessageLookupByLibrary.simpleMessage(
       "Поделиться списком приложений",
     ),
@@ -1714,22 +1830,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "Родитель выключил это приложение",
     ),
     "kidAppTimesUp": MessageLookupByLibrary.simpleMessage("Время вышло"),
-    "kidAskAppsUp": m115,
-    "kidAskButton": m116,
+    "kidAskAppsUp": m127,
+    "kidAskButton": m128,
     "kidAskDeclined": MessageLookupByLibrary.simpleMessage(
       "Не сегодня. Время вернётся завтра.",
     ),
-    "kidAskGrantedBy": m117,
-    "kidAskGrantedFini": m118,
+    "kidAskGrantedBy": m129,
+    "kidAskGrantedFini": m130,
     "kidAskOnceADay": MessageLookupByLibrary.simpleMessage(
       "Просить можно раз в день.",
     ),
     "kidAskPending": MessageLookupByLibrary.simpleMessage(
       "Просьба отправлена! Родитель скоро ответит.",
     ),
-    "kidAskPlanGames": m119,
-    "kidAskPlanOther": m120,
-    "kidAskPlanScrolling": m121,
+    "kidAskPlanGames": m131,
+    "kidAskPlanOther": m132,
+    "kidAskPlanScrolling": m133,
     "kidAskTitleGames": MessageLookupByLibrary.simpleMessage(
       "Хочешь ещё поиграть?",
     ),
@@ -1739,7 +1855,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidAskTitleScrolling": MessageLookupByLibrary.simpleMessage(
       "Хочешь ещё посмотреть ленту?",
     ),
-    "kidBonusFromCoins": m122,
+    "kidBonusFromCoins": m134,
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Общее для приложений, которые настроил родитель",
     ),
@@ -1753,7 +1869,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Ещё время можно купить в Магазине",
     ),
-    "kidHasLeftToday": m123,
+    "kidHasLeftToday": m135,
     "kidHelloGo": MessageLookupByLibrary.simpleMessage("Поехали"),
     "kidHelloParent": MessageLookupByLibrary.simpleMessage(
       "Родители видят, какими приложениями ты пользуешься",
@@ -1765,9 +1881,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Выполняй задания и получай монеты",
     ),
     "kidHelloTitle": MessageLookupByLibrary.simpleMessage("Привет! Я Фини."),
-    "kidScreenTimeBackAt": m124,
-    "kidScreenTimeDaily": m125,
-    "kidScreenTimeLeft": m126,
+    "kidScreenTimeBackAt": m136,
+    "kidScreenTimeDaily": m137,
+    "kidScreenTimeLeft": m138,
     "kidScreenTimeUp": MessageLookupByLibrary.simpleMessage(
       "На сегодня время закончилось",
     ),
@@ -1783,18 +1899,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Найдите Safini в списке и включите.",
     ),
-    "kidSetupStepOf": m127,
+    "kidSetupStepOf": m139,
     "kidSubtitle": MessageLookupByLibrary.simpleMessage(
       "Зарабатывай монеты и играй",
     ),
-    "kidUsedToday": m128,
-    "kidWindowBedtime": m129,
-    "kidWindowDinner": m130,
-    "kidWindowSchool": m131,
+    "kidUsedToday": m140,
+    "kidWindowBedtime": m141,
+    "kidWindowDinner": m142,
+    "kidWindowSchool": m143,
     "kidWindowSub": MessageLookupByLibrary.simpleMessage(
       "До этого времени приложения отдыхают. Звонки и сообщения работают.",
     ),
-    "kidsApps": m132,
+    "kidsApps": m144,
     "kidsEarnTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Дети зарабатывают Монеты Времени, чтобы разблокировать минуты для этих приложений.",
     ),
@@ -1805,9 +1921,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "lastSevenDays": MessageLookupByLibrary.simpleMessage("Последние 7 дней"),
     "lessons": MessageLookupByLibrary.simpleMessage("Уроки"),
     "lessonsChangeText": MessageLookupByLibrary.simpleMessage("+1 сегодня"),
-    "levelHero": m133,
+    "levelHero": m145,
     "levelShort": MessageLookupByLibrary.simpleMessage("Уровень"),
-    "levelValue": m134,
+    "levelValue": m146,
     "limitThisApp": MessageLookupByLibrary.simpleMessage(
       "Ограничить приложение",
     ),
@@ -1840,7 +1956,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsSetupError": MessageLookupByLibrary.simpleMessage(
       "Не удалось подключить лимиты. Проверьте интернет и повторите.",
     ),
-    "limitsSubtitle": m135,
+    "limitsSubtitle": m147,
     "limitsUsageAccess": MessageLookupByLibrary.simpleMessage(
       "Доступ к статистике",
     ),
@@ -1872,24 +1988,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "micPermissionDenied": MessageLookupByLibrary.simpleMessage(
       "Микрофон выключен. Включите его в Настройках, чтобы записать голосовую инструкцию.",
     ),
-    "minuteCount": m136,
+    "minuteCount": m148,
     "minutes": MessageLookupByLibrary.simpleMessage("Минуты"),
-    "minutesLeftShort": m137,
-    "minutesLeftToday": m138,
+    "minutesLeftShort": m149,
+    "minutesLeftToday": m150,
     "minutesPerPurchase": MessageLookupByLibrary.simpleMessage(
       "Минут за покупку",
     ),
-    "minutesRemainingLong": m139,
+    "minutesRemainingLong": m151,
     "mon": MessageLookupByLibrary.simpleMessage("ПН"),
     "monitor": MessageLookupByLibrary.simpleMessage("Мониторинг"),
-    "moreCoinsNeeded": m140,
-    "mostOfItIn": m141,
+    "moreCoinsNeeded": m152,
+    "mostOfItIn": m153,
     "myAvatar": MessageLookupByLibrary.simpleMessage("Мой аватар"),
     "myFamily": MessageLookupByLibrary.simpleMessage("Моя семья"),
     "myProfile": MessageLookupByLibrary.simpleMessage("Мой профиль"),
     "myQuests": MessageLookupByLibrary.simpleMessage("Мои квесты"),
     "myUsageToday": MessageLookupByLibrary.simpleMessage("Моё время сегодня"),
-    "nDayStreak": m142,
+    "nDayStreak": m154,
     "name": MessageLookupByLibrary.simpleMessage("Имя"),
     "nameHintExample": MessageLookupByLibrary.simpleMessage("Амир"),
     "nameYourFamily": MessageLookupByLibrary.simpleMessage(
@@ -1999,7 +2115,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obGoalsSub": MessageLookupByLibrary.simpleMessage(
       "Выберите сколько угодно.",
     ),
-    "obGoalsTitle": m143,
+    "obGoalsTitle": m155,
     "obHiWho": MessageLookupByLibrary.simpleMessage(
       "Привет, я Fini! Кому помогаем?",
     ),
@@ -2022,14 +2138,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "obPlanMondayTitle": MessageLookupByLibrary.simpleMessage(
       "Каждый понедельник: маленький шаг",
     ),
-    "obPlanNightBody": m144,
+    "obPlanNightBody": m156,
     "obPlanNightTitle": MessageLookupByLibrary.simpleMessage(
       "Каждый вечер: экраны выключены",
     ),
     "obPlanTitle": MessageLookupByLibrary.simpleMessage(
       "Вот мой план. Без резких запретов, значит меньше ссор.",
     ),
-    "obPlanWatchBody": m145,
+    "obPlanWatchBody": m157,
     "obPlanWatchTitle": MessageLookupByLibrary.simpleMessage(
       "Первые 3 дня: я наблюдаю",
     ),
@@ -2039,9 +2155,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "obStartTrial": MessageLookupByLibrary.simpleMessage(
       "Начать 7 дней бесплатно",
     ),
-    "obSuggested": m146,
+    "obSuggested": m158,
     "obTheirPhone": MessageLookupByLibrary.simpleMessage("Телефон ребёнка"),
-    "obTrialDay": m147,
+    "obTrialDay": m159,
     "obTrialDay12Body": MessageLookupByLibrary.simpleMessage(
       "Напомним до конца пробного периода",
     ),
@@ -2058,11 +2174,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
       "Все возможности Fini для всех детей",
     ),
-    "obTuneSub": m148,
+    "obTuneSub": m160,
     "obTuneTitle": MessageLookupByLibrary.simpleMessage(
       "Задайте нужные лимиты",
     ),
-    "ofTotal": m149,
+    "ofTotal": m161,
     "offMeansAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
       "Выключено - доступно всегда",
     ),
@@ -2080,12 +2196,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceGentle": MessageLookupByLibrary.simpleMessage("Мягко"),
     "paceNow": MessageLookupByLibrary.simpleMessage("Сразу"),
     "paceSteady": MessageLookupByLibrary.simpleMessage("Ровно"),
-    "paidCoinsTo": m150,
+    "paidCoinsTo": m162,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("Оплачено. Отлично."),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "Разрешите доступ к экранному времени",
     ),
-    "pairStepInstall": m151,
+    "pairStepInstall": m163,
     "pairStepTap": MessageLookupByLibrary.simpleMessage(
       "Нажмите «Я ребёнок» и введите код",
     ),
@@ -2115,11 +2231,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordRequired": MessageLookupByLibrary.simpleMessage("Введите пароль"),
     "pauseVoice": MessageLookupByLibrary.simpleMessage("Пауза"),
     "pendingApproval": MessageLookupByLibrary.simpleMessage("Ожидают проверки"),
-    "percentToNextLevel": m152,
+    "percentToNextLevel": m164,
     "phoneConnectedBody": MessageLookupByLibrary.simpleMessage(
       "Теперь задания и лимиты работают на нём.",
     ),
-    "phoneConnectedTitle": m153,
+    "phoneConnectedTitle": m165,
     "photoProofAsked": MessageLookupByLibrary.simpleMessage(
       "Запрошено фото-подтверждение",
     ),
@@ -2136,15 +2252,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "pillPaid": MessageLookupByLibrary.simpleMessage("Оплачено"),
     "pillWaiting": MessageLookupByLibrary.simpleMessage("Ждёт"),
     "planAccountTitle": MessageLookupByLibrary.simpleMessage("План и аккаунт"),
-    "planLineAtTarget": m154,
-    "planLineEase": m155,
-    "planLineJump": m156,
-    "planLineJumped": m157,
-    "planLineStart": m158,
-    "planLineStep": m159,
+    "planLineAtTarget": m166,
+    "planLineEase": m167,
+    "planLineJump": m168,
+    "planLineJumped": m169,
+    "planLineStart": m170,
+    "planLineStep": m171,
     "playVoice": MessageLookupByLibrary.simpleMessage("Слушать"),
-    "poolUsedOf": m160,
-    "poolUsedUp": m161,
+    "poolUsedOf": m172,
+    "poolUsedUp": m173,
     "priceLabel": MessageLookupByLibrary.simpleMessage("Цена"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Политика конфиденциальности",
@@ -2155,15 +2271,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicySubtitle": MessageLookupByLibrary.simpleMessage(
       "Как Safini обрабатывает данные семьи",
     ),
-    "prizeAskReviewBody": m162,
-    "prizeAskReviewTitle": m163,
+    "prizeAskReviewBody": m174,
+    "prizeAskReviewTitle": m175,
     "prizeAsked": MessageLookupByLibrary.simpleMessage(
       "Готово! Родитель увидит просьбу.",
     ),
     "prizeBlurb": MessageLookupByLibrary.simpleMessage(
       "Подарок вручит родитель. До этого монеты отложены.",
     ),
-    "prizeHoldExplainer": m164,
+    "prizeHoldExplainer": m176,
     "prizeIdeaBackpack": MessageLookupByLibrary.simpleMessage("Новый рюкзак"),
     "prizeIdeaBike": MessageLookupByLibrary.simpleMessage("Новый велосипед"),
     "prizeIdeaBook": MessageLookupByLibrary.simpleMessage("Новая книга"),
@@ -2187,12 +2303,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "prizeWaitingBody": MessageLookupByLibrary.simpleMessage(
       "Родитель увидит. Монеты отложены, пока он не ответит.",
     ),
-    "prizeWaitingForYou": m165,
-    "prizesBody": m166,
+    "prizeWaitingForYou": m177,
+    "prizesBody": m178,
     "prizesFootnote": MessageLookupByLibrary.simpleMessage(
       "Настоящие подарки от родителя. Копи, проси - и родитель вручит.",
     ),
-    "prizesFor": m167,
+    "prizesFor": m179,
     "prizesTab": MessageLookupByLibrary.simpleMessage("Подарки"),
     "proActivating": MessageLookupByLibrary.simpleMessage(
       "Оплата прошла. Pro включится через минуту.",
@@ -2200,7 +2316,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "proActiveTitle": MessageLookupByLibrary.simpleMessage(
       "У вашей семьи Safini Pro",
     ),
-    "proActiveUntil": m168,
+    "proActiveUntil": m180,
     "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Управлять аккаунтом"),
     "proFailed": MessageLookupByLibrary.simpleMessage(
       "Покупка не прошла. Попробуйте ещё раз.",
@@ -2249,14 +2365,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "proPending": MessageLookupByLibrary.simpleMessage(
       "Ждём подтверждения. Pro включится сразу после него.",
     ),
-    "proPerMonth": m169,
-    "proPerYear": m170,
-    "proRenewsOn": m171,
+    "proPerMonth": m181,
+    "proPerYear": m182,
+    "proRenewsOn": m183,
     "proRestore": MessageLookupByLibrary.simpleMessage("Восстановить покупки"),
     "proRestored": MessageLookupByLibrary.simpleMessage(
       "Safini Pro восстановлен.",
     ),
-    "proSave": m172,
+    "proSave": m184,
     "proSettingsFree": MessageLookupByLibrary.simpleMessage("Бесплатный план"),
     "proStartTrial": MessageLookupByLibrary.simpleMessage(
       "Начать бесплатный период",
@@ -2267,12 +2383,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "proSubscribe": MessageLookupByLibrary.simpleMessage("Оформить подписку"),
     "proTerms": MessageLookupByLibrary.simpleMessage("Условия использования"),
     "proTitle": MessageLookupByLibrary.simpleMessage("Safini Pro"),
-    "proTrialDays": m173,
-    "proTrialMonths": m174,
-    "proTrialThen": m175,
-    "proTrialUntil": m176,
-    "proTrialWeeks": m177,
-    "proTrialYears": m178,
+    "proTrialDays": m185,
+    "proTrialMonths": m186,
+    "proTrialThen": m187,
+    "proTrialUntil": m188,
+    "proTrialWeeks": m189,
+    "proTrialYears": m190,
     "proWebFailed": MessageLookupByLibrary.simpleMessage(
       "Не удалось открыть safini.fun. Попробуйте ещё раз.",
     ),
@@ -2313,15 +2429,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не удалось загрузить фото",
     ),
     "pwAll": MessageLookupByLibrary.simpleMessage("Все"),
-    "pwChangesTitle": m179,
-    "pwChargeMonth": m180,
-    "pwChargeYear": m181,
+    "pwChangesTitle": m191,
+    "pwChargeMonth": m192,
+    "pwChargeYear": m193,
     "pwClose": MessageLookupByLibrary.simpleMessage("Закрыть"),
     "pwCompareTitle": MessageLookupByLibrary.simpleMessage(
       "Бесплатно и Safini Pro",
     ),
-    "pwDays": m182,
-    "pwEyebrowPlan": m183,
+    "pwDays": m194,
+    "pwEyebrowPlan": m195,
     "pwFaqCancelA": MessageLookupByLibrary.simpleMessage(
       "В настройках iPhone, в разделе с вашим именем и «Подписки», в два касания. Отмените до конца пробного периода, и списаний не будет.",
     ),
@@ -2346,8 +2462,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pwFaqTitle": MessageLookupByLibrary.simpleMessage("Частые вопросы"),
     "pwFree": MessageLookupByLibrary.simpleMessage("Бесплатно"),
-    "pwFreeFlag": m184,
-    "pwMonths": m185,
+    "pwFreeFlag": m196,
+    "pwMonths": m197,
     "pwNoTrial": MessageLookupByLibrary.simpleMessage("Без пробного периода"),
     "pwNoTrialMonthly": MessageLookupByLibrary.simpleMessage(
       "Без пробного периода, оплата раз в месяц",
@@ -2355,8 +2471,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwNowCard": MessageLookupByLibrary.simpleMessage(
       "в день сейчас, по вашей оценке",
     ),
-    "pwPerMonth": m186,
-    "pwPerWeek": m187,
+    "pwPerMonth": m198,
+    "pwPerWeek": m199,
     "pwRemindBody": MessageLookupByLibrary.simpleMessage(
       "Напомним до конца пробного периода.",
     ),
@@ -2367,19 +2483,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwRowReport": MessageLookupByLibrary.simpleMessage("Отчёт в воскресенье"),
     "pwRowTasks": MessageLookupByLibrary.simpleMessage("Повторяющиеся задания"),
     "pwSecured": MessageLookupByLibrary.simpleMessage("Оплата через Apple"),
-    "pwShortTitle": m188,
+    "pwShortTitle": m200,
     "pwTargetCard": MessageLookupByLibrary.simpleMessage(
       "в день, плюс время за задания",
     ),
-    "pwTitlePlanTrial": m189,
-    "pwTitleTrial": m190,
-    "pwToday": m191,
+    "pwTitlePlanTrial": m201,
+    "pwTitleTrial": m202,
+    "pwToday": m203,
     "pwTodayBody": MessageLookupByLibrary.simpleMessage(
       "Открываются все функции Pro. Fini запускает план.",
     ),
-    "pwUnderMonth": m192,
-    "pwUnderTrialYear": m193,
-    "pwUnderYear": m194,
+    "pwUnderMonth": m204,
+    "pwUnderTrialYear": m205,
+    "pwUnderYear": m206,
     "questsDone": MessageLookupByLibrary.simpleMessage("Заданий выполнено"),
     "questsText": MessageLookupByLibrary.simpleMessage("Задания"),
     "readFor20Mins": MessageLookupByLibrary.simpleMessage("Читать 20 м"),
@@ -2391,7 +2507,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reconnectCodeValid": MessageLookupByLibrary.simpleMessage(
       "Код повторной связи · 24 часа",
     ),
-    "reconnectMovesProfile": m195,
+    "reconnectMovesProfile": m207,
     "reconnectWithCode": MessageLookupByLibrary.simpleMessage(
       "Связать заново по коду",
     ),
@@ -2399,19 +2515,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Записать голосовую инструкцию",
     ),
     "recordingVoice": MessageLookupByLibrary.simpleMessage("Запись"),
-    "redeemExplainer": m196,
+    "redeemExplainer": m208,
     "redoNoteHint": MessageLookupByLibrary.simpleMessage(
       "Что исправить? Необязательно.",
     ),
     "reject": MessageLookupByLibrary.simpleMessage("Отклонить"),
     "remaining": MessageLookupByLibrary.simpleMessage("Осталось"),
-    "remainingTime": m197,
+    "remainingTime": m209,
     "removeChild": MessageLookupByLibrary.simpleMessage(
       "Удалить аккаунт ребёнка",
     ),
-    "removeChildConfirmBody": m198,
-    "removeChildConfirmTitle": m199,
-    "removeChildDeletedSuccess": m200,
+    "removeChildConfirmBody": m210,
+    "removeChildConfirmTitle": m211,
+    "removeChildDeletedSuccess": m212,
     "removeChildError": MessageLookupByLibrary.simpleMessage(
       "Не удалось удалить аккаунт ребёнка. Попробуйте снова.",
     ),
@@ -2476,9 +2592,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "sat": MessageLookupByLibrary.simpleMessage("СБ"),
     "save": MessageLookupByLibrary.simpleMessage("Сохранить"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Сохранить изменения"),
-    "saveForName": m201,
+    "saveForName": m213,
     "saveMyLook": MessageLookupByLibrary.simpleMessage("Сохранить вид!"),
-    "savedForName": m202,
+    "savedForName": m214,
     "scopeEveryone": MessageLookupByLibrary.simpleMessage("Все"),
     "screenTime": MessageLookupByLibrary.simpleMessage("Экранное время"),
     "screenTimeCap": MessageLookupByLibrary.simpleMessage(
@@ -2516,7 +2632,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupStepPrize": MessageLookupByLibrary.simpleMessage("Добавить подарок"),
     "setupStepTask": MessageLookupByLibrary.simpleMessage("Создать задание"),
     "setupYourFamily": MessageLookupByLibrary.simpleMessage("Настройте семью"),
-    "showAllAppsCount": m203,
+    "showAllAppsCount": m215,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Свернуть"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Войти"),
     "signInError": MessageLookupByLibrary.simpleMessage(
@@ -2541,13 +2657,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Запрос больше не действует. Попроси ещё раз, если всё ещё нужно выйти.",
     ),
     "signoutKeep": MessageLookupByLibrary.simpleMessage("Не выходить"),
-    "signoutReviewMeta": m204,
-    "signoutReviewTitle": m205,
+    "signoutReviewMeta": m216,
+    "signoutReviewTitle": m217,
     "signoutTypeCode": MessageLookupByLibrary.simpleMessage(
       "Или введи код, который назовёт родитель",
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage("Ждём ответа…"),
-    "signoutWrongCode": m206,
+    "signoutWrongCode": m218,
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Потратьте свои монеты времени",
     ),
@@ -2600,7 +2716,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskChessSub": MessageLookupByLibrary.simpleMessage("Освой доску"),
     "taskChessTitle": MessageLookupByLibrary.simpleMessage("Урок шахмат"),
-    "taskCount": m207,
+    "taskCount": m219,
     "taskCreatedMessage": MessageLookupByLibrary.simpleMessage(
       "Задание создано!",
     ),
@@ -2628,10 +2744,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskFiniNoSignals": MessageLookupByLibrary.simpleMessage(
       "Fini: сегодня нечего проверить, ни времени в приложениях, ни фото",
     ),
-    "taskFiniSawApp": m208,
-    "taskFiniSawPhoto": m209,
+    "taskFiniSawApp": m220,
+    "taskFiniSawPhoto": m221,
     "taskFiniUndo": MessageLookupByLibrary.simpleMessage("Отменить"),
-    "taskGroupSummary": m210,
+    "taskGroupSummary": m222,
     "taskIdeaBrushTeethDetails": MessageLookupByLibrary.simpleMessage(
       "Почисти зубы две минуты после сна и пришли фото.",
     ),
@@ -2740,7 +2856,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskRoomSub": MessageLookupByLibrary.simpleMessage("Ежедневное дело"),
     "taskRoomTitle": MessageLookupByLibrary.simpleMessage("Убраться в комнате"),
-    "taskScopeLine": m211,
+    "taskScopeLine": m223,
     "taskStepsSub": MessageLookupByLibrary.simpleMessage("Больше движения!"),
     "taskStepsTitle": MessageLookupByLibrary.simpleMessage(
       "Пройти 5,000 шагов",
@@ -2757,7 +2873,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tasksAndRewards": MessageLookupByLibrary.simpleMessage(
       "Задания и награды",
     ),
-    "tasksLeftCoinsOnTable": m212,
+    "tasksLeftCoinsOnTable": m224,
     "theirNote": MessageLookupByLibrary.simpleMessage("Его заметка"),
     "theyInstallSafini": MessageLookupByLibrary.simpleMessage(
       "Пусть установят Safini, войдут и введут этот код.",
@@ -2765,8 +2881,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "thisWeek": MessageLookupByLibrary.simpleMessage("На этой неделе"),
     "thu": MessageLookupByLibrary.simpleMessage("ЧТ"),
     "timeCoins": MessageLookupByLibrary.simpleMessage("Монеты времени"),
-    "timeLeft": m213,
-    "timeUsed": m214,
+    "timeLeft": m225,
+    "timeUsed": m226,
     "tip1": MessageLookupByLibrary.simpleMessage(
       "Ставьте значимые задачи, которые учат ответственности",
     ),
@@ -2780,7 +2896,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Настраивайте стоимость монет в зависимости от усилий",
     ),
     "tipsForParents": MessageLookupByLibrary.simpleMessage("Советы родителям"),
-    "toGo": m215,
+    "toGo": m227,
     "todayOffline": MessageLookupByLibrary.simpleMessage("Нет связи"),
     "todayOfflineBody": MessageLookupByLibrary.simpleMessage(
       "Задания появятся, когда будет интернет. Потяни вниз, чтобы обновить.",
@@ -2841,22 +2957,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ваша главная страница",
     ),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Пропустить"),
-    "tourStep": m216,
+    "tourStep": m228,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage(
       "Сейчас ничего не списывается",
     ),
-    "trialRemindBody": m217,
+    "trialRemindBody": m229,
     "trialRemindEnds": MessageLookupByLibrary.simpleMessage(
       "Скоро конец пробного периода",
     ),
-    "trialRemindEndsSub": m218,
+    "trialRemindEndsSub": m230,
     "trialRemindReport": MessageLookupByLibrary.simpleMessage(
       "Отчёт в воскресенье",
     ),
     "trialRemindReportSub": MessageLookupByLibrary.simpleMessage(
       "Неделя по каждой цели",
     ),
-    "trialRemindTasks": m219,
+    "trialRemindTasks": m231,
     "trialRemindTasksSub": MessageLookupByLibrary.simpleMessage(
       "Подтверждайте задания одним касанием",
     ),
@@ -2866,7 +2982,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialThenAllow": MessageLookupByLibrary.simpleMessage(
       "Затем нажмите «Разрешить»",
     ),
-    "trialTryBody": m220,
+    "trialTryBody": m232,
     "trialTryTitle": MessageLookupByLibrary.simpleMessage(
       "Попробуйте Safini Pro бесплатно",
     ),
@@ -2878,7 +2994,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "typeCodeFromParent": MessageLookupByLibrary.simpleMessage(
       "Введите код от родителя",
     ),
-    "typeItOnPhone": m221,
+    "typeItOnPhone": m233,
     "unitHour": MessageLookupByLibrary.simpleMessage("ч"),
     "unitMinute": MessageLookupByLibrary.simpleMessage("м"),
     "unlockExtraTime": MessageLookupByLibrary.simpleMessage(
@@ -2900,11 +3016,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
       "Доступно обновление",
     ),
-    "usedLimit": m222,
-    "usedNoLimit": m223,
-    "usedOfLimit": m224,
-    "usedOfLimitOver": m225,
-    "usedTodayShort": m226,
+    "usedLimit": m234,
+    "usedNoLimit": m235,
+    "usedOfLimit": m236,
+    "usedOfLimitOver": m237,
+    "usedTodayShort": m238,
     "uzbek": MessageLookupByLibrary.simpleMessage("Узбекский"),
     "viewAsKid": MessageLookupByLibrary.simpleMessage("Войти как ребенок"),
     "viewPhoto": MessageLookupByLibrary.simpleMessage("Открыть фото"),
@@ -2917,12 +3033,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "voicePlaybackFailed": MessageLookupByLibrary.simpleMessage(
       "Не удалось воспроизвести голосовую заметку.",
     ),
-    "voiceSecondsLeft": m227,
-    "waitingCount": m228,
+    "voiceSecondsLeft": m239,
+    "waitingCount": m240,
     "waitingForParentCheck": MessageLookupByLibrary.simpleMessage(
       "Ждём проверки родителя",
     ),
-    "waitingForPhone": m229,
+    "waitingForPhone": m241,
     "wearLabel": MessageLookupByLibrary.simpleMessage("Надеть"),
     "wed": MessageLookupByLibrary.simpleMessage("СР"),
     "weekdayFri": MessageLookupByLibrary.simpleMessage("Пт"),
@@ -2946,8 +3062,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishLabel": MessageLookupByLibrary.simpleMessage("Желание"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Футбольный мяч"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Цена"),
-    "wishReviewBody": m230,
-    "wishReviewTitle": m231,
+    "wishReviewBody": m242,
+    "wishReviewTitle": m243,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Желание отправлено. Родитель увидит его.",
     ),
@@ -2958,10 +3074,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "О чём ты мечтаешь?",
     ),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Надето"),
-    "worthCoins": m232,
-    "yearsOld": m233,
-    "youNeedMoreCoins": m234,
-    "youSuffix": m235,
+    "worthCoins": m244,
+    "yearsOld": m245,
+    "youNeedMoreCoins": m246,
+    "youSuffix": m247,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Ваш аккаунт"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Твой аватар"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("ВАШИ ДЕТИ"),

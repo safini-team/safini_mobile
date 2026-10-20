@@ -17,6 +17,7 @@ import 'package:safini/features/child/presentation/cubit/home/home_state.dart';
 import 'package:safini/features/child/presentation/cubit/profile_cubit.dart';
 import 'package:safini/features/child/presentation/cubit/reward_store_cubit.dart';
 import 'package:safini/features/child/presentation/screens/blocking/child_app_block_gate.dart';
+import 'package:safini/features/child/presentation/screens/blocking/ios_shield_presentation_bridge.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
 import 'package:safini/features/common/auth/presentation/cubit/child_claim_cubit.dart';
@@ -87,7 +88,11 @@ class ChildMainScreen extends StatelessWidget {
               // Outside the gate: a child still setting up app limits should
               // already hear about the tasks their parent is adding.
               child: _ChildPushBridge(
-                child: ChildAppBlockGate(child: const _ChildMainView()),
+                child: ChildAppBlockGate(
+                  child: const IosShieldPresentationBridge(
+                    child: _ChildMainView(),
+                  ),
+                ),
               ),
             );
           },

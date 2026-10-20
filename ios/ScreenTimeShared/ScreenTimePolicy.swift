@@ -73,9 +73,41 @@ final class ScreenTimeStore {
         blocked.formUnion(mapped[rule.app_slug]?.applicationTokens ?? [])
       }
     }
+    // Publish before activating Apple's shield: its extension may be invoked
+    // immediately by the setter and must already have the app context.
+    publishShieldPresentation(policy: policy, mapped: mapped, at: now)
     Self.managed.shield.applications = blocked.isEmpty ? nil : blocked
     Self.managed.shield.applicationCategories = nil
     defaults.set(!blocked.isEmpty, forKey: "shieldActive")
+  }
+
+  private func publishShieldPresentation(policy: ScreenTimePolicy,
+      mapped: [String: FamilyActivitySelection], at now: Date) {
+    var tokenSlugs: [String: String] = [:]
+    for rule in policy.apps {
+      for token in mapped[rule.app_slug]?.applicationTokens ?? [] {
+        if let data = try? JSONEncoder().encode(token) { tokenSlugs[data.base64EncodedString()] = rule.app_slug }
+      }
+    }
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = policy.timeZone
+    guard let reset = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) else { return }
+    let global = policy.globalBlocked { reached($0, minutes: $1, at: now) }
+    let apps = policy.apps.map { rule -> [String: Any] in
+      let allowance = policy.allowance(rule, at: now)
+      return ["app_slug": rule.app_slug, "display_name": rule.display_name,
+        "is_blocked": rule.is_blocked, "is_limited": rule.is_limited,
+        "daily_limit_minutes": rule.daily_limit_minutes,
+        "allowance_minutes": allowance as Any? ?? NSNull(),
+        "limit_reached": allowance.map { $0 == 0 || reached(rule.app_slug, minutes: $0, at: now) } ?? false,
+        "global_blocked": global]
+    }
+    ShieldPresentationStore.shared.savePolicy(["child_id": policy.child_id,
+      "next_reset_at": ISO8601DateFormatter().string(from: reset),
+      "apps": apps, "token_slugs": tokenSlugs])
+    // Local health only; no tokens, wallet, or task content in diagnostics.
+    defaults.set(ShieldPresentationStore.shared.read("policy")?["child_id"] as? String == policy.child_id,
+      forKey: "shieldPresentationPolicyReady")
   }
   func installMonitoring() throws {
     guard let policy else { return }
@@ -115,5 +147,6 @@ final class ScreenTimeStore {
   func resetAfterRevocation() {
     clearMonitoringForSavedSelections()
     defaults.removePersistentDomain(forName: Self.group)
+    ShieldPresentationStore.shared.clear()
   }
 }

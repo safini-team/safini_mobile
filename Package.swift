@@ -7,7 +7,7 @@ let package = Package(
     platforms: [.macOS(.v13)],
     targets: [
         .target(name: "SafiniScreenTimePolicy", path: "ios/ScreenTimeShared",
-                exclude: ["ScreenTimePolicy.swift"], sources: ["ScreenTimePolicyModel.swift"]),
+                exclude: ["ScreenTimePolicy.swift", "ShieldPresentationStore.swift"], sources: ["ScreenTimePolicyModel.swift"]),
         .testTarget(name: "SafiniScreenTimePolicyTests", dependencies: ["SafiniScreenTimePolicy"],
                     path: "test/native")
     ]

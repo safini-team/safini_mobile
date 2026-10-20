@@ -11603,6 +11603,416 @@ class S {
       args: [],
     );
   }
+
+  /// `{name} is resting`
+  String iosBlockRestingTitle(String name) {
+    return Intl.message(
+      '$name is resting',
+      name: 'iosBlockRestingTitle',
+      desc: 'iPhone block experience, matching Android',
+      args: [name],
+    );
+  }
+
+  /// `That’s all your time for today. It wakes up again tomorrow.`
+  String get iosBlockRestingBody {
+    return Intl.message(
+      'That’s all your time for today. It wakes up again tomorrow.',
+      name: 'iosBlockRestingBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `There’s no free time for it today. Unlock some with your coins.`
+  String get iosBlockCoinsOnlyBody {
+    return Intl.message(
+      'There’s no free time for it today. Unlock some with your coins.',
+      name: 'iosBlockCoinsOnlyBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It isn’t open today.`
+  String get iosBlockUnavailableBody {
+    return Intl.message(
+      'It isn’t open today.',
+      name: 'iosBlockUnavailableBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{used} / {limit} min`
+  String iosBlockMinutesOf(int used, int limit) {
+    return Intl.message(
+      '$used / $limit min',
+      name: 'iosBlockMinutesOf',
+      desc: 'iPhone block experience, matching Android',
+      args: [used, limit],
+    );
+  }
+
+  /// `Back in {time}`
+  String iosBlockBackIn(String time) {
+    return Intl.message(
+      'Back in $time',
+      name: 'iosBlockBackIn',
+      desc: 'iPhone block experience, matching Android',
+      args: [time],
+    );
+  }
+
+  /// `Unlock {minutes} min`
+  String iosBlockUnlock(int minutes) {
+    return Intl.message(
+      'Unlock $minutes min',
+      name: 'iosBlockUnlock',
+      desc: 'iPhone block experience, matching Android',
+      args: [minutes],
+    );
+  }
+
+  /// `Or earn more coins`
+  String get iosBlockEarnTitle {
+    return Intl.message(
+      'Or earn more coins',
+      name: 'iosBlockEarnTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Finish a task in Safini`
+  String get iosBlockEarnSubtitle {
+    return Intl.message(
+      'Finish a task in Safini',
+      name: 'iosBlockEarnSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Yes, unlock it`
+  String get iosBlockConfirmYes {
+    return Intl.message(
+      'Yes, unlock it',
+      name: 'iosBlockConfirmYes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not yet`
+  String get iosBlockConfirmNo {
+    return Intl.message(
+      'Not yet',
+      name: 'iosBlockConfirmNo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlocking…`
+  String get iosBlockUnlocking {
+    return Intl.message(
+      'Unlocking…',
+      name: 'iosBlockUnlocking',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Finish a task in Safini to earn them.`
+  String get iosBlockNeedBody {
+    return Intl.message(
+      'Finish a task in Safini to earn them.',
+      name: 'iosBlockNeedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Towards {minutes} min`
+  String iosBlockTowards(int minutes) {
+    return Intl.message(
+      'Towards $minutes min',
+      name: 'iosBlockTowards',
+      desc: 'iPhone block experience, matching Android',
+      args: [minutes],
+    );
+  }
+
+  /// `Earn coins in Safini`
+  String get iosBlockEarnCoins {
+    return Intl.message(
+      'Earn coins in Safini',
+      name: 'iosBlockEarnCoins',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} is paused`
+  String iosBlockPausedTitle(String name) {
+    return Intl.message(
+      '$name is paused',
+      name: 'iosBlockPausedTitle',
+      desc: 'iPhone block experience, matching Android',
+      args: [name],
+    );
+  }
+
+  /// `A parent paused this app, so coins can’t open it. Ask them to switch it back on.`
+  String get iosBlockPausedBody {
+    return Intl.message(
+      'A parent paused this app, so coins can’t open it. Ask them to switch it back on.',
+      name: 'iosBlockPausedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `That’s all for today`
+  String get iosBlockDayTitle {
+    return Intl.message(
+      'That’s all for today',
+      name: 'iosBlockDayTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You’ve used all your screen time. Everything wakes up again tomorrow.`
+  String get iosBlockDayBody {
+    return Intl.message(
+      'You’ve used all your screen time. Everything wakes up again tomorrow.',
+      name: 'iosBlockDayBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn’t reach Safini`
+  String get iosBlockOfflineTitle {
+    return Intl.message(
+      'Couldn’t reach Safini',
+      name: 'iosBlockOfflineTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your coins are safe. Get back online and try again.`
+  String get iosBlockOfflineBody {
+    return Intl.message(
+      'Your coins are safe. Get back online and try again.',
+      name: 'iosBlockOfflineBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn’t unlock {name}`
+  String iosBlockFailedTitle(String name) {
+    return Intl.message(
+      'Couldn’t unlock $name',
+      name: 'iosBlockFailedTitle',
+      desc: 'iPhone block experience, matching Android',
+      args: [name],
+    );
+  }
+
+  /// `Nothing was spent. Open Safini to check your coins and limits.`
+  String get iosBlockFailedBody {
+    return Intl.message(
+      'Nothing was spent. Open Safini to check your coins and limits.',
+      name: 'iosBlockFailedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check the connection, your balance and your parent’s limits.`
+  String get iosBlockFailedHint {
+    return Intl.message(
+      'Check the connection, your balance and your parent’s limits.',
+      name: 'iosBlockFailedHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Or earn it instead`
+  String get iosBlockTaskInstead {
+    return Intl.message(
+      'Or earn it instead',
+      name: 'iosBlockTaskInstead',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meanwhile, earn coins`
+  String get iosBlockTaskMeanwhile {
+    return Intl.message(
+      'Meanwhile, earn coins',
+      name: 'iosBlockTaskMeanwhile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today’s tasks`
+  String get iosBlockTasksToday {
+    return Intl.message(
+      'Today’s tasks',
+      name: 'iosBlockTasksToday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{coins, plural, one{Spend {coins} coin?} other{Spend {coins} coins?}}`
+  String iosBlockConfirmTitle(int coins) {
+    return Intl.plural(
+      coins,
+      one: 'Spend $coins coin?',
+      other: 'Spend $coins coins?',
+      name: 'iosBlockConfirmTitle',
+      desc: '',
+      args: [coins],
+    );
+  }
+
+  /// `{minutes, plural, one{That buys {minutes} more minute of {name}. Use it today, it expires at midnight.} other{That buys {minutes} more minutes of {name}. Use them today, they expire at midnight.}}`
+  String iosBlockConfirmBody(int minutes, String name) {
+    return Intl.plural(
+      minutes,
+      one:
+          'That buys $minutes more minute of $name. Use it today, it expires at midnight.',
+      other:
+          'That buys $minutes more minutes of $name. Use them today, they expire at midnight.',
+      name: 'iosBlockConfirmBody',
+      desc: '',
+      args: [minutes, name],
+    );
+  }
+
+  /// `{coins, plural, one{{coins} more coin} other{{coins} more coins}}`
+  String iosBlockNeedTitle(int coins) {
+    return Intl.plural(
+      coins,
+      one: '$coins more coin',
+      other: '$coins more coins',
+      name: 'iosBlockNeedTitle',
+      desc: '',
+      args: [coins],
+    );
+  }
+
+  /// `{minutes, plural, one{{minutes} minute, unlocked} other{{minutes} minutes, unlocked}}`
+  String iosBlockUnlockedTitle(int minutes) {
+    return Intl.plural(
+      minutes,
+      one: '$minutes minute, unlocked',
+      other: '$minutes minutes, unlocked',
+      name: 'iosBlockUnlockedTitle',
+      desc: '',
+      args: [minutes],
+    );
+  }
+
+  /// `You can return to {name} from your Home Screen.`
+  String iosBlockReturnHint(String name) {
+    return Intl.message(
+      'You can return to $name from your Home Screen.',
+      name: 'iosBlockReturnHint',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Today’s allowance`
+  String get iosBlockAllowanceLabel {
+    return Intl.message(
+      'Today’s allowance',
+      name: 'iosBlockAllowanceLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Last synced balance`
+  String get iosBlockLastBalance {
+    return Intl.message(
+      'Last synced balance',
+      name: 'iosBlockLastBalance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your time was purchased. Keep Safini open to finish applying it; do not buy again.`
+  String get iosBlockSyncPending {
+    return Intl.message(
+      'Your time was purchased. Keep Safini open to finish applying it; do not buy again.',
+      name: 'iosBlockSyncPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Balance unavailable`
+  String get iosBlockBalanceUnknown {
+    return Intl.message(
+      'Balance unavailable',
+      name: 'iosBlockBalanceUnknown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Exact usage is available in Screen Time activity.`
+  String get iosBlockCheckActivity {
+    return Intl.message(
+      'Exact usage is available in Screen Time activity.',
+      name: 'iosBlockCheckActivity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No tasks available right now. Ask your parent for a new one.`
+  String get iosBlockNoTasks {
+    return Intl.message(
+      'No tasks available right now. Ask your parent for a new one.',
+      name: 'iosBlockNoTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Safini`
+  String get iosBlockOpenSafini {
+    return Intl.message(
+      'Open Safini',
+      name: 'iosBlockOpenSafini',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This offer changed. Check the new price before confirming.`
+  String get iosBlockOfferChanged {
+    return Intl.message(
+      'This offer changed. Check the new price before confirming.',
+      name: 'iosBlockOfferChanged',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

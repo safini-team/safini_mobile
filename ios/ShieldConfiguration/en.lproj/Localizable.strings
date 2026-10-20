@@ -4,3 +4,11 @@
 "shield.open" = "Open Safini";
 "shield.app" = "This app";
 "shield.website" = "This website";
+"shield.paused" = "A parent paused this app. Coins cannot open it.";
+"shield.dayCap" = "That’s all your screen time for today.";
+"shield.allowanceUsed" = "Today’s allowance used: %d / %d min";
+"shield.balance" = "Last synced balance: %d coins";
+"shield.price" = "Unlock %d min · %d coins";
+"shield.reset" = "Back in %dh %dm";
+"shield.task" = "Earn: %@ · %d coins";
+"shield.openDetails" = "Open Safini for details and tasks.";
