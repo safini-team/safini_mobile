@@ -4,3 +4,11 @@
 "shield.open" = "Safini’ni ochish";
 "shield.app" = "Bu ilova";
 "shield.website" = "Bu sayt";
+"shield.paused" = "Ota-onang bu ilovani to‘xtatgan. Tangalar uni ocha olmaydi.";
+"shield.dayCap" = "Bugungi ekran vaqting tugadi.";
+"shield.allowanceUsed" = "Bugungi vaqt ishlatildi: %d / %d daq";
+"shield.balance" = "Oxirgi yangilangan balans: %d tanga";
+"shield.price" = "%d daqiqaga ochish · %d tanga";
+"shield.reset" = "%d soat %d daqiqadan keyin";
+"shield.task" = "Tanga ishla: %@ · %d tanga";
+"shield.openDetails" = "Tafsilotlar va vazifalar uchun Safini’ni och.";

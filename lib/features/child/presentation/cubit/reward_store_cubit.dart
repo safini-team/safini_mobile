@@ -297,19 +297,19 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
     );
   }
 
-  Future<void> purchaseAppTimeItem(String id) async {
-    if (isClosed) return;
+  Future<bool> purchaseAppTimeItem(String id) async {
+    if (isClosed) return false;
     final item = state.appTimeItems.firstWhere((i) => i.id == id);
     if (_coins.state < item.cost) {
       emit(state.copyWith(missingCoins: item.cost - _coins.state));
-      return;
+      return false;
     }
-    if (!_beginPurchase(id)) return;
+    if (!_beginPurchase(id)) return false;
     final childId = await _resolveChildId();
-    if (isClosed) return;
+    if (isClosed) return false;
     if (childId == null) {
       _endPurchase(id);
-      return;
+      return false;
     }
 
     try {
@@ -317,7 +317,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
           ? getIt<IosScreenTimeCubit>()
           : null;
       if (ios?.native.isSupported == true) await ios!.refresh();
-      if (isClosed) return;
+      if (isClosed) return false;
       if (ios?.native.isSupported == true && !ios!.canPurchase(childId, id)) {
         throw StateError(
           'Screen Time must be configured and the daily cap must allow more time.',
@@ -348,7 +348,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
         // setup screen exposes retry; re-purchasing must not be the remedy.
         if (ios?.native.isSupported == true) await ios!.refresh();
       }
-      if (isClosed) return;
+      if (isClosed) return false;
       final updated = state.appTimeItems
           .map(
             (i) => i.id == id
@@ -357,9 +357,11 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
           )
           .toList();
       emit(state.copyWith(appTimeItems: updated));
+      return true;
     } catch (e) {
-      if (isClosed) return;
+      if (isClosed) return false;
       emit(state.copyWith(purchaseError: _purchaseErrorMessage(e)));
+      return false;
     } finally {
       _endPurchase(id);
     }

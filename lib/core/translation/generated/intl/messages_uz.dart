@@ -287,284 +287,313 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m114(name) =>
       "Safini katalogidan ilovani tanlang. Keyin ${name} uni iPhone qurilmasidagi Ekran vaqti sozlamalarida oʻrnatilgan ilova bilan bogʻlaydi.";
 
-  static String m115(apps) => "${apps} · bugunga tamom";
+  static String m115(time) => "${time}dan keyin qaytadi";
 
-  static String m116(minutes) => "Ota-onadan ${minutes} soʻrash";
+  static String m116(minutes, name) =>
+      "${Intl.plural(minutes, one: 'Bu ${name} uchun yana ${minutes} daqiqa beradi. Bugun ishlat: yarim tunda tugaydi.', other: 'Bu ${name} uchun yana ${minutes} daqiqa beradi. Bugun ishlat: yarim tunda tugaydi.')}";
 
-  static String m117(parent, minutes) => "${parent}: ha, +${minutes}";
+  static String m117(coins) =>
+      "${Intl.plural(coins, one: '${coins} tanga sarflaysanmi?', other: '${coins} tanga sarflaysanmi?')}";
 
-  static String m118(minutes) => "Ha: +${minutes}. Vazifalar bajarilgan.";
+  static String m118(name) => "${name} ochilmadi";
 
-  static String m119(limit) =>
+  static String m119(used, limit) => "${used} / ${limit} daqiqa";
+
+  static String m120(coins) =>
+      "${Intl.plural(coins, one: 'Yana ${coins} tanga kerak', other: 'Yana ${coins} tanga kerak')}";
+
+  static String m121(name) => "${name} toʻxtatilgan";
+
+  static String m122(name) => "${name} dam olyapti";
+
+  static String m123(name) =>
+      "${name} ilovasiga Bosh ekrandan qaytishing mumkin.";
+
+  static String m124(minutes) => "${minutes} daqiqa uchun";
+
+  static String m125(minutes) => "${minutes} daqiqaga ochish";
+
+  static String m126(minutes) =>
+      "${Intl.plural(minutes, one: '${minutes} daqiqa ochildi', other: '${minutes} daqiqa ochildi')}";
+
+  static String m127(apps) => "${apps} · bugunga tamom";
+
+  static String m128(minutes) => "Ota-onadan ${minutes} soʻrash";
+
+  static String m129(parent, minutes) => "${parent}: ha, +${minutes}";
+
+  static String m130(minutes) => "Ha: +${minutes}. Vazifalar bajarilgan.";
+
+  static String m131(limit) =>
       "Oilaviy reja boʻyicha oʻyinlarga kuniga ${limit}.";
 
-  static String m120(limit) => "Oilaviy reja boʻyicha kuniga ${limit}.";
+  static String m132(limit) => "Oilaviy reja boʻyicha kuniga ${limit}.";
 
-  static String m121(limit) =>
+  static String m133(limit) =>
       "Oilaviy reja boʻyicha lentalarga kuniga ${limit}.";
 
-  static String m122(time) => "+${time} tangalar evaziga";
+  static String m134(time) => "+${time} tangalar evaziga";
 
-  static String m123(name, time) => "${name} uchun bugun ${time} qoldi";
+  static String m135(name, time) => "${name} uchun bugun ${time} qoldi";
 
-  static String m124(time) => "${time} da yana ochiladi";
+  static String m136(time) => "${time} da yana ochiladi";
 
-  static String m125(time) => "Kuniga ${time}";
+  static String m137(time) => "Kuniga ${time}";
 
-  static String m126(time) => "Bugun ${time} qoldi";
+  static String m138(time) => "Bugun ${time} qoldi";
 
-  static String m127(step, total) => "${total} tadan ${step}";
+  static String m139(step, total) => "${total} tadan ${step}";
 
-  static String m128(name, time) => "${name} bugun ${time} ishlatdi";
+  static String m140(name, time) => "${name} bugun ${time} ishlatdi";
 
-  static String m129(time) => "Ekranlar ${time}gacha dam oladi";
+  static String m141(time) => "Ekranlar ${time}gacha dam oladi";
 
-  static String m130(time) => "Kechki ovqat ${time}gacha";
+  static String m142(time) => "Kechki ovqat ${time}gacha";
 
-  static String m131(time) => "Darslar ${time}gacha";
+  static String m143(time) => "Darslar ${time}gacha";
 
-  static String m132(name) => "${name} ilovalari";
+  static String m144(name) => "${name} ilovalari";
 
-  static String m133(level) => "${level}-daraja qahramoni";
+  static String m145(level) => "${level}-daraja qahramoni";
 
-  static String m134(level) => "${level}-daraja";
+  static String m146(level) => "${level}-daraja";
 
-  static String m135(name) => "${name} telefoni · bugun";
+  static String m147(name) => "${name} telefoni · bugun";
 
-  static String m136(count) =>
+  static String m148(count) =>
       "${Intl.plural(count, one: '${count} daqiqa', other: '${count} daqiqa')}";
 
-  static String m137(minutes) => "${minutes} daqiqa qoldi";
+  static String m149(minutes) => "${minutes} daqiqa qoldi";
 
-  static String m138(minutes) => "Bugun ${minutes} daqiqa qoldi";
+  static String m150(minutes) => "Bugun ${minutes} daqiqa qoldi";
 
-  static String m139(minutes) =>
+  static String m151(minutes) =>
       "${Intl.plural(minutes, other: '${minutes} daqiqa qoldi')}";
 
-  static String m140(count) =>
+  static String m152(count) =>
       "${Intl.plural(count, other: 'Yana ${count} tanga kerak')}";
 
-  static String m141(app) => "Koʻpi ${app}da";
+  static String m153(app) => "Koʻpi ${app}da";
 
-  static String m142(count) =>
+  static String m154(count) =>
       "${Intl.plural(count, other: '${count} kun ketma-ket')}";
 
-  static String m143(name) => "${name} uchun nimani o‘zgartirmoqchisiz?";
+  static String m155(name) => "${name} uchun nimani o‘zgartirmoqchisiz?";
 
-  static String m144(from, to) => "${from} dan ${to} gacha ilovalar yopiq.";
+  static String m156(from, to) => "${from} dan ${to} gacha ilovalar yopiq.";
 
-  static String m145(name) =>
+  static String m157(name) =>
       "${name}ning telefoni ulangach, oddiy kunni o‘rganaman. Hozircha hech narsa o‘zgarmaydi.";
 
-  static String m146(age) =>
+  static String m158(age) =>
       "Ishonchingiz komil emasmi? Bu ${age} yosh uchun bizning tavsiyalarimiz. Ularni istalgan vaqtda o‘zgartirish mumkin.";
 
-  static String m147(day) => "${day}-kun";
+  static String m159(day) => "${day}-kun";
 
-  static String m148(name) =>
+  static String m160(name) =>
       "Qayerga yetmoqchisiz. Fini ${name}ni u yerga qadamma-qadam olib boradi.";
 
-  static String m149(total) => "${total} dan";
+  static String m161(total) => "${total} dan";
 
-  static String m150(name, coins) => "${name} · ${coins} toʻlandi";
+  static String m162(name, coins) => "${name} · ${coins} toʻlandi";
 
-  static String m151(name) => "${name} telefoniga Safini oʻrnating";
+  static String m163(name) => "${name} telefoniga Safini oʻrnating";
 
-  static String m152(percent) => "Keyingi darajagacha ${percent}%";
+  static String m164(percent) => "Keyingi darajagacha ${percent}%";
 
-  static String m153(name) => "${name}ning telefoni ulandi!";
+  static String m165(name) => "${name}ning telefoni ulandi!";
 
-  static String m154(to) => "Maqsad darhol amal qiladi: kuniga ${to}.";
+  static String m166(to) => "Maqsad darhol amal qiladi: kuniga ${to}.";
 
-  static String m155(from, to) =>
+  static String m167(from, to) =>
       "Oʻtgan hafta ${from} har kuni tugadi. Bir haftaga ${to} gacha yumshatamizmi?";
 
-  static String m156(to) =>
+  static String m168(to) =>
       "Oʻtgan hafta limit bir marta ham tugamadi. Hoziroq kuniga ${to} ga oʻtamizmi?";
 
-  static String m157(to) => "Darhol maqsadga oʻtildi: kuniga ${to}.";
+  static String m169(to) => "Darhol maqsadga oʻtildi: kuniga ${to}.";
 
-  static String m158(to) => "Kuzatuvdan keyin reja kuniga ${to} dan boshlandi.";
+  static String m170(to) => "Kuzatuvdan keyin reja kuniga ${to} dan boshlandi.";
 
-  static String m159(from, to, target) =>
+  static String m171(from, to, target) =>
       "Dushanba bosqichi: kuniga ${from} dan ${to} gacha, maqsad ${target}.";
 
-  static String m160(used, limit) => "Bugun ${limit} dan ${used}";
+  static String m172(used, limit) => "Bugun ${limit} dan ${used}";
 
-  static String m161(limit) => "Bugungi ${limit} tugadi";
+  static String m173(limit) => "Bugungi ${limit} tugadi";
 
-  static String m162(coins) =>
+  static String m174(coins) =>
       "${coins} band qilingan. Berganingizdan soʻng «Berildi» deb belgilang.";
 
-  static String m163(name, prize) => "${name} soʻradi: ${prize}";
+  static String m175(name, prize) => "${name} soʻradi: ${prize}";
 
-  static String m164(name) =>
+  static String m176(name) =>
       "${name} sovgʻa soʻraganda tangalar band qilinadi. Berganingizda «Berildi» deb belgilang yoki rad eting - tangalar qaytadi.";
 
-  static String m165(name) => "${name} buni soʻradi";
+  static String m177(name) => "${name} buni soʻradi";
 
-  static String m166(name) =>
+  static String m178(name) =>
       "${name} tanga yigʻishi mumkin boʻlgan haqiqiy mukofotlar. Ularni siz berasiz.";
 
-  static String m167(name) => "${name}ning sovgʻalari";
+  static String m179(name) => "${name}ning sovgʻalari";
 
-  static String m168(date) => "${date} gacha faol";
+  static String m180(date) => "${date} gacha faol";
 
-  static String m169(price) => "oyiga ${price}";
+  static String m181(price) => "oyiga ${price}";
 
-  static String m170(price) => "yiliga ${price}";
+  static String m182(price) => "yiliga ${price}";
 
-  static String m171(date) => "${date} kuni yangilanadi";
+  static String m183(date) => "${date} kuni yangilanadi";
 
-  static String m172(percent) => "${percent}% tejaysiz";
+  static String m184(percent) => "${percent}% tejaysiz";
 
-  static String m173(count) =>
+  static String m185(count) =>
       "${Intl.plural(count, other: '${count} kun bepul')}";
 
-  static String m174(count) =>
+  static String m186(count) =>
       "${Intl.plural(count, other: '${count} oy bepul')}";
 
-  static String m175(trial, price) => "${trial}, keyin ${price}";
+  static String m187(trial, price) => "${trial}, keyin ${price}";
 
-  static String m176(date) => "Bepul sinov ${date} gacha";
+  static String m188(date) => "Bepul sinov ${date} gacha";
 
-  static String m177(count) =>
+  static String m189(count) =>
       "${Intl.plural(count, other: '${count} hafta bepul')}";
 
-  static String m178(count) =>
+  static String m190(count) =>
       "${Intl.plural(count, other: '${count} yil bepul')}";
 
-  static String m179(name) => "${name} uchun nima o‘zgaradi";
-
-  static String m180(price) =>
-      "Oyiga ${price}. Undan oldin bekor qilsangiz, hech narsa to‘lamaysiz.";
-
-  static String m181(price) =>
-      "Yiliga ${price}. Undan oldin bekor qilsangiz, hech narsa to‘lamaysiz.";
-
-  static String m182(count) => "${count} kun";
-
-  static String m183(name, target, date) =>
-      "${name}ning rejasi · ${date} gacha kuniga ${target}";
-
-  static String m184(length) => "${length} bepul";
-
-  static String m185(count) => "${count} oy";
-
-  static String m186(price) => "Oyiga ${price}";
-
-  static String m187(price) => "Haftasiga atigi ${price}";
-
-  static String m188(length) => "Tinch kechlar, ${length} bepul";
-
-  static String m189(length) => "Rejani ${length} bepul boshlang";
-
-  static String m190(length) => "Safini Pro ${length} bepul";
-
-  static String m191(date) => "Bugun, ${date}";
+  static String m191(name) => "${name} uchun nima o‘zgaradi";
 
   static String m192(price) =>
+      "Oyiga ${price}. Undan oldin bekor qilsangiz, hech narsa to‘lamaysiz.";
+
+  static String m193(price) =>
+      "Yiliga ${price}. Undan oldin bekor qilsangiz, hech narsa to‘lamaysiz.";
+
+  static String m194(count) => "${count} kun";
+
+  static String m195(name, target, date) =>
+      "${name}ning rejasi · ${date} gacha kuniga ${target}";
+
+  static String m196(length) => "${length} bepul";
+
+  static String m197(count) => "${count} oy";
+
+  static String m198(price) => "Oyiga ${price}";
+
+  static String m199(price) => "Haftasiga atigi ${price}";
+
+  static String m200(length) => "Tinch kechlar, ${length} bepul";
+
+  static String m201(length) => "Rejani ${length} bepul boshlang";
+
+  static String m202(length) => "Safini Pro ${length} bepul";
+
+  static String m203(date) => "Bugun, ${date}";
+
+  static String m204(price) =>
       "Oyiga ${price}. Istalgan vaqtda bekor qilish mumkin.";
 
-  static String m193(length, price) =>
+  static String m205(length, price) =>
       "${length} bepul, keyin yiliga ${price}. Istalgan vaqtda bekor qilish mumkin.";
 
-  static String m194(price) =>
+  static String m206(price) =>
       "Yiliga ${price}. Istalgan vaqtda bekor qilish mumkin.";
 
-  static String m195(name) =>
+  static String m207(name) =>
       "Uni ${name} yangi telefonida \"Men bolaman\" boʻlimiga kiriting. Tangalar, vazifalar va tarix koʻchadi, eski telefonda esa ilova limitlari ishlamay qoladi.";
 
-  static String m196(cost, time) =>
+  static String m208(cost, time) =>
       "Bola kunlik limitdan tashqari ${time} ochish uchun ${cost} tanga sarflashi mumkin.";
 
-  static String m197(minutes) => "${minutes} daqiqa qoldi";
+  static String m209(minutes) => "${minutes} daqiqa qoldi";
 
-  static String m198(name) =>
+  static String m210(name) =>
       "Bu ${name}ning hisobini va unga bogʻliq barcha maʼlumotlarni, jumladan topshiriqlar, tangalar va ilova sozlamalarini butunlay oʻchiradi. Buni ortga qaytarib boʻlmaydi.";
 
-  static String m199(name) => "${name}ning hisobi oʻchirilsinmi?";
+  static String m211(name) => "${name}ning hisobi oʻchirilsinmi?";
 
-  static String m200(name) => "${name}ning hisobi butunlay oʻchirildi.";
+  static String m212(name) => "${name}ning hisobi butunlay oʻchirildi.";
 
-  static String m201(name) => "${name} uchun saqlash";
+  static String m213(name) => "${name} uchun saqlash";
 
-  static String m202(name) => "${name} uchun saqlandi";
+  static String m214(name) => "${name} uchun saqlandi";
 
-  static String m203(count) => "Barcha ${count} ta ilovani koʻrsatish";
+  static String m215(count) => "Barcha ${count} ta ilovani koʻrsatish";
 
-  static String m204(code) => "Kod ${code} · ilova limitlari oʻchadi";
+  static String m216(code) => "Kod ${code} · ilova limitlari oʻchadi";
 
-  static String m205(name) => "${name} chiqmoqchi";
+  static String m217(name) => "${name} chiqmoqchi";
 
-  static String m206(count) =>
+  static String m218(count) =>
       "${Intl.plural(count, other: 'Kod notoʻgʻri. Yana ${count} ta urinish qoldi.')}";
 
-  static String m207(count) =>
+  static String m219(count) =>
       "${Intl.plural(count, other: '${count} vazifa')}";
 
-  static String m208(app, used, needed) =>
+  static String m220(app, used, needed) =>
       "Fini: ${app}, bugun ${needed} dan ${used}";
 
-  static String m209(note) => "Fini: ${note}";
+  static String m221(note) => "Fini: ${note}";
 
-  static String m210(tasks, coins) => "${tasks} · ${coins}";
+  static String m222(tasks, coins) => "${tasks} · ${coins}";
 
-  static String m211(scope, tasks) => "${scope} · ${tasks}";
+  static String m223(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m212(tasks, coins) => "${tasks} qoldi - ${coins} yoʻlda";
+  static String m224(tasks, coins) => "${tasks} qoldi - ${coins} yoʻlda";
 
-  static String m213(time) => "${time} qoldi";
+  static String m225(time) => "${time} qoldi";
 
-  static String m214(time) => "${time} ishlatildi";
+  static String m226(time) => "${time} ishlatildi";
 
-  static String m215(count) => "yana ${count}";
+  static String m227(count) => "yana ${count}";
 
-  static String m216(step, total) => "${step} / ${total}";
+  static String m228(step, total) => "${step} / ${total}";
 
-  static String m217(name) =>
+  static String m229(name) =>
       "Kutilmagan to‘lovlar yo‘q. Eslatma va ${name}ning vazifa so‘rovlari kelishi uchun bildirishnomalarni yoqing.";
 
-  static String m218(date) => "${date}, 2 kun oldin";
+  static String m230(date) => "${date}, 2 kun oldin";
 
-  static String m219(name) => "${name} vaqt so‘raydi";
+  static String m231(name) => "${name} vaqt so‘raydi";
 
-  static String m220(name, length) =>
+  static String m232(name, length) =>
       "Fini ${name}ning rejasini ${length} bepul yuritadi. Uyda yengillashmasa, hech narsa to‘lamaysiz.";
 
-  static String m221(name) =>
+  static String m233(name) =>
       "${name} telefonida \"Men bolaman\" boʻlimiga kiriting.";
 
-  static String m222(used, limit) => "${used} ishlatildi / ${limit} cheklov";
+  static String m234(used, limit) => "${used} ishlatildi / ${limit} cheklov";
 
-  static String m223(used) => "${used} · cheklovsiz";
+  static String m235(used) => "${used} · cheklovsiz";
 
-  static String m224(used, limit) => "${limit} dan ${used}";
+  static String m236(used, limit) => "${limit} dan ${used}";
 
-  static String m225(used, limit) => "${limit} dan ${used} · oshdi";
+  static String m237(used, limit) => "${limit} dan ${used} · oshdi";
 
-  static String m226(time) => "Bugun ${time}";
+  static String m238(time) => "Bugun ${time}";
 
-  static String m227(seconds) => "${seconds} s qoldi";
+  static String m239(seconds) => "${seconds} s qoldi";
 
-  static String m228(count) =>
+  static String m240(count) =>
       "${Intl.plural(count, other: '${count} ta kutmoqda')}";
 
-  static String m229(name) => "${name} telefoni kutilmoqda…";
+  static String m241(name) => "${name} telefoni kutilmoqda…";
 
-  static String m230(name) =>
+  static String m242(name) =>
       "Narx belgilang va u ${name}ning doʻkoniga qoʻshiladi.";
 
-  static String m231(name, prize) => "${name} orzusi: ${prize}";
+  static String m243(name, prize) => "${name} orzusi: ${prize}";
 
-  static String m232(name, coins) => "${name} · ${coins}";
+  static String m244(name, coins) => "${name} · ${coins}";
 
-  static String m233(age) => "${Intl.plural(age, other: '${age} yosh')}";
+  static String m245(age) => "${Intl.plural(age, other: '${age} yosh')}";
 
-  static String m234(count) =>
+  static String m246(count) =>
       "${Intl.plural(count, other: 'Sizga yana ${count} tanga kerak.')}";
 
-  static String m235(name) => "${name} (siz)";
+  static String m247(name) => "${name} (siz)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1651,6 +1680,94 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosAppCatalogSearchHint": MessageLookupByLibrary.simpleMessage(
       "Ilovalar katalogidan qidirish",
     ),
+    "iosBlockAllowanceLabel": MessageLookupByLibrary.simpleMessage(
+      "Bugungi vaqt",
+    ),
+    "iosBlockBackIn": m115,
+    "iosBlockBalanceUnknown": MessageLookupByLibrary.simpleMessage(
+      "Balans mavjud emas",
+    ),
+    "iosBlockCheckActivity": MessageLookupByLibrary.simpleMessage(
+      "Aniq foydalanish Ekran vaqti hisobotida ko‘rsatiladi.",
+    ),
+    "iosBlockCoinsOnlyBody": MessageLookupByLibrary.simpleMessage(
+      "Bugun bepul vaqt yoʻq. Tangalaring evaziga biroz vaqt och.",
+    ),
+    "iosBlockConfirmBody": m116,
+    "iosBlockConfirmNo": MessageLookupByLibrary.simpleMessage("Hozircha yoʻq"),
+    "iosBlockConfirmTitle": m117,
+    "iosBlockConfirmYes": MessageLookupByLibrary.simpleMessage("Ha, ochish"),
+    "iosBlockDayBody": MessageLookupByLibrary.simpleMessage(
+      "Bugungi ekran vaqting tugadi. Ertaga hammasi yana uygʻonadi.",
+    ),
+    "iosBlockDayTitle": MessageLookupByLibrary.simpleMessage("Bugunga yetarli"),
+    "iosBlockEarnCoins": MessageLookupByLibrary.simpleMessage(
+      "Safini’da tanga ishlab topish",
+    ),
+    "iosBlockEarnSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Safini’da vazifa bajar",
+    ),
+    "iosBlockEarnTitle": MessageLookupByLibrary.simpleMessage(
+      "Yoki koʻproq tanga ishlab top",
+    ),
+    "iosBlockFailedBody": MessageLookupByLibrary.simpleMessage(
+      "Hech narsa sarflanmadi. Balans va cheklovlarni Safini’da tekshir.",
+    ),
+    "iosBlockFailedHint": MessageLookupByLibrary.simpleMessage(
+      "Internet, balans va ota-ona cheklovlarini tekshir.",
+    ),
+    "iosBlockFailedTitle": m118,
+    "iosBlockLastBalance": MessageLookupByLibrary.simpleMessage(
+      "Oxirgi yangilangan balans",
+    ),
+    "iosBlockMinutesOf": m119,
+    "iosBlockNeedBody": MessageLookupByLibrary.simpleMessage(
+      "Ularni Safini’da vazifa bajarib ishlab top.",
+    ),
+    "iosBlockNeedTitle": m120,
+    "iosBlockNoTasks": MessageLookupByLibrary.simpleMessage(
+      "Hozircha vazifa yo‘q. Ota-onangdan yangi vazifa so‘ra.",
+    ),
+    "iosBlockOfferChanged": MessageLookupByLibrary.simpleMessage(
+      "Taklif o‘zgardi. Tasdiqlashdan oldin yangi narxni tekshir.",
+    ),
+    "iosBlockOfflineBody": MessageLookupByLibrary.simpleMessage(
+      "Tangalaring joyida. Internetga ulanib, qayta urinib koʻr.",
+    ),
+    "iosBlockOfflineTitle": MessageLookupByLibrary.simpleMessage(
+      "Safini bilan aloqa yoʻq",
+    ),
+    "iosBlockOpenSafini": MessageLookupByLibrary.simpleMessage(
+      "Safini’ni ochish",
+    ),
+    "iosBlockPausedBody": MessageLookupByLibrary.simpleMessage(
+      "Ota-onang bu ilovani toʻxtatgan, uni tanga bilan ochib boʻlmaydi. Qayta yoqishni soʻra.",
+    ),
+    "iosBlockPausedTitle": m121,
+    "iosBlockRestingBody": MessageLookupByLibrary.simpleMessage(
+      "Bugungi vaqting tugadi. Ilova ertaga yana uygʻonadi.",
+    ),
+    "iosBlockRestingTitle": m122,
+    "iosBlockReturnHint": m123,
+    "iosBlockSyncPending": MessageLookupByLibrary.simpleMessage(
+      "Vaqt sotib olindi. Uni qo‘llash uchun Safini’ni ochiq qoldir; qayta sotib olma.",
+    ),
+    "iosBlockTaskInstead": MessageLookupByLibrary.simpleMessage(
+      "Yoki tanga ishlab top",
+    ),
+    "iosBlockTaskMeanwhile": MessageLookupByLibrary.simpleMessage(
+      "Hozircha tanga ishlab top",
+    ),
+    "iosBlockTasksToday": MessageLookupByLibrary.simpleMessage(
+      "Bugungi vazifalar",
+    ),
+    "iosBlockTowards": m124,
+    "iosBlockUnavailableBody": MessageLookupByLibrary.simpleMessage(
+      "Bugun ilova yopiq.",
+    ),
+    "iosBlockUnlock": m125,
+    "iosBlockUnlockedTitle": m126,
+    "iosBlockUnlocking": MessageLookupByLibrary.simpleMessage("Ochilmoqda…"),
     "iosInventoryAllow": MessageLookupByLibrary.simpleMessage(
       "Ilovalar roʻyxatini ulashish",
     ),
@@ -1768,22 +1885,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ota-onang bu ilovani oʻchirib qoʻygan",
     ),
     "kidAppTimesUp": MessageLookupByLibrary.simpleMessage("Vaqt tugadi"),
-    "kidAskAppsUp": m115,
-    "kidAskButton": m116,
+    "kidAskAppsUp": m127,
+    "kidAskButton": m128,
     "kidAskDeclined": MessageLookupByLibrary.simpleMessage(
       "Bugun emas. Vaqting ertaga qaytadi.",
     ),
-    "kidAskGrantedBy": m117,
-    "kidAskGrantedFini": m118,
+    "kidAskGrantedBy": m129,
+    "kidAskGrantedFini": m130,
     "kidAskOnceADay": MessageLookupByLibrary.simpleMessage(
       "Kuniga bir marta soʻrash mumkin.",
     ),
     "kidAskPending": MessageLookupByLibrary.simpleMessage(
       "Soʻraldi! Ota-ona tez orada javob beradi.",
     ),
-    "kidAskPlanGames": m119,
-    "kidAskPlanOther": m120,
-    "kidAskPlanScrolling": m121,
+    "kidAskPlanGames": m131,
+    "kidAskPlanOther": m132,
+    "kidAskPlanScrolling": m133,
     "kidAskTitleGames": MessageLookupByLibrary.simpleMessage(
       "Yana oʻynashni xohlaysanmi?",
     ),
@@ -1793,7 +1910,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidAskTitleScrolling": MessageLookupByLibrary.simpleMessage(
       "Yana lenta koʻrishni xohlaysanmi?",
     ),
-    "kidBonusFromCoins": m122,
+    "kidBonusFromCoins": m134,
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Ota-onang boshqaradigan ilovalar uchun umumiy",
     ),
@@ -1809,7 +1926,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Qoʻshimcha vaqtni Doʻkondan ol",
     ),
-    "kidHasLeftToday": m123,
+    "kidHasLeftToday": m135,
     "kidHelloGo": MessageLookupByLibrary.simpleMessage("Ketdik"),
     "kidHelloParent": MessageLookupByLibrary.simpleMessage(
       "Ota-onang qaysi ilovalardan foydalanishingni koʻradi",
@@ -1823,9 +1940,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidHelloTitle": MessageLookupByLibrary.simpleMessage(
       "Salom! Men Finiman.",
     ),
-    "kidScreenTimeBackAt": m124,
-    "kidScreenTimeDaily": m125,
-    "kidScreenTimeLeft": m126,
+    "kidScreenTimeBackAt": m136,
+    "kidScreenTimeDaily": m137,
+    "kidScreenTimeLeft": m138,
     "kidScreenTimeUp": MessageLookupByLibrary.simpleMessage(
       "Bugungi boʻsh vaqt tugadi",
     ),
@@ -1841,18 +1958,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Roʻyxatdan Safini ni toping va yoqing.",
     ),
-    "kidSetupStepOf": m127,
+    "kidSetupStepOf": m139,
     "kidSubtitle": MessageLookupByLibrary.simpleMessage(
       "Tanga ishlab top va oʻyna",
     ),
-    "kidUsedToday": m128,
-    "kidWindowBedtime": m129,
-    "kidWindowDinner": m130,
-    "kidWindowSchool": m131,
+    "kidUsedToday": m140,
+    "kidWindowBedtime": m141,
+    "kidWindowDinner": m142,
+    "kidWindowSchool": m143,
     "kidWindowSub": MessageLookupByLibrary.simpleMessage(
       "Shu vaqtgacha ilovalar dam oladi. Qoʻngʻiroq va xabarlar ishlaydi.",
     ),
-    "kidsApps": m132,
+    "kidsApps": m144,
     "kidsEarnTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Bolalar bu ilovalarda qoʻshimcha daqiqalar ochish uchun Vaqt tangalarini ishlab topadi.",
     ),
@@ -1863,9 +1980,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "lastSevenDays": MessageLookupByLibrary.simpleMessage("Oxirgi 7 kun"),
     "lessons": MessageLookupByLibrary.simpleMessage("Darslar"),
     "lessonsChangeText": MessageLookupByLibrary.simpleMessage("bugun +1"),
-    "levelHero": m133,
+    "levelHero": m145,
     "levelShort": MessageLookupByLibrary.simpleMessage("Daraja"),
-    "levelValue": m134,
+    "levelValue": m146,
     "limitThisApp": MessageLookupByLibrary.simpleMessage("Ilovani cheklash"),
     "limitsBattery": MessageLookupByLibrary.simpleMessage(
       "Batareya sozlamalari",
@@ -1898,7 +2015,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsSetupError": MessageLookupByLibrary.simpleMessage(
       "Limitlarga ulanib bo‘lmadi. Internetni tekshirib, qayta urining.",
     ),
-    "limitsSubtitle": m135,
+    "limitsSubtitle": m147,
     "limitsUsageAccess": MessageLookupByLibrary.simpleMessage(
       "Foydalanish statistikasi",
     ),
@@ -1934,24 +2051,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "micPermissionDenied": MessageLookupByLibrary.simpleMessage(
       "Mikrofon o‘chiq. Ovozli ko‘rsatma yozish uchun uni Sozlamalarda yoqing.",
     ),
-    "minuteCount": m136,
+    "minuteCount": m148,
     "minutes": MessageLookupByLibrary.simpleMessage("Daqiqalar"),
-    "minutesLeftShort": m137,
-    "minutesLeftToday": m138,
+    "minutesLeftShort": m149,
+    "minutesLeftToday": m150,
     "minutesPerPurchase": MessageLookupByLibrary.simpleMessage(
       "Har xarid uchun daqiqa",
     ),
-    "minutesRemainingLong": m139,
+    "minutesRemainingLong": m151,
     "mon": MessageLookupByLibrary.simpleMessage("DUS"),
     "monitor": MessageLookupByLibrary.simpleMessage("Kuzatuv"),
-    "moreCoinsNeeded": m140,
-    "mostOfItIn": m141,
+    "moreCoinsNeeded": m152,
+    "mostOfItIn": m153,
     "myAvatar": MessageLookupByLibrary.simpleMessage("Mening avatarim"),
     "myFamily": MessageLookupByLibrary.simpleMessage("Mening oilam"),
     "myProfile": MessageLookupByLibrary.simpleMessage("Mening profilim"),
     "myQuests": MessageLookupByLibrary.simpleMessage("Mening topshiriqlarim"),
     "myUsageToday": MessageLookupByLibrary.simpleMessage("Bugungi vaqtim"),
-    "nDayStreak": m142,
+    "nDayStreak": m154,
     "name": MessageLookupByLibrary.simpleMessage("Ism"),
     "nameHintExample": MessageLookupByLibrary.simpleMessage("Amir"),
     "nameYourFamily": MessageLookupByLibrary.simpleMessage(
@@ -2061,7 +2178,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "obChildName": MessageLookupByLibrary.simpleMessage("Farzandning ismi"),
     "obGoalsSub": MessageLookupByLibrary.simpleMessage("Xohlagancha tanlang."),
-    "obGoalsTitle": m143,
+    "obGoalsTitle": m155,
     "obHiWho": MessageLookupByLibrary.simpleMessage(
       "Salom, men Fini! Kimga yordam beramiz?",
     ),
@@ -2084,14 +2201,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "obPlanMondayTitle": MessageLookupByLibrary.simpleMessage(
       "Har dushanba: kichik qadam",
     ),
-    "obPlanNightBody": m144,
+    "obPlanNightBody": m156,
     "obPlanNightTitle": MessageLookupByLibrary.simpleMessage(
       "Har kecha: ekranlar o‘chiq",
     ),
     "obPlanTitle": MessageLookupByLibrary.simpleMessage(
       "Mana mening rejam. To‘satdan taqiqlar yo‘q, demak janjallar kamroq.",
     ),
-    "obPlanWatchBody": m145,
+    "obPlanWatchBody": m157,
     "obPlanWatchTitle": MessageLookupByLibrary.simpleMessage(
       "Dastlabki 3 kun: men kuzataman",
     ),
@@ -2101,9 +2218,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "obStartTrial": MessageLookupByLibrary.simpleMessage(
       "7 kun bepul boshlash",
     ),
-    "obSuggested": m146,
+    "obSuggested": m158,
     "obTheirPhone": MessageLookupByLibrary.simpleMessage("Uning telefoni"),
-    "obTrialDay": m147,
+    "obTrialDay": m159,
     "obTrialDay12Body": MessageLookupByLibrary.simpleMessage(
       "Sinov tugashidan oldin eslatamiz",
     ),
@@ -2118,11 +2235,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
       "Barcha farzandlar uchun Fini’ning barcha imkoniyatlari",
     ),
-    "obTuneSub": m148,
+    "obTuneSub": m160,
     "obTuneTitle": MessageLookupByLibrary.simpleMessage(
       "Kerakli cheklovlarni belgilang",
     ),
-    "ofTotal": m149,
+    "ofTotal": m161,
     "offMeansAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
       "Oʻchiq boʻlsa - doim ochiq",
     ),
@@ -2140,12 +2257,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceGentle": MessageLookupByLibrary.simpleMessage("Yumshoq"),
     "paceNow": MessageLookupByLibrary.simpleMessage("Darhol"),
     "paceSteady": MessageLookupByLibrary.simpleMessage("Bir tekis"),
-    "paidCoinsTo": m150,
+    "paidCoinsTo": m162,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("Toʻlandi. Zoʻr."),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "Soʻralganda ekran vaqtiga ruxsat bering",
     ),
-    "pairStepInstall": m151,
+    "pairStepInstall": m163,
     "pairStepTap": MessageLookupByLibrary.simpleMessage(
       "\"Men bolaman\" ni bosib, kodni kiriting",
     ),
@@ -2179,11 +2296,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "pendingApproval": MessageLookupByLibrary.simpleMessage(
       "Tasdiqlash kutilmoqda",
     ),
-    "percentToNextLevel": m152,
+    "percentToNextLevel": m164,
     "phoneConnectedBody": MessageLookupByLibrary.simpleMessage(
       "Endi vazifalar va cheklovlar unda ishlaydi.",
     ),
-    "phoneConnectedTitle": m153,
+    "phoneConnectedTitle": m165,
     "photoProofAsked": MessageLookupByLibrary.simpleMessage(
       "Foto tasdiq soʻralgan",
     ),
@@ -2202,15 +2319,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "planAccountTitle": MessageLookupByLibrary.simpleMessage(
       "Tarif va akkaunt",
     ),
-    "planLineAtTarget": m154,
-    "planLineEase": m155,
-    "planLineJump": m156,
-    "planLineJumped": m157,
-    "planLineStart": m158,
-    "planLineStep": m159,
+    "planLineAtTarget": m166,
+    "planLineEase": m167,
+    "planLineJump": m168,
+    "planLineJumped": m169,
+    "planLineStart": m170,
+    "planLineStep": m171,
     "playVoice": MessageLookupByLibrary.simpleMessage("Tinglash"),
-    "poolUsedOf": m160,
-    "poolUsedUp": m161,
+    "poolUsedOf": m172,
+    "poolUsedUp": m173,
     "priceLabel": MessageLookupByLibrary.simpleMessage("Narx"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Maxfiylik siyosati"),
     "privacyPolicyOpenFailed": MessageLookupByLibrary.simpleMessage(
@@ -2219,15 +2336,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicySubtitle": MessageLookupByLibrary.simpleMessage(
       "Safini oila maʼlumotlarini qanday qayta ishlaydi",
     ),
-    "prizeAskReviewBody": m162,
-    "prizeAskReviewTitle": m163,
+    "prizeAskReviewBody": m174,
+    "prizeAskReviewTitle": m175,
     "prizeAsked": MessageLookupByLibrary.simpleMessage(
       "Soʻrov yuborildi! Ota-onang koʻradi.",
     ),
     "prizeBlurb": MessageLookupByLibrary.simpleMessage(
       "Sovgʻani ota-onang beradi. Ungacha tangalaring band turadi.",
     ),
-    "prizeHoldExplainer": m164,
+    "prizeHoldExplainer": m176,
     "prizeIdeaBackpack": MessageLookupByLibrary.simpleMessage("Yangi ryukzak"),
     "prizeIdeaBike": MessageLookupByLibrary.simpleMessage("Yangi velosiped"),
     "prizeIdeaBook": MessageLookupByLibrary.simpleMessage("Yangi kitob"),
@@ -2255,12 +2372,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "prizeWaitingBody": MessageLookupByLibrary.simpleMessage(
       "Ota-onang koʻradi. Javob berguncha tangalaring band turadi.",
     ),
-    "prizeWaitingForYou": m165,
-    "prizesBody": m166,
+    "prizeWaitingForYou": m177,
+    "prizesBody": m178,
     "prizesFootnote": MessageLookupByLibrary.simpleMessage(
       "Ota-onangdan haqiqiy sovgʻalar. Tanga yigʻ, soʻra - ota-onang beradi.",
     ),
-    "prizesFor": m167,
+    "prizesFor": m179,
     "prizesTab": MessageLookupByLibrary.simpleMessage("Sovgʻalar"),
     "proActivating": MessageLookupByLibrary.simpleMessage(
       "Toʻlov qabul qilindi. Pro bir daqiqada yoqiladi.",
@@ -2268,7 +2385,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "proActiveTitle": MessageLookupByLibrary.simpleMessage(
       "Oilangizda Safini Pro bor",
     ),
-    "proActiveUntil": m168,
+    "proActiveUntil": m180,
     "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Akkauntni boshqarish"),
     "proFailed": MessageLookupByLibrary.simpleMessage(
       "Xarid amalga oshmadi. Qayta urinib koʻring.",
@@ -2317,12 +2434,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "proPending": MessageLookupByLibrary.simpleMessage(
       "Tasdiq kutilmoqda. Tasdiqlangach Pro yoqiladi.",
     ),
-    "proPerMonth": m169,
-    "proPerYear": m170,
-    "proRenewsOn": m171,
+    "proPerMonth": m181,
+    "proPerYear": m182,
+    "proRenewsOn": m183,
     "proRestore": MessageLookupByLibrary.simpleMessage("Xaridlarni tiklash"),
     "proRestored": MessageLookupByLibrary.simpleMessage("Safini Pro tiklandi."),
-    "proSave": m172,
+    "proSave": m184,
     "proSettingsFree": MessageLookupByLibrary.simpleMessage("Bepul tarif"),
     "proStartTrial": MessageLookupByLibrary.simpleMessage(
       "Bepul sinovni boshlash",
@@ -2333,12 +2450,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "proSubscribe": MessageLookupByLibrary.simpleMessage("Obuna boʻlish"),
     "proTerms": MessageLookupByLibrary.simpleMessage("Foydalanish shartlari"),
     "proTitle": MessageLookupByLibrary.simpleMessage("Safini Pro"),
-    "proTrialDays": m173,
-    "proTrialMonths": m174,
-    "proTrialThen": m175,
-    "proTrialUntil": m176,
-    "proTrialWeeks": m177,
-    "proTrialYears": m178,
+    "proTrialDays": m185,
+    "proTrialMonths": m186,
+    "proTrialThen": m187,
+    "proTrialUntil": m188,
+    "proTrialWeeks": m189,
+    "proTrialYears": m190,
     "proWebFailed": MessageLookupByLibrary.simpleMessage(
       "safini.fun ochilmadi. Qayta urinib koʻring.",
     ),
@@ -2377,15 +2494,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Rasmni yuklab boʻlmadi",
     ),
     "pwAll": MessageLookupByLibrary.simpleMessage("Barchasi"),
-    "pwChangesTitle": m179,
-    "pwChargeMonth": m180,
-    "pwChargeYear": m181,
+    "pwChangesTitle": m191,
+    "pwChargeMonth": m192,
+    "pwChargeYear": m193,
     "pwClose": MessageLookupByLibrary.simpleMessage("Yopish"),
     "pwCompareTitle": MessageLookupByLibrary.simpleMessage(
       "Bepul va Safini Pro",
     ),
-    "pwDays": m182,
-    "pwEyebrowPlan": m183,
+    "pwDays": m194,
+    "pwEyebrowPlan": m195,
     "pwFaqCancelA": MessageLookupByLibrary.simpleMessage(
       "iPhone sozlamalarida, ismingiz va «Obunalar» bo‘limida, ikki teginishda. Sinov tugashidan oldin bekor qilsangiz, pul yechilmaydi.",
     ),
@@ -2412,8 +2529,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pwFaqTitle": MessageLookupByLibrary.simpleMessage("Ota-onalar so‘raydi"),
     "pwFree": MessageLookupByLibrary.simpleMessage("Bepul"),
-    "pwFreeFlag": m184,
-    "pwMonths": m185,
+    "pwFreeFlag": m196,
+    "pwMonths": m197,
     "pwNoTrial": MessageLookupByLibrary.simpleMessage("Bepul sinovsiz"),
     "pwNoTrialMonthly": MessageLookupByLibrary.simpleMessage(
       "Bepul sinovsiz, har oy to‘lanadi",
@@ -2421,8 +2538,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwNowCard": MessageLookupByLibrary.simpleMessage(
       "hozir kuniga, taxminingiz bo‘yicha",
     ),
-    "pwPerMonth": m186,
-    "pwPerWeek": m187,
+    "pwPerMonth": m198,
+    "pwPerWeek": m199,
     "pwRemindBody": MessageLookupByLibrary.simpleMessage(
       "Sinov tugashidan oldin eslatamiz.",
     ),
@@ -2437,19 +2554,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Takrorlanuvchi vazifalar",
     ),
     "pwSecured": MessageLookupByLibrary.simpleMessage("Apple orqali to‘lov"),
-    "pwShortTitle": m188,
+    "pwShortTitle": m200,
     "pwTargetCard": MessageLookupByLibrary.simpleMessage(
       "kuniga, vazifalar uchun qo‘shimcha vaqt",
     ),
-    "pwTitlePlanTrial": m189,
-    "pwTitleTrial": m190,
-    "pwToday": m191,
+    "pwTitlePlanTrial": m201,
+    "pwTitleTrial": m202,
+    "pwToday": m203,
     "pwTodayBody": MessageLookupByLibrary.simpleMessage(
       "Barcha Pro imkoniyatlari ochiladi. Fini rejani boshlaydi.",
     ),
-    "pwUnderMonth": m192,
-    "pwUnderTrialYear": m193,
-    "pwUnderYear": m194,
+    "pwUnderMonth": m204,
+    "pwUnderTrialYear": m205,
+    "pwUnderYear": m206,
     "questsDone": MessageLookupByLibrary.simpleMessage(
       "Bajarilgan topshiriqlar",
     ),
@@ -2469,7 +2586,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reconnectCodeValid": MessageLookupByLibrary.simpleMessage(
       "Qayta ulanish kodi · 24 soat",
     ),
-    "reconnectMovesProfile": m195,
+    "reconnectMovesProfile": m207,
     "reconnectWithCode": MessageLookupByLibrary.simpleMessage(
       "Kod bilan qayta ulash",
     ),
@@ -2477,19 +2594,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ovozli ko‘rsatma yozish",
     ),
     "recordingVoice": MessageLookupByLibrary.simpleMessage("Yozilmoqda"),
-    "redeemExplainer": m196,
+    "redeemExplainer": m208,
     "redoNoteHint": MessageLookupByLibrary.simpleMessage(
       "Nimani tuzatish kerak? Ixtiyoriy.",
     ),
     "reject": MessageLookupByLibrary.simpleMessage("Rad etish"),
     "remaining": MessageLookupByLibrary.simpleMessage("Qoldi"),
-    "remainingTime": m197,
+    "remainingTime": m209,
     "removeChild": MessageLookupByLibrary.simpleMessage(
       "Bola hisobini oʻchirish",
     ),
-    "removeChildConfirmBody": m198,
-    "removeChildConfirmTitle": m199,
-    "removeChildDeletedSuccess": m200,
+    "removeChildConfirmBody": m210,
+    "removeChildConfirmTitle": m211,
+    "removeChildDeletedSuccess": m212,
     "removeChildError": MessageLookupByLibrary.simpleMessage(
       "Bola hisobini oʻchirib boʻlmadi. Qayta urinib koʻring.",
     ),
@@ -2562,9 +2679,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveChanges": MessageLookupByLibrary.simpleMessage(
       "Oʻzgarishlarni saqlash",
     ),
-    "saveForName": m201,
+    "saveForName": m213,
     "saveMyLook": MessageLookupByLibrary.simpleMessage("Koʻrinishimni saqla!"),
-    "savedForName": m202,
+    "savedForName": m214,
     "scopeEveryone": MessageLookupByLibrary.simpleMessage("Hammasi"),
     "screenTime": MessageLookupByLibrary.simpleMessage("Ekran vaqti"),
     "screenTimeCap": MessageLookupByLibrary.simpleMessage("Kunlik ekran vaqti"),
@@ -2602,7 +2719,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupYourFamily": MessageLookupByLibrary.simpleMessage(
       "Oilangizni sozlang",
     ),
-    "showAllAppsCount": m203,
+    "showAllAppsCount": m215,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Yigʻish"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Kirish"),
     "signInError": MessageLookupByLibrary.simpleMessage(
@@ -2627,13 +2744,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bu soʻrov tugadi. Hali ham chiqish kerak boʻlsa, yana soʻra.",
     ),
     "signoutKeep": MessageLookupByLibrary.simpleMessage("Chiqarmaslik"),
-    "signoutReviewMeta": m204,
-    "signoutReviewTitle": m205,
+    "signoutReviewMeta": m216,
+    "signoutReviewTitle": m217,
     "signoutTypeCode": MessageLookupByLibrary.simpleMessage(
       "Yoki ota-onang aytgan kodni kirit",
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage("Javob kutilmoqda…"),
-    "signoutWrongCode": m206,
+    "signoutWrongCode": m218,
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Vaqt tangalaringni sarfla",
     ),
@@ -2686,7 +2803,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskChessSub": MessageLookupByLibrary.simpleMessage("Taxtani egalla"),
     "taskChessTitle": MessageLookupByLibrary.simpleMessage("Shaxmat darsi"),
-    "taskCount": m207,
+    "taskCount": m219,
     "taskCreatedMessage": MessageLookupByLibrary.simpleMessage(
       "Topshiriq yaratildi!",
     ),
@@ -2714,10 +2831,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskFiniNoSignals": MessageLookupByLibrary.simpleMessage(
       "Fini: bugun tekshiradigan ilova vaqti ham, rasm ham yoʻq",
     ),
-    "taskFiniSawApp": m208,
-    "taskFiniSawPhoto": m209,
+    "taskFiniSawApp": m220,
+    "taskFiniSawPhoto": m221,
     "taskFiniUndo": MessageLookupByLibrary.simpleMessage("Bekor qilish"),
-    "taskGroupSummary": m210,
+    "taskGroupSummary": m222,
     "taskIdeaBrushTeethDetails": MessageLookupByLibrary.simpleMessage(
       "Uygʻonganingdan keyin ikki daqiqa tishingni yuv va rasmini yubor.",
     ),
@@ -2830,7 +2947,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskRoomTitle": MessageLookupByLibrary.simpleMessage(
       "Xonangni yigʻishtir",
     ),
-    "taskScopeLine": m211,
+    "taskScopeLine": m223,
     "taskStepsSub": MessageLookupByLibrary.simpleMessage("Harakatda boʻl!"),
     "taskStepsTitle": MessageLookupByLibrary.simpleMessage("5 000 qadam yur"),
     "taskSubmittedForReview": MessageLookupByLibrary.simpleMessage(
@@ -2845,7 +2962,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tasksAndRewards": MessageLookupByLibrary.simpleMessage(
       "Topshiriqlar va mukofotlar",
     ),
-    "tasksLeftCoinsOnTable": m212,
+    "tasksLeftCoinsOnTable": m224,
     "theirNote": MessageLookupByLibrary.simpleMessage("Uning izohi"),
     "theyInstallSafini": MessageLookupByLibrary.simpleMessage(
       "Safini oʻrnatib, kirsin va shu kodni kiritsin.",
@@ -2853,8 +2970,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "thisWeek": MessageLookupByLibrary.simpleMessage("Bu hafta"),
     "thu": MessageLookupByLibrary.simpleMessage("PAY"),
     "timeCoins": MessageLookupByLibrary.simpleMessage("Vaqt tangalari"),
-    "timeLeft": m213,
-    "timeUsed": m214,
+    "timeLeft": m225,
+    "timeUsed": m226,
     "tip1": MessageLookupByLibrary.simpleMessage(
       "Masʼuliyatni oʻrgatadigan mazmunli topshiriqlar bering",
     ),
@@ -2870,7 +2987,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tipsForParents": MessageLookupByLibrary.simpleMessage(
       "Ota-onalar uchun maslahatlar",
     ),
-    "toGo": m215,
+    "toGo": m227,
     "todayOffline": MessageLookupByLibrary.simpleMessage("Aloqa yoʻq"),
     "todayOfflineBody": MessageLookupByLibrary.simpleMessage(
       "Internet boʻlganda vazifalar chiqadi. Yangilash uchun pastga tort.",
@@ -2941,20 +3058,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bosh sahifangiz",
     ),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Oʻtkazib yuborish"),
-    "tourStep": m216,
+    "tourStep": m228,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage("Hozir to‘lov yo‘q"),
-    "trialRemindBody": m217,
+    "trialRemindBody": m229,
     "trialRemindEnds": MessageLookupByLibrary.simpleMessage(
       "Sinov tez orada tugaydi",
     ),
-    "trialRemindEndsSub": m218,
+    "trialRemindEndsSub": m230,
     "trialRemindReport": MessageLookupByLibrary.simpleMessage(
       "Yakshanba hisoboti",
     ),
     "trialRemindReportSub": MessageLookupByLibrary.simpleMessage(
       "Hafta, har bir maqsad bo‘yicha",
     ),
-    "trialRemindTasks": m219,
+    "trialRemindTasks": m231,
     "trialRemindTasksSub": MessageLookupByLibrary.simpleMessage(
       "Vazifalarni bir teginishda tasdiqlang",
     ),
@@ -2964,7 +3081,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialThenAllow": MessageLookupByLibrary.simpleMessage(
       "Keyin «Ruxsat berish»ni bosing",
     ),
-    "trialTryBody": m220,
+    "trialTryBody": m232,
     "trialTryTitle": MessageLookupByLibrary.simpleMessage(
       "Safini Pro’ni bepul sinab ko‘ring",
     ),
@@ -2976,7 +3093,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "typeCodeFromParent": MessageLookupByLibrary.simpleMessage(
       "Ota-onangiz bergan kodni kiriting",
     ),
-    "typeItOnPhone": m221,
+    "typeItOnPhone": m233,
     "unitHour": MessageLookupByLibrary.simpleMessage("s"),
     "unitMinute": MessageLookupByLibrary.simpleMessage("d"),
     "unlockExtraTime": MessageLookupByLibrary.simpleMessage(
@@ -2996,11 +3113,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Yangi versiya tayyor.",
     ),
     "updateSoftTitle": MessageLookupByLibrary.simpleMessage("Yangilanish bor"),
-    "usedLimit": m222,
-    "usedNoLimit": m223,
-    "usedOfLimit": m224,
-    "usedOfLimitOver": m225,
-    "usedTodayShort": m226,
+    "usedLimit": m234,
+    "usedNoLimit": m235,
+    "usedOfLimit": m236,
+    "usedOfLimitOver": m237,
+    "usedTodayShort": m238,
     "uzbek": MessageLookupByLibrary.simpleMessage("Oʻzbek"),
     "viewAsKid": MessageLookupByLibrary.simpleMessage("Bola sifatida koʻrish"),
     "viewPhoto": MessageLookupByLibrary.simpleMessage("Rasmni ochish"),
@@ -3013,12 +3130,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "voicePlaybackFailed": MessageLookupByLibrary.simpleMessage(
       "Ovozli eslatmani ijro etib bo‘lmadi.",
     ),
-    "voiceSecondsLeft": m227,
-    "waitingCount": m228,
+    "voiceSecondsLeft": m239,
+    "waitingCount": m240,
     "waitingForParentCheck": MessageLookupByLibrary.simpleMessage(
       "Ota-ona tekshirishini kutmoqdamiz",
     ),
-    "waitingForPhone": m229,
+    "waitingForPhone": m241,
     "wearLabel": MessageLookupByLibrary.simpleMessage("Kiyish"),
     "wed": MessageLookupByLibrary.simpleMessage("CHOR"),
     "weekdayFri": MessageLookupByLibrary.simpleMessage("Ju"),
@@ -3042,8 +3159,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishLabel": MessageLookupByLibrary.simpleMessage("Orzu"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Futbol toʻpi"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Narxi"),
-    "wishReviewBody": m230,
-    "wishReviewTitle": m231,
+    "wishReviewBody": m242,
+    "wishReviewTitle": m243,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Orzu yuborildi. Ota-onang koʻradi.",
     ),
@@ -3054,10 +3171,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nimani orzu qilasan?",
     ),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Kiyilgan"),
-    "worthCoins": m232,
-    "yearsOld": m233,
-    "youNeedMoreCoins": m234,
-    "youSuffix": m235,
+    "worthCoins": m244,
+    "yearsOld": m245,
+    "youNeedMoreCoins": m246,
+    "youSuffix": m247,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Hisobingiz"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Avataring"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("FARZANDLARINGIZ"),

@@ -23,5 +23,7 @@
 		<key>NSExtensionPrincipalClass</key>
 		<string>$(PRODUCT_MODULE_NAME).ScreenTimeMonitor</string>
 	</dict>
+	<key>SafiniShieldKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)com.safini.app.shield-presentation</string>
 </dict>
 </plist>

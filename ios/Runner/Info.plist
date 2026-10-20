@@ -106,6 +106,8 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
-	<false />
+	<false/>
+	<key>SafiniShieldKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)com.safini.app.shield-presentation</string>
 </dict>
 </plist>

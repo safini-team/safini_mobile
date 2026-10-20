@@ -306,6 +306,46 @@ extension ScreenTimeManager {
     } else { shared.refreshShields() }
   }
 
+  func publishShieldContent(_ arguments: [String: Any]) -> Bool {
+    guard let child = arguments["child_id"] as? String,
+          let policy = ScreenTimeStore().policy, policy.child_id == child,
+          let balance = arguments["balance"] as? Int else { return false }
+    func text(_ value: Any?, maximum: Int = 255) -> String? {
+      guard let value = value as? String, !value.isEmpty, value.count <= maximum else { return nil }
+      return value
+    }
+    let tasks = (arguments["tasks"] as? [[String: Any]] ?? []).prefix(3).compactMap { task -> [String: Any]? in
+      guard let id = text(task["id"]), let title = text(task["title"]),
+            let coins = task["coins"] as? Int, coins >= 0, coins <= 999_999 else { return nil }
+      return ["id": id, "title": title, "coins": coins]
+    }
+    let slugs = Set(policy.apps.map(\.app_slug))
+    let offers = (arguments["offers"] as? [[String: Any]] ?? []).prefix(50).compactMap { offer -> [String: Any]? in
+      guard let slug = text(offer["app_slug"]), slugs.contains(slug),
+            let cost = offer["redeem_coin_cost"] as? Int, cost >= 0, cost <= 999_999,
+            let minutes = offer["redeem_reward_minutes"] as? Int, minutes > 0, minutes <= 1440 else { return nil }
+      var result: [String: Any] = ["app_slug": slug, "redeem_coin_cost": cost,
+        "redeem_reward_minutes": minutes, "can_redeem": offer["can_redeem"] as? Bool == true]
+      if let name = text(offer["display_name"]) { result["display_name"] = name }
+      return result
+    }
+    return ShieldPresentationStore.shared.saveContent(childId: child, balance: balance, tasks: tasks, offers: offers)
+  }
+
+  func shieldAppDetails(childId: String, slug: String) -> [String: Any]? {
+    guard ScreenTimeStore().policy?.child_id == childId else { return nil }
+    ScreenTimeStore().refreshShields()
+    return ShieldPresentationStore.shared.app(childId: childId, slug: slug)
+  }
+
+  func takeShieldOpen(childId: String) -> [String: Any]? {
+    guard ScreenTimeStore().policy?.child_id == childId else {
+      ShieldPresentationStore.shared.remove("intent")
+      return nil
+    }
+    return ShieldPresentationStore.shared.takeOpen(childId: childId)
+  }
+
   func releaseStatus() -> [String: Any] {
     let shared = ScreenTimeStore()
     let authorized = authorizationStatus() == "approved"

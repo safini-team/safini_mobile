@@ -65,6 +65,7 @@ flutter:
     - assets/icons/
     - assets/logo/
     - assets/mascot/
+    - assets/mascot/block/
     - assets/env/app.env
     # Illustrated avatar characters (SAF-201): assets/avatar/characters/char_NN.webp
     - assets/avatar/characters/

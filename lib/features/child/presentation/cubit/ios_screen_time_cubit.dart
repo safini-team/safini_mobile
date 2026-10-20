@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/features/child/data/services/screen_time_service.dart';
@@ -68,6 +69,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
     _childId = null;
     _refreshing = null;
     emit(const IosScreenTimeState());
+    unawaited(native.endShieldPresentationSession());
     // Signing out must not lift parental restrictions. Revocation is managed
     // by the parent in Apple's Screen Time settings.
   }

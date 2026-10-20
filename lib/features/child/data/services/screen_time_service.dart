@@ -132,6 +132,33 @@ class ScreenTimeService {
   }
 
   Future<Map<String, dynamic>> releaseStatus() => _releaseCall('releaseStatus');
+  Future<Map<String, dynamic>> takeShieldOpen(String childId) =>
+      _releaseCall('takeShieldOpen', {'child_id': childId});
+  Future<Map<String, dynamic>> shieldAppDetails(String childId, String slug) =>
+      _releaseCall('shieldAppDetails', {'child_id': childId, 'app_slug': slug});
+
+  Future<void> publishShieldContent(Map<String, dynamic> content) async {
+    if (!isSupported) return;
+    try {
+      await _channel.invokeMethod<bool>('publishShieldContent', content);
+    } on MissingPluginException {
+      /* Older preview builds have no presentation cache. */
+    } on PlatformException {
+      /* Presentation failure must not lift restrictions. */
+    }
+  }
+
+  Future<void> endShieldPresentationSession() async {
+    if (!isSupported) return;
+    try {
+      await _channel.invokeMethod<void>('endShieldPresentationSession');
+    } on MissingPluginException {
+      /* No cache exists in older builds. */
+    } on PlatformException {
+      /* Do not change native restrictions. */
+    }
+  }
+
   Future<Map<String, dynamic>> configurePolicy(Map<String, dynamic> policy) =>
       _releaseCall('configurePolicy', policy);
   Future<Map<String, dynamic>> selectRule(String slug) =>

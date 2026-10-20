@@ -4,3 +4,11 @@
 "shield.open" = "Safini қолданбасын ашу";
 "shield.app" = "Бұл қолданба";
 "shield.website" = "Бұл сайт";
+"shield.paused" = "Ата-анаң қолданбаны тоқтатты. Тиындар оны аша алмайды.";
+"shield.dayCap" = "Бүгінгі экран уақытың бітті.";
+"shield.allowanceUsed" = "Бүгінгі уақыт пайдаланылды: %d / %d мин";
+"shield.balance" = "Соңғы жаңартылған теңгерім: %d тиын";
+"shield.price" = "%d минутқа ашу · %d тиын";
+"shield.reset" = "%d сағ %d мин кейін";
+"shield.task" = "Тап: %@ · %d тиын";
+"shield.openDetails" = "Мәлімет пен тапсырмалар үшін Safini қолданбасын аш.";

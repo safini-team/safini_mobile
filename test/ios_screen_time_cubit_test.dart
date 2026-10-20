@@ -9,6 +9,12 @@ class Native extends ScreenTimeService {
   @override
   bool get isSupported => true;
   int installations = 0;
+  int presentationClears = 0;
+  @override
+  Future<void> endShieldPresentationSession() async {
+    presentationClears++;
+  }
+
   ScreenTimeException? configurationFailure;
   bool statusUnavailable = false;
   ScreenTimeMember? member;
@@ -201,6 +207,7 @@ void main() {
         await Future<void>.delayed(Duration.zero);
       }
       cubit.endSession();
+      expect(native.presentationClears, 1);
       native.inventoryPending!.complete(
         const IosAppInventory(availability: 'available'),
       );

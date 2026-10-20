@@ -64,6 +64,17 @@ import UIKit
     channel.setMethodCallHandler { call, result in
       let manager = ScreenTimeManager.shared
       switch call.method {
+      case "publishShieldContent":
+        result(manager.publishShieldContent(call.arguments as? [String: Any] ?? [:]))
+      case "shieldAppDetails":
+        let arguments = call.arguments as? [String: Any] ?? [:]
+        result(manager.shieldAppDetails(childId: arguments["child_id"] as? String ?? "",
+          slug: arguments["app_slug"] as? String ?? ""))
+      case "takeShieldOpen":
+        result(manager.takeShieldOpen(childId: (call.arguments as? [String: Any])?["child_id"] as? String ?? ""))
+      case "endShieldPresentationSession":
+        ShieldPresentationStore.shared.endSession()
+        result(nil)
       case "installedAppInventory":
         let childId = (call.arguments as? [String: Any])?["child_id"] as? String ?? ""
         manager.installedAppInventory(childId: childId) { outcome in

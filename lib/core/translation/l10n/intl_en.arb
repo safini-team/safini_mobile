@@ -1487,5 +1487,142 @@
   "iosInventoryCached": "This is the last successfully synced app list. Open Safini on the child’s iPhone to refresh access.",
   "iosInventoryNotInstalled": "Not installed on this iPhone",
   "iosInventorySetup": "Set up installed-app sharing on the child’s iPhone to see its full list. The catalog below does not show which apps are installed.",
-  "iosInventoryEmpty": "This iPhone reported no installed apps."
+  "iosInventoryEmpty": "This iPhone reported no installed apps.",
+  "iosBlockRestingTitle": "{name} is resting",
+  "@iosBlockRestingTitle": {
+    "description": "iPhone block experience, matching Android",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "iosBlockRestingBody": "That’s all your time for today. It wakes up again tomorrow.",
+  "iosBlockCoinsOnlyBody": "There’s no free time for it today. Unlock some with your coins.",
+  "iosBlockUnavailableBody": "It isn’t open today.",
+  "iosBlockMinutesOf": "{used} / {limit} min",
+  "@iosBlockMinutesOf": {
+    "description": "iPhone block experience, matching Android",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "iosBlockBackIn": "Back in {time}",
+  "@iosBlockBackIn": {
+    "description": "iPhone block experience, matching Android",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "iosBlockUnlock": "Unlock {minutes} min",
+  "@iosBlockUnlock": {
+    "description": "iPhone block experience, matching Android",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "iosBlockEarnTitle": "Or earn more coins",
+  "iosBlockEarnSubtitle": "Finish a task in Safini",
+  "iosBlockConfirmYes": "Yes, unlock it",
+  "iosBlockConfirmNo": "Not yet",
+  "iosBlockUnlocking": "Unlocking…",
+  "iosBlockNeedBody": "Finish a task in Safini to earn them.",
+  "iosBlockTowards": "Towards {minutes} min",
+  "@iosBlockTowards": {
+    "description": "iPhone block experience, matching Android",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "iosBlockEarnCoins": "Earn coins in Safini",
+  "iosBlockPausedTitle": "{name} is paused",
+  "@iosBlockPausedTitle": {
+    "description": "iPhone block experience, matching Android",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "iosBlockPausedBody": "A parent paused this app, so coins can’t open it. Ask them to switch it back on.",
+  "iosBlockDayTitle": "That’s all for today",
+  "iosBlockDayBody": "You’ve used all your screen time. Everything wakes up again tomorrow.",
+  "iosBlockOfflineTitle": "Couldn’t reach Safini",
+  "iosBlockOfflineBody": "Your coins are safe. Get back online and try again.",
+  "iosBlockFailedTitle": "Couldn’t unlock {name}",
+  "@iosBlockFailedTitle": {
+    "description": "iPhone block experience, matching Android",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "iosBlockFailedBody": "Nothing was spent. Open Safini to check your coins and limits.",
+  "iosBlockFailedHint": "Check the connection, your balance and your parent’s limits.",
+  "iosBlockTaskInstead": "Or earn it instead",
+  "iosBlockTaskMeanwhile": "Meanwhile, earn coins",
+  "iosBlockTasksToday": "Today’s tasks",
+  "iosBlockConfirmTitle": "{coins, plural, one{Spend {coins} coin?} other{Spend {coins} coins?}}",
+  "iosBlockConfirmBody": "{minutes, plural, one{That buys {minutes} more minute of {name}. Use it today, it expires at midnight.} other{That buys {minutes} more minutes of {name}. Use them today, they expire at midnight.}}",
+  "iosBlockNeedTitle": "{coins, plural, one{{coins} more coin} other{{coins} more coins}}",
+  "iosBlockUnlockedTitle": "{minutes, plural, one{{minutes} minute, unlocked} other{{minutes} minutes, unlocked}}",
+  "iosBlockReturnHint": "You can return to {name} from your Home Screen.",
+  "iosBlockAllowanceLabel": "Today’s allowance",
+  "iosBlockLastBalance": "Last synced balance",
+  "iosBlockSyncPending": "Your time was purchased. Keep Safini open to finish applying it; do not buy again.",
+  "iosBlockBalanceUnknown": "Balance unavailable",
+  "iosBlockCheckActivity": "Exact usage is available in Screen Time activity.",
+  "iosBlockNoTasks": "No tasks available right now. Ask your parent for a new one.",
+  "@iosBlockConfirmTitle": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "@iosBlockConfirmBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@iosBlockNeedTitle": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "@iosBlockUnlockedTitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@iosBlockReturnHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "iosBlockOpenSafini": "Open Safini",
+  "iosBlockOfferChanged": "This offer changed. Check the new price before confirming."
 }

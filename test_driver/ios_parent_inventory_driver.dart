@@ -3,22 +3,48 @@ import 'dart:io';
 import 'package:integration_test/integration_test_driver.dart';
 
 Future<void> main() async {
+  final android =
+      Platform.environment['SCREEN_TIME_QA_ANDROID_PARENT'] ==
+      'SafiniCampaignParentQA_01a1546c';
   const device = '4B3B552D-7290-43BC-A544-A550855D0F97';
-  if (Platform.environment['SCREEN_TIME_QA_SIMULATOR'] != device) {
+  if (android) {
+    const adb = '/Users/cretto/Library/Android/sdk/platform-tools/adb';
+    final avd = await Process.run(adb, [
+      '-P',
+      '5038',
+      '-s',
+      'emulator-5588',
+      'emu',
+      'avd',
+      'name',
+    ]);
+    if (avd.exitCode != 0 ||
+        !(avd.stdout as String)
+            .split('\n')
+            .map((line) => line.trim())
+            .contains('SafiniCampaignParentQA_01a1546c')) {
+      throw StateError(
+        'Refuse to run outside the dedicated Android parent AVD',
+      );
+    }
+  } else if (Platform.environment['SCREEN_TIME_QA_SIMULATOR'] != device) {
     throw StateError('Run only on the designated parent-only QA simulator');
   }
-  final result = await Process.run('xcrun', [
-    'simctl',
-    'list',
-    'devices',
-    '--json',
-  ]);
-  final devices = (jsonDecode(result.stdout as String)['devices'] as Map).values
-      .expand((list) => list as List);
-  if (!devices.any(
-    (item) => item['udid'] == device && item['state'] == 'Booted',
-  )) {
-    throw StateError('The designated parent simulator must be booted');
+  if (!android) {
+    final result = await Process.run('xcrun', [
+      'simctl',
+      'list',
+      'devices',
+      '--json',
+    ]);
+    final devices = (jsonDecode(result.stdout as String)['devices'] as Map)
+        .values
+        .expand((list) => list as List);
+    if (!devices.any(
+      (item) => item['udid'] == device && item['state'] == 'Booted',
+    )) {
+      throw StateError('The designated parent simulator must be booted');
+    }
   }
   await integrationDriver(
     responseDataCallback: (data) async {
@@ -28,6 +54,9 @@ Future<void> main() async {
       final output = Directory('artifacts/screenshots/ios-child-parent');
       await output.create(recursive: true);
       final report = Map<String, dynamic>.of(data!);
+      report['parent_platform'] = android
+          ? 'Android task-owned emulator'
+          : 'iOS dedicated parent simulator';
       final reported = (report.remove('comparison_bundle_identifiers') as List)
           .cast<String>()
           .toSet();
@@ -72,7 +101,7 @@ Future<void> main() async {
         report['missing_non_apple_visible_app_count'] = missing.length;
         // Keep personal app identifiers out of the persisted validation report.
         await File(
-          '${output.path}/ios_parent_physical_inventory_report.json',
+          '${output.path}/${android ? 'android' : 'ios'}_parent_physical_inventory_report.json',
         ).writeAsString(const JsonEncoder.withIndent('  ').convert(report));
         if (missing.isNotEmpty) {
           throw StateError(

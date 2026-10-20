@@ -7,6 +7,64 @@ import XCTest
 
 class RunnerTests: XCTestCase {
 
+  func testShieldPresentationIsPrivateAndNavigationIsSingleUse() throws {
+    var now = Date(timeIntervalSince1970: 1_000)
+    let store = ShieldPresentationStore(service: "com.safini.qa.shield.\(UUID().uuidString)", now: { now })
+    defer { store.clear() }
+    store.savePolicy(["child_id": "qa-a", "apps": [["app_slug": "qa-game", "is_blocked": true]],
+      "token_slugs": ["native-only-key": "qa-game"]])
+    XCTAssertTrue(store.saveContent(childId: "qa-a", balance: 35,
+      tasks: [["id": "qa-task", "title": "QA task", "coins": 5]], offers: []))
+    XCTAssertFalse(store.saveContent(childId: "qa-b", balance: 999, tasks: [], offers: []))
+    let app = try XCTUnwrap(store.app(forTokenKey: "native-only-key"))
+    XCTAssertEqual(app["balance"] as? Int, 35)
+    XCTAssertNil(app["token_slugs"])
+    store.queueOpen(app)
+    XCTAssertNil(store.takeOpen(childId: "qa-b"))
+    XCTAssertNil(store.takeOpen(childId: "qa-a"))
+    store.queueOpen(app)
+    let intent = try XCTUnwrap(store.takeOpen(childId: "qa-a"))
+    XCTAssertEqual(intent["app_slug"] as? String, "qa-game")
+    XCTAssertNil(intent["native-only-key"])
+    XCTAssertNil(store.takeOpen(childId: "qa-a"))
+    store.queueOpen(app)
+    now = now.addingTimeInterval(301)
+    XCTAssertNil(store.takeOpen(childId: "qa-a"))
+  }
+
+  func testShieldPresentationSignOutAndChildSwitchCannotLeakWallet() throws {
+    let store = ShieldPresentationStore(service: "com.safini.qa.shield.\(UUID().uuidString)")
+    defer { store.clear() }
+    store.savePolicy(["child_id": "qa-a", "apps": [["app_slug": "qa-game"]],
+      "token_slugs": ["native-only-key": "qa-game"]])
+    XCTAssertTrue(store.saveContent(childId: "qa-a", balance: 35, tasks: [], offers: []))
+    store.endSession()
+    XCTAssertNil(store.content(childId: "qa-a"))
+    XCTAssertEqual(store.read("policy")?["child_id"] as? String, "qa-a")
+    XCTAssertTrue(store.saveContent(childId: "qa-a", balance: 35, tasks: [], offers: []))
+    store.savePolicy(["child_id": "qa-b", "apps": [], "token_slugs": [:]])
+    XCTAssertNil(store.content(childId: "qa-a"))
+    XCTAssertNil(store.app(forTokenKey: "native-only-key"))
+  }
+
+  func testShieldPresentationExpiresOffersBeforeLastSyncedBalance() throws {
+    var now = Date(timeIntervalSince1970: 1_000)
+    let store = ShieldPresentationStore(service: "com.safini.qa.shield.\(UUID().uuidString)", now: { now })
+    defer { store.clear() }
+    store.savePolicy(["child_id": "qa-a", "apps": [["app_slug": "qa-game"]], "token_slugs": [:]])
+    XCTAssertTrue(store.saveContent(childId: "qa-a", balance: 35,
+      tasks: [["id": "qa-task", "title": "Read", "coins": 5]],
+      offers: [["app_slug": "qa-game", "can_redeem": true, "redeem_coin_cost": 20, "redeem_reward_minutes": 15]]))
+    XCTAssertEqual(store.app(childId: "qa-a", slug: "qa-game")?["redeem_coin_cost"] as? Int, 20)
+    now = now.addingTimeInterval(301)
+    let stale = try XCTUnwrap(store.app(childId: "qa-a", slug: "qa-game"))
+    XCTAssertEqual(stale["balance"] as? Int, 35)
+    XCTAssertNil(stale["tasks"])
+    XCTAssertNil(stale["redeem_coin_cost"])
+    now = now.addingTimeInterval(86_400)
+    XCTAssertNil(store.app(childId: "qa-a", slug: "qa-game")?["balance"])
+  }
+
   func testShieldButtonsNavigateWithoutGrantingAccess() {
     if #available(iOS 26.5, *) {
       XCTAssertEqual(ShieldActionExtension.response(to: .primaryButtonPressed), .openParentalControlsApp)

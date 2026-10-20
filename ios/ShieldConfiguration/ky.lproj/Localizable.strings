@@ -4,3 +4,11 @@
 "shield.open" = "Safini’ни ачуу";
 "shield.app" = "Бул колдонмо";
 "shield.website" = "Бул сайт";
+"shield.paused" = "Ата-энең колдонмону тындырган. Тыйындар аны ача албайт.";
+"shield.dayCap" = "Бүгүнкү экран убактың бүттү.";
+"shield.allowanceUsed" = "Бүгүнкү убакыт колдонулду: %d / %d мүн";
+"shield.balance" = "Акыркы жаңыртылган баланс: %d тыйын";
+"shield.price" = "%d мүнөткө ачуу · %d тыйын";
+"shield.reset" = "%d саат %d мүнөттөн кийин";
+"shield.task" = "Тап: %@ · %d тыйын";
+"shield.openDetails" = "Маалымат жана тапшырмалар үчүн Safini’ни ач.";
