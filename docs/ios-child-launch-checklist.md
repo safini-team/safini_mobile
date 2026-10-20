@@ -6,7 +6,7 @@ Drafts are stacked: [#197 authorization/sync/status](https://github.com/safini-t
 [#198 branded shields](https://github.com/safini-team/safini_mobile/pull/198),
 [#202 parent rules and simulator fixes](https://github.com/safini-team/safini_mobile/pull/202),
 [#203 launch evidence](https://github.com/safini-team/safini_mobile/pull/203),
-and the follow-up startup fix (this draft).
+and [#205 startup freeze and picker diagnosis](https://github.com/safini-team/safini_mobile/pull/205).
 
 **Release decision: BLOCKED.** Keep `lib/core/config/platform_support.dart` gated.
 `IOS_CHILD_MODE_PREVIEW=true` enables debug QA only. Individual authorization
@@ -44,13 +44,25 @@ No merge, deploy, store submission or production configuration change is authori
   Time grant. Login and normal preview are restored; Apple's new grant prompt
   is open and action-time permission is pending. Future runs must pass
   `--keep-app-running`. The Apple Account was preserved.
+- [x] Produced a **development-signed Debug QA package** for physical testing.
+  Deep/strict signature verification passes; all five signed binaries have the
+  expected Family Controls/App Group grants, and their profiles permit those
+  effective grants. Four registered devices are common to the five profiles.
+  No physical installation was performed. This is not a distribution export.
+- [x] Found a cached-profile difference: ScreenTimeReport's profile permits an
+  App Group that its actual signature does **not** request. Refresh that profile
+  before the strict distribution check. New shield distribution profiles and a
+  distribution signing identity are also absent from the local cache.
+- [x] Native source passes [CI at 78674ec](https://github.com/safini-team/safini_mobile/actions/runs/39368233426): full Flutter analysis/tests, Swift policy tests and unsigned iOS build. Android build intentionally skipped by check selection.
 - [ ] Actual target selection and enforcement remain blocked by the simulator's
   missing inventory. Signed physical validation below is still required.
 
 [Investigation and sources](ios-child-validation/picker-investigation.md) ·
 [Sanitized OS diagnostics](ios-child-validation/picker-root-cause.json) ·
 [Initial bounded live regression](ios-child-validation/empty-selection-regression.json) ·
-[Follow-up automated validation](ios-child-validation/picker-fix-validation.json).
+[Follow-up automated validation](ios-child-validation/picker-fix-validation.json) ·
+[Signed QA capability receipt](ios-child-validation/signed-device-qa-summary.json) ·
+[Cached signing gaps](ios-child-validation/cached-signing-summary.json).
 
 ## Linear reconciliation
 
@@ -119,7 +131,10 @@ invites, auth sessions and Apple tokens are excluded from the drafts.
 Fixed roles: **14 PM** (`4E941E3B-D8DA-40EB-A30C-E032EDD62FFD`) is the child;
 **Safini Campaign Parent Only QA** (`4B3B552D-7290-43BC-A544-A550855D0F97`)
 is parent-only. Both are iPhone 14 Pro Max / iOS 26.5. The user's Apple Account
-and app data on 14 PM were preserved. Demo email credentials were explicitly
+on 14 PM was preserved. Earlier tests retained the QA app's local state; the
+later Flutter drive cleanup removed that app, its local login and its Screen
+Time grant. The normal app and demo login are restored, with renewed grant
+approval pending as recorded above. Demo email credentials were explicitly
 authorized; no password is recorded here.
 
 - [x] Real Android parent login/pairing/rule/status smoke passed on task-owned
@@ -201,7 +216,7 @@ recording. Repeat parent operations with iPhone and Android where available.
 | App selection | Real matching app token per rule; reject empty/category/website/duplicates; complete linking; revoke/re-authorize for relinking. No surrogate tokens. |
 | Parent rules | Add/block/unblock/lower/remove caps; remove all restrictions; add an unmapped rule. Parent save → foreground child sync → actual shield/release → correct parent observation. |
 | Daily/global limits | Timed low per-app cap, zero cap and aggregate cap; manual/global block overrides bonus; unselected apps outside coverage. Cross threshold with Safini force-quit. |
-| Earn/redeem | Existing simulator earning check repeated on phone; successful debit recorded once in ledger, extended native threshold, re-shield after allowance. Post-purchase sync failure/retry must not debit twice. |
+| Earn/redeem | Existing simulator earning check repeated on phone; successful debit recorded once in ledger, extended native threshold, re-shield after allowance. Include first linking after earlier same-day usage and lowering a cap below already-used time before redeeming: record the actual usable added allowance. Post-purchase sync failure/retry must not debit twice. |
 | Parent status | Approved/denied/revoked, partial/full mapping and monitor failure; right child and truthful timestamps; stale/offline status never claims current protection. Both parent platforms. |
 | Offline | Download rules, disconnect child, kill/reopen; cached shields/limits persist; redemption rejected; new parent rules wait for reconnect/foreground sync; verify recovery. |
 | Termination/reboot | Cross threshold while Safini is killed; reboot phone, verify shield/accounting before opening Safini; no duplicate allowance. Simulator route persistence is insufficient. |
@@ -214,7 +229,15 @@ recording. Repeat parent operations with iPhone and Android where available.
 
 - [ ] Designate the physical child phone. The connected personal iPhone was not
   installed, reset or reconfigured.
-- [ ] Verify signing/Family Controls approvals for all five IDs. App Group
+- [ ] Verify signing/Family Controls approvals for all five IDs. Cached valid
+  development profiles exist for all five; cached distribution profiles exist
+  for Runner/monitor/report, with none found for the two shield targets. A usable
+  development signing identity is available; no usable distribution identity was
+  found locally. Refresh the report profile to remove its unused App Group
+  permission; the signed report binary has no App Group access. The developer
+  portal was not queried. This cache inspection
+  does not establish whether Apple has approved distribution for the new targets.
+- [ ] Produce and verify the final signed distribution export. App Group
   `group.com.safini.app` belongs only to Runner and monitor; Runner retains
   Sign in with Apple. Do not add groups/networking to report/configuration/action.
 - [ ] Complete the matrix and attach dated evidence to SAF-259 for the exact
@@ -254,7 +277,9 @@ python3 scripts/ios/check_screen_time_bundle.py /path/to/exported/Runner.app --d
 Live policy/status observation test: `integration_test/ios_child_setup_smoke_test.dart`, driver
 `test_driver/ios_child_setup_driver.dart`. It uses the already authenticated QA
 install, refuses other accounts/children, saves only allowlisted report fields,
-and never changes rules. Normal app status uploads still run. The Android parent smoke is
+and never changes rules. **Always pass `--keep-app-running`: default Flutter drive
+cleanup uninstalls the app and removes its local login/grant.** Normal app status
+uploads still run. The Android parent smoke is
 `integration_test/ios_parent_status_smoke_test.dart`.
 
 Apple references: [standalone authorization](https://developer.apple.com/documentation/familycontrols/authorizationcenter/requestauthorization(for:)),

@@ -32,5 +32,17 @@
     "empty-selection-simulator-packaging.log": {
       "sha256": "40b9d280d8f1ecff930f204d67fa72187b8d7f65e4f57ae55d105f5929217063"
     }
-  }
+  },
+  "final_shared_guard_ui": {
+    "normal_setup_responsive": true,
+    "initial_authorization_prompt_opened": true,
+    "renewed_grant_awaiting_user": true
+  },
+  "source_ci": {
+    "head": "78674ec89f7ab8a697c63e7a3ab3671cf50325d6",
+    "run": "https://github.com/safini-team/safini_mobile/actions/runs/39368233426",
+    "conclusion": "success",
+    "android_build": "intentionally skipped"
+  },
+  "signed_development_build": "passed; see signed-device-qa-summary.json for effective grants and cached-profile difference"
 }

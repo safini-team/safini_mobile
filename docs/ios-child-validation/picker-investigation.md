@@ -70,6 +70,23 @@ entitlements of Apple's simulator agents or mint application tokens from bundle
 IDs. The remaining release proof must use a signed physical iPhone with ordinary
 user authorization and installed target apps. Keep the release gate.
 
+## Signed physical QA preparation
+
+A development-signed Debug preview was built from the final native revision and
+verified with deep/strict signature checks. All five effective signatures have
+Family Controls; only Runner and monitor have the App Group. Their profiles
+permit the effective grants, with four registered devices common to all five.
+[Signed capability receipt](signed-device-qa-summary.json) and
+[package hash](signed-qa-package-summary.json). The IPA remains local and is not
+included in this repository. No physical installation was performed.
+
+The cached report profile permits an unused App Group although the report's
+actual signed entitlements do not request it. Refresh that profile before strict
+distribution validation. No usable distribution identity or distribution profiles
+for the two new shield targets were found locally. This cache inspection does
+not query Apple's portal or prove whether distribution approval exists there.
+[Cached signing summary](cached-signing-summary.json).
+
 ## Reproduction without reading user data
 
 Use the designated UUID explicitly; do not use `booted` or reset a simulator.
