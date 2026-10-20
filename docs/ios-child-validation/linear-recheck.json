@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-10-20T04:30:00Z",
+  "SAF-259": "In Progress",
+  "SAF-155": "Todo",
+  "SAF-154": "Done",
+  "SAF-156": "Done",
+  "linear_mutations_performed": false,
+  "note": "SAF-259 transitioned after the GitHub draft was attached; signed-device acceptance remains outstanding. Verify current distribution capability/profile coverage, rather than assume the historical entitlement request is still unsubmitted.",
+  "SAF-135": "Done (September 23, 2026); historical distribution request marked complete"
+}

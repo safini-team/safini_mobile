@@ -38,12 +38,15 @@ No merge, deploy, store submission or production configuration change is authori
 - [x] Built and exercised a separate permission-free local QA target app,
   `com.safini.qa.Playground`, to test whether a separate third-party app populates
   inventory. Foreground use: approximately 122 seconds, including three Play taps.
-- [ ] Restore Safini authorization on 14 PM, then check the separate QA target and
-  rerun the bounded final live regression. Flutter drive's default cleanup
-  uninstalled the app after the initial pass, removing its QA login and Screen
-  Time grant. Login and normal preview are restored; Apple's new grant prompt
-  is open and action-time permission is pending. Future runs must pass
-  `--keep-app-running`. The Apple Account was preserved.
+- [x] Restored Safini access and ran the **final shared-guard live regression**:
+  correct QA child, authorization approved, policy loaded, no sync failure,
+  **3 ms** reapplication, zero mappings. The separate Playground search and
+  expanded Games category still supply no individual app. No token was substituted.
+- [x] Corrected Flutter drive cleanup with `--keep-app-running`. Normal preview
+  restored without uninstall; all five simulator grants pass. A child-only reboot
+  retained login/pairing/picker access. The parent's fresh **11:55 AM** status is
+  **Setup needs attention**, with the 45-minute rule, no overall cap and 100 coins.
+  This does not prove shield or counter persistence.
 - [x] Produced a **development-signed Debug QA package** for physical testing.
   Deep/strict signature verification passes; all five signed binaries have the
   expected Family Controls/App Group grants, and their profiles permit those
@@ -53,13 +56,13 @@ No merge, deploy, store submission or production configuration change is authori
   App Group that its actual signature does **not** request. Refresh that profile
   before the strict distribution check. New shield distribution profiles and a
   distribution signing identity are also absent from the local cache.
-- [x] Native source passes [CI at 78674ec](https://github.com/safini-team/safini_mobile/actions/runs/39368233426): full Flutter analysis/tests, Swift policy tests and unsigned iOS build. Android build intentionally skipped by check selection.
+- [x] Final draft [CI at 94f4a02](https://github.com/safini-team/safini_mobile/actions/runs/39369180902) passes: full Flutter analysis/tests, Swift policy tests and unsigned iOS build. Android build intentionally skipped by check selection.
 - [ ] Actual target selection and enforcement remain blocked by the simulator's
   missing inventory. Signed physical validation below is still required.
 
 [Investigation and sources](ios-child-validation/picker-investigation.md) ·
 [Sanitized OS diagnostics](ios-child-validation/picker-root-cause.json) ·
-[Initial bounded live regression](ios-child-validation/empty-selection-regression.json) ·
+[Final bounded live regression](ios-child-validation/restored-access-live-regression.json) ·
 [Follow-up automated validation](ios-child-validation/picker-fix-validation.json) ·
 [Signed QA capability receipt](ios-child-validation/signed-device-qa-summary.json) ·
 [Cached signing gaps](ios-child-validation/cached-signing-summary.json).
@@ -71,7 +74,7 @@ not used as proof that implementation is absent.
 
 | Issue | Current state | Work / remaining evidence |
 | --- | --- | --- |
-| [SAF-259](https://linear.app/safini-team/issue/SAF-259) | Todo; release child entry is gated. | Signed physical matrix below remains the release blocker. |
+| [SAF-259](https://linear.app/safini-team/issue/SAF-259) | In Progress (rechecked October 20, 10:30 UTC+06); release child entry is gated. | Signed physical matrix below remains the release blocker. |
 | [SAF-154](https://linear.app/safini-team/issue/SAF-154) | Done; native status upload and parent display already exist in PR #83. The old “nothing sent” description is stale. | #197 hardens child identity, freshness and failure reporting. Observe a signed child from both parent platforms. |
 | [SAF-156](https://linear.app/safini-team/issue/SAF-156) | Done; mapping, Device Activity and Managed Settings already exist in PR #83. The old iOS no-op description is stale. | Persistence/preflight fixes and reachable parent catalog are prepared. Real thresholds/shields remain unverified. |
 | [SAF-155](https://linear.app/safini-team/issue/SAF-155) | Todo; monitor/App Group/system shields already exist. | #198 adds configuration/action extensions. Their appearance, actions and distribution grants still need physical validation. |
@@ -133,8 +136,8 @@ Fixed roles: **14 PM** (`4E941E3B-D8DA-40EB-A30C-E032EDD62FFD`) is the child;
 is parent-only. Both are iPhone 14 Pro Max / iOS 26.5. The user's Apple Account
 on 14 PM was preserved. Earlier tests retained the QA app's local state; the
 later Flutter drive cleanup removed that app, its local login and its Screen
-Time grant. The normal app and demo login are restored, with renewed grant
-approval pending as recorded above. Demo email credentials were explicitly
+Time grant. The normal app, demo login and renewed grant are restored; the final bounded
+live replay passes as recorded above. Demo email credentials were explicitly
 authorized; no password is recorded here.
 
 - [x] Real Android parent login/pairing/rule/status smoke passed on task-owned
@@ -182,6 +185,12 @@ authorized; no password is recorded here.
   observed outside Safini; this does not establish a universal simulator limitation.
 - [x] Parent still reports **Setup needs attention**, with a fresh **9:25 AM**
   observation, the restored 45-minute rule, no overall cap, and **100 coins**.
+- [x] **Restored-access follow-up, 11:52–11:59 (UTC+06):** final native live
+  policy reapply **3 ms**, authorization approved, no sync failure, no mappings.
+  Search for the separate QA Playground remains empty; Games expands with no
+  app rows. Normal preview restored without uninstall; child-only reboot retained
+  login, pairing and picker access. Parent status advanced to **11:55 AM** and
+  correctly stayed **Setup needs attention**. Balance stays 100.
 - [ ] **App selection remains blocked in this iOS 26.5 simulator environment:**
   no matching individual app token is available. Actual YouTube is not installed.
   No token was fabricated or substituted. Shields, elapsed thresholds, successful
@@ -236,7 +245,9 @@ recording. Repeat parent operations with iPhone and Android where available.
   found locally. Refresh the report profile to remove its unused App Group
   permission; the signed report binary has no App Group access. The developer
   portal was not queried. This cache inspection
-  does not establish whether Apple has approved distribution for the new targets.
+  does not establish current distribution capability coverage for the new targets.
+  Related SAF-135 is marked Done (September 23); verify existing approval and
+  generate the needed profiles rather than assume a new request is unsubmitted.
 - [ ] Produce and verify the final signed distribution export. App Group
   `group.com.safini.app` belongs only to Runner and monitor; Runner retains
   Sign in with Apple. Do not add groups/networking to report/configuration/action.

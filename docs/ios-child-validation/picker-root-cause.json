@@ -65,10 +65,14 @@
     "networking": false,
     "foreground_seconds_approx": 122,
     "play_taps": 3,
-    "inventory_result": "pending restored Safini authorization",
+    "inventory_result": "No Playground search results; Games expanded without individual app rows after renewed authorization.",
     "normal_demo_login_restored": true,
-    "screen_time_reauthorization": "new Apple prompt open; user confirmation pending",
+    "screen_time_reauthorization": "Restored; final authenticated native status approved.",
     "test_runner_correction": "Pass --keep-app-running; default flutter drive cleanup uninstalls the application.",
-    "apple_account_preserved": true
+    "apple_account_preserved": true,
+    "final_live_policy_reapply_ms": 3,
+    "normal_preview_restored_without_uninstall": true,
+    "child_only_reboot_session_and_picker_access_preserved": true,
+    "parent_status": "Setup needs attention, 11:55 AM (UTC+06); 45-minute YouTube cap; no global cap; wallet 100."
   }
 }

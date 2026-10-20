@@ -40,21 +40,31 @@ completion time. This fix does not claim the Apple inventory is repaired.
 
 A small native app built from local source (`com.safini.qa.Playground`) requests
 no permissions and has no networking. Its Play button and counter work. It spent
-about 122 seconds in the foreground, including three Play taps, to check whether
-a separate non-system app supplies inventory. Its picker result is pending
-restored Safini authorization.
+about 122 seconds in the foreground, including three Play taps. After restored
+Safini authorization, searching Playground still produced no results; Games
+expanded without any individual application rows. No substitute token was saved.
 
 The first live regression completed in 6 ms. Flutter drive then uninstalled its
 test app as its default cleanup, removing the demo login and Screen Time grant.
 A subsequent run correctly refused to proceed with a missing QA account. The
-normal preview and approved demo login have been restored. A new Apple grant
-prompt is open; action-time approval and Apple authentication may be needed.
+approved demo login and access are now restored. The **final shared-guard live
+regression passes**, with approved authorization, the intended child, loaded
+policy, no sync failure and **3 ms** policy reapplication. It reports zero mapped
+apps and inactive monitoring/shields; it does not claim enforcement.
+[Final live receipt](restored-access-live-regression.json).
+
 Use `flutter drive --keep-app-running` for every further live run, then replace
 the harness with the normal preview using `simctl install` without uninstalling.
-The Apple Account remains intact. The final shared guard passes 35 focused
-Flutter tests, clean analysis, 12 Swift policy tests, four native XTests and both
-simulator/unsigned release packaging checks; the final authenticated live replay
-is pending that renewed grant.
+That replacement was completed and its five-bundle simulator grants pass. After
+a child-only shutdown/boot, the normal app retained the login, pairing and picker
+access. The user's Apple Account remains intact. Parent Limits shows a fresh
+11:55 AM (UTC+06) **Setup needs attention** observation, the 45-minute YouTube rule,
+no overall cap and 100 coins. This proves state/status persistence only.
+
+The final shared guard also passes 35 focused Flutter tests, clean analysis,
+12 Swift policy tests, four native XTests and simulator/unsigned release packaging.
+[CI at 94f4a02](https://github.com/safini-team/safini_mobile/actions/runs/39369180902)
+passes all selected jobs; Android build was intentionally skipped.
 
 ## Other implementations and published reports
 
@@ -65,10 +75,28 @@ is pending that renewed grant.
 - [expo-app-blocker's source and usage guide](https://github.com/eylonshm/expo-app-blocker): uses the same native inline/modal picker and describes physical-device requirements. It provides no simulator inventory bypass.
 - [OpenAppLock's implementation notes](https://github.com/brendan-ch/OpenAppLock/blob/main/AGENTS.md): reports limited simulator picker inventory and no DeviceActivity callbacks. These are that author's observations, not a guarantee about all runtimes.
 
-No reviewed implementation supplies a supported way for an app to repair the
-entitlements of Apple's simulator agents or mint application tokens from bundle
-IDs. The remaining release proof must use a signed physical iPhone with ordinary
-user authorization and installed target apps. Keep the release gate.
+No reviewed implementation supplies a supported repair for the failing Apple
+simulator agents. Apple also documents two different public APIs worth separating
+from the picker-based shield and timed-limit path:
+
+- [FamilyActivityData](https://developer.apple.com/documentation/familycontrols/familyactivitydata)
+  exists from iOS 26.4. It requires `approvedWithDataAccess` and the separate
+  app-and-website-usage entitlement. Apple permits development/testing in any
+  region, but customer installations require both EU location and an EU Apple
+  Account region. It is not a general inventory replacement for this campaign
+  or Safini's iOS 17.4 deployment baseline. No broader usage-data access was added.
+- [ApplicationSettings.blockedApplications](https://developer.apple.com/documentation/managedsettings/applicationsettings/blockedapplications-swift.property)
+  accepts application objects, including the public
+  [bundle-identifier initializer](https://developer.apple.com/documentation/managedsettings/application/init(bundleidentifier:)).
+  Apple describes this setting as hiding apps and preventing launches. Replacing
+  the configured shield flow with app hiding would not validate the existing
+  token-based monitoring, branded shield or earned-time behavior. No such
+  replacement was introduced, and no application token was invented.
+
+The remaining release proof must use a signed physical iPhone with ordinary
+individual authorization and installed matching target apps. Keep the release
+gate. The inventory failure is observed on this simulator; it is not a claim
+that every simulator/runtime has the same behavior.
 
 ## Signed physical QA preparation
 

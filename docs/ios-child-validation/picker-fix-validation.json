@@ -9,7 +9,7 @@
   "simulator_packaging": "pass",
   "release_packaging": "pass",
   "signed_distribution_verified": false,
-  "live_final_regression": "pending after restoring demo login; initial guarded implementation completed policy reapply in 6 ms",
+  "live_final_regression": "pass; restored access, correct QA identity, policy loaded, policy reapply 3 ms, no sync failure, zero mappings",
   "evidence_files": {
     "empty-selection-flutter-tests.log": {
       "sha256": "b2980b5320714fa28f0595e57b3f1e535163aeadad7352a9103e100dd410a99d"
@@ -31,18 +31,31 @@
     },
     "empty-selection-simulator-packaging.log": {
       "sha256": "40b9d280d8f1ecff930f204d67fa72187b8d7f65e4f57ae55d105f5929217063"
+    },
+    "restored-access-final-live.log": {
+      "sha256": "ecc21c73f241cc815fbf0a34879aa95135d9adddc22b4c1d602b8642b70fbc7a"
+    },
+    "restored-normal-preview-build.log": {
+      "sha256": "8025e03dad0721a97bc71668fdd49851977f581287c48cad394ca1c639451579"
+    },
+    "restored-normal-packaging.log": {
+      "sha256": "40b9d280d8f1ecff930f204d67fa72187b8d7f65e4f57ae55d105f5929217063"
     }
   },
   "final_shared_guard_ui": {
     "normal_setup_responsive": true,
     "initial_authorization_prompt_opened": true,
-    "renewed_grant_awaiting_user": true
+    "renewed_grant_awaiting_user": false,
+    "authorization": "approved",
+    "normal_preview_restored_without_uninstall": true,
+    "child_only_reboot_session_and_picker_access_preserved": true
   },
   "source_ci": {
-    "head": "78674ec89f7ab8a697c63e7a3ab3671cf50325d6",
-    "run": "https://github.com/safini-team/safini_mobile/actions/runs/39368233426",
+    "head": "94f4a023aff0287379c645e25bc94bb55f9b95d2",
+    "run": "https://github.com/safini-team/safini_mobile/actions/runs/39369180902",
     "conclusion": "success",
     "android_build": "intentionally skipped"
   },
-  "signed_development_build": "passed; see signed-device-qa-summary.json for effective grants and cached-profile difference"
+  "signed_development_build": "passed; see signed-device-qa-summary.json for effective grants and cached-profile difference",
+  "live_report": "restored-access-live-regression.json"
 }
