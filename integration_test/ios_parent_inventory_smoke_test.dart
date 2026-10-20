@@ -95,11 +95,20 @@ void main() {
         );
     expect(inventory.available, isTrue);
     expect(inventory.apps.length, greaterThan(8));
-    final playground = inventory.apps.singleWhere(
+    const blockPlayground = bool.fromEnvironment(
+      'SCREEN_TIME_QA_BLOCK_PLAYGROUND',
+    );
+    // A physical child can have its own installed apps without our simulator's
+    // disposable Playground. Only require that app for the opt-in block test.
+    final playgrounds = inventory.apps.where(
       (item) => item.packageName == 'com.safini.qa.Playground',
     );
-    expect(playground.alwaysAllowed, isFalse);
-    expect(playground.appSlug, startsWith('ios:'));
+    final playground = playgrounds.isEmpty ? null : playgrounds.single;
+    if (blockPlayground) {
+      expect(playground, isNotNull);
+      expect(playground!.alwaysAllowed, isFalse);
+      expect(playground.appSlug, startsWith('ios:'));
+    }
     await tap(find.text(s.addAnAppLimit));
     final search = find.byKey(const ValueKey('installed-app-search'));
     await until(
@@ -117,15 +126,16 @@ void main() {
         reason: 'An enumerated app is missing from parent UI',
       );
     }
-    await tester.enterText(search, playground.packageName);
-    await tester.pump(const Duration(milliseconds: 300));
-    const blockPlayground = bool.fromEnvironment(
-      'SCREEN_TIME_QA_BLOCK_PLAYGROUND',
+    await tester.enterText(
+      search,
+      playground?.packageName ?? 'com.apple.mobilesafari',
     );
+    await tester.pump(const Duration(milliseconds: 300));
     if (blockPlayground) {
+      final target = playground!;
       await tap(
         find.byWidgetPredicate(
-          (widget) => widget is Text && widget.data == playground.appName,
+          (widget) => widget is Text && widget.data == target.appName,
         ),
       );
       await tap(find.text(s.blockSegment));
@@ -139,7 +149,7 @@ void main() {
           (await getIt<ParentAppBlockingService>().fetchAppRules(child)).fold(
             (failure) => throw StateError('Cannot read back the QA rule'),
             (items) =>
-                items.singleWhere((item) => item.appSlug == playground.appSlug),
+                items.singleWhere((item) => item.appSlug == target.appSlug),
           );
       expect(saved.isBlocked, isTrue);
     }
@@ -151,8 +161,10 @@ void main() {
           .map((item) => item.packageName)
           .toList(),
       'every_reported_app_searchable': true,
-      'outside_catalog_app_visible': true,
-      'qa_playground_slug': playground.appSlug,
+      'outside_catalog_app_visible': inventory.apps.any(
+        (item) => item.appSlug?.startsWith('ios:') == true,
+      ),
+      'qa_playground_slug': playground?.appSlug,
       'rules_changed': blockPlayground,
       'qa_playground_block_saved': blockPlayground,
       'enforcement_proven': false,
