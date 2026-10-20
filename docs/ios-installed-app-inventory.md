@@ -91,3 +91,9 @@ Check EU customer eligibility and the App Store distribution entitlement/profile
 separately from development signing. Do not infer physical success from tests,
 simulator grants or accepted Managed Settings setters. The backend feature flag
 remains an access switch; turning it false preserves saved native restrictions.
+
+The consolidated review target is [mobile #208](https://github.com/safini-team/safini_mobile/pull/208)
+against current main, including the earlier iPhone draft stack (#197, #198,
+#202, #203, #205, #206, #207). It remains a draft; none of those mobile PRs
+was merged. Build the isolated branch, with normal `lib/main.dart`, rather
+than the shared checkout or an older preview package.
