@@ -1580,6 +1580,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosAppCatalogSearchHint": MessageLookupByLibrary.simpleMessage(
       "Search app catalog",
     ),
+    "iosInventoryAllow": MessageLookupByLibrary.simpleMessage(
+      "Share installed apps",
+    ),
+    "iosInventoryCached": MessageLookupByLibrary.simpleMessage(
+      "This is the last successfully synced app list. Open Safini on the child’s iPhone to refresh access.",
+    ),
+    "iosInventoryEmpty": MessageLookupByLibrary.simpleMessage(
+      "This iPhone reported no installed apps.",
+    ),
+    "iosInventoryNotInstalled": MessageLookupByLibrary.simpleMessage(
+      "Not installed on this iPhone",
+    ),
+    "iosInventoryPermission": MessageLookupByLibrary.simpleMessage(
+      "Allow app data access to share the installed-app list with your parent.",
+    ),
+    "iosInventoryPrivacy": MessageLookupByLibrary.simpleMessage(
+      "With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.",
+    ),
+    "iosInventorySetup": MessageLookupByLibrary.simpleMessage(
+      "Set up installed-app sharing on the child’s iPhone to see its full list. The catalog below does not show which apps are installed.",
+    ),
+    "iosInventoryTitle": MessageLookupByLibrary.simpleMessage("Installed apps"),
+    "iosInventoryUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Installed-app sharing requires iOS 26.4 or later. Customer access is available in the EU with an EU-region Apple Account.",
+    ),
     "iosScreenTimeAllow": MessageLookupByLibrary.simpleMessage(
       "Allow Screen Time",
     ),

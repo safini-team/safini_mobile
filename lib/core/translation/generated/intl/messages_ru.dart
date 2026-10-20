@@ -1599,6 +1599,33 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosAppCatalogSearchHint": MessageLookupByLibrary.simpleMessage(
       "Поиск по каталогу приложений",
     ),
+    "iosInventoryAllow": MessageLookupByLibrary.simpleMessage(
+      "Поделиться списком приложений",
+    ),
+    "iosInventoryCached": MessageLookupByLibrary.simpleMessage(
+      "Это последний успешно синхронизированный список. Откройте Safini на iPhone ребёнка, чтобы обновить доступ.",
+    ),
+    "iosInventoryEmpty": MessageLookupByLibrary.simpleMessage(
+      "Этот iPhone сообщил, что установленных приложений нет.",
+    ),
+    "iosInventoryNotInstalled": MessageLookupByLibrary.simpleMessage(
+      "Не установлено на этом iPhone",
+    ),
+    "iosInventoryPermission": MessageLookupByLibrary.simpleMessage(
+      "Разрешите доступ к данным приложений, чтобы поделиться списком с родителем.",
+    ),
+    "iosInventoryPrivacy": MessageLookupByLibrary.simpleMessage(
+      "С вашего разрешения Safini передаёт родителю названия и идентификаторы приложений. Отчёты об использовании остаются на этом iPhone.",
+    ),
+    "iosInventorySetup": MessageLookupByLibrary.simpleMessage(
+      "Настройте передачу списка на iPhone ребёнка, чтобы увидеть все приложения. Каталог ниже не показывает, какие приложения установлены.",
+    ),
+    "iosInventoryTitle": MessageLookupByLibrary.simpleMessage(
+      "Установленные приложения",
+    ),
+    "iosInventoryUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Для передачи списка нужна iOS 26.4 или новее. Для пользователей функция доступна в ЕС с Аккаунтом Apple региона ЕС.",
+    ),
     "iosScreenTimeAllow": MessageLookupByLibrary.simpleMessage(
       "Разрешить экранное время",
     ),

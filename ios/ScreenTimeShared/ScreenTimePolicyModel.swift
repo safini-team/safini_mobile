@@ -22,6 +22,10 @@ struct ScreenTimePolicy: Codable, Equatable {
       .map(\.app_slug))
   }
 
+  func requiredAppSlugs(installedSlugs: Set<String>?) -> Set<String> {
+    installedSlugs.map { requiredAppSlugs.intersection($0) } ?? requiredAppSlugs
+  }
+
   var timeZone: TimeZone { TimeZone(identifier: family_timezone) ?? .gmt }
   func bonusIsCurrent(at now: Date) -> Bool {
     let formatter = ISO8601DateFormatter()

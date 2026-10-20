@@ -1645,6 +1645,33 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosAppCatalogSearchHint": MessageLookupByLibrary.simpleMessage(
       "Колдонмолор каталогунан издөө",
     ),
+    "iosInventoryAllow": MessageLookupByLibrary.simpleMessage(
+      "Колдонмолордун тизмесин бөлүшүү",
+    ),
+    "iosInventoryCached": MessageLookupByLibrary.simpleMessage(
+      "Бул акыркы ийгиликтүү шайкештирилген тизме. Уруксатты жаңыртуу үчүн баланын iPhone түзмөгүнөн Safini’ни ачыңыз.",
+    ),
+    "iosInventoryEmpty": MessageLookupByLibrary.simpleMessage(
+      "Бул iPhone орнотулган колдонмолор жок экенин билдирди.",
+    ),
+    "iosInventoryNotInstalled": MessageLookupByLibrary.simpleMessage(
+      "Бул iPhone түзмөгүндө орнотулган эмес",
+    ),
+    "iosInventoryPermission": MessageLookupByLibrary.simpleMessage(
+      "Тизмени ата-энеңиз менен бөлүшүү үчүн колдонмо маалыматтарына уруксат бериңиз.",
+    ),
+    "iosInventoryPrivacy": MessageLookupByLibrary.simpleMessage(
+      "Сиздин уруксатыңыз менен Safini колдонмолордун аттарын жана идентификаторлорун ата-энеңизге жөнөтөт. Колдонуу отчеттору ушул iPhone түзмөгүндө калат.",
+    ),
+    "iosInventorySetup": MessageLookupByLibrary.simpleMessage(
+      "Бардык колдонмолорду көрүү үчүн баланын iPhone түзмөгүндө тизмени бөлүшүүнү жөндөңүз. Төмөнкү каталог кайсы колдонмолор орнотулганын көрсөтпөйт.",
+    ),
+    "iosInventoryTitle": MessageLookupByLibrary.simpleMessage(
+      "Орнотулган колдонмолор",
+    ),
+    "iosInventoryUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Тизмени бөлүшүү үчүн iOS 26.4 же жаңыраак версия керек. Бул мүмкүнчүлүк ЕБ аймагында, ЕБ аймагындагы Apple аккаунту менен жеткиликтүү.",
+    ),
     "iosScreenTimeAllow": MessageLookupByLibrary.simpleMessage(
       "Экран убактысына уруксат берүү",
     ),

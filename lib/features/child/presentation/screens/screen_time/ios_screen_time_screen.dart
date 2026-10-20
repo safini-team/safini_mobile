@@ -162,6 +162,8 @@ class IosScreenTimeScreen extends StatelessWidget {
                 Text(s.iosScreenTimeFamily),
                 const SizedBox(height: 12),
                 Text(s.iosScreenTimePrivacy),
+                const SizedBox(height: 12),
+                Text(s.iosInventoryPrivacy),
                 const SizedBox(height: 16),
                 if (!state.authorized)
                   FilledButton(
@@ -169,7 +171,31 @@ class IosScreenTimeScreen extends StatelessWidget {
                     child: Text(s.iosScreenTimeAllow),
                   ),
                 if (state.authorized) ...[
-                  Text(s.iosScreenTimeChoose),
+                  Text(
+                    s.iosInventoryTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  if (state.inventorySyncFailed) Text(s.iosScreenTimeRetry),
+                  if (state.inventory?.available == true)
+                    Text(s.installedAppsCount(state.inventory!.apps.length))
+                  else ...[
+                    Text(
+                      state.inventory?.availability == 'permission_required'
+                          ? s.iosInventoryPermission
+                          : s.iosInventoryUnavailable,
+                    ),
+                    if (state.inventory?.availability == 'permission_required')
+                      Text(s.iosInventoryUnavailable),
+                    if (state.inventory?.availability == 'permission_required')
+                      FilledButton.tonal(
+                        key: const ValueKey('ios-inventory-authorize'),
+                        onPressed: state.busy ? null : cubit.authorize,
+                        child: Text(s.iosInventoryAllow),
+                      ),
+                  ],
+                  const SizedBox(height: 12),
+                  if (state.inventory?.available != true)
+                    Text(s.iosScreenTimeChoose),
                   for (final rule in state.rules)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
@@ -177,6 +203,8 @@ class IosScreenTimeScreen extends StatelessWidget {
                       subtitle: Text(
                         state.mapped.contains(rule['app_slug'])
                             ? s.iosScreenTimeLinked
+                            : state.inventory?.available == true
+                            ? s.iosInventoryNotInstalled
                             : s.iosScreenTimeSelect,
                       ),
                       trailing: Icon(
@@ -185,7 +213,9 @@ class IosScreenTimeScreen extends StatelessWidget {
                             : Icons.chevron_right,
                       ),
                       onTap:
-                          state.busy || state.mapped.contains(rule['app_slug'])
+                          state.busy ||
+                              state.mapped.contains(rule['app_slug']) ||
+                              state.inventory?.available == true
                           ? null
                           : () => cubit.select(rule['app_slug'] as String),
                     ),

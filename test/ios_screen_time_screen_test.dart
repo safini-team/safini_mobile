@@ -180,6 +180,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.scrollUntilVisible(find.text('YouTube'), 180);
+        await tester.ensureVisible(find.text('YouTube'));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('YouTube'));
         await tester.pumpAndSettle();
         final context = tester.element(find.byType(IosScreenTimeScreen));

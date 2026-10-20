@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/features/child/data/services/screen_time_service.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 
 class IosScreenTimeState {
   final bool busy;
@@ -12,6 +13,8 @@ class IosScreenTimeState {
   /// localized copy instead of Apple's English `errorDescription`.
   final String? errorCode;
   final bool syncFailed;
+  final IosAppInventory? inventory;
+  final bool inventorySyncFailed;
   const IosScreenTimeState({
     this.busy = false,
     this.status = const {},
@@ -19,6 +22,8 @@ class IosScreenTimeState {
     this.error,
     this.errorCode,
     this.syncFailed = false,
+    this.inventory,
+    this.inventorySyncFailed = false,
   });
   bool get authorized => status['authorization'] == 'approved';
   bool get monitoring => status['monitoring_active'] == true;
@@ -86,11 +91,14 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
         busy: true,
         status: previous.status,
         rules: previous.rules,
+        inventory: previous.inventory,
       ),
     );
     Map<String, dynamic> status = previous.status;
     List<Map<String, dynamic>> rules = previous.rules;
     Object? failure;
+    IosAppInventory? inventory = previous.inventory;
+    bool inventorySyncFailed = false;
     bool observedNativeStatus = false;
     void readStatus(Map<String, dynamic> value) {
       // A cached policy belongs to a child, not to whichever session happens
@@ -122,6 +130,38 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       if (generation != _generation) return;
       if (status.isEmpty) throw StateError('Native policy child mismatch');
       rules = incomingRules;
+      try {
+        inventory = await native.installedAppInventory(childId);
+        if (generation != _generation) return;
+        final uploaded = await dio.put<dynamic>(
+          '/v1/children/$childId/ios-installed-apps',
+          data: inventory.toRequest(),
+        );
+        if (generation != _generation) return;
+        if (inventory.available) {
+          final confirmed = IosAppInventory.fromJson(
+            Map<String, dynamic>.from(uploaded.data as Map? ?? {}),
+          );
+          if (!confirmed.available) {
+            throw StateError('Inventory was not confirmed.');
+          }
+          try {
+            await native.bindAppInventory(childId, confirmed);
+            if (generation != _generation) return;
+            readStatus(await native.configurePolicy(policy));
+          } catch (error) {
+            failure = error;
+            rethrow;
+          }
+          if (generation != _generation) return;
+          inventory = confirmed;
+        }
+        // A rejected or unavailable data-access read may change readiness.
+        readStatus(await native.releaseStatus());
+      } catch (_) {
+        inventorySyncFailed = true;
+        readStatus(await native.releaseStatus());
+      }
     } catch (e) {
       failure = e;
       // Installation may have rolled back. Report what is actually installed,
@@ -163,6 +203,8 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
         syncFailed: failure != null,
         error: failure is ScreenTimeException ? failure.message : null,
         errorCode: failure is ScreenTimeException ? failure.code : null,
+        inventory: inventory,
+        inventorySyncFailed: inventorySyncFailed,
       ),
     );
   }
@@ -180,7 +222,12 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
     if (state.busy) return;
     final generation = _generation;
     emit(
-      IosScreenTimeState(busy: true, status: state.status, rules: state.rules),
+      IosScreenTimeState(
+        busy: true,
+        status: state.status,
+        rules: state.rules,
+        inventory: state.inventory,
+      ),
     );
     try {
       _acting = true;
@@ -197,6 +244,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
             error: e is ScreenTimeException ? e.message : null,
             errorCode: e is ScreenTimeException ? e.code : null,
             syncFailed: e is! ScreenTimeException,
+            inventory: state.inventory,
           ),
         );
       }

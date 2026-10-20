@@ -11513,6 +11513,96 @@ class S {
       args: [],
     );
   }
+
+  /// `Installed apps`
+  String get iosInventoryTitle {
+    return Intl.message(
+      'Installed apps',
+      name: 'iosInventoryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.`
+  String get iosInventoryPrivacy {
+    return Intl.message(
+      'With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.',
+      name: 'iosInventoryPrivacy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share installed apps`
+  String get iosInventoryAllow {
+    return Intl.message(
+      'Share installed apps',
+      name: 'iosInventoryAllow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow app data access to share the installed-app list with your parent.`
+  String get iosInventoryPermission {
+    return Intl.message(
+      'Allow app data access to share the installed-app list with your parent.',
+      name: 'iosInventoryPermission',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Installed-app sharing requires iOS 26.4 or later. Customer access is available in the EU with an EU-region Apple Account.`
+  String get iosInventoryUnavailable {
+    return Intl.message(
+      'Installed-app sharing requires iOS 26.4 or later. Customer access is available in the EU with an EU-region Apple Account.',
+      name: 'iosInventoryUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This is the last successfully synced app list. Open Safini on the child’s iPhone to refresh access.`
+  String get iosInventoryCached {
+    return Intl.message(
+      'This is the last successfully synced app list. Open Safini on the child’s iPhone to refresh access.',
+      name: 'iosInventoryCached',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not installed on this iPhone`
+  String get iosInventoryNotInstalled {
+    return Intl.message(
+      'Not installed on this iPhone',
+      name: 'iosInventoryNotInstalled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set up installed-app sharing on the child’s iPhone to see its full list. The catalog below does not show which apps are installed.`
+  String get iosInventorySetup {
+    return Intl.message(
+      'Set up installed-app sharing on the child’s iPhone to see its full list. The catalog below does not show which apps are installed.',
+      name: 'iosInventorySetup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This iPhone reported no installed apps.`
+  String get iosInventoryEmpty {
+    return Intl.message(
+      'This iPhone reported no installed apps.',
+      name: 'iosInventoryEmpty',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

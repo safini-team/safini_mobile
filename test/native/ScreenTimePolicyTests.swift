@@ -3,6 +3,12 @@ import XCTest
 @testable import SafiniScreenTimePolicy
 
 final class ScreenTimePolicyTests: XCTestCase {
+  func testOnlyACompleteInventoryCanExcludeUninstalledRulesFromSetup() {
+    let p = policy()
+    XCTAssertEqual(p.requiredAppSlugs(installedSlugs: nil), ["roblox"])
+    XCTAssertEqual(p.requiredAppSlugs(installedSlugs: []), [])
+    XCTAssertEqual(p.requiredAppSlugs(installedSlugs: ["roblox", "ios:com.example.game"]), ["roblox"])
+  }
   func policy(base: Int = 30, bonus: Int = 15, limited: Bool = true) -> ScreenTimePolicy {
     ScreenTimePolicy(child_id: "child", family_timezone: "Asia/Bishkek", global_limit_minutes: 90,
       bonus_expires_at: "2026-09-14T18:00:00+00:00", apps: [

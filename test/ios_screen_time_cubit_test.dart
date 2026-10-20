@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/features/child/data/services/screen_time_service.dart';
 import 'package:safini/features/child/presentation/cubit/ios_screen_time_cubit.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 
 class Native extends ScreenTimeService {
   @override
@@ -12,6 +13,24 @@ class Native extends ScreenTimeService {
   bool statusUnavailable = false;
   ScreenTimeMember? member;
   final List<ScreenTimeMember> authorizeCalls = [];
+  IosAppInventory inventory = const IosAppInventory(
+    availability: 'unsupported',
+  );
+  Completer<IosAppInventory>? inventoryPending;
+  int bindings = 0;
+  ScreenTimeException? bindingFailure;
+  @override
+  Future<IosAppInventory> installedAppInventory(String childId) async =>
+      inventoryPending == null ? inventory : inventoryPending!.future;
+  @override
+  Future<Map<String, dynamic>> bindAppInventory(
+    String childId,
+    IosAppInventory inventory,
+  ) async {
+    bindings++;
+    if (bindingFailure != null) throw bindingFailure!;
+    return status;
+  }
 
   /// When set, authorization throws a `ScreenTimeException` with this
   /// code when the device user cannot complete standalone authorization.
@@ -96,6 +115,127 @@ void main() {
     cubit = IosScreenTimeCubit(native, dio);
   });
   tearDown(() => cubit.close());
+  test(
+    'every authorized installed app reaches the separate endpoint and binds locally',
+    () async {
+      native.inventory = IosAppInventory.fromJson({
+        'availability': 'available',
+        'apps': List.generate(
+          25,
+          (i) => {
+            'bundle_identifier': 'com.example.game$i',
+            'app_name': 'Game $i',
+            'token': 'private',
+          },
+        ),
+      });
+      dio.interceptors.clear();
+      dio.interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (request, handler) {
+            requests.add(request);
+            handler.resolve(
+              Response(
+                requestOptions: request,
+                data: request.path.endsWith('ios-installed-apps')
+                    ? {
+                        'availability': 'available',
+                        'apps': List.generate(
+                          25,
+                          (i) => {
+                            'bundle_identifier': 'com.example.game$i',
+                            'app_name': 'Game $i',
+                            'app_slug': 'ios:com.example.game$i',
+                          },
+                        ),
+                      }
+                    : request.method == 'GET'
+                    ? {'child_id': 'child', 'apps': []}
+                    : {},
+              ),
+            );
+          },
+        ),
+      );
+      await cubit.start('child');
+      final upload = requests.singleWhere(
+        (r) => r.path.endsWith('ios-installed-apps'),
+      );
+      expect(upload.data['apps'], hasLength(25));
+      expect(upload.data.toString(), isNot(contains('private')));
+      expect(native.bindings, 1);
+      expect(native.installations, 2);
+      expect(cubit.state.inventory?.apps, hasLength(25));
+      expect(cubit.state.syncFailed, isFalse);
+      native.bindingFailure = const ScreenTimeException(
+        'invalid_selection',
+        'The confirmed app list does not match the native enumeration.',
+      );
+      await cubit.refresh();
+      expect(cubit.state.inventorySyncFailed, isTrue);
+      expect(cubit.state.syncFailed, isTrue);
+      expect(cubit.canPurchase('child', 'roblox'), isFalse);
+    },
+  );
+  test(
+    'data-access rejection reports status without clearing the server snapshot',
+    () async {
+      native.inventory = const IosAppInventory(
+        availability: 'permission_required',
+      );
+      await cubit.start('child');
+      final upload = requests.singleWhere(
+        (r) => r.path.endsWith('ios-installed-apps'),
+      );
+      expect(upload.data, {'availability': 'permission_required'});
+      expect(native.bindings, 0);
+      expect(cubit.state.inventory?.available, isFalse);
+    },
+  );
+  test(
+    'sign-out during enumeration cannot upload or bind the previous child inventory',
+    () async {
+      native.inventoryPending = Completer<IosAppInventory>();
+      final started = cubit.start('child');
+      for (var i = 0; i < 10 && native.installations == 0; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      cubit.endSession();
+      native.inventoryPending!.complete(
+        const IosAppInventory(availability: 'available'),
+      );
+      await started;
+      expect(
+        requests.where((r) => r.path.endsWith('ios-installed-apps')),
+        isEmpty,
+      );
+      expect(native.bindings, 0);
+    },
+  );
+  test(
+    'inventory endpoint failure preserves working saved-rule enforcement',
+    () async {
+      dio.interceptors.insert(
+        0,
+        InterceptorsWrapper(
+          onRequest: (request, handler) {
+            if (request.path.endsWith('ios-installed-apps')) {
+              handler.reject(DioException(requestOptions: request));
+            } else {
+              handler.next(request);
+            }
+          },
+        ),
+      );
+      await cubit.start('child');
+      expect(cubit.state.inventorySyncFailed, isTrue);
+      expect(cubit.state.syncFailed, isFalse);
+      expect(cubit.state.ready, isTrue);
+      expect(cubit.canPurchase('child', 'roblox'), isTrue);
+      expect(native.bindings, 0);
+      expect(requests.last.path, endsWith('screen-time-status'));
+    },
+  );
   test(
     'only operational fields reach the database; mapped IDs and tokens stay local',
     () async {

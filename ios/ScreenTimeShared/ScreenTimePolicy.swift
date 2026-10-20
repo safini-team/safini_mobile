@@ -21,10 +21,25 @@ final class ScreenTimeStore {
     get { defaults.data(forKey: "selections").flatMap { try? JSONDecoder().decode([String: FamilyActivitySelection].self, from: $0) } ?? [:] }
     set { defaults.set(try? JSONEncoder().encode(newValue), forKey: "selections") }
   }
+  var inventorySelections: [String: FamilyActivitySelection] {
+    get { defaults.data(forKey: "inventorySelections").flatMap { try? JSONDecoder().decode([String: FamilyActivitySelection].self, from: $0) } ?? [:] }
+    set { defaults.set(try? JSONEncoder().encode(newValue), forKey: "inventorySelections") }
+  }
+  var inventoryChildId: String? {
+    get { defaults.string(forKey: "inventoryChildId") }
+    set { defaults.set(newValue, forKey: "inventoryChildId") }
+  }
+  var inventoryAvailable: Bool {
+    get { defaults.bool(forKey: "inventoryAvailable") && inventoryChildId == policy?.child_id }
+    set { defaults.set(newValue, forKey: "inventoryAvailable") }
+  }
+  var requiredAppSlugs: Set<String> {
+    policy?.requiredAppSlugs(installedSlugs: inventoryAvailable ? Set(inventorySelections.keys) : nil) ?? []
+  }
   var allApplications: Set<ApplicationToken> {
-    guard let policy else { return [] }
+    guard policy != nil else { return [] }
     let mapped = selections
-    return policy.requiredAppSlugs.reduce(into: []) {
+    return requiredAppSlugs.reduce(into: []) {
       $0.formUnion(mapped[$1]?.applicationTokens ?? [])
     }
   }

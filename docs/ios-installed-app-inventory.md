@@ -1,0 +1,67 @@
+# Authorized iPhone installed-app visibility
+
+This candidate adds Apple's `FamilyActivityData.installedApplications` path.
+It requires iOS 26.4+, the Runner App and Website Usage entitlement, and Apple's
+additional `approvedWithDataAccess` grant. Customer use is restricted by Apple
+to devices in the EU with an EU-region Apple Account. Development testing can
+be available elsewhere. Ordinary Screen Time approval alone does not expose
+installed names or identifiers. This is not worldwide Android parity.
+
+Sources: [eligibility](https://developer.apple.com/documentation/familycontrols/familyactivitydata),
+[installed applications](https://developer.apple.com/documentation/familycontrols/familyactivitydata/installedapplications),
+[entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.family-controls.app-and-website-usage).
+
+## Data and rule flow
+
+1. The person approves Apple's separate app-data access on the child iPhone.
+2. Native code reads the complete available list, rejects partial/malformed
+   results, and returns only names and bundle identifiers to Flutter.
+3. The claimed child uploads to `/v1/children/{id}/ios-installed-apps`.
+   Backend [#130](https://github.com/safini-team/safini-api/pull/130) is required.
+4. The server returns stable rule slugs. Native code checks the complete response
+   against that actual enumeration and binds the slugs to private Apple tokens.
+5. Updated iOS or Android parent clients show the reported list, its last complete
+   sync time, search, and the existing rule editor. A failed enumeration preserves
+   the last list with an explicit stale notice and disallows new rules from it.
+6. New parent rules map automatically on the next child sync. Tokens remain in
+   native storage; usage reports, websites and tokens are never uploaded.
+
+Phone, Messages, Settings and Safini remain always allowed. Unsupported or
+unapproved devices show setup/eligibility guidance and the existing catalog
+fallback, labeled as such. Old Android snapshots never stand in for iPhone apps.
+A compatible parent update is required; the current App Store parent cannot
+acquire this new list UI from a backend flag alone.
+
+The complete list is independent of rule capacity: the existing native policy
+accepts at most 50 saved rules. The aggregate cap still covers apps in the saved
+policy, not every installed app or newly installed apps while Safini is closed.
+The backend rejects new inventory rules above capacity. This is a remaining
+product limitation and must not be described as whole-device Android parity.
+
+## Validation and physical acceptance
+
+Local automated checks: 998 Flutter tests pass, one existing skip; analysis is
+clean; 13 Swift policy tests pass. Tests cover a 25-app child upload and parent
+list/search/edit outside the catalog, stale inventory, logout races, privacy,
+metadata outages, and failed native bindings preventing redemption.
+
+The guarded `integration_test/ios_app_inventory_smoke_test.dart` is restricted
+by its host driver to dedicated 14 PM. It observes actual native data and never
+grants OS permissions. Supply authorized QA credentials through a local
+`--dart-define-from-file` file, never source or committed build settings. Always
+use `--keep-app-running`; restore normal `lib/main.dart` afterwards.
+
+A successful harness run that reports `permission_required` proves observation,
+not complete inventory or enforcement. Current simulator data-access approval
+is waiting for the person's Apple passcode authentication. No real full inventory
+or visible per-app shield is yet proved by this candidate.
+
+Before campaign rollout, use a signed physical child iPhone to verify actual
+installed-list completeness including an app outside the catalog; new install
+and uninstall refresh; parent visibility from both platforms; block/unblock;
+daily and aggregate limits; earn/redeem once and re-shield; permission revocation;
+offline use; termination; reboot; family midnight/DST reset; and account isolation.
+Check EU customer eligibility and the App Store distribution entitlement/profile
+separately from development signing. Do not infer physical success from tests,
+simulator grants or accepted Managed Settings setters. The backend feature flag
+remains an access switch; turning it false preserves saved native restrictions.

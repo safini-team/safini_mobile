@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 import 'package:safini/features/parent/data/services/parent_app_blocking_service.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_installed_apps_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_installed_apps_state.dart';
@@ -11,11 +12,21 @@ import 'package:safini/features/parent/presentation/cubit/parent_installed_apps_
 /// once the child opens Safini. An iPhone never sends that list, so the parent
 /// waited forever.
 class _Service extends Fake implements ParentAppBlockingService {
-  _Service({required this.ios, this.apps = const []});
+  _Service({
+    required this.ios,
+    this.apps = const [],
+    this.inventory = const IosAppInventory(),
+  });
 
   final bool ios;
   final List<InstalledApp> apps;
+  final IosAppInventory inventory;
   int iosChecks = 0;
+
+  @override
+  Future<Either<Failure, IosAppInventory>> fetchIosInstalledApps(
+    String childId,
+  ) async => Right(inventory);
 
   @override
   Future<Either<Failure, InstalledAppsSnapshot>> fetchInstalledApps(
@@ -33,6 +44,44 @@ class _Service extends Fake implements ParentAppBlockingService {
 }
 
 void main() {
+  test(
+    'an authorized iPhone shows every reported app instead of the catalog or old Android list',
+    () async {
+      final inventory = IosAppInventory.fromJson({
+        'availability': 'available',
+        'updated_at': '2026-10-20T12:00:00Z',
+        'apps': List.generate(
+          23,
+          (i) => {
+            'bundle_identifier': 'com.example.ios$i',
+            'app_name': 'iPhone $i',
+            'app_slug': 'ios:com.example.ios$i',
+          },
+        ),
+      });
+      final cubit = ParentInstalledAppsCubit(
+        _Service(
+          ios: true,
+          inventory: inventory,
+          apps: const [
+            InstalledApp(
+              packageName: 'com.android.old',
+              appName: 'Old Android',
+            ),
+          ],
+        ),
+      );
+      await cubit.load('qa');
+      final state = cubit.state as ParentInstalledAppsLoaded;
+      expect(state.apps, hasLength(23));
+      expect(
+        state.apps.any((app) => app.packageName == 'com.android.old'),
+        isFalse,
+      );
+      expect(state.iosInventory?.available, isTrue);
+      await cubit.close();
+    },
+  );
   test('an empty list on an iPhone is marked as iOS', () async {
     final cubit = ParentInstalledAppsCubit(_Service(ios: true));
     await cubit.load('laylo');

@@ -13,6 +13,8 @@ final class ScreenTimeManager {
   private let store = ManagedSettingsStore()
   private let selectionKey = "safini.screenTime.selection"
   private var selection = FamilyActivitySelection()
+  private var inventoryChildId: String?
+  private var inventoryTokens: [String: ApplicationToken] = [:]
 
   private init() {
     restoreSelection()
@@ -66,6 +68,78 @@ final class ScreenTimeManager {
   }
 
   // MARK: - App selection
+
+  /// Apple's additional data-access grant is required. Never serialize tokens
+  /// into the bridge response or turn a failed enumeration into an empty list.
+  func installedAppInventory(childId: String, completion: @escaping (Result<[String: Any], Error>) -> Void) {
+    Task { @MainActor in
+      let shared = ScreenTimeStore()
+      guard shared.policy?.child_id == childId else {
+        completion(.failure(ScreenTimeError.invalidSelection)); return
+      }
+      shared.inventoryAvailable = false
+      inventoryTokens = [:]
+      inventoryChildId = nil
+      guard #available(iOS 26.4, *) else {
+        completion(.success(["availability": "unsupported"])); return
+      }
+      guard AuthorizationCenter.shared.authorizationStatus == .approvedWithDataAccess else {
+        completion(.success(["availability": "permission_required"])); return
+      }
+      do {
+        let applications = try await FamilyActivityData.shared.installedApplications
+        guard shared.policy?.child_id == childId,
+              AuthorizationCenter.shared.authorizationStatus == .approvedWithDataAccess,
+              applications.count <= 1000 else {
+          completion(.success(["availability": "unavailable"])); return
+        }
+        var tokens: [String: ApplicationToken] = [:]
+        var metadata: [[String: String]] = []
+        for application in applications {
+          guard let identifier = application.bundleIdentifier, !identifier.isEmpty,
+                let token = application.token, tokens[identifier] == nil else {
+            completion(.success(["availability": "unavailable"])); return
+          }
+          tokens[identifier] = token
+          metadata.append(["bundle_identifier": identifier,
+            "app_name": String((application.localizedDisplayName ?? identifier).prefix(255))])
+        }
+        inventoryTokens = tokens
+        inventoryChildId = childId
+        completion(.success(["availability": "available", "apps": metadata]))
+      } catch {
+        completion(.success(["availability": "unavailable"]))
+      }
+    }
+  }
+
+  /// The API returns only metadata and rule slugs. Match those to the tokens
+  /// from this actual enumeration, and persist the private mapping locally.
+  func bindAppInventory(childId: String, apps: [[String: String]]) throws {
+    let shared = ScreenTimeStore()
+    guard #available(iOS 26.4, *),
+          AuthorizationCenter.shared.authorizationStatus == .approvedWithDataAccess,
+          shared.policy?.child_id == childId, inventoryChildId == childId,
+          apps.count <= 1000 else { throw ScreenTimeError.invalidSelection }
+    var mappings: [String: FamilyActivitySelection] = [:]
+    let alwaysAllowed = Set(["com.apple.mobilephone", "com.apple.MobileSMS", "com.apple.Preferences", "com.safini.app"])
+    guard Set(apps.compactMap { $0["bundle_identifier"] }) == Set(inventoryTokens.keys).subtracting(alwaysAllowed) else {
+      throw ScreenTimeError.invalidSelection
+    }
+    for app in apps {
+      guard let identifier = app["bundle_identifier"], let slug = app["app_slug"],
+            !slug.isEmpty, slug.count <= 60, mappings[slug] == nil,
+            let token = inventoryTokens[identifier] else { throw ScreenTimeError.invalidSelection }
+      var selection = FamilyActivitySelection()
+      selection.applicationTokens = [token]
+      mappings[slug] = selection
+    }
+    shared.inventorySelections = mappings
+    shared.inventoryChildId = childId
+    shared.inventoryAvailable = true
+    inventoryTokens = [:]
+    inventoryChildId = nil
+  }
 
   /// Presents Apple's `FamilyActivityPicker` on top of the current view
   /// controller. Completion returns the resulting token counts. The selection is
@@ -207,6 +281,17 @@ extension ScreenTimeManager {
       shared.resetAfterRevocation()
     }
     let previous = shared.policy
+    let previousSelections = shared.selections
+    var mapped = previousSelections
+    if authorized && shared.inventoryAvailable && shared.inventoryChildId == incoming.child_id {
+      for rule in incoming.apps {
+        if let selection = shared.inventorySelections[rule.app_slug] { mapped[rule.app_slug] = selection }
+      }
+    }
+    let mappingsChanged = mapped.contains { key, value in
+      previousSelections[key]?.applicationTokens != value.applicationTokens
+    }
+    shared.selections = mapped
     shared.policy = incoming
     guard authorized else { return }
     if shared.allApplications.isEmpty {
@@ -215,9 +300,9 @@ extension ScreenTimeManager {
       shared.defaults.set(false, forKey: "shieldActive")
       return
     }
-    if previous != incoming || !DeviceActivityCenter().activities.contains(ScreenTimeStore.activity) {
+    if previous != incoming || mappingsChanged || !DeviceActivityCenter().activities.contains(ScreenTimeStore.activity) {
       do { try shared.installMonitoring() }
-      catch { shared.policy = previous; throw error }
+      catch { shared.policy = previous; shared.selections = previousSelections; throw error }
     } else { shared.refreshShields() }
   }
 
@@ -226,7 +311,7 @@ extension ScreenTimeManager {
     let authorized = authorizationStatus() == "approved"
     let mapped = shared.selections
     let slugs = shared.policy?.apps.compactMap { mapped[$0.app_slug]?.applicationTokens.isEmpty == false ? $0.app_slug : nil } ?? []
-    let required = shared.policy?.requiredAppSlugs ?? []
+    let required = shared.requiredAppSlugs
     let allMapped = shared.policy != nil && required.allSatisfy {
       mapped[$0]?.applicationTokens.isEmpty == false
     }
@@ -236,6 +321,8 @@ extension ScreenTimeManager {
       "policy_loaded": shared.policy != nil,
       "all_mapped": allMapped,
       "required_slugs": required.sorted(),
+      "inventory_available": shared.inventoryAvailable,
+      "inventory_slugs": shared.inventoryAvailable ? Array(shared.inventorySelections.keys).sorted() : [],
       // Local policy metadata lets a previously paired child reopen offline.
       // No selections or activity report data are included.
       "rules": shared.policy?.apps.map { rule -> [String: Any] in

@@ -14,19 +14,21 @@ import 'package:safini/features/parent/presentation/cubit/parent_apps_cubit.dart
 import 'package:safini/features/parent/presentation/screens/apps/parent_limits_view.dart';
 import 'package:safini/features/parent/presentation/widgets/apps/app_limit_sheet.dart';
 
-/// Apple does not expose an installed-app inventory. Parents choose a catalog
-/// rule; the child links its matching opaque token locally on their iPhone.
+/// Fallback when authorized iPhone inventory is unavailable. The catalog is
+/// explicitly labeled and never presented as a list of installed apps.
 class IosAppCatalogView extends StatefulWidget {
   const IosAppCatalogView({
     super.key,
     required this.childId,
     required this.childName,
     required this.repository,
+    this.inventoryNotice,
   });
 
   final String childId;
   final String childName;
   final IParentAppUsageRepository repository;
+  final String? inventoryNotice;
 
   @override
   State<IosAppCatalogView> createState() => _IosAppCatalogViewState();
@@ -90,6 +92,14 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.gutter),
       children: [
+        if (widget.inventoryNotice != null) ...[
+          Text(
+            widget.inventoryNotice!,
+            key: const ValueKey('ios-inventory-unavailable'),
+            style: AppText.bodyRegular,
+          ),
+          const SizedBox(height: 16),
+        ],
         Text(s.iosAppCatalogBody(widget.childName), style: AppText.bodyRegular),
         const SizedBox(height: 16),
         TextField(

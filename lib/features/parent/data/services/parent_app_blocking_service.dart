@@ -6,6 +6,7 @@ import 'package:safini/core/network/dio_error_mapper.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 import 'package:safini/features/parent/domain/models/child_app_usage_model.dart';
 
 /// Backend-facing service the **parent** uses to read and configure the
@@ -89,8 +90,8 @@ class ParentAppBlockingService {
   ) => upsertRule(childId, rule.copyWith(dailyLimitMinutes: dailyLimitMinutes));
 
   /// Whether the child's phone is an iPhone, from its Screen Time report.
-  /// An iPhone never uploads an installed-app list (Apple forbids it), so an
-  /// empty list means something different there. Any failure reads as "no".
+  /// iPhone inventory has its own authorized-data endpoint. An older Android
+  /// snapshot must not be presented as the iPhone's list.
   Future<bool> isIosDevice(
     String childId, {
     DateTime? installedAppsUpdatedAt,
@@ -131,6 +132,23 @@ class ParentAppBlockingService {
     } catch (e) {
       debugPrint('[ParentAppBlockingService] fetchInstalledApps error: $e');
       return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  Future<Either<Failure, IosAppInventory>> fetchIosInstalledApps(
+    String childId,
+  ) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/v1/children/$childId/ios-installed-apps',
+      );
+      return Right(IosAppInventory.fromJson(response.data ?? {}));
+    } on DioException catch (error) {
+      return Left(mapDioError(error, 'Unable to load iPhone installed apps.'));
+    } catch (_) {
+      return const Left(
+        ServerFailure('Unable to read the iPhone app inventory.'),
+      );
     }
   }
 }

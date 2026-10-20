@@ -930,7 +930,16 @@
   "appLockDisabled": "Блокировка выключена",
   "appLockChanged": "PIN обновлён",
   "tourStep": "{step} из {total}",
-  "@tourStep": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}},
+  "@tourStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "tourSkip": "Пропустить",
   "tourNext": "Далее",
   "tourDone": "Понятно",
@@ -1423,5 +1432,14 @@
   "iosAppCatalogBody": "Выберите приложение из каталога Safini. Затем {name} свяжет его с установленным приложением в настройке экранного времени на своём iPhone.",
   "iosAppCatalogSearchHint": "Поиск по каталогу приложений",
   "iosAppCatalogNoMatch": "По вашему запросу ничего не найдено.",
-  "appRuleChildChanged": "Выбран другой ребёнок. Закройте правило и откройте его снова."
+  "appRuleChildChanged": "Выбран другой ребёнок. Закройте правило и откройте его снова.",
+  "iosInventoryTitle": "Установленные приложения",
+  "iosInventoryPrivacy": "С вашего разрешения Safini передаёт родителю названия и идентификаторы приложений. Отчёты об использовании остаются на этом iPhone.",
+  "iosInventoryAllow": "Поделиться списком приложений",
+  "iosInventoryPermission": "Разрешите доступ к данным приложений, чтобы поделиться списком с родителем.",
+  "iosInventoryUnavailable": "Для передачи списка нужна iOS 26.4 или новее. Для пользователей функция доступна в ЕС с Аккаунтом Apple региона ЕС.",
+  "iosInventoryCached": "Это последний успешно синхронизированный список. Откройте Safini на iPhone ребёнка, чтобы обновить доступ.",
+  "iosInventoryNotInstalled": "Не установлено на этом iPhone",
+  "iosInventorySetup": "Настройте передачу списка на iPhone ребёнка, чтобы увидеть все приложения. Каталог ниже не показывает, какие приложения установлены.",
+  "iosInventoryEmpty": "Этот iPhone сообщил, что установленных приложений нет."
 }

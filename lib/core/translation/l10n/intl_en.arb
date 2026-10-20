@@ -976,7 +976,16 @@
   "appLockDisabled": "App lock is off",
   "appLockChanged": "PIN updated",
   "tourStep": "{step} of {total}",
-  "@tourStep": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}},
+  "@tourStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "tourSkip": "Skip tour",
   "tourNext": "Next",
   "tourDone": "Got it",
@@ -1469,5 +1478,14 @@
   "iosAppCatalogBody": "Choose an app from Safini’s catalog. {name} links the matching installed app in Screen Time setup on their iPhone.",
   "iosAppCatalogSearchHint": "Search app catalog",
   "iosAppCatalogNoMatch": "No apps match your search.",
-  "appRuleChildChanged": "The selected child changed. Close this rule and open it again."
+  "appRuleChildChanged": "The selected child changed. Close this rule and open it again.",
+  "iosInventoryTitle": "Installed apps",
+  "iosInventoryPrivacy": "With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.",
+  "iosInventoryAllow": "Share installed apps",
+  "iosInventoryPermission": "Allow app data access to share the installed-app list with your parent.",
+  "iosInventoryUnavailable": "Installed-app sharing requires iOS 26.4 or later. Customer access is available in the EU with an EU-region Apple Account.",
+  "iosInventoryCached": "This is the last successfully synced app list. Open Safini on the child’s iPhone to refresh access.",
+  "iosInventoryNotInstalled": "Not installed on this iPhone",
+  "iosInventorySetup": "Set up installed-app sharing on the child’s iPhone to see its full list. The catalog below does not show which apps are installed.",
+  "iosInventoryEmpty": "This iPhone reported no installed apps."
 }

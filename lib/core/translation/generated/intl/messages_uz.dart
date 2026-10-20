@@ -1651,6 +1651,33 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosAppCatalogSearchHint": MessageLookupByLibrary.simpleMessage(
       "Ilovalar katalogidan qidirish",
     ),
+    "iosInventoryAllow": MessageLookupByLibrary.simpleMessage(
+      "Ilovalar roʻyxatini ulashish",
+    ),
+    "iosInventoryCached": MessageLookupByLibrary.simpleMessage(
+      "Bu oxirgi muvaffaqiyatli sinxronlangan roʻyxat. Ruxsatni yangilash uchun bolaning iPhone qurilmasida Safini’ni oching.",
+    ),
+    "iosInventoryEmpty": MessageLookupByLibrary.simpleMessage(
+      "Bu iPhone oʻrnatilgan ilovalar yoʻqligini bildirdi.",
+    ),
+    "iosInventoryNotInstalled": MessageLookupByLibrary.simpleMessage(
+      "Bu iPhone’da oʻrnatilmagan",
+    ),
+    "iosInventoryPermission": MessageLookupByLibrary.simpleMessage(
+      "Roʻyxatni ota-onangiz bilan ulashish uchun ilova maʼlumotlariga ruxsat bering.",
+    ),
+    "iosInventoryPrivacy": MessageLookupByLibrary.simpleMessage(
+      "Ruxsatingiz bilan Safini ilova nomlari va identifikatorlarini ota-onangizga yuboradi. Foydalanish hisobotlari shu iPhone’da qoladi.",
+    ),
+    "iosInventorySetup": MessageLookupByLibrary.simpleMessage(
+      "Barcha ilovalarni koʻrish uchun bolaning iPhone qurilmasida roʻyxat ulashishni sozlang. Quyidagi katalog qaysi ilovalar oʻrnatilganini koʻrsatmaydi.",
+    ),
+    "iosInventoryTitle": MessageLookupByLibrary.simpleMessage(
+      "Oʻrnatilgan ilovalar",
+    ),
+    "iosInventoryUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Roʻyxatni ulashish uchun iOS 26.4 yoki yangiroq versiya kerak. Bu imkoniyat Yevropa Ittifoqida, shu hududdagi Apple hisobida ishlaydi.",
+    ),
     "iosScreenTimeAllow": MessageLookupByLibrary.simpleMessage(
       "Ekran vaqtiga ruxsat berish",
     ),

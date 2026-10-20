@@ -112,6 +112,8 @@ def check(app: Path, distribution: bool, simulator: bool = False) -> None:
             require(actual.get("application-identifier", "").endswith(f".{identifier}"),
                     f"Simulated App ID missing: {identifier}; secure storage cannot be trusted")
             if extension_point is None:
+                require(actual.get("com.apple.developer.family-controls.app-and-website-usage") is True,
+                        "Simulated App and Website Usage missing")
                 require(actual.get("com.apple.developer.applesignin") == ["Default"],
                         "Simulated Sign in with Apple missing")
         if distribution:
@@ -122,6 +124,9 @@ def check(app: Path, distribution: bool, simulator: bool = False) -> None:
                 ["security", "cms", "-D", "-i", str(bundle / "embedded.mobileprovision")],
                 stderr=subprocess.PIPE))["Entitlements"]
             for grants in (actual, profile):
+                if extension_point is None:
+                    require(grants.get("com.apple.developer.family-controls.app-and-website-usage") is True,
+                            "App and Website Usage missing from app signature or profile")
                 require(grants.get("com.apple.developer.family-controls") is True, f"Family Controls missing: {identifier}")
                 groups = grants.get("com.apple.security.application-groups", [])
                 require(groups == (["group.com.safini.app"] if app_group else []), f"App Group mismatch: {identifier}")

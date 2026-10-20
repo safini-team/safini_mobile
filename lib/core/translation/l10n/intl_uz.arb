@@ -830,7 +830,16 @@
   "appLockDisabled": "Qulf oʻchirildi",
   "appLockChanged": "PIN yangilandi",
   "tourStep": "{step} / {total}",
-  "@tourStep": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}},
+  "@tourStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "tourSkip": "Oʻtkazib yuborish",
   "tourNext": "Keyingi",
   "tourDone": "Tushunarli",
@@ -1323,5 +1332,14 @@
   "iosAppCatalogBody": "Safini katalogidan ilovani tanlang. Keyin {name} uni iPhone qurilmasidagi Ekran vaqti sozlamalarida oʻrnatilgan ilova bilan bogʻlaydi.",
   "iosAppCatalogSearchHint": "Ilovalar katalogidan qidirish",
   "iosAppCatalogNoMatch": "Qidiruvingizga mos ilova topilmadi.",
-  "appRuleChildChanged": "Tanlangan bola oʻzgardi. Qoidani yopib, qayta oching."
+  "appRuleChildChanged": "Tanlangan bola oʻzgardi. Qoidani yopib, qayta oching.",
+  "iosInventoryTitle": "Oʻrnatilgan ilovalar",
+  "iosInventoryPrivacy": "Ruxsatingiz bilan Safini ilova nomlari va identifikatorlarini ota-onangizga yuboradi. Foydalanish hisobotlari shu iPhone’da qoladi.",
+  "iosInventoryAllow": "Ilovalar roʻyxatini ulashish",
+  "iosInventoryPermission": "Roʻyxatni ota-onangiz bilan ulashish uchun ilova maʼlumotlariga ruxsat bering.",
+  "iosInventoryUnavailable": "Roʻyxatni ulashish uchun iOS 26.4 yoki yangiroq versiya kerak. Bu imkoniyat Yevropa Ittifoqida, shu hududdagi Apple hisobida ishlaydi.",
+  "iosInventoryCached": "Bu oxirgi muvaffaqiyatli sinxronlangan roʻyxat. Ruxsatni yangilash uchun bolaning iPhone qurilmasida Safini’ni oching.",
+  "iosInventoryNotInstalled": "Bu iPhone’da oʻrnatilmagan",
+  "iosInventorySetup": "Barcha ilovalarni koʻrish uchun bolaning iPhone qurilmasida roʻyxat ulashishni sozlang. Quyidagi katalog qaysi ilovalar oʻrnatilganini koʻrsatmaydi.",
+  "iosInventoryEmpty": "Bu iPhone oʻrnatilgan ilovalar yoʻqligini bildirdi."
 }

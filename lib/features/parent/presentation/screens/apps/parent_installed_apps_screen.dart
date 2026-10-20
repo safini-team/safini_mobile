@@ -85,10 +85,25 @@ class _ParentInstalledAppsView extends StatelessWidget {
                       }
                       if (state is ParentInstalledAppsLoaded) {
                         if (state.iosDevice) {
+                          final inventory = state.iosInventory;
+                          if (inventory != null &&
+                              (inventory.available ||
+                                  inventory.updatedAt != null)) {
+                            return _AppsList(
+                              childId: childId,
+                              apps: inventory.apps,
+                              childName: childName,
+                              updatedAt: inventory.updatedAt,
+                              iosDevice: true,
+                              inventoryAvailable: inventory.available,
+                            );
+                          }
                           return IosAppCatalogView(
                             childId: childId,
                             childName: childName,
                             repository: getIt<IParentAppUsageRepository>(),
+                            inventoryNotice:
+                                '${s.iosInventorySetup}\n\n${s.iosInventoryUnavailable}',
                           );
                         }
                         if (state.isEmpty) {
@@ -98,6 +113,7 @@ class _ParentInstalledAppsView extends StatelessWidget {
                           );
                         }
                         return _AppsList(
+                          childId: childId,
                           apps: state.apps,
                           childName: childName,
                           updatedAt: state.updatedAt,
@@ -120,14 +136,20 @@ class _ParentInstalledAppsView extends StatelessWidget {
 
 class _AppsList extends StatefulWidget {
   const _AppsList({
+    required this.childId,
     required this.apps,
     required this.childName,
     this.updatedAt,
+    this.iosDevice = false,
+    this.inventoryAvailable = true,
   });
 
   final List<InstalledApp> apps;
+  final String childId;
   final String childName;
   final DateTime? updatedAt;
+  final bool iosDevice;
+  final bool inventoryAvailable;
 
   @override
   State<_AppsList> createState() => _AppsListState();
@@ -217,6 +239,14 @@ class _AppsListState extends State<_AppsList> {
             ),
           ),
         ),
+        if (widget.iosDevice && !widget.inventoryAvailable)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              s.iosInventoryCached,
+              key: const ValueKey('ios-inventory-cached'),
+            ),
+          ),
         DsOverline(s.installedAppsCount(filtered.length)),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
@@ -224,7 +254,9 @@ class _AppsListState extends State<_AppsList> {
               ? Padding(
                   padding: const EdgeInsets.symmetric(vertical: 28),
                   child: Text(
-                    s.installedAppsNoMatch,
+                    widget.iosDevice && widget.apps.isEmpty && _query.isEmpty
+                        ? s.iosInventoryEmpty
+                        : s.installedAppsNoMatch,
                     textAlign: TextAlign.center,
                     style: AppText.meta,
                   ),
@@ -261,13 +293,19 @@ class _AppsListState extends State<_AppsList> {
     }
 
     final cubit = context.read<ParentAppsCubit>();
+    if (cubit.childId != widget.childId) return;
     final existing = cubit.ruleForSlug(slug);
+    if (!widget.inventoryAvailable && existing == null) {
+      AppSnackBar.info(context, s.iosInventoryCached);
+      return;
+    }
     final label = app.appName.isEmpty ? app.packageName : app.appName;
 
     if (existing != null) {
       await showAppLimitSheet(
         context,
         cubit: cubit,
+        expectedChildId: widget.childId,
         app: _limitsAppFor(existing, label, app.iconUrl),
         childName: widget.childName,
       );
@@ -277,7 +315,9 @@ class _AppsListState extends State<_AppsList> {
     await showAppLimitSheet(
       context,
       cubit: cubit,
+      expectedChildId: widget.childId,
       app: LimitsApp(
+        usageAvailable: !widget.iosDevice,
         slug: slug,
         name: label,
         emoji: AppData.getEmojiForApp(label),
@@ -302,6 +342,7 @@ class _AppsListState extends State<_AppsList> {
   ) {
     final name = rule.displayName.isEmpty ? fallbackName : rule.displayName;
     return LimitsApp(
+      usageAvailable: !widget.iosDevice,
       slug: rule.appSlug,
       name: name,
       emoji: AppData.getEmojiForApp(name),

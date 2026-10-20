@@ -8,6 +8,7 @@ import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/models/domain/models/family_model.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 import 'package:safini/features/parent/data/services/parent_app_blocking_service.dart';
 import 'package:safini/features/parent/domain/models/catalog_app_model.dart';
 import 'package:safini/features/parent/domain/models/child_app_usage_model.dart';
@@ -77,8 +78,11 @@ class _Repository extends Fake implements IParentAppUsageRepository {
 }
 
 class _Inventory extends Fake implements ParentAppBlockingService {
-  _Inventory(this.ios);
+  _Inventory(this.ios, [this.report]);
   final bool ios;
+  final IosAppInventory? report;
+  @override
+  Future<Either<Failure, IosAppInventory>> fetchIosInstalledApps(String id) async => Right(report ?? const IosAppInventory());
   @override
   Future<Either<Failure, InstalledAppsSnapshot>> fetchInstalledApps(
     String id,
@@ -120,6 +124,7 @@ void main() {
     String locale = 'en',
     bool? iosInventory,
     bool largeText = false,
+    IosAppInventory? report,
   }) async {
     tester.view.physicalSize = largeText
         ? const Size(320, 568)
@@ -130,7 +135,7 @@ void main() {
     if (iosInventory != null) {
       getIt.registerSingleton<IParentAppUsageRepository>(repo);
       getIt.registerFactory<ParentInstalledAppsCubit>(
-        () => ParentInstalledAppsCubit(_Inventory(iosInventory)),
+        () => ParentInstalledAppsCubit(_Inventory(iosInventory, report)),
       );
     }
     await tester.pumpWidget(
@@ -184,6 +189,39 @@ void main() {
       await tester.pumpAndSettle();
     }
   }
+
+  testWidgets('the full iPhone list is searchable and saves a rule beyond the catalog', (tester) async {
+    final inventory = IosAppInventory.fromJson({
+      'availability': 'available', 'updated_at': '2026-10-20T12:00:00Z',
+      'apps': List.generate(25, (index) => {'bundle_identifier': 'com.example.game$index', 'app_name': 'Game$index', 'app_slug': 'ios:com.example.game$index'}),
+    });
+    await pump(tester, iosInventory: true, report: inventory);
+    expect(find.byType(IosAppCatalogView), findsNothing);
+    expect(repo.catalogReads, 0);
+    await tester.enterText(find.byKey(const ValueKey('installed-app-search')), 'Game24');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byWidgetPredicate((widget) => widget is Text && widget.data == 'Game24'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(S.current.iosScreenTimeLocalUsageShort), findsOneWidget);
+    await save(tester);
+    expect(repo.writes.single.$1, 'a');
+    expect(repo.writes.single.$2.appSlug, 'ios:com.example.game24');
+  });
+
+  testWidgets('an unavailable cached iPhone list is labeled and cannot add a new rule', (tester) async {
+    final inventory = IosAppInventory.fromJson({
+      'availability': 'permission_required', 'updated_at': '2026-10-20T12:00:00Z',
+      'apps': [{'bundle_identifier': 'com.example.game', 'app_name': 'Game', 'app_slug': 'ios:com.example.game'}],
+    });
+    await pump(tester, iosInventory: true, report: inventory);
+    expect(find.byKey(const ValueKey('ios-inventory-cached')), findsOneWidget);
+    await tester.tap(find.text('Game'));
+    await tester.pumpAndSettle();
+    expect(repo.writes, isEmpty);
+    expect(find.text(S.current.saveForName('QA')), findsNothing);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+  });
 
   testWidgets('an iPhone with no inventory can reach catalog rules', (
     tester,
