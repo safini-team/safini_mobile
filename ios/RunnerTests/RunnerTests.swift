@@ -7,6 +7,20 @@ import XCTest
 
 class RunnerTests: XCTestCase {
 
+  func testAuthorizedUsageCannotReadAnUnboundChild() {
+    let done = expectation(description: "Rejected before requesting activity")
+    ScreenTimeManager.shared.authorizedUsage(childId: "unbound-\(UUID().uuidString)",
+      familyTimeZone: "UTC") { result in
+      if case .success(let value) = result {
+        XCTAssertNotEqual(value["availability"] as? String, "available")
+        XCTAssertNil(value["apps"])
+        XCTAssertNil(value["apple_id"])
+      }
+      done.fulfill()
+    }
+    wait(for: [done], timeout: 5)
+  }
+
   func testShieldPresentationIsPrivateAndNavigationIsSingleUse() throws {
     var now = Date(timeIntervalSince1970: 1_000)
     let store = ShieldPresentationStore(service: "com.safini.qa.shield.\(UUID().uuidString)", now: { now })

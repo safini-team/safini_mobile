@@ -5197,10 +5197,10 @@ class S {
     );
   }
 
-  /// `Usage reports stay on this device. Safini syncs rules and protection status, not your app usage history.`
+  /// `The native usage report stays private. Sharing app activity with your parent is optional and has a separate control.`
   String get iosScreenTimePrivacy {
     return Intl.message(
-      'Usage reports stay on this device. Safini syncs rules and protection status, not your app usage history.',
+      'The native usage report stays private. Sharing app activity with your parent is optional and has a separate control.',
       name: 'iosScreenTimePrivacy',
       desc: '',
       args: [],
@@ -11524,10 +11524,10 @@ class S {
     );
   }
 
-  /// `With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.`
+  /// `App-list sharing sends app names and identifiers to your parent. Sharing time spent requires the separate activity control below.`
   String get iosInventoryPrivacy {
     return Intl.message(
-      'With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.',
+      'App-list sharing sends app names and identifiers to your parent. Sharing time spent requires the separate activity control below.',
       name: 'iosInventoryPrivacy',
       desc: '',
       args: [],
@@ -12009,6 +12009,166 @@ class S {
     return Intl.message(
       'This offer changed. Check the new price before confirming.',
       name: 'iosBlockOfferChanged',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share app activity`
+  String get iosUsageShareTitle {
+    return Intl.message(
+      'Share app activity',
+      name: 'iosUsageShareTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Let your linked Safini parents see which apps you use and time spent today.`
+  String get iosUsageShareBody {
+    return Intl.message(
+      'Let your linked Safini parents see which apps you use and time spent today.',
+      name: 'iosUsageShareBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share app names, identifiers and time spent with your linked Safini parents? Updates are sent while Safini is open. Turning off sharing removes shared activity history. Website visits and Apple Account details are excluded. You can stop sharing here.`
+  String get iosUsageConsent {
+    return Intl.message(
+      'Share app names, identifiers and time spent with your linked Safini parents? Updates are sent while Safini is open. Turning off sharing removes shared activity history. Website visits and Apple Account details are excluded. You can stop sharing here.',
+      name: 'iosUsageConsent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stop usage sharing`
+  String get iosUsageStopTitle {
+    return Intl.message(
+      'Stop usage sharing',
+      name: 'iosUsageStopTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stop sending activity and remove shared usage history from Safini? Saved app restrictions stay active.`
+  String get iosUsageStopBody {
+    return Intl.message(
+      'Stop sending activity and remove shared usage history from Safini? Saved app restrictions stay active.',
+      name: 'iosUsageStopBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Requires iOS 26.4+, Apple data access approval, and an eligible EU device and Apple Account for customer installations.`
+  String get iosUsageEligibility {
+    return Intl.message(
+      'Requires iOS 26.4+, Apple data access approval, and an eligible EU device and Apple Account for customer installations.',
+      name: 'iosUsageEligibility',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Last updated at {time}`
+  String iosUsageLastSync(String time) {
+    return Intl.message(
+      'Last updated at $time',
+      name: 'iosUsageLastSync',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Couldn’t update activity. The last report may be out of date. Try again.`
+  String get iosUsageSyncFailed {
+    return Intl.message(
+      'Couldn’t update activity. The last report may be out of date. Try again.',
+      name: 'iosUsageSyncFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `REPORTED APP USE`
+  String get iosUsageReportedTitle {
+    return Intl.message(
+      'REPORTED APP USE',
+      name: 'iosUsageReportedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Time reported by the child’s iPhone. It can take time for Apple to update activity.`
+  String get iosUsageReportedBody {
+    return Intl.message(
+      'Time reported by the child’s iPhone. It can take time for Apple to update activity.',
+      name: 'iosUsageReportedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Usage isn’t shared`
+  String get iosUsageNotSharedTitle {
+    return Intl.message(
+      'Usage isn’t shared',
+      name: 'iosUsageNotSharedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On the child’s iPhone, open Me → Screen Time and enable app activity sharing. No report does not mean zero use.`
+  String get iosUsageNotSharedBody {
+    return Intl.message(
+      'On the child’s iPhone, open Me → Screen Time and enable app activity sharing. No report does not mean zero use.',
+      name: 'iosUsageNotSharedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Managed-app daily budget: {time}`
+  String iosUsageManagedBudget(String time) {
+    return Intl.message(
+      'Managed-app daily budget: $time',
+      name: 'iosUsageManagedBudget',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Screen Time has no activity report available yet. Check App & Website Activity in iPhone Settings, use an app, then try again.`
+  String get iosUsageMissingData {
+    return Intl.message(
+      'Screen Time has no activity report available yet. Check App & Website Activity in iPhone Settings, use an app, then try again.',
+      name: 'iosUsageMissingData',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for the iPhone`
+  String get iosUsageWaitingTitle {
+    return Intl.message(
+      'Waiting for the iPhone',
+      name: 'iosUsageWaitingTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Usage sharing is on, but no report has arrived for today. Open Safini on the child’s iPhone and retry.`
+  String get iosUsageWaitingBody {
+    return Intl.message(
+      'Usage sharing is on, but no report has arrived for today. Open Safini on the child’s iPhone and retry.',
+      name: 'iosUsageWaitingBody',
       desc: '',
       args: [],
     );

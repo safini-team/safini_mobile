@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
@@ -86,8 +87,8 @@ class ScreenTimeException implements Exception {
 /// This is the **iOS** counterpart to [AppBlockService] (which is Android-only).
 /// The two are intentionally separate: the platforms share no primitives — iOS
 /// blocks via Apple's system shield over opaque tokens. The separate inventory
-/// method reads authorized app identities on supported iPhones; usage reports
-/// remain native.
+/// method reads authorized app identities on supported iPhones. The report
+/// extension stays private; authorizedUsage is a separate explicit opt-in export.
 ///
 /// Until the family-controls entitlement is approved by Apple, every mutating
 /// call throws a [ScreenTimeException]; the app is expected to surface that
@@ -136,6 +137,22 @@ class ScreenTimeService {
       _releaseCall('takeShieldOpen', {'child_id': childId});
   Future<Map<String, dynamic>> shieldAppDetails(String childId, String slug) =>
       _releaseCall('shieldAppDetails', {'child_id': childId, 'app_slug': slug});
+
+  /// Separate opt-in export from the new public API; never reads the report extension.
+  Future<Map<String, dynamic>> authorizedUsage(
+    String childId,
+    String zone,
+  ) async {
+    try {
+      return await _releaseCall('authorizedUsage', {
+        'child_id': childId,
+        'family_timezone': zone,
+      }).timeout(const Duration(seconds: 20));
+    } on TimeoutException {
+      await _channel.invokeMethod<void>('cancelAuthorizedUsage');
+      rethrow;
+    }
+  }
 
   Future<void> publishShieldContent(Map<String, dynamic> content) async {
     if (!isSupported) return;

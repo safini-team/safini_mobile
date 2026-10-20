@@ -1,3 +1,4 @@
+import 'package:safini/features/child/presentation/cubit/ios_usage_sharing_cubit.dart';
 import 'package:safini/features/child/presentation/cubit/child_time_cubit.dart';
 import 'package:safini/features/child/presentation/cubit/ios_screen_time_cubit.dart';
 import 'package:safini/features/models/data/services/device_usage_service.dart';
@@ -39,8 +40,15 @@ void registerChildDependencies(GetIt sl) {
     () => ChildAppRulesService(sl<Dio>()),
   );
 
+  sl.registerLazySingleton<IosUsageSharingCubit>(
+    () => IosUsageSharingCubit(sl<ScreenTimeService>(), sl<Dio>()),
+  );
   sl.registerLazySingleton<IosScreenTimeCubit>(
-    () => IosScreenTimeCubit(sl<ScreenTimeService>(), sl<Dio>()),
+    () => IosScreenTimeCubit(
+      sl<ScreenTimeService>(),
+      sl<Dio>(),
+      usageSharing: sl<IosUsageSharingCubit>(),
+    ),
   );
 
   // Repositories

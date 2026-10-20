@@ -318,286 +318,291 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m126(minutes) =>
       "${Intl.plural(minutes, one: '${minutes} минут ашылды', other: '${minutes} минут ашылды')}";
 
-  static String m127(apps) => "${apps} · бүгінге бітті";
+  static String m127(time) => "${time} жаңартылды";
 
-  static String m128(minutes) => "Ата-анадан ${minutes} сұрау";
+  static String m128(time) =>
+      "Басқарылатын қолданбалардың күндік бюджеті: ${time}";
 
-  static String m129(parent, minutes) => "${parent}: иә, +${minutes}";
+  static String m129(apps) => "${apps} · бүгінге бітті";
 
-  static String m130(minutes) => "Иә: +${minutes}. Тапсырмалар орындалды.";
+  static String m130(minutes) => "Ата-анадан ${minutes} сұрау";
 
-  static String m131(limit) =>
-      "Отбасылық жоспар бойынша ойынға күніне ${limit}.";
+  static String m131(parent, minutes) => "${parent}: иә, +${minutes}";
 
-  static String m132(limit) => "Отбасылық жоспар бойынша күніне ${limit}.";
+  static String m132(minutes) => "Иә: +${minutes}. Тапсырмалар орындалды.";
 
   static String m133(limit) =>
+      "Отбасылық жоспар бойынша ойынға күніне ${limit}.";
+
+  static String m134(limit) => "Отбасылық жоспар бойынша күніне ${limit}.";
+
+  static String m135(limit) =>
       "Отбасылық жоспар бойынша лентаға күніне ${limit}.";
 
-  static String m134(time) => "+${time} монета үшін";
+  static String m136(time) => "+${time} монета үшін";
 
-  static String m135(name, time) => "${name}: бүгінге ${time} қалды";
+  static String m137(name, time) => "${name}: бүгінге ${time} қалды";
 
-  static String m136(time) => "Қайта ${time} ашылады";
+  static String m138(time) => "Қайта ${time} ашылады";
 
-  static String m137(time) => "Күніне ${time}";
+  static String m139(time) => "Күніне ${time}";
 
-  static String m138(time) => "Бүгін ${time} қалды";
+  static String m140(time) => "Бүгін ${time} қалды";
 
-  static String m139(step, total) => "${total} ішінен ${step}";
+  static String m141(step, total) => "${total} ішінен ${step}";
 
-  static String m140(name, time) => "${name} бүгін ${time} пайдаланды";
+  static String m142(name, time) => "${name} бүгін ${time} пайдаланды";
 
-  static String m141(time) => "Экрандар ${time} дейін демалады";
+  static String m143(time) => "Экрандар ${time} дейін демалады";
 
-  static String m142(time) => "Кешкі ас ${time} дейін";
+  static String m144(time) => "Кешкі ас ${time} дейін";
 
-  static String m143(time) => "Сабақ ${time} дейін";
+  static String m145(time) => "Сабақ ${time} дейін";
 
-  static String m144(name) => "${name}: қолданбалар";
+  static String m146(name) => "${name}: қолданбалар";
 
-  static String m145(level) => "${level}-деңгейлі батыр";
+  static String m147(level) => "${level}-деңгейлі батыр";
 
-  static String m146(level) => "${level}-деңгей";
+  static String m148(level) => "${level}-деңгей";
 
-  static String m147(name) => "${name}: телефон · бүгін";
+  static String m149(name) => "${name}: телефон · бүгін";
 
-  static String m148(count) =>
+  static String m150(count) =>
       "${Intl.plural(count, one: '${count} минут', other: '${count} минут')}";
 
-  static String m149(minutes) => "${minutes} мин қалды";
+  static String m151(minutes) => "${minutes} мин қалды";
 
-  static String m150(minutes) => "Бүгін ${minutes} мин қалды";
+  static String m152(minutes) => "Бүгін ${minutes} мин қалды";
 
-  static String m151(minutes) =>
+  static String m153(minutes) =>
       "${Intl.plural(minutes, one: '1 минут қалды', other: '${minutes} минут қалды')}";
 
-  static String m152(count) =>
+  static String m154(count) =>
       "${Intl.plural(count, one: 'Тағы 1 монета керек', other: 'Тағы ${count} монета керек')}";
 
-  static String m153(app) => "Көбі ${app} ішінде";
+  static String m155(app) => "Көбі ${app} ішінде";
 
-  static String m154(count) =>
+  static String m156(count) =>
       "${Intl.plural(count, one: '1 күн қатарынан', other: '${count} күн қатарынан')}";
 
-  static String m155(name) => "${name} үшін нені өзгерткіңіз келеді?";
+  static String m157(name) => "${name} үшін нені өзгерткіңіз келеді?";
 
-  static String m156(from, to) =>
+  static String m158(from, to) =>
       "${from} бастап ${to} дейін қолданбалар жабық.";
 
-  static String m157(name) =>
+  static String m159(name) =>
       "${name} телефоны қосылғанда, әдеттегі күнді үйренемін. Әзірге ештеңе өзгермейді.";
 
-  static String m158(age) =>
+  static String m160(age) =>
       "Сенімді емессіз бе? Бұл ${age} жас үшін біздің ұсыныстарымыз. Оларды кез келген уақытта өзгертуге болады.";
 
-  static String m159(day) => "${day}-күн";
+  static String m161(day) => "${day}-күн";
 
-  static String m160(name) =>
+  static String m162(name) =>
       "Қайда жеткіңіз келеді. Fini ${name} баланы қадам сайын соған жеткізеді.";
 
-  static String m161(total) => "${total} ішінен";
+  static String m163(total) => "${total} ішінен";
 
-  static String m162(name, coins) => "${name} · ${coins} төленді";
+  static String m164(name, coins) => "${name} · ${coins} төленді";
 
-  static String m163(name) => "Safini-ді ${name} телефонына орнатыңыз";
+  static String m165(name) => "Safini-ді ${name} телефонына орнатыңыз";
 
-  static String m164(percent) => "Келесі деңгейге ${percent}%";
+  static String m166(percent) => "Келесі деңгейге ${percent}%";
 
-  static String m165(name) => "Телефон қосылды! ${name} байланыста.";
+  static String m167(name) => "Телефон қосылды! ${name} байланыста.";
 
-  static String m166(to) => "Мақсат бірден іске қосылады: күніне ${to}.";
+  static String m168(to) => "Мақсат бірден іске қосылады: күніне ${to}.";
 
-  static String m167(from, to) =>
+  static String m169(from, to) =>
       "Өткен аптада ${from} күн сайын бітті. Бір аптаға ${to}-қа дейін жеңілдетейік пе?";
 
-  static String m168(to) =>
+  static String m170(to) =>
       "Өткен аптада лимит бір рет те біткен жоқ. Қазір күніне ${to} етейік пе?";
 
-  static String m169(to) => "Бірден мақсатқа өттік: күніне ${to}.";
+  static String m171(to) => "Бірден мақсатқа өттік: күніне ${to}.";
 
-  static String m170(to) =>
+  static String m172(to) =>
       "Бақылаудан кейін жоспар күніне ${to}-тан басталды.";
 
-  static String m171(from, to, target) =>
+  static String m173(from, to, target) =>
       "Дүйсенбі қадамы: күніне ${from}-тан ${to}-қа дейін, мақсат ${target}.";
 
-  static String m172(used, limit) => "Бүгін ${limit} ішінен ${used}";
+  static String m174(used, limit) => "Бүгін ${limit} ішінен ${used}";
 
-  static String m173(limit) => "Бүгінгі ${limit} бітті";
+  static String m175(limit) => "Бүгінгі ${limit} бітті";
 
-  static String m174(coins) =>
+  static String m176(coins) =>
       "Ұсталды: ${coins}. Бергенде «Берілді» деп белгілеңіз.";
 
-  static String m175(name, prize) => "${name} сұрап отыр: ${prize}";
-
-  static String m176(name) =>
-      "${name} сыйлық сұрағанда, оның монеталары ұсталып тұрады. Бергенде «Берілді» деп белгілеңіз немесе бас тартыңыз - монеталар қайтарылады.";
-
-  static String m177(name) => "${name} осы сыйлықты сұрап отыр";
+  static String m177(name, prize) => "${name} сұрап отыр: ${prize}";
 
   static String m178(name) =>
+      "${name} сыйлық сұрағанда, оның монеталары ұсталып тұрады. Бергенде «Берілді» деп белгілеңіз немесе бас тартыңыз - монеталар қайтарылады.";
+
+  static String m179(name) => "${name} осы сыйлықты сұрап отыр";
+
+  static String m180(name) =>
       "${name} монета жинай алатын нағыз сыйлықтар. Оларды сіз бересіз.";
 
-  static String m179(name) => "Сыйлықтар: ${name}";
+  static String m181(name) => "Сыйлықтар: ${name}";
 
-  static String m180(date) => "${date} дейін белсенді";
+  static String m182(date) => "${date} дейін белсенді";
 
-  static String m181(price) => "айына ${price}";
+  static String m183(price) => "айына ${price}";
 
-  static String m182(price) => "жылына ${price}";
+  static String m184(price) => "жылына ${price}";
 
-  static String m183(date) => "${date} күні ұзартылады";
+  static String m185(date) => "${date} күні ұзартылады";
 
-  static String m184(percent) => "${percent}% үнемдеу";
+  static String m186(percent) => "${percent}% үнемдеу";
 
-  static String m185(count) =>
+  static String m187(count) =>
       "${Intl.plural(count, other: '${count} күн тегін')}";
 
-  static String m186(count) =>
+  static String m188(count) =>
       "${Intl.plural(count, other: '${count} ай тегін')}";
 
-  static String m187(trial, price) => "${trial}, содан кейін ${price}";
+  static String m189(trial, price) => "${trial}, содан кейін ${price}";
 
-  static String m188(date) => "Тегін кезең ${date} дейін";
+  static String m190(date) => "Тегін кезең ${date} дейін";
 
-  static String m189(count) =>
+  static String m191(count) =>
       "${Intl.plural(count, other: '${count} апта тегін')}";
 
-  static String m190(count) =>
+  static String m192(count) =>
       "${Intl.plural(count, other: '${count} жыл тегін')}";
 
-  static String m191(name) => "Не өзгереді: ${name}";
+  static String m193(name) => "Не өзгереді: ${name}";
 
-  static String m192(price) =>
+  static String m194(price) =>
       "Айына ${price}. Одан бұрын тоқтатсаңыз, ештеңе төлемейсіз.";
 
-  static String m193(price) =>
+  static String m195(price) =>
       "Жылына ${price}. Одан бұрын тоқтатсаңыз, ештеңе төлемейсіз.";
 
-  static String m194(count) => "${count} күн";
+  static String m196(count) => "${count} күн";
 
-  static String m195(name, target, date) =>
+  static String m197(name, target, date) =>
       "Жоспар: ${name} · ${date} дейін күніне ${target}";
 
-  static String m196(length) => "${length} тегін";
+  static String m198(length) => "${length} тегін";
 
-  static String m197(count) => "${count} ай";
+  static String m199(count) => "${count} ай";
 
-  static String m198(price) => "Айына ${price}";
+  static String m200(price) => "Айына ${price}";
 
-  static String m199(price) => "Аптасына небәрі ${price}";
+  static String m201(price) => "Аптасына небәрі ${price}";
 
-  static String m200(length) => "Тыныш кештер, ${length} тегін";
+  static String m202(length) => "Тыныш кештер, ${length} тегін";
 
-  static String m201(length) => "Жоспарды ${length} тегін бастаңыз";
+  static String m203(length) => "Жоспарды ${length} тегін бастаңыз";
 
-  static String m202(length) => "Safini Pro ${length} тегін";
+  static String m204(length) => "Safini Pro ${length} тегін";
 
-  static String m203(date) => "Бүгін, ${date}";
-
-  static String m204(price) =>
-      "Айына ${price}. Кез келген уақытта тоқтатуға болады.";
-
-  static String m205(length, price) =>
-      "${length} тегін, содан кейін жылына ${price}. Кез келген уақытта тоқтатуға болады.";
+  static String m205(date) => "Бүгін, ${date}";
 
   static String m206(price) =>
+      "Айына ${price}. Кез келген уақытта тоқтатуға болады.";
+
+  static String m207(length, price) =>
+      "${length} тегін, содан кейін жылына ${price}. Кез келген уақытта тоқтатуға болады.";
+
+  static String m208(price) =>
       "Жылына ${price}. Кез келген уақытта тоқтатуға болады.";
 
-  static String m207(name) =>
+  static String m209(name) =>
       "Оны ${name} жаңа телефонында «Мен баламын» бөліміне енгізіңіз. Монеталар, тапсырмалар және тарих сол жаққа көшеді, ал ескі телефонда лимиттер жұмыс істемей қалады.";
 
-  static String m208(cost, time) =>
+  static String m210(cost, time) =>
       "Бала күнделікті лимиттен тыс ${time} ашу үшін ${cost} монета жұмсай алады.";
 
-  static String m209(minutes) => "${minutes} мин қалды";
+  static String m211(minutes) => "${minutes} мин қалды";
 
-  static String m210(name) =>
+  static String m212(name) =>
       "Бұл «${name}» бала аккаунтын және оған байланысты барлық деректі, соның ішінде тапсырмаларды, монеталарды және қолданба баптауларын біржола жояды. Мұны қайтару мүмкін емес.";
 
-  static String m211(name) => "«${name}» аккаунтын жоясыз ба?";
+  static String m213(name) => "«${name}» аккаунтын жоясыз ба?";
 
-  static String m212(name) => "«${name}» аккаунты біржола жойылды.";
+  static String m214(name) => "«${name}» аккаунты біржола жойылды.";
 
-  static String m213(name) => "${name} үшін сақтау";
+  static String m215(name) => "${name} үшін сақтау";
 
-  static String m214(name) => "${name} үшін сақталды";
+  static String m216(name) => "${name} үшін сақталды";
 
-  static String m215(count) => "Барлық ${count} қолданбаны көрсету";
+  static String m217(count) => "Барлық ${count} қолданбаны көрсету";
 
-  static String m216(code) => "Код ${code} · қолданба лимиттері өшеді";
+  static String m218(code) => "Код ${code} · қолданба лимиттері өшеді";
 
-  static String m217(name) => "${name} шыққысы келеді";
+  static String m219(name) => "${name} шыққысы келеді";
 
-  static String m218(count) =>
+  static String m220(count) =>
       "${Intl.plural(count, one: 'Код қате. 1 мүмкіндік қалды.', other: 'Код қате. ${count} мүмкіндік қалды.')}";
 
-  static String m219(count) =>
+  static String m221(count) =>
       "${Intl.plural(count, one: '1 тапсырма', other: '${count} тапсырма')}";
 
-  static String m220(app, used, needed) =>
+  static String m222(app, used, needed) =>
       "Fini: ${app}, бүгін ${needed} ішінен ${used}";
 
-  static String m221(note) => "Fini: ${note}";
+  static String m223(note) => "Fini: ${note}";
 
-  static String m222(tasks, coins) => "${tasks} · ${coins}";
+  static String m224(tasks, coins) => "${tasks} · ${coins}";
 
-  static String m223(scope, tasks) => "${scope} · ${tasks}";
+  static String m225(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m224(tasks, coins) => "${tasks} қалды - ${coins} күтіп тұр";
+  static String m226(tasks, coins) => "${tasks} қалды - ${coins} күтіп тұр";
 
-  static String m225(time) => "${time} қалды";
+  static String m227(time) => "${time} қалды";
 
-  static String m226(time) => "${time} пайдаланылды";
+  static String m228(time) => "${time} пайдаланылды";
 
-  static String m227(count) => "тағы ${count}";
+  static String m229(count) => "тағы ${count}";
 
-  static String m228(step, total) => "${total} ішінен ${step}";
+  static String m230(step, total) => "${total} ішінен ${step}";
 
-  static String m229(name) =>
+  static String m231(name) =>
       "Күтпеген төлем жоқ. Ескерту мен тапсырма сұраулары келуі үшін хабарландыруларды қосыңыз: ${name}.";
 
-  static String m230(date) => "${date}, 2 күн бұрын";
+  static String m232(date) => "${date}, 2 күн бұрын";
 
-  static String m231(name) => "${name} уақыт сұрайды";
+  static String m233(name) => "${name} уақыт сұрайды";
 
-  static String m232(name, length) =>
+  static String m234(name, length) =>
       "Fini жоспарды ${length} тегін жүргізеді: ${name} лимиттерін көреді, сіз прогресті көресіз. Үйде жеңілдемесе, ештеңе төлемейсіз.";
 
-  static String m233(name) =>
+  static String m235(name) =>
       "Оны ${name} телефонында «Мен баламын» бөліміне енгізіңіз.";
 
-  static String m234(used, limit) => "${used} пайдаланылды / ${limit} лимит";
+  static String m236(used, limit) => "${used} пайдаланылды / ${limit} лимит";
 
-  static String m235(used) => "${used} · лимитсіз";
+  static String m237(used) => "${used} · лимитсіз";
 
-  static String m236(used, limit) => "${used} / ${limit}";
+  static String m238(used, limit) => "${used} / ${limit}";
 
-  static String m237(used, limit) => "${used} / ${limit} · асып кетті";
+  static String m239(used, limit) => "${used} / ${limit} · асып кетті";
 
-  static String m238(time) => "бүгін ${time}";
+  static String m240(time) => "бүгін ${time}";
 
-  static String m239(seconds) => "${seconds} сек қалды";
+  static String m241(seconds) => "${seconds} сек қалды";
 
-  static String m240(count) =>
+  static String m242(count) =>
       "${Intl.plural(count, one: '1 күтуде', other: '${count} күтуде')}";
 
-  static String m241(name) => "${name} телефонын күтудеміз…";
+  static String m243(name) => "${name} телефонын күтудеміз…";
 
-  static String m242(name) => "Бағасын қойыңыз, ол дүкенге түседі: ${name}.";
+  static String m244(name) => "Бағасын қойыңыз, ол дүкенге түседі: ${name}.";
 
-  static String m243(name, prize) => "${name} армандайды: ${prize}";
+  static String m245(name, prize) => "${name} армандайды: ${prize}";
 
-  static String m244(name, coins) => "${name} · ${coins}";
+  static String m246(name, coins) => "${name} · ${coins}";
 
-  static String m245(age) =>
+  static String m247(age) =>
       "${Intl.plural(age, one: '1 жаста', other: '${age} жаста')}";
 
-  static String m246(count) =>
+  static String m248(count) =>
       "${Intl.plural(count, one: 'Тағы 1 монета керек.', other: 'Тағы ${count} монета керек.')}";
 
-  static String m247(name) => "${name} (сіз)";
+  static String m249(name) => "${name} (сіз)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1770,7 +1775,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Тізімді ата-анаңызбен бөлісу үшін қолданба деректеріне рұқсат беріңіз.",
     ),
     "iosInventoryPrivacy": MessageLookupByLibrary.simpleMessage(
-      "Рұқсатыңызбен Safini қолданба атаулары мен идентификаторларын ата-анаңызға жібереді. Пайдалану есептері осы iPhone құрылғысында қалады.",
+      "Тізім ата-анаға қолданбалардың атаулары мен идентификаторларын жібереді. Пайдалану уақыты төмендегі бөлек басқарудан бөлісіледі.",
     ),
     "iosInventorySetup": MessageLookupByLibrary.simpleMessage(
       "Барлық қолданбаларды көру үшін баланың iPhone құрылғысында тізімді бөлісуді баптаңыз. Төмендегі каталог қай қолданбалар орнатылғанын көрсетпейді.",
@@ -1837,7 +1842,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "iOS Экран уақыты · соңғы күй",
     ),
     "iosScreenTimePrivacy": MessageLookupByLibrary.simpleMessage(
-      "Пайдалану есептері осы құрылғыда қалады. Safini қолданба пайдалану тарихын емес, ережелер мен қорғаныс күйін синхрондайды.",
+      "Жүйелік есеп құпия сақталады. Белсенділікті ата-анаға бөлісу бөлек қосылады.",
     ),
     "iosScreenTimeReport": MessageLookupByLibrary.simpleMessage(
       "Әрекет есебін көру",
@@ -1858,6 +1863,50 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жаңа ережелерді алу үшін Safini-ді осы құрылғыда ашыңыз. Сақталған лимиттер Safini жабық болса да жұмыс істейді. Жиналған минуттар отбасы уақытымен түн ортасында бітеді; лимиттер осы құрылғыға қатысты.",
     ),
     "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 күн"),
+    "iosUsageConsent": MessageLookupByLibrary.simpleMessage(
+      "Қолданбалардың атауларын, идентификаторларын және пайдалану уақытын Safini-дегі байланысқан ата-аналарға жібересіз бе? Safini ашық кезде жаңартылады. Бөлісуді өшіру жіберілген белсенділік тарихын жояды. Кірген сайттар мен Apple аккаунтының деректері жіберілмейді. Бөлісуді осы жерден тоқтатуға болады.",
+    ),
+    "iosUsageEligibility": MessageLookupByLibrary.simpleMessage(
+      "iOS 26.4+, Apple дерекке рұқсаты, ал пайдаланушылар үшін ЕО-дағы құрылғы және ЕО аймағындағы Apple аккаунты қажет.",
+    ),
+    "iosUsageLastSync": m127,
+    "iosUsageManagedBudget": m128,
+    "iosUsageMissingData": MessageLookupByLibrary.simpleMessage(
+      "Экран уақытында әзірге есеп жоқ. iPhone баптауларындағы қолданбалар мен сайттар белсенділігін тексеріп, қолданбаны пайдаланып, қайталап көріңіз.",
+    ),
+    "iosUsageNotSharedBody": MessageLookupByLibrary.simpleMessage(
+      "Баланың iPhone-ында Мен → Экран уақыты бөлімінен белсенділікті бөлісуді қосыңыз. Есептің жоқтығы пайдалану нөл дегенді білдірмейді.",
+    ),
+    "iosUsageNotSharedTitle": MessageLookupByLibrary.simpleMessage(
+      "Белсенділік бөлісілмейді",
+    ),
+    "iosUsageReportedBody": MessageLookupByLibrary.simpleMessage(
+      "Баланың iPhone-ы берген уақыт. Apple белсенділікті жаңартқанша уақыт өтуі мүмкін.",
+    ),
+    "iosUsageReportedTitle": MessageLookupByLibrary.simpleMessage(
+      "ҚОЛДАНБАЛАРДЫ ПАЙДАЛАНУ",
+    ),
+    "iosUsageShareBody": MessageLookupByLibrary.simpleMessage(
+      "Safini-дегі байланысқан ата-аналар бүгін қай қолданбаны қанша пайдаланғаныңызды көреді.",
+    ),
+    "iosUsageShareTitle": MessageLookupByLibrary.simpleMessage(
+      "Қолданба белсенділігін бөлісу",
+    ),
+    "iosUsageStopBody": MessageLookupByLibrary.simpleMessage(
+      "Белсенділікті жіберу тоқтатылып, Safini-дегі тарихы жойылсын ба? Сақталған шектеулер күшінде қалады.",
+    ),
+    "iosUsageStopTitle": MessageLookupByLibrary.simpleMessage(
+      "Бөлісуді тоқтату",
+    ),
+    "iosUsageSyncFailed": MessageLookupByLibrary.simpleMessage(
+      "Белсенділік жаңартылмады. Соңғы есеп ескірген болуы мүмкін. Қайталап көріңіз.",
+    ),
+    "iosUsageWaitingBody": MessageLookupByLibrary.simpleMessage(
+      "Белсенділікті бөлісу қосылған, бірақ бүгінгі есеп әлі келген жоқ. Баланың iPhone-ында Safini-ді ашып, қайталап көріңіз.",
+    ),
+    "iosUsageWaitingTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone есебі күтілуде",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage("Кодпен қосылу"),
     "joinFamilySubtitle": MessageLookupByLibrary.simpleMessage(
       "Екінші ата-анадан алған кодты пайдаланыңыз",
@@ -1869,22 +1918,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ата-анаң бұл қолданбаны өшірді",
     ),
     "kidAppTimesUp": MessageLookupByLibrary.simpleMessage("Уақыт бітті"),
-    "kidAskAppsUp": m127,
-    "kidAskButton": m128,
+    "kidAskAppsUp": m129,
+    "kidAskButton": m130,
     "kidAskDeclined": MessageLookupByLibrary.simpleMessage(
       "Бүгін емес. Уақытың ертең оралады.",
     ),
-    "kidAskGrantedBy": m129,
-    "kidAskGrantedFini": m130,
+    "kidAskGrantedBy": m131,
+    "kidAskGrantedFini": m132,
     "kidAskOnceADay": MessageLookupByLibrary.simpleMessage(
       "Күніне бір рет сұрауға болады.",
     ),
     "kidAskPending": MessageLookupByLibrary.simpleMessage(
       "Сұралды! Ата-ана жақында жауап береді.",
     ),
-    "kidAskPlanGames": m131,
-    "kidAskPlanOther": m132,
-    "kidAskPlanScrolling": m133,
+    "kidAskPlanGames": m133,
+    "kidAskPlanOther": m134,
+    "kidAskPlanScrolling": m135,
     "kidAskTitleGames": MessageLookupByLibrary.simpleMessage(
       "Тағы ойнағың келе ме?",
     ),
@@ -1894,7 +1943,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidAskTitleScrolling": MessageLookupByLibrary.simpleMessage(
       "Тағы лента көргің келе ме?",
     ),
-    "kidBonusFromCoins": m134,
+    "kidBonusFromCoins": m136,
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Ата-анаң баптаған қолданбаларға ортақ",
     ),
@@ -1908,7 +1957,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Қосымша уақытты Дүкеннен сатып ал",
     ),
-    "kidHasLeftToday": m135,
+    "kidHasLeftToday": m137,
     "kidHelloGo": MessageLookupByLibrary.simpleMessage("Бастадық"),
     "kidHelloParent": MessageLookupByLibrary.simpleMessage(
       "Ата-анаң қай қолданбаларды пайдаланатыныңды көреді",
@@ -1922,9 +1971,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidHelloTitle": MessageLookupByLibrary.simpleMessage(
       "Сәлем! Мен Финимін.",
     ),
-    "kidScreenTimeBackAt": m136,
-    "kidScreenTimeDaily": m137,
-    "kidScreenTimeLeft": m138,
+    "kidScreenTimeBackAt": m138,
+    "kidScreenTimeDaily": m139,
+    "kidScreenTimeLeft": m140,
     "kidScreenTimeUp": MessageLookupByLibrary.simpleMessage(
       "Бүгінге уақыт бітті",
     ),
@@ -1940,16 +1989,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Тізімнен Safini-ді тауып, қосыңыз.",
     ),
-    "kidSetupStepOf": m139,
+    "kidSetupStepOf": m141,
     "kidSubtitle": MessageLookupByLibrary.simpleMessage("Монета жинап, ойна"),
-    "kidUsedToday": m140,
-    "kidWindowBedtime": m141,
-    "kidWindowDinner": m142,
-    "kidWindowSchool": m143,
+    "kidUsedToday": m142,
+    "kidWindowBedtime": m143,
+    "kidWindowDinner": m144,
+    "kidWindowSchool": m145,
     "kidWindowSub": MessageLookupByLibrary.simpleMessage(
       "Оған дейін қолданбалар демалады. Қоңырау мен хабарламалар жұмыс істейді.",
     ),
-    "kidsApps": m144,
+    "kidsApps": m146,
     "kidsEarnTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Балалар осы қолданбаларда қосымша минут ашу үшін Уақыт монеталарын жинайды.",
     ),
@@ -1960,9 +2009,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "lastSevenDays": MessageLookupByLibrary.simpleMessage("Соңғы 7 күн"),
     "lessons": MessageLookupByLibrary.simpleMessage("Сабақтар"),
     "lessonsChangeText": MessageLookupByLibrary.simpleMessage("Бүгін +1"),
-    "levelHero": m145,
+    "levelHero": m147,
     "levelShort": MessageLookupByLibrary.simpleMessage("Деңгей"),
-    "levelValue": m146,
+    "levelValue": m148,
     "limitThisApp": MessageLookupByLibrary.simpleMessage("Қолданбаны шектеу"),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Батарея баптаулары"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
@@ -1989,7 +2038,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsSetupError": MessageLookupByLibrary.simpleMessage(
       "Қолданба лимиттерін қосу мүмкін болмады. Интернетті тексеріп, қайталаңыз.",
     ),
-    "limitsSubtitle": m147,
+    "limitsSubtitle": m149,
     "limitsUsageAccess": MessageLookupByLibrary.simpleMessage(
       "Пайдалану статистикасына рұқсат",
     ),
@@ -2023,24 +2072,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "micPermissionDenied": MessageLookupByLibrary.simpleMessage(
       "Микрофон өшірулі. Дауыстық нұсқау жазу үшін оны Баптаулардан қосыңыз.",
     ),
-    "minuteCount": m148,
+    "minuteCount": m150,
     "minutes": MessageLookupByLibrary.simpleMessage("Минуттар"),
-    "minutesLeftShort": m149,
-    "minutesLeftToday": m150,
+    "minutesLeftShort": m151,
+    "minutesLeftToday": m152,
     "minutesPerPurchase": MessageLookupByLibrary.simpleMessage(
       "Бір сатып алуға минут",
     ),
-    "minutesRemainingLong": m151,
+    "minutesRemainingLong": m153,
     "mon": MessageLookupByLibrary.simpleMessage("ДС"),
     "monitor": MessageLookupByLibrary.simpleMessage("Мониторинг"),
-    "moreCoinsNeeded": m152,
-    "mostOfItIn": m153,
+    "moreCoinsNeeded": m154,
+    "mostOfItIn": m155,
     "myAvatar": MessageLookupByLibrary.simpleMessage("Менің аватарым"),
     "myFamily": MessageLookupByLibrary.simpleMessage("Менің отбасым"),
     "myProfile": MessageLookupByLibrary.simpleMessage("Менің профилім"),
     "myQuests": MessageLookupByLibrary.simpleMessage("Менің тапсырмаларым"),
     "myUsageToday": MessageLookupByLibrary.simpleMessage("Бүгінгі уақытым"),
-    "nDayStreak": m154,
+    "nDayStreak": m156,
     "name": MessageLookupByLibrary.simpleMessage("Аты"),
     "nameHintExample": MessageLookupByLibrary.simpleMessage("Әмір"),
     "nameYourFamily": MessageLookupByLibrary.simpleMessage(
@@ -2150,7 +2199,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obGoalsSub": MessageLookupByLibrary.simpleMessage(
       "Қалағаныңызша таңдаңыз.",
     ),
-    "obGoalsTitle": m155,
+    "obGoalsTitle": m157,
     "obHiWho": MessageLookupByLibrary.simpleMessage(
       "Сәлем, мен Fini! Кімге көмектесеміз?",
     ),
@@ -2173,14 +2222,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "obPlanMondayTitle": MessageLookupByLibrary.simpleMessage(
       "Әр дүйсенбі: кішкентай қадам",
     ),
-    "obPlanNightBody": m156,
+    "obPlanNightBody": m158,
     "obPlanNightTitle": MessageLookupByLibrary.simpleMessage(
       "Әр түн: экрандар сөндірулі",
     ),
     "obPlanTitle": MessageLookupByLibrary.simpleMessage(
       "Міне менің жоспарым. Кенет тыйым жоқ, демек ұрыс азырақ.",
     ),
-    "obPlanWatchBody": m157,
+    "obPlanWatchBody": m159,
     "obPlanWatchTitle": MessageLookupByLibrary.simpleMessage(
       "Алғашқы 3 күн: мен бақылаймын",
     ),
@@ -2188,9 +2237,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "obSkip": MessageLookupByLibrary.simpleMessage("Өткізіп жіберу"),
     "obSoundsGood": MessageLookupByLibrary.simpleMessage("Жарайды"),
     "obStartTrial": MessageLookupByLibrary.simpleMessage("7 күн тегін бастау"),
-    "obSuggested": m158,
+    "obSuggested": m160,
     "obTheirPhone": MessageLookupByLibrary.simpleMessage("Баланың телефоны"),
-    "obTrialDay": m159,
+    "obTrialDay": m161,
     "obTrialDay12Body": MessageLookupByLibrary.simpleMessage(
       "Сынақ мерзімі біткенше еске саламыз",
     ),
@@ -2205,11 +2254,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
       "Барлық балалар үшін Fini’дің барлық мүмкіндіктері",
     ),
-    "obTuneSub": m160,
+    "obTuneSub": m162,
     "obTuneTitle": MessageLookupByLibrary.simpleMessage(
       "Қажетті лимиттерді қойыңыз",
     ),
-    "ofTotal": m161,
+    "ofTotal": m163,
     "offMeansAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
       "Өшірулі болса - әрқашан ашық",
     ),
@@ -2227,12 +2276,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceGentle": MessageLookupByLibrary.simpleMessage("Жұмсақ"),
     "paceNow": MessageLookupByLibrary.simpleMessage("Бірден"),
     "paceSteady": MessageLookupByLibrary.simpleMessage("Біркелкі"),
-    "paidCoinsTo": m162,
+    "paidCoinsTo": m164,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("Төленді. Жарайсың."),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "Сұралғанда экран уақытына рұқсат беріңіз",
     ),
-    "pairStepInstall": m163,
+    "pairStepInstall": m165,
     "pairStepTap": MessageLookupByLibrary.simpleMessage(
       "«Мен баламын» батырмасын басып, кодты енгізіңіз",
     ),
@@ -2266,11 +2315,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pauseVoice": MessageLookupByLibrary.simpleMessage("Кідірту"),
     "pendingApproval": MessageLookupByLibrary.simpleMessage("Тексеруді күтуде"),
-    "percentToNextLevel": m164,
+    "percentToNextLevel": m166,
     "phoneConnectedBody": MessageLookupByLibrary.simpleMessage(
       "Енді тапсырмалар мен лимиттер онда жұмыс істейді.",
     ),
-    "phoneConnectedTitle": m165,
+    "phoneConnectedTitle": m167,
     "photoProofAsked": MessageLookupByLibrary.simpleMessage(
       "Фото дәлел сұралған",
     ),
@@ -2289,15 +2338,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "planAccountTitle": MessageLookupByLibrary.simpleMessage(
       "Жоспар және аккаунт",
     ),
-    "planLineAtTarget": m166,
-    "planLineEase": m167,
-    "planLineJump": m168,
-    "planLineJumped": m169,
-    "planLineStart": m170,
-    "planLineStep": m171,
+    "planLineAtTarget": m168,
+    "planLineEase": m169,
+    "planLineJump": m170,
+    "planLineJumped": m171,
+    "planLineStart": m172,
+    "planLineStep": m173,
     "playVoice": MessageLookupByLibrary.simpleMessage("Тыңдау"),
-    "poolUsedOf": m172,
-    "poolUsedUp": m173,
+    "poolUsedOf": m174,
+    "poolUsedUp": m175,
     "priceLabel": MessageLookupByLibrary.simpleMessage("Бағасы"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Құпиялылық саясаты"),
     "privacyPolicyOpenFailed": MessageLookupByLibrary.simpleMessage(
@@ -2306,15 +2355,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicySubtitle": MessageLookupByLibrary.simpleMessage(
       "Safini отбасы деректерін қалай өңдейді",
     ),
-    "prizeAskReviewBody": m174,
-    "prizeAskReviewTitle": m175,
+    "prizeAskReviewBody": m176,
+    "prizeAskReviewTitle": m177,
     "prizeAsked": MessageLookupByLibrary.simpleMessage(
       "Дайын! Ата-анаң өтінішіңді көреді.",
     ),
     "prizeBlurb": MessageLookupByLibrary.simpleMessage(
       "Сыйлықты ата-анаң береді. Оған дейін монеталарың ұсталып тұрады.",
     ),
-    "prizeHoldExplainer": m176,
+    "prizeHoldExplainer": m178,
     "prizeIdeaBackpack": MessageLookupByLibrary.simpleMessage("Жаңа рюкзак"),
     "prizeIdeaBike": MessageLookupByLibrary.simpleMessage("Жаңа велосипед"),
     "prizeIdeaBook": MessageLookupByLibrary.simpleMessage("Жаңа кітап"),
@@ -2340,12 +2389,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "prizeWaitingBody": MessageLookupByLibrary.simpleMessage(
       "Ата-анаң көреді. Ол жауап бергенше монеталарың ұсталып тұрады.",
     ),
-    "prizeWaitingForYou": m177,
-    "prizesBody": m178,
+    "prizeWaitingForYou": m179,
+    "prizesBody": m180,
     "prizesFootnote": MessageLookupByLibrary.simpleMessage(
       "Ата-анаңнан нағыз сыйлықтар. Жина, сұра - ата-анаң береді.",
     ),
-    "prizesFor": m179,
+    "prizesFor": m181,
     "prizesTab": MessageLookupByLibrary.simpleMessage("Сыйлықтар"),
     "proActivating": MessageLookupByLibrary.simpleMessage(
       "Төлем қабылданды. Pro бір минуттан кейін қосылады.",
@@ -2353,7 +2402,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "proActiveTitle": MessageLookupByLibrary.simpleMessage(
       "Отбасыңызда Safini Pro бар",
     ),
-    "proActiveUntil": m180,
+    "proActiveUntil": m182,
     "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Аккаунтты басқару"),
     "proFailed": MessageLookupByLibrary.simpleMessage(
       "Сатып алу орындалмады. Қайталап көріңіз.",
@@ -2402,16 +2451,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "proPending": MessageLookupByLibrary.simpleMessage(
       "Растау күтілуде. Расталғаннан кейін Pro қосылады.",
     ),
-    "proPerMonth": m181,
-    "proPerYear": m182,
-    "proRenewsOn": m183,
+    "proPerMonth": m183,
+    "proPerYear": m184,
+    "proRenewsOn": m185,
     "proRestore": MessageLookupByLibrary.simpleMessage(
       "Сатып алуларды қалпына келтіру",
     ),
     "proRestored": MessageLookupByLibrary.simpleMessage(
       "Safini Pro қалпына келтірілді.",
     ),
-    "proSave": m184,
+    "proSave": m186,
     "proSettingsFree": MessageLookupByLibrary.simpleMessage("Тегін жоспар"),
     "proStartTrial": MessageLookupByLibrary.simpleMessage(
       "Тегін кезеңді бастау",
@@ -2422,12 +2471,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "proSubscribe": MessageLookupByLibrary.simpleMessage("Жазылу"),
     "proTerms": MessageLookupByLibrary.simpleMessage("Пайдалану шарттары"),
     "proTitle": MessageLookupByLibrary.simpleMessage("Safini Pro"),
-    "proTrialDays": m185,
-    "proTrialMonths": m186,
-    "proTrialThen": m187,
-    "proTrialUntil": m188,
-    "proTrialWeeks": m189,
-    "proTrialYears": m190,
+    "proTrialDays": m187,
+    "proTrialMonths": m188,
+    "proTrialThen": m189,
+    "proTrialUntil": m190,
+    "proTrialWeeks": m191,
+    "proTrialYears": m192,
     "proWebFailed": MessageLookupByLibrary.simpleMessage(
       "safini.fun ашылмады. Қайталап көріңіз.",
     ),
@@ -2468,15 +2517,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Фотоны жүктеу мүмкін болмады",
     ),
     "pwAll": MessageLookupByLibrary.simpleMessage("Барлығы"),
-    "pwChangesTitle": m191,
-    "pwChargeMonth": m192,
-    "pwChargeYear": m193,
+    "pwChangesTitle": m193,
+    "pwChargeMonth": m194,
+    "pwChargeYear": m195,
     "pwClose": MessageLookupByLibrary.simpleMessage("Жабу"),
     "pwCompareTitle": MessageLookupByLibrary.simpleMessage(
       "Тегін және Safini Pro",
     ),
-    "pwDays": m194,
-    "pwEyebrowPlan": m195,
+    "pwDays": m196,
+    "pwEyebrowPlan": m197,
     "pwFaqCancelA": MessageLookupByLibrary.simpleMessage(
       "iPhone баптауларында, атыңыз бен «Жазылымдар» бөлімінде, екі түртумен. Сынақ аяқталардан бұрын тоқтатсаңыз, ақша алынбайды.",
     ),
@@ -2499,8 +2548,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwFaqStopQ": MessageLookupByLibrary.simpleMessage("Төлеуді тоқтатсам ше?"),
     "pwFaqTitle": MessageLookupByLibrary.simpleMessage("Ата-аналар сұрайды"),
     "pwFree": MessageLookupByLibrary.simpleMessage("Тегін"),
-    "pwFreeFlag": m196,
-    "pwMonths": m197,
+    "pwFreeFlag": m198,
+    "pwMonths": m199,
     "pwNoTrial": MessageLookupByLibrary.simpleMessage("Тегін сынақсыз"),
     "pwNoTrialMonthly": MessageLookupByLibrary.simpleMessage(
       "Тегін сынақсыз, ай сайын төленеді",
@@ -2508,8 +2557,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwNowCard": MessageLookupByLibrary.simpleMessage(
       "қазір күніне, сіздің болжамыңыз",
     ),
-    "pwPerMonth": m198,
-    "pwPerWeek": m199,
+    "pwPerMonth": m200,
+    "pwPerWeek": m201,
     "pwRemindBody": MessageLookupByLibrary.simpleMessage(
       "Сынақ аяқталардан бұрын ескертеміз.",
     ),
@@ -2524,19 +2573,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Қайталанатын тапсырмалар",
     ),
     "pwSecured": MessageLookupByLibrary.simpleMessage("Apple арқылы төлем"),
-    "pwShortTitle": m200,
+    "pwShortTitle": m202,
     "pwTargetCard": MessageLookupByLibrary.simpleMessage(
       "күніне, тапсырмалар үшін қосымша уақыт",
     ),
-    "pwTitlePlanTrial": m201,
-    "pwTitleTrial": m202,
-    "pwToday": m203,
+    "pwTitlePlanTrial": m203,
+    "pwTitleTrial": m204,
+    "pwToday": m205,
     "pwTodayBody": MessageLookupByLibrary.simpleMessage(
       "Барлық Pro мүмкіндіктері ашылады. Fini жоспарды бастайды.",
     ),
-    "pwUnderMonth": m204,
-    "pwUnderTrialYear": m205,
-    "pwUnderYear": m206,
+    "pwUnderMonth": m206,
+    "pwUnderTrialYear": m207,
+    "pwUnderYear": m208,
     "questsDone": MessageLookupByLibrary.simpleMessage(
       "Орындалған тапсырмалар",
     ),
@@ -2552,7 +2601,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reconnectCodeValid": MessageLookupByLibrary.simpleMessage(
       "Қайта байланыстыру коды · 24 сағат жарамды",
     ),
-    "reconnectMovesProfile": m207,
+    "reconnectMovesProfile": m209,
     "reconnectWithCode": MessageLookupByLibrary.simpleMessage(
       "Кодпен қайта байланыстыру",
     ),
@@ -2560,17 +2609,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "Дауыстық нұсқау жазу",
     ),
     "recordingVoice": MessageLookupByLibrary.simpleMessage("Жазылуда"),
-    "redeemExplainer": m208,
+    "redeemExplainer": m210,
     "redoNoteHint": MessageLookupByLibrary.simpleMessage(
       "Нені түзету керек? Міндетті емес.",
     ),
     "reject": MessageLookupByLibrary.simpleMessage("Қабылдамау"),
     "remaining": MessageLookupByLibrary.simpleMessage("Қалды"),
-    "remainingTime": m209,
+    "remainingTime": m211,
     "removeChild": MessageLookupByLibrary.simpleMessage("Бала аккаунтын жою"),
-    "removeChildConfirmBody": m210,
-    "removeChildConfirmTitle": m211,
-    "removeChildDeletedSuccess": m212,
+    "removeChildConfirmBody": m212,
+    "removeChildConfirmTitle": m213,
+    "removeChildDeletedSuccess": m214,
     "removeChildError": MessageLookupByLibrary.simpleMessage(
       "Бала аккаунтын жою мүмкін болмады. Қайталап көріңіз.",
     ),
@@ -2639,9 +2688,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "sat": MessageLookupByLibrary.simpleMessage("СН"),
     "save": MessageLookupByLibrary.simpleMessage("Сақтау"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Өзгерістерді сақтау"),
-    "saveForName": m213,
+    "saveForName": m215,
     "saveMyLook": MessageLookupByLibrary.simpleMessage("Бейнені сақтау!"),
-    "savedForName": m214,
+    "savedForName": m216,
     "scopeEveryone": MessageLookupByLibrary.simpleMessage("Барлығы"),
     "screenTime": MessageLookupByLibrary.simpleMessage("Экран уақыты"),
     "screenTimeCap": MessageLookupByLibrary.simpleMessage(
@@ -2677,7 +2726,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupYourFamily": MessageLookupByLibrary.simpleMessage(
       "Отбасыңызды баптаңыз",
     ),
-    "showAllAppsCount": m215,
+    "showAllAppsCount": m217,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Жию"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Кіру"),
     "signInError": MessageLookupByLibrary.simpleMessage(
@@ -2700,15 +2749,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Бұл сұраудың мерзімі бітті. Әлі де шығу керек болса, қайта сұра.",
     ),
     "signoutKeep": MessageLookupByLibrary.simpleMessage("Шығармау"),
-    "signoutReviewMeta": m216,
-    "signoutReviewTitle": m217,
+    "signoutReviewMeta": m218,
+    "signoutReviewTitle": m219,
     "signoutTypeCode": MessageLookupByLibrary.simpleMessage(
       "Немесе ата-анаң айтқан кодты енгіз",
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage(
       "Жауапты күтудеміз…",
     ),
-    "signoutWrongCode": m218,
+    "signoutWrongCode": m220,
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Уақыт монеталарыңды жұмса",
     ),
@@ -2757,7 +2806,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskChessSub": MessageLookupByLibrary.simpleMessage("Тақтаны меңгер"),
     "taskChessTitle": MessageLookupByLibrary.simpleMessage("Шахмат сабағы"),
-    "taskCount": m219,
+    "taskCount": m221,
     "taskCreatedMessage": MessageLookupByLibrary.simpleMessage(
       "Тапсырма құрылды!",
     ),
@@ -2783,10 +2832,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskFiniNoSignals": MessageLookupByLibrary.simpleMessage(
       "Fini: бүгін тексеретін қолданба уақыты да, сурет те жоқ",
     ),
-    "taskFiniSawApp": m220,
-    "taskFiniSawPhoto": m221,
+    "taskFiniSawApp": m222,
+    "taskFiniSawPhoto": m223,
     "taskFiniUndo": MessageLookupByLibrary.simpleMessage("Қайтару"),
-    "taskGroupSummary": m222,
+    "taskGroupSummary": m224,
     "taskIdeaBrushTeethDetails": MessageLookupByLibrary.simpleMessage(
       "Оянғаннан кейін екі минут тісіңді тазалап, суретін жібер.",
     ),
@@ -2897,7 +2946,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskRoomSub": MessageLookupByLibrary.simpleMessage("Күнделікті іс"),
     "taskRoomTitle": MessageLookupByLibrary.simpleMessage("Бөлмеңді жина"),
-    "taskScopeLine": m223,
+    "taskScopeLine": m225,
     "taskStepsSub": MessageLookupByLibrary.simpleMessage("Көбірек қозғал!"),
     "taskStepsTitle": MessageLookupByLibrary.simpleMessage("5 000 қадам жүр"),
     "taskSubmittedForReview": MessageLookupByLibrary.simpleMessage(
@@ -2912,7 +2961,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tasksAndRewards": MessageLookupByLibrary.simpleMessage(
       "Тапсырмалар мен сыйлықтар",
     ),
-    "tasksLeftCoinsOnTable": m224,
+    "tasksLeftCoinsOnTable": m226,
     "theirNote": MessageLookupByLibrary.simpleMessage("Оның жазбасы"),
     "theyInstallSafini": MessageLookupByLibrary.simpleMessage(
       "Олар Safini-ді орнатып, кіріп, осы кодты енгізеді.",
@@ -2920,8 +2969,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "thisWeek": MessageLookupByLibrary.simpleMessage("Осы аптада"),
     "thu": MessageLookupByLibrary.simpleMessage("БС"),
     "timeCoins": MessageLookupByLibrary.simpleMessage("Уақыт монеталары"),
-    "timeLeft": m225,
-    "timeUsed": m226,
+    "timeLeft": m227,
+    "timeUsed": m228,
     "tip1": MessageLookupByLibrary.simpleMessage(
       "Жауапкершілікке үйрететін мәнді тапсырмалар беріңіз",
     ),
@@ -2937,7 +2986,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tipsForParents": MessageLookupByLibrary.simpleMessage(
       "Ата-аналарға кеңестер",
     ),
-    "toGo": m227,
+    "toGo": m229,
     "todayOffline": MessageLookupByLibrary.simpleMessage("Байланыс жоқ"),
     "todayOfflineBody": MessageLookupByLibrary.simpleMessage(
       "Интернет болғанда тапсырмалар шығады. Жаңарту үшін төмен тарт.",
@@ -3002,18 +3051,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Басты бетіңіз",
     ),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Өткізіп жіберу"),
-    "tourStep": m228,
+    "tourStep": m230,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage("Қазір төлем жоқ"),
-    "trialRemindBody": m229,
+    "trialRemindBody": m231,
     "trialRemindEnds": MessageLookupByLibrary.simpleMessage(
       "Сынақ жақында аяқталады",
     ),
-    "trialRemindEndsSub": m230,
+    "trialRemindEndsSub": m232,
     "trialRemindReport": MessageLookupByLibrary.simpleMessage("Жексенбі есебі"),
     "trialRemindReportSub": MessageLookupByLibrary.simpleMessage(
       "Апта, әр мақсат бойынша",
     ),
-    "trialRemindTasks": m231,
+    "trialRemindTasks": m233,
     "trialRemindTasksSub": MessageLookupByLibrary.simpleMessage(
       "Тапсырмаларды бір түртумен растаңыз",
     ),
@@ -3023,7 +3072,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialThenAllow": MessageLookupByLibrary.simpleMessage(
       "Содан кейін «Рұқсат ету» басыңыз",
     ),
-    "trialTryBody": m232,
+    "trialTryBody": m234,
     "trialTryTitle": MessageLookupByLibrary.simpleMessage(
       "Safini Pro-ны тегін байқап көріңіз",
     ),
@@ -3035,7 +3084,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "typeCodeFromParent": MessageLookupByLibrary.simpleMessage(
       "Ата-анаңнан алған кодты енгіз",
     ),
-    "typeItOnPhone": m233,
+    "typeItOnPhone": m235,
     "unitHour": MessageLookupByLibrary.simpleMessage("сағ"),
     "unitMinute": MessageLookupByLibrary.simpleMessage("мин"),
     "unlockExtraTime": MessageLookupByLibrary.simpleMessage(
@@ -3053,11 +3102,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateHardTitle": MessageLookupByLibrary.simpleMessage("Жаңарту керек"),
     "updateSoftBody": MessageLookupByLibrary.simpleMessage("Жаңа нұсқа шықты."),
     "updateSoftTitle": MessageLookupByLibrary.simpleMessage("Жаңарту бар"),
-    "usedLimit": m234,
-    "usedNoLimit": m235,
-    "usedOfLimit": m236,
-    "usedOfLimitOver": m237,
-    "usedTodayShort": m238,
+    "usedLimit": m236,
+    "usedNoLimit": m237,
+    "usedOfLimit": m238,
+    "usedOfLimitOver": m239,
+    "usedTodayShort": m240,
     "uzbek": MessageLookupByLibrary.simpleMessage("Өзбекше"),
     "viewAsKid": MessageLookupByLibrary.simpleMessage("Бала ретінде кіру"),
     "viewPhoto": MessageLookupByLibrary.simpleMessage("Фотоны ашу"),
@@ -3070,12 +3119,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "voicePlaybackFailed": MessageLookupByLibrary.simpleMessage(
       "Дауыстық жазбаны ойнату мүмкін болмады.",
     ),
-    "voiceSecondsLeft": m239,
-    "waitingCount": m240,
+    "voiceSecondsLeft": m241,
+    "waitingCount": m242,
     "waitingForParentCheck": MessageLookupByLibrary.simpleMessage(
       "Ата-анаңның тексеруін күтудеміз",
     ),
-    "waitingForPhone": m241,
+    "waitingForPhone": m243,
     "wearLabel": MessageLookupByLibrary.simpleMessage("Кию"),
     "wed": MessageLookupByLibrary.simpleMessage("СР"),
     "weekdayFri": MessageLookupByLibrary.simpleMessage("Жм"),
@@ -3099,8 +3148,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishLabel": MessageLookupByLibrary.simpleMessage("Тілек"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Футбол добы"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Бағасы"),
-    "wishReviewBody": m242,
-    "wishReviewTitle": m243,
+    "wishReviewBody": m244,
+    "wishReviewTitle": m245,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Тілек жіберілді. Ата-анаң оны көреді.",
     ),
@@ -3109,10 +3158,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "wishSheetTitle": MessageLookupByLibrary.simpleMessage("Не армандайсың?"),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Киілген"),
-    "worthCoins": m244,
-    "yearsOld": m245,
-    "youNeedMoreCoins": m246,
-    "youSuffix": m247,
+    "worthCoins": m246,
+    "yearsOld": m247,
+    "youNeedMoreCoins": m248,
+    "youSuffix": m249,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Сіздің аккаунтыңыз"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Сенің аватарың"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("СІЗДІҢ БАЛАЛАРЫҢЫЗ"),

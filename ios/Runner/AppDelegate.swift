@@ -73,8 +73,21 @@ import UIKit
       case "takeShieldOpen":
         result(manager.takeShieldOpen(childId: (call.arguments as? [String: Any])?["child_id"] as? String ?? ""))
       case "endShieldPresentationSession":
+        manager.cancelAuthorizedUsage()
         ShieldPresentationStore.shared.endSession()
         result(nil)
+      case "cancelAuthorizedUsage":
+        manager.cancelAuthorizedUsage()
+        result(nil)
+      case "authorizedUsage":
+        let arguments = call.arguments as? [String: Any] ?? [:]
+        manager.authorizedUsage(childId: arguments["child_id"] as? String ?? "",
+          familyTimeZone: arguments["family_timezone"] as? String ?? "") { outcome in
+          switch outcome {
+          case .success(let snapshot): result(snapshot)
+          case .failure: result(FlutterError(code: "usage_failed", message: "Unable to read authorized activity.", details: nil))
+          }
+        }
       case "installedAppInventory":
         let childId = (call.arguments as? [String: Any])?["child_id"] as? String ?? ""
         manager.installedAppInventory(childId: childId) { outcome in

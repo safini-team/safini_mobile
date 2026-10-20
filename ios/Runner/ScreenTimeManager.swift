@@ -6,13 +6,15 @@ import UIKit
 
 /// Native authorization, rule linking, and private report presentation.
 /// Release policy is stored in the App Group and enforced by ScreenTimeMonitor.
-/// Apple tokens and report data never cross the network bridge.
+/// Apple tokens and DeviceActivityReport extension data stay native. A separate
+/// opt-in public export can return authorized app durations.
 final class ScreenTimeManager {
   static let shared = ScreenTimeManager()
 
   private let store = ManagedSettingsStore()
   private let selectionKey = "safini.screenTime.selection"
   private var selection = FamilyActivitySelection()
+  private var usageTask: Task<Void, Never>?
   private var inventoryChildId: String?
   private var inventoryTokens: [String: ApplicationToken] = [:]
 
@@ -63,6 +65,102 @@ final class ScreenTimeManager {
         completion(.success(self.authorizationStatus()))
       } catch {
         completion(.failure(error))
+      }
+    }
+  }
+
+  // MARK: - Explicitly authorized usage export (not DeviceActivityReport)
+
+  /// This public API was added in iOS 26.4. Its entitlement and customer EU
+  /// restrictions are checked by Apple. The Flutter caller must first verify
+  /// a current explicit backend usage-sharing grant, separate from app-list access.
+  func cancelAuthorizedUsage() { usageTask?.cancel(); usageTask = nil }
+
+  func authorizedUsage(childId: String, familyTimeZone: String,
+      completion: @escaping (Result<[String: Any], Error>) -> Void) {
+    cancelAuthorizedUsage()
+    usageTask = Task { @MainActor in
+      guard #available(iOS 26.4, *) else {
+        completion(.success(["availability": "unsupported"])); return
+      }
+      guard AuthorizationCenter.shared.authorizationStatus == .approvedWithDataAccess else {
+        completion(.success(["availability": "permission_required"])); return
+      }
+      let shared = ScreenTimeStore()
+      guard let policy = shared.policy, policy.child_id == childId,
+          policy.family_timezone == familyTimeZone,
+          let zone = TimeZone(identifier: familyTimeZone) else {
+        completion(.failure(ScreenTimeError.invalidSelection)); return
+      }
+      var calendar = Calendar(identifier: .gregorian)
+      calendar.timeZone = zone
+      let now = Date(), start = calendar.startOfDay(for: Date())
+      guard let end = calendar.date(byAdding: .day, value: 1, to: start) else {
+        completion(.success(["availability": "unavailable"])); return
+      }
+      // Leaving users/devices unspecified requests the current user/device.
+      // Never use .all here: the Safini child must not inherit another device's use.
+      let filter = DeviceActivityFilter(segment: .daily(during: DateInterval(start: start, end: end)))
+      var seconds: [String: Double] = [:], names: [String: String] = [:]
+      var updated: Date?, reports = 0
+      do {
+        for try await report in DeviceActivityData.activityData(filteredBy: filter, using: .live) {
+          try Task.checkCancellation()
+          reports += 1
+          guard reports == 1 else { throw ScreenTimeError.invalidSelection }
+          updated = report.lastUpdatedDate
+          for await segment in report.activitySegments {
+            guard segment.dateInterval.start >= start,
+                segment.dateInterval.end <= end else { throw ScreenTimeError.invalidSelection }
+            for await category in segment.categories {
+              for await app in category.applications {
+                try Task.checkCancellation()
+                guard let bundle = app.application.bundleIdentifier,
+                    !bundle.isEmpty, bundle.count <= 255,
+                    app.totalActivityDuration.isFinite, app.totalActivityDuration >= 0 else {
+                  throw ScreenTimeError.invalidSelection
+                }
+                guard seconds.count < 1000 || seconds[bundle] != nil else {
+                  throw ScreenTimeError.invalidSelection
+                }
+                seconds[bundle, default: 0] += app.totalActivityDuration
+                names[bundle] = String((app.application.localizedDisplayName ?? bundle).prefix(255))
+              }
+            }
+          }
+        }
+        guard reports > 0 else {
+          completion(.success(["availability": "missing_data"])); return
+        }
+        guard reports == 1, let updated, seconds.count <= 1000,
+            seconds.values.allSatisfy({ $0 <= end.timeIntervalSince(start) }),
+            shared.policy?.child_id == childId,
+            shared.policy?.family_timezone == familyTimeZone,
+            calendar.isDate(now, inSameDayAs: Date()),
+            AuthorizationCenter.shared.authorizationStatus == .approvedWithDataAccess else {
+          completion(.success(["availability": "unavailable"])); return
+        }
+        let day = DateFormatter()
+        day.calendar = calendar; day.locale = Locale(identifier: "en_US_POSIX")
+        day.timeZone = zone; day.dateFormat = "yyyy-MM-dd"
+        completion(.success(["availability": "available", "child_id": childId,
+          "usage_date": day.string(from: start), "family_timezone": familyTimeZone,
+          "source_updated_at": ISO8601DateFormatter().string(from: updated),
+          "apps": seconds.keys.sorted().map { ["bundle_identifier": $0,
+            "app_name": names[$0] ?? $0, "used_seconds": Int(seconds[$0]!.rounded(.down))] as [String: Any] }]))
+      } catch {
+        // No empty-success fallback, tokens, Apple account/device IDs, domains,
+        // websites, pickups or notifications cross this channel.
+        let availability: String
+        if let failure = error as? DeviceActivityData.Error {
+          switch failure {
+          case .unauthorized: availability = "permission_required"
+          case .missingData: availability = "missing_data"
+          case .unavailable: availability = "unavailable"
+          @unknown default: availability = "unavailable"
+          }
+        } else { availability = "unavailable" }
+        completion(.success(["availability": availability]))
       }
     }
   }

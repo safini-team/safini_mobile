@@ -1,3 +1,4 @@
+import 'package:safini/features/child/presentation/cubit/ios_usage_sharing_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -193,6 +194,8 @@ class IosScreenTimeScreen extends StatelessWidget {
                         child: Text(s.iosInventoryAllow),
                       ),
                   ],
+                  if (cubit.usageSharing case final sharing?)
+                    _UsageSharingControls(cubit: sharing),
                   const SizedBox(height: 12),
                   if (state.inventory?.available != true)
                     Text(s.iosScreenTimeChoose),
@@ -269,4 +272,80 @@ class IosScreenTimeScreen extends StatelessWidget {
       },
     );
   }
+}
+
+class _UsageSharingControls extends StatelessWidget {
+  const _UsageSharingControls({required this.cubit});
+  final IosUsageSharingCubit cubit;
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<IosUsageSharingCubit, IosUsageSharingState>(
+        bloc: cubit,
+        builder: (context, state) {
+          final s = S.of(context);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                title: Text(s.iosUsageShareTitle),
+                subtitle: Text(s.iosUsageShareBody),
+                value: state.enabled,
+                onChanged: state.busy && !state.enabled
+                    ? null
+                    : (enabled) async {
+                        final accepted = await showDialog<bool>(
+                          context: context,
+                          builder: (ctx) => AlertDialog(
+                            title: Text(
+                              enabled
+                                  ? s.iosUsageShareTitle
+                                  : s.iosUsageStopTitle,
+                            ),
+                            content: Text(
+                              enabled ? s.iosUsageConsent : s.iosUsageStopBody,
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(ctx, false),
+                                child: Text(s.iosBlockConfirmNo),
+                              ),
+                              FilledButton(
+                                onPressed: () => Navigator.pop(ctx, true),
+                                child: Text(
+                                  enabled
+                                      ? s.iosUsageShareTitle
+                                      : s.iosUsageStopTitle,
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (accepted == true) await cubit.setEnabled(enabled);
+                      },
+              ),
+              Text(s.iosUsageEligibility),
+              if (state.updatedAt case final date?)
+                Text(
+                  s.iosUsageLastSync(
+                    MaterialLocalizations.of(
+                      context,
+                    ).formatTimeOfDay(TimeOfDay.fromDateTime(date.toLocal())),
+                  ),
+                ),
+              if (state.failed)
+                Text(
+                  state.availability == 'missing_data'
+                      ? s.iosUsageMissingData
+                      : s.iosUsageSyncFailed,
+                ),
+              if ((state.enabled || state.failed) && !state.busy)
+                TextButton(
+                  onPressed: () => cubit.refresh(force: true),
+                  child: Text(s.limitsRetry),
+                ),
+            ],
+          );
+        },
+      );
 }

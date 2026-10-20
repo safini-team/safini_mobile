@@ -506,7 +506,12 @@ class _ParentMonitorView extends StatelessWidget {
     reviews.insertAll(0, signoutReviews(s, signouts, avatars: avatars));
 
     return ParentTodayData(
-      usageAvailable: state.screenTime.usageAvailable,
+      usageAvailable: device?.isIosExport == true
+          ? device!.usageAvailable
+          : state.screenTime.usageAvailable,
+      iosUsageReport: device?.isIosExport == true,
+      usageReportedAt: device?.updatedAt,
+      usageUnavailableReason: device?.unavailableReason,
       configurationAvailable: state.screenTime.configurationAvailable != false,
       kids: [
         for (final kid in state.children)
@@ -524,7 +529,9 @@ class _ParentMonitorView extends StatelessWidget {
       ],
       selectedIndex: state.selectedIndex,
       kidName: child?.nickname ?? '',
-      usedMinutes: state.screenTime.usedMinutes,
+      usedMinutes: device?.isIosExport == true
+          ? device!.totalMinutes
+          : state.screenTime.usedMinutes,
       limitMinutes: state.screenTime.limitMinutes,
       remainingMinutes: state.screenTime.remainingMinutes,
       nextResetAt: state.screenTime.nextResetAt,
@@ -536,23 +543,32 @@ class _ParentMonitorView extends StatelessWidget {
       coins: child?.coinsBalance ?? 0,
       streakDays: child?.currentStreakDays,
       reviews: reviews,
-      apps: state.screenTime.usageAvailable ? apps : [],
+      apps:
+          (device?.isIosExport == true
+              ? device!.usageAvailable
+              : state.screenTime.usageAvailable)
+          ? apps
+          : [],
       week: switch (state.weekUsage) {
-        final week? when state.screenTime.usageAvailable => TodayWeek(
-          days: week.days,
-          averageMinutes: week.averageMinutes,
-          apps: [
-            for (final app in week.apps)
-              TodayApp(
-                name: app.displayName,
-                emoji: AppData.getEmojiForApp(app.displayName),
-                usedMinutes: app.usedMinutes,
-                limitMinutes: 0,
-                iconUrl: app.iconUrl,
-                slug: app.appSlug,
-              ),
-          ],
-        ),
+        final week?
+            when (device?.isIosExport == true
+                ? device!.usageAvailable
+                : state.screenTime.usageAvailable) =>
+          TodayWeek(
+            days: week.days,
+            averageMinutes: week.averageMinutes,
+            apps: [
+              for (final app in week.apps)
+                TodayApp(
+                  name: app.displayName,
+                  emoji: AppData.getEmojiForApp(app.displayName),
+                  usedMinutes: app.usedMinutes,
+                  limitMinutes: 0,
+                  iconUrl: app.iconUrl,
+                  slug: app.appSlug,
+                ),
+            ],
+          ),
         _ => null,
       },
     );

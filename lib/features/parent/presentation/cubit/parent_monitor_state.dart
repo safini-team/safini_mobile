@@ -39,7 +39,7 @@ class ParentMonitorLoaded extends ParentMonitorState {
   final DeviceUsage? deviceUsage;
 
   /// The selected child's seven days before today. Null until it loads, when
-  /// it failed, and for an iPhone, whose usage stays on the device.
+  /// it failed, or authorized usage is unavailable.
   final WeekUsage? weekUsage;
 
   /// The selected child's chosen face emoji (null → default avatar).
