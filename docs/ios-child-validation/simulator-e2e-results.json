@@ -44,7 +44,7 @@
     "parent_approval_proven": true
   },
   "safini_authorized": true,
-  "app_picker": "Categories visible, but no application rows; Safari and Safini searches empty. Still no applications after child-only reboot. Category-only selection rejected; no app tokens fabricated.",
+  "app_picker": "No individual application rows after approved activity reporting, 119 seconds of fresh Safari foreground use, a cold Safini launch and child-only reboot. Apple Settings App Limits also returned empty Safari/Safini searches. No token was fabricated.",
   "authorization_survived_child_reboot": true,
   "pairing_survived_child_reboot": true,
   "selection_guidance_fixed_and_ui_verified": true,
@@ -105,7 +105,6 @@
   "primary_checkout_and_index_preserved": true,
   "physical_child_validation": "Not performed; signed physical iPhone and exact distribution grants still required",
   "remaining_blockers": [
-    "Retry with Apple App & Website Activity enabled is pending specific privacy confirmation; it is currently off. Empty picker is not a conclusive simulator limitation.",
     "Native simulator picker does not enumerate individual apps; actual YouTube is not installed.",
     "No matching real app token, actual shield, elapsed threshold, successful allowance or re-shield evidence.",
     "No offline enforcement, force-quit/reboot counter persistence or real family-midnight/DST evidence.",
@@ -113,11 +112,13 @@
   ],
   "apple_screen_time_settings_observation": {
     "safini_screen_time_access": true,
-    "app_and_website_activity_enabled": false,
-    "setting_changed": false,
-    "specific_privacy_confirmation": "pending",
-    "causes_empty_picker": "unverified hypothesis",
-    "next_simulator_check": "After explicit approval, enable activity reporting, inspect cross-device sharing, generate local usage and retry a matching installed app rule."
+    "app_and_website_activity_enabled": true,
+    "setting_changed": true,
+    "specific_privacy_confirmation": "received and acted on",
+    "share_across_devices": false,
+    "persisted_after_reboot": true,
+    "empty_picker_resolved": false,
+    "follow_up_receipt": "activity-enabled-follow-up.json"
   },
   "temporary_probe_removed": true,
   "implementation_ci": {

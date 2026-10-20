@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-20",
+  "child_simulator_uuid": "4E941E3B-D8DA-40EB-A30C-E032EDD62FFD",
+  "app_and_website_activity_enabled": true,
+  "explicit_user_confirmation": true,
+  "share_across_devices": false,
+  "safini_screen_time_access": true,
+  "initial_picker_retry": {
+    "categories_visible": true,
+    "entertainment_expands_to_app_rows": false,
+    "safari_search_application_rows": 0,
+    "safini_search_application_rows": 0
+  },
+  "fresh_safari_activity_started_utc": "2026-10-20 03:15:24 UTC",
+  "after_fresh_usage_retry": {
+    "fresh_safini_process": true,
+    "safari_search_application_rows": 0,
+    "safini_search_application_rows": 0
+  },
+  "apple_tokens_fabricated": false,
+  "enforcement_proven": false,
+  "fresh_safari_activity_finished_utc": "2026-10-20 03:17:23 UTC",
+  "fresh_safari_foreground_seconds": 119,
+  "apple_settings_app_limits_comparison": {
+    "safari_search_application_rows": 0,
+    "safini_search_application_rows": 0,
+    "utilities_expands_to_app_rows": false,
+    "next_disabled_with_empty_search": true,
+    "system_limit_saved": false
+  },
+  "after_activity_enabled_reboot": {
+    "activity_reporting_persisted": true,
+    "share_across_devices": false,
+    "safini_screen_time_access": true,
+    "child_pairing_retained": true,
+    "safari_search_application_rows": 0,
+    "safini_search_application_rows": 0
+  },
+  "parent_after_follow_up": {
+    "observed_time_local": "9:25 AM",
+    "status": "Setup needs attention",
+    "youtube_daily_limit_minutes": 45,
+    "overall_cap": null,
+    "coins": 100
+  },
+  "conclusion": "Enabling activity, fresh local use, a cold app launch and child-only reboot did not restore app enumeration. Apple Settings App Limits also has empty searches in this simulator. Actual enforcement remains unproven.",
+  "system_limit_saved": false,
+  "apple_account_credentials_read": false,
+  "code_changed": false
+}

@@ -114,23 +114,26 @@ authorized; no password is recorded here.
   rule has no token. Earned balance remains 100.
 - [x] Category-only selection is rejected with actionable selection copy while
   the Apple grant stays approved. Five-locale regressions pass.
-- [x] Read-only Apple Settings check: **Apps With Screen Time Access → Safini
-  is on**, but **App & Website Activity is off** (Apple shows its Turn On setup).
-  It was left off; a specific privacy confirmation is pending before enabling
-  reporting. Whether this changes picker enumeration has **not been tested**.
-  Do not interpret the empty picker as a conclusive simulator limitation yet.
-  [Apple's activity-reporting setup](https://support.apple.com/en-gb/guide/iphone/iphbfa595995/18.0/ios/18.0).
-- [ ] **Next simulator check:** after explicit approval, enable App & Website
-  Activity on 14 PM, inspect/preserve cross-device sharing, generate local usage,
-  and retry the picker. If a matching installed catalog app is available (for
-  example Safari), use that app's own rule; do not map a YouTube rule to Safari.
-  No setting change, app mapping or resulting enforcement is proved by this note.
-- [ ] **App selection blocked in this runtime:** native picker has categories
-  but no individual app rows. Entertainment/Other do not expand to apps;
-  searches for installed Safari and Safini stay empty after real app usage and
-  a child-only reboot. Actual YouTube is not installed. No token was fabricated
-  or substituted. Consequently shields, elapsed thresholds, successful redemption,
-  re-shielding, offline enforcement and real midnight remain unproved.
+- [x] **Approved activity-reporting follow-up, 09:12–09:25 (UTC+06:00):**
+  enabled App & Website Activity on 14 PM with the user's specific confirmation.
+  Safini access stayed on; **Share Across Devices stayed off**. Both persisted
+  after a child-only reboot. No Apple Account credentials were read or changed.
+- [x] Generated **119 seconds of fresh local Safari foreground activity**, then
+  relaunched Safini from a fresh process. Safari/Safini searches still returned
+  no individual apps. Repeated after the child-only reboot: still empty.
+- [x] Compared **Apple Settings → Screen Time → App Limits → Add Limit**:
+  Safari/Safini searches were also empty and Utilities did not expose app rows.
+  Canceled without creating a system limit. The unavailable inventory is also
+  observed outside Safini; this does not establish a universal simulator limitation.
+- [x] Parent still reports **Setup needs attention**, with a fresh **9:25 AM**
+  observation, the restored 45-minute rule, no overall cap, and **100 coins**.
+- [ ] **App selection remains blocked in this iOS 26.5 simulator environment:**
+  no matching individual app token is available. Actual YouTube is not installed.
+  No token was fabricated or substituted. Shields, elapsed thresholds, successful
+  redemption/re-shielding, offline enforcement and real midnight remain unproved.
+  The next required evidence is the signed physical child-iPhone matrix below.
+
+[Activity-enabled follow-up receipt](ios-child-validation/activity-enabled-follow-up.json).
 
 [Earlier Android parent status](ios-child-validation/android-parent-ios-status.png)
 and [safe Android result fields](ios-child-validation/android-parent-results.json).
@@ -169,11 +172,6 @@ recording. Repeat parent operations with iPhone and Android where available.
 
 ## Human launch actions
 
-- [ ] Confirm the pending Apple App & Website Activity change on 14 PM if the
-  simulator investigation should continue. It enables usage reporting; the
-  computer-use policy requires confirmation at this privacy change. General
-  earlier permission does not replace that action-time confirmation. No Apple
-  Account, Screen Time sharing or reporting setting was changed during inspection.
 - [ ] Designate the physical child phone. The connected personal iPhone was not
   installed, reset or reconfigured.
 - [ ] Verify signing/Family Controls approvals for all five IDs. App Group
