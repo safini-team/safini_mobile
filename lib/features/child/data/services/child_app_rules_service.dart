@@ -2,10 +2,12 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+import 'package:safini/core/app_icons/ios_app_metadata_cache.dart';
 import 'package:safini/core/network/dio_error_mapper.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 import 'package:safini/features/models/domain/models/screen_time_status.dart';
 import 'package:safini/features/parent/domain/models/child_app_usage_model.dart';
 import 'package:safini/features/parent/domain/models/screen_time_model.dart';
@@ -24,7 +26,10 @@ import 'package:safini/features/parent/domain/models/screen_time_model.dart';
 class ChildAppRulesService {
   final Dio _dio;
 
-  ChildAppRulesService(this._dio);
+  final IosAppMetadataCache _iosMetadata;
+
+  ChildAppRulesService(this._dio, {IosAppMetadataCache? iosMetadata})
+    : _iosMetadata = iosMetadata ?? IosAppMetadataCache.shared;
 
   Future<Map<String, dynamic>> pairDevice(String childId) async {
     final response = await _dio.post<Map<String, dynamic>>(
@@ -71,7 +76,48 @@ class ChildAppRulesService {
       );
       final data = response.data ?? const <String, dynamic>{};
       final rawScreenTime = data['screen_time'];
-      final apps = data['apps'];
+      final rawApps = data['apps'];
+      var apps = rawApps is List
+          ? rawApps
+                .whereType<Map>()
+                .map(
+                  (e) => ChildAppUsageModel.fromJson(
+                    e.map((k, v) => MapEntry(k.toString(), v)),
+                  ),
+                )
+                .toList()
+          : <ChildAppUsageModel>[];
+      // Enrich only the child's visible iPhone rows. The enforcement pull in
+      // fetchAppRules stays independent of this optional public catalog lookup.
+      final privateIosUsage =
+          rawScreenTime is Map && rawScreenTime['usage_available'] == false;
+      if (privateIosUsage ||
+          apps.any((app) => app.appSlug.startsWith('ios:'))) {
+        final decorated = await _iosMetadata.enrich(
+          IosAppInventory(
+            apps: [
+              for (final app in apps)
+                if (_iosMetadata.bundleForRule(app.appSlug)
+                    case final String bundle)
+                  InstalledApp(
+                    packageName: bundle,
+                    appName: bundle,
+                    appSlug: app.appSlug,
+                  ),
+            ],
+          ),
+        );
+        final bySlug = {for (final app in decorated.apps) app.appSlug: app};
+        apps = apps.map((app) {
+          final known = bySlug[app.appSlug];
+          return app.copyWith(
+            displayName: known != null && known.appName != known.packageName
+                ? known.appName
+                : null,
+            iconUrl: app.iconUrl ?? known?.iconUrl,
+          );
+        }).toList();
+      }
       return Right(
         ChildAppUsageSnapshot(
           screenTime: rawScreenTime is Map
@@ -79,16 +125,7 @@ class ChildAppRulesService {
                   rawScreenTime.map((k, v) => MapEntry(k.toString(), v)),
                 )
               : ScreenTimeModel.none,
-          apps: apps is List
-              ? apps
-                    .whereType<Map>()
-                    .map(
-                      (e) => ChildAppUsageModel.fromJson(
-                        e.map((k, v) => MapEntry(k.toString(), v)),
-                      ),
-                    )
-                    .toList()
-              : const [],
+          apps: apps,
         ),
       );
     } on DioException catch (e) {
