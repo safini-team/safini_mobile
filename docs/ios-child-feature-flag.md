@@ -1,5 +1,8 @@
 # Backend-controlled iPhone child mode
 
+> Current implementation, release status and continuation checklist: [iPhone child handoff](ios-child-handoff.md).
+> Earlier dated audit conclusions below are historical evidence.
+
 The compatible app reads `GET /v1/system/feature-flags`:
 
 ```json

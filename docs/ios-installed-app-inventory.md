@@ -1,5 +1,8 @@
 # Authorized iPhone installed-app visibility
 
+> Current implementation, release status and continuation checklist: [iPhone child handoff](ios-child-handoff.md).
+> Earlier dated audit conclusions below are historical evidence.
+
 This candidate adds Apple's `FamilyActivityData.installedApplications` path.
 It requires iOS 26.4+, the Runner App and Website Usage entitlement, and Apple's
 additional `approvedWithDataAccess` grant. Customer use is restricted by Apple

@@ -1,5 +1,8 @@
 # iPhone child campaign launch checklist
 
+> Current implementation, release status and continuation checklist: [iPhone child handoff](ios-child-handoff.md).
+> Earlier dated audit conclusions below are historical evidence.
+
 Updated **2026-10-20**. Original audit: `50c90f2`; unchanged native code revision: `b95b644a6d7f380b9062066fe032d1c1a5916f9a`
 (previous full implementation: `df3043fef2eac260b80911f5c6b9983ce5a6b9f6`).
 Drafts are stacked: [#197 authorization/sync/status](https://github.com/safini-team/safini_mobile/pull/197),
