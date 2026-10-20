@@ -37,6 +37,16 @@ void main() {
       '/v1/children/$child/screen-time-policy',
     )).data!;
     expect(policy['child_id'], child);
+    // Reapplying an unlinked child's existing policy must not synchronously
+    // contact DeviceActivity to stop a monitor that was never registered.
+    // On a failing OS agent that used to freeze the platform main thread.
+    final reapply = Stopwatch()..start();
+    final reapplied = await cubit.native
+        .configurePolicy(policy)
+        .timeout(const Duration(seconds: 10));
+    reapply.stop();
+    expect(reapplied['child_id'], child);
+    expect(reapplied['authorization'], 'approved');
     expect(cubit.state.syncFailed, isFalse);
     final inactive =
         policy['global_limit_minutes'] == null &&
@@ -92,6 +102,8 @@ void main() {
               key: (raw as Map)[key],
           },
       ],
+      'policy_reapply_complete': true,
+      'policy_reapply_ms': reapply.elapsedMilliseconds,
       'rule_writes': false,
       'enforcement_proven': false,
     };

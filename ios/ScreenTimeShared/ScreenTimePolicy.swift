@@ -65,7 +65,7 @@ final class ScreenTimeStore {
   func installMonitoring() throws {
     guard let policy else { return }
     guard !allApplications.isEmpty else {
-      DeviceActivityCenter().stopMonitoring([Self.activity])
+      clearMonitoringForSavedSelections()
       refreshShields()
       return
     }
@@ -89,9 +89,16 @@ final class ScreenTimeStore {
       during: DeviceActivitySchedule(intervalStart: start, intervalEnd: end, repeats: true), events: events)
     refreshShields()
   }
-  func resetAfterRevocation() {
+  /// Before the first selection, this policy has never installed a monitor.
+  /// Even stopMonitoring uses synchronous XPC, so avoid contacting an unhealthy
+  /// system agent during initial authorization or unmapped policy setup.
+  func clearMonitoringForSavedSelections() {
+    guard !selections.isEmpty else { return }
     DeviceActivityCenter().stopMonitoring([Self.activity])
     Self.managed.clearAllSettings()
+  }
+  func resetAfterRevocation() {
+    clearMonitoringForSavedSelections()
     defaults.removePersistentDomain(forName: Self.group)
   }
 }

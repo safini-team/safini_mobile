@@ -210,8 +210,8 @@ extension ScreenTimeManager {
     shared.policy = incoming
     guard authorized else { return }
     if shared.allApplications.isEmpty {
-      DeviceActivityCenter().stopMonitoring([ScreenTimeStore.activity])
-      ScreenTimeStore.managed.clearAllSettings()
+      // Retained selections still need cleanup when their rules are disabled.
+      shared.clearMonitoringForSavedSelections()
       shared.defaults.set(false, forKey: "shieldActive")
       return
     }
