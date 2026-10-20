@@ -15,6 +15,21 @@ worked on the designated simulator, but no target app could be selected there.
 No actual shield, timed allowance or successful redemption has been proved.
 No merge, deploy, store submission or production configuration change is authorized.
 
+## Backend gate follow-up — October 20
+
+The requested gate is now prepared as a backend-controlled rollout flag,
+`ios_child_mode_enabled`, seeded **false**, in [backend draft #128](https://github.com/safini-team/safini-api/pull/128).
+The companion mobile draft replaces the compile-time preview bypass in all build
+modes, with launch/resume/foreground refresh and reactive child entry. See the
+[flag operation and rollback guide](ios-child-feature-flag.md). Production has not
+been deployed or changed; missing/failed config keeps compatible iPhone child
+entry closed. Earlier preview packages ignore the new flag and require updating.
+
+Turning false closes entry while preserving login, pairing, Apple access and saved
+native restrictions. This is not an immediate native unlock command. Signed
+physical enforcement and distribution acceptance below remain required; changing
+the gate mechanism does not satisfy that matrix.
+
 ## Final simulator recheck — October 20
 
 **The requested complete blocking journey did not pass.** Do not call this

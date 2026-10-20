@@ -18,16 +18,18 @@ class RoleSelectionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<LocaleCubit, Locale?>(
-      builder: (context, locale) => Localizations.override(
-        context: context,
-        locale: locale,
-        child: Builder(builder: _build),
+    return ChildModeAvailability(
+      builder: (context, available) => BlocBuilder<LocaleCubit, Locale?>(
+        builder: (context, locale) => Localizations.override(
+          context: context,
+          locale: locale,
+          child: Builder(builder: (context) => _build(context, available)),
+        ),
       ),
     );
   }
 
-  Widget _build(BuildContext context) {
+  Widget _build(BuildContext context, bool available) {
     final s = S.of(context);
 
     return PopScope(
@@ -77,10 +79,8 @@ class RoleSelectionPage extends StatelessWidget {
                   DsChoiceCard(
                     key: const ValueKey('role-kid'),
                     title: s.imAKid,
-                    subtitle: isChildModeAvailable
-                        ? s.kidSubtitle
-                        : s.kidComingSoonIos,
-                    onTap: isChildModeAvailable
+                    subtitle: available ? s.kidSubtitle : s.kidComingSoonIos,
+                    onTap: available
                         ? () => context.router.push(
                             const NamedRoute('enterInviteCode'),
                           )

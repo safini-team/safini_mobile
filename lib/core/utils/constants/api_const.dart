@@ -14,6 +14,10 @@ class ApiConst {
   /// production).
   static const String versionPolicy = '/v1/system/version-policy';
 
+  /// Public availability flags. Missing endpoint or a failed read stays off.
+  /// Vendor into api.json only once production serves the new route.
+  static const String featureFlags = '/v1/system/feature-flags';
+
   /// PUT/DELETE/GET - this handset's push token, parent or child, so
   /// notifications reach whoever is signed in while the app is closed.
   static const String pushDevices = '/v1/me/push-devices';
