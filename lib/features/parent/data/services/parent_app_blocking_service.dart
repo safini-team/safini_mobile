@@ -21,8 +21,8 @@ import 'package:safini/features/parent/domain/models/child_app_usage_model.dart'
 ///  - `GET /v1/children/{child_id}/app-usage`           → current rules + usage
 ///  - `PUT /v1/children/{child_id}/app-rules/{app_slug}` → upsert a rule
 ///
-/// Blocking semantics: the backend has no `is_blocked` field, so a **manual
-/// block** is expressed as `is_enabled = false` on the rule.
+/// Manual blocking uses `is_blocked`, independently of the daily-cap and
+/// redemption settings. Saving a block must preserve those other fields.
 class ParentAppBlockingService {
   final Dio _dio;
 
@@ -74,12 +74,12 @@ class ParentAppBlockingService {
     }
   }
 
-  /// Manual block / unblock. Modelled as `is_enabled = !blocked`.
+  /// Changes only manual blocking; retain the cap and redemption settings.
   Future<Either<Failure, Unit>> setBlocked(
     String childId,
     ChildAppUsageModel rule,
     bool blocked,
-  ) => upsertRule(childId, rule.copyWith(isLimited: !blocked));
+  ) => upsertRule(childId, rule.copyWith(isBlocked: blocked));
 
   /// Sets the base daily limit (minutes) for an app.
   Future<Either<Failure, Unit>> setDailyLimit(
