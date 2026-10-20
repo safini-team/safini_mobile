@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-10-20T07:35:35.023142+00:00",
+  "draft_product_commit": "f5e2f1b473a58b548f7f48ee505218df0b86f677",
+  "current_main": "28f13cea0f8a1800784794c76f7bbdb63a1e8092",
+  "temporary_combined_tree": "f8e392756e70ce61bef0f74044475e5727bf83d5",
+  "matching_source_blobs": 570,
+  "source_mismatches": [],
+  "merge_or_checkout_performed": false,
+  "flutter_analysis": "pass; no issues",
+  "flutter_tests_passed": 986,
+  "flutter_tests_skipped": 1,
+  "swift_policy_tests_passed": 12,
+  "native_xctests_passed": 4,
+  "manual_block_contract_tests_passed": 4,
+  "fresh_parent_live_test": "pass; first login, 8 catalog searches, real QA block/unblock saves, exact original-rule restoration",
+  "native_diagnostics": "API acceptance only; visible QA app shield did not appear",
+  "simulator_entitlement_validator": "pass; all five bundles",
+  "logs": {
+    "final-analysis.log": {
+      "sha256": "a2f06d939ce6b240ad163657c97e9793f7cf04bdbc52505961dba41bead1194d"
+    },
+    "final-flutter-tests.log": {
+      "sha256": "06c3ecae4e0c02aae09343614229e6e009f71f9280fafef773f729fe2f3ff44a"
+    },
+    "swift-tests.log": {
+      "sha256": "ef7411b8037efdcd0ea01f85040c97bdd057d8405e7e2765be487da920520a2e"
+    },
+    "native-tests.log": {
+      "sha256": "2e7cd125fedeea0e2542ac1d4c3b85eec6ee93b6dfe922547747f4127ade21f8"
+    },
+    "manual-block-contract.log": {
+      "sha256": "ce11f8b640707d24b32b6b951aee0cbe8aabe7ed154b66137b8f22429886698a"
+    },
+    "parent-first-start-live.log": {
+      "sha256": "1828eba899a9cc9875806acbd9e891b73a49ad7354cc5201a623f67becc1b441"
+    },
+    "legacy-cleanup-live.log": {
+      "sha256": "0a0265b39f8f3388af69ae8511f055aacd92a173f39b6e95c0be6296aad5533f"
+    },
+    "final-simulator-build.log": {
+      "sha256": "e54551824a0bd7ec3716c43649ef45245ff7439d607a2f9e609a3a790d82bf95"
+    },
+    "final-release-build.log": {
+      "sha256": "ca647a1fd328ac84c94aea4033bf914011e9d9abd6562f6a9acb139412d9e56f"
+    },
+    "final-release-validation.log": {
+      "sha256": "bb1042feb3f0db9cb32558dc5193e65ed57357d17f7b81bd3cbea8405beb60f7"
+    },
+    "final-device-qa-build.log": {
+      "sha256": "c4156ef8447c185dee69bc07ea12d676bf11dc9edba68c9091b9797306729f21"
+    }
+  },
+  "physical_validation_performed": false,
+  "release_gate": "closed",
+  "unsigned_arm64_release": "pass; app and all four Screen Time extensions, normal main target, no preview define, release gate closed",
+  "signed_debug_qa": "pass; all five actual signatures and cached profile grants, deep/strict verification before packaging and after extraction; physical install not performed"
+}

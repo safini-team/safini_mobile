@@ -1,0 +1,75 @@
+{
+  "draft_product_commit": "f5e2f1b473a58b548f7f48ee505218df0b86f677",
+  "current_main": "28f13cea0f8a1800784794c76f7bbdb63a1e8092",
+  "temporary_combined_tree": "f8e392756e70ce61bef0f74044475e5727bf83d5",
+  "matching_source_blobs": 570,
+  "source_mismatches": [],
+  "merge_or_checkout_performed": false,
+  "ipa_filename": "Safini-Child-QA-Debug-1.1.2-38-recheck.ipa",
+  "bytes": 66800832,
+  "sha256": "1ae2f87f745b6f09a31a6bb3d8fa60e0fdd1d859166aacb6d2a6885f81da9b5d",
+  "configuration": "Development-signed Debug with IOS_CHILD_MODE_PREVIEW=true; not a release export",
+  "normal_main_target": true,
+  "private_test_password_present_in_app_payload": false,
+  "signature_check": "deep/strict passed before packaging and after extraction",
+  "bundles": [
+    {
+      "bundle": "com.safini.app",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "effective_app_group": true,
+      "version": "1.1.2",
+      "build": "38"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeMonitor",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "effective_app_group": true,
+      "version": "1.1.2",
+      "build": "38"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeReport",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "effective_app_group": false,
+      "version": "1.1.2",
+      "build": "38"
+    },
+    {
+      "bundle": "com.safini.app.ShieldConfiguration",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "effective_app_group": false,
+      "version": "1.1.2",
+      "build": "38"
+    },
+    {
+      "bundle": "com.safini.app.ShieldAction",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "effective_app_group": false,
+      "version": "1.1.2",
+      "build": "38"
+    }
+  ],
+  "cached_profile_differences": [
+    {
+      "bundle": "com.safini.app.ScreenTimeReport",
+      "cached_profile_extra_app_group_permission": true,
+      "effective_app_group_access": false
+    }
+  ],
+  "common_registered_device_count": 4,
+  "physical_install_performed": false,
+  "distribution_build": false,
+  "distribution_ready": false,
+  "release_gate_removed": false,
+  "physical_enforcement_proven": false
+}

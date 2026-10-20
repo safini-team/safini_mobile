@@ -1,18 +1,66 @@
 # iPhone child campaign launch checklist
 
-Updated **2026-10-20**. Original audit: `50c90f2`; follow-up native code revision: `b95b644a6d7f380b9062066fe032d1c1a5916f9a`
+Updated **2026-10-20**. Original audit: `50c90f2`; unchanged native code revision: `b95b644a6d7f380b9062066fe032d1c1a5916f9a`
 (previous full implementation: `df3043fef2eac260b80911f5c6b9983ce5a6b9f6`).
 Drafts are stacked: [#197 authorization/sync/status](https://github.com/safini-team/safini_mobile/pull/197),
 [#198 branded shields](https://github.com/safini-team/safini_mobile/pull/198),
 [#202 parent rules and simulator fixes](https://github.com/safini-team/safini_mobile/pull/202),
 [#203 launch evidence](https://github.com/safini-team/safini_mobile/pull/203),
-and [#205 startup freeze and picker diagnosis](https://github.com/safini-team/safini_mobile/pull/205).
+[#205 startup freeze and picker diagnosis](https://github.com/safini-team/safini_mobile/pull/205),
+and the follow-up manual-block/first-start QA draft stacked on #205.
 
 **Release decision: BLOCKED.** Keep `lib/core/config/platform_support.dart` gated.
 `IOS_CHILD_MODE_PREVIEW=true` enables debug QA only. Individual authorization
 worked on the designated simulator, but no target app could be selected there.
 No actual shield, timed allowance or successful redemption has been proved.
 No merge, deploy, store submission or production configuration change is authorized.
+
+## Final simulator recheck — October 20
+
+**The requested complete blocking journey did not pass.** Do not call this
+100% working on Simulator. Parent requests can save successfully while the
+child has no matching app token and no visible shield. Keep the gate closed.
+The user will perform physical QA; no physical installation is pending here.
+
+| Check | Observed result |
+| --- | --- |
+| Fresh iPhone parent first start | **PASS** on a newly created dedicated simulator: ordinary email login, secure storage, parent mode with notification permission declined, Family and Limits. |
+| All server catalog entries | **PASS, 8/8 searchable**, also visible in the restored normal app: Brawl Stars, Instagram, Minecraft, Roblox, Telegram, TikTok, YouTube, YouTube Kids. |
+| Parent block / unblock UI → API | **PASS** for the named QA child's YouTube rule. Read back both changes through the normal authenticated API; restored all original rule fields in `finally` and verified the exact result. This does not prove child enforcement. |
+| Manual-block service helper | Fixed `setBlocked` to save `is_blocked` rather than toggle `is_limited`. Four request-contract cases preserve the cap and redemption offer. This helper currently has no callers; the live parent UI uses its separate existing save path. |
+| Genuine Games-category shield | Native request returned success, but the QA Playground app still opened and its Play counter advanced. That locally built app's category classification is unknown. No individual token was available. |
+| Public all-category `.all()` shield diagnostic | Waited for actual approved authorization; native setter/getter assertions passed. The QA app still opened and advanced its counter during the 30-second window. **Visible enforcement was not proved.** Temporary shields automatically cleared. |
+| Diagnostic cleanup | **PASS:** legacy picker selection is empty, shields cleared, release per-app mapping unchanged, no QA rule writes. All diagnostic-only Swift/Dart source removed from the app build. |
+| Signed physical-QA Debug preview | **PASS:** normal main target, all five effective grants permitted by cached profiles, deep/strict signatures verified before packaging and after extraction; 4 common registered devices. Local ignored IPA, not a distribution export. |
+| Unsigned arm64 Release | **PASS, all five bundles:** normal main, no preview define, packaging validator passes. Compilation only; gate remains closed. |
+| Final automated regression on current main + draft | **986 Flutter passed, 1 existing skip; analysis clean; 12 Swift policy and 4 native XTests passed.** All 570 product/test/script blobs match the recorded temporary combined tree. |
+| Normal preview restoration | **PASS**, no uninstall: designated child and both parent-only simulators retain QA login. Child retains approved access and the app-linking setup route; parent has a fresh **13:34 UTC+06** “Setup needs attention” observation. Wallet remains 100 coins. |
+
+The eight entries are Safini's supported **server catalog**, not a complete
+installed-app inventory. This standalone iPhone flow keeps Apple's private
+selection tokens on the child device. The parent configures catalog rules;
+the child must link the matching installed apps locally. Arbitrary installed
+apps are **not** all visible on the remote parent. That product expectation is
+not met by the current architecture and must not be advertised as verified.
+Apple's [picker documentation](https://developer.apple.com/documentation/familycontrols/familyactivitypicker)
+describes device-local individual selection. The documented
+[category policy](https://developer.apple.com/documentation/managedsettings/shieldsettings/activitycategorypolicy)
+was used for the isolated diagnostic; accepting it is not visible enforcement.
+
+The initial live test attempt failed on a test-driver tap during a route
+transition; the helper now waits for a hit-testable target. A second clean
+first-start run passed. Only that newly created task-owned parent simulator
+was erased between attempts; no pre-existing simulator was reset. Normal
+`lib/main.dart` previews replace all test harnesses and demo build defines.
+The earlier Limits screenshot retained a scrolled title; normal scroll-origin
+layout is clear and required no product change.
+
+[Fresh parent report](ios-child-validation/fresh-parent-simulator-report.json) ·
+[Native shield diagnostics and cleanup](ios-child-validation/native-shield-simulator-diagnostics.json) ·
+[Final regressions](ios-child-validation/final-regression-recheck.json) ·
+[Normal-preview observation](ios-child-validation/normal-preview-recheck.json) ·
+[Exact source provenance](ios-child-validation/recheck-source-provenance.json) ·
+[Latest signed Debug QA package receipt](ios-child-validation/signed-device-qa-recheck.json).
 
 ## October 20 root-cause follow-up
 
@@ -74,7 +122,7 @@ not used as proof that implementation is absent.
 
 | Issue | Current state | Work / remaining evidence |
 | --- | --- | --- |
-| [SAF-259](https://linear.app/safini-team/issue/SAF-259) | In Progress (rechecked October 20, 10:30 UTC+06); release child entry is gated. | Signed physical matrix below remains the release blocker. |
+| [SAF-259](https://linear.app/safini-team/issue/SAF-259) | In Progress (rechecked October 20, 13:32 UTC+06); release child entry is gated. | Signed physical matrix below remains the release blocker. |
 | [SAF-154](https://linear.app/safini-team/issue/SAF-154) | Done; native status upload and parent display already exist in PR #83. The old “nothing sent” description is stale. | #197 hardens child identity, freshness and failure reporting. Observe a signed child from both parent platforms. |
 | [SAF-156](https://linear.app/safini-team/issue/SAF-156) | Done; mapping, Device Activity and Managed Settings already exist in PR #83. The old iOS no-op description is stale. | Persistence/preflight fixes and reachable parent catalog are prepared. Real thresholds/shields remain unverified. |
 | [SAF-155](https://linear.app/safini-team/issue/SAF-155) | Todo; monitor/App Group/system shields already exist. | #198 adds configuration/action extensions. Their appearance, actions and distribution grants still need physical validation. |
@@ -112,7 +160,7 @@ not used as proof that implementation is absent.
 
 | Check | Verified result | Evidence / boundary |
 | --- | --- | --- |
-| Full Flutter suite | **975 passed, 1 skipped** | `simulator-e2e/launch-full-flutter.log`; Flutter 3.47.0 / Dart 3.13. |
+| Full Flutter suite | **986 passed, 1 existing skip** | `recheck-20261020/final-flutter-tests.log`, current main + draft; Flutter 3.47.0 / Dart 3.13. Earlier historical suite: 975 passed. |
 | Latest-main compatibility | **51 focused tests PASS; analysis clean** | Current main `28f13ce` combines without conflicts with the draft stack in a temporary tree. Covers newer family-access changes plus child policy/status and parent catalog. No branch merge or checkout change. [Receipt](ios-child-validation/latest-main-compatibility.json). |
 | Flutter analysis | **PASS** | `simulator-e2e/launch-analysis.log`, no issues. |
 | Focused child lifecycle/setup/purchase tests | **40 passed** | `simulator-e2e/lifecycle-flutter-tests.log`; selection copy in five locales, disposal and purchase races. |
@@ -239,8 +287,9 @@ recording. Repeat parent operations with iPhone and Android where available.
 
 ## Human launch actions
 
-- [ ] Designate the physical child phone. The connected personal iPhone was not
-  installed, reset or reconfigured.
+- [ ] **User owns physical QA**, as requested. Install the prepared signed Debug
+  preview on a designated registered physical child iPhone and complete the
+  matrix below. No connected personal phone was installed, reset or reconfigured.
 - [ ] Verify signing/Family Controls approvals for all five IDs. Cached valid
   development profiles exist for all five; cached distribution profiles exist
   for Runner/monitor/report, with none found for the two shield targets. A usable
@@ -266,7 +315,8 @@ recording. Repeat parent operations with iPhone and Android where available.
 ## Workspace / reproduction
 
 Source and builds are isolated in `/private/tmp/safini-ios-child-validation`.
-No existing simulator was reset; only designated/task-owned simulators were
+No pre-existing simulator was reset. Only the newly created first-start parent
+was erased between its own test attempts; designated/task-owned simulators were
 started/stopped. Other developers' devices, the primary `main` checkout/index,
 version edits, generated screenshots and SwiftPM files were preserved. Task
 commits use a private Git index; no raw sign-in session was read. The separate
@@ -294,7 +344,12 @@ install, refuses other accounts/children, saves only allowlisted report fields,
 and never changes rules. **Always pass `--keep-app-running`: default Flutter drive
 cleanup uninstalls the app and removes its local login/grant.** Normal app status
 uploads still run. The Android parent smoke is
-`integration_test/ios_parent_status_smoke_test.dart`.
+`integration_test/ios_parent_status_smoke_test.dart`. The guarded clean-iPhone
+parent journey is `integration_test/ios_parent_first_start_test.dart` with
+`test_driver/ios_parent_status_driver.dart`. It requires a fresh dedicated
+parent install, explicitly authorized demo credentials in a private
+`--dart-define-from-file` file, the named QA child, and `--keep-app-running`.
+Never use it against a real family or commit that private define file.
 
 Apple references: [standalone authorization](https://developer.apple.com/documentation/familycontrols/authorizationcenter/requestauthorization(for:)),
 [Device Activity events](https://developer.apple.com/documentation/deviceactivity/deviceactivityevent),
