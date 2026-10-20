@@ -1,16 +1,56 @@
 # iPhone child campaign launch checklist
 
-Updated **2026-10-20**. Original audit: `50c90f2`; final code revision: `df3043fef2eac260b80911f5c6b9983ce5a6b9f6`.
+Updated **2026-10-20**. Original audit: `50c90f2`; follow-up native code revision: `b95b644a6d7f380b9062066fe032d1c1a5916f9a`
+(previous full implementation: `df3043fef2eac260b80911f5c6b9983ce5a6b9f6`).
 Drafts are stacked: [#197 authorization/sync/status](https://github.com/safini-team/safini_mobile/pull/197),
 [#198 branded shields](https://github.com/safini-team/safini_mobile/pull/198),
 [#202 parent rules and simulator fixes](https://github.com/safini-team/safini_mobile/pull/202),
-and [#203 launch evidence](https://github.com/safini-team/safini_mobile/pull/203).
+[#203 launch evidence](https://github.com/safini-team/safini_mobile/pull/203),
+and the follow-up startup fix (this draft).
 
 **Release decision: BLOCKED.** Keep `lib/core/config/platform_support.dart` gated.
 `IOS_CHILD_MODE_PREVIEW=true` enables debug QA only. Individual authorization
 worked on the designated simulator, but no target app could be selected there.
 No actual shield, timed allowance or successful redemption has been proved.
 No merge, deploy, store submission or production configuration change is authorized.
+
+## October 20 root-cause follow-up
+
+- [x] Compared Apple's documented picker APIs with shipping-app reports and open
+  implementations. A direct inline picker plus a refresh of the existing grant
+  still has no Safari/Safini results. The presentation experiment was discarded.
+- [x] Identified the simulator's failing Apple processes: UsageTrackingAgent
+  crashes in CloudKit after reporting a missing iCloud-services entitlement;
+  ActivityPickerExtension cannot open its missing usage `Store.plist`;
+  ScreenTimeAgent repeatedly fails to sync through CoreDuet. Read-only inspection
+  confirms the Apple agent lacks that effective entitlement in both installed
+  runtimes (26.5 and 27.0). No runtime or OS access grant was modified.
+- [x] Fixed the Safini freeze exposed by that failure: an unlinked device no longer
+  synchronously stops a monitor it never installed. The same guard covers initial
+  authorization cleanup and empty monitoring installation; retained selections
+  still receive cleanup when restrictions are disabled.
+- [x] Initial live regression: existing policy reapplication completed in **6 ms**,
+  with authorization approved, policy loaded, no sync failure, and zero mapped
+  apps. Final shared-guard source passes native/build checks below.
+- [x] Follow-up checks: **35 focused Flutter tests**, analysis clean, **12 Swift
+  policy tests**, **4 native XTests**, normal simulator grants and unsigned arm64
+  release packaging for all five bundles pass.
+- [x] Built and exercised a separate permission-free local QA target app,
+  `com.safini.qa.Playground`, to test whether a separate third-party app populates
+  inventory. Foreground use: approximately 122 seconds, including three Play taps.
+- [ ] Restore Safini authorization on 14 PM, then check the separate QA target and
+  rerun the bounded final live regression. Flutter drive's default cleanup
+  uninstalled the app after the initial pass, removing its QA login and Screen
+  Time grant. Login and normal preview are restored; Apple's new grant prompt
+  is open and action-time permission is pending. Future runs must pass
+  `--keep-app-running`. The Apple Account was preserved.
+- [ ] Actual target selection and enforcement remain blocked by the simulator's
+  missing inventory. Signed physical validation below is still required.
+
+[Investigation and sources](ios-child-validation/picker-investigation.md) ·
+[Sanitized OS diagnostics](ios-child-validation/picker-root-cause.json) ·
+[Initial bounded live regression](ios-child-validation/empty-selection-regression.json) ·
+[Follow-up automated validation](ios-child-validation/picker-fix-validation.json).
 
 ## Linear reconciliation
 

@@ -1,3 +1,4 @@
+// Run with flutter drive --keep-app-running; the default uninstalls the app.
 // Dedicated QA child install only. Uses the app's existing authenticated client;
 // never reads, prints or exports credentials, Apple tokens or activity history.
 import 'package:dio/dio.dart';

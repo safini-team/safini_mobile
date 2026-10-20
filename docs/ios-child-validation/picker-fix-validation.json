@@ -1,0 +1,36 @@
+{
+  "code_revision": "b95b644a6d7f380b9062066fe032d1c1a5916f9a",
+  "flutter_focused": 35,
+  "swift_policy": 12,
+  "native_xctest": 4,
+  "analysis": "pass",
+  "unsigned_release_build": "pass",
+  "bundles": 5,
+  "simulator_packaging": "pass",
+  "release_packaging": "pass",
+  "signed_distribution_verified": false,
+  "live_final_regression": "pending after restoring demo login; initial guarded implementation completed policy reapply in 6 ms",
+  "evidence_files": {
+    "empty-selection-flutter-tests.log": {
+      "sha256": "b2980b5320714fa28f0595e57b3f1e535163aeadad7352a9103e100dd410a99d"
+    },
+    "empty-selection-analysis.log": {
+      "sha256": "3c61d3397c86aaeeded2e8a88a318dd7dd989d9d5a09403f3f2c5699e6ea6b6b"
+    },
+    "empty-selection-swift-tests.log": {
+      "sha256": "398f9124fd7e59db11da5a3c168bd05d68b10900941c28903fa9843cb4c577fd"
+    },
+    "empty-selection-native-tests.log": {
+      "sha256": "ae30b8dc5a8c20a3b4786dc41d32e40d8fcff90af1774bb95f884c4c704dc98a"
+    },
+    "empty-selection-release-build.log": {
+      "sha256": "2a35b2e6c3c854d0c7e1d0a4314b7fe0a8caf70f64a6374f42809918c87e2938"
+    },
+    "empty-selection-release-packaging.log": {
+      "sha256": "bb1042feb3f0db9cb32558dc5193e65ed57357d17f7b81bd3cbea8405beb60f7"
+    },
+    "empty-selection-simulator-packaging.log": {
+      "sha256": "40b9d280d8f1ecff930f204d67fa72187b8d7f65e4f57ae55d105f5929217063"
+    }
+  }
+}
