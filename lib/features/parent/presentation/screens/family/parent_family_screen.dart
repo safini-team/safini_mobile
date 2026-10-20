@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:safini/core/app/locale_cubit.dart';
+import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/notifications/on_push.dart';
 import 'package:safini/core/notifications/push_event.dart';
 import 'package:safini/core/theme/app_colors.dart';
@@ -21,6 +22,7 @@ import 'package:safini/features/parent/presentation/screens/family/edit_child_pa
 import 'package:safini/features/parent/presentation/screens/family/parent_family_view.dart';
 import 'package:safini/features/parent/presentation/widgets/family/family_sheets.dart';
 import 'package:safini/features/parent/presentation/widgets/family/family_states.dart';
+import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ParentFamilyScreen extends StatefulWidget {
@@ -131,7 +133,7 @@ class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
                 FamilyParentRow(
                   id: parent.userId,
                   name: parent.displayName,
-                  subtitle: _parentSubtitle(s, parent),
+                  subtitle: _parentSubtitle(s, parent, family),
                   color: AppColors.kidColor(parent.userId),
                   avatarUrl:
                       parent.avatarUrl ??
@@ -174,16 +176,17 @@ class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
     );
   }
 
-  String _parentSubtitle(S s, ParentSummaryModel parent) {
+  String _parentSubtitle(S s, ParentSummaryModel parent, FamilyModel family) {
     final email = parent.email;
+    final role = _roleLabel(s, parent.userId == family.ownerUserId);
     if (email != null && email.trim().isNotEmpty) {
-      return '${_roleLabel(s, parent.role)} · ${email.trim()}';
+      return '$role · ${email.trim()}';
     }
-    return _roleLabel(s, parent.role);
+    return role;
   }
 
-  String _roleLabel(S s, String role) =>
-      role.toLowerCase() == 'admin' ? s.roleOwner : s.roleParent;
+  String _roleLabel(S s, bool isOwner) =>
+      isOwner ? s.roleOwner : s.roleParent;
 
   Future<void> _openParent(FamilyModel family, FamilyParentRow row) async {
     final s = S.of(context);
@@ -195,15 +198,16 @@ class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
     final action = await showParentSheet(
       context,
       parent: row,
-      role: _roleLabel(s, parent?.role ?? 'parent'),
+      role: _roleLabel(s, row.id == family.ownerUserId),
       since: parent?.joinedAt == null
           ? s.notRecorded
           : DateFormat.yMMM(
               Localizations.localeOf(context).toLanguageTag(),
             ).format(parent!.joinedAt!),
-      // DELETE /v1/families/parents/{id} does not exist on the API, so the
-      // button only ever produced a 404. Hidden until SAF-134 ships it.
-      canRemove: false,
+      canRemove: family.canRemoveParent(
+        Supabase.instance.client.auth.currentUser?.id,
+        row.id,
+      ),
       onCreateCode: () async {
         final invite = await cubit.createParentInviteCode();
         if (invite == null && mounted) {
@@ -268,7 +272,10 @@ class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
       AppSnackBar.error(context, failure.message);
       return;
     }
-    cubit.loadCurrentFamily(refresh: true);
+    await cubit.loadCurrentFamily(refresh: true);
+    if (getIt.isRegistered<ProCubit>()) {
+      await getIt<ProCubit>().refresh();
+    }
   }
 
   Future<void> _inviteParent() async {
