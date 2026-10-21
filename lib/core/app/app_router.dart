@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/core/config/platform_support.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
@@ -16,6 +17,7 @@ import 'package:safini/features/common/splash/splash_screen.dart';
 import 'package:safini/features/child/presentation/screens/main/child_main_screen.dart';
 import 'package:safini/features/intro/intro_page.dart';
 import 'package:safini/features/intro/intro_setup_page.dart';
+import 'package:safini/features/intro/kid_phone_page.dart';
 import 'package:safini/features/intro/trial_flow_page.dart';
 import 'package:safini/features/child/presentation/screens/avatar/child_avatar_customizer_screen.dart';
 import 'package:safini/features/parent/presentation/screens/family/add_child_page.dart';
@@ -48,6 +50,12 @@ class AppRouter {
         name: 'introSetup',
         path: '/setting-up',
         builder: (context, data) => const IntroSetupPage(),
+      ),
+      NamedRouteDef(
+        name: 'kidPhone',
+        path: '/kid-phone',
+        builder: (context, data) =>
+            KidPhonePage(plan: data.argsAs<PaywallPlan?>(orElse: () => null)),
       ),
       NamedRouteDef(
         name: 'trial',
@@ -133,7 +141,10 @@ class AppRouter {
   );
 
   RouterConfig<Object> config() {
-    return _router.config(deepLinkBuilder: _deepLink);
+    return _router.config(
+      deepLinkBuilder: _deepLink,
+      navigatorObservers: () => [FunnelRouteObserver()],
+    );
   }
 
   DeepLink _deepLink(PlatformDeepLink deepLink) {

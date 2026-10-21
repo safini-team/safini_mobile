@@ -44,7 +44,8 @@ class _IntroSetupPageState extends State<IntroSetupPage> {
     }
     setState(() => _failed = false);
     final family = context.read<ParentFamilyCubit>();
-    // iPhone goes on to the App Store trial and paywall (SAF-299).
+    // iPhone parents go on to the App Store trial and paywall (SAF-299),
+    // after the kid's phone question.
     final sells = getIt.isRegistered<ProCubit>() && getIt<ProCubit>().canSell;
     final plan = PaywallPlan.fromAnswers(answers, DateTime.now());
     final setup = IntroSetup(
@@ -59,11 +60,9 @@ class _IntroSetupPageState extends State<IntroSetupPage> {
     try {
       await setup.run(answers);
       await family.loadCurrentFamily(refresh: true);
-      router.replaceAll([
-        sells
-            ? NamedRoute('trial', args: plan)
-            : const NamedRoute('parentHome'),
-      ]);
+      // Which phone the kid uses comes first: an iPhone kid skips the
+      // paywall while iPhone kid mode is in beta.
+      router.replaceAll([NamedRoute('kidPhone', args: plan)]);
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     }

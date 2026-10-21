@@ -11603,6 +11603,86 @@ class S {
       args: [],
     );
   }
+
+  /// `Which phone does {name} use?`
+  String introKidPhoneTitle(Object name) {
+    return Intl.message(
+      'Which phone does $name use?',
+      name: 'introKidPhoneTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Which phone does your kid use?`
+  String get introKidPhoneTitleNoName {
+    return Intl.message(
+      'Which phone does your kid use?',
+      name: 'introKidPhoneTitleNoName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We'll set up kid mode for that phone.`
+  String get introKidPhoneBody {
+    return Intl.message(
+      'We\'ll set up kid mode for that phone.',
+      name: 'introKidPhoneBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Beta`
+  String get introIphoneBetaBadge {
+    return Intl.message(
+      'Beta',
+      name: 'introIphoneBetaBadge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `iPhone kid mode is in beta`
+  String get introIphoneBetaTitle {
+    return Intl.message(
+      'iPhone kid mode is in beta',
+      name: 'introIphoneBetaTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Limits, tasks and coins work on iPhone, but some features may be missing for now.`
+  String get introIphoneBetaBody {
+    return Intl.message(
+      'Limits, tasks and coins work on iPhone, but some features may be missing for now.',
+      name: 'introIphoneBetaBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini Pro for iPhone is coming soon. Until then, Pro is free for your family once your kid's iPhone is connected.`
+  String get introIphoneBetaPro {
+    return Intl.message(
+      'Safini Pro for iPhone is coming soon. Until then, Pro is free for your family once your kid\'s iPhone is connected.',
+      name: 'introIphoneBetaPro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stay tuned: we'll let you know when it's ready.`
+  String get introIphoneBetaStayTuned {
+    return Intl.message(
+      'Stay tuned: we\'ll let you know when it\'s ready.',
+      name: 'introIphoneBetaStayTuned',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

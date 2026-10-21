@@ -1,0 +1,182 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:safini/core/translation/generated/l10n.dart';
+import 'package:safini/features/fini/onboarding/fini_onboarding.dart';
+import 'package:safini/features/intro/kid_phone_page.dart';
+import 'package:safini/features/subscription/paywall_v3.dart';
+
+const _plan = PaywallPlan(
+  name: 'Mark',
+  nowMinutes: 240,
+  targetMinutes: 120,
+  hoursFreed: 14,
+);
+
+void main() {
+  late List<ChildPhone> sent;
+
+  setUp(() => sent = []);
+
+  Future<void> open(
+    WidgetTester tester, {
+    required bool sells,
+    Locale locale = const Locale('en'),
+  }) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final router = RootStackRouter.build(
+      routes: [
+        NamedRouteDef(
+          name: 'kidPhone',
+          path: '/',
+          builder: (_, _) => TickerMode(
+            enabled: false,
+            child: KidPhonePage(
+              plan: _plan,
+              sells: sells,
+              send: (phone) async => sent.add(phone),
+            ),
+          ),
+        ),
+        NamedRouteDef(
+          name: 'parentHome',
+          path: '/home',
+          builder: (_, _) => const Scaffold(body: Text('Parent home')),
+        ),
+        NamedRouteDef(
+          name: 'trial',
+          path: '/try-pro',
+          builder: (_, data) => Scaffold(
+            body: Text('Trial for ${data.argsAs<PaywallPlan?>()?.name}'),
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      MaterialApp.router(
+        routerConfig: router.config(),
+        locale: locale,
+        localizationsDelegates: const [
+          S.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: S.delegate.supportedLocales,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> next(WidgetTester tester) async {
+    await tester.tap(find.byKey(const ValueKey('kidPhone.next')));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('nothing happens until a phone is picked', (tester) async {
+    await open(tester, sells: true);
+    expect(find.text('Which phone does Mark use?'), findsOneWidget);
+    await next(tester);
+    expect(find.text('Parent home'), findsNothing);
+    expect(sent, isEmpty);
+  });
+
+  testWidgets('an iPhone kid hears about the beta and skips the paywall', (
+    tester,
+  ) async {
+    await open(tester, sells: true);
+    expect(find.byKey(const ValueKey('kidPhone.beta')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('kidPhone.beta')), findsOneWidget);
+    expect(find.text('iPhone kid mode is in beta'), findsOneWidget);
+    expect(
+      find.textContaining('Safini Pro for iPhone is coming soon'),
+      findsOneWidget,
+    );
+    await next(tester);
+    expect(find.text('Parent home'), findsOneWidget);
+    expect(sent, [ChildPhone.iphone]);
+  });
+
+  testWidgets('an Android kid goes on to the paywall where the app sells', (
+    tester,
+  ) async {
+    await open(tester, sells: true);
+    await tester.tap(find.byKey(const ValueKey('kidPhone.android')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('kidPhone.beta')), findsNothing);
+    await next(tester);
+    expect(find.text('Trial for Mark'), findsOneWidget);
+    expect(sent, [ChildPhone.android]);
+  });
+
+  testWidgets('without in-app sales every answer opens the home', (
+    tester,
+  ) async {
+    await open(tester, sells: false);
+    await tester.tap(find.byKey(const ValueKey('kidPhone.android')));
+    await tester.pumpAndSettle();
+    await next(tester);
+    expect(find.text('Parent home'), findsOneWidget);
+  });
+
+  testWidgets('a failed send still lets the parent in', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final router = RootStackRouter.build(
+      routes: [
+        NamedRouteDef(
+          name: 'kidPhone',
+          path: '/',
+          builder: (_, _) => TickerMode(
+            enabled: false,
+            child: KidPhonePage(
+              sells: true,
+              send: (_) async => throw StateError('offline'),
+            ),
+          ),
+        ),
+        NamedRouteDef(
+          name: 'parentHome',
+          path: '/home',
+          builder: (_, _) => const Scaffold(body: Text('Parent home')),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      MaterialApp.router(
+        routerConfig: router.config(),
+        localizationsDelegates: const [
+          S.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: S.delegate.supportedLocales,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Which phone does your kid use?'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
+    await tester.pumpAndSettle();
+    await next(tester);
+    expect(find.text('Parent home'), findsOneWidget);
+  });
+
+  for (final lang in ['ru', 'uz', 'ky', 'kk']) {
+    testWidgets('the beta note fits in $lang', (tester) async {
+      await open(tester, sells: true, locale: Locale(lang));
+      await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('kidPhone.beta')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

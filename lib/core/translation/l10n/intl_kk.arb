@@ -1303,5 +1303,13 @@
   "iosInventoryCached": "Бұл соңғы сәтті синхрондалған тізім. Рұқсатты жаңарту үшін баланың iPhone құрылғысында Safini’ді ашыңыз.",
   "iosInventoryNotInstalled": "Бұл iPhone құрылғысында орнатылмаған",
   "iosInventorySetup": "Барлық қолданбаларды көру үшін баланың iPhone құрылғысында тізімді бөлісуді баптаңыз. Төмендегі каталог қай қолданбалар орнатылғанын көрсетпейді.",
-  "iosInventoryEmpty": "Бұл iPhone орнатылған қолданбалар жоқ екенін хабарлады."
+  "iosInventoryEmpty": "Бұл iPhone орнатылған қолданбалар жоқ екенін хабарлады.",
+  "introKidPhoneTitle": "{name} қай телефонды қолданады?",
+  "introKidPhoneTitleNoName": "Балаңыз қай телефонды қолданады?",
+  "introKidPhoneBody": "Бала режимін сол телефонға бейімдеп орнатамыз.",
+  "introIphoneBetaBadge": "Бета",
+  "introIphoneBetaTitle": "iPhone-дағы бала режимі бета күйінде",
+  "introIphoneBetaBody": "Лимиттер, тапсырмалар мен монеталар iPhone-да жұмыс істейді, бірақ кейбір функциялар әзірге болмауы мүмкін.",
+  "introIphoneBetaPro": "iPhone үшін Safini Pro жақында шығады. Оған дейін балаңыздың iPhone-ы қосылғанда Pro отбасыңыз үшін тегін.",
+  "introIphoneBetaStayTuned": "Жаңалықтарды күтіңіз: дайын болғанда хабарлаймыз."
 }

@@ -1487,5 +1487,13 @@
   "iosInventoryCached": "This is the last successfully synced app list. Open Safini on the child’s iPhone to refresh access.",
   "iosInventoryNotInstalled": "Not installed on this iPhone",
   "iosInventorySetup": "Set up installed-app sharing on the child’s iPhone to see its full list. The catalog below does not show which apps are installed.",
-  "iosInventoryEmpty": "This iPhone reported no installed apps."
+  "iosInventoryEmpty": "This iPhone reported no installed apps.",
+  "introKidPhoneTitle": "Which phone does {name} use?",
+  "introKidPhoneTitleNoName": "Which phone does your kid use?",
+  "introKidPhoneBody": "We'll set up kid mode for that phone.",
+  "introIphoneBetaBadge": "Beta",
+  "introIphoneBetaTitle": "iPhone kid mode is in beta",
+  "introIphoneBetaBody": "Limits, tasks and coins work on iPhone, but some features may be missing for now.",
+  "introIphoneBetaPro": "Safini Pro for iPhone is coming soon. Until then, Pro is free for your family once your kid's iPhone is connected.",
+  "introIphoneBetaStayTuned": "Stay tuned: we'll let you know when it's ready."
 }
