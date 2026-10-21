@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart' show Either;
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_spacing.dart';
@@ -122,9 +123,10 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
                   title: app.displayName.isEmpty
                       ? app.appSlug
                       : app.displayName,
-                  leading: Text(
+                  leading: SafiniArtImage.emoji(
                     AppData.getEmojiForApp(app.displayName),
-                    style: AppText.title2,
+                    size: 30,
+                    fallback: SafiniArt.phone,
                   ),
                   trailing: const Icon(
                     Icons.chevron_right_rounded,

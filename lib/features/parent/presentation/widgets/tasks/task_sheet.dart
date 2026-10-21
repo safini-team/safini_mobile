@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -740,10 +741,7 @@ class _IconPicker extends StatelessWidget {
                               ? Border.all(color: AppColors.primary, width: 2)
                               : null,
                         ),
-                        child: Text(
-                          option,
-                          style: const TextStyle(fontSize: 17, height: 1.15),
-                        ),
+                        child: SafiniArtImage.emoji(option, size: 26),
                       ),
                     );
                   },

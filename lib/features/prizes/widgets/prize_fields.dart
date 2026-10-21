@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
@@ -102,7 +103,8 @@ class PrizePriceRow extends StatelessWidget {
   }
 }
 
-/// A row of emoji to pick the prize's picture from.
+/// A row of Safini pictures to pick the prize's picture from (each keyed
+/// by the emoji the API stores).
 class PrizeEmojiPicker extends StatelessWidget {
   const PrizeEmojiPicker({
     super.key,
@@ -160,7 +162,11 @@ class PrizeEmojiPicker extends StatelessWidget {
                     ? Border.all(color: AppColors.primary, width: 2)
                     : null,
               ),
-              child: Text(option, style: const TextStyle(fontSize: 20)),
+              child: SafiniArtImage.emoji(
+                option,
+                size: 30,
+                fallback: SafiniArt.gift,
+              ),
             ),
           );
         },

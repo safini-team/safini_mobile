@@ -1,3 +1,4 @@
+import 'package:safini/core/art/safini_art.dart';
 import 'package:flutter/material.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_motion.dart';
@@ -123,7 +124,7 @@ class DsCategoryChip extends StatelessWidget {
               leading!,
               const SizedBox(width: 7),
             ] else if (emoji != null) ...[
-              Text(emoji!, style: TextStyle(fontSize: fontSize, height: 1.2)),
+              SafiniArtImage.emoji(emoji, size: fontSize * 1.5),
               const SizedBox(width: 7),
             ],
             Text(

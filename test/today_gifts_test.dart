@@ -180,6 +180,8 @@ void main() {
       expect(find.text('40'), findsOneWidget);
       expect(find.text('50 / 300'), findsOneWidget);
 
+      await tester.ensureVisible(find.text('Trip to the pool'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Trip to the pool'));
       expect(opened?.id, 'p2');
 

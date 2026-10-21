@@ -776,7 +776,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "budgetUsedToday": MessageLookupByLibrary.simpleMessage(
       "Бүгін пайдаланылды",
     ),
-    "buyIt": MessageLookupByLibrary.simpleMessage("Сатып ал! 🎉"),
+    "buyIt": MessageLookupByLibrary.simpleMessage("Сатып ал!"),
     "buyMoreTime": MessageLookupByLibrary.simpleMessage("Тағы уақыт сатып алу"),
     "buysLabel": MessageLookupByLibrary.simpleMessage("Береді"),
     "canBuyExtraTime": MessageLookupByLibrary.simpleMessage(
@@ -1256,7 +1256,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Осылай мен қай қолданба ашық екенін көріп, уақытты есептеймін.",
     ),
     "footerText": MessageLookupByLibrary.simpleMessage(
-      "Ақылды балаларға қауіпсіз экран уақыты 🌟",
+      "Ақылды балаларға қауіпсіз экран уақыты",
     ),
     "free": MessageLookupByLibrary.simpleMessage("ТЕГІН"),
     "freeLimitApps": MessageLookupByLibrary.simpleMessage(
@@ -1411,10 +1411,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "goalWindow": m77,
     "goalWindowDays": MessageLookupByLibrary.simpleMessage("Күндер"),
-    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Қайырлы күн 👋"),
-    "goodEvening": MessageLookupByLibrary.simpleMessage("Қайырлы кеш 👋"),
-    "goodMorning": MessageLookupByLibrary.simpleMessage("Қайырлы таң 👋"),
-    "goodNight": MessageLookupByLibrary.simpleMessage("Қайырлы түн 🌙"),
+    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Қайырлы күн"),
+    "goodEvening": MessageLookupByLibrary.simpleMessage("Қайырлы кеш"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("Қайырлы таң"),
+    "goodNight": MessageLookupByLibrary.simpleMessage("Қайырлы түн"),
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Google Web Client ID жоқ. GOOGLE_WEB_CLIENT_ID көрсетіңіз (Google Cloud ішіндегі OAuth Web).",
     ),
