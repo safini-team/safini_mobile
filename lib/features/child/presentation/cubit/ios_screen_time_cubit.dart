@@ -15,6 +15,10 @@ class IosScreenTimeState {
   final bool syncFailed;
   final IosAppInventory? inventory;
   final bool inventorySyncFailed;
+
+  /// The phone has answered at least once for this child. Until then nobody
+  /// knows whether setup is needed, so the UI shows neither setup nor the app.
+  final bool checked;
   const IosScreenTimeState({
     this.busy = false,
     this.status = const {},
@@ -24,6 +28,7 @@ class IosScreenTimeState {
     this.syncFailed = false,
     this.inventory,
     this.inventorySyncFailed = false,
+    this.checked = false,
   });
   bool get authorized => status['authorization'] == 'approved';
   bool get monitoring => status['monitoring_active'] == true;
@@ -93,6 +98,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
         status: previous.status,
         rules: previous.rules,
         inventory: previous.inventory,
+        checked: previous.checked,
       ),
     );
     Map<String, dynamic> status = previous.status;
@@ -125,6 +131,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
             status: status,
             rules: rules,
             inventory: inventory,
+            checked: true,
           ),
         );
       }
@@ -218,6 +225,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
         errorCode: failure is ScreenTimeException ? failure.code : null,
         inventory: inventory,
         inventorySyncFailed: inventorySyncFailed,
+        checked: true,
       ),
     );
   }
@@ -240,6 +248,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
         status: state.status,
         rules: state.rules,
         inventory: state.inventory,
+        checked: state.checked,
       ),
     );
     try {
@@ -258,6 +267,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
             errorCode: e is ScreenTimeException ? e.code : null,
             syncFailed: e is! ScreenTimeException,
             inventory: state.inventory,
+            checked: state.checked,
           ),
         );
       }

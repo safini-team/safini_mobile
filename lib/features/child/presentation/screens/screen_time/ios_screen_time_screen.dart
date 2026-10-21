@@ -123,7 +123,11 @@ class _IosScreenTimeGateState extends State<IosScreenTimeGate>
                 Expanded(child: widget.child),
               ],
             )
-          : const IosScreenTimeScreen(setup: true),
+          : state.checked
+          ? const IosScreenTimeScreen(setup: true)
+          // Opening: the phone has not answered yet. A blank page for a
+          // moment instead of flashing setup at a child who is set up.
+          : const Scaffold(),
     );
   }
 }
