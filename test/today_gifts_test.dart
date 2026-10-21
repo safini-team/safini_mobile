@@ -25,6 +25,7 @@ AvatarItem _avatar(
   int? cost, {
   bool equipped = false,
   bool locked = false,
+  String? slot,
 }) => AvatarItem(
   id: id,
   name: 'Item $id',
@@ -32,6 +33,7 @@ AvatarItem _avatar(
   cost: cost,
   isEquipped: equipped,
   isLocked: locked,
+  slot: slot,
 );
 
 RewardStoreState _store({
@@ -184,5 +186,19 @@ void main() {
       await tester.tap(find.text('See all'));
       expect(seeAll, 1);
     });
+  });
+
+  test('a store penguin is previewed as the penguin, not an emoji', () {
+    final gifts = todayGifts(
+      _store(
+        avatar: [
+          _avatar('char_12', 50, slot: 'character'),
+          _avatar('rocket', 60, slot: 'accessory'),
+        ],
+      ),
+      50,
+    );
+    expect(gifts.firstWhere((g) => g.id == 'char_12').characterId, 'char_12');
+    expect(gifts.firstWhere((g) => g.id == 'rocket').characterId, isNull);
   });
 }
