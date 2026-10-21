@@ -2551,6 +2551,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupStepPrize": MessageLookupByLibrary.simpleMessage("Добавить подарок"),
     "setupStepTask": MessageLookupByLibrary.simpleMessage("Создать задание"),
     "setupYourFamily": MessageLookupByLibrary.simpleMessage("Настройте семью"),
+    "shareApp": MessageLookupByLibrary.simpleMessage("Поделиться Safini"),
+    "shareAppFailed": MessageLookupByLibrary.simpleMessage(
+      "Не удалось открыть меню «Поделиться».",
+    ),
+    "shareAppMessage": MessageLookupByLibrary.simpleMessage(
+      "Посмотри Safini — дети зарабатывают экранное время, выполняя задания!",
+    ),
+    "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Пригласите друзей",
+    ),
     "showAllAppsCount": m204,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Свернуть"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Войти"),

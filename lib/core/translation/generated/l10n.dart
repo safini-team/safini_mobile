@@ -1931,6 +1931,41 @@ class S {
     );
   }
 
+  /// `Share Safini`
+  String get shareApp {
+    return Intl.message('Share Safini', name: 'shareApp', desc: '', args: []);
+  }
+
+  /// `Invite friends to join`
+  String get shareAppSubtitle {
+    return Intl.message(
+      'Invite friends to join',
+      name: 'shareAppSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check out Safini — kids earn screen time by completing tasks!`
+  String get shareAppMessage {
+    return Intl.message(
+      'Check out Safini — kids earn screen time by completing tasks!',
+      name: 'shareAppMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not open the share sheet.`
+  String get shareAppFailed {
+    return Intl.message(
+      'Could not open the share sheet.',
+      name: 'shareAppFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Remove from Family`
   String get removeParent {
     return Intl.message(
