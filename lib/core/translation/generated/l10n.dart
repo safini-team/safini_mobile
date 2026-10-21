@@ -5732,10 +5732,10 @@ class S {
     );
   }
 
-  /// `Usage is shown on your child’s device.`
+  /// `Usage reports for iPhone are coming soon.`
   String get budgetUsageUnknown {
     return Intl.message(
-      'Usage is shown on your child’s device.',
+      'Usage reports for iPhone are coming soon.',
       name: 'budgetUsageUnknown',
       desc: '',
       args: [],
@@ -11679,6 +11679,56 @@ class S {
     return Intl.message(
       'Stay tuned: we\'ll let you know when it\'s ready.',
       name: 'introIphoneBetaStayTuned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `iPhone usage reports are coming soon`
+  String get iosUsageSoonTitle {
+    return Intl.message(
+      'iPhone usage reports are coming soon',
+      name: 'iosUsageSoonTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Daily limits for apps already work on iPhone, so you can set them now.`
+  String get iosUsageSoonBody {
+    return Intl.message(
+      'Daily limits for apps already work on iPhone, so you can set them now.',
+      name: 'iosUsageSoonBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set app limits`
+  String get iosSetAppLimits {
+    return Intl.message(
+      'Set app limits',
+      name: 'iosSetAppLimits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini is coming to iPhone kid mode soon`
+  String get finiIosSoonTitle {
+    return Intl.message(
+      'Fini is coming to iPhone kid mode soon',
+      name: 'finiIosSoonTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Weekly plans with Fini aren't on iPhone yet. Until then, daily app limits and tasks already work.`
+  String get finiIosSoonBody {
+    return Intl.message(
+      'Weekly plans with Fini aren\'t on iPhone yet. Until then, daily app limits and tasks already work.',
+      name: 'finiIosSoonBody',
       desc: '',
       args: [],
     );

@@ -669,7 +669,7 @@
   "budgetResetAt": "Жаңарады: {time}",
   "budgetMinutesHint": "0 минут Safini басқаратын қолданбаларды кідіртеді.",
   "budgetMinutesError": "0-ден 1440-қа дейінгі бүтін санды енгізіңіз.",
-  "budgetUsageUnknown": "Пайдалану балаңыздың құрылғысында көрінеді.",
+  "budgetUsageUnknown": "iPhone үшін пайдалану есептері жақында шығады.",
   "budgetUnavailable": "Жалпы лимит туралы дерек қолжетімсіз. Жаңарту үшін төмен тартыңыз.",
   "budgetEnabled": "Қосулы",
   "budgetPausedUntil": "Safini басқаратын қолданбалар {time} дейін кідіртілді.",
@@ -1311,5 +1311,10 @@
   "introIphoneBetaTitle": "iPhone-дағы бала режимі бета күйінде",
   "introIphoneBetaBody": "Тапсырмалар мен қолданба лимиттері iPhone-да жұмыс істейді, сондықтан Safini-ді қазір байқап көре аласыз. Кейбір функциялар әзірге болмауы мүмкін.",
   "introIphoneBetaPro": "iPhone үшін Safini Pro жақында шығады.",
-  "introIphoneBetaStayTuned": "Жаңалықтарды күтіңіз: дайын болғанда хабарлаймыз."
+  "introIphoneBetaStayTuned": "Жаңалықтарды күтіңіз: дайын болғанда хабарлаймыз.",
+  "iosUsageSoonTitle": "iPhone пайдалану есептері жақында",
+  "iosUsageSoonBody": "Қолданбаларға арналған күнделікті лимиттер iPhone-да жұмыс істейді, оларды қазір орнатуға болады.",
+  "iosSetAppLimits": "Лимиттерді орнату",
+  "finiIosSoonTitle": "Fini жақында iPhone-дағы бала режиміне келеді",
+  "finiIosSoonBody": "Fini-мен апталық жоспарлар әзірге iPhone-да жоқ. Оған дейін қолданбалардың күнделікті лимиттері мен тапсырмалар жұмыс істейді."
 }

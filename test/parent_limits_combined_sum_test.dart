@@ -114,7 +114,7 @@ void main() {
     );
     expect(find.text('Daily limit · 1 h'), findsOneWidget);
     // The overall card still explains where actual usage can be viewed.
-    expect(find.textContaining('Usage is shown'), findsOneWidget);
+    expect(find.textContaining('Usage reports for iPhone are coming soon'), findsOneWidget);
     expect(
       find.textContaining('View actual usage in Screen Time'),
       findsNothing,

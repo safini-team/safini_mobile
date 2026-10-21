@@ -771,7 +771,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жалпы лимит туралы дерек қолжетімсіз. Жаңарту үшін төмен тартыңыз.",
     ),
     "budgetUsageUnknown": MessageLookupByLibrary.simpleMessage(
-      "Пайдалану балаңыздың құрылғысында көрінеді.",
+      "iPhone үшін пайдалану есептері жақында шығады.",
     ),
     "budgetUsedToday": MessageLookupByLibrary.simpleMessage(
       "Бүгін пайдаланылды",
@@ -1128,6 +1128,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiGoalsHeader": MessageLookupByLibrary.simpleMessage("Мақсаттар"),
     "finiIosNote": MessageLookupByLibrary.simpleMessage(
       "Лимиттер жұмыс істейді; кезеңдік жоспарлар әзірге тек Android-та.",
+    ),
+    "finiIosSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Fini-мен апталық жоспарлар әзірге iPhone-да жоқ. Оған дейін қолданбалардың күнделікті лимиттері мен тапсырмалар жұмыс істейді.",
+    ),
+    "finiIosSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini жақында iPhone-дағы бала режиміне келеді",
     ),
     "finiKeepWithPro": MessageLookupByLibrary.simpleMessage(
       "Fini Pro-мен жалғастыру",
@@ -1765,6 +1771,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жаңа ережелерді алу үшін Safini-ді осы құрылғыда ашыңыз. Сақталған лимиттер Safini жабық болса да жұмыс істейді. Жиналған минуттар отбасы уақытымен түн ортасында бітеді; лимиттер осы құрылғыға қатысты.",
     ),
     "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 күн"),
+    "iosSetAppLimits": MessageLookupByLibrary.simpleMessage(
+      "Лимиттерді орнату",
+    ),
+    "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Қолданбаларға арналған күнделікті лимиттер iPhone-да жұмыс істейді, оларды қазір орнатуға болады.",
+    ),
+    "iosUsageSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone пайдалану есептері жақында",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage("Кодпен қосылу"),
     "joinFamilySubtitle": MessageLookupByLibrary.simpleMessage(
       "Екінші ата-анадан алған кодты пайдаланыңыз",

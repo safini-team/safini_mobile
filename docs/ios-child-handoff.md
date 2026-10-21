@@ -19,6 +19,19 @@ only renders on the child's phone. The only worldwide path to parent-side usage
 is an estimate from monitor threshold callbacks (for example every 5 min per
 limited app); this is not built.
 
+**Study the closest competitors before building it.** The owner found that
+Kids360 gets iPhone app limits and usage working for its parents. Before
+designing the usage estimate, Fini on iPhone or the richer block screen, work
+out how Kids360 and other parental-control apps do it on iPhone (Screen Time
+APIs, MDM/supervision profiles, VPN or DNS filtering, or their own launcher),
+and which of those App Review allows.
+
+Until then the parent app says so plainly for an iPhone kid:
+- Today shows "iPhone usage reports are coming soon" with a Set app limits
+  button, and the ring reads "Usage reports for iPhone are coming soon"
+- Fini shows "Fini is coming to iPhone kid mode soon" with the same button,
+  instead of the Pro trial and goals
+
 Merged the same day:
 
 - [Mobile #219](https://github.com/safini-team/safini_mobile/pull/219), parity with
@@ -380,8 +393,9 @@ Development signing is not distribution/store acceptance.
   stored in prod (#220, API #132/#133).
 - [ ] Confirm the #219 launch fix on the phone: cold launch a set-up child
   with `devicectl ... --console` and check for no setup flash.
-- [ ] Decide on a worldwide usage estimate from monitor thresholds; export and
-  inventory are EU-only for customers.
+- [ ] Research how Kids360 and other close competitors do iPhone app limits and
+  usage outside the EU, then decide on a worldwide usage estimate (monitor
+  thresholds or their method). Export and inventory are EU-only for customers.
 - [ ] Fix #213 extension presentation transport; verify actual balance/offer,
   task navigation and both shield actions on the phone.
 - [ ] Install the exact #214 signed normal Release without uninstalling; obtain

@@ -775,7 +775,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Umumiy limit ma’lumotlari mavjud emas. Yangilash uchun pastga torting.",
     ),
     "budgetUsageUnknown": MessageLookupByLibrary.simpleMessage(
-      "Foydalanish bolaning qurilmasida ko‘rinadi.",
+      "iPhone uchun foydalanish hisobotlari tez orada chiqadi.",
     ),
     "budgetUsedToday": MessageLookupByLibrary.simpleMessage("Bugun ishlatildi"),
     "buyIt": MessageLookupByLibrary.simpleMessage("Sotib olamiz! 🎉"),
@@ -1138,6 +1138,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiGoalsHeader": MessageLookupByLibrary.simpleMessage("Maqsadlar"),
     "finiIosNote": MessageLookupByLibrary.simpleMessage(
       "Limitlar ishlaydi; bosqichma-bosqich rejalar hozircha faqat Android’da.",
+    ),
+    "finiIosSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Fini bilan haftalik rejalar hozircha iPhone’da yoʻq. Ungacha ilovalar uchun kunlik limitlar va vazifalar ishlaydi.",
+    ),
+    "finiIosSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini tez orada iPhone’dagi bola rejimiga keladi",
     ),
     "finiKeepWithPro": MessageLookupByLibrary.simpleMessage(
       "Fini Pro bilan davom etish",
@@ -1777,6 +1783,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Yangi ota-ona qoidalarini olish uchun shu qurilmada Safini’ni oching. Saqlangan cheklovlar ilova yopilganda ham ishlaydi. Olingan daqiqalar oila vaqti bilan yarim tunda tugaydi; cheklovlar shu qurilmaga tegishli.",
     ),
     "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 kun"),
+    "iosSetAppLimits": MessageLookupByLibrary.simpleMessage(
+      "Limitlarni sozlash",
+    ),
+    "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Ilovalar uchun kunlik limitlar iPhone’da allaqachon ishlaydi, ularni hozir sozlashingiz mumkin.",
+    ),
+    "iosUsageSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone foydalanish hisobotlari tez orada",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage(
       "Kod bilan qoʻshilish",
     ),

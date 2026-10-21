@@ -698,7 +698,7 @@
   "budgetResetAt": "Yangilanish vaqti: {time}",
   "budgetMinutesHint": "0 daqiqa Safini boshqaradigan ilovalarni bloklaydi.",
   "budgetMinutesError": "0 dan 1440 gacha butun son kiriting.",
-  "budgetUsageUnknown": "Foydalanish bolaning qurilmasida ko‘rinadi.",
+  "budgetUsageUnknown": "iPhone uchun foydalanish hisobotlari tez orada chiqadi.",
   "budgetUnavailable": "Umumiy limit ma’lumotlari mavjud emas. Yangilash uchun pastga torting.",
   "budgetEnabled": "Yoqilgan",
   "budgetPausedUntil": "Ilovalar {time} gacha bloklangan.",
@@ -1349,5 +1349,10 @@
   "introIphoneBetaTitle": "iPhone’dagi bola rejimi beta holatida",
   "introIphoneBetaBody": "Vazifalar va ilova limitlari iPhone’da allaqachon ishlaydi, Safini’ni hozir sinab koʻrishingiz mumkin. Baʼzi funksiyalar hozircha boʻlmasligi mumkin.",
   "introIphoneBetaPro": "iPhone uchun Safini Pro tez orada chiqadi.",
-  "introIphoneBetaStayTuned": "Kuzatib boring: tayyor boʻlganda sizga xabar beramiz."
+  "introIphoneBetaStayTuned": "Kuzatib boring: tayyor boʻlganda sizga xabar beramiz.",
+  "iosUsageSoonTitle": "iPhone foydalanish hisobotlari tez orada",
+  "iosUsageSoonBody": "Ilovalar uchun kunlik limitlar iPhone’da allaqachon ishlaydi, ularni hozir sozlashingiz mumkin.",
+  "iosSetAppLimits": "Limitlarni sozlash",
+  "finiIosSoonTitle": "Fini tez orada iPhone’dagi bola rejimiga keladi",
+  "finiIosSoonBody": "Fini bilan haftalik rejalar hozircha iPhone’da yoʻq. Ungacha ilovalar uchun kunlik limitlar va vazifalar ishlaydi."
 }

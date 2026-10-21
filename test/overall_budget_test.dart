@@ -218,7 +218,7 @@ void main() {
   ) async {
     await pumpBudget(tester, limit: 90, available: false);
     expect(find.text('1 h 30 m'), findsOneWidget);
-    expect(find.text('Usage is shown on your child’s device.'), findsOneWidget);
+    expect(find.text('Usage reports for iPhone are coming soon.'), findsOneWidget);
     expect(find.text('43 m used'), findsNothing);
   });
 
