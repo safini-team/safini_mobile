@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:safini/core/app/app_router.dart';
 import 'package:safini/core/app_icons/app_icon_cache.dart';
+import 'package:safini/core/code_push/code_push_info.dart';
 import 'package:safini/core/config/supabase_config.dart';
 import 'package:safini/core/feature_flags/feature_flags_client.dart';
 import 'package:safini/core/feature_flags/feature_flags_service.dart';
@@ -107,6 +108,11 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
   }
   if (!getIt.isRegistered<FriendsApi>()) {
     getIt.registerLazySingleton<FriendsApi>(() => FriendsApi(getIt<Dio>()));
+  }
+
+  // Shorebird: which OTA patch is running (docs/shorebird.md).
+  if (!getIt.isRegistered<CodePushInfo>()) {
+    getIt.registerLazySingleton<CodePushInfo>(CodePushInfo.new);
   }
 
   // Safini Pro (SAF-213). One cubit for the whole parent session, so a
