@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/features/fini/domain/fini_models.dart';
 import 'package:safini/features/fini/onboarding/fini_onboarding.dart';
 import 'package:safini/features/intro/intro_answers.dart';
@@ -39,7 +40,19 @@ class IntroState {
 /// a parent who leaves comes back to what they typed.
 class IntroCubit extends Cubit<IntroState> {
   IntroCubit(this._store)
-    : super(IntroState(answers: _store.pending ?? const IntroAnswers()));
+    : super(IntroState(answers: _store.pending ?? const IntroAnswers())) {
+    trackFunnel(FunnelEvent.onboardingStep, step: state.step.name);
+  }
+
+  /// Each screen of the onboarding is a funnel step (SAF-143): the step's
+  /// id only, never an answer.
+  @override
+  void onChange(Change<IntroState> change) {
+    super.onChange(change);
+    if (change.nextState.step != change.currentState.step) {
+      trackFunnel(FunnelEvent.onboardingStep, step: change.nextState.step.name);
+    }
+  }
 
   final IntroStore _store;
 

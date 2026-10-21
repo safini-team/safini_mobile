@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Safini API",
-    "description": "Safini API powers the MVP for **earned screen time**. Parents create a family,\ndefine tasks and app-time rules, and children earn **Time Coins** by completing\nhealthy or educational actions.\n\n### Start here: auth and app bootstrap\n\n- Google sign-in happens in the mobile app through **Supabase Auth**\n- This backend does **not** expose a Google login endpoint\n- After sign-in, send `Authorization: Bearer <access_token>`\n- Your first protected call should be `GET /v1/me`\n- Route the app by `account_type`\n  - `parent` -> load the parent shell, then call `GET /v1/families/current`\n  - `child` -> load the child shell using `child_id`\n  - `null` -> show the role chooser\n\n```mermaid\nflowchart TD\n    A[\"Supabase Google sign-in\"] --> B[\"GET /v1/me\"]\n    B --> C{\"account_type\"}\n    C -->|parent| D[\"GET /v1/families/current\"]\n    C -->|child| E[\"GET /v1/children/{child_id}/home\"]\n    C -->|null| F[\"Show role chooser\"]\n    F --> G[\"POST /v1/families\"]\n    F --> H[\"POST /v1/families/join\"]\n    F --> I[\"POST /v1/children/claim\"]\n```\n\n### What this backend covers\n\n- Parent onboarding, second-parent join flow, and family setup\n- Child profiles, avatar state, and invite-code claiming\n- Daily tasks, manual proof submission, parent approval, and steps auto-approval\n- Controlled app rules, usage reporting, and app-time redemption\n- Wallet history, store items, and avatar purchases\n- Parent-made prizes (real-world rewards), the child's asks and wishes, and parent approval\n- Guarded MVP AI endpoints for task suggestions and the child AI friend\n\n### Main product flows\n\n1. **Parent onboarding**: create a family and add one or more children. A child starts with the\n   free avatar items and no tasks or app rules, so the parent adds both.\n2. **Additional parent join**: an existing parent calls `POST /v1/families/current/parent-invite-code`\n   and another trusted adult joins through `POST /v1/families/join` as an admin.\n3. **Child claim**: a child signs in, enters the child invite code, and links to one child profile.\n4. **Kid daily loop**: load today's tasks, submit proof or steps, earn Time Coins,\n   then spend coins on app time or avatar cosmetics.\n5. **Parent review loop**: any parent admin can review pending tasks, approve or reject them, and watch dashboards and wallet history update.\n\n### Supabase Auth for frontend and Flutter engineers\n\n- Public routes: `GET /ping`, `GET /v1/health/live`, `GET /v1/health/ready`,\n  `GET /v1/system/info`, and `GET /v1/system/version-policy`\n- Protected routes: all other business endpoints\n- Sign in with a normal Supabase Auth client flow\n- Read the current session access token\n  - React Native / web: `session.access_token`\n  - Flutter: `supabase.auth.currentSession?.accessToken`\n- Send the token as `Authorization: Bearer <access_token>`\n- On `401`, refresh the Supabase session and retry once\n\n### Mobile app identity headers\n\nEvery request from the Safini mobile app should send these optional headers.\nOlder builds that omit them keep working.\n\n- `X-App-Version`: version name, for example `1.0.9`\n- `X-App-Build`: build number, for example `33`\n- `X-App-Platform`: `android` or `ios`\n\nWhen present they appear on the API request log and on\n`safini_client_app_requests_total`. Child device syncs also store the latest\nvalues on `child_enforcement_devices`, and `GET /v1/children/{id}/enforcement/status`\nreturns them. The native Android foreground service may send\n`X-Safini-Device-Token` on `PUT /v1/children/{id}/installed-apps` instead of\na bearer token; the child's bearer token still works.\n\n### Response conventions\n\n- Database unavailability or a bounded database wait can return `503` with\n  `Retry-After: 1`. Retry reads after that delay. Do not blindly replay writes:\n  reuse the same idempotency key on endpoints that support one, otherwise\n  reconcile the resulting state before retrying.\n- IDs are UUID strings\n- Timestamps are ISO 8601 strings in UTC\n- Daily tasks, streaks, and app-time limits reset on the family's local\n  calendar day, derived from the family `timezone` (UTC when unset);\n  timestamps themselves remain UTC\n- Coins, XP, and minutes are integers\n- `GET /v1/me` is the bootstrap endpoint for routing the app\n- Parent users receive `family_id`; child users receive `child_id`\n- Proof uploads are represented by URLs or object keys; this API does not accept\n  raw binary uploads directly\n- The MVP tracks app-time grants and usage, but it does not yet enforce OS-level\n  app blocking",
+    "description": "Safini API powers the MVP for **earned screen time**. Parents create a family,\ndefine tasks and app-time rules, and children earn **Time Coins** by completing\nhealthy or educational actions.\n\n### Start here: auth and app bootstrap\n\n- Google sign-in happens in the mobile app through **Supabase Auth**\n- This backend does **not** expose a Google login endpoint\n- After sign-in, send `Authorization: Bearer <access_token>`\n- Your first protected call should be `GET /v1/me`\n- Route the app by `account_type`\n  - `parent` -> load the parent shell, then call `GET /v1/families/current`\n  - `child` -> load the child shell using `child_id`\n  - `null` -> show the role chooser\n\n```mermaid\nflowchart TD\n    A[\"Supabase Google sign-in\"] --> B[\"GET /v1/me\"]\n    B --> C{\"account_type\"}\n    C -->|parent| D[\"GET /v1/families/current\"]\n    C -->|child| E[\"GET /v1/children/{child_id}/home\"]\n    C -->|null| F[\"Show role chooser\"]\n    F --> G[\"POST /v1/families\"]\n    F --> H[\"POST /v1/families/join\"]\n    F --> I[\"POST /v1/children/claim\"]\n```\n\n### What this backend covers\n\n- Parent onboarding, second-parent join flow, and family setup\n- Child profiles, avatar state, and invite-code claiming\n- Daily tasks, manual proof submission, parent approval, and steps auto-approval\n- Controlled app rules, usage reporting, and app-time redemption\n- Wallet history, store items, and avatar purchases\n- Parent-made prizes (real-world rewards), the child's asks and wishes, and parent approval\n- Guarded MVP AI endpoints for task suggestions and the child AI friend\n\n### Main product flows\n\n1. **Parent onboarding**: create a family and add one or more children. A child starts with the\n   free avatar items and no tasks or app rules, so the parent adds both.\n2. **Additional parent join**: an existing parent calls `POST /v1/families/current/parent-invite-code`\n   and another trusted adult joins through `POST /v1/families/join` as an admin.\n3. **Child claim**: a child signs in, enters the child invite code, and links to one child profile.\n4. **Kid daily loop**: load today's tasks, submit proof or steps, earn Time Coins,\n   then spend coins on app time or avatar cosmetics.\n5. **Parent review loop**: any parent admin can review pending tasks, approve or reject them, and watch dashboards and wallet history update.\n\n### Supabase Auth for frontend and Flutter engineers\n\n- Public routes: `GET /ping`, `GET /v1/health/live`, `GET /v1/health/ready`,\n  `GET /v1/system/info`, `GET /v1/system/version-policy`, and `GET /v1/system/feature-flags`\n- Protected routes: all other business endpoints\n- Sign in with a normal Supabase Auth client flow\n- Read the current session access token\n  - React Native / web: `session.access_token`\n  - Flutter: `supabase.auth.currentSession?.accessToken`\n- Send the token as `Authorization: Bearer <access_token>`\n- On `401`, refresh the Supabase session and retry once\n\n### Mobile app identity headers\n\nEvery request from the Safini mobile app should send these optional headers.\nOlder builds that omit them keep working.\n\n- `X-App-Version`: version name, for example `1.0.9`\n- `X-App-Build`: build number, for example `33`\n- `X-App-Platform`: `android` or `ios`\n\nWhen present they appear on the API request log and on\n`safini_client_app_requests_total`. Child device syncs also store the latest\nvalues on `child_enforcement_devices`, and `GET /v1/children/{id}/enforcement/status`\nreturns them. The native Android foreground service may send\n`X-Safini-Device-Token` on `PUT /v1/children/{id}/installed-apps` instead of\na bearer token; the child's bearer token still works.\n\n### Response conventions\n\n- Database unavailability or a bounded database wait can return `503` with\n  `Retry-After: 1`. Retry reads after that delay. Do not blindly replay writes:\n  reuse the same idempotency key on endpoints that support one, otherwise\n  reconcile the resulting state before retrying.\n- IDs are UUID strings\n- Timestamps are ISO 8601 strings in UTC\n- Daily tasks, streaks, and app-time limits reset on the family's local\n  calendar day, derived from the family `timezone` (UTC when unset);\n  timestamps themselves remain UTC\n- Coins, XP, and minutes are integers\n- `GET /v1/me` is the bootstrap endpoint for routing the app\n- Parent users receive `family_id`; child users receive `child_id`\n- Proof uploads are represented by URLs or object keys; this API does not accept\n  raw binary uploads directly\n- The MVP tracks app-time grants and usage, but it does not yet enforce OS-level\n  app blocking",
     "version": "0.1.3"
   },
   "paths": {
@@ -602,6 +602,51 @@
         ]
       }
     },
+    "/v1/system/feature-flags": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Get Mobile Feature Flags",
+        "description": "**Auth:** Public. No bearer token is required.\n\n**Business requirement:** Controls mobile feature availability without another app release. iPhone child mode starts disabled.\n\n**Frontend note:** Fetch before child entry, on resume, and every 60 seconds while foregrounded. Use only literal boolean true to enable iPhone child mode; missing keys, failed requests and malformed responses mean disabled. Do not persist an enabled override. Flags are public availability controls, not authorization. Operators change the database row; there is no client write route.",
+        "operationId": "feature_flags_v1_system_feature_flags_get",
+        "responses": {
+          "200": {
+            "description": "Current public boolean flags.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeatureFlagsResponse"
+                },
+                "example": {
+                  "flags": {
+                    "ios_child_mode_enabled": false
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/system/info": {
       "get": {
         "tags": [
@@ -1171,6 +1216,89 @@
               "application/json": {
                 "example": {
                   "detail": "Task was not found."
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/families/current/kid-phone": {
+      "put": {
+        "tags": [
+          "families"
+        ],
+        "summary": "Record Which Phone The Kid Uses",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Onboarding asks the parent whether the kid uses an iPhone or an Android phone, right after sign-up. iPhone kid mode is in beta and Pro is not sold for it yet, so those parents are told so and skip the paywall; they stay on the free plan. The answer is kept on the family for the funnel (`analytics_family_funnel.kid_phone_answer`).\n\n**Frontend note:** Send once the parent picks, fire-and-forget: a failure must not block onboarding. A second answer replaces the first. The answer never changes the plan.",
+        "operationId": "set_kid_phone_v1_families_current_kid_phone_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KidPhoneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Answer stored.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Set Kid Phone V1 Families Current Kid Phone Put"
+                },
+                "example": {
+                  "kid_phone": "ios",
+                  "kid_phone_answered_at": "2026-10-21T12:00:00Z"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested child, task, app rule, or conversation was not found.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Task was not found."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -4745,6 +4873,144 @@
         }
       }
     },
+    "/v1/children/{child_id}/ios-installed-apps": {
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Put Ios Inventory",
+        "description": "Auth: Use the claimed child's Supabase bearer token; parents cannot write. Business requirement: parent visibility of apps enumerated by FamilyActivityData on supported iPhones (iOS 26.4+, Apple data-access entitlement and approval; customer EU restrictions apply). Frontend note: send only app names and bundle identifiers from a complete successful enumeration, never Apple tokens or usage reports. Unavailable/unsupported/permission_required updates omit apps and retain the last successful snapshot and its age. This is a device report, not attestation. Android inventory is stored separately.",
+        "operationId": "put_ios_inventory_v1_children__child_id__ios_installed_apps_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IosAppInventoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Get Ios Inventory",
+        "description": "Auth: Use the family parent's or claimed child's Supabase bearer token. Business requirement: show the child's authorized iPhone app inventory. Frontend note: availability distinguishes a current full list from stale cached data or no report. updated_at is the last complete enumeration; observed_at is the latest status report. Pass app_slug to the normal app-rules endpoint, except always_allowed system/Safini apps. Never interpret unavailable as an empty phone. Only the current claimed account's report is returned.",
+        "operationId": "get_ios_inventory_v1_children__child_id__ios_installed_apps_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/children/{child_id}/screen-time-policy": {
       "get": {
         "tags": [
@@ -4908,6 +5174,219 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/ios-usage-sharing": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Get Usage Sharing",
+        "description": "Auth: family parent or claimed child. Returns explicit iOS usage-sharing consent for this claimant/family only; off by default. No-store.",
+        "operationId": "get_usage_sharing_v1_children__child_id__ios_usage_sharing_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Put Usage Sharing",
+        "description": "Auth: claimed child only. Explicit opt-in to share authorized app names/identifiers/durations with linked family parents. Stop rotates consent and removes shared usage history. App list access alone is not consent. No-store.",
+        "operationId": "put_usage_sharing_v1_children__child_id__ios_usage_sharing_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IosUsageSharingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/ios-usage": {
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Put Usage",
+        "description": "Auth: claimed child bearer token and current usage-sharing consent. Successful complete iOS 26.4+ DeviceActivityData.activityData export only; Apple data-access entitlement/approval and customer EU eligibility apply. Current family-local day, whole-app cumulative seconds; no tokens, website visits, account/device identifiers or report-extension data. Read-model only: never changes enforcement/grants. No-store.",
+        "operationId": "put_usage_v1_children__child_id__ios_usage_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IosUsageRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -5440,7 +5919,7 @@
           "apps"
         ],
         "summary": "Get Child Device Usage",
-        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Shows where the child's time went on one day: every app they opened, whether or not a parent has set a rule on it, most used first.\n\n**Frontend note:** Readable by a parent of this child or by the child. Apps with no minutes are left out, and so are Phone, Messages and Settings. `used_minutes` is what the child actually spent, so a limited app can read more than its limit here while `GET app-usage` stops at what was spendable. `has_rule` false means `is_blocked`, `is_limited` and `daily_limit_minutes` say nothing; use `app_slug` to add a rule. `usage_available` false is an iPhone, whose usage stays on the device: show that state rather than an empty day. `icon_url` is a path relative to the API origin and may be null.",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Shows where the child's time went on one day: every app they opened, whether or not a parent has set a rule on it, most used first.\n\n**Frontend note:** Readable by a parent of this child or by the child. Apps with no minutes are left out, and so are Phone, Messages and Settings. `used_minutes` is what the child actually spent, so a limited app can read more than its limit here while `GET app-usage` stops at what was spendable. `has_rule` false means `is_blocked`, `is_limited` and `daily_limit_minutes` say nothing; use `app_slug` to add a rule. `usage_available` false means no authorized report is available. An eligible iPhone can opt in through ios-usage-sharing and upload a complete DeviceActivityData.activityData snapshot through ios-usage. usage_source ios_authorized_export identifies that read model; updated_at is Apple’s data timestamp, received_at is the server receipt, and unavailable_reason explains disabled/not-synced sharing. Display missing reports separately from a valid zero-use day. Enforcement and grant accounting are independent. `icon_url` is a path relative to the API origin and may be null.",
         "operationId": "get_child_device_usage_v1_children__child_id__device_usage_get",
         "security": [
           {
@@ -11449,6 +11928,188 @@
         }
       }
     },
+    "/v1/analytics/events": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Record Pre-signup Funnel Steps",
+        "description": "**Auth:** Public. No bearer token is required.\n\n**Business requirement:** Measures the influencer funnel before an account exists: landing visit, store click, first app open, onboarding screens, sign-in screen, paywall. Everything after signup is read from the app's own tables, so do not send it here.\n\n**Frontend note:** Batch up to 20 events per call and send fire-and-forget; a failure must never block the UI. Allowed names: app_first_open, landing_view, onboarding_step, paywall_dismiss, paywall_view, role_chosen, signin_view, store_click. Unknown fields or names are 422. `accepted` is 0 while collection is switched off server side. Never send a name, email, child detail or any free text.",
+        "operationId": "record_events_v1_analytics_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsBatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/creator-codes/{code}": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Check a Creator Code",
+        "description": "**Auth:** Public. No bearer token is required.\n\n**Business requirement:** Lets the app confirm a creator code before sign-in, so a typo is caught while the parent is still looking at the field.\n\n**Frontend note:** Spaces, dashes and case are ignored. `valid` false for an unknown or switched-off code. Save the code locally and send it with `POST /v1/me/acquisition` after sign-in.",
+        "operationId": "check_creator_code_v1_creator_codes__code__get",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/acquisition": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Remember What Brought This Parent",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Attributes a new family to the creator whose code or link brought it, so each creator's families can be followed through activation, retention and payment.\n\n**Frontend note:** Call once after sign-in when the app holds a creator code or a Play install referrer, and again if the parent types a code later. The first answer wins; a code typed later only fills a row that had none. A typed `code` that does not exist is 404 so the field can say so; an unknown code from the referrer is ignored. `X-App-Platform` is stored as the parent's platform.",
+        "operationId": "record_acquisition_v1_me_acquisition_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcquisitionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ]
+      }
+    },
     "/ping": {
       "get": {
         "tags": [
@@ -11519,6 +12180,92 @@
           "content": "What should I do today?"
         }
       },
+      "AcquisitionRequest": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "code",
+              "play_referrer",
+              "link"
+            ],
+            "title": "Source",
+            "description": "`code` typed by the parent, `play_referrer` read from Google Play's install referrer, `link` carried by a deep link."
+          },
+          "creator_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator Code"
+          },
+          "utm_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utm Source"
+          },
+          "utm_medium": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utm Medium"
+          },
+          "utm_campaign": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utm Campaign"
+          },
+          "install_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Install Id",
+            "description": "The same install id the app sends with its pre-signup events, so the two halves of the funnel join."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "title": "AcquisitionRequest",
+        "example": {
+          "creator_code": "AIGUL",
+          "source": "code"
+        }
+      },
       "AddFriendRequest": {
         "properties": {
           "public_id": {
@@ -11539,6 +12286,199 @@
         "example": {
           "public_id": "120045"
         }
+      },
+      "AnalyticsBatch": {
+        "properties": {
+          "install_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Install Id",
+            "description": "Random id made on first open (app) or per browser tab session (web). Never an account id."
+          },
+          "surface": {
+            "type": "string",
+            "enum": [
+              "app",
+              "web"
+            ],
+            "title": "Surface"
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "android",
+                  "ios",
+                  "web"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform"
+          },
+          "app_role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "parent",
+                  "child"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "App Role"
+          },
+          "creator_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator Code"
+          },
+          "utm_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utm Source"
+          },
+          "utm_medium": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utm Medium"
+          },
+          "utm_campaign": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utm Campaign"
+          },
+          "lang": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lang"
+          },
+          "app_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9.]{1,16}(\\+[0-9]{1,10})?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "App Version"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsEvent"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Events"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "install_id",
+          "surface",
+          "events"
+        ],
+        "title": "AnalyticsBatch",
+        "example": {
+          "creator_code": "AIGUL",
+          "events": [
+            {
+              "name": "landing_view"
+            }
+          ],
+          "install_id": "6f1c2b9e-1d1a-4c55-9c39-5d5b7d0c1a20",
+          "lang": "ru",
+          "platform": "web",
+          "surface": "web",
+          "utm_source": "instagram"
+        }
+      },
+      "AnalyticsEvent": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "One of the allowlisted pre-signup steps."
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9_]{1,32}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step",
+            "description": "Screen id, store (`apple`/`play`), role or placement. Lowercase id, never free text."
+          },
+          "occurred_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occurred At",
+            "description": "Client time. Off by more than two days = server time."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "AnalyticsEvent"
       },
       "AppPlaceRequest": {
         "properties": {
@@ -12147,6 +13087,18 @@
           "invite_code": "PRNT"
         }
       },
+      "FeatureFlagsResponse": {
+        "properties": {
+          "flags": {
+            "$ref": "#/components/schemas/PublicFeatureFlags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flags"
+        ],
+        "title": "FeatureFlagsResponse"
+      },
       "FiniSettingsRequest": {
         "properties": {
           "level": {
@@ -12720,6 +13672,173 @@
           ]
         }
       },
+      "IosAppInventoryRequest": {
+        "properties": {
+          "availability": {
+            "type": "string",
+            "enum": [
+              "available",
+              "permission_required",
+              "unsupported",
+              "unavailable"
+            ],
+            "title": "Availability"
+          },
+          "apps": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/IosInstalledApp"
+                },
+                "type": "array",
+                "maxItems": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "availability"
+        ],
+        "title": "IosAppInventoryRequest"
+      },
+      "IosInstalledApp": {
+        "properties": {
+          "bundle_identifier": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9.-]+$",
+            "title": "Bundle Identifier"
+          },
+          "app_name": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "App Name",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "bundle_identifier"
+        ],
+        "title": "IosInstalledApp"
+      },
+      "IosUsageApp": {
+        "properties": {
+          "bundle_identifier": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9.-]+$",
+            "title": "Bundle Identifier"
+          },
+          "app_name": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "App Name",
+            "default": ""
+          },
+          "used_seconds": {
+            "type": "integer",
+            "maximum": 90000.0,
+            "minimum": 0.0,
+            "title": "Used Seconds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "bundle_identifier",
+          "used_seconds"
+        ],
+        "title": "IosUsageApp"
+      },
+      "IosUsageRequest": {
+        "properties": {
+          "consent_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Consent Id"
+          },
+          "usage_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Usage Date"
+          },
+          "family_timezone": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Family Timezone"
+          },
+          "source_updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Source Updated At"
+          },
+          "apps": {
+            "items": {
+              "$ref": "#/components/schemas/IosUsageApp"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Apps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "consent_id",
+          "usage_date",
+          "family_timezone",
+          "source_updated_at",
+          "apps"
+        ],
+        "title": "IosUsageRequest"
+      },
+      "IosUsageSharingRequest": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "IosUsageSharingRequest"
+      },
+      "KidPhoneRequest": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "ios",
+              "android"
+            ],
+            "title": "Platform",
+            "description": "The phone the parent says the kid uses."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "platform"
+        ],
+        "title": "KidPhoneRequest",
+        "example": {
+          "platform": "ios"
+        }
+      },
       "NotificationPreferencesRequest": {
         "properties": {
           "task_submissions": {
@@ -13250,6 +14369,17 @@
           "extension": "jpg",
           "task_id": "9f1c5b4e-6a2b-4a4f-9a0e-2a9d1e7a3b11"
         }
+      },
+      "PublicFeatureFlags": {
+        "properties": {
+          "ios_child_mode_enabled": {
+            "type": "boolean",
+            "title": "Ios Child Mode Enabled",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "PublicFeatureFlags"
       },
       "PurchaseRequest": {
         "properties": {
@@ -14259,7 +15389,7 @@
     },
     {
       "name": "system",
-      "description": "Service-level metadata, the public mobile version-policy gate, auth inspection, and low-volume app settings."
+      "description": "Service-level metadata, public mobile version and feature gates, auth inspection, and low-volume app settings."
     },
     {
       "name": "families",

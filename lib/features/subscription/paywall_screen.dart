@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' show Offering;
+import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -92,6 +93,12 @@ class _PaywallViewState extends State<_PaywallView>
     final pro = context.read<ProCubit>();
     pro.refresh();
     pro.loadOffers(placement: widget.placement);
+    trackFunnel(FunnelEvent.paywallView, step: widget.placement.name);
+  }
+
+  void _close() {
+    trackFunnel(FunnelEvent.paywallDismiss, step: widget.placement.name);
+    context.router.maybePop();
   }
 
   String _backLabel(S s) => switch (widget.placement) {
@@ -146,7 +153,7 @@ class _PaywallViewState extends State<_PaywallView>
               onPurchaseCancelled: pro.paywallPurchaseCancelled,
               isCurrentSession: () => pro.isCurrentSession(session),
               busy: state.busy || state.awaitingConfirmation,
-              onClose: () => context.router.maybePop(),
+              onClose: _close,
             );
           }
           // iPhone sells through the v3 paywall (SAF-299), 14A or 14B as
@@ -154,7 +161,7 @@ class _PaywallViewState extends State<_PaywallView>
           if (pro.canSell && !state.isPro) {
             return ProPaywallV3(
               layout: state.config.layout,
-              onClose: () => context.router.maybePop(),
+              onClose: _close,
               footer: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

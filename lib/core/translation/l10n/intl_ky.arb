@@ -1303,5 +1303,13 @@
   "iosInventoryCached": "Бул акыркы ийгиликтүү шайкештирилген тизме. Уруксатты жаңыртуу үчүн баланын iPhone түзмөгүнөн Safini’ни ачыңыз.",
   "iosInventoryNotInstalled": "Бул iPhone түзмөгүндө орнотулган эмес",
   "iosInventorySetup": "Бардык колдонмолорду көрүү үчүн баланын iPhone түзмөгүндө тизмени бөлүшүүнү жөндөңүз. Төмөнкү каталог кайсы колдонмолор орнотулганын көрсөтпөйт.",
-  "iosInventoryEmpty": "Бул iPhone орнотулган колдонмолор жок экенин билдирди."
+  "iosInventoryEmpty": "Бул iPhone орнотулган колдонмолор жок экенин билдирди.",
+  "introKidPhoneTitle": "{name} кайсы телефонду колдонот?",
+  "introKidPhoneTitleNoName": "Балаңыз кайсы телефонду колдонот?",
+  "introKidPhoneBody": "Бала режимин ошол телефонго ылайыктап орнотобуз.",
+  "introIphoneBetaBadge": "Бета",
+  "introIphoneBetaTitle": "iPhone'догу бала режими бета абалында",
+  "introIphoneBetaBody": "Тапшырмалар жана колдонмо лимиттери iPhone'до иштейт, ошондуктан Safini'ни азыр эле сынап көрө аласыз. Айрым функциялар азырынча жок болушу мүмкүн.",
+  "introIphoneBetaPro": "iPhone үчүн Safini Pro жакында чыгат.",
+  "introIphoneBetaStayTuned": "Жаңылыктарды күтүңүз: даяр болгондо билдиребиз."
 }

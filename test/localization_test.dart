@@ -88,6 +88,7 @@ const Set<String> _sameAsEnglishByDesign = {
   'taskFiniSawPhoto', // "Fini: {note}": a name and the note
   'finiAppCategoryVideo', // "Video" is the same word in Uzbek
   'obIphone',
+  'introIphoneBetaBadge', // "Beta" is the same word in Uzbek
 };
 
 void main() {

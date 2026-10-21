@@ -1341,5 +1341,13 @@
   "iosInventoryCached": "Bu oxirgi muvaffaqiyatli sinxronlangan roʻyxat. Ruxsatni yangilash uchun bolaning iPhone qurilmasida Safini’ni oching.",
   "iosInventoryNotInstalled": "Bu iPhone’da oʻrnatilmagan",
   "iosInventorySetup": "Barcha ilovalarni koʻrish uchun bolaning iPhone qurilmasida roʻyxat ulashishni sozlang. Quyidagi katalog qaysi ilovalar oʻrnatilganini koʻrsatmaydi.",
-  "iosInventoryEmpty": "Bu iPhone oʻrnatilgan ilovalar yoʻqligini bildirdi."
+  "iosInventoryEmpty": "Bu iPhone oʻrnatilgan ilovalar yoʻqligini bildirdi.",
+  "introKidPhoneTitle": "{name} qaysi telefondan foydalanadi?",
+  "introKidPhoneTitleNoName": "Farzandingiz qaysi telefondan foydalanadi?",
+  "introKidPhoneBody": "Bola rejimini shu telefonga moslab sozlaymiz.",
+  "introIphoneBetaBadge": "Beta",
+  "introIphoneBetaTitle": "iPhone’dagi bola rejimi beta holatida",
+  "introIphoneBetaBody": "Vazifalar va ilova limitlari iPhone’da allaqachon ishlaydi, Safini’ni hozir sinab koʻrishingiz mumkin. Baʼzi funksiyalar hozircha boʻlmasligi mumkin.",
+  "introIphoneBetaPro": "iPhone uchun Safini Pro tez orada chiqadi.",
+  "introIphoneBetaStayTuned": "Kuzatib boring: tayyor boʻlganda sizga xabar beramiz."
 }

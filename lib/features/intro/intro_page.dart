@@ -29,6 +29,7 @@ import 'package:safini/features/fini/presentation/widgets/goal_visuals.dart';
 import 'package:safini/features/intro/after_sign_in.dart';
 import 'package:safini/features/intro/intro_answers.dart';
 import 'package:safini/features/intro/intro_cubit.dart';
+import 'package:safini/features/intro/intro_option.dart';
 import 'package:safini/features/intro/intro_store.dart';
 import 'package:safini/features/intro/sample_names.dart';
 import 'package:safini/features/onboarding/fini.dart';
@@ -498,73 +499,6 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// A single-choice row or chip: white, ringed in pine when picked.
-class _Option extends StatelessWidget {
-  const _Option({
-    super.key,
-    required this.selected,
-    required this.onTap,
-    required this.child,
-    this.height = 60,
-  });
-
-  final bool selected;
-  final VoidCallback onTap;
-  final Widget child;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      selected: selected,
-      inMutuallyExclusiveGroup: true,
-      child: Pressable(
-        onTap: onTap,
-        scale: 0.97,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          constraints: BoxConstraints(minHeight: height),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          alignment: Alignment.centerLeft,
-          decoration: BoxDecoration(
-            color: selected ? AppColors.primaryTint : AppColors.surface,
-            borderRadius: BorderRadius.circular(AppRadius.control),
-            border: Border.all(
-              color: selected ? AppColors.primary : Colors.transparent,
-              width: 2,
-            ),
-          ),
-          child: child,
-        ),
-      ),
-    );
-  }
-}
-
-class _Radio extends StatelessWidget {
-  const _Radio({required this.on});
-
-  final bool on;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 160),
-      width: 22,
-      height: 22,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: AppColors.surface,
-        border: Border.all(
-          color: on ? AppColors.primary : AppColors.strokeQuiet,
-          width: on ? 7 : 2,
-        ),
-      ),
-    );
-  }
-}
-
 // ── 2 · who is the plan for ──
 
 class _ChildBoard extends StatefulWidget {
@@ -645,7 +579,7 @@ class _ChildBoardState extends State<_ChildBoard> {
             for (final (index, band) in AgeBand.values.indexed) ...[
               if (index > 0) const SizedBox(width: 10),
               Expanded(
-                child: _Option(
+                child: IntroOption(
                   key: ValueKey('intro.age.${band.name}'),
                   height: 52,
                   selected: widget.answers.age == band,
@@ -695,14 +629,14 @@ class _ScreenTimeBoard extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         for (final band in ScreenTimeBand.values) ...[
-          _Option(
+          IntroOption(
             key: ValueKey('intro.time.${band.name}'),
             selected: answers.screenTime == band,
             onTap: () => cubit.setScreenTime(band),
             child: Row(
               children: [
                 Expanded(child: Text(labels[band]!, style: AppText.rowTitleLg)),
-                _Radio(on: answers.screenTime == band),
+                IntroRadio(on: answers.screenTime == band),
               ],
             ),
           ),
@@ -1113,7 +1047,7 @@ class _PaceBoard extends StatelessWidget {
         Text(s.introPaceBody(name), style: AppText.subtitle),
         const SizedBox(height: 20),
         for (final (pace, title, sub, recommended) in options) ...[
-          _Option(
+          IntroOption(
             key: ValueKey('intro.pace.${pace.name}'),
             height: 76,
             selected: answers.pace == pace,
@@ -1158,7 +1092,7 @@ class _PaceBoard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                _Radio(on: answers.pace == pace),
+                IntroRadio(on: answers.pace == pace),
               ],
             ),
           ),
