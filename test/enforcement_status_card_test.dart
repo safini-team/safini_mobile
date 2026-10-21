@@ -172,30 +172,28 @@ void main() {
     expect(adapter.calls, greaterThan(before));
   });
 
-  testWidgets(
-    'iOS shows the last reported monitoring status even when recent',
-    (tester) async {
-      adapter.ios = {
-        'platform': 'ios',
-        'authorization': 'approved',
-        'monitoring_active': true,
-        'updated_at': DateTime.now().toUtc().toIso8601String(),
-      };
-      await pumpCard(tester, 'child-ios-ok');
-      expect(find.byType(ListTile), findsOneWidget);
-      expect(
-        find.text('iOS Screen Time · last reported status'),
-        findsOneWidget,
-      );
-      expect(find.textContaining('Monitoring configured'), findsOneWidget);
-    },
-  );
+  testWidgets('a working iPhone shows no banner, like Android', (
+    tester,
+  ) async {
+    adapter.ios = {
+      'platform': 'ios',
+      'authorization': 'approved',
+      'monitoring_active': true,
+      'updated_at': DateTime.now()
+          .toUtc()
+          .subtract(const Duration(days: 2))
+          .toIso8601String(),
+    };
+    await pumpCard(tester, 'child-ios-ok');
+    expect(find.byType(ListTile), findsNothing);
+    expect(find.text('iOS Screen Time · last reported status'), findsNothing);
+  });
 
   testWidgets('iOS status stays compact and below the notch', (tester) async {
     adapter.ios = {
       'platform': 'ios',
       'authorization': 'approved',
-      'monitoring_active': true,
+      'monitoring_active': false,
       'updated_at': DateTime.now()
           .toUtc()
           .subtract(const Duration(minutes: 10))
@@ -224,7 +222,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
 
     expect(find.text('iOS Screen Time · last reported status'), findsOneWidget);
-    expect(find.textContaining('Monitoring configured'), findsOneWidget);
+    expect(find.textContaining('Setup needs attention'), findsOneWidget);
     expect(
       find.textContaining('View actual usage in Screen Time'),
       findsNothing,
@@ -251,8 +249,9 @@ void main() {
       'updated_at': DateTime.now().toUtc().toIso8601String(),
     };
     await pumpCard(tester, 'child-ios');
+    expect(find.byType(ListTile), findsNothing);
     adapter.code = 500;
-    await tester.tap(find.byType(ListTile));
+    await tester.pump(const Duration(minutes: 1));
     await tester.pumpAndSettle();
     expect(find.textContaining('Could not check protection'), findsOneWidget);
     expect(find.text('iOS Screen Time · last reported status'), findsOneWidget);

@@ -37,10 +37,14 @@ class AppTimeItem {
     this.iconUrl,
   });
 
-  AppTimeItem copyWith({int? remainingMinutes}) {
+  AppTimeItem copyWith({
+    int? remainingMinutes,
+    String? title,
+    String? iconUrl,
+  }) {
     return AppTimeItem(
       id: id,
-      title: title,
+      title: title ?? this.title,
       minutes: minutes,
       icon: icon,
       iconColor: iconColor,
@@ -49,7 +53,7 @@ class AppTimeItem {
       isEnabled: isEnabled,
       remainingMinutes: remainingMinutes ?? this.remainingMinutes,
       packageName: packageName,
-      iconUrl: iconUrl,
+      iconUrl: iconUrl ?? this.iconUrl,
     );
   }
 }

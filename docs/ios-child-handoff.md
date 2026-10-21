@@ -5,6 +5,80 @@ This document supersedes older conclusions in the chronological audit files.
 **Campaign release acceptance is incomplete. Simulator success is not proof of
 iPhone enforcement, and no App Store release has been submitted.**
 
+## 2026-10-21: Android parity, iPhone beta onboarding, analytics
+
+**Parent usage outside the EU is not possible with export.** Apple's docs for
+both `DeviceActivityData.activityData(filteredBy:using:)` and
+`FamilyActivityData` say customer installs can only use them on devices located
+in the EU and signed in with an EU-region Apple Account; elsewhere the export
+throws. Development builds work in any region, which is why the QA iPhone shows
+an installed-app list and could export usage. On App Store builds in KG, UZ, KZ
+and RU, the parent gets **no iPhone usage and no installed-app inventory**, and
+the child maps apps with the picker. `DeviceActivityReport` works everywhere but
+only renders on the child's phone. The only worldwide path to parent-side usage
+is an estimate from monitor threshold callbacks (for example every 5 min per
+limited app); this is not built.
+
+Merged the same day:
+
+- [Mobile #219](https://github.com/safini-team/safini_mobile/pull/219), parity with
+  the Android child:
+  - the child app opens on the cached profile and the policy already on the
+    phone, then syncs in the background instead of showing setup on every
+    launch
+  - on a phone that already has a policy, the status call waits up to 2s for
+    FamilyControls to load the saved grant (it can read `notDetermined` right
+    after launch)
+  - the child sees a blank page, not setup, until the phone has answered once
+  - the parent Limits banner shows only when Screen Time is off, not set up,
+    or the check failed (Android shows none when working)
+  - Store app-time tiles get App Store names and artwork
+  - Store logos and the banner were confirmed on the phone by the owner. The
+    launch fix is unit-tested, but its device log check is still owed: the
+    phone was locked, then disconnected
+- [Mobile #220](https://github.com/safini-team/safini_mobile/pull/220) with
+  [API #132](https://github.com/safini-team/safini-api/pull/132) and
+  [API #133](https://github.com/safini-team/safini-api/pull/133):
+  - after onboarding setup the parent picks which phone the kid uses (Android
+    first, iPhone second)
+  - an iPhone answer shows a beta step after Continue: tasks and app limits
+    work, some features may be missing, Safini Pro for iPhone is coming soon.
+    Then home, with no paywall
+  - **there is no free Pro**: one iPhone kid must not unlock Pro for Android
+    kids, so iPhone families stay on the free plan. #132 briefly shipped a
+    grant, it granted nothing (0 `ios_beta` rows), and #133 removed it
+  - the answer lives in `families.kid_phone`
+  - SAF-143 funnel analytics run in prod (migration 0061, collection on):
+    `analytics_events` (first open, onboarding steps including `kid_phone` /
+    `iphone_beta`, sign-in view, role, paywall view/dismiss),
+    `family_milestones` (24 rows backfilled), and `analytics_family_funnel`
+    with `kid_phone_answer`
+  - Sentry, the Play referrer and the creator-code box from #201 are not
+    shipped
+  - the iOS build now shows the word "Android" on this page (App Review
+    2.3.10 risk; Fini onboarding already ships the same choice)
+
+**Cloud CI:** the iOS build and policy tests job passed on #219 and #220, both
+built on the merged #212 code, so the cancelled #212 iOS job is no longer the
+only cloud evidence.
+
+**Distribution signing:** SAF-135 (Ramil) filed Family Controls distribution
+only for `com.safini.app`. An Apple DTS reply (forum 821964, April 2026) says
+approval is team-scoped, and the existing App Store profiles for
+ScreenTimeMonitor/ScreenTimeReport carry `family-controls` without separate
+requests. The App Store profiles for ShieldAction/ShieldConfiguration have not
+been generated yet, because no store export happened after those targets were
+added. This Mac's keychain has only an Apple Development identity, but Xcode is
+signed in to Ramil's team with automatic signing, so Archive -> Distribute can
+use cloud-managed signing. The first export proves it, or shows that those 2
+bundle IDs need their own request.
+
+QA used for this, all throwaway and deleted after the run:
+- simulator `Safini KidPhone QA`
+- AVD `Safini_KidPhone_QA`
+- a local API on the throwaway Postgres, with forged sessions for
+  `kidphone-*@safini.test` users. Nothing was created in prod
+
 ## Build-number correction: iOS 1.1.3 (1)
 
 The owner requested iOS build **1**, rather than the shared Flutter build 51.
@@ -49,8 +123,8 @@ The two unfinished feature drafts remain excluded from main.
 
 The earlier #212 cloud iOS job was later cancelled while still without a runner;
 the aggregate CI result is therefore failure, while Flutter and Android passed.
-Local native tests and signed Release passed. The owner requested proceeding
-without waiting; do not describe the cloud run as fully green.
+Local native tests and signed Release passed. The cloud iOS job has since
+passed on #219 and #220, both built on top of the #212 code.
 
 ## Merge and cleanup record
 
@@ -80,6 +154,9 @@ and API #127 analytics are outside this work and were preserved.
 | Backend mobile flags and operator URL fix | [API #128](https://github.com/safini-team/safini-api/pull/128), [#129](https://github.com/safini-team/safini-api/pull/129), merged and deployed |
 | Authorized installed-app inventory | [API #130](https://github.com/safini-team/safini-api/pull/130), merged and deployed; migration 0059 |
 | Opt-in authorized activity read model | [API #131](https://github.com/safini-team/safini-api/pull/131), merged and deployed; migration 0060 |
+| Child opens instantly, warning-only parent banner, Store App Store logos | [Mobile #219](https://github.com/safini-team/safini_mobile/pull/219), merged |
+| Kid phone question, iPhone beta step, funnel events | [Mobile #220](https://github.com/safini-team/safini_mobile/pull/220), merged |
+| Kid phone answer, SAF-143 analytics on (migration 0061), no free Pro | [API #132](https://github.com/safini-team/safini-api/pull/132), [#133](https://github.com/safini-team/safini-api/pull/133), merged and deployed |
 
 The stale build-48-only mobile PR #204 is unnecessary: current main is already
 `1.1.2+50`. Analytics PRs mobile #201/API #127 and older signing PR #125 are
@@ -299,6 +376,12 @@ Development signing is not distribution/store acceptance.
   CI/migrations and read-only health/version/config acceptance.
 - [x] Real physical inventory and names/logos visible in both parent platforms;
   physical touchscreen blocking and basic Open Safini confirmed.
+- [x] iPhone beta onboarding with no paywall and no free Pro; funnel analytics
+  stored in prod (#220, API #132/#133).
+- [ ] Confirm the #219 launch fix on the phone: cold launch a set-up child
+  with `devicectl ... --console` and check for no setup flash.
+- [ ] Decide on a worldwide usage estimate from monitor thresholds; export and
+  inventory are EU-only for customers.
 - [ ] Fix #213 extension presentation transport; verify actual balance/offer,
   task navigation and both shield actions on the phone.
 - [ ] Install the exact #214 signed normal Release without uninstalling; obtain
@@ -324,10 +407,11 @@ Development signing is not distribution/store acceptance.
 - [ ] Resolve/qualify the Mirroring keyboard bypass and physically verify Close
   app. Restrict tests to the local QA app.
 - [ ] Obtain distribution Family Controls/App & Website Usage entitlement
-  approval and matching profiles for the exact five app/extension IDs. Current
-  local identity is development; new shield distribution profiles were absent
-  from the inspected cache. Verify current portal state rather than assume
-  earlier SAF-135 approval covers every target. Validate the exported signed
+  approval and matching profiles for the exact five app/extension IDs. Approval
+  looks team-scoped (see 2026-10-21 above); the shield store profiles just were
+  never generated. A first Archive -> Distribute on Ramil's team settles it.
+  If it fails with "Profile doesn't include the com.apple.developer.family-controls
+  entitlement", file the form for ShieldAction and ShieldConfiguration. Validate the exported signed
   distribution bundle and supported customer region/account behavior.
 - [ ] Release owner signs off the evidence for the exact distribution candidate
   before an influencer campaign/store release. No store submission is authorized

@@ -87,7 +87,7 @@ import UIKit
           result(manager.releaseStatus())
         } catch { result(FlutterError(code: "policy_failed", message: error.localizedDescription, details: nil)) }
       case "releaseStatus":
-        result(manager.releaseStatus())
+        manager.whenAuthorizationSettled { result(manager.releaseStatus()) }
       case "selectRule":
         let slug = (call.arguments as? [String: Any])?["slug"] as? String ?? ""
         manager.selectRule(slug) { outcome in

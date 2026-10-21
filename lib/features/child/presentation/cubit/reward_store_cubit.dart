@@ -3,8 +3,10 @@ import 'package:safini/core/di/injection.dart';
 import 'package:safini/features/child/data/services/app_block_service.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/app_icons/ios_app_metadata_cache.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
 import 'package:safini/core/utils/constants/controlled_apps.dart';
 import 'package:safini/core/utils/request_id.dart';
@@ -12,6 +14,8 @@ import 'package:safini/features/child/presentation/cubit/coins_cubit.dart';
 import 'package:safini/features/child/presentation/cubit/reward_store_model.dart';
 import 'package:safini/features/child/presentation/cubit/reward_store_state.dart';
 import 'package:safini/features/common/profile/domain/controllers/profile_controller.dart';
+import 'package:safini/features/models/domain/models/installed_app.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 import 'package:safini/features/prizes/prize.dart';
 
 class RewardStoreCubit extends Cubit<RewardStoreState> {
@@ -19,6 +23,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
   final Dio _dio;
   final ProfileController _profileController;
   final PrizeApi _prizes;
+  final IosAppMetadataCache _iosMetadata;
   String? _childId;
 
   RewardStoreCubit(
@@ -26,7 +31,9 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
     this._dio,
     this._profileController, {
     PrizeApi? prizes,
+    IosAppMetadataCache? iosMetadata,
   }) : _prizes = prizes ?? PrizeApi(_dio),
+       _iosMetadata = iosMetadata ?? IosAppMetadataCache.shared,
        super(const RewardStoreState.initial()) {
     loadStore();
   }
@@ -62,11 +69,14 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
       if (balance != null) {
         _coins.set(balance);
       }
+      final appTimeItems = await _withAppStoreLook(
+        _parseAppTimeItems(data['app_time_offers']),
+      );
       final prizeList = await prizes;
       if (isClosed) return;
       emit(
         state.copyWith(
-          appTimeItems: _parseAppTimeItems(data['app_time_offers']),
+          appTimeItems: appTimeItems,
           avatarItems: _parseAvatarItems(data['avatar_items']),
           prizes: prizeList?.prizes,
           openWishes: prizeList?.openWishes,
@@ -134,6 +144,54 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
         })
         .where((item) => item.id.isNotEmpty)
         .toList();
+  }
+
+  /// iPhone offers arrive as bundle ids with no icon. Give them the App
+  /// Store name and artwork the parent and Today already show, so the tile
+  /// matches Android's launcher icon. A failed lookup keeps the API row.
+  Future<List<AppTimeItem>> _withAppStoreLook(List<AppTimeItem> items) async {
+    final onIphone =
+        defaultTargetPlatform == TargetPlatform.iOS ||
+        items.any((item) => item.id.startsWith('ios:'));
+    if (!onIphone) return items;
+    final bundles = {
+      for (final item in items)
+        if (_iosMetadata.bundleForRule(item.id) case final String bundle)
+          item.id: bundle,
+    };
+    if (bundles.isEmpty) return items;
+    try {
+      final decorated = await _iosMetadata.enrich(
+        IosAppInventory(
+          apps: [
+            for (final entry in bundles.entries)
+              InstalledApp(
+                packageName: entry.value,
+                appName: entry.value,
+                appSlug: entry.key,
+              ),
+          ],
+        ),
+      );
+      final bySlug = {for (final app in decorated.apps) app.appSlug: app};
+      return [
+        for (final item in items)
+          if (bySlug[item.id] case final InstalledApp known)
+            item.copyWith(
+              title:
+                  known.appName != known.packageName &&
+                      (item.title == item.id ||
+                          item.title == known.packageName)
+                  ? known.appName
+                  : null,
+              iconUrl: item.iconUrl ?? known.iconUrl,
+            )
+          else
+            item,
+      ];
+    } catch (_) {
+      return items;
+    }
   }
 
   List<AvatarItem> _parseAvatarItems(dynamic raw) {

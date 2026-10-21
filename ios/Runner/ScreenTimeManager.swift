@@ -1,3 +1,4 @@
+import Combine
 import DeviceActivity
 import FamilyControls
 import ManagedSettings
@@ -15,6 +16,7 @@ final class ScreenTimeManager {
   private var selection = FamilyActivitySelection()
   private var inventoryChildId: String?
   private var inventoryTokens: [String: ApplicationToken] = [:]
+  private var authorizationWait: AnyCancellable?
 
   private init() {
     restoreSelection()
@@ -304,6 +306,35 @@ extension ScreenTimeManager {
       do { try shared.installMonitoring() }
       catch { shared.policy = previous; shared.selections = previousSelections; throw error }
     } else { shared.refreshShields() }
+  }
+
+  /// Right after launch FamilyControls reports `.notDetermined` until it has
+  /// loaded the saved grant, which sent a paired child back to setup on every
+  /// launch. On a phone that already has a policy, answer once the status
+  /// settles, or after [timeout] if it never does.
+  func whenAuthorizationSettled(timeout: TimeInterval = 2, _ done: @escaping () -> Void) {
+    let center = AuthorizationCenter.shared
+    let started = Date()
+    let initial = authorizationStatus()
+    guard center.authorizationStatus == .notDetermined, ScreenTimeStore().policy != nil else {
+      NSLog("SafiniScreenTime launch authorization=%@ waited=0ms", initial)
+      done()
+      return
+    }
+    var finished = false
+    let finish: () -> Void = { [weak self] in
+      guard !finished else { return }
+      finished = true
+      self?.authorizationWait = nil
+      NSLog("SafiniScreenTime launch authorization=%@ settled=%@ waited=%.0fms",
+        initial, self?.authorizationStatus() ?? "", Date().timeIntervalSince(started) * 1000)
+      done()
+    }
+    authorizationWait = center.$authorizationStatus
+      .receive(on: DispatchQueue.main)
+      .first { $0 != .notDetermined }
+      .sink { _ in finish() }
+    DispatchQueue.main.asyncAfter(deadline: .now() + timeout) { finish() }
   }
 
   func releaseStatus() -> [String: Any] {
