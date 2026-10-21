@@ -5,6 +5,31 @@ This document supersedes older conclusions in the chronological audit files.
 **Campaign release acceptance is incomplete. Simulator success is not proof of
 iPhone enforcement, and no App Store release has been submitted.**
 
+## Latest phone install: 1.1.3 (51)
+
+[Version PR #216](https://github.com/safini-team/safini_mobile/pull/216) is merged.
+A normal production-configured Release was built from latest main
+`5e3124c12db64103333b17611996cd75e3f8f781` and installed in place on the
+designated iPhone over Wi-Fi. On-device version 1.1.3/build 51, successful launch
+and the surviving process were verified. No uninstall, reset, new privacy grant,
+QA target or test override was used. The API is `https://api.safini.fun`.
+Mirroring reported iPhone in Use, so this install does not add visual
+login/authorization or enforcement acceptance.
+
+Package: `Safini-Release-1.1.3-51-5e3124c.ipa`, 22,526,304 bytes, SHA-256
+`fd31a5e6dc0ca6ab9460f3905a3241815efb8781f920c37e40e2cef76ef35fe1`.
+All five signatures/profile grants and the package round trip pass. The existing
+Apple Development signing identity permits direct device installation; Dart is
+Release AOT and connects to production. APNs remains the development signing
+environment. This is not a distribution-signed store export or store submission.
+[Sanitized installation receipt](ios-child-validation/release-1.1.3-phone-install.json).
+The two unfinished feature drafts remain excluded from main.
+
+The earlier #212 cloud iOS job was later cancelled while still without a runner;
+the aggregate CI result is therefore failure, while Flutter and Android passed.
+Local native tests and signed Release passed. The owner requested proceeding
+without waiting; do not describe the cloud run as fully green.
+
 ## Merge and cleanup record
 
 The owner explicitly authorized merging **without waiting for unfinished CI**.
@@ -45,7 +70,7 @@ separate work and were not selected for this consolidation.
   usage export remain on their draft branches until accepted.
 - Isolated consolidation checkout:
   `/private/tmp/safini-ios-child-validation/remote-flag-20261020/validated-mobile`
-  on `codex/ios-shield-android-style`.
+  on `main` at the 1.1.3 build source above.
 - Isolated continuation checkout:
   `/private/tmp/safini-ios-child-validation/remote-flag-20261020/mobile`.
   Draft usage branch: `codex/ios-authorized-usage`; rich screen branch:
@@ -198,7 +223,7 @@ share detailed usage with the linked shared QA parent account.
 | Actual family midnight | Native snapshot showed shield cleared about two seconds after midnight and app later accessible; continuous main-app termination not established, so this is partial evidence |
 | Simulator enforcement | Actual visible blocking failed despite successful native configuration/status; no claim of Android-equivalent 100% simulator E2E |
 
-Current installed physical candidate is normal development-signed Release AOT
+Previous installed physical candidate (superseded by 1.1.3 above) was normal development-signed Release AOT
 `1.1.2 (50)`, product source `5adf79daa8f13d36f70f5daab77933c1b57b25da`.
 IPA: `docs/ios-child-validation/device-qa/Safini-Child-QA-Release-1.1.2-50-5adf79d.ipa`
 in the preserved shared workspace (not committed); SHA-256
@@ -210,8 +235,8 @@ The consolidated foundation was also rebuilt and packaged at
 `Safini-Child-QA-Release-1.1.2-50-3a14737.ipa`, 22,526,275 bytes, SHA-256
 `7a3ca7f257247038fe326ea95d6b4c4f43294fb3b7ddd22af21f2239d0f6b565`.
 It is saved beside the installed candidate in the shared workspace's
-`docs/ios-child-validation/device-qa/`, with a package receipt; it has **not**
-been installed over the user's phone. It excludes the two incomplete drafts.
+`docs/ios-child-validation/device-qa/`, with a package receipt; that exact older package was not
+installed over the user's phone. It has now been superseded by the 1.1.3 install above. It excludes the two incomplete drafts.
 Development signing is not distribution/store acceptance.
 
 ## Devices, QA data and cleanup state
