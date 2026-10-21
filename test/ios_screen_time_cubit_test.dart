@@ -490,4 +490,41 @@ void main() {
       expect(cubit.canPurchase('child', 'roblox'), isFalse);
     },
   );
+  test(
+    'opens on the cached device policy before the network sync finishes',
+    () async {
+      final policy = Completer<void>();
+      dio.interceptors.clear();
+      dio.interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (r, h) async {
+            if (r.method == 'GET') await policy.future;
+            h.resolve(
+              Response(
+                requestOptions: r,
+                data: r.method == 'GET'
+                    ? {
+                        'child_id': 'child',
+                        'apps': [
+                          {'app_slug': 'roblox', 'is_limited': true},
+                        ],
+                      }
+                    : {},
+              ),
+            );
+          },
+        ),
+      );
+      final started = cubit.start('child');
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.ready, isTrue);
+      expect(cubit.state.busy, isTrue);
+      // Spending waits for the fresh policy.
+      expect(cubit.canPurchase('child', 'roblox'), isFalse);
+      policy.complete();
+      await started;
+      expect(cubit.state.ready, isTrue);
+      expect(cubit.state.busy, isFalse);
+    },
+  );
 }

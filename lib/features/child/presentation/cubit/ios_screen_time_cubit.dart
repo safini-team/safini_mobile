@@ -116,6 +116,18 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
     try {
       readStatus(await native.releaseStatus());
       if (generation != _generation) return;
+      // The monitor already enforces this cached policy, so the child app can
+      // open on it now while the network sync runs, the way Android does.
+      if (!isClosed) {
+        emit(
+          IosScreenTimeState(
+            busy: true,
+            status: status,
+            rules: rules,
+            inventory: inventory,
+          ),
+        );
+      }
       final response = await dio.get<Map<String, dynamic>>(
         '/v1/children/$childId/screen-time-policy',
       );

@@ -119,6 +119,9 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
       final reported = DateTime.tryParse(_ios!['updated_at']?.toString() ?? '');
       final authorized = _ios!['authorization'] == 'approved';
       final active = authorized && _ios!['monitoring_active'] == true;
+      // Like Android, a working phone gets no banner. The iPhone only reports
+      // when Safini is open, so an old report is normal, not a problem.
+      if (active && !_iosCheckFailed) return const SizedBox.shrink();
       // Without Screen Time nothing is limited on the iPhone at all, so say
       // that and what fixes it, not a status label (SAF-191).
       final lastSeen = _iosLastSeen(context, reported);

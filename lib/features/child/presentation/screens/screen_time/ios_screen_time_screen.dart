@@ -6,6 +6,7 @@ import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/widgets/app_snack_bar.dart';
 import 'package:safini/features/child/presentation/cubit/ios_screen_time_cubit.dart';
+import 'package:safini/features/common/profile/data/datasources/local/profile_local_datasource.dart';
 import 'package:safini/features/common/profile/domain/controllers/profile_controller.dart';
 
 /// Keeps policy current only while the child app is foreground. The native
@@ -36,6 +37,10 @@ class _IosScreenTimeGateState extends State<IosScreenTimeGate>
   Future<void> _start() async {
     final session = context.read<AuthSessionCubit>();
     final userId = session.state.userId;
+    // Cache first, like the Android child: this account's last profile opens
+    // the app at once and the network profile below confirms or replaces it.
+    final cachedChild = _cachedChildId(userId);
+    if (cachedChild != null) unawaited(cubit.start(cachedChild));
     try {
       final profile = await getIt<ProfileController>().fetchMe();
       if (!mounted || session.state.userId != userId) return;
@@ -46,9 +51,23 @@ class _IosScreenTimeGateState extends State<IosScreenTimeGate>
         (p) => userId != null && p.userId == userId ? p.childId : null,
       );
       setState(() => _profileFailed = id == null);
+      if (id == null && cachedChild != null) cubit.endSession();
       if (id != null) await cubit.start(id);
     } catch (_) {
-      if (mounted) setState(() => _profileFailed = true);
+      if (mounted) setState(() => _profileFailed = cachedChild == null);
+    }
+  }
+
+  String? _cachedChildId(String? userId) {
+    if (userId == null || !getIt.isRegistered<ProfileLocalDataSource>()) {
+      return null;
+    }
+    try {
+      final cached = getIt<ProfileLocalDataSource>().getCached();
+      final id = cached?.userId == userId ? cached?.childId : null;
+      return id == null || id.isEmpty ? null : id;
+    } catch (_) {
+      return null;
     }
   }
 
