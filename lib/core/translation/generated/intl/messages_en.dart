@@ -759,7 +759,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Usage reports for iPhone are coming soon.",
     ),
     "budgetUsedToday": MessageLookupByLibrary.simpleMessage("Used today"),
-    "buyIt": MessageLookupByLibrary.simpleMessage("Buy it! 🎉"),
+    "buyIt": MessageLookupByLibrary.simpleMessage("Buy it!"),
     "buyMoreTime": MessageLookupByLibrary.simpleMessage("Buy more time"),
     "buysLabel": MessageLookupByLibrary.simpleMessage("Buys"),
     "canBuyExtraTime": MessageLookupByLibrary.simpleMessage(
@@ -1201,7 +1201,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "This lets me see which app is open, so I can count time.",
     ),
     "footerText": MessageLookupByLibrary.simpleMessage(
-      "Safe screen time for smart kids 🌟",
+      "Safe screen time for smart kids",
     ),
     "free": MessageLookupByLibrary.simpleMessage("FREE"),
     "freeLimitApps": MessageLookupByLibrary.simpleMessage(
@@ -1350,10 +1350,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "goalWindow": m77,
     "goalWindowDays": MessageLookupByLibrary.simpleMessage("Days"),
-    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Good afternoon 👋"),
-    "goodEvening": MessageLookupByLibrary.simpleMessage("Good evening 👋"),
-    "goodMorning": MessageLookupByLibrary.simpleMessage("Good morning 👋"),
-    "goodNight": MessageLookupByLibrary.simpleMessage("Good night 🌙"),
+    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Good afternoon"),
+    "goodEvening": MessageLookupByLibrary.simpleMessage("Good evening"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("Good morning"),
+    "goodNight": MessageLookupByLibrary.simpleMessage("Good night"),
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Google Web Client ID is missing. Set GOOGLE_WEB_CLIENT_ID (OAuth Web client from Google Cloud).",
     ),

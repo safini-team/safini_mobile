@@ -99,10 +99,10 @@ class S {
     );
   }
 
-  /// `Safe screen time for smart kids 🌟`
+  /// `Safe screen time for smart kids`
   String get footerText {
     return Intl.message(
-      'Safe screen time for smart kids 🌟',
+      'Safe screen time for smart kids',
       name: 'footerText',
       desc: '',
       args: [],
@@ -363,39 +363,39 @@ class S {
     );
   }
 
-  /// `Good morning 👋`
+  /// `Good morning`
   String get goodMorning {
     return Intl.message(
-      'Good morning 👋',
+      'Good morning',
       name: 'goodMorning',
       desc: '',
       args: [],
     );
   }
 
-  /// `Good afternoon 👋`
+  /// `Good afternoon`
   String get goodAfternoon {
     return Intl.message(
-      'Good afternoon 👋',
+      'Good afternoon',
       name: 'goodAfternoon',
       desc: '',
       args: [],
     );
   }
 
-  /// `Good evening 👋`
+  /// `Good evening`
   String get goodEvening {
     return Intl.message(
-      'Good evening 👋',
+      'Good evening',
       name: 'goodEvening',
       desc: '',
       args: [],
     );
   }
 
-  /// `Good night 🌙`
+  /// `Good night`
   String get goodNight {
-    return Intl.message('Good night 🌙', name: 'goodNight', desc: '', args: []);
+    return Intl.message('Good night', name: 'goodNight', desc: '', args: []);
   }
 
   /// `Safini Parent`
@@ -785,9 +785,9 @@ class S {
     );
   }
 
-  /// `Buy it! 🎉`
+  /// `Buy it!`
   String get buyIt {
-    return Intl.message('Buy it! 🎉', name: 'buyIt', desc: '', args: []);
+    return Intl.message('Buy it!', name: 'buyIt', desc: '', args: []);
   }
 
   /// `Not enough coins!`

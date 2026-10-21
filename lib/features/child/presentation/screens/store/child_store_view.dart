@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:safini/core/app_icons/app_icon_tile.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -188,7 +189,7 @@ class ChildStoreView extends StatelessWidget {
               ),
               child: DsPrimaryButton.secondary(
                 label: data.actionLabel!,
-                icon: const Text('✨', style: TextStyle(fontSize: 17)),
+                icon: const SafiniArtImage(SafiniArt.sparkles, size: 22),
                 onTap: data.onAction!,
               ),
             ),
@@ -238,12 +239,11 @@ class _StoreTile extends StatelessWidget {
                     emoji: card.emoji,
                     packageName: card.packageName,
                     iconUrl: card.iconUrl,
-                    // As tall as the 32pt emoji's line, so the name under an icon
-                    // sits where it sits under an emoji.
                     size: 46,
-                    placeholder: Text(
+                    placeholder: SafiniArtImage.emoji(
                       card.emoji,
-                      style: const TextStyle(fontSize: 32),
+                      size: 46,
+                      fallback: SafiniArt.gift,
                     ),
                   ),
           ),

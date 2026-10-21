@@ -768,7 +768,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "budgetUsedToday": MessageLookupByLibrary.simpleMessage(
       "Использовано сегодня",
     ),
-    "buyIt": MessageLookupByLibrary.simpleMessage("Купить! 🎉"),
+    "buyIt": MessageLookupByLibrary.simpleMessage("Купить!"),
     "buyMoreTime": MessageLookupByLibrary.simpleMessage("Купить ещё время"),
     "buysLabel": MessageLookupByLibrary.simpleMessage("Даёт"),
     "canBuyExtraTime": MessageLookupByLibrary.simpleMessage(
@@ -1228,7 +1228,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Так я вижу, какое приложение открыто, и считаю время.",
     ),
     "footerText": MessageLookupByLibrary.simpleMessage(
-      "Безопасное экранное время для умных детей 🌟",
+      "Безопасное экранное время для умных детей",
     ),
     "free": MessageLookupByLibrary.simpleMessage("БЕСПЛАТНО"),
     "freeLimitApps": MessageLookupByLibrary.simpleMessage(
@@ -1373,10 +1373,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "goalWindow": m77,
     "goalWindowDays": MessageLookupByLibrary.simpleMessage("Дни"),
-    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Добрый день 👋"),
-    "goodEvening": MessageLookupByLibrary.simpleMessage("Добрый вечер 👋"),
-    "goodMorning": MessageLookupByLibrary.simpleMessage("Доброе утро 👋"),
-    "goodNight": MessageLookupByLibrary.simpleMessage("Доброй ночи 🌙"),
+    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Добрый день"),
+    "goodEvening": MessageLookupByLibrary.simpleMessage("Добрый вечер"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("Доброе утро"),
+    "goodNight": MessageLookupByLibrary.simpleMessage("Доброй ночи"),
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Не задан Google Web Client ID. Укажите GOOGLE_WEB_CLIENT_ID (OAuth Web в Google Cloud).",
     ),

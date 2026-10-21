@@ -778,7 +778,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "iPhone uchun foydalanish hisobotlari tez orada chiqadi.",
     ),
     "budgetUsedToday": MessageLookupByLibrary.simpleMessage("Bugun ishlatildi"),
-    "buyIt": MessageLookupByLibrary.simpleMessage("Sotib olamiz! 🎉"),
+    "buyIt": MessageLookupByLibrary.simpleMessage("Sotib olamiz!"),
     "buyMoreTime": MessageLookupByLibrary.simpleMessage(
       "Qoʻshimcha vaqt sotib ol",
     ),
@@ -1270,7 +1270,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Shunda qaysi ilova ochiqligini koʻrib, vaqtni hisoblayman.",
     ),
     "footerText": MessageLookupByLibrary.simpleMessage(
-      "Aqlli bolalar uchun xavfsiz ekran vaqti 🌟",
+      "Aqlli bolalar uchun xavfsiz ekran vaqti",
     ),
     "free": MessageLookupByLibrary.simpleMessage("BEPUL"),
     "freeLimitApps": MessageLookupByLibrary.simpleMessage(
@@ -1421,10 +1421,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "goalWindow": m77,
     "goalWindowDays": MessageLookupByLibrary.simpleMessage("Kunlar"),
-    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Xayrli kun 👋"),
-    "goodEvening": MessageLookupByLibrary.simpleMessage("Xayrli kech 👋"),
-    "goodMorning": MessageLookupByLibrary.simpleMessage("Xayrli tong 👋"),
-    "goodNight": MessageLookupByLibrary.simpleMessage("Xayrli tun 🌙"),
+    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Xayrli kun"),
+    "goodEvening": MessageLookupByLibrary.simpleMessage("Xayrli kech"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("Xayrli tong"),
+    "goodNight": MessageLookupByLibrary.simpleMessage("Xayrli tun"),
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Google Web Client ID topilmadi. GOOGLE_WEB_CLIENT_ID ni belgilang (Google Cloud OAuth Web mijozi).",
     ),

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/app_icons/app_icon_tile.dart';
 import 'package:safini/core/di/injection.dart';
@@ -509,7 +510,12 @@ class _CenteredCard extends StatelessWidget {
                   color: AppColors.primaryTint,
                   shape: BoxShape.circle,
                 ),
-                child: Text(emoji, style: const TextStyle(fontSize: 24)),
+                child: emoji == '⚠️'
+                    ? const Icon(
+                        Icons.warning_amber_rounded,
+                        color: AppColors.warning,
+                      )
+                    : SafiniArtImage.emoji(emoji, size: 34),
               ),
               const SizedBox(height: 14),
               Text(title, style: AppText.headline, textAlign: TextAlign.center),

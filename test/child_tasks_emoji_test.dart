@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/features/child/presentation/screens/tasks/child_tasks_view.dart';
@@ -44,7 +45,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('🛏️'), findsOneWidget);
-    expect(find.text(defaultTaskEmoji), findsOneWidget);
+    // Each task draws Safini's picture for its emoji: the bed, and the star
+    // for a task with none. No emoji text.
+    expect(_art(SafiniArt.bed), findsOneWidget);
+    expect(_art(SafiniArt.star), findsOneWidget);
+    expect(find.text('🛏️'), findsNothing);
   });
 }
+
+Finder _art(SafiniArt art) => find.byWidgetPredicate(
+  (w) => w is SafiniArtImage && w.art == art,
+);

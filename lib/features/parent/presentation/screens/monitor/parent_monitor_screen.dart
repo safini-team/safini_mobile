@@ -487,7 +487,7 @@ class _ParentMonitorView extends StatelessWidget {
       reviews.add(
         TodayReview(
           id: ask.id,
-          title: '${ask.displayEmoji} ${ask.title}',
+          title: ask.title,
           meta: [
             name,
             ask.isWish ? s.wishLabel : s.prizeLabel,

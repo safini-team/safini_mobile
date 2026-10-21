@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/utils/child_avatar_look.dart';
@@ -164,7 +165,7 @@ class DsKidFace extends StatelessWidget {
   }
 }
 
-/// The rounded emoji tile that leads a task or app row:
+/// The rounded picture tile that leads a task or app row (keyed by emoji):
 /// `34-46px;border-radius:9-16px;background:#EFEBE3 | #DCEDE5`.
 class DsEmojiTile extends StatelessWidget {
   const DsEmojiTile({
@@ -196,10 +197,8 @@ class DsEmojiTile extends StatelessWidget {
           color: background,
           borderRadius: BorderRadius.circular(radius),
         ),
-        child: Text(
-          emoji,
-          style: TextStyle(fontSize: fontSize ?? size * 0.5, height: 1.15),
-        ),
+        // The emoji is only a key: Safini draws its own picture for it.
+        child: SafiniArtImage.emoji(emoji, size: (fontSize ?? size * 0.5) * 1.5),
       ),
     );
   }

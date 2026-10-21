@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:safini/features/onboarding/fini.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/app/locale_cubit.dart';
 import 'package:safini/core/di/injection.dart';
@@ -414,7 +415,7 @@ class _ComingSoonSection extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('🚧', style: TextStyle(fontSize: 40)),
+          Image.asset(FiniPose.oops.asset, height: 80),
           const SizedBox(height: 12),
           Text(
             s.comingSoon,
