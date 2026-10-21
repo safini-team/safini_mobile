@@ -63,6 +63,7 @@ class TodayGift {
     required this.coins,
     this.isAvatarItem = false,
     this.isWaiting = false,
+    this.characterId,
   });
 
   final String id;
@@ -70,6 +71,9 @@ class TodayGift {
   final String emoji;
   final int cost;
   final int coins;
+
+  /// A penguin from the Store: drawn as the penguin, like on the Store tab.
+  final String? characterId;
 
   /// Which Store tab it lives on: Avatar, or Gifts.
   final bool isAvatarItem;
@@ -778,7 +782,10 @@ class _GiftCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(gift.emoji, style: const TextStyle(fontSize: 30)),
+            if (gift.characterId case final id?)
+              SafiniAvatar(characterId: id, size: 38)
+            else
+              Text(gift.emoji, style: const TextStyle(fontSize: 30)),
             const SizedBox(height: 8),
             // Same rule as the Store tile: a long name shrinks to fit rather
             // than ending in "..." or a half-cut second line.
