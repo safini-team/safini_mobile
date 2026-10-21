@@ -798,7 +798,7 @@
   "budgetResetAt": "Обновится: {time}",
   "budgetMinutesHint": "0 минут блокирует приложения под управлением Safini.",
   "budgetMinutesError": "Введите целое число от 0 до 1440.",
-  "budgetUsageUnknown": "Использование видно на устройстве ребёнка.",
+  "budgetUsageUnknown": "Отчёты об использовании для iPhone скоро появятся.",
   "budgetUnavailable": "Данные об общем лимите недоступны. Потяните вниз, чтобы обновить.",
   "budgetEnabled": "Включён",
   "budgetPausedUntil": "Приложения заблокированы до {time}.",
@@ -1449,5 +1449,10 @@
   "introIphoneBetaTitle": "Детский режим на iPhone в бете",
   "introIphoneBetaBody": "Задания и лимиты приложений уже работают на iPhone, так что Safini можно попробовать прямо сейчас. Некоторых функций пока может не хватать.",
   "introIphoneBetaPro": "Safini Pro для iPhone скоро появится.",
-  "introIphoneBetaStayTuned": "Следите за новостями: мы сообщим, когда всё будет готово."
+  "introIphoneBetaStayTuned": "Следите за новостями: мы сообщим, когда всё будет готово.",
+  "iosUsageSoonTitle": "Отчёты об использовании iPhone скоро появятся",
+  "iosUsageSoonBody": "Дневные лимиты для приложений уже работают на iPhone, их можно настроить прямо сейчас.",
+  "iosSetAppLimits": "Настроить лимиты",
+  "finiIosSoonTitle": "Fini скоро появится в детском режиме на iPhone",
+  "finiIosSoonBody": "Недельных планов с Fini на iPhone пока нет. А дневные лимиты приложений и задания уже работают."
 }

@@ -206,6 +206,24 @@ class _FiniHomeScreenState extends State<FiniHomeScreen> {
       ];
     }
 
+    // Fini's plans need Android's usage data, which an iPhone does not share
+    // (SAF-301 kept the note; the beta onboarding promised it is coming), so
+    // an iPhone kid gets that, and the limits that do work, not a Pro offer.
+    if (reach == FiniChildReach.iphone) {
+      return [
+        SliverToBoxAdapter(
+          child: _MascotCard(
+            key: const ValueKey('fini-ios-soon'),
+            pose: 'wave',
+            title: s.finiIosSoonTitle,
+            body: s.finiIosSoonBody,
+            action: s.iosSetAppLimits,
+            onAction: () => context.read<ParentHomeCubit>().selectTab(2),
+          ),
+        ),
+      ];
+    }
+
     // The trial ended without Pro: one calm card, nothing else to act on.
     if (state.trial.paused) {
       return [

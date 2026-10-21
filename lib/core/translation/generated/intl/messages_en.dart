@@ -756,7 +756,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Budget information is unavailable. Pull to refresh.",
     ),
     "budgetUsageUnknown": MessageLookupByLibrary.simpleMessage(
-      "Usage is shown on your child’s device.",
+      "Usage reports for iPhone are coming soon.",
     ),
     "budgetUsedToday": MessageLookupByLibrary.simpleMessage("Used today"),
     "buyIt": MessageLookupByLibrary.simpleMessage("Buy it! 🎉"),
@@ -1085,6 +1085,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiGoalsHeader": MessageLookupByLibrary.simpleMessage("Goals"),
     "finiIosNote": MessageLookupByLibrary.simpleMessage(
       "Limits work; step-by-step plans need Android for now.",
+    ),
+    "finiIosSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Weekly plans with Fini aren\'t on iPhone yet. Until then, daily app limits and tasks already work.",
+    ),
+    "finiIosSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini is coming to iPhone kid mode soon",
     ),
     "finiKeepWithPro": MessageLookupByLibrary.simpleMessage(
       "Continue with Fini Pro",
@@ -1704,6 +1710,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Open Safini on this device to receive new parent rules. Saved limits continue while Safini is closed. Earned minutes expire at the family’s midnight; limits apply to this device.",
     ),
     "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 days"),
+    "iosSetAppLimits": MessageLookupByLibrary.simpleMessage("Set app limits"),
+    "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Daily limits for apps already work on iPhone, so you can set them now.",
+    ),
+    "iosUsageSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone usage reports are coming soon",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage(
       "Join with a code",
     ),

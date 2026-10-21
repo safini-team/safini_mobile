@@ -763,7 +763,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Данные об общем лимите недоступны. Потяните вниз, чтобы обновить.",
     ),
     "budgetUsageUnknown": MessageLookupByLibrary.simpleMessage(
-      "Использование видно на устройстве ребёнка.",
+      "Отчёты об использовании для iPhone скоро появятся.",
     ),
     "budgetUsedToday": MessageLookupByLibrary.simpleMessage(
       "Использовано сегодня",
@@ -1104,6 +1104,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiGoalsHeader": MessageLookupByLibrary.simpleMessage("Цели"),
     "finiIosNote": MessageLookupByLibrary.simpleMessage(
       "Лимиты работают; пошаговые планы пока только на Android.",
+    ),
+    "finiIosSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Недельных планов с Fini на iPhone пока нет. А дневные лимиты приложений и задания уже работают.",
+    ),
+    "finiIosSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini скоро появится в детском режиме на iPhone",
     ),
     "finiKeepWithPro": MessageLookupByLibrary.simpleMessage(
       "Продолжить с Fini Pro",
@@ -1725,6 +1731,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Откройте Safini на этом устройстве для получения новых правил. Сохранённые лимиты действуют и при закрытом приложении. Заработанные минуты истекают в полночь по времени семьи; лимиты действуют на этом устройстве.",
     ),
     "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 дней"),
+    "iosSetAppLimits": MessageLookupByLibrary.simpleMessage("Настроить лимиты"),
+    "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Дневные лимиты для приложений уже работают на iPhone, их можно настроить прямо сейчас.",
+    ),
+    "iosUsageSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Отчёты об использовании iPhone скоро появятся",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage("Войти по коду"),
     "joinFamilySubtitle": MessageLookupByLibrary.simpleMessage(
       "Используйте код от второго родителя",

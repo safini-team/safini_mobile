@@ -837,7 +837,7 @@
   "budgetResetAt": "Resets: {time}",
   "budgetMinutesHint": "0 minutes pauses managed apps.",
   "budgetMinutesError": "Enter a whole number from 0 to 1440.",
-  "budgetUsageUnknown": "Usage is shown on your child’s device.",
+  "budgetUsageUnknown": "Usage reports for iPhone are coming soon.",
   "budgetUnavailable": "Budget information is unavailable. Pull to refresh.",
   "budgetEnabled": "Enabled",
   "budgetPausedUntil": "Managed apps are paused until {time}.",
@@ -1495,5 +1495,10 @@
   "introIphoneBetaTitle": "iPhone kid mode is in beta",
   "introIphoneBetaBody": "Tasks and app limits already work on iPhone, so you can try Safini now. Some features may be missing for now.",
   "introIphoneBetaPro": "Safini Pro for iPhone is coming soon.",
-  "introIphoneBetaStayTuned": "Stay tuned: we'll let you know when it's ready."
+  "introIphoneBetaStayTuned": "Stay tuned: we'll let you know when it's ready.",
+  "iosUsageSoonTitle": "iPhone usage reports are coming soon",
+  "iosUsageSoonBody": "Daily limits for apps already work on iPhone, so you can set them now.",
+  "iosSetAppLimits": "Set app limits",
+  "finiIosSoonTitle": "Fini is coming to iPhone kid mode soon",
+  "finiIosSoonBody": "Weekly plans with Fini aren't on iPhone yet. Until then, daily app limits and tasks already work."
 }

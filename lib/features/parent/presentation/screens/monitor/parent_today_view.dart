@@ -287,6 +287,20 @@ class ParentTodayView extends StatelessWidget {
             ),
           ),
         ),
+        // iPhone keeps usage on the phone (Apple shares it only in the EU),
+        // so instead of an empty report, say it is coming and what works now.
+        if (!data.usageAvailable)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.gutter,
+                24,
+                AppSpacing.gutter,
+                0,
+              ),
+              child: _IosUsageSoon(onOpenLimits: onOpenLimits),
+            ),
+          ),
         if (data.apps.isNotEmpty) ...[
           SliverToBoxAdapter(
             child: DsSectionHeader(
@@ -412,6 +426,42 @@ class _Header extends StatelessWidget {
             child: AppIcons.gear(),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _IosUsageSoon extends StatelessWidget {
+  const _IosUsageSoon({required this.onOpenLimits});
+
+  final VoidCallback onOpenLimits;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return DsCard(
+      key: const ValueKey('today-ios-usage-soon'),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Image.asset('assets/mascot/fini-point.png', height: 72),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(s.iosUsageSoonTitle, style: AppText.rowTitleLg),
+                const SizedBox(height: 6),
+                Text(s.iosUsageSoonBody, style: AppText.meta),
+                const SizedBox(height: 12),
+                DsPrimaryButton.secondary(
+                  label: s.iosSetAppLimits,
+                  onTap: onOpenLimits,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

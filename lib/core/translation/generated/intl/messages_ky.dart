@@ -767,7 +767,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жалпы лимит тууралуу маалымат жеткиликсиз. Жаңыртуу үчүн ылдый тартыңыз.",
     ),
     "budgetUsageUnknown": MessageLookupByLibrary.simpleMessage(
-      "Колдонуу балаңыздын түзмөгүндө көрүнөт.",
+      "iPhone үчүн колдонуу отчеттору жакында чыгат.",
     ),
     "budgetUsedToday": MessageLookupByLibrary.simpleMessage("Бүгүн колдонулду"),
     "buyIt": MessageLookupByLibrary.simpleMessage("Сатып ал! 🎉"),
@@ -1128,6 +1128,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiGoalsHeader": MessageLookupByLibrary.simpleMessage("Максаттар"),
     "finiIosNote": MessageLookupByLibrary.simpleMessage(
       "Лимиттер иштейт; этап менен пландар азырынча Android’де гана.",
+    ),
+    "finiIosSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Fini менен жумалык пландар азырынча iPhone\'до жок. Ага чейин колдонмолордун күнүмдүк лимиттери жана тапшырмалар иштейт.",
+    ),
+    "finiIosSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini жакында iPhone\'догу бала режимине келет",
     ),
     "finiKeepWithPro": MessageLookupByLibrary.simpleMessage(
       "Fini Pro менен улантуу",
@@ -1771,6 +1777,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жаңы эрежелерди алуу үчүн Safini\'ни ушул түзмөктө ачыңыз. Сакталган лимиттер Safini жабык болсо да иштейт. Топтолгон мүнөттөр үй-бүлөнүн убактысы боюнча түн ортосунда бүтөт; лимиттер ушул түзмөккө тиешелүү.",
     ),
     "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 күн"),
+    "iosSetAppLimits": MessageLookupByLibrary.simpleMessage("Лимиттерди коюу"),
+    "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Колдонмолор үчүн күнүмдүк лимиттер iPhone\'до иштейт, аларды азыр эле коё аласыз.",
+    ),
+    "iosUsageSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone колдонуу отчеттору жакында",
+    ),
     "joinFamilyAction": MessageLookupByLibrary.simpleMessage(
       "Код менен кошулуу",
     ),
