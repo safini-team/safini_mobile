@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Store version for Safini lives only in pubspec.yaml (`name+build`).
+"""Marketing version and Android versionCode live in pubspec.yaml (`name+build`).
 
-Play versionCode and iOS CFBundleVersion are the +N suffix and must strictly
-increase on every upload. Feature PRs must not touch this line — bump on an
+Play versionCode is the +N suffix and must increase on every upload.
+iOS CFBundleVersion uses CURRENT_PROJECT_VERSION in the Xcode project and
+can start at 1 for a new marketing version. Feature PRs must not touch this line — bump on an
 up-to-date main with `make bump-build` / `make bump-patch` / `make bump-minor`.
 """
 
@@ -102,13 +103,13 @@ def is_behind_main() -> bool:
 def print_rules(local: Version) -> None:
     print(f"Current: {local}")
     print(f"  name  {local.name}  -> Play versionName / iOS short version")
-    print(f"  build {local.build}     -> Play versionCode / iOS CFBundleVersion")
+    print(f"  build {local.build}     -> Play versionCode (iOS build is separate in Xcode)")
     print()
     print("Rules:")
-    print("  - One source of truth: pubspec.yaml `version:`")
-    print("  - Never edit that line by hand. Use make bump-build / bump-patch / bump-minor.")
+    print("  - Marketing version and Android versionCode: pubspec.yaml `version:`")
+    print("  - iOS build: CURRENT_PROJECT_VERSION on all five app/extension targets.")
     print("  - Do not bump versions in feature or fix PRs. Land the change, then bump on main.")
-    print("  - Every store upload needs a new +N. Play rejects a reused or lower versionCode.")
+    print("  - Every Play upload needs a new +N; each iOS upload needs a new build within its marketing version.")
     print("  - Marketing version must not go backwards vs origin/main (1.0.9 must not become 1.0.3).")
     print("  - Pull main first. A bump on a stale checkout is how Play/App Store get a bad number.")
     print()
