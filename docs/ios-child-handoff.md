@@ -73,9 +73,9 @@ signed in to Ramil's team with automatic signing, so Archive -> Distribute can
 use cloud-managed signing. The first export proves it, or shows that those 2
 bundle IDs need their own request.
 
-QA used for this, all throwaway and safe to delete:
-- simulator `Safini KidPhone QA` (`2F262246-B364-4F15-AC76-F40F2DB1DCD6`)
-- AVD `Safini_KidPhone_QA` (port 5600)
+QA used for this, all throwaway and deleted after the run:
+- simulator `Safini KidPhone QA`
+- AVD `Safini_KidPhone_QA`
 - a local API on the throwaway Postgres, with forged sessions for
   `kidphone-*@safini.test` users. Nothing was created in prod
 
