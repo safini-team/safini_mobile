@@ -85,22 +85,34 @@ void main() {
     expect(sent, isEmpty);
   });
 
-  testWidgets('an iPhone kid hears about the beta and skips the paywall', (
+  testWidgets('Android is offered first', (tester) async {
+    await open(tester, sells: true);
+    final android = tester.getTopLeft(
+      find.byKey(const ValueKey('kidPhone.android')),
+    );
+    final iphone = tester.getTopLeft(
+      find.byKey(const ValueKey('kidPhone.iphone')),
+    );
+    expect(android.dy, lessThan(iphone.dy));
+  });
+
+  testWidgets('the beta note comes after Continue, then home, no paywall', (
     tester,
   ) async {
     await open(tester, sells: true);
-    expect(find.byKey(const ValueKey('kidPhone.beta')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
     await tester.pumpAndSettle();
+    // Picking alone says nothing yet.
+    expect(find.byKey(const ValueKey('kidPhone.beta')), findsNothing);
+    await next(tester);
     expect(find.byKey(const ValueKey('kidPhone.beta')), findsOneWidget);
     expect(find.text('iPhone kid mode is in beta'), findsOneWidget);
-    expect(
-      find.textContaining('Safini Pro for iPhone is coming soon'),
-      findsOneWidget,
-    );
+    expect(find.text('Safini Pro for iPhone is coming soon.'), findsOneWidget);
+    expect(find.textContaining('free'), findsNothing);
+    expect(sent, [ChildPhone.iphone]);
     await next(tester);
     expect(find.text('Parent home'), findsOneWidget);
-    expect(sent, [ChildPhone.iphone]);
+    expect(find.textContaining('Trial'), findsNothing);
   });
 
   testWidgets('an Android kid goes on to the paywall where the app sells', (
@@ -167,14 +179,16 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
     await tester.pumpAndSettle();
     await next(tester);
+    await next(tester);
     expect(find.text('Parent home'), findsOneWidget);
   });
 
   for (final lang in ['ru', 'uz', 'ky', 'kk']) {
-    testWidgets('the beta note fits in $lang', (tester) async {
+    testWidgets('the beta step fits in $lang', (tester) async {
       await open(tester, sells: true, locale: Locale(lang));
       await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
       await tester.pumpAndSettle();
+      await next(tester);
       expect(find.byKey(const ValueKey('kidPhone.beta')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

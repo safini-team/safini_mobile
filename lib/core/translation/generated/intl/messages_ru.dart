@@ -1495,10 +1495,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "introIphoneBetaBadge": MessageLookupByLibrary.simpleMessage("Бета"),
     "introIphoneBetaBody": MessageLookupByLibrary.simpleMessage(
-      "Лимиты, задания и монеты работают на iPhone, но некоторых функций пока может не хватать.",
+      "Задания и лимиты приложений уже работают на iPhone, так что Safini можно попробовать прямо сейчас. Некоторых функций пока может не хватать.",
     ),
     "introIphoneBetaPro": MessageLookupByLibrary.simpleMessage(
-      "Safini Pro для iPhone скоро появится. А пока Pro бесплатен для вашей семьи, как только iPhone ребёнка будет подключён.",
+      "Safini Pro для iPhone скоро появится.",
     ),
     "introIphoneBetaStayTuned": MessageLookupByLibrary.simpleMessage(
       "Следите за новостями: мы сообщим, когда всё будет готово.",

@@ -1537,10 +1537,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "introIphoneBetaBadge": MessageLookupByLibrary.simpleMessage("Бета"),
     "introIphoneBetaBody": MessageLookupByLibrary.simpleMessage(
-      "Лимиттер, тапсырмалар мен монеталар iPhone-да жұмыс істейді, бірақ кейбір функциялар әзірге болмауы мүмкін.",
+      "Тапсырмалар мен қолданба лимиттері iPhone-да жұмыс істейді, сондықтан Safini-ді қазір байқап көре аласыз. Кейбір функциялар әзірге болмауы мүмкін.",
     ),
     "introIphoneBetaPro": MessageLookupByLibrary.simpleMessage(
-      "iPhone үшін Safini Pro жақында шығады. Оған дейін балаңыздың iPhone-ы қосылғанда Pro отбасыңыз үшін тегін.",
+      "iPhone үшін Safini Pro жақында шығады.",
     ),
     "introIphoneBetaStayTuned": MessageLookupByLibrary.simpleMessage(
       "Жаңалықтарды күтіңіз: дайын болғанда хабарлаймыз.",

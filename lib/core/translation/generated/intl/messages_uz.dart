@@ -1545,10 +1545,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "introIphoneBetaBadge": MessageLookupByLibrary.simpleMessage("Beta"),
     "introIphoneBetaBody": MessageLookupByLibrary.simpleMessage(
-      "Limitlar, vazifalar va tangalar iPhone’da ishlaydi, lekin baʼzi funksiyalar hozircha boʻlmasligi mumkin.",
+      "Vazifalar va ilova limitlari iPhone’da allaqachon ishlaydi, Safini’ni hozir sinab koʻrishingiz mumkin. Baʼzi funksiyalar hozircha boʻlmasligi mumkin.",
     ),
     "introIphoneBetaPro": MessageLookupByLibrary.simpleMessage(
-      "iPhone uchun Safini Pro tez orada chiqadi. Ungacha farzandingizning iPhone’i ulangach, Pro oilangiz uchun bepul.",
+      "iPhone uchun Safini Pro tez orada chiqadi.",
     ),
     "introIphoneBetaStayTuned": MessageLookupByLibrary.simpleMessage(
       "Kuzatib boring: tayyor boʻlganda sizga xabar beramiz.",

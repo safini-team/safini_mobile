@@ -11654,20 +11654,20 @@ class S {
     );
   }
 
-  /// `Limits, tasks and coins work on iPhone, but some features may be missing for now.`
+  /// `Tasks and app limits already work on iPhone, so you can try Safini now. Some features may be missing for now.`
   String get introIphoneBetaBody {
     return Intl.message(
-      'Limits, tasks and coins work on iPhone, but some features may be missing for now.',
+      'Tasks and app limits already work on iPhone, so you can try Safini now. Some features may be missing for now.',
       name: 'introIphoneBetaBody',
       desc: '',
       args: [],
     );
   }
 
-  /// `Safini Pro for iPhone is coming soon. Until then, Pro is free for your family once your kid's iPhone is connected.`
+  /// `Safini Pro for iPhone is coming soon.`
   String get introIphoneBetaPro {
     return Intl.message(
-      'Safini Pro for iPhone is coming soon. Until then, Pro is free for your family once your kid\'s iPhone is connected.',
+      'Safini Pro for iPhone is coming soon.',
       name: 'introIphoneBetaPro',
       desc: '',
       args: [],
