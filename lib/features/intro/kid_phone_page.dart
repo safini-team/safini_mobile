@@ -40,12 +40,37 @@ class KidPhonePage extends StatefulWidget {
 }
 
 class _KidPhonePageState extends State<KidPhonePage> {
+  final _scroll = ScrollController();
+  Timer? _reveal;
   ChildPhone? _phone;
 
   @override
   void initState() {
     super.initState();
     trackFunnel(FunnelEvent.onboardingStep, step: 'kid_phone');
+  }
+
+  @override
+  void dispose() {
+    _reveal?.cancel();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _pick(ChildPhone phone) {
+    setState(() => _phone = phone);
+    if (phone != ChildPhone.iphone) return;
+    // The beta note can open below the fold (Russian, small iPhones): bring
+    // it up once it has grown in.
+    _reveal?.cancel();
+    _reveal = Timer(const Duration(milliseconds: 240), () {
+      if (!mounted || !_scroll.hasClients) return;
+      _scroll.animateTo(
+        _scroll.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOutCubic,
+      );
+    });
   }
 
   bool get _sells =>
@@ -89,6 +114,7 @@ class _KidPhonePageState extends State<KidPhonePage> {
           children: [
             Expanded(
               child: SingleChildScrollView(
+                controller: _scroll,
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.xl,
                   24,
@@ -116,7 +142,7 @@ class _KidPhonePageState extends State<KidPhonePage> {
                       IntroOption(
                         key: ValueKey('kidPhone.${phone.name}'),
                         selected: _phone == phone,
-                        onTap: () => setState(() => _phone = phone),
+                        onTap: () => _pick(phone),
                         child: Row(
                           children: [
                             Icon(icon, size: 26, color: AppColors.ink),
