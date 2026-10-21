@@ -6,6 +6,7 @@ import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:safini/core/app/app_router.dart';
 import 'package:safini/core/app_icons/app_icon_cache.dart';
+import 'package:safini/core/code_push/code_push_info.dart';
 import 'package:safini/core/network/dio_network.dart';
 import 'package:safini/core/notifications/push_service.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
@@ -93,6 +94,11 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
   }
   if (!getIt.isRegistered<FriendsApi>()) {
     getIt.registerLazySingleton<FriendsApi>(() => FriendsApi(getIt<Dio>()));
+  }
+
+  // Shorebird: which OTA patch is running (docs/shorebird.md).
+  if (!getIt.isRegistered<CodePushInfo>()) {
+    getIt.registerLazySingleton<CodePushInfo>(CodePushInfo.new);
   }
 
   if (!getIt.isRegistered<VersionPolicyClient>()) {

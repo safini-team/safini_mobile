@@ -1,5 +1,8 @@
 .PHONY: help version version-check bump-build bump-patch bump-minor increment-build \
-	build-ios build-android build clean icons generate get openapi
+	build-ios build-android build clean icons generate get openapi \
+	sb-doctor release-android release-ios release hotfix-start \
+	patch-android patch-ios patch patch-preview-android patch-preview-ios \
+	patch-promote patch-rollback
 
 PYTHON ?= python3
 VERSION_PY := $(PYTHON) scripts/pubspec_version.py
@@ -16,10 +19,24 @@ help:
 	@echo "  make generate        - Run codegen (intl + build_runner: freezed/json_serializable)"
 	@echo "  make openapi         - Refresh lib/api_reference/api.json from production"
 	@echo "  make icons           - Generate app launcher icons (flutter_launcher_icons)"
-	@echo "  make build-ios       - bump-build, then build iOS release IPA"
-	@echo "  make build-android   - bump-build, then build Android App Bundle (.aab) + APK"
-	@echo "  make build           - bump-build once, then build iOS and Android"
+	@echo "  make build-ios       - bump-build, then plain Flutter IPA (NOT patchable - prefer release-ios)"
+	@echo "  make build-android   - bump-build, then plain Flutter .aab + APK (NOT patchable)"
+	@echo "  make build           - bump-build once, then plain Flutter builds for both"
 	@echo "  make clean           - Clean build artifacts and re-fetch dependencies"
+	@echo ""
+	@echo "Shorebird code push (docs/shorebird.md):"
+	@echo "  make sb-doctor                  - CLI health + Flutter versions Shorebird supports"
+	@echo "  make release-android            - bump-build, shorebird release (.aab+.apk), tag v<version>"
+	@echo "  make release-ios                - bump-build, shorebird release (.ipa), tag v<version>"
+	@echo "  make release                    - one bump, both platforms, one tag"
+	@echo "  make hotfix-start RELEASE=1.0.9+34   - branch hotfix/<release> from its tag"
+	@echo "  make patch-android RELEASE=...  - patch that release (TRACK=staging by default)"
+	@echo "  make patch-ios RELEASE=...      - same for iOS;  make patch = both"
+	@echo "  make patch-preview-android RELEASE=...  - install release + staging patch on a device"
+	@echo "  make patch-preview-ios RELEASE=..."
+	@echo "  make patch-promote RELEASE=... PATCH=N   - staging -> stable (all users)"
+	@echo "  make patch-rollback RELEASE=... PATCH=N  - pull a bad patch"
+	@echo "  NO_BUMP=1 make release-ios      - finish a release whose other platform already shipped"
 	@echo ""
 	@echo "Version bumps refuse feature branches and a stale main (git pull first)."
 	@echo "Override only for a known store upload: FORCE=1 make bump-build"
@@ -77,6 +94,89 @@ build: bump-build
 	flutter build ipa --release
 	flutter build appbundle --release
 	flutter build apk --release
+
+# ---------------------------------------------------------------------------
+# Shorebird code push. How it works and the rules: docs/shorebird.md
+#
+# release-*  = store build + Shorebird baseline + git tag v<version>.
+# patch-*    = Dart-only fix pushed over the air to ONE existing release.
+#              Built from hotfix/<release>, never from main, never bumps version.
+# ---------------------------------------------------------------------------
+SHOREBIRD ?= shorebird
+SB_GUARD := $(PYTHON) scripts/shorebird_guard.py
+
+# Must equal flutter-version in .github/workflows/ci.yml (the guard checks).
+# Patches reuse the release's Flutter version automatically.
+SB_FLUTTER_VERSION ?= 3.47.1
+
+APP_VERSION := $(shell sed -n 's/^version:[[:space:]]*//p' pubspec.yaml)
+RELEASE ?= $(APP_VERSION)
+TRACK ?= staging
+PATCH ?=
+
+SB_BUMP = $(if $(filter 1,$(NO_BUMP)),@echo "[shorebird] NO_BUMP=1: releasing current $(APP_VERSION)",@$(VERSION_PY) bump build $(if $(filter 1,$(FORCE)),--force,))
+SB_DEPS_FLAG = $(if $(filter 1,$(SB_ALLOW_DEPS)),--allow-deps,)
+SB_RETRY_FLAG = $(if $(filter 1,$(NO_BUMP)),--retry,)
+
+# The repo's shared debug key: its SHA-1 is registered for Google Sign-In, so a
+# preview build can still sign in. Uninstall the Play build first (signatures differ).
+SB_PREVIEW_ANDROID_KS := --ks android/app/debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey
+
+sb-doctor:
+	$(SHOREBIRD) doctor
+	$(SHOREBIRD) flutter versions list
+
+release-android:
+	@$(SB_GUARD) release-preflight --flutter-version $(SB_FLUTTER_VERSION) $(SB_RETRY_FLAG)
+	$(SB_BUMP)
+	@$(SB_GUARD) release-tag-free $(SB_RETRY_FLAG)
+	$(SHOREBIRD) release android --flutter-version=$(SB_FLUTTER_VERSION) --artifact apk
+	@$(SB_GUARD) release-tag
+
+release-ios:
+	@$(SB_GUARD) release-preflight --flutter-version $(SB_FLUTTER_VERSION) $(SB_RETRY_FLAG)
+	$(SB_BUMP)
+	@$(SB_GUARD) release-tag-free $(SB_RETRY_FLAG)
+	$(SHOREBIRD) release ios --flutter-version=$(SB_FLUTTER_VERSION)
+	@$(SB_GUARD) release-tag
+
+release:
+	@$(SB_GUARD) release-preflight --flutter-version $(SB_FLUTTER_VERSION) $(SB_RETRY_FLAG)
+	$(SB_BUMP)
+	@$(SB_GUARD) release-tag-free $(SB_RETRY_FLAG)
+	$(SHOREBIRD) release android --flutter-version=$(SB_FLUTTER_VERSION) --artifact apk
+	$(SHOREBIRD) release ios --flutter-version=$(SB_FLUTTER_VERSION)
+	@$(SB_GUARD) release-tag
+
+hotfix-start:
+	@$(SB_GUARD) hotfix-start --release $(RELEASE)
+
+patch-android:
+	@$(SB_GUARD) patch-preflight --release $(RELEASE) --track $(TRACK) $(SB_DEPS_FLAG)
+	$(SHOREBIRD) patch android --release-version=$(RELEASE) --track=$(TRACK)
+
+patch-ios:
+	@$(SB_GUARD) patch-preflight --release $(RELEASE) --track $(TRACK) $(SB_DEPS_FLAG)
+	$(SHOREBIRD) patch ios --release-version=$(RELEASE) --track=$(TRACK)
+
+patch:
+	@$(SB_GUARD) patch-preflight --release $(RELEASE) --track $(TRACK) $(SB_DEPS_FLAG)
+	$(SHOREBIRD) patch android --release-version=$(RELEASE) --track=$(TRACK)
+	$(SHOREBIRD) patch ios --release-version=$(RELEASE) --track=$(TRACK)
+
+patch-preview-android:
+	$(SHOREBIRD) preview --platform android --release-version=$(RELEASE) --track=$(TRACK) $(SB_PREVIEW_ANDROID_KS)
+
+patch-preview-ios:
+	$(SHOREBIRD) preview --platform ios --release-version=$(RELEASE) --track=$(TRACK)
+
+patch-promote:
+	@test -n "$(PATCH)" || { echo "PATCH is required: make patch-promote RELEASE=$(RELEASE) PATCH=1"; exit 1; }
+	$(SHOREBIRD) patches promote --release-version=$(RELEASE) --patch-number=$(PATCH)
+
+patch-rollback:
+	@test -n "$(PATCH)" || { echo "PATCH is required: make patch-rollback RELEASE=$(RELEASE) PATCH=1"; exit 1; }
+	$(SHOREBIRD) patches rollback --release-version=$(RELEASE) --patch-number=$(PATCH)
 
 # Clean build artifacts then re-fetch dependencies
 clean:
