@@ -15,6 +15,18 @@ resetting the iOS sequence does not downgrade Android's release code. Future
 iOS builds must advance CURRENT_PROJECT_VERSION consistently across these
 five targets; each new marketing version can start its iOS sequence at 1.
 
+The corrected signed normal Release was installed over Wi-Fi and the phone
+reports **1.1.3 (1)**. All five packaged bundles and their signatures/profile
+grants pass. Product commit `e931f2bfc82366e1cf174474a5af616f6e08e467`,
+[PR #218](https://github.com/safini-team/safini_mobile/pull/218).
+Package `Safini-Release-1.1.3-1-e931f2b.ipa`, SHA-256
+`d7e3765e30f0f7dcc7ca99a7314ecb3e5a5b1f90d73e40622f0a6501ae5e5008`.
+The automatic launch was denied because the physical phone was locked;
+no app-crash or successful first-paint claim is inferred. No uninstall/reset
+or privacy grant change. [Installation receipt](ios-child-validation/release-1.1.3-build1-phone-install.json).
+Apple permits a new version to start a new build sequence; see
+[Apple's version/build guidance](https://developer.apple.com/documentation/xcode/setting-the-next-build-number-for-xcode-cloud-builds/).
+
 ## Previous phone install: 1.1.3 (51)
 
 [Version PR #216](https://github.com/safini-team/safini_mobile/pull/216) is merged.
