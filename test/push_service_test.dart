@@ -236,6 +236,14 @@ void main() {
           PushDestination.parentFamily,
           childId: _child,
         ),
+        'fini_trial_ending': const PushTarget(PushDestination.parentFini),
+        'store_trial_ending': const PushTarget(PushDestination.parentFini),
+        'fini_time_request': const PushTarget(PushDestination.parentFini),
+        'fini_report': const PushTarget(PushDestination.parentFini),
+        'fini_app_sorted': const PushTarget(PushDestination.parentFini),
+        'fini_app_sort': const PushTarget(PushDestination.parentFini),
+        'fini_time_granted': const PushTarget(PushDestination.childToday),
+        'fini_time_declined': const PushTarget(PushDestination.childToday),
         'task_approved': const PushTarget(PushDestination.childToday),
         'streak_reminder': const PushTarget(PushDestination.childToday),
         'task_rejected': const PushTarget(
@@ -261,6 +269,23 @@ void main() {
         'prize_added': const PushTarget(PushDestination.childStore),
         'prize_given': const PushTarget(PushDestination.childStore),
         'prize_declined': const PushTarget(PushDestination.childStore),
+        'time_purchased': const PushTarget(
+          PushDestination.parentLimits,
+          childId: _child,
+        ),
+        'task_completed': const PushTarget(
+          PushDestination.parentTasks,
+          childId: _child,
+        ),
+        'app_time_low': const PushTarget(PushDestination.childToday),
+        'screen_time_low': const PushTarget(PushDestination.childToday),
+        'signout_approved': const PushTarget(PushDestination.childToday),
+        'signout_denied': const PushTarget(PushDestination.childToday),
+        'daily_tasks': const PushTarget(
+          PushDestination.childTasks,
+          taskId: _task,
+        ),
+        'friend_added': const PushTarget(PushDestination.childFriends),
       };
       // The set of types is the API's KINDS plus protection alerts.
       expect(PushType.values.map((t) => t.wire).toSet(), {
@@ -288,7 +313,15 @@ void main() {
           PushType.streakReminder ||
           PushType.prizeAdded ||
           PushType.prizeGiven ||
-          PushType.prizeDeclined => false,
+          PushType.prizeDeclined ||
+          PushType.finiTimeGranted ||
+          PushType.finiTimeDeclined ||
+          PushType.appTimeLow ||
+          PushType.screenTimeLow ||
+          PushType.signoutApproved ||
+          PushType.signoutDenied ||
+          PushType.dailyTasks ||
+          PushType.friendAdded => false,
           _ => true,
         };
         expect(target.isParent, forParent, reason: type.wire);

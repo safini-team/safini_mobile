@@ -1,3 +1,7 @@
+import 'package:safini/features/fini/data/fini_repository.dart';
+import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
+    show formatHm;
+import 'package:safini/features/parent/presentation/widgets/family/oldest_first.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -14,6 +18,7 @@ import 'package:safini/core/utils/widgets/app_snack_bar.dart';
 import 'package:safini/core/utils/widgets/on_app_resume.dart';
 import 'package:safini/features/parent/domain/models/parent_tasks_response_model.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
+import 'package:safini/features/parent/presentation/widgets/family/open_add_child.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_tasks_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_tasks_state.dart';
 import 'package:safini/features/parent/presentation/cubit/home/home_cubit.dart';
@@ -38,8 +43,16 @@ class ParentTasksScreen extends StatefulWidget {
 }
 
 class _ParentTasksScreenState extends State<ParentTasksScreen> {
-  String get _scope =>
-      context.read<ParentHomeCubit>().state.selectedChildId ?? _allScope;
+  /// Tasks always holds the whole family, so a child who is not picked (or
+  /// is gone) shows everyone.
+  String get _scope {
+    final selected = context.read<ParentHomeCubit>().state.selectedChildId;
+    final children =
+        context.read<ParentFamilyCubit>().state.family?.children ?? const [];
+    return children.any((child) => child.id == selected)
+        ? selected!
+        : _allScope;
+  }
   TaskLane _lane = TaskLane.review;
 
   /// Until the parent picks a lane themselves, the screen opens on whichever
@@ -118,7 +131,7 @@ class _ParentTasksScreenState extends State<ParentTasksScreen> {
         onResume: () => unawaited(_reload()),
         // The tab badge and the list move the moment a child sends a task.
         child: OnPush(
-          types: const {PushType.taskSubmitted},
+          types: const {PushType.taskSubmitted, PushType.taskCompleted},
           onPush: (_) => unawaited(_reload()),
           child: _buildContent(context, s),
         ),
@@ -154,6 +167,7 @@ class _ParentTasksScreenState extends State<ParentTasksScreen> {
           }),
           onOpenTask: (row) => _openTask(context, loaded, row.id),
           onNewTask: () => _openTask(context, loaded, null),
+          onAddKid: () => openAddChild(context),
           onRefresh: _reload,
         );
       },
@@ -251,15 +265,15 @@ class _ParentTasksScreenState extends State<ParentTasksScreen> {
   ParentTasksData _buildData(BuildContext context, ParentTasksLoaded loaded) {
     final s = S.of(context);
 
-    final children =
-        context
-            .watch<ParentFamilyCubit>()
-            .state
-            .family
-            ?.children
-            .where((child) => child.id.isNotEmpty)
-            .toList() ??
-        const [];
+    final children = oldestFirst(
+      context
+              .watch<ParentFamilyCubit>()
+              .state
+              .family
+              ?.children
+              .where((child) => child.id.isNotEmpty) ??
+          const [],
+    );
 
     // In all-children mode the cubit tags each task with its child's name; in
     // single-child mode every task belongs to the loaded child.
@@ -307,6 +321,11 @@ class _ParentTasksScreenState extends State<ParentTasksScreen> {
       lane: laneOf(task),
       coins: task.rewardCoins ?? 0,
       childName: childNameOf(task),
+      fini: finiTaskLine(s, task),
+      onUndo: task.finiResult?.canUndo(DateTime.now()) == true &&
+              task.approvedByFini
+          ? () => _undoFini(task)
+          : null,
     );
 
     String summaryOf(List<TaskRowData> rows) => s.taskGroupSummary(
@@ -365,6 +384,9 @@ class _ParentTasksScreenState extends State<ParentTasksScreen> {
             label: child.nickname,
             color: AppColors.kidColor(child.id),
             avatar: child.avatarLook,
+            hasNews: loaded.tasks.any(
+              (task) => task.childId == child.id && task.isPendingApproval,
+            ),
           ),
       ],
       selectedScope: _scope,
@@ -436,6 +458,21 @@ class _ParentTasksScreenState extends State<ParentTasksScreen> {
 
   /// "Home · Today", not "home · 2026-08-23". The row used to print the raw
   /// category slug and an ISO date, untranslated, in all three languages.
+  /// Takes back Fini's approval: the coins come back, the task waits for a
+  /// parent again. Refused when the coins are already spent.
+  Future<void> _undoFini(ParentTaskInstanceModel task) async {
+    final s = S.of(context);
+    final proposalId = task.finiResult?.proposalId;
+    if (proposalId == null) return;
+    try {
+      await getIt<FiniRepository>().decide(proposalId, FiniDecision.undo);
+    } catch (_) {
+      if (mounted) AppSnackBar.error(context, s.networkError);
+      return;
+    }
+    if (mounted) unawaited(_reload());
+  }
+
   String _metaFor(BuildContext context, S s, ParentTaskInstanceModel task) {
     final parts = <String>[
       taskCategoryLabel(s, task.category),
@@ -445,6 +482,33 @@ class _ParentTasksScreenState extends State<ParentTasksScreen> {
     ].where((part) => part.isNotEmpty).toList();
     return parts.join(' · ');
   }
+}
+
+/// Fini's line on a task row (SAF-276), or null when Fini had no part in it.
+String? finiTaskLine(S s, ParentTaskInstanceModel task) {
+  final result = task.finiResult;
+  if (result == null || result.undone) return null;
+  if (task.approvedByFini) return s.taskFiniApproved;
+  if (task.status != 'submitted' && task.status != 'pending_approval') {
+    return null;
+  }
+  // The AI check (SAF-276): its note is already in the parent's language.
+  if (result.kind == 'check' || result.kind == 'photo') {
+    switch (result.state) {
+      case 'checking':
+        return s.taskFiniCheckingTask;
+      case 'no_signals':
+        return s.taskFiniNoSignals;
+    }
+    final note = result.note?.trim();
+    return note == null || note.isEmpty ? null : s.taskFiniSawPhoto(note);
+  }
+  if (result.usedMinutes == null || result.neededMinutes == null) return null;
+  return s.taskFiniSawApp(
+    result.appName ?? '',
+    formatHm(s, result.usedMinutes!),
+    formatHm(s, result.neededMinutes!),
+  );
 }
 
 /// Pulls the underlying loaded snapshot out of any task state.

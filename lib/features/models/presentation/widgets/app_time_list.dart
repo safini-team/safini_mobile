@@ -14,15 +14,24 @@ class AppTimeRow {
     required this.name,
     required this.usedMinutes,
     this.iconUrl,
+    this.limitMinutes = 0,
     this.isOver = false,
+    this.onTap,
   });
 
   final String name;
   final String? iconUrl;
   final int usedMinutes;
 
+  /// The daily limit, when the app has one: the row reads "45 m of 1 h" so a
+  /// parent sees which apps are capped before opening one.
+  final int limitMinutes;
+
   /// Past the parent's limit: the minutes and the bar turn red.
   final bool isOver;
+
+  /// Opens this app's limit. Null leaves the row plain.
+  final VoidCallback? onTap;
 }
 
 /// Every app the child spent time in, most used first. The first [collapsed]
@@ -101,7 +110,7 @@ class _Row extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    final row = Padding(
       padding: const EdgeInsets.symmetric(vertical: 14),
       child: Row(
         children: [
@@ -130,7 +139,14 @@ class _Row extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      formatHm(S.of(context), app.usedMinutes),
+                      app.limitMinutes > 0
+                          ? S
+                                .of(context)
+                                .usedOfLimit(
+                                  formatHm(S.of(context), app.usedMinutes),
+                                  formatHm(S.of(context), app.limitMinutes),
+                                )
+                          : formatHm(S.of(context), app.usedMinutes),
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -151,8 +167,14 @@ class _Row extends StatelessWidget {
               ],
             ),
           ),
+          if (app.onTap != null) ...[
+            const SizedBox(width: 8),
+            AppIcons.chevronRight(),
+          ],
         ],
       ),
     );
+    final onTap = app.onTap;
+    return onTap == null ? row : Pressable.row(onTap: onTap, child: row);
   }
 }

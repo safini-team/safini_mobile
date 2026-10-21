@@ -8,6 +8,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:safini/core/app/app_router.dart';
 import 'package:safini/core/app/locale_cubit.dart';
 import 'package:safini/core/di/injection.dart';
+import 'package:safini/core/feature_flags/feature_flags_host.dart';
+import 'package:safini/core/feature_flags/feature_flags_service.dart';
 import 'package:safini/core/theme/app_theme.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/constants/app_constants.dart';
@@ -88,8 +90,11 @@ class MyApp extends StatelessWidget {
                 );
                 return MediaQuery(
                   data: mediaQuery.copyWith(textScaler: clampedScaler),
-                  child: VersionGateHost(
-                    child: ParentAppLockHost(child: child!),
+                  child: FeatureFlagsHost(
+                    service: getIt<FeatureFlagsService>(),
+                    child: VersionGateHost(
+                      child: ParentAppLockHost(child: child!),
+                    ),
                   ),
                 );
               },

@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/features/child/data/services/screen_time_service.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 
 class IosScreenTimeState {
   final bool busy;
@@ -12,6 +13,12 @@ class IosScreenTimeState {
   /// localized copy instead of Apple's English `errorDescription`.
   final String? errorCode;
   final bool syncFailed;
+  final IosAppInventory? inventory;
+  final bool inventorySyncFailed;
+
+  /// The phone has answered at least once for this child. Until then nobody
+  /// knows whether setup is needed, so the UI shows neither setup nor the app.
+  final bool checked;
   const IosScreenTimeState({
     this.busy = false,
     this.status = const {},
@@ -19,20 +26,29 @@ class IosScreenTimeState {
     this.error,
     this.errorCode,
     this.syncFailed = false,
+    this.inventory,
+    this.inventorySyncFailed = false,
+    this.checked = false,
   });
   bool get authorized => status['authorization'] == 'approved';
   bool get monitoring => status['monitoring_active'] == true;
   Set<String> get mapped =>
       (status['mapped_slugs'] as List? ?? []).cast<String>().toSet();
+  Set<String> get required =>
+      (status['required_slugs'] as List? ??
+              rules.map((r) => r['app_slug']).toList())
+          .cast<String>()
+          .toSet();
   bool get ready =>
       status["policy_loaded"] == true &&
       status["all_mapped"] == true &&
       authorized &&
-      (rules.isEmpty || monitoring) &&
-      rules.every((r) => mapped.contains(r['app_slug']));
+      (required.isEmpty || monitoring) &&
+      required.every(mapped.contains);
 }
 
-/// Only policy and operational state cross this bridge. Reports stay native.
+/// Policy, operational state and separately authorized inventory metadata sync.
+/// Usage reports and Apple tokens stay native.
 class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
   final ScreenTimeService native;
   final Dio dio;
@@ -81,14 +97,44 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
         busy: true,
         status: previous.status,
         rules: previous.rules,
+        inventory: previous.inventory,
+        checked: previous.checked,
       ),
     );
     Map<String, dynamic> status = previous.status;
     List<Map<String, dynamic>> rules = previous.rules;
+    Object? failure;
+    IosAppInventory? inventory = previous.inventory;
+    bool inventorySyncFailed = false;
+    bool observedNativeStatus = false;
+    void readStatus(Map<String, dynamic> value) {
+      // A cached policy belongs to a child, not to whichever session happens
+      // to be open now. Never report or spend against another child's policy.
+      status = value['child_id'] == childId ? value : {};
+      observedNativeStatus = status.isNotEmpty;
+      if (status['rules'] case final List cached) {
+        rules = cached.map((r) => Map<String, dynamic>.from(r as Map)).toList();
+      } else if (status.isEmpty) {
+        rules = [];
+      }
+    }
+
     try {
-      status = await native.releaseStatus();
-      if (status["child_id"] != childId) status = {};
+      readStatus(await native.releaseStatus());
       if (generation != _generation) return;
+      // The monitor already enforces this cached policy, so the child app can
+      // open on it now while the network sync runs, the way Android does.
+      if (!isClosed) {
+        emit(
+          IosScreenTimeState(
+            busy: true,
+            status: status,
+            rules: rules,
+            inventory: inventory,
+            checked: true,
+          ),
+        );
+      }
       final response = await dio.get<Map<String, dynamic>>(
         '/v1/children/$childId/screen-time-policy',
       );
@@ -97,47 +143,96 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       if (policy['child_id'] != childId) {
         throw StateError('Policy child mismatch');
       }
-      rules = (policy['apps'] as List)
+      final incomingRules = (policy['apps'] as List)
           .map((r) => Map<String, dynamic>.from(r as Map))
           .toList();
-      status = await native.configurePolicy(policy);
+      readStatus(await native.configurePolicy(policy));
       if (generation != _generation) return;
-      // Explicit allowlist: never forward mapped slugs, Apple tokens or report data.
-      await dio.put(
-        '/v1/children/$childId/screen-time-status',
-        data: {
-          'platform': 'ios',
-          for (final key in [
-            'authorization',
-            'selected_applications',
-            'selected_categories',
-            'shield_active',
-            'monitoring_active',
-          ])
-            key: status[key],
-        },
-      );
-      if (generation == _generation) {
-        emit(IosScreenTimeState(status: status, rules: rules));
+      if (status.isEmpty) throw StateError('Native policy child mismatch');
+      rules = incomingRules;
+      try {
+        inventory = await native.installedAppInventory(childId);
+        if (generation != _generation) return;
+        final uploaded = await dio.put<dynamic>(
+          '/v1/children/$childId/ios-installed-apps',
+          data: inventory.toRequest(),
+        );
+        if (generation != _generation) return;
+        if (inventory.available) {
+          final confirmed = IosAppInventory.fromJson(
+            Map<String, dynamic>.from(uploaded.data as Map? ?? {}),
+          );
+          if (!confirmed.available) {
+            throw StateError('Inventory was not confirmed.');
+          }
+          try {
+            await native.bindAppInventory(childId, confirmed);
+            if (generation != _generation) return;
+            readStatus(await native.configurePolicy(policy));
+          } catch (error) {
+            failure = error;
+            rethrow;
+          }
+          if (generation != _generation) return;
+          inventory = confirmed;
+        }
+        // A rejected or unavailable data-access read may change readiness.
+        readStatus(await native.releaseStatus());
+      } catch (_) {
+        inventorySyncFailed = true;
+        readStatus(await native.releaseStatus());
       }
     } catch (e) {
-      if (generation == _generation) {
-        emit(
-          IosScreenTimeState(
-            status: status,
-            rules: rules,
-            syncFailed: true,
-            error: e is ScreenTimeException ? e.message : null,
-            errorCode: e is ScreenTimeException ? e.code : null,
-          ),
-        );
+      failure = e;
+      // Installation may have rolled back. Report what is actually installed,
+      // even when the policy endpoint or the monitor could not be updated.
+      observedNativeStatus = false;
+      try {
+        readStatus(await native.releaseStatus());
+      } catch (_) {
+        // Keep the last observation; purchases remain disabled on sync failure.
       }
     }
+    if (generation != _generation) return;
+    if (observedNativeStatus && status.isNotEmpty) {
+      try {
+        // Explicit allowlist: never forward mapped slugs, Apple tokens or report data.
+        await dio.put(
+          '/v1/children/$childId/screen-time-status',
+          data: {
+            'platform': 'ios',
+            for (final key in [
+              'authorization',
+              'selected_applications',
+              'selected_categories',
+              'shield_active',
+              'monitoring_active',
+            ])
+              key: status[key],
+          },
+        );
+      } catch (e) {
+        failure ??= e;
+      }
+    }
+    if (generation != _generation || isClosed) return;
+    emit(
+      IosScreenTimeState(
+        status: status,
+        rules: rules,
+        syncFailed: failure != null,
+        error: failure is ScreenTimeException ? failure.message : null,
+        errorCode: failure is ScreenTimeException ? failure.code : null,
+        inventory: inventory,
+        inventorySyncFailed: inventorySyncFailed,
+        checked: true,
+      ),
+    );
   }
 
   Future<void> authorize() async {
     await _action(() async {
-      await native.requestAuthorization(member: ScreenTimeMember.child);
+      await native.requestAuthorization(member: ScreenTimeMember.individual);
     });
   }
 
@@ -148,7 +243,13 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
     if (state.busy) return;
     final generation = _generation;
     emit(
-      IosScreenTimeState(busy: true, status: state.status, rules: state.rules),
+      IosScreenTimeState(
+        busy: true,
+        status: state.status,
+        rules: state.rules,
+        inventory: state.inventory,
+        checked: state.checked,
+      ),
     );
     try {
       _acting = true;
@@ -165,6 +266,8 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
             error: e is ScreenTimeException ? e.message : null,
             errorCode: e is ScreenTimeException ? e.code : null,
             syncFailed: e is! ScreenTimeException,
+            inventory: state.inventory,
+            checked: state.checked,
           ),
         );
       }
@@ -173,9 +276,16 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
 
   bool canPurchase(String childId, String slug) =>
       _childId == childId &&
-      state.authorized &&
+      !state.busy &&
+      !state.syncFailed &&
+      state.ready &&
       state.monitoring &&
       state.mapped.contains(slug) &&
       state.status["global_blocked"] != true &&
-      state.rules.any((r) => r["app_slug"] == slug && r["is_blocked"] != true);
+      state.rules.any(
+        (r) =>
+            r["app_slug"] == slug &&
+            r["is_blocked"] != true &&
+            r["is_limited"] == true,
+      );
 }

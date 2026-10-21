@@ -24,7 +24,23 @@ enum PushType {
   prizeGiven('prize_given'),
   prizeDeclined('prize_declined'),
   signoutRequested('signout_requested'),
-  setupReminder('setup_reminder');
+  setupReminder('setup_reminder'),
+  finiTrialEnding('fini_trial_ending'),
+  storeTrialEnding('store_trial_ending'),
+  finiTimeRequest('fini_time_request'),
+  finiAppSorted('fini_app_sorted'),
+  finiAppSort('fini_app_sort'),
+  finiReport('fini_report'),
+  finiTimeGranted('fini_time_granted'),
+  finiTimeDeclined('fini_time_declined'),
+  appTimeLow('app_time_low'),
+  screenTimeLow('screen_time_low'),
+  timePurchased('time_purchased'),
+  taskCompleted('task_completed'),
+  signoutApproved('signout_approved'),
+  signoutDenied('signout_denied'),
+  dailyTasks('daily_tasks'),
+  friendAdded('friend_added');
 
   const PushType(this.wire);
 
@@ -43,10 +59,12 @@ enum PushDestination {
   parentToday,
   parentTasks,
   parentLimits,
+  parentFini,
   parentFamily,
   childToday,
   childTasks,
-  childStore;
+  childStore,
+  childFriends;
 
   bool get isParent => index <= parentFamily.index;
 }
@@ -109,7 +127,8 @@ class PushEvent {
   PushTarget get target => switch (type) {
     PushType.protectionAlert ||
     PushType.appLimitReached ||
-    PushType.screenTimeReached => PushTarget(
+    PushType.screenTimeReached ||
+    PushType.timePurchased => PushTarget(
       PushDestination.parentLimits,
       childId: childId,
     ),
@@ -117,6 +136,10 @@ class PushEvent {
       PushDestination.parentTasks,
       childId: childId,
       taskId: taskId,
+    ),
+    PushType.taskCompleted => PushTarget(
+      PushDestination.parentTasks,
+      childId: childId,
     ),
     PushType.weeklyDigest ||
     PushType.prizeRequested ||
@@ -132,14 +155,25 @@ class PushEvent {
       PushDestination.parentFamily,
       childId: childId,
     ),
+    PushType.finiTrialEnding ||
+    PushType.storeTrialEnding ||
+    PushType.finiTimeRequest ||
+    PushType.finiAppSorted ||
+    PushType.finiAppSort ||
+    PushType.finiReport => const PushTarget(PushDestination.parentFini),
     PushType.taskApproved ||
-    PushType.streakReminder => const PushTarget(PushDestination.childToday),
-    PushType.taskRejected || PushType.tasksAssigned => PushTarget(
-      PushDestination.childTasks,
-      taskId: taskId,
-    ),
+    PushType.streakReminder ||
+    PushType.finiTimeGranted ||
+    PushType.finiTimeDeclined ||
+    PushType.appTimeLow ||
+    PushType.screenTimeLow ||
+    PushType.signoutApproved ||
+    PushType.signoutDenied => const PushTarget(PushDestination.childToday),
+    PushType.taskRejected || PushType.tasksAssigned || PushType.dailyTasks =>
+      PushTarget(PushDestination.childTasks, taskId: taskId),
     PushType.prizeAdded ||
     PushType.prizeGiven ||
     PushType.prizeDeclined => const PushTarget(PushDestination.childStore),
+    PushType.friendAdded => const PushTarget(PushDestination.childFriends),
   };
 }

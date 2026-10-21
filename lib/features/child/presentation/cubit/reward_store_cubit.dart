@@ -3,8 +3,10 @@ import 'package:safini/core/di/injection.dart';
 import 'package:safini/features/child/data/services/app_block_service.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/app_icons/ios_app_metadata_cache.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
 import 'package:safini/core/utils/constants/controlled_apps.dart';
 import 'package:safini/core/utils/request_id.dart';
@@ -12,6 +14,8 @@ import 'package:safini/features/child/presentation/cubit/coins_cubit.dart';
 import 'package:safini/features/child/presentation/cubit/reward_store_model.dart';
 import 'package:safini/features/child/presentation/cubit/reward_store_state.dart';
 import 'package:safini/features/common/profile/domain/controllers/profile_controller.dart';
+import 'package:safini/features/models/domain/models/installed_app.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 import 'package:safini/features/prizes/prize.dart';
 
 class RewardStoreCubit extends Cubit<RewardStoreState> {
@@ -19,6 +23,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
   final Dio _dio;
   final ProfileController _profileController;
   final PrizeApi _prizes;
+  final IosAppMetadataCache _iosMetadata;
   String? _childId;
 
   RewardStoreCubit(
@@ -26,14 +31,18 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
     this._dio,
     this._profileController, {
     PrizeApi? prizes,
+    IosAppMetadataCache? iosMetadata,
   }) : _prizes = prizes ?? PrizeApi(_dio),
+       _iosMetadata = iosMetadata ?? IosAppMetadataCache.shared,
        super(const RewardStoreState.initial()) {
     loadStore();
   }
 
   Future<void> loadStore() async {
+    if (isClosed) return;
     emit(state.copyWith(isLoading: true, hasLoadError: false));
     final childId = await _resolveChildId();
+    if (isClosed) return;
     if (childId == null) {
       emit(
         state.copyWith(
@@ -54,15 +63,20 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
         .catchError((Object _) => null);
     try {
       final response = await _dio.get(ApiConst.childStore(childId));
+      if (isClosed) return;
       final data = _asMap(response.data);
       final balance = _intValue(data, ['balance', 'coins_balance']);
       if (balance != null) {
         _coins.set(balance);
       }
+      final appTimeItems = await _withAppStoreLook(
+        _parseAppTimeItems(data['app_time_offers']),
+      );
       final prizeList = await prizes;
+      if (isClosed) return;
       emit(
         state.copyWith(
-          appTimeItems: _parseAppTimeItems(data['app_time_offers']),
+          appTimeItems: appTimeItems,
           avatarItems: _parseAvatarItems(data['avatar_items']),
           prizes: prizeList?.prizes,
           openWishes: prizeList?.openWishes,
@@ -71,6 +85,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
         ),
       );
     } catch (_) {
+      if (isClosed) return;
       emit(
         state.copyWith(
           appTimeItems: const [],
@@ -131,6 +146,54 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
         .toList();
   }
 
+  /// iPhone offers arrive as bundle ids with no icon. Give them the App
+  /// Store name and artwork the parent and Today already show, so the tile
+  /// matches Android's launcher icon. A failed lookup keeps the API row.
+  Future<List<AppTimeItem>> _withAppStoreLook(List<AppTimeItem> items) async {
+    final onIphone =
+        defaultTargetPlatform == TargetPlatform.iOS ||
+        items.any((item) => item.id.startsWith('ios:'));
+    if (!onIphone) return items;
+    final bundles = {
+      for (final item in items)
+        if (_iosMetadata.bundleForRule(item.id) case final String bundle)
+          item.id: bundle,
+    };
+    if (bundles.isEmpty) return items;
+    try {
+      final decorated = await _iosMetadata.enrich(
+        IosAppInventory(
+          apps: [
+            for (final entry in bundles.entries)
+              InstalledApp(
+                packageName: entry.value,
+                appName: entry.value,
+                appSlug: entry.key,
+              ),
+          ],
+        ),
+      );
+      final bySlug = {for (final app in decorated.apps) app.appSlug: app};
+      return [
+        for (final item in items)
+          if (bySlug[item.id] case final InstalledApp known)
+            item.copyWith(
+              title:
+                  known.appName != known.packageName &&
+                      (item.title == item.id ||
+                          item.title == known.packageName)
+                  ? known.appName
+                  : null,
+              iconUrl: item.iconUrl ?? known.iconUrl,
+            )
+          else
+            item,
+      ];
+    } catch (_) {
+      return items;
+    }
+  }
+
   List<AvatarItem> _parseAvatarItems(dynamic raw) {
     if (raw is! List) return const [];
     return raw
@@ -138,6 +201,8 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
         .map((item) {
           final map = item.map((key, value) => MapEntry(key.toString(), value));
           final key = _stringValue(map, ['item_key', 'id', 'avatar_item_id']);
+          final assetKey = _stringValue(map, ['asset_key', 'asset_id']);
+          final slot = _stringValue(map, ['slot', 'category']);
           final owned = map['is_owned'] == true || map['owned'] == true;
           final equipped =
               map['is_equipped'] == true || map['equipped'] == true;
@@ -145,6 +210,8 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
           return AvatarItem(
             id: key,
             name: _stringValue(map, ['name', 'display_name']),
+            assetKey: assetKey.isEmpty ? null : assetKey,
+            slot: slot.isEmpty ? null : slot,
             emoji: _emojiForAvatarKey(key),
             cost: owned ? null : _intValue(map, ['coin_cost', 'cost']),
             isEquipped: equipped,
@@ -276,7 +343,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
   /// flight, which is the whole guard: the sheet can be reopened and confirmed
   /// again while the first request is still out (SAF-132).
   bool _beginPurchase(String id) {
-    if (state.pendingPurchases.contains(id)) return false;
+    if (isClosed || state.pendingPurchases.contains(id)) return false;
     emit(state.copyWith(pendingPurchases: {...state.pendingPurchases, id}));
     return true;
   }
@@ -289,6 +356,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
   }
 
   Future<void> purchaseAppTimeItem(String id) async {
+    if (isClosed) return;
     final item = state.appTimeItems.firstWhere((i) => i.id == id);
     if (_coins.state < item.cost) {
       emit(state.copyWith(missingCoins: item.cost - _coins.state));
@@ -296,6 +364,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
     }
     if (!_beginPurchase(id)) return;
     final childId = await _resolveChildId();
+    if (isClosed) return;
     if (childId == null) {
       _endPurchase(id);
       return;
@@ -306,6 +375,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
           ? getIt<IosScreenTimeCubit>()
           : null;
       if (ios?.native.isSupported == true) await ios!.refresh();
+      if (isClosed) return;
       if (ios?.native.isSupported == true && !ios!.canPurchase(childId, id)) {
         throw StateError(
           'Screen Time must be configured and the daily cap must allow more time.',
@@ -336,6 +406,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
         // setup screen exposes retry; re-purchasing must not be the remedy.
         if (ios?.native.isSupported == true) await ios!.refresh();
       }
+      if (isClosed) return;
       final updated = state.appTimeItems
           .map(
             (i) => i.id == id
@@ -345,6 +416,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
           .toList();
       emit(state.copyWith(appTimeItems: updated));
     } catch (e) {
+      if (isClosed) return;
       emit(state.copyWith(purchaseError: _purchaseErrorMessage(e)));
     } finally {
       _endPurchase(id);
@@ -392,6 +464,7 @@ class RewardStoreCubit extends Cubit<RewardStoreState> {
   }
 
   void _applyBalanceAfter(dynamic raw, {required int fallbackCost}) {
+    if (isClosed) return;
     final data = _asMap(raw);
     final balanceAfter = _intValue(data, ['balance_after', 'balance']);
     if (balanceAfter != null) {

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/core/config/platform_support.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
@@ -14,11 +15,18 @@ import 'package:safini/features/common/auth/presentation/pages/role_selection_pa
 import 'package:safini/features/common/profile/presentation/pages/edit_profile_page.dart';
 import 'package:safini/features/common/splash/splash_screen.dart';
 import 'package:safini/features/child/presentation/screens/main/child_main_screen.dart';
+import 'package:safini/features/intro/intro_page.dart';
+import 'package:safini/features/intro/intro_setup_page.dart';
+import 'package:safini/features/intro/kid_phone_page.dart';
+import 'package:safini/features/intro/trial_flow_page.dart';
 import 'package:safini/features/child/presentation/screens/avatar/child_avatar_customizer_screen.dart';
 import 'package:safini/features/parent/presentation/screens/family/add_child_page.dart';
 import 'package:safini/features/parent/presentation/screens/main/parent_main_screen.dart';
 import 'package:safini/features/parent/presentation/screens/app_lock/parent_app_lock_settings_screen.dart';
 import 'package:safini/features/parent/presentation/screens/settings/parent_settings_screen.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
+import 'package:safini/features/subscription/paywall_screen.dart';
+import 'package:safini/features/subscription/paywall_v3.dart';
 
 class AppRouter {
   late final RootStackRouter _router = RootStackRouter.build(
@@ -32,6 +40,28 @@ class AppRouter {
         name: 'login',
         path: '/login',
         builder: (context, data) => const LoginPage(),
+      ),
+      NamedRouteDef(
+        name: 'intro',
+        path: '/welcome',
+        builder: (context, data) => const IntroPage(),
+      ),
+      NamedRouteDef(
+        name: 'introSetup',
+        path: '/setting-up',
+        builder: (context, data) => const IntroSetupPage(),
+      ),
+      NamedRouteDef(
+        name: 'kidPhone',
+        path: '/kid-phone',
+        builder: (context, data) =>
+            KidPhonePage(plan: data.argsAs<PaywallPlan?>(orElse: () => null)),
+      ),
+      NamedRouteDef(
+        name: 'trial',
+        path: '/try-pro',
+        builder: (context, data) =>
+            TrialFlowPage(plan: data.argsAs<PaywallPlan?>(orElse: () => null)),
       ),
       NamedRouteDef(
         name: 'roleSelection',
@@ -68,9 +98,10 @@ class AppRouter {
         path: '/child-home',
         // Every way into child mode passes through here - sign-in, a restored
         // session, the invite claim, a deep link - so iOS is gated once.
-        builder: (context, data) => isChildModeAvailable
-            ? const ChildMainScreen()
-            : const ChildComingSoonPage(),
+        builder: (context, data) => ChildModeAvailability(
+          builder: (context, available) =>
+              available ? const ChildMainScreen() : const ChildComingSoonPage(),
+        ),
       ),
       NamedRouteDef(
         name: 'parentHome',
@@ -93,6 +124,15 @@ class AppRouter {
         builder: (context, data) => const ParentSettingsScreen(),
       ),
       NamedRouteDef(
+        name: 'paywall',
+        path: '/safini-pro',
+        builder: (context, data) => PaywallScreen(
+          placement: data.argsAs<ProPlacement>(
+            orElse: () => ProPlacement.settings,
+          ),
+        ),
+      ),
+      NamedRouteDef(
         name: 'parentAppLock',
         path: '/parent-app-lock',
         builder: (context, data) => const ParentAppLockSettingsScreen(),
@@ -101,7 +141,10 @@ class AppRouter {
   );
 
   RouterConfig<Object> config() {
-    return _router.config(deepLinkBuilder: _deepLink);
+    return _router.config(
+      deepLinkBuilder: _deepLink,
+      navigatorObservers: () => [FunnelRouteObserver()],
+    );
   }
 
   DeepLink _deepLink(PlatformDeepLink deepLink) {

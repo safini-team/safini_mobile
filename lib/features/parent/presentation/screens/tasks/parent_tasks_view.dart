@@ -25,7 +25,16 @@ class TaskRowData {
     required this.lane,
     required this.coins,
     required this.childName,
+    this.fini,
+    this.onUndo,
   });
+
+  /// What Fini did or saw on this task (SAF-276): "Approved by Fini" or
+  /// "Fini: Duolingo, 4 m of 10 m today".
+  final String? fini;
+
+  /// Undo Fini's approval, while its 24 hours last and the coins are unspent.
+  final VoidCallback? onUndo;
 
   final String id;
   final String title;
@@ -83,6 +92,7 @@ class TaskScopeChip {
     this.color,
     this.hasAvatar = true,
     this.avatar = const ChildAvatarLook(),
+    this.hasNews = false,
   });
 
   final String key;
@@ -90,6 +100,9 @@ class TaskScopeChip {
   final Color? color;
   final bool hasAvatar;
   final ChildAvatarLook avatar;
+
+  /// Something of this child's waits for review.
+  final bool hasNews;
 }
 
 class ParentTasksData {
@@ -134,6 +147,7 @@ class ParentTasksView extends StatelessWidget {
     required this.onSelectLane,
     required this.onOpenTask,
     required this.onNewTask,
+    this.onAddKid,
     this.onRefresh,
   });
 
@@ -142,6 +156,7 @@ class ParentTasksView extends StatelessWidget {
   final ValueChanged<TaskLane> onSelectLane;
   final ValueChanged<TaskRowData> onOpenTask;
   final VoidCallback onNewTask;
+  final VoidCallback? onAddKid;
 
   final Future<void> Function()? onRefresh;
 
@@ -161,28 +176,36 @@ class ParentTasksView extends StatelessWidget {
         ),
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.textGutter,
-              14,
-              AppSpacing.textGutter,
-              0,
-            ),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: DsKidPicker(
-                selectedKey: data.selectedScope,
-                options: [
-                  for (final chip in data.chips)
-                    DsPickerOption(
-                      key: chip.key,
-                      label: chip.label,
+            padding: const EdgeInsets.only(top: 14),
+            child: DsKidStories(
+              everyoneLabel: s.scopeEveryone,
+              addLabel: s.addShort,
+              selectedId: data.chips.any(
+                (chip) => chip.hasAvatar && chip.key == data.selectedScope,
+              )
+                  ? data.selectedScope
+                  : null,
+              kids: [
+                for (final chip in data.chips)
+                  if (chip.hasAvatar)
+                    DsStoryKid(
+                      id: chip.key,
+                      name: chip.label,
                       color: chip.color ?? AppColors.textTertiary,
-                      initial: chip.hasAvatar ? null : '·',
-                      avatar: chip.hasAvatar ? chip.avatar : null,
+                      avatar: chip.avatar,
+                      hasNews: chip.hasNews,
                     ),
-                ],
-                onSelect: onSelectScope,
+              ],
+              onSelect: (id) => onSelectScope(
+                id ??
+                    data.chips
+                        .firstWhere(
+                          (chip) => !chip.hasAvatar,
+                          orElse: () => data.chips.first,
+                        )
+                        .key,
               ),
+              onAdd: onAddKid,
             ),
           ),
         ),
@@ -434,6 +457,37 @@ class _TaskRow extends StatelessWidget {
                   if (row.meta.isNotEmpty) ...[
                     const SizedBox(height: 3),
                     Text(row.meta, style: AppText.metaSm),
+                  ],
+                  if (row.fini != null) ...[
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            row.fini!,
+                            key: ValueKey('task-fini-${row.id}'),
+                            style: AppText.metaSm.copyWith(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        if (row.onUndo != null) ...[
+                          const SizedBox(width: 8),
+                          Pressable(
+                            key: ValueKey('task-fini-undo-${row.id}'),
+                            onTap: row.onUndo!,
+                            child: Text(
+                              S.of(context).taskFiniUndo,
+                              style: AppText.metaSm.copyWith(
+                                color: AppColors.primary,
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ],
                 ],
               ),

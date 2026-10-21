@@ -1,3 +1,5 @@
+import 'package:safini/features/parent/presentation/widgets/family/oldest_first.dart';
+import 'package:safini/features/parent/presentation/widgets/family/open_add_child.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -90,6 +92,7 @@ class _ParentAppsScreenState extends State<ParentAppsScreen> {
             PushType.appLimitReached,
             PushType.screenTimeReached,
             PushType.protectionAlert,
+            PushType.timePurchased,
           },
           onPush: (event) {
             if (event.childId == _cubit.childId) _cubit.loadAppLimits();
@@ -152,15 +155,15 @@ class _ParentLimitsViewState extends State<_ParentLimitsView> {
         }
 
         final cubit = context.read<ParentAppsCubit>();
-        final children =
-            context
-                .watch<ParentFamilyCubit>()
-                .state
-                .family
-                ?.children
-                .where((child) => child.id.isNotEmpty)
-                .toList() ??
-            const [];
+        final children = oldestFirst(
+          context
+                  .watch<ParentFamilyCubit>()
+                  .state
+                  .family
+                  ?.children
+                  .where((child) => child.id.isNotEmpty) ??
+              const [],
+        );
 
         final selectedId = cubit.childId;
         final selected = children
@@ -240,10 +243,12 @@ class _ParentLimitsViewState extends State<_ParentLimitsView> {
                   usedMinutes: state.screenTime.usedMinutes,
                   remainingMinutes: state.screenTime.remainingMinutes,
                   nextResetAt: state.screenTime.nextResetAt,
+                  pools: state.pools,
                 ),
                 onSelectKid: (id) {
                   context.read<ParentHomeCubit>().selectChild(id);
                 },
+                onAddKid: () => openAddChild(context),
                 onSetCap: selectedId == null ? null : cubit.setScreenTimeCap,
                 onOpenApp: (app) => showAppLimitSheet(
                   context,

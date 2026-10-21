@@ -85,11 +85,13 @@ class SupabaseAuthTokenProvider implements AuthTokenProvider {
     this._gateway, {
     DateTime Function()? now,
     this.refreshLeeway = const Duration(minutes: 1),
+    this.refreshTimeout = const Duration(seconds: 30),
   }) : _now = now ?? DateTime.now;
 
   final AuthSessionGateway _gateway;
   final DateTime Function() _now;
   final Duration refreshLeeway;
+  final Duration refreshTimeout;
 
   Future<String?>? _refreshInFlight;
 
@@ -146,7 +148,7 @@ class SupabaseAuthTokenProvider implements AuthTokenProvider {
 
     () async {
       try {
-        final refreshed = await _gateway.refreshSession();
+        final refreshed = await _gateway.refreshSession().timeout(refreshTimeout);
         completer.complete(
           refreshed.accessToken.isEmpty ? null : refreshed.accessToken,
         );

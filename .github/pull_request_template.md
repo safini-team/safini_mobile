@@ -1,16 +1,15 @@
-## Summary
+## Change
+
+<!-- Describe the concrete problem and resulting behavior. Keep small PRs short. -->
+
+## Validation
+
+<!-- List commands/results and the regression case checked. Omit irrelevant items. -->
 
 -
 
-## Version
-
-Do **not** change `pubspec.yaml` `version:` in a feature or fix PR.
-
-Store version lives in one place and is bumped only on an up-to-date `main`:
-
-- `make version` — current number and the rules
-- `make bump-build` — every Play / TestFlight upload (`+N` must go up)
-- `make bump-patch` / `make bump-minor` — user-visible `X.Y.Z`
-
-CI fails the PR if a version bump is mixed with other files, if `+N` goes
-backwards, or if the marketing version is older than `origin/main`.
+<!-- UI change: attach EN/RU screenshots from each affected platform.
+     Translation change: update the relevant ARBs and generated delegate.
+     API change: refresh the vendored spec with make openapi.
+     Store version bumps belong in a separate change on up-to-date main.
+     Check selection and full preflight: commands/ci.md. -->

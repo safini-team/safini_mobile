@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/notifications/foreground_notifications.dart';
 import 'package:safini/core/notifications/notification_preferences.dart';
@@ -14,6 +15,7 @@ import 'package:safini/core/theme/app_shadows.dart';
 import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
+import 'package:safini/core/utils/qa_ids.dart';
 import 'package:safini/core/utils/widgets/app_snack_bar.dart';
 import 'package:safini/core/utils/widgets/app_version_label.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
@@ -23,7 +25,11 @@ import 'package:safini/features/common/auth/presentation/account_deletion_flow.d
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/app_lock/parent_app_lock_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/app_lock/parent_app_lock_state.dart';
+import 'package:safini/features/subscription/family_plan.dart';
+import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
+import 'package:safini/features/subscription/paywall_screen.dart';
 
 /// Parent · Settings, pushed from My family. Follows the artboard, including
 /// the Alerts block, whose switches are stored per account on the server.
@@ -60,6 +66,7 @@ class ParentSettingsScreen extends StatelessWidget {
                       radius: AppRadius.card,
                       shadow: AppShadows.flat,
                       children: [
+                        const _ProRow(),
                         DsRow(
                           onTap: () => _editProfile(context),
                           title: s.editProfile,
@@ -92,25 +99,29 @@ class ParentSettingsScreen extends StatelessWidget {
                             trailing: AppIcons.chevronRight(),
                           ),
                         ),
-                        DsRow(
-                          onTap: () => showLanguageSheet(context),
-                          title: s.changeLanguage,
-                          verticalPadding: 15,
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              LanguageLabel(
-                                code: Localizations.localeOf(
-                                  context,
-                                ).languageCode,
-                                style: AppText.body.copyWith(
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.textTertiary,
+                        Semantics(
+                          identifier: QaIds.settingsLanguage,
+                          container: true,
+                          child: DsRow(
+                            onTap: () => showLanguageSheet(context),
+                            title: s.changeLanguage,
+                            verticalPadding: 15,
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                LanguageLabel(
+                                  code: Localizations.localeOf(
+                                    context,
+                                  ).languageCode,
+                                  style: AppText.body.copyWith(
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.textTertiary,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 8),
-                              AppIcons.chevronRight(),
-                            ],
+                                const SizedBox(width: 8),
+                                AppIcons.chevronRight(),
+                              ],
+                            ),
                           ),
                         ),
                         DsRow(
@@ -193,6 +204,46 @@ class ParentSettingsScreen extends StatelessWidget {
     );
 
     if (confirmed == true) await auth.signOut();
+  }
+}
+
+/// Safini Pro and the family's plan; opens the paywall (SAF-213). Android
+/// sells nothing in the app, so there it reads as the plan and account
+/// (SAF-304).
+class _ProRow extends StatelessWidget {
+  const _ProRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+
+    return BlocBuilder<ProCubit, ProState>(
+      bloc: getIt<ProCubit>(),
+      buildWhen: (previous, next) => previous.plan != next.plan,
+      builder: (context, state) {
+        final plan = state.plan;
+        final expires = plan?.expiresAt;
+        final date = expires == null
+            ? null
+            : DateFormat.yMMMd(locale).format(expires.toLocal());
+        final String? subtitle = switch (plan) {
+          null => null,
+          FamilyPlan(isPro: false) => s.proSettingsFree,
+          FamilyPlan(isTrial: true) when date != null => s.proTrialUntil(date),
+          FamilyPlan(willRenew: true) when date != null => s.proRenewsOn(date),
+          _ when date != null => s.proActiveUntil(date),
+          _ => null,
+        };
+        return DsRow(
+          onTap: () => openPaywall(context, ProPlacement.settings),
+          title: sellsInApp() ? s.proTitle : s.planAccountTitle,
+          subtitle: subtitle,
+          verticalPadding: 15,
+          trailing: AppIcons.chevronRight(),
+        );
+      },
+    );
   }
 }
 

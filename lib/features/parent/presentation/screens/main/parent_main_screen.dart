@@ -1,18 +1,26 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/app/locale_cubit.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/utils/widgets/ds/app_icons.dart';
+import 'package:safini/core/utils/qa_ids.dart';
 import 'package:safini/core/utils/widgets/ds/ds_tab_bar.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
 import 'package:safini/core/di/injection.dart';
+import 'package:safini/features/subscription/free_limit.dart';
+import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/core/notifications/push_event.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
 import 'package:safini/core/notifications/push_shell.dart';
 import 'package:safini/features/parent/presentation/cubit/home/home_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/home/home_state.dart';
+import 'package:safini/features/fini/presentation/cubit/fini_inbox_cubit.dart';
+import 'package:safini/features/fini/presentation/fini_tab.dart';
+import 'package:safini/features/parent/presentation/cubit/family_usage_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_tasks_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_tasks_state.dart';
@@ -31,7 +39,8 @@ class ParentMainScreen extends StatefulWidget {
     PushDestination.parentToday => 0,
     PushDestination.parentTasks => 1,
     PushDestination.parentLimits => 2,
-    PushDestination.parentFamily => 3,
+    PushDestination.parentFini => ParentTab.fini,
+    PushDestination.parentFamily => ParentTab.family,
     _ => null,
   };
 
@@ -57,6 +66,27 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _push.attach();
+    // Reads this family's plan and picks up App Store renewals and purchases
+    // that were left unfinished.
+    getIt<ProCubit>().start();
+    _freeLimits = FreeLimitAlerts.instance.stream.listen(_onFreeLimit);
+  }
+
+  StreamSubscription<FreeLimit>? _freeLimits;
+  bool _freeLimitShown = false;
+
+  /// A free-plan limit from any screen, even one pushed over this one. A
+  /// task for several children can hit it once per child; one sheet is
+  /// enough.
+  Future<void> _onFreeLimit(FreeLimit limit) async {
+    if (!mounted || _freeLimitShown) return;
+    _freeLimitShown = true;
+    await showFreeLimitSheet(
+      context,
+      limit,
+      canBuy: getIt<ProCubit>().canSell,
+    );
+    _freeLimitShown = false;
   }
 
   @override
@@ -75,6 +105,7 @@ class _ParentMainScreenState extends State<ParentMainScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _freeLimits?.cancel();
     _push.dispose();
     _home.close();
     super.dispose();
@@ -88,11 +119,15 @@ class _ParentMainScreenState extends State<ParentMainScreen>
         BlocProvider(create: (_) => getIt<ParentCubit>()..loadProfile()),
         // Hoisted so the Tasks tab and its badge read the same list.
         BlocProvider(create: (_) => getIt<ParentTasksCubit>()..loadAllTasks()),
+        // Fini: each child's usage, and the tab badge.
+        BlocProvider(create: (_) => getIt<FamilyUsageCubit>()),
+        BlocProvider(create: (_) => getIt<FiniInboxCubit>()..refresh()),
       ],
       child: BlocListener<AuthSessionCubit, AuthSessionState>(
         listener: (context, state) {
+          // A parent who signs out lands on the onboarding (SAF-306).
           if (state.status == AuthSessionStatus.unauthenticated) {
-            context.router.replaceAll([const NamedRoute('login')]);
+            context.router.replaceAll([const NamedRoute('intro')]);
           }
         },
         child: const _ParentMainView(),
@@ -138,55 +173,71 @@ class _ParentMainViewState extends State<_ParentMainView> {
         return BlocBuilder<ParentTasksCubit, ParentTasksState>(
           builder: (context, tasksState) {
             return BlocBuilder<LocaleCubit, Locale?>(
-              builder: (context, _) => FirstRunTour(
-                role: TourRole.parent,
-                userId: context.read<AuthSessionCubit>().state.userId,
-                selectedTab: state.selectedIndex,
-                onSelectTab: cubit.selectTab,
-                onOpenGifts: cubit.openPrizes,
-                tabBarKey: _tabBarKey,
-                reviewKey: _reviewKey,
-                child: Scaffold(
-                  backgroundColor: AppColors.bgParent,
-                  extendBody: true,
-                  body: IndexedStack(
-                    index: state.selectedIndex,
-                    children: [
-                      ParentMonitorScreen(reviewKey: _reviewKey),
-                      const ParentTasksScreen(),
-                      const ParentAppsScreen(),
-                      const ParentFamilyScreen(),
-                    ],
+              builder: (context, _) {
+                // One list feeds both the bar and the tour, so the tour's
+                // spotlight always matches the number of tabs.
+                final tabs = [
+                  DsTabItem(
+                    label: s.tabToday,
+                    semanticsId: QaIds.navToday,
+                    builder: (color) => AppIcons.tabHome(color: color),
                   ),
-                  bottomNavigationBar: KeyedSubtree(
-                    key: _tabBarKey,
-                    child: DsTabBar(
-                      currentIndex: state.selectedIndex,
-                      onTap: cubit.selectTab,
-                      items: [
-                        DsTabItem(
-                          label: s.tabToday,
-                          builder: (color) => AppIcons.tabHome(color: color),
-                        ),
-                        DsTabItem(
-                          label: s.tabTasks,
-                          builder: (color) =>
-                              AppIcons.tabTasksParent(color: color),
-                          badge: _reviewCount(tasksState),
-                        ),
-                        DsTabItem(
-                          label: s.tabLimits,
-                          builder: (color) => AppIcons.tabLimits(color: color),
-                        ),
-                        DsTabItem(
-                          label: s.tabFamily,
-                          builder: (color) => AppIcons.tabFamily(color: color),
-                        ),
+                  DsTabItem(
+                    label: s.tabTasks,
+                    semanticsId: QaIds.navTasks,
+                    builder: (color) => AppIcons.tabTasksParent(color: color),
+                    badge: _reviewCount(tasksState),
+                  ),
+                  DsTabItem(
+                    label: s.tabLimits,
+                    semanticsId: QaIds.navLimits,
+                    builder: (color) => AppIcons.tabLimits(color: color),
+                  ),
+                  DsTabItem(
+                    label: s.tabFini,
+                    semanticsId: QaIds.navFini,
+                    builder: (color) => AppIcons.tabFini(color: color),
+                    badge: context.watch<FiniInboxCubit>().state.total,
+                  ),
+                  DsTabItem(
+                    label: s.tabFamily,
+                    semanticsId: QaIds.navFamily,
+                    builder: (color) => AppIcons.tabFamily(color: color),
+                  ),
+                ];
+                return FirstRunTour(
+                  role: TourRole.parent,
+                  userId: context.read<AuthSessionCubit>().state.userId,
+                  selectedTab: state.selectedIndex,
+                  onSelectTab: cubit.selectTab,
+                  onOpenGifts: cubit.openPrizes,
+                  tabBarKey: _tabBarKey,
+                  tabCount: tabs.length,
+                  reviewKey: _reviewKey,
+                  child: Scaffold(
+                    backgroundColor: AppColors.bgParent,
+                    extendBody: true,
+                    body: IndexedStack(
+                      index: state.selectedIndex,
+                      children: [
+                        ParentMonitorScreen(reviewKey: _reviewKey),
+                        const ParentTasksScreen(),
+                        const ParentAppsScreen(),
+                        const FiniTab(),
+                        const ParentFamilyScreen(),
                       ],
                     ),
+                    bottomNavigationBar: KeyedSubtree(
+                      key: _tabBarKey,
+                      child: DsTabBar(
+                        currentIndex: state.selectedIndex,
+                        onTap: cubit.selectTab,
+                        items: tabs,
+                      ),
+                    ),
                   ),
-                ),
-              ),
+                );
+              },
             );
           },
         );

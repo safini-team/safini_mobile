@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-10-20T07:35:35.023142+00:00",
+  "normal_main_restored_without_uninstall": true,
+  "demo_defines_in_normal_build": false,
+  "diagnostic_harness_in_normal_build": false,
+  "child_simulator": "4E941E3B-D8DA-40EB-A30C-E032EDD62FFD",
+  "parent_simulators": [
+    "4B3B552D-7290-43BC-A544-A550855D0F97",
+    "29A9C68A-90C4-43EF-AA4D-247705C65273"
+  ],
+  "child_login_pairing_and_approved_access_retained": true,
+  "child_route": "Screen Time setup; YouTube needs matching individual token",
+  "parent_route": "Limits; YouTube 45 minutes; no global cap; Setup needs attention",
+  "parent_latest_observation_local": "13:34 UTC+06",
+  "parent_normal_catalog_entries_visible": 8,
+  "parent_wallet_coins": 100,
+  "layout_observation": "Limits heading clear at scroll origin. Integration screenshot retained scroll offset; no overlap fix required.",
+  "temporary_shields_and_legacy_selection_cleared": true,
+  "physical_devices_touched": false,
+  "extra_task_owned_parent_shutdown_with_data_preserved": true
+}

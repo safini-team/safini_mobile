@@ -15,6 +15,9 @@ import 'package:safini/features/parent/presentation/cubit/parent_monitor_state.d
 import 'package:safini/features/parent/presentation/cubit/parent_apps_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_apps_state.dart';
 import 'package:safini/features/parent/domain/models/screen_time_model.dart';
+import 'package:safini/features/fini/demo/fini_demo.dart';
+import 'package:safini/features/fini/demo/fini_demo_repository.dart';
+import 'package:safini/features/fini/domain/fini_models.dart';
 
 /// Coins and the streak on the Today card come from the child rows in the
 /// family, and the monitor only fetched the family when it had none. Approving
@@ -100,12 +103,25 @@ class _DeviceUsage extends Fake implements DeviceUsageService {
   }
 }
 
+class _CountingFini extends FiniDemoRepository {
+  _CountingFini() : super(FiniDemoState.runningPlan);
+
+  final asked = <String>[];
+
+  @override
+  Future<List<FiniPool>> pools(String childId) {
+    asked.add(childId);
+    return super.pools(childId);
+  }
+}
+
 class _DelayedUsage extends _Usage {
   final replies = <String, Completer<Either<Failure, ChildAppUsageSnapshot>>>{};
   @override
   Future<Either<Failure, ChildAppUsageSnapshot>> fetchAppUsage(String childId) {
     requested.add(childId);
-    return (replies[childId] = Completer()).future;
+    // A prefetch of a child already on its way shares the pending reply.
+    return replies.putIfAbsent(childId, Completer.new).future;
   }
 
   void finish(String id, int minutes) => replies[id]!.complete(
@@ -225,11 +241,69 @@ void main() {
     );
 
     await cubit.selectChild(1);
-    expect(device.requested, ['amir', 'zilola']);
+    expect(device.requested.toSet(), {'amir', 'zilola'});
     expect(
       (cubit.state as ParentMonitorLoaded).deviceUsage?.apps.single.displayName,
       'zilola',
     );
+  });
+
+  test('switching to a prefetched child calls nothing', () async {
+    final family = _Family(_family({'amir': 25, 'zilola': 40}));
+    final device = _DeviceUsage(today: '2026-09-26');
+    final usage = _Usage();
+    final cubit = ParentMonitorCubit(family, usage, deviceUsage: device);
+    addTearDown(cubit.close);
+
+    await cubit.loadMonitorData();
+    await pumpEventQueue();
+    expect(usage.requested, ['amir', 'zilola']);
+
+    await cubit.selectChild(1);
+    await cubit.selectChild(0);
+    await cubit.selectChild(1);
+    final loaded = cubit.state as ParentMonitorLoaded;
+    expect(loaded.selectedChild?.id, 'zilola');
+    expect(loaded.weekUsage, isNotNull);
+    expect(usage.requested, ['amir', 'zilola']);
+    expect(family.loads, 1);
+  });
+
+  test('Limits shows a prefetched child without a skeleton or a call', () async {
+    final family = _Family(_family({'amir': 25, 'zilola': 40}));
+    final usage = _Usage();
+    final cubit = ParentAppsCubit(family, usage);
+    addTearDown(cubit.close);
+
+    await cubit.loadAppLimits();
+    await pumpEventQueue();
+    final states = <Object>[];
+    final sub = cubit.stream.listen(states.add);
+    addTearDown(sub.cancel);
+
+    expect(cubit.isFreshFor('zilola'), isTrue);
+    await pumpEventQueue();
+    expect(cubit.childId, 'zilola');
+    expect(states.whereType<ParentAppsLoading>(), isEmpty);
+    expect(usage.requested, ['amir', 'zilola']);
+  });
+
+  test('Limits reads Fini pools with the rules and keeps them per child', () async {
+    final family = _Family(_family({'amir': 25, 'zilola': 40}));
+    final fini = _CountingFini();
+    final cubit = ParentAppsCubit(family, _Usage(), fini: fini);
+    addTearDown(cubit.close);
+
+    await cubit.loadAppLimits();
+    await pumpEventQueue();
+    final pools = (cubit.state as ParentAppsLoaded).pools;
+    expect(pools.single.intent, GoalIntent.games);
+    expect(pools.single.limitMinutes, 98);
+    expect(fini.asked, ['amir', 'zilola']);
+
+    expect(cubit.isFreshFor('zilola'), isTrue);
+    expect((cubit.state as ParentAppsLoaded).pools, hasLength(1));
+    expect(fini.asked, ['amir', 'zilola']);
   });
 
   test('last week loads after the day, for the day the API is on', () async {

@@ -6,7 +6,11 @@
 // Every screen here is fed the artboard's own sample data (the `state` object
 // in Safini.dc.html), so what renders should match the design pixel for pixel.
 // Not part of the shipped app - `main.dart` never imports it.
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:safini/features/fini/onboarding/fini_onboarding_page.dart';
+import 'package:safini/features/fini/onboarding/fini_onboarding_cubit.dart';
+import 'package:safini/features/fini/onboarding/fini_onboarding.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -17,6 +21,23 @@ import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/design_preview_data.dart';
 import 'package:safini/features/child/presentation/cubit/app_block_state.dart';
 import 'package:safini/features/child/presentation/screens/home/child_today_view.dart';
+import 'package:safini/features/fini/domain/fini_models.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/features/fini/demo/fini_demo.dart';
+import 'package:safini/features/fini/demo/fini_demo_repository.dart';
+import 'package:safini/features/fini/kid/kid_ask_card.dart';
+import 'package:safini/features/fini/presentation/widgets/report_card.dart';
+import 'package:safini/features/fini/kid/kid_window_card.dart';
+import 'package:safini/features/fini/presentation/screens/fini_goal_screen.dart'
+    show FiniGoalScreen;
+import 'package:safini/features/fini/presentation/cubit/fini_cubit.dart';
+import 'package:safini/features/fini/presentation/screens/fini_home_screen.dart'
+    show FiniNeedsYouCard, FiniNewAppCard;
+import 'package:safini/features/fini/presentation/widgets/new_app_actions.dart'
+    show openAppSorts;
+import 'package:safini/features/fini/presentation/widgets/fini_check_panel.dart';
+import 'package:safini/features/fini/kid/kid_fini.dart';
+import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/features/child/presentation/screens/profile/child_me_view.dart';
 import 'package:safini/features/child/presentation/screens/store/child_store_view.dart';
 import 'package:safini/features/child/presentation/screens/tasks/child_tasks_view.dart';
@@ -30,8 +51,19 @@ import 'package:safini/features/parent/presentation/screens/apps/parent_limits_v
 import 'package:safini/features/parent/presentation/screens/family/parent_family_view.dart';
 import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart';
 import 'package:safini/features/parent/presentation/screens/tasks/parent_tasks_view.dart';
+import 'package:safini/features/subscription/family_plan.dart';
+import 'package:safini/features/subscription/free_limit.dart';
+import 'package:safini/features/subscription/paywall_config.dart';
+import 'package:safini/features/subscription/paywall_screen.dart';
+import 'package:safini/features/subscription/pro_cubit.dart';
+import 'package:safini/features/subscription/pro_store.dart';
 
 void main() => runApp(const DesignPreviewApp());
+
+/// `--dart-define=PREVIEW=<entry label>` opens that one entry full screen,
+/// with no gallery chrome, in `PREVIEW_LOCALE`: for unattended screenshots.
+const _only = String.fromEnvironment('PREVIEW');
+const _onlyLocale = String.fromEnvironment('PREVIEW_LOCALE', defaultValue: 'en');
 
 class DesignPreviewApp extends StatefulWidget {
   const DesignPreviewApp({super.key});
@@ -41,7 +73,7 @@ class DesignPreviewApp extends StatefulWidget {
 }
 
 class _DesignPreviewAppState extends State<DesignPreviewApp> {
-  Locale _locale = const Locale('en');
+  Locale _locale = const Locale(_onlyLocale);
 
   @override
   Widget build(BuildContext context) {
@@ -57,10 +89,22 @@ class _DesignPreviewAppState extends State<DesignPreviewApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: S.delegate.supportedLocales,
-      home: _Gallery(
+      home: _only.isNotEmpty
+          ? Builder(
+              builder: (context) {
+                final entry = _GalleryState._entries.firstWhere(
+                  (entry) => entry.label == _only,
+                );
+                return Scaffold(
+                  backgroundColor: entry.background,
+                  body: entry.builder(context),
+                );
+              },
+            )
+          : _Gallery(
         locale: _locale,
         onCycleLocale: () => setState(() {
-          const order = ['en', 'ru', 'uz'];
+          const order = ['ru', 'en', 'ky', 'uz', 'kk'];
           final next =
               order[(order.indexOf(_locale.languageCode) + 1) % order.length];
           _locale = Locale(next);
@@ -68,6 +112,109 @@ class _DesignPreviewAppState extends State<DesignPreviewApp> {
       ),
     );
   }
+}
+
+/// The task sheet's "Let Fini check" switch, on and off.
+class _FiniCheckPreview extends StatelessWidget {
+  const _FiniCheckPreview();
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.gutter,
+          16,
+          AppSpacing.gutter,
+          32,
+        ),
+        children: [
+          FiniCheckPanel(check: const FiniCheck(on: true), onChanged: (_) {}),
+          const SizedBox(height: 16),
+          FiniCheckPanel(check: const FiniCheck(), onChanged: (_) {}),
+        ],
+      ),
+    );
+  }
+}
+
+/// The kid's "Ask a parent for 15 min" card in each state (SAF-275).
+class _KidAskPreview extends StatelessWidget {
+  const _KidAskPreview();
+
+  static const _games = KidPool(
+    goalId: 'g',
+    intent: GoalIntent.games,
+    limitMinutes: 100,
+    planMinutes: 100,
+    usedMinutes: 100,
+    timeUp: true,
+    apps: ['Roblox', 'Brawl Stars', 'Minecraft'],
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    KidFini answered(KidAskState state, [String? parent]) => KidFini(
+      pools: const [_games],
+      ask: KidAsk(id: 'a', goalId: 'g', state: state, parentName: parent),
+    );
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.gutter,
+          8,
+          AppSpacing.gutter,
+          32,
+        ),
+        children: [
+          DsSectionHeader(title: s.myUsageToday, top: 8),
+          for (final fini in [
+            const KidFini(pools: [_games], canAsk: true),
+            answered(KidAskState.pending),
+            answered(
+              KidAskState.granted,
+              Localizations.localeOf(context).languageCode == 'ru'
+                  ? 'Мама'
+                  : 'Mom',
+            ),
+            answered(KidAskState.declined),
+          ]) ...[
+            KidAskCard(fini: fini, onAsk: (_) {}),
+            const SizedBox(height: 12),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Opens the free-plan sheet over an empty parent screen.
+class _FreeLimitPreview extends StatefulWidget {
+  const _FreeLimitPreview({required this.canBuy});
+
+  final bool canBuy;
+
+  @override
+  State<_FreeLimitPreview> createState() => _FreeLimitPreviewState();
+}
+
+class _FreeLimitPreviewState extends State<_FreeLimitPreview> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      showFreeLimitSheet(
+        context,
+        FreeLimit.children,
+        canBuy: widget.canBuy,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.expand();
 }
 
 class _Entry {
@@ -94,6 +241,62 @@ class _GalleryState extends State<_Gallery> {
 
   static final List<_Entry> _entries = [
     _Entry(
+      'Fini onboarding · trial (Android)',
+      AppColors.bgParent,
+      (context) => BlocProvider(
+        create: (_) => FiniOnboardingCubit(
+          repo: FiniDemoRepository(FiniDemoState.androidChildWithUsage),
+          createChild: ({required name, required age, gender}) async => 'c1',
+          resume: FiniOnboarding(
+            step: OnboardingStep.trial,
+            childId: 'c1',
+            name: Localizations.localeOf(context).languageCode == 'ru'
+                ? 'Аня'
+                : 'Mark',
+          ),
+        ),
+        child: FiniOnboardingFlow(onDone: () {}, onLeave: () {}),
+      ),
+    ),
+    _Entry(
+      'Safini Pro · paywall',
+      AppColors.bgParent,
+      (context) => PaywallScreen(cubit: _PreviewPro.free),
+    ),
+    _Entry(
+      'Safini Pro · from the free limit',
+      AppColors.bgParent,
+      (context) => PaywallScreen(
+        cubit: _PreviewPro.free,
+        placement: ProPlacement.freeLimit,
+      ),
+    ),
+    _Entry(
+      'Safini Pro · active',
+      AppColors.bgParent,
+      (context) => PaywallScreen(cubit: _PreviewPro.active),
+    ),
+    _Entry(
+      'Safini Pro · paid by another parent',
+      AppColors.bgParent,
+      (context) => PaywallScreen(cubit: _PreviewPro.otherParent),
+    ),
+    _Entry(
+      'Safini Pro · Android',
+      AppColors.bgParent,
+      (context) => PaywallScreen(cubit: _PreviewPro.android),
+    ),
+    _Entry(
+      'Free limit · iPhone',
+      AppColors.bgParent,
+      (context) => const _FreeLimitPreview(canBuy: true),
+    ),
+    _Entry(
+      'Free limit · Android',
+      AppColors.bgParent,
+      (context) => const _FreeLimitPreview(canBuy: false),
+    ),
+    _Entry(
       'Parent Today',
       AppColors.bgParent,
       (context) => ParentTodayView(
@@ -115,6 +318,77 @@ class _GalleryState extends State<_Gallery> {
         onOpenTask: (_) {},
         onNewTask: () {},
       ),
+    ),
+    _Entry(
+      'Parent Tasks · Fini',
+      AppColors.bgParent,
+      (context) => ParentTasksView(
+        data: SampleData.parentTasksFini(S.of(context)),
+        onSelectScope: (_) {},
+        onSelectLane: (_) {},
+        onOpenTask: (_) {},
+        onNewTask: () {},
+      ),
+    ),
+    _Entry(
+      'Fini · bedtime goal',
+      AppColors.bgParent,
+      (context) => const _FiniGoalPreview(),
+    ),
+    _Entry(
+      'Kid · bedtime',
+      AppColors.bgChild,
+      (context) => ListView(
+        padding: const EdgeInsets.fromLTRB(16, 70, 16, 0),
+        children: const [
+          KidWindowCard(window: KidWindow(intent: 'bedtime', until: '07:00')),
+          SizedBox(height: 12),
+          KidWindowCard(window: KidWindow(intent: 'school', until: '14:00')),
+          SizedBox(height: 12),
+          KidWindowCard(window: KidWindow(intent: 'dinner', until: '20:00')),
+        ],
+      ),
+    ),
+    _Entry(
+      'Fini · Sunday report',
+      AppColors.bgParent,
+      (context) {
+        final ru = Localizations.localeOf(context).languageCode == 'ru';
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(16, 70, 16, 0),
+          children: [
+            FiniReportCard(
+              childName: ru ? 'Амир' : 'Amir',
+              report: FiniReport(
+                id: 'r',
+                weekStart: DateTime(2026, 10, 12),
+                weekEnd: DateTime(2026, 10, 18),
+                bullets: ru
+                    ? const [
+                        'Лимит на игры соблюдён 6 дней из 7.',
+                        'Игры за день: 84 минуты вместо 121 неделей раньше.',
+                        'С понедельника лимит на игры: 74 минуты в день.',
+                      ]
+                    : const [
+                        'Your child kept game time within the daily limit on 6 of 7 days.',
+                        'Daily game time dropped from 121 to 84 minutes, a clear step down.',
+                        'On Monday, the daily game limit moves to 74 minutes.',
+                      ],
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+    _Entry(
+      'Fini · new apps',
+      AppColors.bgParent,
+      (context) => const _FiniNewAppsPreview(),
+    ),
+    _Entry(
+      'Task sheet · Fini check',
+      AppColors.bgParent,
+      (context) => const _FiniCheckPreview(),
     ),
     _Entry(
       'Parent Limits',
@@ -148,6 +422,11 @@ class _GalleryState extends State<_Gallery> {
         onOpenQuest: (_) {},
         onSendQuest: (_) {},
       ),
+    ),
+    _Entry(
+      'Kid · ask for time',
+      AppColors.bgChild,
+      (context) => const _KidAskPreview(),
     ),
     _Entry(
       'Kid Tasks',
@@ -461,4 +740,172 @@ class _Switcher extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The SAF-294 prices, without the App Store.
+class _PreviewStore implements ProStore {
+  @override
+  Future<void> start() async {}
+
+  @override
+  Future<void> useAccount(String userId) async {}
+
+  @override
+  Future<ProOffering> offering(ProPlacement placement) async =>
+      const ProOffering(offers: _previewOffers);
+
+  @override
+  Future<PurchaseOutcome> buy(ProOffer offer) async => PurchaseOutcome.canceled;
+
+  @override
+  Future<bool> restore() async => false;
+
+  @override
+  Future<void> manage() async {}
+}
+
+const _previewOffers = [
+  ProOffer(
+    productId: ProProducts.yearly,
+    period: ProPeriod.year,
+    price: r'$59.99',
+    rawPrice: 59.99,
+    currencyCode: 'USD',
+    trial: ProTrial(1, ProTrialUnit.week),
+  ),
+  ProOffer(
+    productId: ProProducts.monthly,
+    period: ProPeriod.month,
+    price: r'$9.99',
+    rawPrice: 9.99,
+    currencyCode: 'USD',
+  ),
+];
+
+class _PreviewPlans extends PlanApi {
+  _PreviewPlans(this.plan) : super(Dio());
+
+  final FamilyPlan plan;
+
+  @override
+  Future<FamilyPlan> current() async => plan;
+}
+
+const _previewParent = '00000000-0000-4000-8000-000000000000';
+
+class _PreviewPro {
+  static final ProCubit free = ProCubit(
+    api: _PreviewPlans(FamilyPlan.free),
+    currentUserId: () => _previewParent,
+    store: _PreviewStore(),
+  );
+
+  /// Android buys on safini.fun, so the page links there.
+  static final ProCubit android = ProCubit(
+    api: _PreviewPlans(FamilyPlan.free),
+    currentUserId: () => _previewParent,
+  );
+
+  static final ProCubit active = ProCubit(
+    currentUserId: () => _previewParent,
+    api: _PreviewPlans(
+      FamilyPlan(
+        isPro: true,
+        status: 'active',
+        source: 'apple',
+        productId: ProProducts.yearly,
+        willRenew: true,
+        expiresAt: DateTime(2027, 10, 8),
+      ),
+    ),
+    store: _PreviewStore(),
+  );
+
+  static final ProCubit otherParent = ProCubit(
+    currentUserId: () => _previewParent,
+    api: _PreviewPlans(
+      FamilyPlan(
+        isPro: true,
+        status: 'active',
+        source: 'apple',
+        productId: ProProducts.yearly,
+        willRenew: true,
+        expiresAt: DateTime(2027, 10, 8),
+        payer: 'other_parent',
+      ),
+    ),
+    store: _PreviewStore(),
+  );
+}
+
+
+/// The Fini home's new-app cards: "sort it?" and "Fini added ... to Games".
+class _FiniNewAppsPreview extends StatefulWidget {
+  const _FiniNewAppsPreview();
+
+  @override
+  State<_FiniNewAppsPreview> createState() => _FiniNewAppsPreviewState();
+}
+
+class _FiniNewAppsPreviewState extends State<_FiniNewAppsPreview> {
+  final _cubit = FiniCubit(FiniDemoRepository(FiniDemoState.newApps));
+
+  @override
+  void initState() {
+    super.initState();
+    _cubit.load('amir');
+  }
+
+  @override
+  void dispose() {
+    _cubit.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => BlocProvider.value(
+    value: _cubit,
+    child: BlocBuilder<FiniCubit, FiniState>(
+      builder: (context, state) => ListView(
+        padding: const EdgeInsets.only(top: 60),
+        children: [
+          for (final card in state.pending)
+            FiniNeedsYouCard(proposal: card, childName: 'Amir'),
+          for (final sorted in openAppSorts(state.activity, DateTime.now()))
+            FiniNewAppCard(proposal: sorted, childName: 'Amir'),
+        ],
+      ),
+    ),
+  );
+}
+
+
+/// The bedtime goal as the parent edits it: from, until and the days.
+class _FiniGoalPreview extends StatefulWidget {
+  const _FiniGoalPreview();
+
+  @override
+  State<_FiniGoalPreview> createState() => _FiniGoalPreviewState();
+}
+
+class _FiniGoalPreviewState extends State<_FiniGoalPreview> {
+  final _cubit = FiniCubit(FiniDemoRepository(FiniDemoState.runningPlan));
+
+  @override
+  void initState() {
+    super.initState();
+    _cubit.load('amir');
+  }
+
+  @override
+  void dispose() {
+    _cubit.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => BlocProvider.value(
+    value: _cubit,
+    child: const FiniGoalScreen(goalId: 'amir-bedtime', childName: 'Amir'),
+  );
 }

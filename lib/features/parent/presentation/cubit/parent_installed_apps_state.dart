@@ -1,4 +1,5 @@
 import 'package:safini/features/models/domain/models/installed_app.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 
 /// State for the parent's read-only view of the apps installed on a child's
 /// device (uploaded by the child device — see `ChildAppRulesService`).
@@ -20,14 +21,16 @@ class ParentInstalledAppsLoaded extends ParentInstalledAppsState {
   /// than an empty-but-valid snapshot. Same empty UI, but the dev hint differs.
   final bool endpointMissing;
 
-  /// The child uses an iPhone, which never sends an app list.
+  /// The child uses an iPhone, with a separate data-access inventory.
   final bool iosDevice;
+  final IosAppInventory? iosInventory;
 
   const ParentInstalledAppsLoaded(
     this.apps, {
     this.updatedAt,
     this.endpointMissing = false,
     this.iosDevice = false,
+    this.iosInventory,
   });
 
   bool get isEmpty => apps.isEmpty;

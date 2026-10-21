@@ -5,10 +5,12 @@ import android.content.res.Resources
 import org.json.JSONObject
 import org.json.JSONArray
 import java.time.Instant
+import java.time.ZonedDateTime
+import java.time.LocalTime
 import java.time.ZoneId
 
 /** Non-secret budgets live in device-protected storage so boot can resume offline. */
-class EnforcementStore(context: Context) : FrontApp {
+class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
     private val appContext = context.applicationContext
     private val prefs = context.createDeviceProtectedStorageContext()
         .getSharedPreferences("safini_enforcement_v2", Context.MODE_PRIVATE)
@@ -54,6 +56,20 @@ class EnforcementStore(context: Context) : FrontApp {
         get() = prefs.getBoolean("device_admin_seen", false)
         set(value) { prefs.edit().putBoolean("device_admin_seen", value).apply() }
 
+    override fun installedAppsFingerprint(): String? = prefs.getString("installed_apps_fingerprint", null)
+    override fun installedAppsSuccessAt(): Long? = prefs.getLong("installed_apps_success_at", 0L).takeIf { it > 0 }
+    override fun installedAppsAttemptAt(): Long? = prefs.getLong("installed_apps_attempt_at", 0L).takeIf { it > 0 }
+    override fun markInstalledAppsAttempt(at: Long) {
+        prefs.edit().putLong("installed_apps_attempt_at", at).commit()
+    }
+    override fun markInstalledAppsSuccess(fingerprint: String, at: Long) {
+        prefs.edit()
+            .putString("installed_apps_fingerprint", fingerprint)
+            .putLong("installed_apps_success_at", at)
+            .putLong("installed_apps_attempt_at", at)
+            .commit()
+    }
+
     fun day(at: Long): String = Instant.ofEpochMilli(at).atZone(zone()).toLocalDate().toString()
     /** Family-local midnight [days] days before the day of [at]. */
     fun startOfDay(at: Long, days: Long = 0): Long =
@@ -98,22 +114,93 @@ class EnforcementStore(context: Context) : FrontApp {
         return cap.optLong("global_limit_minutes")*60000-localTotal-other
     }
 
+    fun pools(): List<JSONObject> = snapshot.optJSONArray("pools")?.let { list ->
+        (0 until list.length()).map { list.getJSONObject(it) }
+    } ?: emptyList()
+
+    private fun packagesOf(pool: JSONObject): List<String> = pool.optJSONArray("package_names")?.let { list ->
+        (0 until list.length()).map { list.getString(it) }
+    } ?: emptyList()
+
+    /** Fini's budget pools [pkg] is in: one shared daily limit over every app of a category (SAF-274). */
+    private fun poolsOf(pkg: String): List<JSONObject> =
+        if (AlwaysAllowed.contains(appContext, pkg)) emptyList() else pools().filter { pkg in packagesOf(it) }
+
+    /** Time left in [pool] today: its limit minus what its apps used here, or what the server saw if more. */
+    private fun poolRemaining(pool: JSONObject, date: String, sameDay: Boolean): Long {
+        val local = packagesOf(pool).sumOf { deviceUsed(it, date) }
+        return BlockingPolicy.poolRemaining(pool.optLong("limit_minutes"), pool.optLong("used_minutes"), local, sameDay)
+    }
+
+    /** The tightest pool [pkg] is in, with its time left, or null when it is in none. */
+    private fun tightestPool(pkg: String, date: String, sameDay: Boolean): Pair<JSONObject, Long>? =
+        poolsOf(pkg).map { it to poolRemaining(it, date, sameDay) }.minByOrNull { it.second }
+
+    /** The time windows the parent set (SAF-277), from the last snapshot. */
+    fun windows(): List<TimeWindows.Window> = snapshot.optJSONArray("windows")?.let { list ->
+        (0 until list.length()).mapNotNull { index ->
+            runCatching {
+                val w = list.getJSONObject(index)
+                TimeWindows.Window(w.optString("intent"), LocalTime.parse(w.getString("start")),
+                    LocalTime.parse(w.getString("end")), w.optInt("days", 127))
+            }.getOrNull()
+        }
+    } ?: emptyList()
+
+    /** The window on at [now] and when it ends, in the family's time zone. */
+    fun windowNow(now: Long): Pair<TimeWindows.Window, ZonedDateTime>? =
+        TimeWindows.active(windows(), Instant.ofEpochMilli(now).atZone(zone()))
+
+    /** The block screen while a window is on: every app rests until it ends. */
+    fun windowFacts(pkg: String, now: Long): BlockFacts? {
+        val (window, end) = windowNow(now) ?: return null
+        return BlockFacts(
+            slug = "",
+            appName = label(pkg),
+            paused = false,
+            dayCap = false,
+            canUnlock = false,
+            cost = 0,
+            minutes = 0,
+            balance = snapshot.optInt("balance"),
+            allowanceMinutes = 0,
+            resetInMinutes = (end.toInstant().toEpochMilli()-now+59_999)/60_000,
+            remainingSeconds = 0,
+            pool = "window_" + window.intent.ifBlank { "other" },
+            until = end.toLocalTime().toString(),
+        )
+    }
+
+    private fun label(pkg: String) = runCatching {
+        appContext.packageManager.getApplicationLabel(appContext.packageManager.getApplicationInfo(pkg, 0)).toString()
+    }.getOrDefault(pkg)
+
     fun remaining(pkg: String, now: Long): Long? {
-        val app = app(pkg) ?: return null
         val date = day(now)
         val sameDay = date == snapshot.optString("usage_date")
-        return BlockingPolicy.remaining(rule(app), used(pkg, date), sameDay, globalRemaining(date, sameDay))
+        val pool = tightestPool(pkg, date, sameDay)?.second
+        val app = app(pkg) ?: return pool?.coerceAtLeast(0)
+        val shared = listOfNotNull(globalRemaining(date, sameDay), pool).minOrNull()
+        return BlockingPolicy.remaining(rule(app), used(pkg, date), sameDay, shared)
     }
+
+    /** Whether [pkg] is limited at all: its own rule or a pool. */
+    fun limited(pkg: String): Boolean = app(pkg) != null || poolsOf(pkg).isNotEmpty()
 
     /** What the block screen tells the child about [pkg]: why it is closed and what coins can still do. */
     fun blockFacts(pkg: String, now: Long): BlockFacts? {
-        val app = app(pkg) ?: return null
+        windowFacts(pkg, now)?.let { return it }
         val date = day(now)
         val sameDay = date == snapshot.optString("usage_date")
+        val tightest = tightestPool(pkg, date, sameDay)
+        val pool = tightest?.takeIf { it.second <= 0 }?.first
+        val app = app(pkg) ?: return pool?.let { poolFacts(pkg, it, now) }
         val rule = rule(app)
         val global = globalRemaining(date, sameDay)
         // The server refuses purchases once the overall cap is spent, so that reason wins over the app's own.
         val dayCap = !rule.blocked && global != null && global <= 0
+        // A spent pool closes every app in it; coins buy one app's minutes, not the pool's.
+        if (!rule.blocked && !dayCap && pool != null) return poolFacts(pkg, pool, now)
         val allowance = when {
             dayCap -> snapshot.getJSONObject("screen_time").optLong("global_limit_minutes")*60000
             sameDay -> maxOf(rule.dailyMs, rule.serverUsedMs)+rule.bonusRemainingMs
@@ -131,10 +218,33 @@ class EnforcementStore(context: Context) : FrontApp {
             balance = snapshot.optInt("balance"),
             allowanceMinutes = allowance/60000,
             resetInMinutes = (reset-now+59_999)/60_000,
-            remainingSeconds = BlockingPolicy.remaining(rule, used(pkg, date), sameDay, global)?.let { it/1000 },
+            remainingSeconds = BlockingPolicy.remaining(rule, used(pkg, date), sameDay,
+                listOfNotNull(global, tightest?.second).minOrNull())?.let { it/1000 },
             tasks = snapshot.optJSONArray("tasks")?.let { list -> (0 until list.length()).map { list.getJSONObject(it) } }.orEmpty()
                 .map { BlockTask(it.optString("title"), it.optString("category"), it.optInt("coin_reward")) }
                 .filter { it.title.isNotBlank() }.sortedByDescending { it.coins },
+        )
+    }
+
+    /** The block screen for an app whose pool is spent: no coins, back tomorrow. */
+    private fun poolFacts(pkg: String, pool: JSONObject, now: Long): BlockFacts {
+        val reset = Instant.ofEpochMilli(now).atZone(zone()).toLocalDate().plusDays(1).atStartOfDay(zone()).toInstant().toEpochMilli()
+        val label = runCatching {
+            appContext.packageManager.getApplicationLabel(appContext.packageManager.getApplicationInfo(pkg, 0)).toString()
+        }.getOrDefault(pkg)
+        return BlockFacts(
+            slug = "",
+            appName = label,
+            paused = false,
+            dayCap = false,
+            canUnlock = false,
+            cost = 0,
+            minutes = 0,
+            balance = snapshot.optInt("balance"),
+            allowanceMinutes = pool.optLong("limit_minutes"),
+            resetInMinutes = (reset-now+59_999)/60_000,
+            remainingSeconds = 0,
+            pool = pool.optString("intent").ifBlank { "other" },
         )
     }
 
@@ -207,6 +317,6 @@ const val BACKFILL_NONE = 0
 const val BACKFILL_READ = 1
 const val BACKFILL_SENT = 2
 
-/** Device default for the block screen until Flutter sends the app language. Uzbek is never inferred. */
+/** Device default for the block screen until Flutter sends the app language. Uzbek, Kyrgyz and Kazakh are never inferred. */
 internal fun resolvePhoneLanguage(languageCodes: Iterable<String>): String =
     languageCodes.firstOrNull { it == "ru" || it == "en" } ?: "ru"

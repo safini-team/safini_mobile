@@ -7,7 +7,11 @@ import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/child/presentation/widgets/child_avatar.dart';
+import 'package:safini/features/child/presentation/widgets/safini_avatar.dart';
 import 'package:safini/features/child/presentation/widgets/kid_usage_section.dart';
+import 'package:safini/features/fini/kid/kid_ask_card.dart';
+import 'package:safini/features/fini/kid/kid_window_card.dart';
+import 'package:safini/features/fini/kid/kid_fini.dart';
 import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
     show formatHm;
 
@@ -79,7 +83,7 @@ class TodayGift {
 }
 
 /// Why the child has nothing to start right now.
-enum TodayRest { withParent, allDone, empty }
+enum TodayRest { withParent, allDone, empty, offline }
 
 class ChildTodayData {
   const ChildTodayData({
@@ -100,10 +104,14 @@ class ChildTodayData {
     this.accessoryEmoji,
     this.avatarColor,
     this.level,
+    this.characterId,
     this.usageApps = const [],
     this.usageMinutes = 0,
     this.budget,
     this.usageAvailable = true,
+    this.fini = const KidFini(),
+    this.askingForTime = false,
+    this.loadFailed = false,
   });
 
   final String greeting;
@@ -141,6 +149,10 @@ class ChildTodayData {
   final Color? avatarColor;
   final int? level;
 
+  /// v2: illustrated character ID. When set, [SafiniAvatar] is shown instead
+  /// of the legacy emoji disc.
+  final String? characterId;
+
   /// "My usage today": every app used today and every app the parent capped
   /// or blocked, limits first. Empty with no [budget] hides the section.
   final List<KidAppUsage> usageApps;
@@ -154,7 +166,15 @@ class ChildTodayData {
   /// False on an iPhone: limits are known, minutes are not.
   final bool usageAvailable;
 
-  bool get hasUsage => budget != null || usageApps.isNotEmpty;
+  /// Today's tasks could not be fetched, so an empty list proves nothing.
+  final bool loadFailed;
+
+  /// Fini's budgets and the child's ask for more time (SAF-275).
+  final KidFini fini;
+  final bool askingForTime;
+
+  bool get hasUsage =>
+      budget != null || usageApps.isNotEmpty || fini.showCard;
 
   double get ringProgress =>
       questsTotal <= 0 ? 0 : (questsDone / questsTotal).clamp(0.0, 1.0);
@@ -164,7 +184,11 @@ class ChildTodayData {
   /// What the day looks like once there is nothing left to start.
   TodayRest get rest => questsAwaitingReview > 0
       ? TodayRest.withParent
-      : (questsTotal > 0 ? TodayRest.allDone : TodayRest.empty);
+      : questsTotal > 0
+      ? TodayRest.allDone
+      : loadFailed
+      ? TodayRest.offline
+      : TodayRest.empty;
 
   String headline(S s) {
     if (next != null) {
@@ -177,6 +201,7 @@ class ChildTodayData {
       TodayRest.withParent => s.everythingIsWithParent,
       TodayRest.allDone => s.allDoneToday,
       TodayRest.empty => s.nothingForToday,
+      TodayRest.offline => s.todayOffline,
     };
   }
 }
@@ -197,7 +222,11 @@ class ChildTodayView extends StatelessWidget {
     this.onOpenGift,
     this.onOpenGifts,
     this.onRefresh,
+    this.onAskForTime,
   });
+
+  /// "Ask a parent for 15 min" on a spent Fini budget.
+  final ValueChanged<KidPool>? onAskForTime;
 
   final ChildTodayData data;
   final VoidCallback onOpenStore;
@@ -227,7 +256,7 @@ class ChildTodayView extends StatelessWidget {
             title: data.name,
             eyebrow: data.greeting,
             crossAxisAlignment: CrossAxisAlignment.center,
-            leading: data.faceEmoji == null
+            leading: (data.faceEmoji == null && data.characterId == null)
                 ? null
                 : Pressable(
                     onTap: onOpenProfile,
@@ -235,13 +264,19 @@ class ChildTodayView extends StatelessWidget {
                     child: Padding(
                       // Room for the level pill that hangs below the disc.
                       padding: const EdgeInsets.only(bottom: 6),
-                      child: ChildAvatar(
-                        faceEmoji: data.faceEmoji!,
-                        color: data.avatarColor ?? AppColors.avatarPalette[1],
-                        accessoryEmoji: data.accessoryEmoji,
-                        level: data.level,
-                        size: 54,
-                      ),
+                      child: data.characterId != null
+                          ? SafiniAvatar(
+                              characterId: data.characterId!,
+                              size: 54,
+                            )
+                          : ChildAvatar(
+                              faceEmoji: data.faceEmoji!,
+                              color:
+                                  data.avatarColor ?? AppColors.avatarPalette[1],
+                              accessoryEmoji: data.accessoryEmoji,
+                              level: data.level,
+                              size: 54,
+                            ),
                     ),
                   ),
             trailing: DsCoinBalance(
@@ -264,7 +299,9 @@ class ChildTodayView extends StatelessWidget {
         ),
         SliverToBoxAdapter(
           child: DsSectionHeader(
-            title: next == null ? s.nothingLeft : s.doThisNext,
+            title: next == null && data.rest != TodayRest.offline
+                ? s.nothingLeft
+                : s.doThisNext,
             trailingText: s.allTasks,
             onTrailingTap: onOpenTasks,
             top: 28,
@@ -343,6 +380,34 @@ class ChildTodayView extends StatelessWidget {
               ),
             ),
           ),
+          if (data.fini.window != null)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.gutter,
+                  14,
+                  AppSpacing.gutter,
+                  0,
+                ),
+                child: KidWindowCard(window: data.fini.window!),
+              ),
+            ),
+          if (data.fini.showCard && onAskForTime != null)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.gutter,
+                  14,
+                  AppSpacing.gutter,
+                  0,
+                ),
+                child: KidAskCard(
+                  fini: data.fini,
+                  asking: data.askingForTime,
+                  onAsk: onAskForTime!,
+                ),
+              ),
+            ),
         ],
         if (data.teaser != null) ...[
           SliverToBoxAdapter(
@@ -580,6 +645,7 @@ class _Rest extends StatelessWidget {
       TodayRest.withParent => ('🎈', s.everythingSent, s.parentReviewsNext),
       TodayRest.allDone => ('🎉', s.allDoneToday, s.allDoneTodayBody),
       TodayRest.empty => ('🌤️', s.nothingForToday, s.nothingForTodayBody),
+      TodayRest.offline => ('📡', s.todayOffline, s.todayOfflineBody),
     };
 
     return DsCard(

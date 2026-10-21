@@ -1,0 +1,109 @@
+{
+  "recorded_at": "2026-10-21T04:21:33.411682+00:00",
+  "version": "1.1.3",
+  "build": "51",
+  "main_source_commit": "5e3124c12db64103333b17611996cd75e3f8f781",
+  "version_pr": "https://github.com/safini-team/safini_mobile/pull/216",
+  "build_folder": "/private/tmp/safini-ios-child-validation/remote-flag-20261020/validated-mobile",
+  "flutter_target": "lib/main.dart",
+  "flutter_mode": "release",
+  "api_base_url": "https://api.safini.fun",
+  "qa_overrides": false,
+  "package_filename": "Safini-Release-1.1.3-51-5e3124c.ipa",
+  "package_bytes": 22526304,
+  "package_sha256": "fd31a5e6dc0ca6ab9460f3905a3241815efb8781f920c37e40e2cef76ef35fe1",
+  "bundle_signatures_profile_grants_and_roundtrip": "pass for all five bundles",
+  "bundles": [
+    {
+      "bundle": "com.safini.app",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "app_and_website_usage": true,
+      "effective_app_group": true,
+      "get_task_allow": true,
+      "aps_environment": "development",
+      "version": "1.1.3",
+      "build": "51"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeReport",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "app_and_website_usage": false,
+      "effective_app_group": false,
+      "get_task_allow": true,
+      "aps_environment": null,
+      "version": "1.1.3",
+      "build": "51"
+    },
+    {
+      "bundle": "com.safini.app.ScreenTimeMonitor",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "app_and_website_usage": false,
+      "effective_app_group": true,
+      "get_task_allow": true,
+      "aps_environment": null,
+      "version": "1.1.3",
+      "build": "51"
+    },
+    {
+      "bundle": "com.safini.app.ShieldAction",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "app_and_website_usage": false,
+      "effective_app_group": false,
+      "get_task_allow": true,
+      "aps_environment": null,
+      "version": "1.1.3",
+      "build": "51"
+    },
+    {
+      "bundle": "com.safini.app.ShieldConfiguration",
+      "signature_valid": true,
+      "profile_permits_effective_grants": true,
+      "family_controls": true,
+      "app_and_website_usage": false,
+      "effective_app_group": false,
+      "get_task_allow": true,
+      "aps_environment": null,
+      "version": "1.1.3",
+      "build": "51"
+    }
+  ],
+  "device": {
+    "name": "iPhone - cretto",
+    "model": "iPhone 15 Pro Max",
+    "ios": "26.5",
+    "transport": "localNetwork"
+  },
+  "installed": true,
+  "installed_version_verified": true,
+  "launch": "success",
+  "process_still_running": true,
+  "uninstalled_or_reset": false,
+  "security_permissions_changed": false,
+  "visual_session_and_grant_retention": "not inspected: Mirroring says iPhone in Use",
+  "distribution_export_or_store_submission": false,
+  "signing": "Existing Apple Development identity/profile for direct device installation; Dart Release/production API. APNs entitlement remains development. Not a distribution-signed store export.",
+  "prior_full_product_checks": {
+    "flutter_pass": 1023,
+    "existing_skip": 1,
+    "swift_policy_pass": 13,
+    "native_xctest_pass": 5
+  },
+  "change_since_previous_main": "pubspec version only; later documentation receipts do not change product code",
+  "prior_pr212_ci": {
+    "PR checks": "success",
+    "Flutter analysis and tests": "success",
+    "Android build and policy tests": "success",
+    "iOS build and policy tests": "cancelled before a runner was assigned",
+    "aggregate": "failure due to cancelled selected job",
+    "owner_instruction": "Do not wait for CI; merge and record"
+  },
+  "campaign_acceptance": false
+}

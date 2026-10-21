@@ -22,6 +22,13 @@ class FamilyModel {
     required this.updatedAt,
   });
 
+  bool canRemoveParent(String? viewerUserId, String parentUserId) =>
+      viewerUserId != null &&
+      viewerUserId.isNotEmpty &&
+      viewerUserId == ownerUserId &&
+      parentUserId != ownerUserId &&
+      parents.any((parent) => parent.userId == parentUserId);
+
   factory FamilyModel.fromJson(Map<String, dynamic> json) {
     final childrenJson = (json['children'] ?? json['kids'] ?? json['members']);
     final parentsJson = json['parents'];

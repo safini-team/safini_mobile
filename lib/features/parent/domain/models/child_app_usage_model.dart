@@ -102,6 +102,8 @@ class ChildAppUsageModel {
   }
 
   ChildAppUsageModel copyWith({
+    String? displayName,
+    String? iconUrl,
     bool? isBlocked,
     bool? isLimited,
     bool? canRedeem,
@@ -111,7 +113,7 @@ class ChildAppUsageModel {
   }) {
     return ChildAppUsageModel(
       appSlug: appSlug,
-      displayName: displayName,
+      displayName: displayName ?? this.displayName,
       isBlocked: isBlocked ?? this.isBlocked,
       isLimited: isLimited ?? this.isLimited,
       canRedeem: canRedeem ?? this.canRedeem,
@@ -121,7 +123,7 @@ class ChildAppUsageModel {
       bonusMinutesRemaining: bonusMinutesRemaining,
       redeemCoinCost: redeemCoinCost ?? this.redeemCoinCost,
       redeemRewardMinutes: redeemRewardMinutes ?? this.redeemRewardMinutes,
-      iconUrl: iconUrl,
+      iconUrl: iconUrl ?? this.iconUrl,
     );
   }
 }

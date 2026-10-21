@@ -14,6 +14,10 @@ class ApiConst {
   /// production).
   static const String versionPolicy = '/v1/system/version-policy';
 
+  /// Public availability flags. Missing endpoint or a failed read stays off.
+  /// Vendor into api.json only once production serves the new route.
+  static const String featureFlags = '/v1/system/feature-flags';
+
   /// PUT/DELETE/GET - this handset's push token, parent or child, so
   /// notifications reach whoever is signed in while the app is closed.
   static const String pushDevices = '/v1/me/push-devices';
@@ -22,6 +26,12 @@ class ApiConst {
   static const String notificationPreferences =
       '/v1/me/notification-preferences';
   static const String currentFamily = '/v1/families/current';
+
+  /// GET - the family's Safini Pro plan, whoever paid and however (SAF-208).
+  static const String familySubscription = '/v1/families/current/subscription';
+
+  static const String promoRedeem = '/v1/billing/promo-codes/redeem';
+  static const String webLink = '/v1/billing/web-link';
   static const String children = '/v1/families/current/children';
 
   static String childById(String childId) => '/v1/children/$childId';
@@ -57,6 +67,42 @@ class ApiConst {
   static String prize(String prizeId) => '/v1/prizes/$prizeId';
   static String askForPrize(String prizeId) => '/v1/prizes/$prizeId/requests';
   static const String prizeRequests = '/v1/prize-requests';
+
+  /// Fini, the AI assistant (SAF-266). Parent-only.
+  static String finiSettings(String childId) =>
+      '/v1/children/$childId/fini/settings';
+  static String finiGoals(String childId) => '/v1/children/$childId/fini/goals';
+  static String finiGoal(String goalId) => '/v1/fini/goals/$goalId';
+
+  /// The parent skips the rest of a budget goal's plan (SAF-274).
+  static String finiGoalJump(String goalId) => '/v1/fini/goals/$goalId/jump';
+
+  /// The parent sorts one new app on one child's phone: another category
+  /// ("not a game") and/or its own minutes a day ("allow 15 min a day").
+  static String finiApp(String childId, String packageName) =>
+      '/v1/children/$childId/fini/apps/${Uri.encodeComponent(packageName)}';
+
+  /// Fini's Sunday reports for one child (SAF-278).
+  static String finiReports(String childId) =>
+      '/v1/children/$childId/fini/reports';
+
+  /// Budget goals as shared pools, with today's minutes (SAF-274).
+  static String finiPools(String childId) => '/v1/children/$childId/fini/pools';
+
+  /// The child's own view of Fini and their ask for more time (SAF-275).
+  static String finiKid(String childId) => '/v1/children/$childId/fini/kid';
+  static String finiAsk(String childId) => '/v1/children/$childId/fini/ask';
+  static String finiProposals(String childId) =>
+      '/v1/children/$childId/fini/proposals';
+  static String finiActivity(String childId) =>
+      '/v1/children/$childId/fini/activity';
+  static String finiDecision(String proposalId, String action) =>
+      '/v1/fini/proposals/$proposalId/$action';
+  static const String finiInbox = '/v1/fini/inbox';
+
+  /// GET the family's 14-day Fini trial; POST `start` begins it (SAF-273).
+  static const String finiTrial = '/v1/fini/trial';
+  static const String finiTrialStart = '/v1/fini/trial/start';
 
   /// A child asks a parent before signing out (SAF-191).
   static String childSignoutRequests(String childId) =>

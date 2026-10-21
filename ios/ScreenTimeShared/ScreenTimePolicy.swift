@@ -21,29 +21,37 @@ final class ScreenTimeStore {
     get { defaults.data(forKey: "selections").flatMap { try? JSONDecoder().decode([String: FamilyActivitySelection].self, from: $0) } ?? [:] }
     set { defaults.set(try? JSONEncoder().encode(newValue), forKey: "selections") }
   }
+  var inventorySelections: [String: FamilyActivitySelection] {
+    get { defaults.data(forKey: "inventorySelections").flatMap { try? JSONDecoder().decode([String: FamilyActivitySelection].self, from: $0) } ?? [:] }
+    set { defaults.set(try? JSONEncoder().encode(newValue), forKey: "inventorySelections") }
+  }
+  var inventoryChildId: String? {
+    get { defaults.string(forKey: "inventoryChildId") }
+    set { defaults.set(newValue, forKey: "inventoryChildId") }
+  }
+  var inventoryAvailable: Bool {
+    get { defaults.bool(forKey: "inventoryAvailable") && inventoryChildId == policy?.child_id }
+    set { defaults.set(newValue, forKey: "inventoryAvailable") }
+  }
+  var requiredAppSlugs: Set<String> {
+    policy?.requiredAppSlugs(installedSlugs: inventoryAvailable ? Set(inventorySelections.keys) : nil) ?? []
+  }
   var allApplications: Set<ApplicationToken> {
-    guard let policy else { return [] }
+    guard policy != nil else { return [] }
     let mapped = selections
-    return policy.apps.reduce(into: []) { $0.formUnion(mapped[$1.app_slug]?.applicationTokens ?? []) }
+    return requiredAppSlugs.reduce(into: []) {
+      $0.formUnion(mapped[$1]?.applicationTokens ?? [])
+    }
   }
-  private func dayKey(_ date: Date) -> String {
-    var calendar = Calendar(identifier: .gregorian)
-    calendar.timeZone = policy?.timeZone ?? .gmt
-    let d = calendar.dateComponents([.year, .month, .day], from: date)
-    return "\(d.year!)-\(d.month!)-\(d.day!)"
+  private var thresholds: ScreenTimeThresholdState {
+    ScreenTimeThresholdState(defaults: defaults, timeZone: policy?.timeZone ?? .gmt)
   }
-  // Each event gets a separate preference key to avoid read/modify/write races
-  // between the extension and the foreground app. Never synced to the server.
   func reached(_ scope: String, minutes: Int, at date: Date = Date()) -> Bool {
-    let values = defaults.dictionary(forKey: "threshold.\(dayKey(date)).\(scope)") ?? [:]
-    return values.keys.compactMap(Int.init).contains { $0 >= minutes }
+    thresholds.reached(scope, minutes: minutes, at: date)
   }
   func record(_ event: DeviceActivityEvent.Name) {
     guard let decoded = Self.decodeEvent(event) else { return }
-    let key = "threshold.\(dayKey(Date())).\(decoded.0)"
-    var values = defaults.dictionary(forKey: key) ?? [:]
-    values[String(decoded.1)] = true
-    defaults.set(values, forKey: key)
+    thresholds.record(decoded.0, minutes: decoded.1, at: Date())
     refreshShields()
   }
   static func event(_ scope: String, minutes: Int) -> DeviceActivityEvent.Name {
@@ -58,11 +66,10 @@ final class ScreenTimeStore {
   func refreshShields(at now: Date = Date()) {
     guard let policy else { return }
     let mapped = selections
-    let globalBlocked = policy.global_limit_minutes.map { $0 == 0 || reached("@global", minutes: $0, at: now) } ?? false
+    let blockedSlugs = policy.blockedSlugs(at: now) { reached($0, minutes: $1, at: now) }
     var blocked = Set<ApplicationToken>()
     for rule in policy.apps {
-      let exhausted = policy.allowance(rule, at: now).map { $0 == 0 || reached(rule.app_slug, minutes: $0, at: now) } ?? false
-      if globalBlocked || rule.is_blocked || exhausted {
+      if blockedSlugs.contains(rule.app_slug) {
         blocked.formUnion(mapped[rule.app_slug]?.applicationTokens ?? [])
       }
     }
@@ -72,6 +79,11 @@ final class ScreenTimeStore {
   }
   func installMonitoring() throws {
     guard let policy else { return }
+    guard !allApplications.isEmpty else {
+      clearMonitoringForSavedSelections()
+      refreshShields()
+      return
+    }
     let mapped = selections
     var events: [DeviceActivityEvent.Name: DeviceActivityEvent] = [:]
     func add(_ scope: String, _ minutes: Int, _ tokens: Set<ApplicationToken>) {
@@ -81,10 +93,7 @@ final class ScreenTimeStore {
     }
     for rule in policy.apps where rule.is_limited {
       let tokens = mapped[rule.app_slug]?.applicationTokens ?? []
-      // Keep the base event as well: tomorrow it takes over when bonuses expire,
-      // even if Safini hasn't been opened and the policy is still cached.
-      add(rule.app_slug, rule.daily_limit_minutes, tokens)
-      if let total = policy.allowance(rule, at: Date()) { add(rule.app_slug, total, tokens) }
+      for minutes in policy.thresholds(rule, at: Date()) { add(rule.app_slug, minutes, tokens) }
     }
     if let limit = policy.global_limit_minutes { add("@global", limit, allApplications) }
     var start = DateComponents(hour: 0, minute: 0, second: 0)
@@ -95,9 +104,16 @@ final class ScreenTimeStore {
       during: DeviceActivitySchedule(intervalStart: start, intervalEnd: end, repeats: true), events: events)
     refreshShields()
   }
-  func resetAfterRevocation() {
+  /// Before the first selection, this policy has never installed a monitor.
+  /// Even stopMonitoring uses synchronous XPC, so avoid contacting an unhealthy
+  /// system agent during initial authorization or unmapped policy setup.
+  func clearMonitoringForSavedSelections() {
+    guard !selections.isEmpty else { return }
     DeviceActivityCenter().stopMonitoring([Self.activity])
     Self.managed.clearAllSettings()
+  }
+  func resetAfterRevocation() {
+    clearMonitoringForSavedSelections()
     defaults.removePersistentDomain(forName: Self.group)
   }
 }

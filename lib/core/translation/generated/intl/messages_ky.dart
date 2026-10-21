@@ -1,0 +1,3079 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a ky locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'ky';
+
+  static String m0(name) => "${name} үчүн кошуу";
+
+  static String m1(name) => "${name} тизмесине кошуу";
+
+  static String m2(age, gender) => "Жашы ${age} • ${gender}";
+
+  static String m3(age) => "Жашы: ${age}";
+
+  static String m4(app, minutes) => "${app} · ${minutes} мүн";
+
+  static String m5(minutes) => "${minutes} мүн";
+
+  static String m6(coins) => "Жактыруу · ${coins} төлөө";
+
+  static String m7(name) => "Жактырды · ${name}";
+
+  static String m8(when) => "Жактырылды · ${when}";
+
+  static String m9(name) => "Кайра аткарууга · ${name}";
+
+  static String m10(time) => "Орточо күнүнө ${time}";
+
+  static String m11(count) =>
+      "${Intl.plural(count, one: '1 монета', other: '${count} монета')}";
+
+  static String m12(count) =>
+      "${Intl.plural(count, one: '1 тапшырма', other: '${count} тапшырма')}";
+
+  static String m13(time) =>
+      "Safini башкарган колдонмолор ${time} чейин тындырылды.";
+
+  static String m14(time) => "Жаңырат: ${time}";
+
+  static String m15(name) => "${name}: прогресс";
+
+  static String m16(done, total, coins) =>
+      "Бүгүн ${total} ичинен ${done} · ${coins} монета күтүүдө";
+
+  static String m17(name) => "${name} үчүн код даяр";
+
+  static String m18(count) =>
+      "${Intl.plural(count, one: '${count} монета', other: '${count} монета')}";
+
+  static String m19(count) =>
+      "${Intl.plural(count, one: '1 монета', other: '${count} монета')}";
+
+  static String m20(count) =>
+      "${Intl.plural(count, one: '1 монета', other: '${count} монета')}";
+
+  static String m21(count) =>
+      "${Intl.plural(count, one: 'Сыйлык: ${count} монета', other: 'Сыйлык: ${count} монета')}";
+
+  static String m22(name) => "${name} · күнүмдүк лимит";
+
+  static String m23(time) => "Күнүмдүк лимит · ${time}";
+
+  static String m24(name) => "${name}: өзгөртүү";
+
+  static String m25(date, time) => "Мөөнөтү бүтөт: ${date}, ${time}";
+
+  static String m26(name) => "Fini ${name} үчүн жасагандын баары";
+
+  static String m27(name) => "${name} үчүн максат";
+
+  static String m28(time) => "Күнүнө ${time} уруксат";
+
+  static String m29(time) =>
+      "Fini бул кандай колдонмо экенин аныктай алган жок. Сиз тандаганча жаңы колдонмолор күнүнө ${time} бөлүшөт.";
+
+  static String m30(time) => "Алар менен күнүнө ${time} бөлүшөт.";
+
+  static String m31(name, minutes) =>
+      "${name} дагы ${minutes} мүнөт сурап жатат";
+
+  static String m32(app, time) => "${app} күнүнө ${time} чейин азайтайынбы?";
+
+  static String m33(app, time) => "${app} күнүнө ${time} чейин көтөрөйүнбү?";
+
+  static String m34(goal) => "${goal}: бүгүнкү убакыт бүттү.";
+
+  static String m35(app) => "Жаңы колдонмо: ${app}. Аны кайсы топко кошобуз?";
+
+  static String m36(app, category) => "${app} «${category}» тобуна кошулсунбу?";
+
+  static String m37(app, time) => "${app}: күнүнө өзүнчө ${time}";
+
+  static String m38(app) => "${app} бөгөттөлдү";
+
+  static String m39(minutes) => "${minutes} мүн кошумча берилди";
+
+  static String m40(app, time) => "${app}: күнүнө ${time}";
+
+  static String m41(name) => "${name} үчүн кат жөнөтүлдү";
+
+  static String m42(app, category) => "${app} «${category}» тобуна которулду";
+
+  static String m43(app, category) => "${app} «${category}» тобуна кошулду";
+
+  static String m44(app) => "${app} бөгөттөн чыгарылды";
+
+  static String m45(minutes) => "${minutes} мүн берүү";
+
+  static String m46(name) => "Эми телефонду туташтыралы. ${name} күтүп жатат!";
+
+  static String m47(name) =>
+      "${name} телефону туташкандан кийин Fini иштей баштайт.";
+
+  static String m48(category) => "«${category}» эмес";
+
+  static String m49(name) => "${name} үчүн Fini\'ни тындыруу";
+
+  static String m50(child) => "${child}: жума";
+
+  static String m51(name) => "${name} үчүн Fini\'ни кайра күйгүзүү";
+
+  static String m52(minutes) => "Күнүнө бир жолу ${minutes} мүнөткө чейин";
+
+  static String m53(name) =>
+      "${name} үчүн максат тандаңыз, калганын мен жасайм.";
+
+  static String m54(name) =>
+      "${name} менен иштеп жатам. Кийинки кадам дүйшөмбүдө.";
+
+  static String m55(name) =>
+      "${name} үчүн тыныгуудамын. Бардык эрежелер ошол бойдон калат.";
+
+  static String m56(count) =>
+      "${Intl.plural(count, other: '${count} иш чечимиңизди күтүп жатат.')}";
+
+  static String m57(name) =>
+      "${name} үчүн өзгөртүүлөрдү сунуштайм, сиз чечесиз.";
+
+  static String m58(on, total) => "${total} ичинен ${on} күйүк";
+
+  static String m59(count) =>
+      "${Intl.plural(count, zero: 'Бүгүн азырынча эч нерсе', other: 'Бүгүн ${count} иш')}";
+
+  static String m60(count) =>
+      "${Intl.plural(count, one: 'Акысыз сыноо · ${count} күн калды', other: 'Акысыз сыноо · ${count} күн калды')}";
+
+  static String m61(app, used, needed) =>
+      "${app}: бүгүн ${used}, тапшырма ${needed} сураган.";
+
+  static String m62(count) =>
+      "${Intl.plural(count, one: '1 сыйлык', other: '${count} сыйлык')}";
+
+  static String m63(name) => "${name} өчүрүлсүнбү?";
+
+  static String m64(count) =>
+      "${Intl.plural(count, one: 'Бүгүн 1 тапшырма', other: 'Бүгүн ${count} тапшырма')}";
+
+  static String m65(done, total) => "${total} ичинен ${done}";
+
+  static String m66(target) => "Азыр эле ${target}";
+
+  static String m67(time) => "күнүнө ${time}";
+
+  static String m68(target) =>
+      "Максатка жеттик: күнүнө ${target}. Ушундай кармайм.";
+
+  static String m69(target) =>
+      "iPhone\'до тиркемелердеги убакытты көрө албайм, ошондуктан максат дароо иштейт: күнүнө ${target}, кадамсыз.";
+
+  static String m70(target) =>
+      "Эртеңден баштап ${target}. Алгачкы күндөрү нааразылык болушу мүмкүн.";
+
+  static String m71(current, next, weeks) =>
+      "Бүгүнкү лимит ${current}. Кийинки дүйшөмбүдө ${next}, максат ${weeks} аптадан кийин.";
+
+  static String m72(start, target, weeks) =>
+      "Азыр күнүнө болжол менен ${start}. Ар дүйшөмбү кичине кадам, ${weeks} жумада ${target}.";
+
+  static String m73(name) => "${name}: телефон туташканда байкай баштайм.";
+
+  static String m74(seen, total, name) =>
+      "Байкап жатам: ${total} күндөн ${seen}-күн. Анан план ${name} чындап канча колдонгонунан башталат.";
+
+  static String m75(from, to) => "Экрансыз ${from}-${to}";
+
+  static String m76(n) => "${n}-ж";
+
+  static String m77(from, to) => "${from}-${to}";
+
+  static String m78(name) => "${name} чектелсинби?";
+
+  static String m79(name) => "${name} бөгөттөлдү";
+
+  static String m80(count) =>
+      "${Intl.plural(count, zero: 'Колдонмо жок', one: '1 колдонмо', other: '${count} колдонмо')}";
+
+  static String m81(name) =>
+      "${name} телефонунда Safini\'ни ачканда, орнотулган колдонмолор ушул жерде көрүнөт.";
+
+  static String m82(name) =>
+      "Apple ${name} колдонгон iPhone\'догу колдонмолордун тизмесин Safini\'ге окутпайт, ошондуктан лимиттерди азырынча бул экрандан тандоого болбойт.";
+
+  static String m83(date) => "Акыркы шайкештирүү: ${date}";
+
+  static String m84(name) => "${name}: телефондогу бардык колдонмолор";
+
+  static String m85(date) => "${date} карата";
+
+  static String m86(date) => "${date} карата оюн-зоок";
+
+  static String m87(count) => "${count} максат";
+
+  static String m88(band) =>
+      "Fini ${band} жашка ылайык маанилерди койду. Каалаганын бир басуу менен өзгөртүңүз.";
+
+  static String m89(count, name) =>
+      "План жумасына болжол менен ${count} саатты кайтарат: ${name} аны уйкуга, окууга жана досторго жумшайт.";
+
+  static String m90(name) =>
+      "«Азыр» сиздин болжолуңуз. Телефон туташканда Fini ${name} чындап канча убакыт өткөрөрүн көрөт.";
+
+  static String m91(name) =>
+      "Аткарылган тапшырмалар тыйын берет. Сиз бир басуу менен ырастайсыз, ${name} аларды мүнөткө же белекке жумшайт.";
+
+  static String m92(name) => "${name} кошумча убакыт табат";
+
+  static String m93(name) =>
+      "Safini\'ни ${name} колдонгон телефонго орнотуп, кодду сканерлеңиз. План дароо иштей баштайт.";
+
+  static String m94(name) => "Телефонду туташтырыңыз: ${name}";
+
+  static String m95(name) => "${name} кайсы телефонду колдонот?";
+
+  static String m96(name) =>
+      "Fini ар дүйшөмбүдө лимитти бир аз азайтат, ошондуктан ${name} көнүүгө үлгүрөт. Жумшак баштаңыз, каалаган жумада ылдамдатса болот.";
+
+  static String m97(count) => "Ар дүйшөмбүдө кичине кадам, ${count} жума";
+
+  static String m98(count) => "Чоңураак кадамдар, ${count} жума";
+
+  static String m99(name) => "План: ${name}";
+
+  static String m100(time, date) => "${date} карата күнүнө ${time}";
+
+  static String m101(time) => "Эртеңден күнүнө ${time}";
+
+  static String m102(from, to, goals) => "Күнүнө ${from} → ${to} · ${goals}";
+
+  static String m103(name) => "${name} · бүгүн";
+
+  static String m104(name, time) => "${name}: күнүнө ${time}";
+
+  static String m105(band) => "${band} жаш үчүн лимиттер";
+
+  static String m106(from, to) => "Дүйшөмбү кадамдары, ${from} → ${to}";
+
+  static String m107(name) =>
+      "Болжолдуу айтсаңыз болот. Телефон туташканда Fini ${name} чындап канча убакыт өткөрөрүн өлчөйт.";
+
+  static String m108(name) => "Окуу күнү ${name} экранда канча убакыт өткөрөт?";
+
+  static String m109(name) => "Максаттар: ${name}";
+
+  static String m110(step, total) => "${step} / ${total}";
+
+  static String m111(time, name) =>
+      "Күнүнө ${time} болсо, ${name} 18 жашка чейин";
+
+  static String m112(now, age, target, freed) =>
+      "Жообуңуз боюнча: ${age} жаштан 18ге чейин күнүнө ${now}. Күнүнө ${target} план күн сайын ${freed} бошотот, жумасына 7 күн.";
+
+  static String m113(count) => "${count} жума";
+
+  static String m114(years) => "${years} жыл";
+
+  static String m115(name) =>
+      "Safini каталогунан колдонмону тандаңыз. Андан кийин ${name} аны iPhone түзмөгүндөгү экран убактысын жөндөөдө орнотулган колдонмо менен байланыштырат.";
+
+  static String m116(apps) => "${apps} · бүгүнкүгө бүттү";
+
+  static String m117(minutes) => "Ата-энеден ${minutes} суроо";
+
+  static String m118(parent, minutes) => "${parent}: ооба, +${minutes}";
+
+  static String m119(minutes) => "Ооба: +${minutes}. Тапшырмалар аткарылды.";
+
+  static String m120(limit) => "Үй-бүлөлүк план боюнча оюнга күнүнө ${limit}.";
+
+  static String m121(limit) => "Үй-бүлөлүк план боюнча күнүнө ${limit}.";
+
+  static String m122(limit) =>
+      "Үй-бүлөлүк план боюнча лентага күнүнө ${limit}.";
+
+  static String m123(time) => "+${time} монета үчүн";
+
+  static String m124(name, time) => "${name}: бүгүнгө ${time} калды";
+
+  static String m125(time) => "Кайра ${time} ачылат";
+
+  static String m126(time) => "Күнүнө ${time}";
+
+  static String m127(time) => "Бүгүн ${time} калды";
+
+  static String m128(step, total) => "${total} ичинен ${step}";
+
+  static String m129(name, time) => "${name} бүгүн ${time} колдонду";
+
+  static String m130(time) => "Экрандар ${time} чейин эс алат";
+
+  static String m131(time) => "Кечки тамак ${time} чейин";
+
+  static String m132(time) => "Сабак ${time} чейин";
+
+  static String m133(name) => "${name}: колдонмолор";
+
+  static String m134(level) => "${level}-деңгээлдеги баатыр";
+
+  static String m135(level) => "${level}-деңгээл";
+
+  static String m136(name) => "${name}: телефон · бүгүн";
+
+  static String m137(count) =>
+      "${Intl.plural(count, one: '${count} мүнөт', other: '${count} мүнөт')}";
+
+  static String m138(minutes) => "${minutes} мүн калды";
+
+  static String m139(minutes) => "Бүгүн ${minutes} мүн калды";
+
+  static String m140(minutes) =>
+      "${Intl.plural(minutes, one: '1 мүнөт калды', other: '${minutes} мүнөт калды')}";
+
+  static String m141(count) =>
+      "${Intl.plural(count, one: 'Дагы 1 монета керек', other: 'Дагы ${count} монета керек')}";
+
+  static String m142(app) => "Көбү ${app} ичинде";
+
+  static String m143(count) =>
+      "${Intl.plural(count, one: '1 күн катары менен', other: '${count} күн катары менен')}";
+
+  static String m144(name) => "${name} үчүн эмнени өзгөрткүңүз келет?";
+
+  static String m145(from, to) =>
+      "${from} баштап ${to} чейин колдонмолор жабык.";
+
+  static String m146(name) =>
+      "${name} телефону туташканда, кадимки күндү үйрөнөм. Азырынча эч нерсе өзгөрбөйт.";
+
+  static String m147(age) =>
+      "Ишенбей жатасызбы? Бул ${age} жаш үчүн биздин сунуштар. Аларды каалаган убакта өзгөртсө болот.";
+
+  static String m148(day) => "${day}-күн";
+
+  static String m149(name) =>
+      "Кайда жеткиңиз келет. Fini ${name} баланы кадам сайын ошого жеткирет.";
+
+  static String m150(total) => "${total} ичинен";
+
+  static String m151(name, coins) => "${name} · ${coins} төлөндү";
+
+  static String m152(name) => "Safini\'ни ${name} телефонуна орнотуңуз";
+
+  static String m153(percent) => "Кийинки деңгээлге ${percent}%";
+
+  static String m154(name) => "Телефон туташты! ${name} байланышта.";
+
+  static String m155(to) => "Максат дароо иштейт: күнүнө ${to}.";
+
+  static String m156(from, to) =>
+      "Өткөн жумада ${from} күн сайын бүттү. Бир жумага ${to} чейин жеңилдетебизби?";
+
+  static String m157(to) =>
+      "Өткөн жумада лимит бир да жолу бүткөн жок. Азыр эле күнүнө ${to} кылалыбы?";
+
+  static String m158(to) => "Дароо максатка өттүк: күнүнө ${to}.";
+
+  static String m159(to) => "Байкоодон кийин план күнүнө ${to} менен башталды.";
+
+  static String m160(from, to, target) =>
+      "Дүйшөмбү кадамы: күнүнө ${from} ден ${to} чейин, максат ${target}.";
+
+  static String m161(used, limit) => "Бүгүн ${limit} ичинен ${used}";
+
+  static String m162(limit) => "Бүгүнкү ${limit} бүттү";
+
+  static String m163(coins) =>
+      "Кармалды: ${coins}. Тапшырганда «Тапшырылды» деп белгилеңиз.";
+
+  static String m164(name, prize) => "${name} сурап жатат: ${prize}";
+
+  static String m165(name) =>
+      "${name} белек сураганда, анын монеталары кармалып турат. Тапшырганда «Тапшырылды» деп белгилеңиз же баш тартыңыз - монеталар кайтып келет.";
+
+  static String m166(name) => "${name} бул белекти сурап жатат";
+
+  static String m167(name) =>
+      "${name} монета топтой турган чыныгы белектер. Аларды сиз тапшырасыз.";
+
+  static String m168(name) => "Белектер: ${name}";
+
+  static String m169(date) => "${date} чейин активдүү";
+
+  static String m170(price) => "айына ${price}";
+
+  static String m171(price) => "жылына ${price}";
+
+  static String m172(date) => "${date} узартылат";
+
+  static String m173(percent) => "${percent}% үнөмдөө";
+
+  static String m174(count) =>
+      "${Intl.plural(count, other: '${count} күн акысыз')}";
+
+  static String m175(count) =>
+      "${Intl.plural(count, other: '${count} ай акысыз')}";
+
+  static String m176(trial, price) => "${trial}, андан кийин ${price}";
+
+  static String m177(date) => "Акысыз мезгил ${date} чейин";
+
+  static String m178(count) =>
+      "${Intl.plural(count, other: '${count} жума акысыз')}";
+
+  static String m179(count) =>
+      "${Intl.plural(count, other: '${count} жыл акысыз')}";
+
+  static String m180(name) => "Эмне өзгөрөт: ${name}";
+
+  static String m181(price) =>
+      "Айына ${price}. Андан мурун жокко чыгарсаңыз, эч нерсе төлөбөйсүз.";
+
+  static String m182(price) =>
+      "Жылына ${price}. Андан мурун жокко чыгарсаңыз, эч нерсе төлөбөйсүз.";
+
+  static String m183(count) => "${count} күн";
+
+  static String m184(name, target, date) =>
+      "План: ${name} · ${date} карата күнүнө ${target}";
+
+  static String m185(length) => "${length} акысыз";
+
+  static String m186(count) => "${count} ай";
+
+  static String m187(price) => "Айына ${price}";
+
+  static String m188(price) => "Жумасына болгону ${price}";
+
+  static String m189(length) => "Тынч кечтер, ${length} акысыз";
+
+  static String m190(length) => "Планды ${length} акысыз баштаңыз";
+
+  static String m191(length) => "Safini Pro ${length} акысыз";
+
+  static String m192(date) => "Бүгүн, ${date}";
+
+  static String m193(price) => "Айына ${price}. Каалаган убакта жокко чыгаруу.";
+
+  static String m194(length, price) =>
+      "${length} акысыз, анан жылына ${price}. Каалаган убакта жокко чыгаруу.";
+
+  static String m195(price) =>
+      "Жылына ${price}. Каалаган убакта жокко чыгаруу.";
+
+  static String m196(name) =>
+      "Аны ${name} жаңы телефонунда «Мен баламын» бөлүмүнө жазыңыз. Монеталар, тапшырмалар жана тарых ошол жакка өтөт, ал эми эски телефондо лимиттер иштебей калат.";
+
+  static String m197(cost, time) =>
+      "Бала күнүмдүк лимиттен тышкары ${time} ачуу үчүн ${cost} монета сарптай алат.";
+
+  static String m198(minutes) => "${minutes} мүн калды";
+
+  static String m199(name) =>
+      "Бул «${name}» баланын аккаунтун жана ага байланышкан бардык маалыматты, анын ичинде тапшырмаларды, монеталарды жана колдонмо жөндөөлөрүн биротоло өчүрөт. Муну кайтарууга болбойт.";
+
+  static String m200(name) => "«${name}» аккаунтун өчүрөсүзбү?";
+
+  static String m201(name) => "«${name}» аккаунту биротоло өчүрүлдү.";
+
+  static String m202(name) => "${name} үчүн сактоо";
+
+  static String m203(name) => "${name} үчүн сакталды";
+
+  static String m204(count) => "Бардык ${count} колдонмону көрсөтүү";
+
+  static String m205(code) => "Код ${code} · колдонмо лимиттери өчөт";
+
+  static String m206(name) => "${name} чыккысы келет";
+
+  static String m207(count) =>
+      "${Intl.plural(count, one: 'Код туура эмес. 1 аракет калды.', other: 'Код туура эмес. ${count} аракет калды.')}";
+
+  static String m208(count) =>
+      "${Intl.plural(count, one: '1 тапшырма', other: '${count} тапшырма')}";
+
+  static String m209(app, used, needed) =>
+      "Fini: ${app}, бүгүн ${needed} ичинен ${used}";
+
+  static String m210(note) => "Fini: ${note}";
+
+  static String m211(tasks, coins) => "${tasks} · ${coins}";
+
+  static String m212(scope, tasks) => "${scope} · ${tasks}";
+
+  static String m213(tasks, coins) => "${tasks} калды - ${coins} күтүп турат";
+
+  static String m214(time) => "${time} калды";
+
+  static String m215(time) => "${time} колдонулду";
+
+  static String m216(count) => "дагы ${count}";
+
+  static String m217(step, total) => "${total} ичинен ${step}";
+
+  static String m218(name) =>
+      "Күтүлбөгөн төлөм жок. Эскертүү жана тапшырма суроолору келиши үчүн билдирмелерди күйгүзүңүз: ${name}.";
+
+  static String m219(date) => "${date}, 2 күн мурун";
+
+  static String m220(name) => "${name} убакыт сурайт";
+
+  static String m221(name, length) =>
+      "Fini планды ${length} акысыз жүргүзөт: ${name} лимиттерин көрөт, сиз прогрессти көрөсүз. Үйдө жеңилдебесе, эч нерсе төлөбөйсүз.";
+
+  static String m222(name) =>
+      "Аны ${name} телефонунда «Мен баламын» бөлүмүнө жазыңыз.";
+
+  static String m223(used, limit) => "${used} колдонулду / ${limit} лимит";
+
+  static String m224(used) => "${used} · лимитсиз";
+
+  static String m225(used, limit) => "${used} / ${limit}";
+
+  static String m226(used, limit) => "${used} / ${limit} · ашып кетти";
+
+  static String m227(time) => "бүгүн ${time}";
+
+  static String m228(seconds) => "${seconds} сек калды";
+
+  static String m229(count) =>
+      "${Intl.plural(count, one: '1 күтүүдө', other: '${count} күтүүдө')}";
+
+  static String m230(name) => "${name} телефонун күтүүдөбүз…";
+
+  static String m231(name) => "Баасын коюңуз, ал дүкөнгө түшөт: ${name}.";
+
+  static String m232(name, prize) => "${name} кыялданат: ${prize}";
+
+  static String m233(name, coins) => "${name} · ${coins}";
+
+  static String m234(age) =>
+      "${Intl.plural(age, one: '1 жашта', other: '${age} жашта')}";
+
+  static String m235(count) =>
+      "${Intl.plural(count, one: 'Дагы 1 монета керек.', other: 'Дагы ${count} монета керек.')}";
+
+  static String m236(name) => "${name} (сиз)";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "achievements": MessageLookupByLibrary.simpleMessage("Жетишкендиктер"),
+    "activeTasks": MessageLookupByLibrary.simpleMessage("Активдүү тапшырмалар"),
+    "addAChild": MessageLookupByLibrary.simpleMessage("Бала кошуу"),
+    "addAPrize": MessageLookupByLibrary.simpleMessage("Белек кошуу"),
+    "addAnApp": MessageLookupByLibrary.simpleMessage("Колдонмо кошуу"),
+    "addAnAppLimit": MessageLookupByLibrary.simpleMessage(
+      "Колдонмого лимит кошуу",
+    ),
+    "addAnotherApp": MessageLookupByLibrary.simpleMessage("Колдонмо кошуу"),
+    "addAnotherChild": MessageLookupByLibrary.simpleMessage("Бала кошуу"),
+    "addAppAction": MessageLookupByLibrary.simpleMessage("Кошуу"),
+    "addChild": MessageLookupByLibrary.simpleMessage("Бала кошуу"),
+    "addLimitAction": MessageLookupByLibrary.simpleMessage("Лимит кошуу"),
+    "addPhoto": MessageLookupByLibrary.simpleMessage("Сүрөт кошуу"),
+    "addPrizeFor": m0,
+    "addShort": MessageLookupByLibrary.simpleMessage("Кошуу"),
+    "addToEveryonesList": MessageLookupByLibrary.simpleMessage("Баарына кошуу"),
+    "addToList": m1,
+    "addToStore": MessageLookupByLibrary.simpleMessage("Дүкөнгө кошуу"),
+    "admin": MessageLookupByLibrary.simpleMessage("Админ"),
+    "ageAndGender": m2,
+    "ageFieldLabel": MessageLookupByLibrary.simpleMessage("Жашы"),
+    "ageLabel": m3,
+    "ageMustBeInteger": MessageLookupByLibrary.simpleMessage(
+      "Жашы сан болушу керек.",
+    ),
+    "ageRange": MessageLookupByLibrary.simpleMessage(
+      "Жашы 0дөн 18ге чейин болушу керек.",
+    ),
+    "ageRequired": MessageLookupByLibrary.simpleMessage("Жашын көрсөтүңүз."),
+    "alertDigestSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Жекшемби кечинде кыскача маалымат",
+    ),
+    "alertDigestTitle": MessageLookupByLibrary.simpleMessage(
+      "Жуманын жыйынтыгы",
+    ),
+    "alertLimitsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Баланын убактысы бүткөндө",
+    ),
+    "alertLimitsTitle": MessageLookupByLibrary.simpleMessage("Лимит бүттү"),
+    "alertSaveFailed": MessageLookupByLibrary.simpleMessage(
+      "Сактоо мүмкүн болгон жок. Интернетти текшерип, кайра аракет кылыңыз.",
+    ),
+    "alertSubmissionsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Бала тапшырманы жөнөткөн замат",
+    ),
+    "alertSubmissionsTitle": MessageLookupByLibrary.simpleMessage(
+      "Текшерүүгө тапшырмалар",
+    ),
+    "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
+      "Баланын телефонундагы коргоо тууралуу эскертмелер ар дайым келет.",
+    ),
+    "allCaughtUp": MessageLookupByLibrary.simpleMessage("Баары текшерилди"),
+    "allDoneToday": MessageLookupByLibrary.simpleMessage(
+      "Бүгүнкүнү баары аткарылды",
+    ),
+    "allDoneTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Бардык тапшырмалар жактырылды, монеталар капчыгыңда.",
+    ),
+    "allTasks": MessageLookupByLibrary.simpleMessage("Бардык тапшырмалар"),
+    "alwaysAllowedNoRedemption": MessageLookupByLibrary.simpleMessage(
+      "Ар дайым ачык · алмашуусуз",
+    ),
+    "appLimits": MessageLookupByLibrary.simpleMessage("Колдонмо лимиттери"),
+    "appLimitsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Күнүмдүк экран убактысына лимит коюңуз",
+    ),
+    "appLock": MessageLookupByLibrary.simpleMessage("Колдонмо кулпусу"),
+    "appLockChange": MessageLookupByLibrary.simpleMessage("PIN\'ди алмаштыруу"),
+    "appLockChanged": MessageLookupByLibrary.simpleMessage("PIN жаңыртылды"),
+    "appLockConfirmNewPin": MessageLookupByLibrary.simpleMessage(
+      "Жаңы PIN\'ди кайра жазыңыз",
+    ),
+    "appLockConfirmPin": MessageLookupByLibrary.simpleMessage("Кайра жазыңыз"),
+    "appLockCreatePin": MessageLookupByLibrary.simpleMessage(
+      "4 сандуу PIN ойлоп табыңыз",
+    ),
+    "appLockCurrentPin": MessageLookupByLibrary.simpleMessage(
+      "Учурдагы PIN\'ди жазыңыз",
+    ),
+    "appLockDisabled": MessageLookupByLibrary.simpleMessage(
+      "Колдонмо кулпусу өчүрүлдү",
+    ),
+    "appLockEnabled": MessageLookupByLibrary.simpleMessage(
+      "Колдонмо кулпусу күйгүзүлдү",
+    ),
+    "appLockEnterPin": MessageLookupByLibrary.simpleMessage(
+      "PIN-кодду жазыңыз",
+    ),
+    "appLockForgot": MessageLookupByLibrary.simpleMessage(
+      "Аккаунттан чыгып, кайра кириңиз. Бул телефондогу PIN өчүрүлөт.",
+    ),
+    "appLockForgotAction": MessageLookupByLibrary.simpleMessage(
+      "Сыр сөздү унуттуңузбу?",
+    ),
+    "appLockInvalidPin": MessageLookupByLibrary.simpleMessage("4 сан керек"),
+    "appLockLockout": MessageLookupByLibrary.simpleMessage(
+      "Аракет өтө көп болду. Бир аз күтүңүз.",
+    ),
+    "appLockMismatch": MessageLookupByLibrary.simpleMessage(
+      "PIN-коддор дал келген жок. Кайра аракет кылыңыз.",
+    ),
+    "appLockNewPin": MessageLookupByLibrary.simpleMessage("Жаңы PIN-код"),
+    "appLockOff": MessageLookupByLibrary.simpleMessage("Өчүк"),
+    "appLockOffHint": MessageLookupByLibrary.simpleMessage(
+      "4 сандуу PIN ушул телефондо гана сакталат. Аны баштапкы абалга келтирүү үчүн аккаунттан чыгыңыз.",
+    ),
+    "appLockOn": MessageLookupByLibrary.simpleMessage("Күйүк"),
+    "appLockSignOut": MessageLookupByLibrary.simpleMessage("Чыгуу"),
+    "appLockSignOutFailed": MessageLookupByLibrary.simpleMessage(
+      "Чыгуу мүмкүн болгон жок. Кайра аракет кылыңыз.",
+    ),
+    "appLockStorageError": MessageLookupByLibrary.simpleMessage(
+      "PIN\'ди бул телефондо сактоо мүмкүн болгон жок.",
+    ),
+    "appLockSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Safini ачылганда PIN суроо",
+    ),
+    "appLockWrongPin": MessageLookupByLibrary.simpleMessage("PIN туура эмес"),
+    "appName": MessageLookupByLibrary.simpleMessage("SAFINI"),
+    "appRuleChildChanged": MessageLookupByLibrary.simpleMessage(
+      "Башка бала тандалды. Эрежени жаап, кайра ачыңыз.",
+    ),
+    "appTimeItem": m4,
+    "appTimeMinutes": m5,
+    "appTimeTab": MessageLookupByLibrary.simpleMessage("Колдонмолор"),
+    "approve": MessageLookupByLibrary.simpleMessage("Жактыруу"),
+    "approvePayCoins": m6,
+    "approvedBy": m7,
+    "approvedLabel": MessageLookupByLibrary.simpleMessage("Жактырылды"),
+    "approvedTaskConflict": MessageLookupByLibrary.simpleMessage(
+      "Жактырылган тапшырманы өзгөртүүгө же өчүрүүгө болбойт.",
+    ),
+    "approvedWhen": m8,
+    "apps": MessageLookupByLibrary.simpleMessage("Колдонмолор"),
+    "askForPrize": MessageLookupByLibrary.simpleMessage("Суроо"),
+    "askForSomethingNew": MessageLookupByLibrary.simpleMessage(
+      "Жаңы нерсе сура - ата-энең аны дүкөнгө кошот.",
+    ),
+    "askForThis": MessageLookupByLibrary.simpleMessage("Азыр ачуу"),
+    "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
+      "Аккаунтуңду өчүргүң келсе, ата-энеңден сура.",
+    ),
+    "askToRedo": MessageLookupByLibrary.simpleMessage("Кайра аткарууну суроо"),
+    "askedToRedoBy": m9,
+    "askedToRedoLabel": MessageLookupByLibrary.simpleMessage("Кайра аткарууга"),
+    "avatarItem": MessageLookupByLibrary.simpleMessage("Аватар буюму"),
+    "avatarItemsTab": MessageLookupByLibrary.simpleMessage("Буюмдар"),
+    "avatarTabAccessories": MessageLookupByLibrary.simpleMessage(
+      "Аксессуарлар",
+    ),
+    "avatarTabCharacters": MessageLookupByLibrary.simpleMessage("Каармандар"),
+    "avatarTabHead": MessageLookupByLibrary.simpleMessage("Баш кийим"),
+    "avatarTabVehicles": MessageLookupByLibrary.simpleMessage("Транспорт"),
+    "averagePerDay": m10,
+    "backToSignIn": MessageLookupByLibrary.simpleMessage("Кирүүгө кайтуу"),
+    "badgeCoins": m11,
+    "badgeTasksDone": m12,
+    "badges": MessageLookupByLibrary.simpleMessage("Белгилер"),
+    "blockCompletely": MessageLookupByLibrary.simpleMessage(
+      "Толугу менен бөгөттөө",
+    ),
+    "blockSegment": MessageLookupByLibrary.simpleMessage("Бөгөттөө"),
+    "bothParentsSee": MessageLookupByLibrary.simpleMessage(
+      "Бардык чакырылган чоңдор бирдей тапшырмаларды көрүп, аларды жактыра алышат.",
+    ),
+    "budgetEnabled": MessageLookupByLibrary.simpleMessage("Күйүк"),
+    "budgetExplanation": MessageLookupByLibrary.simpleMessage(
+      "Жалпы лимит бүткөндө Safini башкарган колдонмолор тындырылат. Ар бир колдонмонун өз лимити да иштейт. Телефон, Билдирүүлөр жана Safini эрежеси жок колдонмолор ачык бойдон калат.",
+    ),
+    "budgetMinutesError": MessageLookupByLibrary.simpleMessage(
+      "0дөн 1440ка чейинки бүтүн санды жазыңыз.",
+    ),
+    "budgetMinutesHint": MessageLookupByLibrary.simpleMessage(
+      "0 мүнөт Safini башкарган колдонмолорду тындырат.",
+    ),
+    "budgetNoFreeTime": MessageLookupByLibrary.simpleMessage(
+      "Акысыз убакыт жок",
+    ),
+    "budgetOffExplanation": MessageLookupByLibrary.simpleMessage(
+      "Колдонмолордун өз лимиттери гана иштейт. Бүгүн колдонулган убакыт сакталат.",
+    ),
+    "budgetPaused": MessageLookupByLibrary.simpleMessage(
+      "Safini башкарган колдонмолор күнүмдүк лимит жаңырганга чейин тындырылды.",
+    ),
+    "budgetPausedUntil": m13,
+    "budgetRemaining": MessageLookupByLibrary.simpleMessage("Калды"),
+    "budgetResetAt": m14,
+    "budgetScope": MessageLookupByLibrary.simpleMessage(
+      "Safini башкарган колдонмолор үчүн",
+    ),
+    "budgetUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Жалпы лимит тууралуу маалымат жеткиликсиз. Жаңыртуу үчүн ылдый тартыңыз.",
+    ),
+    "budgetUsageUnknown": MessageLookupByLibrary.simpleMessage(
+      "iPhone үчүн колдонуу отчеттору жакында чыгат.",
+    ),
+    "budgetUsedToday": MessageLookupByLibrary.simpleMessage("Бүгүн колдонулду"),
+    "buyIt": MessageLookupByLibrary.simpleMessage("Сатып ал! 🎉"),
+    "buyMoreTime": MessageLookupByLibrary.simpleMessage(
+      "Дагы убакыт сатып алуу",
+    ),
+    "buysLabel": MessageLookupByLibrary.simpleMessage("Берет"),
+    "canBuyExtraTime": MessageLookupByLibrary.simpleMessage(
+      "Кошумча убакыт сатып алса болот",
+    ),
+    "canBuyExtraTimeHint": MessageLookupByLibrary.simpleMessage(
+      "Өчүк болсо, күнүмдүк лимит акыркы",
+    ),
+    "cancel": MessageLookupByLibrary.simpleMessage("Жокко чыгаруу"),
+    "catAll": MessageLookupByLibrary.simpleMessage("Баары"),
+    "catFitness": MessageLookupByLibrary.simpleMessage("Спорт"),
+    "catHealth": MessageLookupByLibrary.simpleMessage("Ден соолук"),
+    "catHome": MessageLookupByLibrary.simpleMessage("Үй"),
+    "catLearn": MessageLookupByLibrary.simpleMessage("Окуу"),
+    "catLogic": MessageLookupByLibrary.simpleMessage("Логика"),
+    "catOther": MessageLookupByLibrary.simpleMessage("Башка"),
+    "catOutdoor": MessageLookupByLibrary.simpleMessage("Сыртта"),
+    "catSchool": MessageLookupByLibrary.simpleMessage("Мектеп"),
+    "categoryAll": MessageLookupByLibrary.simpleMessage("Баары"),
+    "categoryFitness": MessageLookupByLibrary.simpleMessage("Спорт"),
+    "categoryLearn": MessageLookupByLibrary.simpleMessage("Окуу"),
+    "categoryLogic": MessageLookupByLibrary.simpleMessage("Логика"),
+    "changeAvatar": MessageLookupByLibrary.simpleMessage("Аватарды алмаштыруу"),
+    "changeLanguage": MessageLookupByLibrary.simpleMessage("Тилди өзгөртүү"),
+    "changeOutfit": MessageLookupByLibrary.simpleMessage(
+      "Кийимди, чачты жана башкаларды алмаштыр",
+    ),
+    "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Баланы чакыруу коду",
+    ),
+    "childProgressTitle": m15,
+    "childTasksSubtitle": m16,
+    "childUpdatedSuccess": MessageLookupByLibrary.simpleMessage(
+      "Баланын профили жаңыртылды.",
+    ),
+    "chooseFromLibrary": MessageLookupByLibrary.simpleMessage(
+      "Галереядан тандоо",
+    ),
+    "chooseTaskBody": MessageLookupByLibrary.simpleMessage(
+      "Даяр тапшырманы тандаңыз же өзүңүз түзүңүз.",
+    ),
+    "chooseTaskTitle": MessageLookupByLibrary.simpleMessage("Тапшырма түзүү"),
+    "chooseYourRole": MessageLookupByLibrary.simpleMessage(
+      "Ролуңузду тандаңыз",
+    ),
+    "cleanTheRoom": MessageLookupByLibrary.simpleMessage("Бөлмөнү жыйнаштыруу"),
+    "close": MessageLookupByLibrary.simpleMessage("Жабуу"),
+    "codeCopied": MessageLookupByLibrary.simpleMessage("Код көчүрүлдү"),
+    "codeIsReady": m17,
+    "coinCount": m18,
+    "coinCountShort": m19,
+    "coins": MessageLookupByLibrary.simpleMessage("Монеталар"),
+    "coinsCount": m20,
+    "coinsPaidAfterApproval": MessageLookupByLibrary.simpleMessage(
+      "Монеталар сиз жактыргандан кийин гана берилет. Кайталанма тапшырмалар эртеси күнү кайра чыгат.",
+    ),
+    "coinsReward": m21,
+    "coinsText": MessageLookupByLibrary.simpleMessage("Монеталар"),
+    "comingSoon": MessageLookupByLibrary.simpleMessage("Жакында!"),
+    "comingSoonSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Дагы кызыктуу нерселерди кошуп жатабыз. Кийинчерээк кайра кел!",
+    ),
+    "completeDailyQuests": MessageLookupByLibrary.simpleMessage(
+      "Көбүрөөк монета топтоо үчүн күнүмдүк тапшырмаларды аткар!",
+    ),
+    "completed": MessageLookupByLibrary.simpleMessage("Аткарылды"),
+    "continueAction": MessageLookupByLibrary.simpleMessage("Улантуу"),
+    "copy": MessageLookupByLibrary.simpleMessage("Көчүрүү"),
+    "copyCode": MessageLookupByLibrary.simpleMessage("Кодду көчүрүү"),
+    "costsLabel": MessageLookupByLibrary.simpleMessage("Баасы"),
+    "createAnInviteCode": MessageLookupByLibrary.simpleMessage(
+      "Чакыруу кодун түзүү",
+    ),
+    "createChildButton": MessageLookupByLibrary.simpleMessage("Баланы түзүү"),
+    "createChildInviteCode": MessageLookupByLibrary.simpleMessage(
+      "Бала үчүн код түзүү",
+    ),
+    "createChildProfileSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Баланы үй-бүлөгө кошуу үчүн төмөнкү маалыматтарды толтуруңуз.",
+    ),
+    "createChildProfileTitle": MessageLookupByLibrary.simpleMessage(
+      "Баланын профилин түзүү",
+    ),
+    "createFamilyAction": MessageLookupByLibrary.simpleMessage("Үй-бүлө түзүү"),
+    "createFamilySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлө мейкиндигин түзүп, башкаларды чакырыңыз",
+    ),
+    "createOrJoinFamily": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлө түзүңүз же чакыруу коду менен кошулуңуз.",
+    ),
+    "createParentInviteCode": MessageLookupByLibrary.simpleMessage(
+      "Ата-эне үчүн код түзүү",
+    ),
+    "createTaskAddButton": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма кошуу",
+    ),
+    "createTaskCategoryDailyChore": MessageLookupByLibrary.simpleMessage(
+      "Үй иши",
+    ),
+    "createTaskCategoryEducational": MessageLookupByLibrary.simpleMessage(
+      "Окуу",
+    ),
+    "createTaskCategoryHobby": MessageLookupByLibrary.simpleMessage("Хобби"),
+    "createTaskCategoryOther": MessageLookupByLibrary.simpleMessage("Башка"),
+    "createTaskCategoryTitle": MessageLookupByLibrary.simpleMessage(
+      "Категория",
+    ),
+    "createTaskNameHint": MessageLookupByLibrary.simpleMessage(
+      "мис. Бөлмөңдү жыйна",
+    ),
+    "createTaskNameLabel": MessageLookupByLibrary.simpleMessage("Аталышы"),
+    "createTaskPickEmojiLabel": MessageLookupByLibrary.simpleMessage(
+      "Эмодзи тандаңыз",
+    ),
+    "createTaskRewardLabel": MessageLookupByLibrary.simpleMessage(
+      "Сыйлык (Убакыт монеталары)",
+    ),
+    "createTaskSaveButton": MessageLookupByLibrary.simpleMessage("Сактоо"),
+    "createTaskSheetTitle": MessageLookupByLibrary.simpleMessage(
+      "Жаңы тапшырма",
+    ),
+    "customizeAvatar": MessageLookupByLibrary.simpleMessage(
+      "Аватарды ыңгайлаштыруу",
+    ),
+    "dailyAllowanceFor": m22,
+    "dailyChore": MessageLookupByLibrary.simpleMessage("Күнүмдүк иш"),
+    "dailyLimit": MessageLookupByLibrary.simpleMessage("Күнүмдүк лимит"),
+    "dailyLimitAppRuleMeaning": MessageLookupByLibrary.simpleMessage(
+      "Колдонмонун өз лимити аны эртерээк токтото алат.",
+    ),
+    "dailyLimitAvailableMeaning": MessageLookupByLibrary.simpleMessage(
+      "Телефон, Билдирүүлөр жана Safini эрежеси жок колдонмолор ачык бойдон калат.",
+    ),
+    "dailyLimitSharedMeaning": MessageLookupByLibrary.simpleMessage(
+      "Бир жалпы лимит Safini башкарган бардык колдонмолорго тиешелүү.",
+    ),
+    "dailyLimitValue": m23,
+    "dateToday": MessageLookupByLibrary.simpleMessage("Бүгүн"),
+    "dateTomorrow": MessageLookupByLibrary.simpleMessage("Эртең"),
+    "dateYesterday": MessageLookupByLibrary.simpleMessage("Кечээ"),
+    "dayStreak": MessageLookupByLibrary.simpleMessage("Катары менен күндөр"),
+    "deleteAccount": MessageLookupByLibrary.simpleMessage("Аккаунтту өчүрүү"),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Аккаунтту өчүрөсүзбү?",
+    ),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "Сессияңыз жараксыз. Аккаунтту өчүрүүдөн мурун кайра кириңиз.",
+    ),
+    "deleteAccountParentConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Аккаунтуңуз жана жеке маалыматтарыңыз биротоло өчүрүлөт. Эгер сиз жалгыз ата-эне болсоңуз, үй-бүлө жана балдардын бардык аракеттери да өчүрүлөт. Муну кайтарууга болбойт.",
+    ),
+    "deleteAccountRetry": MessageLookupByLibrary.simpleMessage(
+      "Аккаунтту өчүрүү убактылуу жеткиликсиз. Кайра аракет кылыңыз.",
+    ),
+    "deleteTaskBody": MessageLookupByLibrary.simpleMessage(
+      "Муну кайтарууга болбойт.",
+    ),
+    "deleteTaskButton": MessageLookupByLibrary.simpleMessage("Өчүрүү"),
+    "deleteTaskTitle": MessageLookupByLibrary.simpleMessage(
+      "Тапшырманы өчүрөсүзбү?",
+    ),
+    "deletingAccount": MessageLookupByLibrary.simpleMessage(
+      "Аккаунт өчүрүлүүдө…",
+    ),
+    "detailsFieldLabel": MessageLookupByLibrary.simpleMessage("Чоо-жайы"),
+    "detailsSection": MessageLookupByLibrary.simpleMessage("Маалыматтар"),
+    "displayNameFallback": MessageLookupByLibrary.simpleMessage("Ата-эне"),
+    "doHomework": MessageLookupByLibrary.simpleMessage(
+      "Үй тапшырмасын аткаруу",
+    ),
+    "doThisNext": MessageLookupByLibrary.simpleMessage("Кийинкиси"),
+    "doneAction": MessageLookupByLibrary.simpleMessage("Даяр"),
+    "doneTaskSheetTitle": MessageLookupByLibrary.simpleMessage(
+      "Аткарылган тапшырма",
+    ),
+    "doneToday": MessageLookupByLibrary.simpleMessage("Аткарылды"),
+    "earnMoreCoins": MessageLookupByLibrary.simpleMessage(
+      "Көбүрөөк монета топто",
+    ),
+    "earnedToday": MessageLookupByLibrary.simpleMessage("Топтолду"),
+    "edit": MessageLookupByLibrary.simpleMessage("Өзгөртүү"),
+    "editChild": MessageLookupByLibrary.simpleMessage("Баланы өзгөртүү"),
+    "editMyProfile": MessageLookupByLibrary.simpleMessage(
+      "Профилимди өзгөртүү",
+    ),
+    "editName": m24,
+    "editPrize": MessageLookupByLibrary.simpleMessage("Белекти өзгөртүү"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("Профилди өзгөртүү"),
+    "editProfileSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Баланын маалыматтарын төмөндө жаңыртыңыз.",
+    ),
+    "editTaskSheetTitle": MessageLookupByLibrary.simpleMessage(
+      "Тапшырманы өзгөртүү",
+    ),
+    "educational": MessageLookupByLibrary.simpleMessage("Билим"),
+    "emailHint": MessageLookupByLibrary.simpleMessage("aty@mysal.kg"),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Эл. почта"),
+    "emailRequired": MessageLookupByLibrary.simpleMessage(
+      "Туура email дарегин жазыңыз",
+    ),
+    "emailSignInDescription": MessageLookupByLibrary.simpleMessage(
+      "Safini аккаунтуңуздун email дареги менен сыр сөзүн жазыңыз.",
+    ),
+    "emailSignInTitle": MessageLookupByLibrary.simpleMessage(
+      "Email менен кирүү",
+    ),
+    "emptyActiveBody": MessageLookupByLibrary.simpleMessage(
+      "Төмөнкү баскыч менен кошуңуз.",
+    ),
+    "emptyDoneBody": MessageLookupByLibrary.simpleMessage(
+      "Жактырылган тапшырмалар ушул жерде көрүнөт.",
+    ),
+    "emptyNoActiveTasks": MessageLookupByLibrary.simpleMessage(
+      "Активдүү тапшырма жок",
+    ),
+    "emptyNothingPaidYet": MessageLookupByLibrary.simpleMessage(
+      "Азырынча эч нерсе төлөнгөн жок",
+    ),
+    "emptyNothingToReview": MessageLookupByLibrary.simpleMessage(
+      "Текшере турган эч нерсе жок",
+    ),
+    "emptyReviewBody": MessageLookupByLibrary.simpleMessage(
+      "Жаңы тапшырмалар ушул жерде пайда болот.",
+    ),
+    "enforcementActive": MessageLookupByLibrary.simpleMessage(
+      "Колдонмо лимиттери иштеп жатат",
+    ),
+    "enforcementAttention": MessageLookupByLibrary.simpleMessage(
+      "Баланын телефонундагы колдонмо лимиттерине көңүл буруңуз.",
+    ),
+    "enforcementNotConfigured": MessageLookupByLibrary.simpleMessage(
+      "Балаңыздын телефонунда колдонмо лимиттерин жөндөңүз.",
+    ),
+    "enforcementOffline": MessageLookupByLibrary.simpleMessage(
+      "Баланын түзмөгү тармакта эмес же маалымат жөнөтпөй калды. Телефонду текшериңиз.",
+    ),
+    "enforcementSignedOut": MessageLookupByLibrary.simpleMessage(
+      "Балаңыз телефонунда Safini\'ден чыгып кетти. Кайра киргенге чейин колдонмо лимиттери иштебейт.",
+    ),
+    "enforcementUnknown": MessageLookupByLibrary.simpleMessage(
+      "Коргоону текшерүү мүмкүн болгон жок. Кайталоо үчүн басыңыз.",
+    ),
+    "english": MessageLookupByLibrary.simpleMessage("Англисче"),
+    "equipped": MessageLookupByLibrary.simpleMessage("КИЙИЛГЕН"),
+    "everyAppSetUp": MessageLookupByLibrary.simpleMessage(
+      "Бардык колдонмолор жөндөлгөн",
+    ),
+    "everythingIsWithParent": MessageLookupByLibrary.simpleMessage(
+      "Баары ата-энеңде",
+    ),
+    "everythingSent": MessageLookupByLibrary.simpleMessage("Баары жөнөтүлдү"),
+    "expiresLabel": m25,
+    "expiresTonight": MessageLookupByLibrary.simpleMessage(
+      "Бүгүн колдон, түн ортосунда күйүп кетет.",
+    ),
+    "extraAccessory": MessageLookupByLibrary.simpleMessage("Аксессуар"),
+    "extraBackpack": MessageLookupByLibrary.simpleMessage("Рюкзак"),
+    "extraHair": MessageLookupByLibrary.simpleMessage("Чач"),
+    "extraHead": MessageLookupByLibrary.simpleMessage("Баш кийим"),
+    "extraOutfit": MessageLookupByLibrary.simpleMessage("Кийим"),
+    "extraVehicle": MessageLookupByLibrary.simpleMessage("Транспорт"),
+    "extrasFootnote": MessageLookupByLibrary.simpleMessage(
+      "Кошумчалар бир жолу сатылып алынат. Тапшырмаларыңа таасир этпейт.",
+    ),
+    "extrasSection": MessageLookupByLibrary.simpleMessage("Кошумчалар"),
+    "faceSection": MessageLookupByLibrary.simpleMessage("Жүз"),
+    "family": MessageLookupByLibrary.simpleMessage("Үй-бүлө"),
+    "familyAdmin": MessageLookupByLibrary.simpleMessage("Үй-бүлө админи"),
+    "familyDecisionSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлө мейкиндигин түзүп, балдарыңызды экран убактысын топтоого чакырыңыз.",
+    ),
+    "familyLabel": MessageLookupByLibrary.simpleMessage("Үй-бүлө"),
+    "finiActAlone": MessageLookupByLibrary.simpleMessage(
+      "Fini өзү аракет кылсын",
+    ),
+    "finiActAloneSub": MessageLookupByLibrary.simpleMessage(
+      "Өчүк: ар бир өзгөртүү сизди карточкада күтөт",
+    ),
+    "finiActivity": MessageLookupByLibrary.simpleMessage("Аракеттер"),
+    "finiActivityEmpty": MessageLookupByLibrary.simpleMessage(
+      "Азырынча бош. Fini жасагандар бул жерде, жокко чыгаруу менен.",
+    ),
+    "finiActivitySub": m26,
+    "finiAddGoal": MessageLookupByLibrary.simpleMessage("Максат кошуу"),
+    "finiAddGoalFor": m27,
+    "finiAllSet": MessageLookupByLibrary.simpleMessage("Даяр! Мыкты башталыш."),
+    "finiAllowApp": m28,
+    "finiAlwaysAsks": MessageLookupByLibrary.simpleMessage(
+      "Ар дайым сизден сурайт",
+    ),
+    "finiAppCantSort": m29,
+    "finiAppCategoryEducation": MessageLookupByLibrary.simpleMessage("Окуу"),
+    "finiAppCategoryGames": MessageLookupByLibrary.simpleMessage("Оюндар"),
+    "finiAppCategoryOther": MessageLookupByLibrary.simpleMessage("Чектөөсүз"),
+    "finiAppCategoryShortVideo": MessageLookupByLibrary.simpleMessage(
+      "Кыска видеолор",
+    ),
+    "finiAppCategorySocial": MessageLookupByLibrary.simpleMessage(
+      "Социалдык тармактар",
+    ),
+    "finiAppCategoryVideo": MessageLookupByLibrary.simpleMessage("Видео"),
+    "finiAppSortedBlocked": MessageLookupByLibrary.simpleMessage(
+      "Бул убакыт азыр жабык, демек колдонмо да.",
+    ),
+    "finiAppSortedShares": m30,
+    "finiApprove": MessageLookupByLibrary.simpleMessage("Макулдоо"),
+    "finiAskApprove": MessageLookupByLibrary.simpleMessage(
+      "Тапшырманы макулдайынбы?",
+    ),
+    "finiAskCoins": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма сыйлыгынан ашык тыйындар",
+    ),
+    "finiAskGeneric": MessageLookupByLibrary.simpleMessage(
+      "Fini\'де сунуш бар",
+    ),
+    "finiAskGrant": m31,
+    "finiAskLimit": m32,
+    "finiAskRaise": MessageLookupByLibrary.simpleMessage(
+      "Каалаган лимитти көтөрүү",
+    ),
+    "finiAskRaiseLimit": m33,
+    "finiAskReason": m34,
+    "finiAskReject": MessageLookupByLibrary.simpleMessage(
+      "Тапшырмадан баш тартуу",
+    ),
+    "finiAskSortApp": m35,
+    "finiAskSortedApp": m36,
+    "finiAskUnblock": MessageLookupByLibrary.simpleMessage(
+      "Колдонмону бөгөттөн чыгаруу",
+    ),
+    "finiDayEarlier": MessageLookupByLibrary.simpleMessage("Мурда"),
+    "finiDayToday": MessageLookupByLibrary.simpleMessage("Бүгүн"),
+    "finiDidAllowApp": m37,
+    "finiDidApprove": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма макулдалды",
+    ),
+    "finiDidBlock": m38,
+    "finiDidGoal": MessageLookupByLibrary.simpleMessage("Максат даярдалды"),
+    "finiDidGrant": m39,
+    "finiDidLimit": m40,
+    "finiDidMessage": m41,
+    "finiDidMoveApp": m42,
+    "finiDidReject": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма кайтарылды",
+    ),
+    "finiDidSortApp": m43,
+    "finiDidTasks": MessageLookupByLibrary.simpleMessage(
+      "Жаңы тапшырмалар сунушталды",
+    ),
+    "finiDidUnblock": m44,
+    "finiDone": MessageLookupByLibrary.simpleMessage("Даяр"),
+    "finiGive": m45,
+    "finiGoalsHeader": MessageLookupByLibrary.simpleMessage("Максаттар"),
+    "finiIosNote": MessageLookupByLibrary.simpleMessage(
+      "Лимиттер иштейт; этап менен пландар азырынча Android’де гана.",
+    ),
+    "finiIosSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Fini менен жумалык пландар азырынча iPhone\'до жок. Ага чейин колдонмолордун күнүмдүк лимиттери жана тапшырмалар иштейт.",
+    ),
+    "finiIosSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini жакында iPhone\'догу бала режимине келет",
+    ),
+    "finiKeepWithPro": MessageLookupByLibrary.simpleMessage(
+      "Fini Pro менен улантуу",
+    ),
+    "finiNeedsProBody": MessageLookupByLibrary.simpleMessage(
+      "Лимиттер жана тапшырмалар иштеп жатат. Акысыз сыноону баштаңыз, Fini ар дүйшөмбүдө планды азайтып турат.",
+    ),
+    "finiNeedsProTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini планды Safini Pro менен жүргүзөт",
+    ),
+    "finiNeedsYou": MessageLookupByLibrary.simpleMessage("Чечимиңиз керек"),
+    "finiNeverNames": MessageLookupByLibrary.simpleMessage(
+      "Баланын аты жана сүрөттөрү жөнөтүлбөйт",
+    ),
+    "finiNewApp": MessageLookupByLibrary.simpleMessage("Жаңы колдонмо"),
+    "finiNextAppLock": MessageLookupByLibrary.simpleMessage(
+      "Safini\'ни сиз гана ачышыңыз үчүн PIN коюңуз.",
+    ),
+    "finiNextChild": MessageLookupByLibrary.simpleMessage(
+      "Адегенде балаңызды кошолу.",
+    ),
+    "finiNextLimit": MessageLookupByLibrary.simpleMessage(
+      "Күнүнө канча экран убактысы жетиштүү?",
+    ),
+    "finiNextPhone": m46,
+    "finiNextPrize": MessageLookupByLibrary.simpleMessage(
+      "Монета топтоого арзый турган белек кошуңуз.",
+    ),
+    "finiNextTask": MessageLookupByLibrary.simpleMessage(
+      "Биринчи тапшырманы кошуңуз. Тапшырмалар үчүн монета берилет.",
+    ),
+    "finiNoChild": MessageLookupByLibrary.simpleMessage(
+      "Fini менен таанышуу үчүн балаңызды кошуңуз.",
+    ),
+    "finiNotAGame": MessageLookupByLibrary.simpleMessage("Бул оюн эмес"),
+    "finiNotConnected": m47,
+    "finiNotInCategory": m48,
+    "finiNotNow": MessageLookupByLibrary.simpleMessage("Азыр эмес"),
+    "finiNotToday": MessageLookupByLibrary.simpleMessage("Бүгүн эмес"),
+    "finiOnItsOwn": MessageLookupByLibrary.simpleMessage("Өзү"),
+    "finiPauseFor": m49,
+    "finiPauseNote": MessageLookupByLibrary.simpleMessage(
+      "Тыныгуу бардык эрежелерди ошол бойдон калтырат.",
+    ),
+    "finiPausedBody": MessageLookupByLibrary.simpleMessage(
+      "Акысыз сыноо бүттү. Бардык лимиттер ошол бойдон калат.",
+    ),
+    "finiPausedTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini эс алып жатат. Эрежелериңиз иштеп жатат.",
+    ),
+    "finiPickGoal": MessageLookupByLibrary.simpleMessage("Максат тандаңыз"),
+    "finiPromise": MessageLookupByLibrary.simpleMessage(
+      "Сизден сурабай лимитти эч качан бошотпойм.",
+    ),
+    "finiReportOverline": MessageLookupByLibrary.simpleMessage("Жумалык отчет"),
+    "finiReportTitle": m50,
+    "finiResultAccepted": MessageLookupByLibrary.simpleMessage(
+      "Сиз макулдадыңыз",
+    ),
+    "finiResultDismissed": MessageLookupByLibrary.simpleMessage(
+      "Сиз баш тарттыңыз",
+    ),
+    "finiResultRefused": MessageLookupByLibrary.simpleMessage(
+      "Уруксат жок, аткарылган жок",
+    ),
+    "finiResultUndone": MessageLookupByLibrary.simpleMessage("Жокко чыгарылды"),
+    "finiResumeFor": m51,
+    "finiRuleLower": MessageLookupByLibrary.simpleMessage(
+      "План боюнча лимиттерди азайтуу",
+    ),
+    "finiRuleLowerSub": MessageLookupByLibrary.simpleMessage(
+      "Сиз тандаган темптен тез эмес",
+    ),
+    "finiRulePhoto": MessageLookupByLibrary.simpleMessage(
+      "Сүрөт далилин текшерүү",
+    ),
+    "finiRulePhotoSub": MessageLookupByLibrary.simpleMessage(
+      "Так сүрөттү гана макулдайт, болбосо сизден сурайт",
+    ),
+    "finiRuleSort": MessageLookupByLibrary.simpleMessage(
+      "Жаңы колдонмолорду бөлүштүрүү",
+    ),
+    "finiRuleSortSub": MessageLookupByLibrary.simpleMessage(
+      "Жаңы оюн дароо лимит алат",
+    ),
+    "finiRuleTime": MessageLookupByLibrary.simpleMessage(
+      "Кошумча убакыт берүү",
+    ),
+    "finiRuleTimeSub": m52,
+    "finiRuleUsage": MessageLookupByLibrary.simpleMessage(
+      "Колдонмо далили менен тапшырмаларды макулдоо",
+    ),
+    "finiRuleUsageSub": MessageLookupByLibrary.simpleMessage(
+      "Duolingo 10 мүн бүттүбү? Төлөндү. 24 саат жокко чыгарса болот",
+    ),
+    "finiStatusNoGoals": m53,
+    "finiStatusOnTrack": m54,
+    "finiStatusPaused": m55,
+    "finiStatusPending": m56,
+    "finiStatusSuggest": m57,
+    "finiSwitchesOn": m58,
+    "finiThingsToday": m59,
+    "finiTrialPill": m60,
+    "finiTryPro": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro’ну акысыз сынап көрүү",
+    ),
+    "finiUndo": MessageLookupByLibrary.simpleMessage("Жокко чыгаруу"),
+    "finiUsageProof": m61,
+    "finiWhatItCanDo": MessageLookupByLibrary.simpleMessage(
+      "Fini эмне кыла алат",
+    ),
+    "finiWhatItLookedAt": MessageLookupByLibrary.simpleMessage(
+      "Fini эмнени караган",
+    ),
+    "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
+      "Ушундай кылып Safini өчпөйт. Эгер аны өчүрүшсө, ата-энең билет.",
+    ),
+    "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
+      "Ушундай кылып убакыт бүткөндө колдонмону тындыра алам.",
+    ),
+    "finiWhyUsage": MessageLookupByLibrary.simpleMessage(
+      "Ушундай кылып мен кайсы колдонмо ачык экенин көрүп, убакытты эсептейм.",
+    ),
+    "footerText": MessageLookupByLibrary.simpleMessage(
+      "Акылдуу балдар үчүн коопсуз экран убактысы 🌟",
+    ),
+    "free": MessageLookupByLibrary.simpleMessage("АКЫСЫЗ"),
+    "freeLimitApps": MessageLookupByLibrary.simpleMessage(
+      "Акысыз планда ар бир балага беш колдонмону чектөөгө болот. Safini Pro менен бардык колдонмолорду чектей аласыз.",
+    ),
+    "freeLimitChildren": MessageLookupByLibrary.simpleMessage(
+      "Акысыз планда бир бала. Safini Pro менен үй-бүлөдөгү бардык балдарды кошо аласыз.",
+    ),
+    "freeLimitParents": MessageLookupByLibrary.simpleMessage(
+      "Акысыз планда бир ата-эне. Safini Pro менен үй-бүлөгө экинчи ата-эне кошула алат.",
+    ),
+    "freeLimitSeePro": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro жөнүндө",
+    ),
+    "freeLimitTasks": MessageLookupByLibrary.simpleMessage(
+      "Акысыз планда ар бир балага беш тапшырма кайталанат. Safini Pro менен бардык тапшырмалар кайталана алат.",
+    ),
+    "freeLimitTitle": MessageLookupByLibrary.simpleMessage(
+      "Акысыз пландын чеги",
+    ),
+    "freeLimitWeb": MessageLookupByLibrary.simpleMessage(
+      "Пландар Safini аккаунтуңузда башкарылат.",
+    ),
+    "fri": MessageLookupByLibrary.simpleMessage("ЖМ"),
+    "friends": MessageLookupByLibrary.simpleMessage("Достор"),
+    "friendsAdd": MessageLookupByLibrary.simpleMessage("Дос кошуу"),
+    "friendsAddHint": MessageLookupByLibrary.simpleMessage(
+      "Анын 6 сандуу Safini ID\'син жаз.",
+    ),
+    "friendsAddTitle": MessageLookupByLibrary.simpleMessage("Дос кошуу"),
+    "friendsAlready": MessageLookupByLibrary.simpleMessage(
+      "Силер мурунтан эле доссуңар.",
+    ),
+    "friendsCopied": MessageLookupByLibrary.simpleMessage("ID көчүрүлдү"),
+    "friendsCopy": MessageLookupByLibrary.simpleMessage("Көчүрүү"),
+    "friendsEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "Досуңдан Safini ID\'син сурап, аны ушул жерден кош.",
+    ),
+    "friendsEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Азырынча достор жок",
+    ),
+    "friendsError": MessageLookupByLibrary.simpleMessage(
+      "Досторду жүктөө мүмкүн болгон жок. Кайталоо үчүн ылдый тарт.",
+    ),
+    "friendsInvalid": MessageLookupByLibrary.simpleMessage(
+      "Бардык 6 санды жаз.",
+    ),
+    "friendsNotFound": MessageLookupByLibrary.simpleMessage("Мындай ID жок."),
+    "friendsPrizes": m62,
+    "friendsRemove": MessageLookupByLibrary.simpleMessage("Өчүрүү"),
+    "friendsRemoveBody": MessageLookupByLibrary.simpleMessage(
+      "Аны ID менен кайра кошо аласың.",
+    ),
+    "friendsRemoveTitle": m63,
+    "friendsRowSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Досторуңдун иштери кандай экенин көр",
+    ),
+    "friendsSortLevel": MessageLookupByLibrary.simpleMessage("Деңгээл боюнча"),
+    "friendsSortRecent": MessageLookupByLibrary.simpleMessage("Акыркылар"),
+    "friendsTasksToday": m64,
+    "friendsYourId": MessageLookupByLibrary.simpleMessage(
+      "Сенин Safini ID\'иң",
+    ),
+    "friendsYourIdHint": MessageLookupByLibrary.simpleMessage(
+      "Досуң сени кошуу үчүн муну жазат.",
+    ),
+    "friendsYourself": MessageLookupByLibrary.simpleMessage(
+      "Бул өзүңдүн ID\'иң.",
+    ),
+    "genderBoy": MessageLookupByLibrary.simpleMessage("Уул"),
+    "genderGirl": MessageLookupByLibrary.simpleMessage("Кыз"),
+    "genderOptional": MessageLookupByLibrary.simpleMessage(
+      "Жынысы (милдеттүү эмес)",
+    ),
+    "genericErrorRetry": MessageLookupByLibrary.simpleMessage(
+      "Бир нерсе туура эмес болду. Кайра аракет кылыңыз.",
+    ),
+    "gettingStartedCount": m65,
+    "gettingStartedHide": MessageLookupByLibrary.simpleMessage("Жашыруу"),
+    "gettingStartedTitle": MessageLookupByLibrary.simpleMessage(
+      "Алгачкы кадамдар",
+    ),
+    "goToMyFamily": MessageLookupByLibrary.simpleMessage("Үй-бүлөмө өтүү"),
+    "goToTasks": MessageLookupByLibrary.simpleMessage("Тапшырмаларга өтүү"),
+    "goalADayTogether": MessageLookupByLibrary.simpleMessage(
+      "күнүнө, баары бирге",
+    ),
+    "goalAdded": MessageLookupByLibrary.simpleMessage("Кошулган"),
+    "goalBedtime": MessageLookupByLibrary.simpleMessage("Уктоо убактысы"),
+    "goalDinner": MessageLookupByLibrary.simpleMessage("Экрансыз кечки тамак"),
+    "goalFrom": MessageLookupByLibrary.simpleMessage("Баштап"),
+    "goalGames": MessageLookupByLibrary.simpleMessage("Азыраак оюн"),
+    "goalGamesSub": MessageLookupByLibrary.simpleMessage(
+      "Roblox, Minecraft, Brawl Stars…",
+    ),
+    "goalHomework": MessageLookupByLibrary.simpleMessage(
+      "Адегенде үй тапшырма",
+    ),
+    "goalHomeworkDetail": MessageLookupByLibrary.simpleMessage(
+      "Окуу тапшырмасы макулдангыча оюндар жабык.",
+    ),
+    "goalHomeworkSub": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма бүткөндө оюндар ачылат",
+    ),
+    "goalJumpNote": MessageLookupByLibrary.simpleMessage(
+      "Калган кадамдарды өткөрүп жиберет. Алгачкы күндөрү нааразылык болушу мүмкүн.",
+    ),
+    "goalJumpNow": m66,
+    "goalLearning": MessageLookupByLibrary.simpleMessage(
+      "Окуу колдонмолору эсептелбейт",
+    ),
+    "goalLearningDetail": MessageLookupByLibrary.simpleMessage(
+      "Окуу колдонмолору лимитке эсептелбейт.",
+    ),
+    "goalLearningSub": MessageLookupByLibrary.simpleMessage(
+      "Duolingo эсептелбейт",
+    ),
+    "goalMinutesADay": m67,
+    "goalNoMoreThan": MessageLookupByLibrary.simpleMessage("Эң көп"),
+    "goalPlanAtTarget": m68,
+    "goalPlanIphone": m69,
+    "goalPlanNow": m70,
+    "goalPlanStepping": m71,
+    "goalPlanText": m72,
+    "goalPlanWaitingPhone": m73,
+    "goalPlanWatching": MessageLookupByLibrary.simpleMessage(
+      "Адегенде 3 күн байкайм, анан кадамдарды пландайм.",
+    ),
+    "goalPlanWatchingDays": m74,
+    "goalPoolNote": MessageLookupByLibrary.simpleMessage(
+      "Fini колдонмолорду тааныган сайын бул максатка кошот.",
+    ),
+    "goalRemove": MessageLookupByLibrary.simpleMessage("Максатты өчүрүү"),
+    "goalRemoveNote": MessageLookupByLibrary.simpleMessage(
+      "Коюлган лимиттер ошол бойдон калат.",
+    ),
+    "goalSchool": MessageLookupByLibrary.simpleMessage("Мектеп сааттары"),
+    "goalScreensOff": m75,
+    "goalScrolling": MessageLookupByLibrary.simpleMessage("Азыраак лента"),
+    "goalScrollingSub": MessageLookupByLibrary.simpleMessage(
+      "TikTok, Shorts, Reels",
+    ),
+    "goalThePlan": MessageLookupByLibrary.simpleMessage("План"),
+    "goalUntil": MessageLookupByLibrary.simpleMessage("Чейин"),
+    "goalVideo": MessageLookupByLibrary.simpleMessage("Азыраак видео"),
+    "goalVideoSub": MessageLookupByLibrary.simpleMessage(
+      "YouTube, Shorts эмес · жакында",
+    ),
+    "goalWeekN": m76,
+    "goalWeekNow": MessageLookupByLibrary.simpleMessage("азыр"),
+    "goalWeekendExtra": MessageLookupByLibrary.simpleMessage(
+      "Дем алыш күндөрү көбүрөөк",
+    ),
+    "goalWeekendExtraSub": MessageLookupByLibrary.simpleMessage(
+      "Ишемби жана жекшемби +30 мүн",
+    ),
+    "goalWindow": m77,
+    "goalWindowDays": MessageLookupByLibrary.simpleMessage("Күндөр"),
+    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Кутман күн 👋"),
+    "goodEvening": MessageLookupByLibrary.simpleMessage("Кутман кеч 👋"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("Кутман таң 👋"),
+    "goodNight": MessageLookupByLibrary.simpleMessage("Бейпил түн 🌙"),
+    "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
+      "Google Web Client ID жок. GOOGLE_WEB_CLIENT_ID көрсөтүңүз (Google Cloud ичиндеги OAuth Web).",
+    ),
+    "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
+      "Белгилөө үчүн басып тур",
+    ),
+    "home": MessageLookupByLibrary.simpleMessage("Башкы бет"),
+    "howDailyLimitWorks": MessageLookupByLibrary.simpleMessage(
+      "Күнүмдүк лимит кантип иштейт",
+    ),
+    "iconSection": MessageLookupByLibrary.simpleMessage("Белги"),
+    "imAKid": MessageLookupByLibrary.simpleMessage("Мен баламын!"),
+    "imAParent": MessageLookupByLibrary.simpleMessage("Мен ата-энемин"),
+    "inTheFamilySince": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлөдө качантан бери",
+    ),
+    "installedAppsAddBody": MessageLookupByLibrary.simpleMessage(
+      "Аны бул телефондун лимиттерине кошуңуз. Күнүмдүк лимитти кийин тууралай аласыз.",
+    ),
+    "installedAppsAddTitle": m78,
+    "installedAppsAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
+      "Ар дайым уруксат",
+    ),
+    "installedAppsAlwaysAllowedInfo": MessageLookupByLibrary.simpleMessage(
+      "Телефон, Билдирүүлөр жана Жөндөөлөр ар дайым ачык, ошондуктан балаңыз сиз менен ар дайым байланыша алат.",
+    ),
+    "installedAppsBlockCompletely": MessageLookupByLibrary.simpleMessage(
+      "Толугу менен бөгөттөө",
+    ),
+    "installedAppsBlockedSnack": m79,
+    "installedAppsCount": m80,
+    "installedAppsEmptyBody": m81,
+    "installedAppsEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Колдонмолор азырынча шайкештирилген жок",
+    ),
+    "installedAppsIosBody": m82,
+    "installedAppsIosTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone колдонмолору бул жерде көрсөтүлбөйт",
+    ),
+    "installedAppsLastSynced": m83,
+    "installedAppsLimited": MessageLookupByLibrary.simpleMessage("Лимит бар"),
+    "installedAppsNoMatch": MessageLookupByLibrary.simpleMessage(
+      "Сурооңуз боюнча колдонмо табылган жок.",
+    ),
+    "installedAppsNotControllable": MessageLookupByLibrary.simpleMessage(
+      "Safini азырынча бул колдонмону чектей албайт.",
+    ),
+    "installedAppsSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Колдонмо издөө",
+    ),
+    "installedAppsSetLimit": MessageLookupByLibrary.simpleMessage(
+      "Күнүмдүк лимит коюу",
+    ),
+    "installedAppsSubtitle": m84,
+    "installedAppsTapHint": MessageLookupByLibrary.simpleMessage(
+      "Лимит коюу же бөгөттөө үчүн тааныш колдонмону басыңыз.",
+    ),
+    "installedAppsTitle": MessageLookupByLibrary.simpleMessage(
+      "Орнотулган колдонмолор",
+    ),
+    "introAge": MessageLookupByLibrary.simpleMessage("Жашы"),
+    "introBadgeBold": MessageLookupByLibrary.simpleMessage("Тайманбас"),
+    "introBadgeGentle": MessageLookupByLibrary.simpleMessage("Жумшак"),
+    "introBadgeRecommended": MessageLookupByLibrary.simpleMessage("Сунушталат"),
+    "introBuildMyPlan": MessageLookupByLibrary.simpleMessage("План түзүү"),
+    "introBuildPlanFor": MessageLookupByLibrary.simpleMessage("План түзүү"),
+    "introBuilding": MessageLookupByLibrary.simpleMessage(
+      "Fini план түзүп жатат",
+    ),
+    "introByDate": m85,
+    "introEarnHow": MessageLookupByLibrary.simpleMessage(
+      "Тапшырмалар тыйын берет, тыйындар мүнөткө айланат.",
+    ),
+    "introEarnRule": MessageLookupByLibrary.simpleMessage(
+      "Күнүнө 30 мүнөткө чейин",
+    ),
+    "introEarnTitle": MessageLookupByLibrary.simpleMessage(
+      "Кошумча убакыт табуу",
+    ),
+    "introFiniHello": MessageLookupByLibrary.simpleMessage(
+      "Салам, мен Fini. Үч кыска суроо, анан үй-бүлөңүзгө ылайык план түзөм.",
+    ),
+    "introFourToSix": MessageLookupByLibrary.simpleMessage(
+      "4 сааттан 6 саатка чейин",
+    ),
+    "introFromTomorrow": MessageLookupByLibrary.simpleMessage("эртеңден"),
+    "introFunAppsBy": m86,
+    "introFunAppsNow": MessageLookupByLibrary.simpleMessage(
+      "Эртеңден оюн-зоок",
+    ),
+    "introGoalCount": m87,
+    "introGoalsSub": m88,
+    "introGoodNews": MessageLookupByLibrary.simpleMessage("ЖАКШЫ КАБАР"),
+    "introGoodNewsBody": m89,
+    "introGuessNote": m90,
+    "introHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "Менде аккаунт бар",
+    ),
+    "introHonest": MessageLookupByLibrary.simpleMessage(
+      "Келиңиз, ачык сүйлөшөлү",
+    ),
+    "introHowDailyBody": m91,
+    "introHowDailyTitle": m92,
+    "introHowDailyWhen": MessageLookupByLibrary.simpleMessage("АР КҮНҮ"),
+    "introHowMondayBody": MessageLookupByLibrary.simpleMessage(
+      "Лимиттер ар жумада бир аз азаят. Ар жекшембиде кыска отчет аласыз.",
+    ),
+    "introHowMondayTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini бир кичине кадам жасайт",
+    ),
+    "introHowMondayWhen": MessageLookupByLibrary.simpleMessage("АР ДҮЙШӨМБҮ"),
+    "introHowSub": MessageLookupByLibrary.simpleMessage(
+      "Бир жолу жөндөйсүз. Андан кийин күнүнө бир мүнөттөй убакыт кетет.",
+    ),
+    "introHowTitle": MessageLookupByLibrary.simpleMessage("План кантип иштейт"),
+    "introHowTodayBody": m93,
+    "introHowTodayTitle": m94,
+    "introHowTodayWhen": MessageLookupByLibrary.simpleMessage(
+      "БҮГҮН · 2 МҮНӨТ",
+    ),
+    "introImAChild": MessageLookupByLibrary.simpleMessage("Мен баламын"),
+    "introInCharge": MessageLookupByLibrary.simpleMessage(
+      "Чечим дайыма сизде. Лимитти өзгөртүү же кошумча убакыт берүү бир басуу менен.",
+    ),
+    "introIphoneBetaBadge": MessageLookupByLibrary.simpleMessage("Бета"),
+    "introIphoneBetaBody": MessageLookupByLibrary.simpleMessage(
+      "Тапшырмалар жана колдонмо лимиттери iPhone\'до иштейт, ошондуктан Safini\'ни азыр эле сынап көрө аласыз. Айрым функциялар азырынча жок болушу мүмкүн.",
+    ),
+    "introIphoneBetaPro": MessageLookupByLibrary.simpleMessage(
+      "iPhone үчүн Safini Pro жакында чыгат.",
+    ),
+    "introIphoneBetaStayTuned": MessageLookupByLibrary.simpleMessage(
+      "Жаңылыктарды күтүңүз: даяр болгондо билдиребиз.",
+    ),
+    "introIphoneBetaTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone\'догу бала режими бета абалында",
+    ),
+    "introKidPhoneBody": MessageLookupByLibrary.simpleMessage(
+      "Бала режимин ошол телефонго ылайыктап орнотобуз.",
+    ),
+    "introKidPhoneTitle": m95,
+    "introKidPhoneTitleNoName": MessageLookupByLibrary.simpleMessage(
+      "Балаңыз кайсы телефонду колдонот?",
+    ),
+    "introMakePlan": MessageLookupByLibrary.simpleMessage("Балама план түзүү"),
+    "introNeverCount": MessageLookupByLibrary.simpleMessage(
+      "Чалуулар, билдирүүлөр, карталар жана Duolingo сыяктуу окуу колдонмолору эч качан эсептелбейт.",
+    ),
+    "introNow": MessageLookupByLibrary.simpleMessage("Азыр"),
+    "introOverSix": MessageLookupByLibrary.simpleMessage("6 сааттан көп"),
+    "introPaceBody": m96,
+    "introPaceGentle": MessageLookupByLibrary.simpleMessage("Жумшак"),
+    "introPaceGentleSub": m97,
+    "introPaceNow": MessageLookupByLibrary.simpleMessage("Дароо"),
+    "introPaceNowSub": MessageLookupByLibrary.simpleMessage(
+      "Эртеңден. Биринчи жума оор болот",
+    ),
+    "introPaceSteady": MessageLookupByLibrary.simpleMessage("Туруктуу"),
+    "introPaceSteadySub": m98,
+    "introPaceTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini канчалык тез жүрсүн?",
+    ),
+    "introPainSub": MessageLookupByLibrary.simpleMessage(
+      "Ылайыктуулардын баарын тандаңыз. Ар бири Fini жүргүзгөн максатка айланат.",
+    ),
+    "introPainTitle": MessageLookupByLibrary.simpleMessage(
+      "Азыр эң оору эмне?",
+    ),
+    "introPlanCardTitle": m99,
+    "introPlanHeadline": m100,
+    "introPlanHeadlineNow": m101,
+    "introPlanReady": MessageLookupByLibrary.simpleMessage("План даяр"),
+    "introPlanSub": MessageLookupByLibrary.simpleMessage(
+      "Ар дүйшөмбүдө бир кичине кадам. Ар бир максат эмне кыларын төмөндө көрүңүз.",
+    ),
+    "introPlanSummary": m102,
+    "introPreviewCoins": MessageLookupByLibrary.simpleMessage("+15 тыйын"),
+    "introPreviewHomework": MessageLookupByLibrary.simpleMessage(
+      "Үй тапшырма бүттү ✓",
+    ),
+    "introPreviewToday": m103,
+    "introPreviewUsed": MessageLookupByLibrary.simpleMessage(
+      "2 сааттан 1 саат 15 мүн",
+    ),
+    "introReaches": m104,
+    "introRowAge": m105,
+    "introRowAgeNote": MessageLookupByLibrary.simpleMessage("жүктөлдү"),
+    "introRowAnswers": MessageLookupByLibrary.simpleMessage(
+      "Жоопторуңузду окуп жатам",
+    ),
+    "introRowSort": MessageLookupByLibrary.simpleMessage(
+      "Колдонмолорду максаттарга бөлүп жатам",
+    ),
+    "introRowSteps": m106,
+    "introSaveBody": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлөңүздү ушул пландан түзөбүз, эч нерсени кайра толтуруунун кереги жок.",
+    ),
+    "introSavePlan": MessageLookupByLibrary.simpleMessage("Планды сактоо"),
+    "introSaveTitle": MessageLookupByLibrary.simpleMessage(
+      "Планды аккаунтуңузга сактаңыз",
+    ),
+    "introScreenTimeBody": m107,
+    "introScreenTimeTitle": m108,
+    "introSeePlan": MessageLookupByLibrary.simpleMessage("Планды көрүү"),
+    "introSetGoals": m109,
+    "introSettingUp": MessageLookupByLibrary.simpleMessage(
+      "План жөндөлүп жатат…",
+    ),
+    "introSetupFailed": MessageLookupByLibrary.simpleMessage(
+      "План телефондо сакталды. Интернетти текшерип, кайра аракет кылыңыз.",
+    ),
+    "introStepOf": m110,
+    "introTruthLead": m111,
+    "introTruthMath": m112,
+    "introTruthTail": MessageLookupByLibrary.simpleMessage(
+      "күнү-түнү экранда өткөрөт.",
+    ),
+    "introTwoToFour": MessageLookupByLibrary.simpleMessage(
+      "2 сааттан 4 саатка чейин",
+    ),
+    "introUnderTwo": MessageLookupByLibrary.simpleMessage("2 сааттан аз"),
+    "introWeekCount": m113,
+    "introWelcomeBody": MessageLookupByLibrary.simpleMessage(
+      "Балдар экран убактысын чыныгы тапшырмалар менен табышат. Эрежелерди бир жолу коёсуз, Fini аларды күн сайын аткарат.",
+    ),
+    "introWelcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Урушсуз экран убактысы.",
+    ),
+    "introWhoTitle": MessageLookupByLibrary.simpleMessage("План ким үчүн?"),
+    "introWindowHow": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлөгө чалуу жана билдирүүлөр иштейт.",
+    ),
+    "introYears": m114,
+    "inviteAParent": MessageLookupByLibrary.simpleMessage("Ата-энени чакыруу"),
+    "inviteAParentBody": MessageLookupByLibrary.simpleMessage(
+      "Алар Safini\'ни орнотуп, кирип, ушул кодду жазышат.",
+    ),
+    "inviteChildOrRefresh": MessageLookupByLibrary.simpleMessage(
+      "Баланы чакырыңыз же үй-бүлө мүчөсүн байлагандан кийин жаңыртыңыз.",
+    ),
+    "inviteCodeCopied": MessageLookupByLibrary.simpleMessage("Код көчүрүлдү"),
+    "inviteCodeValid": MessageLookupByLibrary.simpleMessage(
+      "Чакыруу коду · 24 саат жарактуу",
+    ),
+    "invited": MessageLookupByLibrary.simpleMessage("Чакырылды"),
+    "iosAppCatalogBody": m115,
+    "iosAppCatalogNoMatch": MessageLookupByLibrary.simpleMessage(
+      "Издөөңүзгө туура келген колдонмо табылган жок.",
+    ),
+    "iosAppCatalogSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Колдонмолор каталогунан издөө",
+    ),
+    "iosInventoryAllow": MessageLookupByLibrary.simpleMessage(
+      "Колдонмолордун тизмесин бөлүшүү",
+    ),
+    "iosInventoryCached": MessageLookupByLibrary.simpleMessage(
+      "Бул акыркы ийгиликтүү шайкештирилген тизме. Уруксатты жаңыртуу үчүн баланын iPhone түзмөгүнөн Safini’ни ачыңыз.",
+    ),
+    "iosInventoryEmpty": MessageLookupByLibrary.simpleMessage(
+      "Бул iPhone орнотулган колдонмолор жок экенин билдирди.",
+    ),
+    "iosInventoryNotInstalled": MessageLookupByLibrary.simpleMessage(
+      "Бул iPhone түзмөгүндө орнотулган эмес",
+    ),
+    "iosInventoryPermission": MessageLookupByLibrary.simpleMessage(
+      "Тизмени ата-энеңиз менен бөлүшүү үчүн колдонмо маалыматтарына уруксат бериңиз.",
+    ),
+    "iosInventoryPrivacy": MessageLookupByLibrary.simpleMessage(
+      "Сиздин уруксатыңыз менен Safini колдонмолордун аттарын жана идентификаторлорун ата-энеңизге жөнөтөт. Колдонуу отчеттору ушул iPhone түзмөгүндө калат.",
+    ),
+    "iosInventorySetup": MessageLookupByLibrary.simpleMessage(
+      "Бардык колдонмолорду көрүү үчүн баланын iPhone түзмөгүндө тизмени бөлүшүүнү жөндөңүз. Төмөнкү каталог кайсы колдонмолор орнотулганын көрсөтпөйт.",
+    ),
+    "iosInventoryTitle": MessageLookupByLibrary.simpleMessage(
+      "Орнотулган колдонмолор",
+    ),
+    "iosInventoryUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Тизмени бөлүшүү үчүн iOS 26.4 же жаңыраак версия керек. Бул мүмкүнчүлүк ЕБ аймагында, ЕБ аймагындагы Apple аккаунту менен жеткиликтүү.",
+    ),
+    "iosScreenTimeAllow": MessageLookupByLibrary.simpleMessage(
+      "Экран убактысына уруксат берүү",
+    ),
+    "iosScreenTimeChoose": MessageLookupByLibrary.simpleMessage(
+      "Ар бир эреже үчүн Apple терезесинен тиешелүү колдонмону тандаңыз. Категорияны эмес, так бир колдонмону тандаңыз. Сакталган тандоону өзгөртүү үчүн Жөндөөлөрдөн Safini\'нин Экран убактысына уруксатын жокко чыгарып, кайра уруксат бериңиз.",
+    ),
+    "iosScreenTimeDone": MessageLookupByLibrary.simpleMessage("Даяр"),
+    "iosScreenTimeErrorCanceled": MessageLookupByLibrary.simpleMessage(
+      "Экран убактысына уруксат суроо жокко чыгарылды.",
+    ),
+    "iosScreenTimeErrorGeneric": MessageLookupByLibrary.simpleMessage(
+      "Экран убактысына уруксат алуу мүмкүн болгон жок. Кайра аракет кылыңыз.",
+    ),
+    "iosScreenTimeErrorInvalidAccount": MessageLookupByLibrary.simpleMessage(
+      "Бул Apple Account Экран убактысына уруксат бере албайт. Бул түзмөктөгү Apple Account жана Экран убактысы жөндөөлөрүн текшерип, кайра аракет кылыңыз.",
+    ),
+    "iosScreenTimeErrorNetwork": MessageLookupByLibrary.simpleMessage(
+      "Экран убактысына уруксатты ырастоо үчүн Apple менен байланышуу мүмкүн болгон жок. Байланышты текшерип, кайталаңыз.",
+    ),
+    "iosScreenTimeErrorRestricted": MessageLookupByLibrary.simpleMessage(
+      "Бул түзмөктө Экран убактысы чектелген. Аны ата-эне же түзмөктү башкаруу профили өчүргөн.",
+    ),
+    "iosScreenTimeErrorSelection": MessageLookupByLibrary.simpleMessage(
+      "Эрежеге байланыштырыла элек бир гана колдонмону тандаңыз. Категорияларды жана сайттарды тандабаңыз.",
+    ),
+    "iosScreenTimeErrorUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Бул түзмөктө Экран убактысы жеткиликсиз. Аны Жөндөөлөрдөн күйгүзүп, кайра аракет кылыңыз.",
+    ),
+    "iosScreenTimeFamily": MessageLookupByLibrary.simpleMessage(
+      "Бул iPhone же iPad\'та Экран убактысына уруксат бериңиз жана Apple сурамын ырастаңыз. Apple Family Sharing тобу талап кылынбайт. Түзмөктүн колдонуучусу уруксатты жокко чыгарып же Safini\'ни өчүрө алат.",
+    ),
+    "iosScreenTimeLinked": MessageLookupByLibrary.simpleMessage(
+      "Ушул түзмөктө байланышты",
+    ),
+    "iosScreenTimeLocalUsage": MessageLookupByLibrary.simpleMessage(
+      "Чыныгы колдонууну баланын түзмөгүндөгү «Экран убактысы» бөлүмүнөн көрүңүз.",
+    ),
+    "iosScreenTimeLocalUsageShort": MessageLookupByLibrary.simpleMessage(
+      "Колдонуу · баланын түзмөгүндө",
+    ),
+    "iosScreenTimeNoRules": MessageLookupByLibrary.simpleMessage(
+      "Ата-энең «Лимиттер» бөлүмүнөн эрежелерди кошо алат.",
+    ),
+    "iosScreenTimeNotSetUp": MessageLookupByLibrary.simpleMessage(
+      "Балаңыздын iPhone\'унда Экран убактысы жөндөлгөн эмес, ошондуктан лимиттер иштебейт. Анда Safini\'ни ачып, Экран убактысына уруксат бериңиз.",
+    ),
+    "iosScreenTimeOff": MessageLookupByLibrary.simpleMessage(
+      "Жөндөөнү текшериңиз",
+    ),
+    "iosScreenTimeOn": MessageLookupByLibrary.simpleMessage(
+      "Көзөмөл жөндөлгөн",
+    ),
+    "iosScreenTimeParent": MessageLookupByLibrary.simpleMessage(
+      "iOS Экран убактысы · акыркы абал",
+    ),
+    "iosScreenTimePrivacy": MessageLookupByLibrary.simpleMessage(
+      "Колдонуу отчеттору ушул түзмөктө калат. Safini колдонмолорду колдонуу тарыхын эмес, эрежелерди жана коргоо абалын шайкештирет.",
+    ),
+    "iosScreenTimeReport": MessageLookupByLibrary.simpleMessage(
+      "Аракеттер отчетун көрүү",
+    ),
+    "iosScreenTimeRetry": MessageLookupByLibrary.simpleMessage(
+      "Экран убактысын жаңыртуу мүмкүн болгон жок. Интернетти жана уруксаттарды текшерип, кайталаңыз. Сакталган лимиттер иштей берет.",
+    ),
+    "iosScreenTimeSelect": MessageLookupByLibrary.simpleMessage(
+      "Тиешелүү колдонмону тандаңыз",
+    ),
+    "iosScreenTimeSetup": MessageLookupByLibrary.simpleMessage(
+      "Экран убактысын жөндөө",
+    ),
+    "iosScreenTimeSync": MessageLookupByLibrary.simpleMessage(
+      "Эрежелерди жана абалды шайкештирүү",
+    ),
+    "iosScreenTimeSyncHint": MessageLookupByLibrary.simpleMessage(
+      "Жаңы эрежелерди алуу үчүн Safini\'ни ушул түзмөктө ачыңыз. Сакталган лимиттер Safini жабык болсо да иштейт. Топтолгон мүнөттөр үй-бүлөнүн убактысы боюнча түн ортосунда бүтөт; лимиттер ушул түзмөккө тиешелүү.",
+    ),
+    "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 күн"),
+    "iosSetAppLimits": MessageLookupByLibrary.simpleMessage("Лимиттерди коюу"),
+    "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Колдонмолор үчүн күнүмдүк лимиттер iPhone\'до иштейт, аларды азыр эле коё аласыз.",
+    ),
+    "iosUsageSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "iPhone колдонуу отчеттору жакында",
+    ),
+    "joinFamilyAction": MessageLookupByLibrary.simpleMessage(
+      "Код менен кошулуу",
+    ),
+    "joinFamilySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Экинчи ата-энеден алган кодду колдонуңуз",
+    ),
+    "kazakh": MessageLookupByLibrary.simpleMessage("Казакча"),
+    "keepHolding": MessageLookupByLibrary.simpleMessage("Кармап тур…"),
+    "kidAppBlocked": MessageLookupByLibrary.simpleMessage("Жабык"),
+    "kidAppBlockedBody": MessageLookupByLibrary.simpleMessage(
+      "Ата-энең бул колдонмону өчүрдү",
+    ),
+    "kidAppTimesUp": MessageLookupByLibrary.simpleMessage("Убакыт бүттү"),
+    "kidAskAppsUp": m116,
+    "kidAskButton": m117,
+    "kidAskDeclined": MessageLookupByLibrary.simpleMessage(
+      "Бүгүн эмес. Убактың эртең кайтат.",
+    ),
+    "kidAskGrantedBy": m118,
+    "kidAskGrantedFini": m119,
+    "kidAskOnceADay": MessageLookupByLibrary.simpleMessage(
+      "Күнүнө бир жолу сураса болот.",
+    ),
+    "kidAskPending": MessageLookupByLibrary.simpleMessage(
+      "Суралды! Ата-эне жакында жооп берет.",
+    ),
+    "kidAskPlanGames": m120,
+    "kidAskPlanOther": m121,
+    "kidAskPlanScrolling": m122,
+    "kidAskTitleGames": MessageLookupByLibrary.simpleMessage(
+      "Дагы ойногуң келеби?",
+    ),
+    "kidAskTitleOther": MessageLookupByLibrary.simpleMessage(
+      "Дагы убакыт керекпи?",
+    ),
+    "kidAskTitleScrolling": MessageLookupByLibrary.simpleMessage(
+      "Дагы лента көргүң келеби?",
+    ),
+    "kidBonusFromCoins": m123,
+    "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
+      "Ата-энең жөндөгөн колдонмолор үчүн жалпы",
+    ),
+    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage("Жакында iOS\'то"),
+    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
+      "Бала режими азырынча iPhone\'до жеткиликсиз. Safini\'ни балаңыздын Android телефонуна орнотуңуз. Ата-эне режими iPhone\'до иштейт.",
+    ),
+    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
+      "Бала режими жакында iPhone\'до",
+    ),
+    "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
+      "Кошумча убакытты Дүкөндөн сатып ал",
+    ),
+    "kidHasLeftToday": m124,
+    "kidHelloGo": MessageLookupByLibrary.simpleMessage("Баштадык"),
+    "kidHelloParent": MessageLookupByLibrary.simpleMessage(
+      "Ата-энең кайсы колдонмолорду колдонорыңды көрөт",
+    ),
+    "kidHelloSpend": MessageLookupByLibrary.simpleMessage(
+      "Монеталарды экран убактысына жана белектерге сарпта",
+    ),
+    "kidHelloTasks": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма аткарып, монета топто",
+    ),
+    "kidHelloTitle": MessageLookupByLibrary.simpleMessage(
+      "Салам! Мен Финимин.",
+    ),
+    "kidScreenTimeBackAt": m125,
+    "kidScreenTimeDaily": m126,
+    "kidScreenTimeLeft": m127,
+    "kidScreenTimeUp": MessageLookupByLibrary.simpleMessage(
+      "Бүгүнгө убакыт бүттү",
+    ),
+    "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("Аз калды!"),
+    "kidSetupBadge": MessageLookupByLibrary.simpleMessage("Баланын телефону"),
+    "kidSetupBatteryLink": MessageLookupByLibrary.simpleMessage(
+      "Safini өзү эле жабылып калабы?",
+    ),
+    "kidSetupGo": MessageLookupByLibrary.simpleMessage("Жөндөөлөрдү ачуу"),
+    "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
+      "Ылдый сыдырып, «Иштетүү» баскычын басыңыз.",
+    ),
+    "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
+      "Тизмеден Safini\'ни таап, күйгүзүңүз.",
+    ),
+    "kidSetupStepOf": m128,
+    "kidSubtitle": MessageLookupByLibrary.simpleMessage("Монета топтоп, ойно"),
+    "kidUsedToday": m129,
+    "kidWindowBedtime": m130,
+    "kidWindowDinner": m131,
+    "kidWindowSchool": m132,
+    "kidWindowSub": MessageLookupByLibrary.simpleMessage(
+      "Ага чейин тиркемелер эс алат. Чалуу жана билдирүүлөр иштейт.",
+    ),
+    "kidsApps": m133,
+    "kidsEarnTimeCoins": MessageLookupByLibrary.simpleMessage(
+      "Балдар бул колдонмолордо кошумча мүнөт ачуу үчүн Убакыт монеталарын топтошот.",
+    ),
+    "kyrgyz": MessageLookupByLibrary.simpleMessage("Кыргызча"),
+    "laneActive": MessageLookupByLibrary.simpleMessage("Активдүү"),
+    "laneDone": MessageLookupByLibrary.simpleMessage("Даяр"),
+    "laneToReview": MessageLookupByLibrary.simpleMessage("Текшерүүгө"),
+    "lastSevenDays": MessageLookupByLibrary.simpleMessage("Акыркы 7 күн"),
+    "lessons": MessageLookupByLibrary.simpleMessage("Сабактар"),
+    "lessonsChangeText": MessageLookupByLibrary.simpleMessage("Бүгүн +1"),
+    "levelHero": m134,
+    "levelShort": MessageLookupByLibrary.simpleMessage("Деңгээл"),
+    "levelValue": m135,
+    "limitThisApp": MessageLookupByLibrary.simpleMessage("Колдонмону чектөө"),
+    "limitsBattery": MessageLookupByLibrary.simpleMessage("Батарея жөндөөлөрү"),
+    "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
+      "Samsung\'да батареяны чектөөсүз колдонууга уруксат бериңиз. Xiaomi\'де автоматтык ишке киргизүүнү да күйгүзүңүз. Safini\'ни уктап жаткан колдонмолор тизмесинен алып салыңыз.",
+    ),
+    "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage(
+      "Өчүрүүдөн коргоо",
+    ),
+    "limitsDeviceAdminHint": MessageLookupByLibrary.simpleMessage(
+      "Колдонмо лимиттерин өчүрүүгө жол бербейт; эгер бул өчүрүлсө, ата-энеге кабар берилет.",
+    ),
+    "limitsFootnote": MessageLookupByLibrary.simpleMessage(
+      "Күнүмдүк лимит бүткөндө колдонмо ачылбай калат жана анын ордуна Safini экраны чыгат.",
+    ),
+    "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
+      "Бөгөттөө Safini балаңыздын телефонуна орнотулгандан кийин иштей баштайт.",
+    ),
+    "limitsOverlayAccess": MessageLookupByLibrary.simpleMessage(
+      "Башка колдонмолордун үстүнөн көрсөтүү",
+    ),
+    "limitsPools": MessageLookupByLibrary.simpleMessage("Fini бюджеттери"),
+    "limitsPoolsNote": MessageLookupByLibrary.simpleMessage(
+      "Топтогу бардык тиркемелерге бир жалпы лимит. Жаңы оюн Fini аны көргөн күнү кошулат.",
+    ),
+    "limitsRetry": MessageLookupByLibrary.simpleMessage("Текшерип, туташтыруу"),
+    "limitsSetupError": MessageLookupByLibrary.simpleMessage(
+      "Колдонмо лимиттерин туташтыруу мүмкүн болгон жок. Интернетти текшерип, кайталаңыз.",
+    ),
+    "limitsSubtitle": m136,
+    "limitsUsageAccess": MessageLookupByLibrary.simpleMessage(
+      "Колдонуу статистикасына уруксат",
+    ),
+    "lockedLabel": MessageLookupByLibrary.simpleMessage("Жабык"),
+    "loginBack": MessageLookupByLibrary.simpleMessage("Артка"),
+    "loginSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Улантуу үчүн кириңиз",
+    ),
+    "loginTitle": MessageLookupByLibrary.simpleMessage("Кирүү"),
+    "loginWithApple": MessageLookupByLibrary.simpleMessage(
+      "Apple менен улантуу",
+    ),
+    "loginWithEmail": MessageLookupByLibrary.simpleMessage("Email менен кирүү"),
+    "loginWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Google менен улантуу",
+    ),
+    "logout": MessageLookupByLibrary.simpleMessage("Чыгуу"),
+    "logoutConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Аккаунттан чыгууну каалайсызбы?",
+    ),
+    "logoutConfirmTitle": MessageLookupByLibrary.simpleMessage("Чыгасызбы?"),
+    "lookCloser": MessageLookupByLibrary.simpleMessage("Карап чыгуу"),
+    "manageAll": MessageLookupByLibrary.simpleMessage("Баарын башкаруу"),
+    "manualBlockHint": MessageLookupByLibrary.simpleMessage(
+      "Колдонмону, сатылып алынган убакытты кошо, тындыруу.",
+    ),
+    "markGiven": MessageLookupByLibrary.simpleMessage("Тапшырылды"),
+    "markItDone": MessageLookupByLibrary.simpleMessage(
+      "Аткарылды деп белгилөө",
+    ),
+    "micPermissionDenied": MessageLookupByLibrary.simpleMessage(
+      "Микрофон өчүк. Үн нускамасын жаздыруу үчүн аны Жөндөөлөрдөн күйгүзүңүз.",
+    ),
+    "minuteCount": m137,
+    "minutes": MessageLookupByLibrary.simpleMessage("Мүнөттөр"),
+    "minutesLeftShort": m138,
+    "minutesLeftToday": m139,
+    "minutesPerPurchase": MessageLookupByLibrary.simpleMessage(
+      "Бир сатып алууга мүнөт",
+    ),
+    "minutesRemainingLong": m140,
+    "mon": MessageLookupByLibrary.simpleMessage("ДШ"),
+    "monitor": MessageLookupByLibrary.simpleMessage("Мониторинг"),
+    "moreCoinsNeeded": m141,
+    "mostOfItIn": m142,
+    "myAvatar": MessageLookupByLibrary.simpleMessage("Менин аватарым"),
+    "myFamily": MessageLookupByLibrary.simpleMessage("Менин үй-бүлөм"),
+    "myProfile": MessageLookupByLibrary.simpleMessage("Менин профилим"),
+    "myQuests": MessageLookupByLibrary.simpleMessage("Менин тапшырмаларым"),
+    "myUsageToday": MessageLookupByLibrary.simpleMessage("Бүгүнкү убактым"),
+    "nDayStreak": m143,
+    "name": MessageLookupByLibrary.simpleMessage("Аты"),
+    "nameHintExample": MessageLookupByLibrary.simpleMessage("Амир"),
+    "nameYourFamily": MessageLookupByLibrary.simpleMessage(
+      "Бүт үй-бүлө тааный турган ат коюңуз. Түзүлгөндөн кийин мүчөлөрдү чакыра аласыз.",
+    ),
+    "navBack": MessageLookupByLibrary.simpleMessage("Артка"),
+    "needsPhotoProof": MessageLookupByLibrary.simpleMessage("Сүрөт керек"),
+    "needsYourReview": MessageLookupByLibrary.simpleMessage(
+      "Текшерүүңүздү күтөт",
+    ),
+    "networkError": MessageLookupByLibrary.simpleMessage(
+      "Тармак катасы. Байланышты текшериңиз.",
+    ),
+    "newBtn": MessageLookupByLibrary.simpleMessage("Жаңы"),
+    "newCustomTask": MessageLookupByLibrary.simpleMessage(
+      "Жаңы өз тапшырмаңыз",
+    ),
+    "newSubmissionsLandHere": MessageLookupByLibrary.simpleMessage(
+      "Жаңы тапшырмалар ушул жерде пайда болот.",
+    ),
+    "newTask": MessageLookupByLibrary.simpleMessage("Жаңы тапшырма"),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("Аты"),
+    "nicknameRequired": MessageLookupByLibrary.simpleMessage("Атын жазыңыз."),
+    "nicknameTooLong": MessageLookupByLibrary.simpleMessage(
+      "Аты 80 белгиден ашпашы керек.",
+    ),
+    "noChildYetBody": MessageLookupByLibrary.simpleMessage(
+      "Баланы кошуңуз, анын күнү ушул жерде көрүнөт.",
+    ),
+    "noChildrenFoundYet": MessageLookupByLibrary.simpleMessage(
+      "Балдар азырынча кошула элек",
+    ),
+    "noChildrenYet": MessageLookupByLibrary.simpleMessage(
+      "Азырынча балдар жок",
+    ),
+    "noChildrenYetBody": MessageLookupByLibrary.simpleMessage(
+      "Баланы кошуңуз, ал байланыш кодун алат.",
+    ),
+    "noCodeAskParent": MessageLookupByLibrary.simpleMessage(
+      "Кодуң жокпу? Ата-энеңден Safini\'ни ачып, «Менин үй-бүлөм» бөлүмүнө киришин сура.",
+    ),
+    "noCodeAskThem": MessageLookupByLibrary.simpleMessage(
+      "Кодуңуз жокпу? Алардан Safini\'ни ачып, «Менин үй-бүлөм» бөлүмүнө киришин сураңыз.",
+    ),
+    "noCosmeticsYet": MessageLookupByLibrary.simpleMessage(
+      "Азырынча буюмдар жок",
+    ),
+    "noDailyLimit": MessageLookupByLibrary.simpleMessage("Күнүмдүк лимит жок"),
+    "noFamilySetupYet": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлө азырынча түзүлө элек",
+    ),
+    "noFreeTime": MessageLookupByLibrary.simpleMessage("Акысыз убакыт жок"),
+    "noLimitLabel": MessageLookupByLibrary.simpleMessage("Лимитсиз"),
+    "noLimitsSet": MessageLookupByLibrary.simpleMessage("Лимит коюлган эмес"),
+    "noOverallDailyBudget": MessageLookupByLibrary.simpleMessage("Өчүк"),
+    "noPrizesYet": MessageLookupByLibrary.simpleMessage(
+      "Азырынча белек жок. Тилек айт - ата-энең аны кошо алат.",
+    ),
+    "noQuestsInCategory": MessageLookupByLibrary.simpleMessage(
+      "Бул категорияда тапшырма жок",
+    ),
+    "noScreenTimeCap": MessageLookupByLibrary.simpleMessage("Жалпы лимит жок"),
+    "noTasksYet": MessageLookupByLibrary.simpleMessage(
+      "Бул күнгө азырынча тапшырма жок.",
+    ),
+    "notEnoughCoins": MessageLookupByLibrary.simpleMessage("Монета жетишсиз!"),
+    "notPairedYet": MessageLookupByLibrary.simpleMessage("Байланыша элек"),
+    "notRecorded": MessageLookupByLibrary.simpleMessage("Көрсөтүлгөн эмес"),
+    "notSet": MessageLookupByLibrary.simpleMessage("Көрсөтүлгөн эмес"),
+    "notThisTime": MessageLookupByLibrary.simpleMessage("Азыр эмес"),
+    "notUsedLastSevenDays": MessageLookupByLibrary.simpleMessage(
+      "Акыркы 7 күндө колдонулган эмес",
+    ),
+    "notYet": MessageLookupByLibrary.simpleMessage("Азыр эмес"),
+    "noteForParent": MessageLookupByLibrary.simpleMessage("Белги"),
+    "noteFromParent": MessageLookupByLibrary.simpleMessage(
+      "Ата-энеңдин белгиси",
+    ),
+    "nothingForToday": MessageLookupByLibrary.simpleMessage(
+      "Бүгүнгө тапшырма жок",
+    ),
+    "nothingForTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Азырынча тапшырма жок. Эс ал.",
+    ),
+    "nothingHereYet": MessageLookupByLibrary.simpleMessage(
+      "Бул жер азырынча бош",
+    ),
+    "nothingInStore": MessageLookupByLibrary.simpleMessage(
+      "Дүкөндө азырынча эч нерсе жок.",
+    ),
+    "nothingLeft": MessageLookupByLibrary.simpleMessage("Эч нерсе калган жок"),
+    "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
+      "Тапшырмага эч нерсе тиркелген жок",
+    ),
+    "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
+      "Бул эскертмелерди алуу үчүн аларды телефондун жөндөөлөрүнөн күйгүзүңүз.",
+    ),
+    "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
+      "Safini билдирмелери өчүк",
+    ),
+    "obADayAtMost": MessageLookupByLibrary.simpleMessage("күнүнө, көп дегенде"),
+    "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),
+    "obAndroid": MessageLookupByLibrary.simpleMessage("Android"),
+    "obAnyStudyTask": MessageLookupByLibrary.simpleMessage(
+      "Сиз жактырган каалаган окуу тапшырмасы",
+    ),
+    "obChangeLimits": MessageLookupByLibrary.simpleMessage(
+      "Лимиттерди өзгөртүү",
+    ),
+    "obChildName": MessageLookupByLibrary.simpleMessage("Баланын аты"),
+    "obGoalsSub": MessageLookupByLibrary.simpleMessage(
+      "Канча болсо да тандаңыз.",
+    ),
+    "obGoalsTitle": m144,
+    "obHiWho": MessageLookupByLibrary.simpleMessage(
+      "Салам, мен Fini! Кимге жардам беребиз?",
+    ),
+    "obHomeworkGate": MessageLookupByLibrary.simpleMessage(
+      "Оюндар ушул тапшырмадан кийин ачылат",
+    ),
+    "obInCharge": MessageLookupByLibrary.simpleMessage(
+      "Чечим сизде. Мен сизден сурабай эч качан лимитти жумшартпайм жана колдонмону ачпайм.",
+    ),
+    "obIphone": MessageLookupByLibrary.simpleMessage("iPhone"),
+    "obPlanHomeworkBody": MessageLookupByLibrary.simpleMessage(
+      "Сиз окуу тапшырмасын жактырмайынча оюндар жабык.",
+    ),
+    "obPlanHomeworkTitle": MessageLookupByLibrary.simpleMessage(
+      "Күн сайын: адегенде үй тапшырма",
+    ),
+    "obPlanMondayBody": MessageLookupByLibrary.simpleMessage(
+      "Ар жума болжол менен чейрекке азыраак, лимиттер сиз койгонго жеткенче.",
+    ),
+    "obPlanMondayTitle": MessageLookupByLibrary.simpleMessage(
+      "Ар дүйшөмбү: кичинекей кадам",
+    ),
+    "obPlanNightBody": m145,
+    "obPlanNightTitle": MessageLookupByLibrary.simpleMessage(
+      "Ар түнү: экрандар өчүк",
+    ),
+    "obPlanTitle": MessageLookupByLibrary.simpleMessage(
+      "Мына менин планым. Капыстан тыюулар жок, демек урушуу азыраак.",
+    ),
+    "obPlanWatchBody": m146,
+    "obPlanWatchTitle": MessageLookupByLibrary.simpleMessage(
+      "Алгачкы 3 күн: мен байкайм",
+    ),
+    "obScreensOff": MessageLookupByLibrary.simpleMessage("Экрандар өчүк"),
+    "obSkip": MessageLookupByLibrary.simpleMessage("Өткөрүп жиберүү"),
+    "obSoundsGood": MessageLookupByLibrary.simpleMessage("Макул"),
+    "obStartTrial": MessageLookupByLibrary.simpleMessage("7 күн акысыз баштоо"),
+    "obSuggested": m147,
+    "obTheirPhone": MessageLookupByLibrary.simpleMessage("Баланын телефону"),
+    "obTrialDay": m148,
+    "obTrialDay12Body": MessageLookupByLibrary.simpleMessage(
+      "Сыноо мөөнөтү бүтөөрдөн мурун эскертебиз",
+    ),
+    "obTrialDay14Body": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro менен улантыңыз. Же Fini тындырылат, эрежелериңиз ошол бойдон калат.",
+    ),
+    "obTrialLead": MessageLookupByLibrary.simpleMessage(
+      "Биз сизге белек кылабыз",
+    ),
+    "obTrialSub": MessageLookupByLibrary.simpleMessage(
+      "Карта керек эмес. Fini планды жүргүзөт, сиз жөн гана карап турасыз.",
+    ),
+    "obTrialTitle": MessageLookupByLibrary.simpleMessage("7 күн Fini акысыз"),
+    "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Бардык балдар үчүн Fini’нин бардык мүмкүнчүлүктөрү",
+    ),
+    "obTuneSub": m149,
+    "obTuneTitle": MessageLookupByLibrary.simpleMessage(
+      "Керектүү лимиттерди коюңуз",
+    ),
+    "ofTotal": m150,
+    "offMeansAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
+      "Өчүк болсо - ар дайым ачык",
+    ),
+    "ok": MessageLookupByLibrary.simpleMessage("OK"),
+    "on": MessageLookupByLibrary.simpleMessage("КҮЙҮК"),
+    "openOneFromList": MessageLookupByLibrary.simpleMessage(
+      "Лимитин өзгөртүү үчүн тизмеден колдонмону ачыңыз.",
+    ),
+    "outfitsAndItems": MessageLookupByLibrary.simpleMessage(
+      "Кийимдер жана буюмдар",
+    ),
+    "overallDailyBudget": MessageLookupByLibrary.simpleMessage(
+      "Жалпы күнүмдүк лимит",
+    ),
+    "paceGentle": MessageLookupByLibrary.simpleMessage("Жумшак"),
+    "paceNow": MessageLookupByLibrary.simpleMessage("Дароо"),
+    "paceSteady": MessageLookupByLibrary.simpleMessage("Бир калыпта"),
+    "paidCoinsTo": m151,
+    "paidOutNice": MessageLookupByLibrary.simpleMessage("Төлөндү. Азаматсың."),
+    "pairStepAllow": MessageLookupByLibrary.simpleMessage(
+      "Суралганда экран убактысына уруксат бериңиз",
+    ),
+    "pairStepInstall": m152,
+    "pairStepTap": MessageLookupByLibrary.simpleMessage(
+      "«Мен баламын» баскычын басып, кодду жазыңыз",
+    ),
+    "paired": MessageLookupByLibrary.simpleMessage("Байланышты"),
+    "pairingCodeCaption": MessageLookupByLibrary.simpleMessage("Байланыш коду"),
+    "parentAccount": MessageLookupByLibrary.simpleMessage(
+      "АТА-ЭНЕНИН АККАУНТУ",
+    ),
+    "parentHomeScreen": MessageLookupByLibrary.simpleMessage(
+      "Ата-эненин башкы экраны",
+    ),
+    "parentInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Ата-энени чакыруу коду",
+    ),
+    "parentName": MessageLookupByLibrary.simpleMessage("Safini ата-энеси"),
+    "parentReviewsNext": MessageLookupByLibrary.simpleMessage(
+      "Аларды ата-энең текшерет. Андан кийин монеталар келет.",
+    ),
+    "parentSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Көзөмөлдө жана сыйла",
+    ),
+    "parentVoiceInstruction": MessageLookupByLibrary.simpleMessage(
+      "Ата-энеңдин үнү",
+    ),
+    "parents": MessageLookupByLibrary.simpleMessage("Ата-энелер"),
+    "parentsNote": MessageLookupByLibrary.simpleMessage("Ата-эненин белгиси"),
+    "passwordHint": MessageLookupByLibrary.simpleMessage("Сыр сөздү жазыңыз"),
+    "passwordLabel": MessageLookupByLibrary.simpleMessage("Сыр сөз"),
+    "passwordRequired": MessageLookupByLibrary.simpleMessage(
+      "Сыр сөзүңүздү жазыңыз",
+    ),
+    "pauseVoice": MessageLookupByLibrary.simpleMessage("Тыным"),
+    "pendingApproval": MessageLookupByLibrary.simpleMessage(
+      "Текшерүүнү күтүүдө",
+    ),
+    "percentToNextLevel": m153,
+    "phoneConnectedBody": MessageLookupByLibrary.simpleMessage(
+      "Эми тапшырмалар жана лимиттер анда иштейт.",
+    ),
+    "phoneConnectedTitle": m154,
+    "photoProofAsked": MessageLookupByLibrary.simpleMessage(
+      "Сүрөт менен далил суралган",
+    ),
+    "photoRequired": MessageLookupByLibrary.simpleMessage(
+      "Бул тапшырмага сүрөт керек.",
+    ),
+    "photoUploadFailed": MessageLookupByLibrary.simpleMessage(
+      "Сүрөттү жүктөө мүмкүн болгон жок. Кайра аракет кылыңыз.",
+    ),
+    "pickAtLeastOneDay": MessageLookupByLibrary.simpleMessage(
+      "Жок дегенде бир күндү тандаңыз.",
+    ),
+    "pillCheck": MessageLookupByLibrary.simpleMessage("Текшерүү"),
+    "pillPaid": MessageLookupByLibrary.simpleMessage("Төлөндү"),
+    "pillWaiting": MessageLookupByLibrary.simpleMessage("Күтүүдө"),
+    "planAccountTitle": MessageLookupByLibrary.simpleMessage(
+      "План жана аккаунт",
+    ),
+    "planLineAtTarget": m155,
+    "planLineEase": m156,
+    "planLineJump": m157,
+    "planLineJumped": m158,
+    "planLineStart": m159,
+    "planLineStep": m160,
+    "playVoice": MessageLookupByLibrary.simpleMessage("Угуу"),
+    "poolUsedOf": m161,
+    "poolUsedUp": m162,
+    "priceLabel": MessageLookupByLibrary.simpleMessage("Баасы"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("Купуялык саясаты"),
+    "privacyPolicyOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "Купуялык саясатын ачуу мүмкүн болгон жок.",
+    ),
+    "privacyPolicySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Safini үй-бүлө маалыматтарын кантип иштетет",
+    ),
+    "prizeAskReviewBody": m163,
+    "prizeAskReviewTitle": m164,
+    "prizeAsked": MessageLookupByLibrary.simpleMessage(
+      "Даяр! Ата-энең сураныңды көрөт.",
+    ),
+    "prizeBlurb": MessageLookupByLibrary.simpleMessage(
+      "Белекти ата-энең тапшырат. Ага чейин монеталарың кармалып турат.",
+    ),
+    "prizeHoldExplainer": m165,
+    "prizeIdeaBackpack": MessageLookupByLibrary.simpleMessage("Жаңы рюкзак"),
+    "prizeIdeaBike": MessageLookupByLibrary.simpleMessage("Жаңы велосипед"),
+    "prizeIdeaBook": MessageLookupByLibrary.simpleMessage("Жаңы китеп"),
+    "prizeIdeaCinema": MessageLookupByLibrary.simpleMessage("Киного баруу"),
+    "prizeIdeaIceCream": MessageLookupByLibrary.simpleMessage("Балмуздак"),
+    "prizeIdeaLego": MessageLookupByLibrary.simpleMessage("Lego топтому"),
+    "prizeIdeaNewToy": MessageLookupByLibrary.simpleMessage("Жаңы оюнчук"),
+    "prizeIdeaPet": MessageLookupByLibrary.simpleMessage("Үй жаныбары"),
+    "prizeIdeaPizzaNight": MessageLookupByLibrary.simpleMessage("Пицца кечеси"),
+    "prizeIdeaVideoGame": MessageLookupByLibrary.simpleMessage("Жаңы видеооюн"),
+    "prizeIdeasTitle": MessageLookupByLibrary.simpleMessage("Идеялар"),
+    "prizeLabel": MessageLookupByLibrary.simpleMessage("Белек"),
+    "prizeNameHint": MessageLookupByLibrary.simpleMessage("Балмуздак"),
+    "prizeNameLabel": MessageLookupByLibrary.simpleMessage("Аталышы"),
+    "prizeNoteHint": MessageLookupByLibrary.simpleMessage(
+      "Дем алыш күндөрү гана",
+    ),
+    "prizeNoteLabel": MessageLookupByLibrary.simpleMessage("Белги"),
+    "prizePriceLabel": MessageLookupByLibrary.simpleMessage("Баасы"),
+    "prizeWaiting": MessageLookupByLibrary.simpleMessage("Күтүүдө"),
+    "prizeWaitingBody": MessageLookupByLibrary.simpleMessage(
+      "Ата-энең көрөт. Ал жооп бергенче монеталарың кармалып турат.",
+    ),
+    "prizeWaitingForYou": m166,
+    "prizesBody": m167,
+    "prizesFootnote": MessageLookupByLibrary.simpleMessage(
+      "Ата-энеңден чыныгы белектер. Топто, сура - ата-энең тапшырат.",
+    ),
+    "prizesFor": m168,
+    "prizesTab": MessageLookupByLibrary.simpleMessage("Белектер"),
+    "proActivating": MessageLookupByLibrary.simpleMessage(
+      "Төлөм кабыл алынды. Pro бир мүнөттөн кийин күйгүзүлөт.",
+    ),
+    "proActiveTitle": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлөңүздө Safini Pro бар",
+    ),
+    "proActiveUntil": m169,
+    "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Аккаунтту башкаруу"),
+    "proFailed": MessageLookupByLibrary.simpleMessage(
+      "Сатып алуу ишке ашкан жок. Кайра аракет кылыңыз.",
+    ),
+    "proFeatureApps": MessageLookupByLibrary.simpleMessage(
+      "Беш эле эмес, бардык колдонмолорго лимит",
+    ),
+    "proFeatureChildren": MessageLookupByLibrary.simpleMessage(
+      "Бир эле эмес, бардык балдар",
+    ),
+    "proFeatureFini": MessageLookupByLibrary.simpleMessage(
+      "Fini планыңызды кадам сайын жүргүзөт",
+    ),
+    "proFeatureParents": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлөгө экинчи ата-эне",
+    ),
+    "proFeatureTasks": MessageLookupByLibrary.simpleMessage(
+      "Чексиз кайталануучу тапшырмалар",
+    ),
+    "proHeadline": MessageLookupByLibrary.simpleMessage(
+      "Бүт үй-бүлө үчүн бир план",
+    ),
+    "proLede": MessageLookupByLibrary.simpleMessage(
+      "Эки ата-эне жана бардык балдар колдонот. Каалаган убакта жокко чыгарсаңыз болот.",
+    ),
+    "proLegal": MessageLookupByLibrary.simpleMessage(
+      "Төлөм Apple ID эсебиңизден алынат. Мөөнөт бүтөрдөн кеминде 24 саат мурун жокко чыгарылбаса, жазылуу ошол эле баада автоматтык түрдө узартылат. Жазылууну App Store жөндөөлөрүнөн башкарып же жокко чыгарсаңыз болот.",
+    ),
+    "proLegalTrial": MessageLookupByLibrary.simpleMessage(
+      "Акысыз мезгилде эч нерсе алынбайт. Ал бүтөрдөн кеминде 24 саат мурун жокко чыгарсаңыз, эч нерсе төлөбөйсүз; антпесе жазылуу акысыз мезгил бүткөндө башталат.",
+    ),
+    "proManage": MessageLookupByLibrary.simpleMessage("Жазылууну башкаруу"),
+    "proManageOnWeb": MessageLookupByLibrary.simpleMessage(
+      "safini.fun сайтында башкаруу",
+    ),
+    "proMonthly": MessageLookupByLibrary.simpleMessage("Айлык"),
+    "proNothingToRestore": MessageLookupByLibrary.simpleMessage(
+      "Бул Apple ID эсебинде Safini Pro жазылуусу жок.",
+    ),
+    "proPaidByOtherParent": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro үчүн үй-бүлөңүздөгү башка ата-эне төлөйт. Жазылууну ал гана өзгөртүп же токтото алат.",
+    ),
+    "proPaymentIssue": MessageLookupByLibrary.simpleMessage(
+      "Apple картаңыздан төлөм ала алган жок. Pro сакталышы үчүн картаны жаңыртыңыз.",
+    ),
+    "proPending": MessageLookupByLibrary.simpleMessage(
+      "Ырастоо күтүлүүдө. Ырасталгандан кийин Pro күйгүзүлөт.",
+    ),
+    "proPerMonth": m170,
+    "proPerYear": m171,
+    "proRenewsOn": m172,
+    "proRestore": MessageLookupByLibrary.simpleMessage(
+      "Сатып алууларды калыбына келтирүү",
+    ),
+    "proRestored": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro калыбына келтирилди.",
+    ),
+    "proSave": m173,
+    "proSettingsFree": MessageLookupByLibrary.simpleMessage("Акысыз план"),
+    "proStartTrial": MessageLookupByLibrary.simpleMessage(
+      "Акысыз мезгилди баштоо",
+    ),
+    "proStoreUnavailable": MessageLookupByLibrary.simpleMessage(
+      "App Store менен байланышуу мүмкүн болгон жок.",
+    ),
+    "proSubscribe": MessageLookupByLibrary.simpleMessage("Жазылуу"),
+    "proTerms": MessageLookupByLibrary.simpleMessage("Колдонуу шарттары"),
+    "proTitle": MessageLookupByLibrary.simpleMessage("Safini Pro"),
+    "proTrialDays": m174,
+    "proTrialMonths": m175,
+    "proTrialThen": m176,
+    "proTrialUntil": m177,
+    "proTrialWeeks": m178,
+    "proTrialYears": m179,
+    "proWebFailed": MessageLookupByLibrary.simpleMessage(
+      "safini.fun ачылган жок. Кайра аракет кылыңыз.",
+    ),
+    "proWebLede": MessageLookupByLibrary.simpleMessage(
+      "План жана төлөмдөр Safini аккаунтуңузда башкарылат. Кайра кирүүнүн кереги жок. Промокодуңуз барбы? Аны төмөнгө жазыңыз.",
+    ),
+    "proWelcome": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro\'го кош келиңиз!",
+    ),
+    "proYearly": MessageLookupByLibrary.simpleMessage("Жылдык"),
+    "profile": MessageLookupByLibrary.simpleMessage("Профиль"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage("Сакталды"),
+    "promoAlreadyPro": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлөңүздө Safini Pro мурунтан эле бар.",
+    ),
+    "promoAlreadyUsed": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлөңүз бул промокодду мурун колдонгон.",
+    ),
+    "promoApplied": MessageLookupByLibrary.simpleMessage(
+      "Промокод колдонулду. Үй-бүлөңүздө Safini Pro бар.",
+    ),
+    "promoApply": MessageLookupByLibrary.simpleMessage("Колдонуу"),
+    "promoFailed": MessageLookupByLibrary.simpleMessage(
+      "Кодду текшере алган жокпуз. Кайра аракет кылыңыз.",
+    ),
+    "promoHint": MessageLookupByLibrary.simpleMessage("Кодду жазыңыз"),
+    "promoInvalid": MessageLookupByLibrary.simpleMessage(
+      "Бул промокод жараксыз.",
+    ),
+    "promoTitle": MessageLookupByLibrary.simpleMessage("Промокод"),
+    "promoTooMany": MessageLookupByLibrary.simpleMessage(
+      "Өтө көп аракет. Бир нече мүнөт күтүп, кайра аракет кылыңыз.",
+    ),
+    "promoUsedUp": MessageLookupByLibrary.simpleMessage(
+      "Бул промокод түгөндү.",
+    ),
+    "proofPhotoFailed": MessageLookupByLibrary.simpleMessage(
+      "Сүрөттү жүктөө мүмкүн болгон жок",
+    ),
+    "pwAll": MessageLookupByLibrary.simpleMessage("Баары"),
+    "pwChangesTitle": m180,
+    "pwChargeMonth": m181,
+    "pwChargeYear": m182,
+    "pwClose": MessageLookupByLibrary.simpleMessage("Жабуу"),
+    "pwCompareTitle": MessageLookupByLibrary.simpleMessage(
+      "Акысыз жана Safini Pro",
+    ),
+    "pwDays": m183,
+    "pwEyebrowPlan": m184,
+    "pwFaqCancelA": MessageLookupByLibrary.simpleMessage(
+      "iPhone жөндөөлөрүндө, атыңыз жана «Жазылуулар» бөлүмүндө, эки басуу менен. Сыноо бүтөрдөн мурун жокко чыгарсаңыз, акча алынбайт.",
+    ),
+    "pwFaqCancelQ": MessageLookupByLibrary.simpleMessage(
+      "Кантип жокко чыгарам?",
+    ),
+    "pwFaqKnowA": MessageLookupByLibrary.simpleMessage(
+      "Ооба. Бала күнүмдүк лимитти көрөт жана тапшырмалар менен кошумча убакыт табат, ошондуктан баары адилет жана ачык.",
+    ),
+    "pwFaqKnowQ": MessageLookupByLibrary.simpleMessage(
+      "Бала лимиттерди көрөбү?",
+    ),
+    "pwFaqPartnerA": MessageLookupByLibrary.simpleMessage(
+      "Жок. Эки ата-эне жана бардык балдар бир Safini Pro’ну колдонушат.",
+    ),
+    "pwFaqPartnerQ": MessageLookupByLibrary.simpleMessage(
+      "Экинчи ата-эне да төлөйбү?",
+    ),
+    "pwFaqStopA": MessageLookupByLibrary.simpleMessage(
+      "Safini акысыз тарифке кайтат. Лимиттер жана тапшырмалар иштей берет, Fini планды азайтууну токтотот.",
+    ),
+    "pwFaqStopQ": MessageLookupByLibrary.simpleMessage(
+      "Төлөбөй калсам эмне болот?",
+    ),
+    "pwFaqTitle": MessageLookupByLibrary.simpleMessage("Ата-энелер сурашат"),
+    "pwFree": MessageLookupByLibrary.simpleMessage("Акысыз"),
+    "pwFreeFlag": m185,
+    "pwMonths": m186,
+    "pwNoTrial": MessageLookupByLibrary.simpleMessage("Акысыз сыноосуз"),
+    "pwNoTrialMonthly": MessageLookupByLibrary.simpleMessage(
+      "Акысыз сыноосуз, ай сайын төлөнөт",
+    ),
+    "pwNowCard": MessageLookupByLibrary.simpleMessage(
+      "азыр күнүнө, сиздин болжолуңуз",
+    ),
+    "pwPerMonth": m187,
+    "pwPerWeek": m188,
+    "pwRemindBody": MessageLookupByLibrary.simpleMessage(
+      "Сыноо бүтөрдөн мурун эскертебиз.",
+    ),
+    "pwRowApps": MessageLookupByLibrary.simpleMessage("Лимиттүү колдонмолор"),
+    "pwRowChildren": MessageLookupByLibrary.simpleMessage("Балдар"),
+    "pwRowFini": MessageLookupByLibrary.simpleMessage("Fini’нин жумалык планы"),
+    "pwRowParent": MessageLookupByLibrary.simpleMessage("Экинчи ата-эне"),
+    "pwRowReport": MessageLookupByLibrary.simpleMessage("Жекшемби отчету"),
+    "pwRowTasks": MessageLookupByLibrary.simpleMessage(
+      "Кайталануучу тапшырмалар",
+    ),
+    "pwSecured": MessageLookupByLibrary.simpleMessage("Apple аркылуу төлөм"),
+    "pwShortTitle": m189,
+    "pwTargetCard": MessageLookupByLibrary.simpleMessage(
+      "күнүнө, тапшырмалар үчүн кошумча убакыт",
+    ),
+    "pwTitlePlanTrial": m190,
+    "pwTitleTrial": m191,
+    "pwToday": m192,
+    "pwTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Бардык Pro мүмкүнчүлүктөрү ачылат. Fini планды баштайт.",
+    ),
+    "pwUnderMonth": m193,
+    "pwUnderTrialYear": m194,
+    "pwUnderYear": m195,
+    "questsDone": MessageLookupByLibrary.simpleMessage(
+      "Аткарылган тапшырмалар",
+    ),
+    "questsText": MessageLookupByLibrary.simpleMessage("Тапшырмалар"),
+    "readFor20Mins": MessageLookupByLibrary.simpleMessage(
+      "20 мүнөт китеп окуу",
+    ),
+    "readyToSpend": MessageLookupByLibrary.simpleMessage(
+      "Монеталарыңды сарптайсыңбы?",
+    ),
+    "readyWhenYouAre": MessageLookupByLibrary.simpleMessage("Баштасаң болот"),
+    "realWorldTasks": MessageLookupByLibrary.simpleMessage(
+      "Чыныгы жашоодогу тапшырмалар",
+    ),
+    "reconnectCodeValid": MessageLookupByLibrary.simpleMessage(
+      "Кайра байланыштыруу коду · 24 саат жарактуу",
+    ),
+    "reconnectMovesProfile": m196,
+    "reconnectWithCode": MessageLookupByLibrary.simpleMessage(
+      "Код менен кайра байланыштыруу",
+    ),
+    "recordVoiceInstruction": MessageLookupByLibrary.simpleMessage(
+      "Үн менен нускама жаздыруу",
+    ),
+    "recordingVoice": MessageLookupByLibrary.simpleMessage("Жазылууда"),
+    "redeemExplainer": m197,
+    "redoNoteHint": MessageLookupByLibrary.simpleMessage(
+      "Эмнени оңдоо керек? Милдеттүү эмес.",
+    ),
+    "reject": MessageLookupByLibrary.simpleMessage("Четке кагуу"),
+    "remaining": MessageLookupByLibrary.simpleMessage("Калды"),
+    "remainingTime": m198,
+    "removeChild": MessageLookupByLibrary.simpleMessage(
+      "Баланын аккаунтун өчүрүү",
+    ),
+    "removeChildConfirmBody": m199,
+    "removeChildConfirmTitle": m200,
+    "removeChildDeletedSuccess": m201,
+    "removeChildError": MessageLookupByLibrary.simpleMessage(
+      "Баланын аккаунтун өчүрүү мүмкүн болгон жок. Кайра аракет кылыңыз.",
+    ),
+    "removeChildForbidden": MessageLookupByLibrary.simpleMessage(
+      "Бул баланын аккаунтун өчүрүүгө укугуңуз жок.",
+    ),
+    "removeChildInProgress": MessageLookupByLibrary.simpleMessage(
+      "Баланын аккаунту өчүрүлүүдө…",
+    ),
+    "removeChildNetworkError": MessageLookupByLibrary.simpleMessage(
+      "Туташуу мүмкүн болгон жок. Интернетти текшерип, кайра аракет кылыңыз.",
+    ),
+    "removeChildNotFound": MessageLookupByLibrary.simpleMessage(
+      "Бул бала мындан ары үй-бүлөңүздө жок. Үй-бүлө тизмеси жаңыртылды.",
+    ),
+    "removeChildRefreshError": MessageLookupByLibrary.simpleMessage(
+      "Баланын аккаунту өчүрүлдү, бирок үй-бүлө тизмесин жаңыртуу мүмкүн болгон жок. Аны дагы бир жолу жаңыртыңыз.",
+    ),
+    "removeChildUnauthorized": MessageLookupByLibrary.simpleMessage(
+      "Сессияңыздын мөөнөтү бүттү. Баланын аккаунтун өчүрүү үчүн кайра кириңиз.",
+    ),
+    "removeFromFamily": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлөдөн чыгаруу",
+    ),
+    "removeLimit": MessageLookupByLibrary.simpleMessage("Лимитти алып салуу"),
+    "removeParent": MessageLookupByLibrary.simpleMessage("Үй-бүлөдөн чыгаруу"),
+    "removeParentConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Бул ата-энени үй-бүлөдөн чыгарууну каалайсызбы?",
+    ),
+    "removeParentConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Ата-энени чыгарасызбы?",
+    ),
+    "removePrize": MessageLookupByLibrary.simpleMessage("Белекти өчүрүү"),
+    "removeVoice": MessageLookupByLibrary.simpleMessage("Өчүрүү"),
+    "repeatDaily": MessageLookupByLibrary.simpleMessage("Күн сайын"),
+    "repeatDailyShort": MessageLookupByLibrary.simpleMessage("Күн сайын"),
+    "repeatLabel": MessageLookupByLibrary.simpleMessage("Кайталоо"),
+    "repeatOnce": MessageLookupByLibrary.simpleMessage("Бир жолу"),
+    "repeatWeekly": MessageLookupByLibrary.simpleMessage("Айрым күндөрү"),
+    "repeatWeeklyShort": MessageLookupByLibrary.simpleMessage("Жума сайын"),
+    "rerecordVoice": MessageLookupByLibrary.simpleMessage("Кайра жаздыруу"),
+    "retakePhoto": MessageLookupByLibrary.simpleMessage("Кайра тартуу"),
+    "retry": MessageLookupByLibrary.simpleMessage("Кайталоо"),
+    "reviewNoteHint": MessageLookupByLibrary.simpleMessage("Милдеттүү эмес"),
+    "reviewTaskSheetTitle": MessageLookupByLibrary.simpleMessage(
+      "Тапшырманы текшерүү",
+    ),
+    "rewardBlurbAppTime": MessageLookupByLibrary.simpleMessage(
+      "Дароо кошулат. Бүгүн колдон, түн ортосунда күйүп кетет.",
+    ),
+    "rewardBlurbAvatar": MessageLookupByLibrary.simpleMessage(
+      "Аватарыңа кийгиз. Сенде калат.",
+    ),
+    "rewardFieldLabel": MessageLookupByLibrary.simpleMessage("Сыйлык"),
+    "rewardStore": MessageLookupByLibrary.simpleMessage("Сыйлыктар дүкөнү"),
+    "rewardsForYou": MessageLookupByLibrary.simpleMessage("Сен үчүн сыйлыктар"),
+    "roleLabel": MessageLookupByLibrary.simpleMessage("Ролу"),
+    "roleOwner": MessageLookupByLibrary.simpleMessage("Ээси"),
+    "roleParent": MessageLookupByLibrary.simpleMessage("Ата-эне"),
+    "roleSelectionSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Safini\'ни кантип колдоносуз?",
+    ),
+    "russian": MessageLookupByLibrary.simpleMessage("Орусча"),
+    "sat": MessageLookupByLibrary.simpleMessage("ИШ"),
+    "save": MessageLookupByLibrary.simpleMessage("Сактоо"),
+    "saveChanges": MessageLookupByLibrary.simpleMessage("Өзгөртүүлөрдү сактоо"),
+    "saveForName": m202,
+    "saveMyLook": MessageLookupByLibrary.simpleMessage("Көрүнүштү сактоо!"),
+    "savedForName": m203,
+    "scopeEveryone": MessageLookupByLibrary.simpleMessage("Баары"),
+    "screenTime": MessageLookupByLibrary.simpleMessage("Экран убактысы"),
+    "screenTimeCap": MessageLookupByLibrary.simpleMessage(
+      "Күнүмдүк экран убактысы",
+    ),
+    "screenTimeCapHint": MessageLookupByLibrary.simpleMessage(
+      "Бардык көзөмөлдөгү колдонмолор үчүн чогуу. Өчүк болсо, колдонмолордун лимиттери гана.",
+    ),
+    "sectionAccount": MessageLookupByLibrary.simpleMessage("Аккаунт"),
+    "sectionAlerts": MessageLookupByLibrary.simpleMessage("Эскертмелер"),
+    "sectionApp": MessageLookupByLibrary.simpleMessage("Колдонмо"),
+    "seeAllApps": MessageLookupByLibrary.simpleMessage(
+      "Телефондогу бардык колдонмолор",
+    ),
+    "seeAllRewards": MessageLookupByLibrary.simpleMessage("Баары"),
+    "selectLanguage": MessageLookupByLibrary.simpleMessage("Тилди тандаңыз"),
+    "sendWish": MessageLookupByLibrary.simpleMessage("Жөнөтүү"),
+    "sentForApproval": MessageLookupByLibrary.simpleMessage(
+      "Текшерүүгө жөнөтүлдү",
+    ),
+    "setUpANewProfile": MessageLookupByLibrary.simpleMessage(
+      "Жаңы профиль түзүү",
+    ),
+    "settings": MessageLookupByLibrary.simpleMessage("Жөндөөлөр"),
+    "setupStepAppLock": MessageLookupByLibrary.simpleMessage("PIN-код коюу"),
+    "setupStepChild": MessageLookupByLibrary.simpleMessage("Бала кошуу"),
+    "setupStepLimit": MessageLookupByLibrary.simpleMessage(
+      "Күнүмдүк лимит коюу",
+    ),
+    "setupStepPhone": MessageLookupByLibrary.simpleMessage(
+      "Телефонун туташтыруу",
+    ),
+    "setupStepPrize": MessageLookupByLibrary.simpleMessage("Белек кошуу"),
+    "setupStepTask": MessageLookupByLibrary.simpleMessage("Тапшырма түзүү"),
+    "setupYourFamily": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлөңүздү түзүңүз",
+    ),
+    "showAllAppsCount": m204,
+    "showFewerApps": MessageLookupByLibrary.simpleMessage("Жыйноо"),
+    "signInAction": MessageLookupByLibrary.simpleMessage("Кирүү"),
+    "signInError": MessageLookupByLibrary.simpleMessage(
+      "Кирүү ишке ашкан жок. Кайра аракет кылыңыз.",
+    ),
+    "signedInSuccess": MessageLookupByLibrary.simpleMessage(
+      "Ийгиликтүү кирдиңиз",
+    ),
+    "signingIn": MessageLookupByLibrary.simpleMessage("Кирүүдө..."),
+    "signoutAllow": MessageLookupByLibrary.simpleMessage("Уруксат берүү"),
+    "signoutAskAgain": MessageLookupByLibrary.simpleMessage("Кайра суроо"),
+    "signoutAskBody": MessageLookupByLibrary.simpleMessage(
+      "Чыккандан кийин колдонмо лимиттери өчөт, ошондуктан ата-энеңдин макулдугу керек. Биз ага суроо жөнөттүк.",
+    ),
+    "signoutAskTitle": MessageLookupByLibrary.simpleMessage(
+      "Чыгууга уруксатты ата-энеңден сура",
+    ),
+    "signoutDenied": MessageLookupByLibrary.simpleMessage(
+      "Ата-энең уруксат берген жок, ошондуктан аккаунтта каласың.",
+    ),
+    "signoutEnded": MessageLookupByLibrary.simpleMessage(
+      "Бул суроонун мөөнөтү бүттү. Дагы эле чыгуу керек болсо, кайра сура.",
+    ),
+    "signoutKeep": MessageLookupByLibrary.simpleMessage("Чыгарбоо"),
+    "signoutReviewMeta": m205,
+    "signoutReviewTitle": m206,
+    "signoutTypeCode": MessageLookupByLibrary.simpleMessage(
+      "Же ата-энең айткан кодду жаз",
+    ),
+    "signoutWaiting": MessageLookupByLibrary.simpleMessage(
+      "Жоопту күтүүдөбүз…",
+    ),
+    "signoutWrongCode": m207,
+    "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
+      "Убакыт монеталарыңды сарпта",
+    ),
+    "statCoins": MessageLookupByLibrary.simpleMessage("Монеталар"),
+    "statDayStreak": MessageLookupByLibrary.simpleMessage("Катары менен"),
+    "statTasksDone": MessageLookupByLibrary.simpleMessage("Тапшырмалар"),
+    "statusActive": MessageLookupByLibrary.simpleMessage("АКТИВДҮҮ"),
+    "statusDone": MessageLookupByLibrary.simpleMessage("ДАЯР"),
+    "statusPending": MessageLookupByLibrary.simpleMessage("КҮТҮҮДӨ"),
+    "step1of2": MessageLookupByLibrary.simpleMessage(
+      "2 кадамдын 1-кадамы - башка балдарды кийин кошсоңуз болот.",
+    ),
+    "step2of2": MessageLookupByLibrary.simpleMessage(
+      "2 кадамдын 2-кадамы - код 24 саат иштейт.",
+    ),
+    "steps": MessageLookupByLibrary.simpleMessage("Кадамдар"),
+    "stepsChangeText": MessageLookupByLibrary.simpleMessage("Кечээкиден +12%"),
+    "stepsToday": MessageLookupByLibrary.simpleMessage("Бүгүнкү кадамдар"),
+    "stopRecording": MessageLookupByLibrary.simpleMessage("Токтотуу"),
+    "store": MessageLookupByLibrary.simpleMessage("Дүкөн"),
+    "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("Убакыт"),
+    "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Аватар"),
+    "storeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Сенин монеталарың, сенин тандооң",
+    ),
+    "streakText": MessageLookupByLibrary.simpleMessage("Катары менен"),
+    "sun": MessageLookupByLibrary.simpleMessage("ЖК"),
+    "supabaseConfigMissing": MessageLookupByLibrary.simpleMessage(
+      "Supabase URL же anon ачкычы жок. Колдонмону иштеткенде SUPABASE_URL жана SUPABASE_ANON_KEY көрсөтүңүз.",
+    ),
+    "surname": MessageLookupByLibrary.simpleMessage("Фамилиясы"),
+    "switchToKidMode": MessageLookupByLibrary.simpleMessage(
+      "Бала режими / Чыгуу",
+    ),
+    "tabFamily": MessageLookupByLibrary.simpleMessage("Үй-бүлө"),
+    "tabFini": MessageLookupByLibrary.simpleMessage("Fini"),
+    "tabLimits": MessageLookupByLibrary.simpleMessage("Лимиттер"),
+    "tabMe": MessageLookupByLibrary.simpleMessage("Мен"),
+    "tabStore": MessageLookupByLibrary.simpleMessage("Дүкөн"),
+    "tabTasks": MessageLookupByLibrary.simpleMessage("Тапшырмалар"),
+    "tabToday": MessageLookupByLibrary.simpleMessage("Бүгүн"),
+    "tagline": MessageLookupByLibrary.simpleMessage("Үйрөн. Топто. Ойно."),
+    "takePhoto": MessageLookupByLibrary.simpleMessage("Сүрөткө тартуу"),
+    "taskApprovedMessage": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма жактырылды!",
+    ),
+    "taskChessSub": MessageLookupByLibrary.simpleMessage("Тактаны өздөштүр"),
+    "taskChessTitle": MessageLookupByLibrary.simpleMessage("Шахмат сабагы"),
+    "taskCount": m208,
+    "taskCreatedMessage": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма түзүлдү!",
+    ),
+    "taskDeletedMessage": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма өчүрүлдү.",
+    ),
+    "taskDetailsHint": MessageLookupByLibrary.simpleMessage(
+      "Эмне аткарылды деп эсептелет? Милдеттүү эмес.",
+    ),
+    "taskDuolingoSub": MessageLookupByLibrary.simpleMessage(
+      "Катары үчүн бонус!",
+    ),
+    "taskDuolingoTitle": MessageLookupByLibrary.simpleMessage(
+      "Duolingo сабагын бүтүр",
+    ),
+    "taskFieldLabel": MessageLookupByLibrary.simpleMessage("Тапшырма"),
+    "taskFiniApproved": MessageLookupByLibrary.simpleMessage("Fini бекитти"),
+    "taskFiniCheck": MessageLookupByLibrary.simpleMessage("Fini текшерсин"),
+    "taskFiniCheckSub": MessageLookupByLibrary.simpleMessage(
+      "Fini тапшырманы бүгүнкү тиркемелердеги убакыт жана сүрөт менен салыштырып, так болгондо гана бекитет. 24 саат ичинде жокко чыгарса болот.",
+    ),
+    "taskFiniCheckingTask": MessageLookupByLibrary.simpleMessage(
+      "Fini текшерүүдө",
+    ),
+    "taskFiniNoSignals": MessageLookupByLibrary.simpleMessage(
+      "Fini: бүгүн текшере турган тиркеме убактысы да, сүрөт да жок",
+    ),
+    "taskFiniSawApp": m209,
+    "taskFiniSawPhoto": m210,
+    "taskFiniUndo": MessageLookupByLibrary.simpleMessage("Жокко чыгаруу"),
+    "taskGroupSummary": m211,
+    "taskIdeaBrushTeethDetails": MessageLookupByLibrary.simpleMessage(
+      "Ойгонгондон кийин эки мүнөт тишиңди жууп, сүрөтүн жөнөт.",
+    ),
+    "taskIdeaBrushTeethTitle": MessageLookupByLibrary.simpleMessage(
+      "Эртең менен тиш жуу",
+    ),
+    "taskIdeaDuolingoDetails": MessageLookupByLibrary.simpleMessage(
+      "Бүгүн Duolingo\'до жок дегенде бир сабак өт.",
+    ),
+    "taskIdeaDuolingoTitle": MessageLookupByLibrary.simpleMessage(
+      "Duolingo сабагын өт",
+    ),
+    "taskIdeaExerciseDetails": MessageLookupByLibrary.simpleMessage(
+      "Үйдө же сыртта жок дегенде 20 мүнөт активдүү кыймылда.",
+    ),
+    "taskIdeaExerciseTitle": MessageLookupByLibrary.simpleMessage(
+      "20 мүнөт көнүгүү жаса",
+    ),
+    "taskIdeaFeedPetDetails": MessageLookupByLibrary.simpleMessage(
+      "Жаныбарга ылайыктуу тамак жана таза суу бер.",
+    ),
+    "taskIdeaFeedPetTitle": MessageLookupByLibrary.simpleMessage(
+      "Үй жаныбарын тамакта",
+    ),
+    "taskIdeaHomeworkDetails": MessageLookupByLibrary.simpleMessage(
+      "Кийинки окуу күнүнө берилген тапшырмаларды аткар.",
+    ),
+    "taskIdeaHomeworkTitle": MessageLookupByLibrary.simpleMessage(
+      "Үй тапшырмаңды бүтүр",
+    ),
+    "taskIdeaMakeBedDetails": MessageLookupByLibrary.simpleMessage(
+      "Ойгонгондон кийин төшөгүңдү тыкан жыйнап, сүрөтүн жөнөт.",
+    ),
+    "taskIdeaMakeBedTitle": MessageLookupByLibrary.simpleMessage(
+      "Төшөктү жыйна",
+    ),
+    "taskIdeaPackSchoolBagDetails": MessageLookupByLibrary.simpleMessage(
+      "Кийинки окуу күнүнө керектүү китептерди жана буюмдарды сал.",
+    ),
+    "taskIdeaPackSchoolBagTitle": MessageLookupByLibrary.simpleMessage(
+      "Мектеп сумкаңды жыйна",
+    ),
+    "taskIdeaPracticeInstrumentDetails": MessageLookupByLibrary.simpleMessage(
+      "Жок дегенде 20 мүнөт аспабыңда көңүл буруп машык.",
+    ),
+    "taskIdeaPracticeInstrumentTitle": MessageLookupByLibrary.simpleMessage(
+      "Музыкалык аспапта машык",
+    ),
+    "taskIdeaPutAwayLaundryDetails": MessageLookupByLibrary.simpleMessage(
+      "Таза кийимиңди бүктөп, тийиштүү текчелерге сал.",
+    ),
+    "taskIdeaPutAwayLaundryTitle": MessageLookupByLibrary.simpleMessage(
+      "Таза кийимди жыйна",
+    ),
+    "taskIdeaPutAwayToysDetails": MessageLookupByLibrary.simpleMessage(
+      "Бардык оюнчуктарды кутусуна же текчесине кой.",
+    ),
+    "taskIdeaPutAwayToysTitle": MessageLookupByLibrary.simpleMessage(
+      "Оюнчуктарыңды жыйна",
+    ),
+    "taskIdeaRead20Details": MessageLookupByLibrary.simpleMessage(
+      "Башка колдонмого алаксыбай, жок дегенде 20 мүнөт китеп оку.",
+    ),
+    "taskIdeaRead20Title": MessageLookupByLibrary.simpleMessage(
+      "20 мүнөт китеп оку",
+    ),
+    "taskIdeaSetTableDetails": MessageLookupByLibrary.simpleMessage(
+      "Үй-бүлөлүк тамакка тарелка, чыны жана кашык-айрыларды кой.",
+    ),
+    "taskIdeaSetTableTitle": MessageLookupByLibrary.simpleMessage(
+      "Дасторкон жай",
+    ),
+    "taskIdeaSolvePuzzleDetails": MessageLookupByLibrary.simpleMessage(
+      "Жашыңа ылайык бир табышмак, жомок-жумбак же шахмат маселесин чеч.",
+    ),
+    "taskIdeaSolvePuzzleTitle": MessageLookupByLibrary.simpleMessage(
+      "Табышмак чеч",
+    ),
+    "taskIdeaTidyRoomDetails": MessageLookupByLibrary.simpleMessage(
+      "Буюмдарды ордуна коюп, полду бошот.",
+    ),
+    "taskIdeaTidyRoomTitle": MessageLookupByLibrary.simpleMessage(
+      "Бөлмөңдү жыйна",
+    ),
+    "taskIdeaWaterPlantsDetails": MessageLookupByLibrary.simpleMessage(
+      "Өсүмдүктөрдү текшерип, сууга муктаждарына суу куй.",
+    ),
+    "taskIdeaWaterPlantsTitle": MessageLookupByLibrary.simpleMessage(
+      "Өсүмдүктөргө суу куй",
+    ),
+    "taskIdeasEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Азырынча тапшырма жок",
+    ),
+    "taskIdeasHint": MessageLookupByLibrary.simpleMessage(
+      "Идеяны басып, чоо-жайын текшериңиз, анан кошуңуз.",
+    ),
+    "taskIdeasMoreTitle": MessageLookupByLibrary.simpleMessage("Дагы идеялар"),
+    "taskPuzzleSub": MessageLookupByLibrary.simpleMessage("Мээге машыгуу"),
+    "taskPuzzleTitle": MessageLookupByLibrary.simpleMessage(
+      "Логикалык табышмак",
+    ),
+    "taskReadingSub": MessageLookupByLibrary.simpleMessage(
+      "Ой-өрүшүңдү кеңейт",
+    ),
+    "taskReadingTitle": MessageLookupByLibrary.simpleMessage(
+      "20 мүнөт китеп окуу",
+    ),
+    "taskRejectedMessage": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма четке кагылды.",
+    ),
+    "taskRoomSub": MessageLookupByLibrary.simpleMessage("Күнүмдүк иш"),
+    "taskRoomTitle": MessageLookupByLibrary.simpleMessage("Бөлмөңдү жыйна"),
+    "taskScopeLine": m212,
+    "taskStepsSub": MessageLookupByLibrary.simpleMessage("Көбүрөөк кыймылда!"),
+    "taskStepsTitle": MessageLookupByLibrary.simpleMessage(
+      "5 000 кадам баскыла",
+    ),
+    "taskSubmittedForReview": MessageLookupByLibrary.simpleMessage(
+      "Ата-энеңе жөнөтүлдү",
+    ),
+    "taskTemplatesTitle": MessageLookupByLibrary.simpleMessage("Үлгүлөр"),
+    "taskTitleHint": MessageLookupByLibrary.simpleMessage("Гүлдөргө суу куй"),
+    "taskUpdatedMessage": MessageLookupByLibrary.simpleMessage(
+      "Тапшырма жаңыртылды!",
+    ),
+    "tasks": MessageLookupByLibrary.simpleMessage("Тапшырмалар"),
+    "tasksAndRewards": MessageLookupByLibrary.simpleMessage(
+      "Тапшырмалар жана сыйлыктар",
+    ),
+    "tasksLeftCoinsOnTable": m213,
+    "theirNote": MessageLookupByLibrary.simpleMessage("Анын белгиси"),
+    "theyInstallSafini": MessageLookupByLibrary.simpleMessage(
+      "Алар Safini\'ни орнотуп, кирип, ушул кодду жазышат.",
+    ),
+    "thisWeek": MessageLookupByLibrary.simpleMessage("Ушул жумада"),
+    "thu": MessageLookupByLibrary.simpleMessage("БШ"),
+    "timeCoins": MessageLookupByLibrary.simpleMessage("Убакыт монеталары"),
+    "timeLeft": m214,
+    "timeUsed": m215,
+    "tip1": MessageLookupByLibrary.simpleMessage(
+      "Жоопкерчиликке үйрөткөн маанилүү тапшырмаларды бериңиз",
+    ),
+    "tip2": MessageLookupByLibrary.simpleMessage(
+      "Экран убактысын сыртта сейилдөө менен теңдеңиз",
+    ),
+    "tip3": MessageLookupByLibrary.simpleMessage(
+      "Баланын жетишкендиктерин бирге белгилеңиз",
+    ),
+    "tip4": MessageLookupByLibrary.simpleMessage(
+      "Монетанын баасын эмгекке жараша коюңуз",
+    ),
+    "tipsForParents": MessageLookupByLibrary.simpleMessage(
+      "Ата-энелерге кеңештер",
+    ),
+    "toGo": m216,
+    "todayOffline": MessageLookupByLibrary.simpleMessage("Байланыш жок"),
+    "todayOfflineBody": MessageLookupByLibrary.simpleMessage(
+      "Интернет болгондо тапшырмалар чыгат. Жаңыртуу үчүн ылдый тарт.",
+    ),
+    "todaysQuests": MessageLookupByLibrary.simpleMessage("Бүгүнкү тапшырмалар"),
+    "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
+      "Досуңду анын 6 сандуу Safini ID\'си менен кошуп, иштери кандай экенин көр.",
+    ),
+    "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage(
+      "Сенин досторуң",
+    ),
+    "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
+      "Аватарыңды ыңгайлаштырып, ийгиликтериңди ушул жерден көр.",
+    ),
+    "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Сенин бетиң"),
+    "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
+      "Монеталарды колдонмолордогу кошумча убакытка, аватар буюмдарына же чыныгы белектерге алмаштыр. Белек суроолорун ата-энең карайт.",
+    ),
+    "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage(
+      "Монеталарыңды сарпта",
+    ),
+    "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
+      "Тапшырманы аткарып, ата-энеңе жөнөт. Ал жактыргандан кийин монеталар келет.",
+    ),
+    "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage(
+      "Сенин тапшырмаларың",
+    ),
+    "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Бул жерде убактың, монеталарың, катары менен күндөрүң жана кийинки кадамың көрүнөт. Ата-энең кайсы колдонмолорду колдонорыңды да көрөт.",
+    ),
+    "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
+      "Сенин башкы бетиң",
+    ),
+    "tourDone": MessageLookupByLibrary.simpleMessage("Түшүндүм"),
+    "tourNext": MessageLookupByLibrary.simpleMessage("Кийинки"),
+    "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
+      "Бул жерден балдарды кошуп, алардын телефондорун туташтырсаңыз болот. Жөндөө кадамдарынын тизмеси башкы бетте калат.",
+    ),
+    "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Үй-бүлө"),
+    "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
+      "Бала монета топтой турган чыныгы белектерди кошуңуз. Бала белек сураганда, сиз аны тапшырганга же баш тартканга чейин монеталар кармалып турат.",
+    ),
+    "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Белектер"),
+    "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
+      "Күнүмдүк экран убактысынын лимитин жана колдонмо эрежелерин коюңуз. Монетага кошумча убакыт сатып алууга болобу же жокпу, сиз чечесиз.",
+    ),
+    "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Лимиттер"),
+    "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
+      "Аткарылган тапшырмалар жана белек суроолору ушул жерге түшөт. Монеталарды берүү үчүн тапшырманы жактырыңыз же адегенде ачып көрүңүз.",
+    ),
+    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
+      "Текшерүү керек",
+    ),
+    "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
+      "Тапшырмаларды түзүп, монета сыйлыгын белгилеп, баланын ишин текшериңиз.",
+    ),
+    "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Тапшырмалар"),
+    "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Бул жерде ар бир баланын бүгүнкү экран убактысы, тапшырмалары, катары менен күндөрү жана монеталары көрүнөт.",
+    ),
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage(
+      "Башкы бетиңиз",
+    ),
+    "tourSkip": MessageLookupByLibrary.simpleMessage("Өткөрүп жиберүү"),
+    "tourStep": m217,
+    "trialNoPayment": MessageLookupByLibrary.simpleMessage("Азыр төлөм жок"),
+    "trialRemindBody": m218,
+    "trialRemindEnds": MessageLookupByLibrary.simpleMessage(
+      "Сыноо жакында бүтөт",
+    ),
+    "trialRemindEndsSub": m219,
+    "trialRemindReport": MessageLookupByLibrary.simpleMessage(
+      "Жекшемби отчету",
+    ),
+    "trialRemindReportSub": MessageLookupByLibrary.simpleMessage(
+      "Жума, ар бир максат боюнча",
+    ),
+    "trialRemindTasks": m220,
+    "trialRemindTasksSub": MessageLookupByLibrary.simpleMessage(
+      "Тапшырмаларды бир басуу менен ырастаңыз",
+    ),
+    "trialRemindTitle": MessageLookupByLibrary.simpleMessage(
+      "Сыноо бүтөрдөн 2 күн мурун эскертебиз",
+    ),
+    "trialThenAllow": MessageLookupByLibrary.simpleMessage(
+      "Анан «Уруксат берүү» басыңыз",
+    ),
+    "trialTryBody": m221,
+    "trialTryTitle": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro’ну акысыз сынап көрүңүз",
+    ),
+    "tryAgain": MessageLookupByLibrary.simpleMessage("Кайталоо"),
+    "tue": MessageLookupByLibrary.simpleMessage("ШШ"),
+    "typeCodeFromOtherParent": MessageLookupByLibrary.simpleMessage(
+      "Экинчи ата-энеден алган кодду жазыңыз",
+    ),
+    "typeCodeFromParent": MessageLookupByLibrary.simpleMessage(
+      "Ата-энеңден алган кодду жаз",
+    ),
+    "typeItOnPhone": m222,
+    "unitHour": MessageLookupByLibrary.simpleMessage("с"),
+    "unitMinute": MessageLookupByLibrary.simpleMessage("мүн"),
+    "unlockExtraTime": MessageLookupByLibrary.simpleMessage(
+      "Кошумча убакыт ачуу",
+    ),
+    "unlockOnceKeepForever": MessageLookupByLibrary.simpleMessage(
+      "Бир жолу ач - түбөлүк сенде калат",
+    ),
+    "unlocked": MessageLookupByLibrary.simpleMessage("ачылды"),
+    "updateCta": MessageLookupByLibrary.simpleMessage("Жаңыртуу"),
+    "updateDismiss": MessageLookupByLibrary.simpleMessage("Кийин"),
+    "updateHardBody": MessageLookupByLibrary.simpleMessage(
+      "Бул версия мындан ары колдоого алынбайт. Улантуу үчүн колдонмону жаңыртыңыз.",
+    ),
+    "updateHardTitle": MessageLookupByLibrary.simpleMessage("Жаңыртуу керек"),
+    "updateSoftBody": MessageLookupByLibrary.simpleMessage(
+      "Жаңы версия чыкты.",
+    ),
+    "updateSoftTitle": MessageLookupByLibrary.simpleMessage("Жаңыртуу бар"),
+    "usedLimit": m223,
+    "usedNoLimit": m224,
+    "usedOfLimit": m225,
+    "usedOfLimitOver": m226,
+    "usedTodayShort": m227,
+    "uzbek": MessageLookupByLibrary.simpleMessage("Өзбекче"),
+    "viewAsKid": MessageLookupByLibrary.simpleMessage("Бала катары кирүү"),
+    "viewPhoto": MessageLookupByLibrary.simpleMessage("Сүрөттү ачуу"),
+    "voiceAttachFailed": MessageLookupByLibrary.simpleMessage(
+      "Үн жазуусун тиркөө мүмкүн болгон жок. Кайра аракет кылыңыз.",
+    ),
+    "voiceInstructionLabel": MessageLookupByLibrary.simpleMessage(
+      "Үн нускамасы",
+    ),
+    "voicePlaybackFailed": MessageLookupByLibrary.simpleMessage(
+      "Үн жазуусун ойнотуу мүмкүн болгон жок.",
+    ),
+    "voiceSecondsLeft": m228,
+    "waitingCount": m229,
+    "waitingForParentCheck": MessageLookupByLibrary.simpleMessage(
+      "Ата-энеңдин текшерүүсүн күтүүдөбүз",
+    ),
+    "waitingForPhone": m230,
+    "wearLabel": MessageLookupByLibrary.simpleMessage("Кийүү"),
+    "wed": MessageLookupByLibrary.simpleMessage("ШР"),
+    "weekdayFri": MessageLookupByLibrary.simpleMessage("Жм"),
+    "weekdayMon": MessageLookupByLibrary.simpleMessage("Дш"),
+    "weekdaySat": MessageLookupByLibrary.simpleMessage("Иш"),
+    "weekdaySun": MessageLookupByLibrary.simpleMessage("Жк"),
+    "weekdayThu": MessageLookupByLibrary.simpleMessage("Бш"),
+    "weekdayTue": MessageLookupByLibrary.simpleMessage("Шш"),
+    "weekdayWed": MessageLookupByLibrary.simpleMessage("Шр"),
+    "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
+      "Жумалык экран убактысы",
+    ),
+    "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
+      "Убакыт кайда кетти",
+    ),
+    "whoAreWeSettingUp": MessageLookupByLibrary.simpleMessage(
+      "Кимди орнотобуз?",
+    ),
+    "whoSection": MessageLookupByLibrary.simpleMessage("Кимге"),
+    "wishForSomething": MessageLookupByLibrary.simpleMessage("Тилек айтуу"),
+    "wishLabel": MessageLookupByLibrary.simpleMessage("Тилек"),
+    "wishNameHint": MessageLookupByLibrary.simpleMessage("Футбол тобу"),
+    "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Баасы"),
+    "wishReviewBody": m231,
+    "wishReviewTitle": m232,
+    "wishSent": MessageLookupByLibrary.simpleMessage(
+      "Тилек жөнөтүлдү. Ата-энең аны көрөт.",
+    ),
+    "wishSheetBody": MessageLookupByLibrary.simpleMessage(
+      "Баасын айт. Ата-энең аны дүкөнүңө кошо алат.",
+    ),
+    "wishSheetTitle": MessageLookupByLibrary.simpleMessage(
+      "Эмнени кыялданасың?",
+    ),
+    "wornLabel": MessageLookupByLibrary.simpleMessage("Кийилген"),
+    "worthCoins": m233,
+    "yearsOld": m234,
+    "youNeedMoreCoins": m235,
+    "youSuffix": m236,
+    "yourAccount": MessageLookupByLibrary.simpleMessage("Сиздин аккаунт"),
+    "yourAvatar": MessageLookupByLibrary.simpleMessage("Сенин аватарың"),
+    "yourChildren": MessageLookupByLibrary.simpleMessage("СИЗДИН БАЛДАРЫҢЫЗ"),
+    "yourName": MessageLookupByLibrary.simpleMessage("Сиздин атыңыз"),
+    "yourOwnPrize": MessageLookupByLibrary.simpleMessage("Өз белегиңиз"),
+    "yoursLabel": MessageLookupByLibrary.simpleMessage("Сеники"),
+  };
+}

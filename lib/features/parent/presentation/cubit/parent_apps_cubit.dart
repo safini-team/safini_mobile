@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:safini/features/parent/presentation/widgets/family/oldest_first.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/utils/tab_freshness.dart';
 import 'package:safini/features/parent/domain/models/child_app_usage_model.dart';
@@ -5,6 +7,10 @@ import 'package:safini/features/parent/domain/repositories/i_parent_app_usage_re
 import 'package:safini/features/parent/presentation/cubit/parent_apps_state.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
 import 'package:safini/features/parent/domain/models/screen_time_model.dart';
+import 'package:safini/features/subscription/free_limit.dart';
+import 'package:safini/features/fini/data/fini_repository.dart';
+import 'package:safini/features/fini/domain/fini_models.dart';
+import 'package:safini/core/utils/error/failures.dart';
 
 class ParentAppsCubit extends Cubit<ParentAppsState> {
   final ParentFamilyCubit _familyCubit;
@@ -17,21 +23,58 @@ class ParentAppsCubit extends Cubit<ParentAppsState> {
   ScreenTimeModel _screenTime = ScreenTimeModel.none;
   DateTime? _loadedAt;
 
-  ParentAppsCubit(this._familyCubit, this._appUsageRepo)
-    : super(const ParentAppsInitial());
+  // Every child seen this session, so switching between kids swaps rows in
+  // at once and refetches only when the copy is stale.
+  final _byChild = <String, ChildAppUsageSnapshot>{};
+  final _loadedAtByChild = <String, DateTime>{};
+  bool _prefetched = false;
+
+  /// Fini's budget pools (SAF-274), read next to the app rules.
+  final FiniRepository? _fini;
+  List<FiniPool> _pools = const [];
+  final _poolsByChild = <String, List<FiniPool>>{};
+
+  ParentAppsCubit(this._familyCubit, this._appUsageRepo, {FiniRepository? fini})
+    : _fini = fini,
+      super(const ParentAppsInitial());
+
+  /// A pools read that fails keeps what was shown: they are an extra.
+  Future<List<FiniPool>> _fetchPools(String childId) async {
+    final fini = _fini;
+    if (fini == null) return const [];
+    try {
+      return await fini.pools(childId);
+    } catch (_) {
+      return _poolsByChild[childId] ?? const [];
+    }
+  }
 
   /// Child the Limits screen is scoped to; the chip strip switches it.
   String? get childId => _childId;
 
   /// Whether switching back to Limits can skip the refetch for [childId].
-  bool isFreshFor(String? childId) =>
-      state is ParentAppsLoaded &&
-      (childId == null || childId == _childId) &&
-      isTabFresh(_loadedAt);
+  bool isFreshFor(String? childId) => childId == null || childId == _childId
+      ? state is ParentAppsLoaded && isTabFresh(_loadedAt)
+      : isTabFresh(_loadedAtByChild[childId]) && _showCached(childId);
+
+  /// Puts a cached child on screen. False when there is none.
+  bool _showCached(String childId) {
+    final cached = _byChild[childId];
+    if (cached == null) return false;
+    ++_loadGeneration;
+    _childId = childId;
+    _appUsage = cached.apps;
+    _screenTime = cached.screenTime;
+    _pools = _poolsByChild[childId] ?? const [];
+    _loadedAt = _loadedAtByChild[childId];
+    _emitLoaded();
+    return true;
+  }
 
   /// A refresh of the child already on screen keeps the list up and swaps the
   /// new rows in; only a first load or another child shows the skeleton.
   Future<void> loadAppLimits({String? childId}) async {
+    if (childId != null && childId != _childId) _showCached(childId);
     final generation = ++_loadGeneration;
     final sameChild =
         state is ParentAppsLoaded && (childId == null || childId == _childId);
@@ -47,9 +90,10 @@ class ParentAppsCubit extends Cubit<ParentAppsState> {
     }
 
     if (isClosed || generation != _loadGeneration) return;
-    final children =
-        _familyCubit.state.family?.children.where((c) => c.id.isNotEmpty) ??
-        const [];
+    final children = oldestFirst(
+      _familyCubit.state.family?.children.where((c) => c.id.isNotEmpty) ??
+          const [],
+    );
     final child = childId != null
         ? children.where((c) => c.id == childId).firstOrNull
         : children.where((c) => c.id == _childId).firstOrNull ??
@@ -61,8 +105,12 @@ class ParentAppsCubit extends Cubit<ParentAppsState> {
       return;
     }
 
+    final poolsFuture = _fetchPools(_childId!);
     final result = await _appUsageRepo.fetchAppUsage(_childId!);
+    final pools = await poolsFuture;
     if (isClosed || generation != _loadGeneration) return;
+    _pools = pools;
+    _poolsByChild[_childId!] = pools;
     result.fold(
       // Degrade to an empty list so the screen still renders (tip + add button).
       // A failed background refresh keeps the rows already on screen.
@@ -73,9 +121,15 @@ class ParentAppsCubit extends Cubit<ParentAppsState> {
         _loadedAt = DateTime.now();
         _appUsage = snapshot.apps;
         _screenTime = snapshot.screenTime;
+        _byChild[_childId!] = snapshot;
+        _loadedAtByChild[_childId!] = _loadedAt!;
         _emitLoaded();
       },
     );
+    if (!_prefetched) {
+      _prefetched = true;
+      unawaited(_prefetch([for (final c in children) c.id]));
+    }
   }
 
   void _emitLoaded() {
@@ -83,6 +137,7 @@ class ParentAppsCubit extends Cubit<ParentAppsState> {
       ParentAppsLoaded(
         appLimits: _appUsage.map(_toLimitMap).toList(),
         screenTime: _screenTime,
+        pools: _pools,
       ),
     );
   }
@@ -145,17 +200,38 @@ class ParentAppsCubit extends Cubit<ParentAppsState> {
     );
 
     final result = await _appUsageRepo.updateAppRule(_childId!, rule);
-    return result.fold((failure) async => failure.message, (_) async {
+    return result.fold((failure) async => _errorFor(failure), (_) async {
       await loadAppLimits();
       return null;
     });
   }
 
+  /// Loads the other children quietly so the first switch to them is
+  /// instant. Nothing on screen changes.
+  Future<void> _prefetch(List<String> ids) async {
+    for (final id in ids) {
+      if (isClosed) return;
+      if (_byChild.containsKey(id)) continue;
+      final poolsFuture = _fetchPools(id);
+      final result = await _appUsageRepo.fetchAppUsage(id);
+      final pools = await poolsFuture;
+      if (isClosed || _byChild.containsKey(id)) continue;
+      result.fold((_) {}, (snapshot) {
+        _byChild[id] = snapshot;
+        _poolsByChild[id] = pools;
+        _loadedAtByChild[id] = DateTime.now();
+      });
+    }
+  }
+
   /// Switches which child's limits are shown.
   Future<void> selectChild(String childId) {
     if (childId == _childId) return Future.value();
-    _appUsage = const [];
-    _screenTime = ScreenTimeModel.none;
+    if (isFreshFor(childId)) return Future.value();
+    if (!_showCached(childId)) {
+      _appUsage = const [];
+      _screenTime = ScreenTimeModel.none;
+    }
     return loadAppLimits(childId: childId);
   }
 
@@ -218,23 +294,43 @@ class ParentAppsCubit extends Cubit<ParentAppsState> {
     String appSlug,
     ChildAppUsageModel Function(ChildAppUsageModel) update,
   ) async {
-    if (_childId == null) return 'No child selected.';
+    final childId = _childId;
+    if (childId == null) return 'No child selected.';
     final index = _appUsage.indexWhere((a) => a.appSlug == appSlug);
     if (index == -1) return 'App rule not found.';
 
-    final previous = _appUsage;
-    _appUsage = List.of(_appUsage)..[index] = update(_appUsage[index]);
-    _emitLoaded();
+    final old = _appUsage[index];
+    final rule = update(old);
+    _putRule(childId, rule);
 
-    final result = await _appUsageRepo.updateAppRule(
-      _childId!,
-      _appUsage[index],
-    );
+    final result = await _appUsageRepo.updateAppRule(childId, rule);
     return result.fold((failure) {
-      // Revert on failure.
-      _appUsage = previous;
-      _emitLoaded();
-      return failure.message;
+      _putRule(childId, old);
+      return _errorFor(failure);
     }, (_) => null);
   }
+
+  /// [rule] replaces the row with its slug in [childId]'s cached copy, and on
+  /// screen while that child is shown. The limit sheet opens on that row and
+  /// saves the whole rule, so a stale copy would put old values back.
+  void _putRule(String childId, ChildAppUsageModel rule) {
+    List<ChildAppUsageModel> replaced(List<ChildAppUsageModel> apps) => [
+      for (final app in apps) app.appSlug == rule.appSlug ? rule : app,
+    ];
+    final cached = _byChild[childId];
+    if (cached != null) {
+      _byChild[childId] = ChildAppUsageSnapshot(
+        apps: replaced(cached.apps),
+        screenTime: cached.screenTime,
+      );
+    }
+    if (childId != _childId) return;
+    _appUsage = replaced(_appUsage);
+    _emitLoaded();
+  }
+
+  /// Empty for a free-plan limit: the Safini Pro sheet already said why, so
+  /// the caller stays put without a second message.
+  String _errorFor(Failure failure) =>
+      failure is FreeLimitFailure ? '' : failure.message;
 }

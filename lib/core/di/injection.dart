@@ -4,9 +4,13 @@ import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:safini/core/app/app_router.dart';
 import 'package:safini/core/app_icons/app_icon_cache.dart';
 import 'package:safini/core/code_push/code_push_info.dart';
+import 'package:safini/core/config/supabase_config.dart';
+import 'package:safini/core/feature_flags/feature_flags_client.dart';
+import 'package:safini/core/feature_flags/feature_flags_service.dart';
 import 'package:safini/core/network/dio_network.dart';
 import 'package:safini/core/notifications/push_service.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
@@ -24,6 +28,10 @@ import 'package:safini/features/parent/parent_injection.dart';
 import 'package:safini/features/child/friends/friend.dart';
 import 'package:safini/features/prizes/prize.dart';
 import 'package:safini/features/signout/signout_request.dart';
+import 'package:safini/features/subscription/family_plan.dart';
+import 'package:safini/features/subscription/pro_cubit.dart';
+import 'package:safini/features/subscription/pro_store.dart';
+import 'package:safini/features/intro/intro_store.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -51,6 +59,12 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
       'SharedPreferences plugin missing ($e). Continuing without it — '
       'Supabase will use in-memory auth storage until you do a full native '
       'rebuild (flutter clean; on iOS: cd ios && pod install).\n$st',
+    );
+  }
+
+  if (!getIt.isRegistered<FeatureFlagsService>()) {
+    getIt.registerLazySingleton<FeatureFlagsService>(
+      () => FeatureFlagsService(FeatureFlagsClient.public()),
     );
   }
 
@@ -99,6 +113,30 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
   // Shorebird: which OTA patch is running (docs/shorebird.md).
   if (!getIt.isRegistered<CodePushInfo>()) {
     getIt.registerLazySingleton<CodePushInfo>(CodePushInfo.new);
+  }
+
+  // Safini Pro (SAF-213). One cubit for the whole parent session, so a
+  // renewal or a purchase finished on another screen updates the plan.
+  // Only iOS sells; Android reads the plan and buys nothing (SAF-216).
+  if (!getIt.isRegistered<ProCubit>()) {
+    getIt.registerLazySingleton<PlanApi>(() => PlanApi(getIt<Dio>()));
+    getIt.registerLazySingleton<ProCubit>(
+      () => ProCubit(
+        api: getIt<PlanApi>(),
+        currentUserId: () => Supabase.instance.client.auth.currentUser?.id,
+        store: !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS
+            ? RevenueCatProStore(SupabaseConfig.revenueCatIosKey)
+            : null,
+      ),
+    );
+  }
+
+  // Onboarding answers before sign-in (SAF-298).
+  if (!getIt.isRegistered<IntroStore>() &&
+      getIt.isRegistered<SharedPreferences>()) {
+    getIt.registerLazySingleton<IntroStore>(
+      () => IntroStore(getIt<SharedPreferences>()),
+    );
   }
 
   if (!getIt.isRegistered<VersionPolicyClient>()) {

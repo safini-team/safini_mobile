@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-10-20T09:18:04.827116+00:00",
+  "backend_commit": "5bc5d09658f91d679d44b48b1855c2c6917bf429",
+  "backend_pr": "https://github.com/safini-team/safini-api/pull/128",
+  "backend_tests_passed": 881,
+  "backend_lint": "pre-commit run --all-files passed",
+  "backend_ci": [
+    "https://github.com/safini-team/safini-api/actions/runs/39397700230",
+    "https://github.com/safini-team/safini-api/actions/runs/39397701080"
+  ],
+  "mobile_tests_passed": 987,
+  "mobile_tests_skipped": 1,
+  "mobile_analysis": "clean",
+  "simulator_bundle_grants": "all five bundles pass --simulator",
+  "live_toggle": {
+    "passed": true,
+    "public_config_from_local_candidate_backend": true,
+    "default_false_closed_restored_child": true,
+    "real_poll_opened_on_true": true,
+    "real_poll_closed_on_false": true,
+    "qa_child_id": "a13cc2db-e4f1-4154-90c1-bce92a61034b",
+    "authorization_retained": true,
+    "login_retained": true,
+    "selected_applications_unchanged": true,
+    "native_clear_called_by_flag": false,
+    "production_flags_changed": false,
+    "enforcement_proven": false
+  },
+  "test_runtime_seconds": 120,
+  "polling_interval_seconds": 60,
+  "http_total_deadline_seconds": 3,
+  "local_final_flag": {
+    "ios_child_mode_enabled": false
+  },
+  "operator_changes": "Only task-owned disposable Postgres via trusted operator CLI; no HTTP write route",
+  "native_preservation_boundary": "Approved grant, login, child identity and selection count retained; this was not an active-shield survival test. Flag code makes no native clear call.",
+  "harness_notes": [
+    "Exact simulator identity verified by the host inventory; Dart Platform.environment does not expose SIMULATOR_UDID.",
+    "Wait for asynchronously cached AuthorizationCenter status before asserting the existing grant. No new permission was requested."
+  ],
+  "production_migration_or_configuration_change": false,
+  "physical_install_performed": false,
+  "enforcement_proven": false,
+  "logs": {
+    "backend-final-full.log": {
+      "sha256": "67d1f64237b4daf2b8eefcd5ca4ba450343716d32e0214aa35f3fc6ef31f06ed"
+    },
+    "backend-precommit-final.log": {
+      "sha256": "e043fd2f8afc990f96f66c87a8f557065e8864fa5eca2f2fd5874cd5dac763ad"
+    },
+    "mobile-full.log": {
+      "sha256": "5f258e69db1f64ff216e7d750e1ce0b66ed47f63123fe9ff62880ac63f262818"
+    },
+    "mobile-final-analysis.log": {
+      "sha256": "297a8152c1d6c3c382fcc4f792ca7aa2c13c610ad4273b8dbfa7c800ed9757b7"
+    },
+    "ios-integration-build-final.log": {
+      "sha256": "c72ad8d8456851b03362fc68dfa34e719fa44a97d617aa72b4b405b29cc9e2da"
+    },
+    "live-toggle.log": {
+      "sha256": "1e44077450e660a2d519e2ce948a180a4ed9c3bd2ae77c582ac448c573dfef9d"
+    },
+    "live-toggle-orchestration.log": {
+      "sha256": "e580053dfa1fa49798d9d9e83e2412167284179fe191f0987dd6f1eee9ef6c16"
+    },
+    "migrations-clean-upgrade.log": {
+      "sha256": "4bea5cde4f243f4a8ece84a4bd5402dcd8e219df0ef54abc383a510c918fea64"
+    },
+    "migrations-default-down.log": {
+      "sha256": "46de6ba6d1a44af8810728774b544a70b16a739553e7f773c51d21715030ccbd"
+    },
+    "migrations-default-up.log": {
+      "sha256": "f978c57180ec28ca05e31a0e05cae9ed85abb696ea8b5a46fcf2411bf3e49af7"
+    }
+  }
+}

@@ -67,7 +67,8 @@ void main() {
       tester,
       _data(apps: [_app('Chrome', limit: 60), _app('Gmail', limit: 45)]),
     );
-    expect(find.text('4 h'), findsOneWidget);
+    expect(find.text('No daily limit'), findsOneWidget);
+    expect(find.text('4 h'), findsNothing);
     expect(find.text('1 h 45 m'), findsNothing);
   });
 
@@ -113,7 +114,7 @@ void main() {
     );
     expect(find.text('Daily limit · 1 h'), findsOneWidget);
     // The overall card still explains where actual usage can be viewed.
-    expect(find.textContaining('Usage is shown'), findsOneWidget);
+    expect(find.textContaining('Usage reports for iPhone are coming soon'), findsOneWidget);
     expect(
       find.textContaining('View actual usage in Screen Time'),
       findsNothing,

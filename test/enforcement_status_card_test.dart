@@ -172,26 +172,28 @@ void main() {
     expect(adapter.calls, greaterThan(before));
   });
 
-  testWidgets('iOS stays quiet when Screen Time is healthy and recent', (
+  testWidgets('a working iPhone shows no banner, like Android', (
     tester,
   ) async {
     adapter.ios = {
       'platform': 'ios',
       'authorization': 'approved',
       'monitoring_active': true,
-      'updated_at': DateTime.now().toUtc().toIso8601String(),
+      'updated_at': DateTime.now()
+          .toUtc()
+          .subtract(const Duration(days: 2))
+          .toIso8601String(),
     };
     await pumpCard(tester, 'child-ios-ok');
     expect(find.byType(ListTile), findsNothing);
     expect(find.text('iOS Screen Time · last reported status'), findsNothing);
-    expect(find.textContaining('Monitoring configured'), findsNothing);
   });
 
   testWidgets('iOS status stays compact and below the notch', (tester) async {
     adapter.ios = {
       'platform': 'ios',
       'authorization': 'approved',
-      'monitoring_active': true,
+      'monitoring_active': false,
       'updated_at': DateTime.now()
           .toUtc()
           .subtract(const Duration(minutes: 10))
@@ -220,7 +222,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
 
     expect(find.text('iOS Screen Time · last reported status'), findsOneWidget);
-    expect(find.textContaining('Monitoring configured'), findsOneWidget);
+    expect(find.textContaining('Setup needs attention'), findsOneWidget);
     expect(
       find.textContaining('View actual usage in Screen Time'),
       findsNothing,
@@ -235,6 +237,24 @@ void main() {
       tester.getTopLeft(find.byType(ListTile)).dy,
       greaterThanOrEqualTo(47),
     );
+  });
+
+  testWidgets('failed refresh labels the last known iOS report as unverified', (
+    tester,
+  ) async {
+    adapter.ios = {
+      'platform': 'ios',
+      'authorization': 'approved',
+      'monitoring_active': true,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    };
+    await pumpCard(tester, 'child-ios');
+    expect(find.byType(ListTile), findsNothing);
+    adapter.code = 500;
+    await tester.pump(const Duration(minutes: 1));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Could not check protection'), findsOneWidget);
+    expect(find.text('iOS Screen Time · last reported status'), findsOneWidget);
   });
 
   testWidgets('iOS without Screen Time says limits are off and what to do', (

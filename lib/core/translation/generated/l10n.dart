@@ -189,6 +189,16 @@ class S {
     return Intl.message('Uzbek', name: 'uzbek', desc: '', args: []);
   }
 
+  /// `Kyrgyz`
+  String get kyrgyz {
+    return Intl.message('Kyrgyz', name: 'kyrgyz', desc: '', args: []);
+  }
+
+  /// `Kazakh`
+  String get kazakh {
+    return Intl.message('Kazakh', name: 'kazakh', desc: '', args: []);
+  }
+
   /// `My Profile`
   String get myProfile {
     return Intl.message('My Profile', name: 'myProfile', desc: '', args: []);
@@ -805,6 +815,16 @@ class S {
   /// `Coming soon!`
   String get comingSoon {
     return Intl.message('Coming soon!', name: 'comingSoon', desc: '', args: []);
+  }
+
+  /// `We're adding more fun stuff. Check back later!`
+  String get comingSoonSubtitle {
+    return Intl.message(
+      'We\'re adding more fun stuff. Check back later!',
+      name: 'comingSoonSubtitle',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `{count, plural, =1{1 coin} other{{count} coins}}`
@@ -1644,6 +1664,11 @@ class S {
   /// `Settings`
   String get settings {
     return Intl.message('Settings', name: 'settings', desc: '', args: []);
+  }
+
+  /// `Back`
+  String get navBack {
+    return Intl.message('Back', name: 'navBack', desc: '', args: []);
   }
 
   /// `Edit Profile`
@@ -3825,6 +3850,27 @@ class S {
     );
   }
 
+  /// `No connection`
+  String get todayOffline {
+    return Intl.message(
+      'No connection',
+      name: 'todayOffline',
+      desc:
+          'Child Today headline and card title when today\'s tasks could not be loaded.',
+      args: [],
+    );
+  }
+
+  /// `Your tasks show up once you are online. Pull down to try again.`
+  String get todayOfflineBody {
+    return Intl.message(
+      'Your tasks show up once you are online. Pull down to try again.',
+      name: 'todayOfflineBody',
+      desc: 'Child Today card body when today\'s tasks could not be loaded.',
+      args: [],
+    );
+  }
+
   /// `Your parent reviews them next. Coins land after that.`
   String get parentReviewsNext {
     return Intl.message(
@@ -4696,26 +4742,6 @@ class S {
     );
   }
 
-  /// `Daily limit`
-  String get dailyLimitToggle {
-    return Intl.message(
-      'Daily limit',
-      name: 'dailyLimitToggle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Off means this app is never capped`
-  String get dailyLimitToggleHint {
-    return Intl.message(
-      'Off means this app is never capped',
-      name: 'dailyLimitToggleHint',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `No free time`
   String get noFreeTime {
     return Intl.message('No free time', name: 'noFreeTime', desc: '', args: []);
@@ -4724,16 +4750,6 @@ class S {
   /// `Price`
   String get priceLabel {
     return Intl.message('Price', name: 'priceLabel', desc: '', args: []);
-  }
-
-  /// `{cost} coins for {time}`
-  String priceUnit(Object cost, Object time) {
-    return Intl.message(
-      '$cost coins for $time',
-      name: 'priceUnit',
-      desc: '',
-      args: [cost, time],
-    );
   }
 
   /// `Use it today, it expires at midnight.`
@@ -5096,6 +5112,41 @@ class S {
     );
   }
 
+  /// `Add a limit`
+  String get addLimitAction {
+    return Intl.message(
+      'Add a limit',
+      name: 'addLimitAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove limit`
+  String get removeLimit {
+    return Intl.message(
+      'Remove limit',
+      name: 'removeLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Block`
+  String get blockSegment {
+    return Intl.message('Block', name: 'blockSegment', desc: '', args: []);
+  }
+
+  /// `Not used in the last 7 days`
+  String get notUsedLastSevenDays {
+    return Intl.message(
+      'Not used in the last 7 days',
+      name: 'notUsedLastSevenDays',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Coming soon on iOS`
   String get kidComingSoonIos {
     return Intl.message(
@@ -5136,10 +5187,10 @@ class S {
     );
   }
 
-  /// `Ask your parent to help on this iPhone or iPad. Sign in with the child’s Apple Account in the parent’s Apple Family Sharing group. Your parent must approve Screen Time access.`
+  /// `Allow Screen Time on this iPhone or iPad and confirm Apple’s authorization prompt. Apple Family Sharing is not required. The device user can revoke access or remove Safini.`
   String get iosScreenTimeFamily {
     return Intl.message(
-      'Ask your parent to help on this iPhone or iPad. Sign in with the child’s Apple Account in the parent’s Apple Family Sharing group. Your parent must approve Screen Time access.',
+      'Allow Screen Time on this iPhone or iPad and confirm Apple’s authorization prompt. Apple Family Sharing is not required. The device user can revoke access or remove Safini.',
       name: 'iosScreenTimeFamily',
       desc: '',
       args: [],
@@ -5166,10 +5217,10 @@ class S {
     );
   }
 
-  /// `For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. Saved links can only be reset after your parent revokes Safini access in Settings.`
+  /// `For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. To change a saved link, revoke Safini’s Screen Time access in Settings, then authorize again.`
   String get iosScreenTimeChoose {
     return Intl.message(
-      'For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. Saved links can only be reset after your parent revokes Safini access in Settings.',
+      'For each rule, choose its matching app in Apple’s picker. Select exactly one app, not a category. To change a saved link, revoke Safini’s Screen Time access in Settings, then authorize again.',
       name: 'iosScreenTimeChoose',
       desc: '',
       args: [],
@@ -5331,10 +5382,10 @@ class S {
     );
   }
 
-  /// `This Apple Account cannot grant Screen Time access. Sign in with the child’s own Apple Account, or ask a parent to add it to Apple Family Sharing.`
+  /// `This Apple Account cannot grant Screen Time access. Check the Apple Account and Screen Time settings on this device, then try again.`
   String get iosScreenTimeErrorInvalidAccount {
     return Intl.message(
-      'This Apple Account cannot grant Screen Time access. Sign in with the child’s own Apple Account, or ask a parent to add it to Apple Family Sharing.',
+      'This Apple Account cannot grant Screen Time access. Check the Apple Account and Screen Time settings on this device, then try again.',
       name: 'iosScreenTimeErrorInvalidAccount',
       desc: '',
       args: [],
@@ -5356,6 +5407,16 @@ class S {
     return Intl.message(
       'Could not reach Apple to confirm Screen Time access. Check your connection and try again.',
       name: 'iosScreenTimeErrorNetwork',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose exactly one app that is not already linked. Leave categories and websites unselected.`
+  String get iosScreenTimeErrorSelection {
+    return Intl.message(
+      'Choose exactly one app that is not already linked. Leave categories and websites unselected.',
+      name: 'iosScreenTimeErrorSelection',
       desc: '',
       args: [],
     );
@@ -5671,10 +5732,10 @@ class S {
     );
   }
 
-  /// `Usage is shown on your child’s device.`
+  /// `Usage reports for iPhone are coming soon.`
   String get budgetUsageUnknown {
     return Intl.message(
-      'Usage is shown on your child’s device.',
+      'Usage reports for iPhone are coming soon.',
       name: 'budgetUsageUnknown',
       desc: '',
       args: [],
@@ -7342,6 +7403,71 @@ class S {
     return Intl.message('Not now', name: 'updateDismiss', desc: '', args: []);
   }
 
+  /// `Characters`
+  String get avatarTabCharacters {
+    return Intl.message(
+      'Characters',
+      name: 'avatarTabCharacters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Head`
+  String get avatarTabHead {
+    return Intl.message('Head', name: 'avatarTabHead', desc: '', args: []);
+  }
+
+  /// `Accessories`
+  String get avatarTabAccessories {
+    return Intl.message(
+      'Accessories',
+      name: 'avatarTabAccessories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vehicles`
+  String get avatarTabVehicles {
+    return Intl.message(
+      'Vehicles',
+      name: 'avatarTabVehicles',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No items yet`
+  String get noCosmeticsYet {
+    return Intl.message(
+      'No items yet',
+      name: 'noCosmeticsYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Head`
+  String get extraHead {
+    return Intl.message('Head', name: 'extraHead', desc: '', args: []);
+  }
+
+  /// `Accessory`
+  String get extraAccessory {
+    return Intl.message(
+      'Accessory',
+      name: 'extraAccessory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vehicle`
+  String get extraVehicle {
+    return Intl.message('Vehicle', name: 'extraVehicle', desc: '', args: []);
+  }
+
   /// `{time} left today`
   String kidScreenTimeLeft(Object time) {
     return Intl.message(
@@ -7436,6 +7562,4177 @@ class S {
       args: [time],
     );
   }
+
+  /// `Safini Pro`
+  String get proTitle {
+    return Intl.message('Safini Pro', name: 'proTitle', desc: '', args: []);
+  }
+
+  /// `Free plan`
+  String get proSettingsFree {
+    return Intl.message(
+      'Free plan',
+      name: 'proSettingsFree',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Active until {date}`
+  String proActiveUntil(Object date) {
+    return Intl.message(
+      'Active until $date',
+      name: 'proActiveUntil',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Renews on {date}`
+  String proRenewsOn(Object date) {
+    return Intl.message(
+      'Renews on $date',
+      name: 'proRenewsOn',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `One plan for the whole family`
+  String get proHeadline {
+    return Intl.message(
+      'One plan for the whole family',
+      name: 'proHeadline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Both parents and every child share it. Cancel anytime.`
+  String get proLede {
+    return Intl.message(
+      'Both parents and every child share it. Cancel anytime.',
+      name: 'proLede',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every child, not just one`
+  String get proFeatureChildren {
+    return Intl.message(
+      'Every child, not just one',
+      name: 'proFeatureChildren',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Limits on every app, not just five`
+  String get proFeatureApps {
+    return Intl.message(
+      'Limits on every app, not just five',
+      name: 'proFeatureApps',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlimited recurring tasks`
+  String get proFeatureTasks {
+    return Intl.message(
+      'Unlimited recurring tasks',
+      name: 'proFeatureTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Room for a second parent`
+  String get proFeatureParents {
+    return Intl.message(
+      'Room for a second parent',
+      name: 'proFeatureParents',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Yearly`
+  String get proYearly {
+    return Intl.message('Yearly', name: 'proYearly', desc: '', args: []);
+  }
+
+  /// `Monthly`
+  String get proMonthly {
+    return Intl.message('Monthly', name: 'proMonthly', desc: '', args: []);
+  }
+
+  /// `{price} per year`
+  String proPerYear(Object price) {
+    return Intl.message(
+      '$price per year',
+      name: 'proPerYear',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{price} per month`
+  String proPerMonth(Object price) {
+    return Intl.message(
+      '$price per month',
+      name: 'proPerMonth',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `Save {percent}%`
+  String proSave(Object percent) {
+    return Intl.message(
+      'Save $percent%',
+      name: 'proSave',
+      desc: '',
+      args: [percent],
+    );
+  }
+
+  /// `Subscribe`
+  String get proSubscribe {
+    return Intl.message('Subscribe', name: 'proSubscribe', desc: '', args: []);
+  }
+
+  /// `Restore purchases`
+  String get proRestore {
+    return Intl.message(
+      'Restore purchases',
+      name: 'proRestore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms of Use`
+  String get proTerms {
+    return Intl.message('Terms of Use', name: 'proTerms', desc: '', args: []);
+  }
+
+  /// `Payment is charged to your Apple ID. The subscription renews automatically at the same price unless you cancel at least 24 hours before the period ends. Manage or cancel it in your App Store settings.`
+  String get proLegal {
+    return Intl.message(
+      'Payment is charged to your Apple ID. The subscription renews automatically at the same price unless you cancel at least 24 hours before the period ends. Manage or cancel it in your App Store settings.',
+      name: 'proLegal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your family has Safini Pro`
+  String get proActiveTitle {
+    return Intl.message(
+      'Your family has Safini Pro',
+      name: 'proActiveTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage subscription`
+  String get proManage {
+    return Intl.message(
+      'Manage subscription',
+      name: 'proManage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apple couldn't charge your card. Update it to keep Pro.`
+  String get proPaymentIssue {
+    return Intl.message(
+      'Apple couldn\'t charge your card. Update it to keep Pro.',
+      name: 'proPaymentIssue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't reach the App Store.`
+  String get proStoreUnavailable {
+    return Intl.message(
+      'Couldn\'t reach the App Store.',
+      name: 'proStoreUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome to Safini Pro!`
+  String get proWelcome {
+    return Intl.message(
+      'Welcome to Safini Pro!',
+      name: 'proWelcome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini Pro is restored.`
+  String get proRestored {
+    return Intl.message(
+      'Safini Pro is restored.',
+      name: 'proRestored',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No Safini Pro subscription on this Apple ID.`
+  String get proNothingToRestore {
+    return Intl.message(
+      'No Safini Pro subscription on this Apple ID.',
+      name: 'proNothingToRestore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for approval. Pro turns on once it's approved.`
+  String get proPending {
+    return Intl.message(
+      'Waiting for approval. Pro turns on once it\'s approved.',
+      name: 'proPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The purchase didn't go through. Try again.`
+  String get proFailed {
+    return Intl.message(
+      'The purchase didn\'t go through. Try again.',
+      name: 'proFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment received. Pro turns on in a minute.`
+  String get proActivating {
+    return Intl.message(
+      'Payment received. Pro turns on in a minute.',
+      name: 'proActivating',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Another parent in your family pays for Safini Pro. Only they can change or cancel it.`
+  String get proPaidByOtherParent {
+    return Intl.message(
+      'Another parent in your family pays for Safini Pro. Only they can change or cancel it.',
+      name: 'proPaidByOtherParent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `That's the free plan's limit`
+  String get freeLimitTitle {
+    return Intl.message(
+      'That\'s the free plan\'s limit',
+      name: 'freeLimitTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The free plan has one child. With Safini Pro you can add every child in your family.`
+  String get freeLimitChildren {
+    return Intl.message(
+      'The free plan has one child. With Safini Pro you can add every child in your family.',
+      name: 'freeLimitChildren',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The free plan limits five apps per child. With Safini Pro you can limit every app.`
+  String get freeLimitApps {
+    return Intl.message(
+      'The free plan limits five apps per child. With Safini Pro you can limit every app.',
+      name: 'freeLimitApps',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The free plan repeats five tasks per child. With Safini Pro every task can repeat.`
+  String get freeLimitTasks {
+    return Intl.message(
+      'The free plan repeats five tasks per child. With Safini Pro every task can repeat.',
+      name: 'freeLimitTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `See Safini Pro`
+  String get freeLimitSeePro {
+    return Intl.message(
+      'See Safini Pro',
+      name: 'freeLimitSeePro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Plans are managed in your Safini account.`
+  String get freeLimitWeb {
+    return Intl.message(
+      'Plans are managed in your Safini account.',
+      name: 'freeLimitWeb',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start free trial`
+  String get proStartTrial {
+    return Intl.message(
+      'Start free trial',
+      name: 'proStartTrial',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{trial}, then {price}`
+  String proTrialThen(Object trial, Object price) {
+    return Intl.message(
+      '$trial, then $price',
+      name: 'proTrialThen',
+      desc: '',
+      args: [trial, price],
+    );
+  }
+
+  /// `{count, plural, one{{count} day free} other{{count} days free}}`
+  String proTrialDays(num count) {
+    return Intl.plural(
+      count,
+      one: '$count day free',
+      other: '$count days free',
+      name: 'proTrialDays',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, one{{count} week free} other{{count} weeks free}}`
+  String proTrialWeeks(num count) {
+    return Intl.plural(
+      count,
+      one: '$count week free',
+      other: '$count weeks free',
+      name: 'proTrialWeeks',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, one{{count} month free} other{{count} months free}}`
+  String proTrialMonths(num count) {
+    return Intl.plural(
+      count,
+      one: '$count month free',
+      other: '$count months free',
+      name: 'proTrialMonths',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, one{{count} year free} other{{count} years free}}`
+  String proTrialYears(num count) {
+    return Intl.plural(
+      count,
+      one: '$count year free',
+      other: '$count years free',
+      name: 'proTrialYears',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Nothing is charged during the free trial. Cancel at least 24 hours before it ends and you pay nothing; otherwise the subscription starts when the trial ends.`
+  String get proLegalTrial {
+    return Intl.message(
+      'Nothing is charged during the free trial. Cancel at least 24 hours before it ends and you pay nothing; otherwise the subscription starts when the trial ends.',
+      name: 'proLegalTrial',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free trial until {date}`
+  String proTrialUntil(Object date) {
+    return Intl.message(
+      'Free trial until $date',
+      name: 'proTrialUntil',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Promo code`
+  String get promoTitle {
+    return Intl.message('Promo code', name: 'promoTitle', desc: '', args: []);
+  }
+
+  /// `Enter code`
+  String get promoHint {
+    return Intl.message('Enter code', name: 'promoHint', desc: '', args: []);
+  }
+
+  /// `Apply`
+  String get promoApply {
+    return Intl.message('Apply', name: 'promoApply', desc: '', args: []);
+  }
+
+  /// `Promo code applied. Your family has Safini Pro.`
+  String get promoApplied {
+    return Intl.message(
+      'Promo code applied. Your family has Safini Pro.',
+      name: 'promoApplied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This promo code isn't valid.`
+  String get promoInvalid {
+    return Intl.message(
+      'This promo code isn\'t valid.',
+      name: 'promoInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This promo code has been used up.`
+  String get promoUsedUp {
+    return Intl.message(
+      'This promo code has been used up.',
+      name: 'promoUsedUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your family already used this promo code.`
+  String get promoAlreadyUsed {
+    return Intl.message(
+      'Your family already used this promo code.',
+      name: 'promoAlreadyUsed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your family already has Safini Pro.`
+  String get promoAlreadyPro {
+    return Intl.message(
+      'Your family already has Safini Pro.',
+      name: 'promoAlreadyPro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Too many tries. Wait a few minutes and try again.`
+  String get promoTooMany {
+    return Intl.message(
+      'Too many tries. Wait a few minutes and try again.',
+      name: 'promoTooMany',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't check the code. Try again.`
+  String get promoFailed {
+    return Intl.message(
+      'Couldn\'t check the code. Try again.',
+      name: 'promoFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your plan and payments are managed in your Safini account. You stay signed in. Have a promo code? Enter it below.`
+  String get proWebLede {
+    return Intl.message(
+      'Your plan and payments are managed in your Safini account. You stay signed in. Have a promo code? Enter it below.',
+      name: 'proWebLede',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage account`
+  String get proBuyOnWeb {
+    return Intl.message(
+      'Manage account',
+      name: 'proBuyOnWeb',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Plan and account`
+  String get planAccountTitle {
+    return Intl.message(
+      'Plan and account',
+      name: 'planAccountTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage on safini.fun`
+  String get proManageOnWeb {
+    return Intl.message(
+      'Manage on safini.fun',
+      name: 'proManageOnWeb',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't open safini.fun. Try again.`
+  String get proWebFailed {
+    return Intl.message(
+      'Couldn\'t open safini.fun. Try again.',
+      name: 'proWebFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The free plan has one parent. With Safini Pro a second parent can join your family.`
+  String get freeLimitParents {
+    return Intl.message(
+      'The free plan has one parent. With Safini Pro a second parent can join your family.',
+      name: 'freeLimitParents',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini`
+  String get tabFini {
+    return Intl.message('Fini', name: 'tabFini', desc: '', args: []);
+  }
+
+  /// `Goals`
+  String get finiGoalsHeader {
+    return Intl.message('Goals', name: 'finiGoalsHeader', desc: '', args: []);
+  }
+
+  /// `Add a goal`
+  String get finiAddGoal {
+    return Intl.message('Add a goal', name: 'finiAddGoal', desc: '', args: []);
+  }
+
+  /// `Add a goal for {name}`
+  String finiAddGoalFor(Object name) {
+    return Intl.message(
+      'Add a goal for $name',
+      name: 'finiAddGoalFor',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `What Fini can do`
+  String get finiWhatItCanDo {
+    return Intl.message(
+      'What Fini can do',
+      name: 'finiWhatItCanDo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{on} of {total} on`
+  String finiSwitchesOn(Object on, Object total) {
+    return Intl.message(
+      '$on of $total on',
+      name: 'finiSwitchesOn',
+      desc: '',
+      args: [on, total],
+    );
+  }
+
+  /// `Activity`
+  String get finiActivity {
+    return Intl.message('Activity', name: 'finiActivity', desc: '', args: []);
+  }
+
+  /// `{count, plural, =0{Nothing yet today} =1{1 thing today} other{{count} things today}}`
+  String finiThingsToday(num count) {
+    return Intl.plural(
+      count,
+      zero: 'Nothing yet today',
+      one: '1 thing today',
+      other: '$count things today',
+      name: 'finiThingsToday',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Needs you`
+  String get finiNeedsYou {
+    return Intl.message('Needs you', name: 'finiNeedsYou', desc: '', args: []);
+  }
+
+  /// `Approve`
+  String get finiApprove {
+    return Intl.message('Approve', name: 'finiApprove', desc: '', args: []);
+  }
+
+  /// `Not now`
+  String get finiNotNow {
+    return Intl.message('Not now', name: 'finiNotNow', desc: '', args: []);
+  }
+
+  /// `Undo`
+  String get finiUndo {
+    return Intl.message('Undo', name: 'finiUndo', desc: '', args: []);
+  }
+
+  /// `What it looked at`
+  String get finiWhatItLookedAt {
+    return Intl.message(
+      'What it looked at',
+      name: 'finiWhatItLookedAt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Never the child's name or photos`
+  String get finiNeverNames {
+    return Intl.message(
+      'Never the child\'s name or photos',
+      name: 'finiNeverNames',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a goal for {name} and I'll take it from here.`
+  String finiStatusNoGoals(Object name) {
+    return Intl.message(
+      'Pick a goal for $name and I\'ll take it from here.',
+      name: 'finiStatusNoGoals',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `{count, plural, =1{1 thing needs you.} other{{count} things need you.}}`
+  String finiStatusPending(num count) {
+    return Intl.plural(
+      count,
+      one: '1 thing needs you.',
+      other: '$count things need you.',
+      name: 'finiStatusPending',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `I'm paused for {name}. Every rule stays as it is.`
+  String finiStatusPaused(Object name) {
+    return Intl.message(
+      'I\'m paused for $name. Every rule stays as it is.',
+      name: 'finiStatusPaused',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `I'll suggest changes for {name}; you decide.`
+  String finiStatusSuggest(Object name) {
+    return Intl.message(
+      'I\'ll suggest changes for $name; you decide.',
+      name: 'finiStatusSuggest',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `I'm on it for {name}. Next small step on Monday.`
+  String finiStatusOnTrack(Object name) {
+    return Intl.message(
+      'I\'m on it for $name. Next small step on Monday.',
+      name: 'finiStatusOnTrack',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `I never loosen a limit without asking you.`
+  String get finiPromise {
+    return Intl.message(
+      'I never loosen a limit without asking you.',
+      name: 'finiPromise',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add your child to meet Fini.`
+  String get finiNoChild {
+    return Intl.message(
+      'Add your child to meet Fini.',
+      name: 'finiNoChild',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini starts once {name}'s phone is connected.`
+  String finiNotConnected(Object name) {
+    return Intl.message(
+      'Fini starts once $name\'s phone is connected.',
+      name: 'finiNotConnected',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Limits work; step-by-step plans need Android for now.`
+  String get finiIosNote {
+    return Intl.message(
+      'Limits work; step-by-step plans need Android for now.',
+      name: 'finiIosNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a goal`
+  String get finiPickGoal {
+    return Intl.message(
+      'Pick a goal',
+      name: 'finiPickGoal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Less gaming`
+  String get goalGames {
+    return Intl.message('Less gaming', name: 'goalGames', desc: '', args: []);
+  }
+
+  /// `Less scrolling`
+  String get goalScrolling {
+    return Intl.message(
+      'Less scrolling',
+      name: 'goalScrolling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Less video`
+  String get goalVideo {
+    return Intl.message('Less video', name: 'goalVideo', desc: '', args: []);
+  }
+
+  /// `Homework first`
+  String get goalHomework {
+    return Intl.message(
+      'Homework first',
+      name: 'goalHomework',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bedtime`
+  String get goalBedtime {
+    return Intl.message('Bedtime', name: 'goalBedtime', desc: '', args: []);
+  }
+
+  /// `School hours`
+  String get goalSchool {
+    return Intl.message('School hours', name: 'goalSchool', desc: '', args: []);
+  }
+
+  /// `Screen-free dinner`
+  String get goalDinner {
+    return Intl.message(
+      'Screen-free dinner',
+      name: 'goalDinner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Learning apps free`
+  String get goalLearning {
+    return Intl.message(
+      'Learning apps free',
+      name: 'goalLearning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Roblox, Minecraft, Brawl Stars…`
+  String get goalGamesSub {
+    return Intl.message(
+      'Roblox, Minecraft, Brawl Stars…',
+      name: 'goalGamesSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `TikTok, Shorts, Reels`
+  String get goalScrollingSub {
+    return Intl.message(
+      'TikTok, Shorts, Reels',
+      name: 'goalScrollingSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `YouTube, not Shorts · soon`
+  String get goalVideoSub {
+    return Intl.message(
+      'YouTube, not Shorts · soon',
+      name: 'goalVideoSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Games open when it's done`
+  String get goalHomeworkSub {
+    return Intl.message(
+      'Games open when it\'s done',
+      name: 'goalHomeworkSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Duolingo never counts`
+  String get goalLearningSub {
+    return Intl.message(
+      'Duolingo never counts',
+      name: 'goalLearningSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Added`
+  String get goalAdded {
+    return Intl.message('Added', name: 'goalAdded', desc: '', args: []);
+  }
+
+  /// `{time} a day`
+  String goalMinutesADay(Object time) {
+    return Intl.message(
+      '$time a day',
+      name: 'goalMinutesADay',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `{from}-{to}`
+  String goalWindow(Object from, Object to) {
+    return Intl.message(
+      '$from-$to',
+      name: 'goalWindow',
+      desc: '',
+      args: [from, to],
+    );
+  }
+
+  /// `Screens off {from}-{to}`
+  String goalScreensOff(Object from, Object to) {
+    return Intl.message(
+      'Screens off $from-$to',
+      name: 'goalScreensOff',
+      desc: '',
+      args: [from, to],
+    );
+  }
+
+  /// `No more than`
+  String get goalNoMoreThan {
+    return Intl.message(
+      'No more than',
+      name: 'goalNoMoreThan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `a day, all of them together`
+  String get goalADayTogether {
+    return Intl.message(
+      'a day, all of them together',
+      name: 'goalADayTogether',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The plan`
+  String get goalThePlan {
+    return Intl.message('The plan', name: 'goalThePlan', desc: '', args: []);
+  }
+
+  /// `Gentle`
+  String get paceGentle {
+    return Intl.message('Gentle', name: 'paceGentle', desc: '', args: []);
+  }
+
+  /// `Steady`
+  String get paceSteady {
+    return Intl.message('Steady', name: 'paceSteady', desc: '', args: []);
+  }
+
+  /// `Right away`
+  String get paceNow {
+    return Intl.message('Right away', name: 'paceNow', desc: '', args: []);
+  }
+
+  /// `About {start} a day now. A small step every Monday, {target} in {weeks} weeks.`
+  String goalPlanText(Object start, Object target, Object weeks) {
+    return Intl.message(
+      'About $start a day now. A small step every Monday, $target in $weeks weeks.',
+      name: 'goalPlanText',
+      desc: '',
+      args: [start, target, weeks],
+    );
+  }
+
+  /// `Starts tomorrow at {target}. Expect some push-back the first days.`
+  String goalPlanNow(Object target) {
+    return Intl.message(
+      'Starts tomorrow at $target. Expect some push-back the first days.',
+      name: 'goalPlanNow',
+      desc: '',
+      args: [target],
+    );
+  }
+
+  /// `I'll watch 3 days of usage first, then plan the steps.`
+  String get goalPlanWatching {
+    return Intl.message(
+      'I\'ll watch 3 days of usage first, then plan the steps.',
+      name: 'goalPlanWatching',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `now`
+  String get goalWeekNow {
+    return Intl.message('now', name: 'goalWeekNow', desc: '', args: []);
+  }
+
+  /// `wk {n}`
+  String goalWeekN(Object n) {
+    return Intl.message('wk $n', name: 'goalWeekN', desc: '', args: [n]);
+  }
+
+  /// `Extra on weekends`
+  String get goalWeekendExtra {
+    return Intl.message(
+      'Extra on weekends',
+      name: 'goalWeekendExtra',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `+30 min Saturday and Sunday`
+  String get goalWeekendExtraSub {
+    return Intl.message(
+      '+30 min Saturday and Sunday',
+      name: 'goalWeekendExtraSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove goal`
+  String get goalRemove {
+    return Intl.message('Remove goal', name: 'goalRemove', desc: '', args: []);
+  }
+
+  /// `Limits it already set stay as they are.`
+  String get goalRemoveNote {
+    return Intl.message(
+      'Limits it already set stay as they are.',
+      name: 'goalRemoveNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From`
+  String get goalFrom {
+    return Intl.message('From', name: 'goalFrom', desc: '', args: []);
+  }
+
+  /// `Until`
+  String get goalUntil {
+    return Intl.message('Until', name: 'goalUntil', desc: '', args: []);
+  }
+
+  /// `Games stay closed until a study task is approved.`
+  String get goalHomeworkDetail {
+    return Intl.message(
+      'Games stay closed until a study task is approved.',
+      name: 'goalHomeworkDetail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Learning apps never count against a limit.`
+  String get goalLearningDetail {
+    return Intl.message(
+      'Learning apps never count against a limit.',
+      name: 'goalLearningDetail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini sorts apps into this goal as it learns them.`
+  String get goalPoolNote {
+    return Intl.message(
+      'Fini sorts apps into this goal as it learns them.',
+      name: 'goalPoolNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On its own`
+  String get finiOnItsOwn {
+    return Intl.message('On its own', name: 'finiOnItsOwn', desc: '', args: []);
+  }
+
+  /// `Let Fini act on its own`
+  String get finiActAlone {
+    return Intl.message(
+      'Let Fini act on its own',
+      name: 'finiActAlone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Off: every change waits for you as a card`
+  String get finiActAloneSub {
+    return Intl.message(
+      'Off: every change waits for you as a card',
+      name: 'finiActAloneSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lower limits on the plan`
+  String get finiRuleLower {
+    return Intl.message(
+      'Lower limits on the plan',
+      name: 'finiRuleLower',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Never faster than the pace you chose`
+  String get finiRuleLowerSub {
+    return Intl.message(
+      'Never faster than the pace you chose',
+      name: 'finiRuleLowerSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sort new apps`
+  String get finiRuleSort {
+    return Intl.message(
+      'Sort new apps',
+      name: 'finiRuleSort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A new game gets a limit right away`
+  String get finiRuleSortSub {
+    return Intl.message(
+      'A new game gets a limit right away',
+      name: 'finiRuleSortSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approve tasks with app proof`
+  String get finiRuleUsage {
+    return Intl.message(
+      'Approve tasks with app proof',
+      name: 'finiRuleUsage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Duolingo 10 min done? Paid. Undo for 24 h`
+  String get finiRuleUsageSub {
+    return Intl.message(
+      'Duolingo 10 min done? Paid. Undo for 24 h',
+      name: 'finiRuleUsageSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check photo proof`
+  String get finiRulePhoto {
+    return Intl.message(
+      'Check photo proof',
+      name: 'finiRulePhoto',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approves only a clear photo; otherwise asks you`
+  String get finiRulePhotoSub {
+    return Intl.message(
+      'Approves only a clear photo; otherwise asks you',
+      name: 'finiRulePhotoSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Give extra time`
+  String get finiRuleTime {
+    return Intl.message(
+      'Give extra time',
+      name: 'finiRuleTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Up to {minutes} min a day, once`
+  String finiRuleTimeSub(Object minutes) {
+    return Intl.message(
+      'Up to $minutes min a day, once',
+      name: 'finiRuleTimeSub',
+      desc: '',
+      args: [minutes],
+    );
+  }
+
+  /// `Always asks you`
+  String get finiAlwaysAsks {
+    return Intl.message(
+      'Always asks you',
+      name: 'finiAlwaysAsks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Raising any limit`
+  String get finiAskRaise {
+    return Intl.message(
+      'Raising any limit',
+      name: 'finiAskRaise',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unblocking an app`
+  String get finiAskUnblock {
+    return Intl.message(
+      'Unblocking an app',
+      name: 'finiAskUnblock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saying no to a task`
+  String get finiAskReject {
+    return Intl.message(
+      'Saying no to a task',
+      name: 'finiAskReject',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Coins beyond a task's reward`
+  String get finiAskCoins {
+    return Intl.message(
+      'Coins beyond a task\'s reward',
+      name: 'finiAskCoins',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pause Fini for {name}`
+  String finiPauseFor(Object name) {
+    return Intl.message(
+      'Pause Fini for $name',
+      name: 'finiPauseFor',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Turn Fini back on for {name}`
+  String finiResumeFor(Object name) {
+    return Intl.message(
+      'Turn Fini back on for $name',
+      name: 'finiResumeFor',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Pausing keeps every rule as it is now.`
+  String get finiPauseNote {
+    return Intl.message(
+      'Pausing keeps every rule as it is now.',
+      name: 'finiPauseNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Everything Fini did for {name}`
+  String finiActivitySub(Object name) {
+    return Intl.message(
+      'Everything Fini did for $name',
+      name: 'finiActivitySub',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Nothing yet. What Fini does shows up here, with Undo.`
+  String get finiActivityEmpty {
+    return Intl.message(
+      'Nothing yet. What Fini does shows up here, with Undo.',
+      name: 'finiActivityEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today`
+  String get finiDayToday {
+    return Intl.message('Today', name: 'finiDayToday', desc: '', args: []);
+  }
+
+  /// `Earlier`
+  String get finiDayEarlier {
+    return Intl.message('Earlier', name: 'finiDayEarlier', desc: '', args: []);
+  }
+
+  /// `Set {app} to {time} a day`
+  String finiDidLimit(Object app, Object time) {
+    return Intl.message(
+      'Set $app to $time a day',
+      name: 'finiDidLimit',
+      desc: '',
+      args: [app, time],
+    );
+  }
+
+  /// `Blocked {app}`
+  String finiDidBlock(Object app) {
+    return Intl.message(
+      'Blocked $app',
+      name: 'finiDidBlock',
+      desc: '',
+      args: [app],
+    );
+  }
+
+  /// `Unblocked {app}`
+  String finiDidUnblock(Object app) {
+    return Intl.message(
+      'Unblocked $app',
+      name: 'finiDidUnblock',
+      desc: '',
+      args: [app],
+    );
+  }
+
+  /// `Approved a task`
+  String get finiDidApprove {
+    return Intl.message(
+      'Approved a task',
+      name: 'finiDidApprove',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sent a task back`
+  String get finiDidReject {
+    return Intl.message(
+      'Sent a task back',
+      name: 'finiDidReject',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gave {minutes} min extra`
+  String finiDidGrant(Object minutes) {
+    return Intl.message(
+      'Gave $minutes min extra',
+      name: 'finiDidGrant',
+      desc: '',
+      args: [minutes],
+    );
+  }
+
+  /// `Suggested new tasks`
+  String get finiDidTasks {
+    return Intl.message(
+      'Suggested new tasks',
+      name: 'finiDidTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Drafted a goal`
+  String get finiDidGoal {
+    return Intl.message(
+      'Drafted a goal',
+      name: 'finiDidGoal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sent a note to {name}`
+  String finiDidMessage(Object name) {
+    return Intl.message(
+      'Sent a note to $name',
+      name: 'finiDidMessage',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Undone`
+  String get finiResultUndone {
+    return Intl.message('Undone', name: 'finiResultUndone', desc: '', args: []);
+  }
+
+  /// `You said no`
+  String get finiResultDismissed {
+    return Intl.message(
+      'You said no',
+      name: 'finiResultDismissed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You said yes`
+  String get finiResultAccepted {
+    return Intl.message(
+      'You said yes',
+      name: 'finiResultAccepted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not allowed, so it didn't run`
+  String get finiResultRefused {
+    return Intl.message(
+      'Not allowed, so it didn\'t run',
+      name: 'finiResultRefused',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} asks for {minutes} more minutes`
+  String finiAskGrant(Object name, Object minutes) {
+    return Intl.message(
+      '$name asks for $minutes more minutes',
+      name: 'finiAskGrant',
+      desc: '',
+      args: [name, minutes],
+    );
+  }
+
+  /// `Lower {app} to {time} a day?`
+  String finiAskLimit(Object app, Object time) {
+    return Intl.message(
+      'Lower $app to $time a day?',
+      name: 'finiAskLimit',
+      desc: '',
+      args: [app, time],
+    );
+  }
+
+  /// `Raise {app} to {time} a day?`
+  String finiAskRaiseLimit(Object app, Object time) {
+    return Intl.message(
+      'Raise $app to $time a day?',
+      name: 'finiAskRaiseLimit',
+      desc: '',
+      args: [app, time],
+    );
+  }
+
+  /// `Approve this task?`
+  String get finiAskApprove {
+    return Intl.message(
+      'Approve this task?',
+      name: 'finiAskApprove',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini has a suggestion`
+  String get finiAskGeneric {
+    return Intl.message(
+      'Fini has a suggestion',
+      name: 'finiAskGeneric',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Give {minutes} min`
+  String finiGive(Object minutes) {
+    return Intl.message(
+      'Give $minutes min',
+      name: 'finiGive',
+      desc: '',
+      args: [minutes],
+    );
+  }
+
+  /// `Done`
+  String get finiDone {
+    return Intl.message('Done', name: 'finiDone', desc: '', args: []);
+  }
+
+  /// `Hi, I'm Fini! Who are we helping?`
+  String get obHiWho {
+    return Intl.message(
+      'Hi, I\'m Fini! Who are we helping?',
+      name: 'obHiWho',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Child's name`
+  String get obChildName {
+    return Intl.message(
+      'Child\'s name',
+      name: 'obChildName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `16+`
+  String get obAge16Plus {
+    return Intl.message('16+', name: 'obAge16Plus', desc: '', args: []);
+  }
+
+  /// `Their phone`
+  String get obTheirPhone {
+    return Intl.message(
+      'Their phone',
+      name: 'obTheirPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Android`
+  String get obAndroid {
+    return Intl.message('Android', name: 'obAndroid', desc: '', args: []);
+  }
+
+  /// `iPhone`
+  String get obIphone {
+    return Intl.message('iPhone', name: 'obIphone', desc: '', args: []);
+  }
+
+  /// `Skip`
+  String get obSkip {
+    return Intl.message('Skip', name: 'obSkip', desc: '', args: []);
+  }
+
+  /// `What would you like to change for {name}?`
+  String obGoalsTitle(Object name) {
+    return Intl.message(
+      'What would you like to change for $name?',
+      name: 'obGoalsTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Pick as many as you like.`
+  String get obGoalsSub {
+    return Intl.message(
+      'Pick as many as you like.',
+      name: 'obGoalsSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set the limits you want`
+  String get obTuneTitle {
+    return Intl.message(
+      'Set the limits you want',
+      name: 'obTuneTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Where you want to end up. Fini gets {name} there step by step.`
+  String obTuneSub(Object name) {
+    return Intl.message(
+      'Where you want to end up. Fini gets $name there step by step.',
+      name: 'obTuneSub',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `a day, at most`
+  String get obADayAtMost {
+    return Intl.message(
+      'a day, at most',
+      name: 'obADayAtMost',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Games open after this task`
+  String get obHomeworkGate {
+    return Intl.message(
+      'Games open after this task',
+      name: 'obHomeworkGate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Any study task you approve`
+  String get obAnyStudyTask {
+    return Intl.message(
+      'Any study task you approve',
+      name: 'obAnyStudyTask',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not sure? These are our suggested starting points for age {age}. You can change them any time.`
+  String obSuggested(Object age) {
+    return Intl.message(
+      'Not sure? These are our suggested starting points for age $age. You can change them any time.',
+      name: 'obSuggested',
+      desc: '',
+      args: [age],
+    );
+  }
+
+  /// `Here's my plan. No sudden cut-offs, so fewer fights.`
+  String get obPlanTitle {
+    return Intl.message(
+      'Here\'s my plan. No sudden cut-offs, so fewer fights.',
+      name: 'obPlanTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `First 3 days: I watch`
+  String get obPlanWatchTitle {
+    return Intl.message(
+      'First 3 days: I watch',
+      name: 'obPlanWatchTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Once {name}'s phone is connected I learn a normal day. Nothing changes yet.`
+  String obPlanWatchBody(Object name) {
+    return Intl.message(
+      'Once $name\'s phone is connected I learn a normal day. Nothing changes yet.',
+      name: 'obPlanWatchBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Every Monday: a small step`
+  String get obPlanMondayTitle {
+    return Intl.message(
+      'Every Monday: a small step',
+      name: 'obPlanMondayTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About a quarter less each week, until each limit reaches what you set.`
+  String get obPlanMondayBody {
+    return Intl.message(
+      'About a quarter less each week, until each limit reaches what you set.',
+      name: 'obPlanMondayBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every day: homework first`
+  String get obPlanHomeworkTitle {
+    return Intl.message(
+      'Every day: homework first',
+      name: 'obPlanHomeworkTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Games stay closed until you approve a study task.`
+  String get obPlanHomeworkBody {
+    return Intl.message(
+      'Games stay closed until you approve a study task.',
+      name: 'obPlanHomeworkBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every night: screens off`
+  String get obPlanNightTitle {
+    return Intl.message(
+      'Every night: screens off',
+      name: 'obPlanNightTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From {from} until {to}, apps stay closed.`
+  String obPlanNightBody(Object from, Object to) {
+    return Intl.message(
+      'From $from until $to, apps stay closed.',
+      name: 'obPlanNightBody',
+      desc: '',
+      args: [from, to],
+    );
+  }
+
+  /// `You stay in charge. I never loosen a limit or unblock an app without asking you.`
+  String get obInCharge {
+    return Intl.message(
+      'You stay in charge. I never loosen a limit or unblock an app without asking you.',
+      name: 'obInCharge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sounds good`
+  String get obSoundsGood {
+    return Intl.message(
+      'Sounds good',
+      name: 'obSoundsGood',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change the limits`
+  String get obChangeLimits {
+    return Intl.message(
+      'Change the limits',
+      name: 'obChangeLimits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We're giving you`
+  String get obTrialLead {
+    return Intl.message(
+      'We\'re giving you',
+      name: 'obTrialLead',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `7 days of Fini for free`
+  String get obTrialTitle {
+    return Intl.message(
+      '7 days of Fini for free',
+      name: 'obTrialTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No card needed. Fini runs the plan, you just check in.`
+  String get obTrialSub {
+    return Intl.message(
+      'No card needed. Fini runs the plan, you just check in.',
+      name: 'obTrialSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every Fini feature, for every child`
+  String get obTrialTodayBody {
+    return Intl.message(
+      'Every Fini feature, for every child',
+      name: 'obTrialTodayBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Day {day}`
+  String obTrialDay(Object day) {
+    return Intl.message('Day $day', name: 'obTrialDay', desc: '', args: [day]);
+  }
+
+  /// `We remind you before the trial ends`
+  String get obTrialDay12Body {
+    return Intl.message(
+      'We remind you before the trial ends',
+      name: 'obTrialDay12Body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Keep it with Safini Pro. Or Fini pauses and your rules stay as they are.`
+  String get obTrialDay14Body {
+    return Intl.message(
+      'Keep it with Safini Pro. Or Fini pauses and your rules stay as they are.',
+      name: 'obTrialDay14Body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start 7 days free`
+  String get obStartTrial {
+    return Intl.message(
+      'Start 7 days free',
+      name: 'obStartTrial',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Screens off`
+  String get obScreensOff {
+    return Intl.message(
+      'Screens off',
+      name: 'obScreensOff',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{Free trial · {count} day left} other{Free trial · {count} days left}}`
+  String finiTrialPill(num count) {
+    return Intl.plural(
+      count,
+      one: 'Free trial · $count day left',
+      other: 'Free trial · $count days left',
+      name: 'finiTrialPill',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Fini is resting. Your rules still work.`
+  String get finiPausedTitle {
+    return Intl.message(
+      'Fini is resting. Your rules still work.',
+      name: 'finiPausedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The free trial has ended. Every limit stays as it is.`
+  String get finiPausedBody {
+    return Intl.message(
+      'The free trial has ended. Every limit stays as it is.',
+      name: 'finiPausedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue with Fini Pro`
+  String get finiKeepWithPro {
+    return Intl.message(
+      'Continue with Fini Pro',
+      name: 'finiKeepWithPro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini runs your plan, step by step`
+  String get proFeatureFini {
+    return Intl.message(
+      'Fini runs your plan, step by step',
+      name: 'proFeatureFini',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Watching: day {seen} of {total}. Then the plan starts at what {name} really uses.`
+  String goalPlanWatchingDays(Object seen, Object total, Object name) {
+    return Intl.message(
+      'Watching: day $seen of $total. Then the plan starts at what $name really uses.',
+      name: 'goalPlanWatchingDays',
+      desc: '',
+      args: [seen, total, name],
+    );
+  }
+
+  /// `I start watching when {name}'s phone is connected.`
+  String goalPlanWaitingPhone(Object name) {
+    return Intl.message(
+      'I start watching when $name\'s phone is connected.',
+      name: 'goalPlanWaitingPhone',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Today's limit is {current}. Next Monday it goes to {next}, the goal in {weeks} weeks.`
+  String goalPlanStepping(Object current, Object next, Object weeks) {
+    return Intl.message(
+      'Today\'s limit is $current. Next Monday it goes to $next, the goal in $weeks weeks.',
+      name: 'goalPlanStepping',
+      desc: '',
+      args: [current, next, weeks],
+    );
+  }
+
+  /// `At the goal: {target} a day. I keep it there.`
+  String goalPlanAtTarget(Object target) {
+    return Intl.message(
+      'At the goal: $target a day. I keep it there.',
+      name: 'goalPlanAtTarget',
+      desc: '',
+      args: [target],
+    );
+  }
+
+  /// `On iPhone I can't see app time, so the goal applies as set: {target} a day, with no steps.`
+  String goalPlanIphone(Object target) {
+    return Intl.message(
+      'On iPhone I can\'t see app time, so the goal applies as set: $target a day, with no steps.',
+      name: 'goalPlanIphone',
+      desc: '',
+      args: [target],
+    );
+  }
+
+  /// `Go to {target} now`
+  String goalJumpNow(Object target) {
+    return Intl.message(
+      'Go to $target now',
+      name: 'goalJumpNow',
+      desc: '',
+      args: [target],
+    );
+  }
+
+  /// `Skips the rest of the steps. Expect some push-back the first days.`
+  String get goalJumpNote {
+    return Intl.message(
+      'Skips the rest of the steps. Expect some push-back the first days.',
+      name: 'goalJumpNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini budgets`
+  String get limitsPools {
+    return Intl.message(
+      'Fini budgets',
+      name: 'limitsPools',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `One shared limit for every app in the group. A new game joins the day Fini sees it.`
+  String get limitsPoolsNote {
+    return Intl.message(
+      'One shared limit for every app in the group. A new game joins the day Fini sees it.',
+      name: 'limitsPoolsNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{used} of {limit} today`
+  String poolUsedOf(Object used, Object limit) {
+    return Intl.message(
+      '$used of $limit today',
+      name: 'poolUsedOf',
+      desc: '',
+      args: [used, limit],
+    );
+  }
+
+  /// `{limit} used up today`
+  String poolUsedUp(Object limit) {
+    return Intl.message(
+      '$limit used up today',
+      name: 'poolUsedUp',
+      desc: '',
+      args: [limit],
+    );
+  }
+
+  /// `The plan started at {to} a day, after watching.`
+  String planLineStart(Object to) {
+    return Intl.message(
+      'The plan started at $to a day, after watching.',
+      name: 'planLineStart',
+      desc: '',
+      args: [to],
+    );
+  }
+
+  /// `Monday step: {from} to {to} a day, on the way to {target}.`
+  String planLineStep(Object from, Object to, Object target) {
+    return Intl.message(
+      'Monday step: $from to $to a day, on the way to $target.',
+      name: 'planLineStep',
+      desc: '',
+      args: [from, to, target],
+    );
+  }
+
+  /// `The limit never ran out last week. Go to {to} a day now?`
+  String planLineJump(Object to) {
+    return Intl.message(
+      'The limit never ran out last week. Go to $to a day now?',
+      name: 'planLineJump',
+      desc: '',
+      args: [to],
+    );
+  }
+
+  /// `{from} ran out every day last week. Ease off to {to} for a week?`
+  String planLineEase(Object from, Object to) {
+    return Intl.message(
+      '$from ran out every day last week. Ease off to $to for a week?',
+      name: 'planLineEase',
+      desc: '',
+      args: [from, to],
+    );
+  }
+
+  /// `Jumped to the goal: {to} a day.`
+  String planLineJumped(Object to) {
+    return Intl.message(
+      'Jumped to the goal: $to a day.',
+      name: 'planLineJumped',
+      desc: '',
+      args: [to],
+    );
+  }
+
+  /// `The goal applies as set: {to} a day.`
+  String planLineAtTarget(Object to) {
+    return Intl.message(
+      'The goal applies as set: $to a day.',
+      name: 'planLineAtTarget',
+      desc: '',
+      args: [to],
+    );
+  }
+
+  /// `Want more game time?`
+  String get kidAskTitleGames {
+    return Intl.message(
+      'Want more game time?',
+      name: 'kidAskTitleGames',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Want more scrolling time?`
+  String get kidAskTitleScrolling {
+    return Intl.message(
+      'Want more scrolling time?',
+      name: 'kidAskTitleScrolling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Want more time?`
+  String get kidAskTitleOther {
+    return Intl.message(
+      'Want more time?',
+      name: 'kidAskTitleOther',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your family's plan is {limit} of games a day.`
+  String kidAskPlanGames(Object limit) {
+    return Intl.message(
+      'Your family\'s plan is $limit of games a day.',
+      name: 'kidAskPlanGames',
+      desc: '',
+      args: [limit],
+    );
+  }
+
+  /// `Your family's plan is {limit} of scrolling a day.`
+  String kidAskPlanScrolling(Object limit) {
+    return Intl.message(
+      'Your family\'s plan is $limit of scrolling a day.',
+      name: 'kidAskPlanScrolling',
+      desc: '',
+      args: [limit],
+    );
+  }
+
+  /// `Your family's plan is {limit} a day.`
+  String kidAskPlanOther(Object limit) {
+    return Intl.message(
+      'Your family\'s plan is $limit a day.',
+      name: 'kidAskPlanOther',
+      desc: '',
+      args: [limit],
+    );
+  }
+
+  /// `{apps} · time's up for today`
+  String kidAskAppsUp(Object apps) {
+    return Intl.message(
+      '$apps · time\'s up for today',
+      name: 'kidAskAppsUp',
+      desc: '',
+      args: [apps],
+    );
+  }
+
+  /// `Ask a parent for {minutes}`
+  String kidAskButton(Object minutes) {
+    return Intl.message(
+      'Ask a parent for $minutes',
+      name: 'kidAskButton',
+      desc: '',
+      args: [minutes],
+    );
+  }
+
+  /// `You can ask once a day.`
+  String get kidAskOnceADay {
+    return Intl.message(
+      'You can ask once a day.',
+      name: 'kidAskOnceADay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Asked! A parent will answer soon.`
+  String get kidAskPending {
+    return Intl.message(
+      'Asked! A parent will answer soon.',
+      name: 'kidAskPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{parent} said yes: +{minutes}`
+  String kidAskGrantedBy(Object parent, Object minutes) {
+    return Intl.message(
+      '$parent said yes: +$minutes',
+      name: 'kidAskGrantedBy',
+      desc: '',
+      args: [parent, minutes],
+    );
+  }
+
+  /// `Yes: +{minutes}. Your tasks are done.`
+  String kidAskGrantedFini(Object minutes) {
+    return Intl.message(
+      'Yes: +$minutes. Your tasks are done.',
+      name: 'kidAskGrantedFini',
+      desc: '',
+      args: [minutes],
+    );
+  }
+
+  /// `Not today. Your time comes back tomorrow.`
+  String get kidAskDeclined {
+    return Intl.message(
+      'Not today. Your time comes back tomorrow.',
+      name: 'kidAskDeclined',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{goal}: today's time is up.`
+  String finiAskReason(Object goal) {
+    return Intl.message(
+      '$goal: today\'s time is up.',
+      name: 'finiAskReason',
+      desc: '',
+      args: [goal],
+    );
+  }
+
+  /// `Not today`
+  String get finiNotToday {
+    return Intl.message('Not today', name: 'finiNotToday', desc: '', args: []);
+  }
+
+  /// `Let Fini check`
+  String get taskFiniCheck {
+    return Intl.message(
+      'Let Fini check',
+      name: 'taskFiniCheck',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini reads the task with today's app time and the photo, if there is one, and approves only when it's clear. You can undo it for 24 h.`
+  String get taskFiniCheckSub {
+    return Intl.message(
+      'Fini reads the task with today\'s app time and the photo, if there is one, and approves only when it\'s clear. You can undo it for 24 h.',
+      name: 'taskFiniCheckSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approved by Fini`
+  String get taskFiniApproved {
+    return Intl.message(
+      'Approved by Fini',
+      name: 'taskFiniApproved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Undo`
+  String get taskFiniUndo {
+    return Intl.message('Undo', name: 'taskFiniUndo', desc: '', args: []);
+  }
+
+  /// `Fini: {app}, {used} of {needed} today`
+  String taskFiniSawApp(Object app, Object used, Object needed) {
+    return Intl.message(
+      'Fini: $app, $used of $needed today',
+      name: 'taskFiniSawApp',
+      desc: '',
+      args: [app, used, needed],
+    );
+  }
+
+  /// `Fini: {note}`
+  String taskFiniSawPhoto(Object note) {
+    return Intl.message(
+      'Fini: $note',
+      name: 'taskFiniSawPhoto',
+      desc: '',
+      args: [note],
+    );
+  }
+
+  /// `{app}: {used} today, the task asked for {needed}.`
+  String finiUsageProof(Object app, Object used, Object needed) {
+    return Intl.message(
+      '$app: $used today, the task asked for $needed.',
+      name: 'finiUsageProof',
+      desc: '',
+      args: [app, used, needed],
+    );
+  }
+
+  /// `Fini is checking`
+  String get taskFiniCheckingTask {
+    return Intl.message(
+      'Fini is checking',
+      name: 'taskFiniCheckingTask',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini: no app time or photo to check today`
+  String get taskFiniNoSignals {
+    return Intl.message(
+      'Fini: no app time or photo to check today',
+      name: 'taskFiniNoSignals',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Games`
+  String get finiAppCategoryGames {
+    return Intl.message(
+      'Games',
+      name: 'finiAppCategoryGames',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Social`
+  String get finiAppCategorySocial {
+    return Intl.message(
+      'Social',
+      name: 'finiAppCategorySocial',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Short videos`
+  String get finiAppCategoryShortVideo {
+    return Intl.message(
+      'Short videos',
+      name: 'finiAppCategoryShortVideo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Video`
+  String get finiAppCategoryVideo {
+    return Intl.message(
+      'Video',
+      name: 'finiAppCategoryVideo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Learning`
+  String get finiAppCategoryEducation {
+    return Intl.message(
+      'Learning',
+      name: 'finiAppCategoryEducation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No limit`
+  String get finiAppCategoryOther {
+    return Intl.message(
+      'No limit',
+      name: 'finiAppCategoryOther',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New app`
+  String get finiNewApp {
+    return Intl.message('New app', name: 'finiNewApp', desc: '', args: []);
+  }
+
+  /// `Added {app} to {category}`
+  String finiDidSortApp(Object app, Object category) {
+    return Intl.message(
+      'Added $app to $category',
+      name: 'finiDidSortApp',
+      desc: '',
+      args: [app, category],
+    );
+  }
+
+  /// `{app}: {time} a day of its own`
+  String finiDidAllowApp(Object app, Object time) {
+    return Intl.message(
+      '$app: $time a day of its own',
+      name: 'finiDidAllowApp',
+      desc: '',
+      args: [app, time],
+    );
+  }
+
+  /// `Moved {app} to {category}`
+  String finiDidMoveApp(Object app, Object category) {
+    return Intl.message(
+      'Moved $app to $category',
+      name: 'finiDidMoveApp',
+      desc: '',
+      args: [app, category],
+    );
+  }
+
+  /// `That time is blocked for now, so the app is too.`
+  String get finiAppSortedBlocked {
+    return Intl.message(
+      'That time is blocked for now, so the app is too.',
+      name: 'finiAppSortedBlocked',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It shares the {time} a day.`
+  String finiAppSortedShares(Object time) {
+    return Intl.message(
+      'It shares the $time a day.',
+      name: 'finiAppSortedShares',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `New app: {app}. Where does it go?`
+  String finiAskSortApp(Object app) {
+    return Intl.message(
+      'New app: $app. Where does it go?',
+      name: 'finiAskSortApp',
+      desc: '',
+      args: [app],
+    );
+  }
+
+  /// `Fini can't tell what it is. Until you pick, new apps share {time} a day.`
+  String finiAppCantSort(Object time) {
+    return Intl.message(
+      'Fini can\'t tell what it is. Until you pick, new apps share $time a day.',
+      name: 'finiAppCantSort',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Put {app} with {category}?`
+  String finiAskSortedApp(Object app, Object category) {
+    return Intl.message(
+      'Put $app with $category?',
+      name: 'finiAskSortedApp',
+      desc: '',
+      args: [app, category],
+    );
+  }
+
+  /// `Allow {time} a day`
+  String finiAllowApp(Object time) {
+    return Intl.message(
+      'Allow $time a day',
+      name: 'finiAllowApp',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Not a game`
+  String get finiNotAGame {
+    return Intl.message('Not a game', name: 'finiNotAGame', desc: '', args: []);
+  }
+
+  /// `Not {category}`
+  String finiNotInCategory(Object category) {
+    return Intl.message(
+      'Not $category',
+      name: 'finiNotInCategory',
+      desc: '',
+      args: [category],
+    );
+  }
+
+  /// `Days`
+  String get goalWindowDays {
+    return Intl.message('Days', name: 'goalWindowDays', desc: '', args: []);
+  }
+
+  /// `Screens rest until {time}`
+  String kidWindowBedtime(Object time) {
+    return Intl.message(
+      'Screens rest until $time',
+      name: 'kidWindowBedtime',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `School time until {time}`
+  String kidWindowSchool(Object time) {
+    return Intl.message(
+      'School time until $time',
+      name: 'kidWindowSchool',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Dinner time until {time}`
+  String kidWindowDinner(Object time) {
+    return Intl.message(
+      'Dinner time until $time',
+      name: 'kidWindowDinner',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Apps rest until then. Phone and messages still work.`
+  String get kidWindowSub {
+    return Intl.message(
+      'Apps rest until then. Phone and messages still work.',
+      name: 'kidWindowSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{child}'s week`
+  String finiReportTitle(Object child) {
+    return Intl.message(
+      '$child\'s week',
+      name: 'finiReportTitle',
+      desc: '',
+      args: [child],
+    );
+  }
+
+  /// `Sunday report`
+  String get finiReportOverline {
+    return Intl.message(
+      'Sunday report',
+      name: 'finiReportOverline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} · today`
+  String introPreviewToday(Object name) {
+    return Intl.message(
+      '$name · today',
+      name: 'introPreviewToday',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `+15 coins`
+  String get introPreviewCoins {
+    return Intl.message(
+      '+15 coins',
+      name: 'introPreviewCoins',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1h 15m of 2h used`
+  String get introPreviewUsed {
+    return Intl.message(
+      '1h 15m of 2h used',
+      name: 'introPreviewUsed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Homework done ✓`
+  String get introPreviewHomework {
+    return Intl.message(
+      'Homework done ✓',
+      name: 'introPreviewHomework',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Screen time without the fights.`
+  String get introWelcomeTitle {
+    return Intl.message(
+      'Screen time without the fights.',
+      name: 'introWelcomeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Kids earn their screen time with real tasks. You set the rules once, Fini runs them every day.`
+  String get introWelcomeBody {
+    return Intl.message(
+      'Kids earn their screen time with real tasks. You set the rules once, Fini runs them every day.',
+      name: 'introWelcomeBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Make a plan for my child`
+  String get introMakePlan {
+    return Intl.message(
+      'Make a plan for my child',
+      name: 'introMakePlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I already have an account`
+  String get introHaveAccount {
+    return Intl.message(
+      'I already have an account',
+      name: 'introHaveAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I'm a child`
+  String get introImAChild {
+    return Intl.message(
+      'I\'m a child',
+      name: 'introImAChild',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{step} of {total}`
+  String introStepOf(Object step, Object total) {
+    return Intl.message(
+      '$step of $total',
+      name: 'introStepOf',
+      desc: '',
+      args: [step, total],
+    );
+  }
+
+  /// `Hi, I'm Fini. Three quick questions and I'll build a plan that fits your family.`
+  String get introFiniHello {
+    return Intl.message(
+      'Hi, I\'m Fini. Three quick questions and I\'ll build a plan that fits your family.',
+      name: 'introFiniHello',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Who is the plan for?`
+  String get introWhoTitle {
+    return Intl.message(
+      'Who is the plan for?',
+      name: 'introWhoTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Age`
+  String get introAge {
+    return Intl.message('Age', name: 'introAge', desc: '', args: []);
+  }
+
+  /// `How long is {name} on screens on a school day?`
+  String introScreenTimeTitle(Object name) {
+    return Intl.message(
+      'How long is $name on screens on a school day?',
+      name: 'introScreenTimeTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `A guess is fine. Fini measures the real number once {name}'s phone is connected.`
+  String introScreenTimeBody(Object name) {
+    return Intl.message(
+      'A guess is fine. Fini measures the real number once $name\'s phone is connected.',
+      name: 'introScreenTimeBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Under 2 hours`
+  String get introUnderTwo {
+    return Intl.message(
+      'Under 2 hours',
+      name: 'introUnderTwo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2 to 4 hours`
+  String get introTwoToFour {
+    return Intl.message(
+      '2 to 4 hours',
+      name: 'introTwoToFour',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `4 to 6 hours`
+  String get introFourToSix {
+    return Intl.message(
+      '4 to 6 hours',
+      name: 'introFourToSix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More than 6 hours`
+  String get introOverSix {
+    return Intl.message(
+      'More than 6 hours',
+      name: 'introOverSix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What's the hardest part right now?`
+  String get introPainTitle {
+    return Intl.message(
+      'What\'s the hardest part right now?',
+      name: 'introPainTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick all that apply. Each one becomes a goal Fini runs.`
+  String get introPainSub {
+    return Intl.message(
+      'Pick all that apply. Each one becomes a goal Fini runs.',
+      name: 'introPainSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Build my plan`
+  String get introBuildMyPlan {
+    return Intl.message(
+      'Build my plan',
+      name: 'introBuildMyPlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Let's be honest for a second`
+  String get introHonest {
+    return Intl.message(
+      'Let\'s be honest for a second',
+      name: 'introHonest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `At {time} a day, {name} will spend`
+  String introTruthLead(Object time, Object name) {
+    return Intl.message(
+      'At $time a day, $name will spend',
+      name: 'introTruthLead',
+      desc: '',
+      args: [time, name],
+    );
+  }
+
+  /// `{years} years`
+  String introYears(Object years) {
+    return Intl.message(
+      '$years years',
+      name: 'introYears',
+      desc: '',
+      args: [years],
+    );
+  }
+
+  /// `on screens, day and night, before turning 18.`
+  String get introTruthTail {
+    return Intl.message(
+      'on screens, day and night, before turning 18.',
+      name: 'introTruthTail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `THE GOOD NEWS`
+  String get introGoodNews {
+    return Intl.message(
+      'THE GOOD NEWS',
+      name: 'introGoodNews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{A plan gives {name} back about 1 hour a week for sleep, school and friends.} other{A plan gives {name} back about {count} hours a week for sleep, school and friends.}}`
+  String introGoodNewsBody(num count, Object name) {
+    return Intl.plural(
+      count,
+      one:
+          'A plan gives $name back about 1 hour a week for sleep, school and friends.',
+      other:
+          'A plan gives $name back about $count hours a week for sleep, school and friends.',
+      name: 'introGoodNewsBody',
+      desc: '',
+      args: [count, name],
+    );
+  }
+
+  /// `From your answer: {now} a day from age {age} to 18. A plan of {target} a day frees {freed} a day, 7 days a week.`
+  String introTruthMath(Object now, Object age, Object target, Object freed) {
+    return Intl.message(
+      'From your answer: $now a day from age $age to 18. A plan of $target a day frees $freed a day, 7 days a week.',
+      name: 'introTruthMath',
+      desc: '',
+      args: [now, age, target, freed],
+    );
+  }
+
+  /// `Set {name}'s goals`
+  String introSetGoals(Object name) {
+    return Intl.message(
+      'Set $name\'s goals',
+      name: 'introSetGoals',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Fini filled these in for a {band} year old. Change anything, it's one tap.`
+  String introGoalsSub(Object band) {
+    return Intl.message(
+      'Fini filled these in for a $band year old. Change anything, it\'s one tap.',
+      name: 'introGoalsSub',
+      desc: '',
+      args: [band],
+    );
+  }
+
+  /// `Fun apps by {date}`
+  String introFunAppsBy(Object date) {
+    return Intl.message(
+      'Fun apps by $date',
+      name: 'introFunAppsBy',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Fun apps from tomorrow`
+  String get introFunAppsNow {
+    return Intl.message(
+      'Fun apps from tomorrow',
+      name: 'introFunAppsNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bold`
+  String get introBadgeBold {
+    return Intl.message('Bold', name: 'introBadgeBold', desc: '', args: []);
+  }
+
+  /// `Recommended`
+  String get introBadgeRecommended {
+    return Intl.message(
+      'Recommended',
+      name: 'introBadgeRecommended',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gentle`
+  String get introBadgeGentle {
+    return Intl.message('Gentle', name: 'introBadgeGentle', desc: '', args: []);
+  }
+
+  /// `Calls, messages, maps and learning apps like Duolingo never count.`
+  String get introNeverCount {
+    return Intl.message(
+      'Calls, messages, maps and learning apps like Duolingo never count.',
+      name: 'introNeverCount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How fast should Fini go?`
+  String get introPaceTitle {
+    return Intl.message(
+      'How fast should Fini go?',
+      name: 'introPaceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini lowers the limit a little every Monday, so {name} has time to adjust. Start gentle, you can speed up any week.`
+  String introPaceBody(Object name) {
+    return Intl.message(
+      'Fini lowers the limit a little every Monday, so $name has time to adjust. Start gentle, you can speed up any week.',
+      name: 'introPaceBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Gentle`
+  String get introPaceGentle {
+    return Intl.message('Gentle', name: 'introPaceGentle', desc: '', args: []);
+  }
+
+  /// `{count, plural, one{A small step every Monday, 1 week} other{A small step every Monday, {count} weeks}}`
+  String introPaceGentleSub(num count) {
+    return Intl.plural(
+      count,
+      one: 'A small step every Monday, 1 week',
+      other: 'A small step every Monday, $count weeks',
+      name: 'introPaceGentleSub',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Steady`
+  String get introPaceSteady {
+    return Intl.message('Steady', name: 'introPaceSteady', desc: '', args: []);
+  }
+
+  /// `{count, plural, one{Bigger steps, 1 week} other{Bigger steps, {count} weeks}}`
+  String introPaceSteadySub(num count) {
+    return Intl.plural(
+      count,
+      one: 'Bigger steps, 1 week',
+      other: 'Bigger steps, $count weeks',
+      name: 'introPaceSteadySub',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Right away`
+  String get introPaceNow {
+    return Intl.message('Right away', name: 'introPaceNow', desc: '', args: []);
+  }
+
+  /// `From tomorrow. Expect a bumpy first week`
+  String get introPaceNowSub {
+    return Intl.message(
+      'From tomorrow. Expect a bumpy first week',
+      name: 'introPaceNowSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} reaches {time} a day`
+  String introReaches(Object name, Object time) {
+    return Intl.message(
+      '$name reaches $time a day',
+      name: 'introReaches',
+      desc: '',
+      args: [name, time],
+    );
+  }
+
+  /// `by {date}`
+  String introByDate(Object date) {
+    return Intl.message(
+      'by $date',
+      name: 'introByDate',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `from tomorrow`
+  String get introFromTomorrow {
+    return Intl.message(
+      'from tomorrow',
+      name: 'introFromTomorrow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Build the plan`
+  String get introBuildPlanFor {
+    return Intl.message(
+      'Build the plan',
+      name: 'introBuildPlanFor',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini is building the plan`
+  String get introBuilding {
+    return Intl.message(
+      'Fini is building the plan',
+      name: 'introBuilding',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The plan is ready`
+  String get introPlanReady {
+    return Intl.message(
+      'The plan is ready',
+      name: 'introPlanReady',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reading your answers`
+  String get introRowAnswers {
+    return Intl.message(
+      'Reading your answers',
+      name: 'introRowAnswers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Limits for ages {band}`
+  String introRowAge(Object band) {
+    return Intl.message(
+      'Limits for ages $band',
+      name: 'introRowAge',
+      desc: '',
+      args: [band],
+    );
+  }
+
+  /// `loaded`
+  String get introRowAgeNote {
+    return Intl.message('loaded', name: 'introRowAgeNote', desc: '', args: []);
+  }
+
+  /// `Sorting apps by goal`
+  String get introRowSort {
+    return Intl.message(
+      'Sorting apps by goal',
+      name: 'introRowSort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{1 goal} other{{count} goals}}`
+  String introGoalCount(num count) {
+    return Intl.plural(
+      count,
+      one: '1 goal',
+      other: '$count goals',
+      name: 'introGoalCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Monday steps, {from} to {to}`
+  String introRowSteps(Object from, Object to) {
+    return Intl.message(
+      'Monday steps, $from to $to',
+      name: 'introRowSteps',
+      desc: '',
+      args: [from, to],
+    );
+  }
+
+  /// `{count, plural, one{1 week} other{{count} weeks}}`
+  String introWeekCount(num count) {
+    return Intl.plural(
+      count,
+      one: '1 week',
+      other: '$count weeks',
+      name: 'introWeekCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `See the plan`
+  String get introSeePlan {
+    return Intl.message(
+      'See the plan',
+      name: 'introSeePlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{time} a day by {date}`
+  String introPlanHeadline(Object time, Object date) {
+    return Intl.message(
+      '$time a day by $date',
+      name: 'introPlanHeadline',
+      desc: '',
+      args: [time, date],
+    );
+  }
+
+  /// `{time} a day from tomorrow`
+  String introPlanHeadlineNow(Object time) {
+    return Intl.message(
+      '$time a day from tomorrow',
+      name: 'introPlanHeadlineNow',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `One small step every Monday. Here's what each goal does.`
+  String get introPlanSub {
+    return Intl.message(
+      'One small step every Monday. Here\'s what each goal does.',
+      name: 'introPlanSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Now`
+  String get introNow {
+    return Intl.message('Now', name: 'introNow', desc: '', args: []);
+  }
+
+  /// `"Now" is your guess. Fini uses {name}'s real numbers once the phone is connected.`
+  String introGuessNote(Object name) {
+    return Intl.message(
+      '"Now" is your guess. Fini uses $name\'s real numbers once the phone is connected.',
+      name: 'introGuessNote',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Calls and messages to family still work.`
+  String get introWindowHow {
+    return Intl.message(
+      'Calls and messages to family still work.',
+      name: 'introWindowHow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Earn extra time`
+  String get introEarnTitle {
+    return Intl.message(
+      'Earn extra time',
+      name: 'introEarnTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Up to 30 minutes a day`
+  String get introEarnRule {
+    return Intl.message(
+      'Up to 30 minutes a day',
+      name: 'introEarnRule',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tasks pay coins, coins buy minutes.`
+  String get introEarnHow {
+    return Intl.message(
+      'Tasks pay coins, coins buy minutes.',
+      name: 'introEarnHow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How the plan runs`
+  String get introHowTitle {
+    return Intl.message(
+      'How the plan runs',
+      name: 'introHowTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You set it up once. After that it takes about a minute a day.`
+  String get introHowSub {
+    return Intl.message(
+      'You set it up once. After that it takes about a minute a day.',
+      name: 'introHowSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `TODAY · 2 MINUTES`
+  String get introHowTodayWhen {
+    return Intl.message(
+      'TODAY · 2 MINUTES',
+      name: 'introHowTodayWhen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connect {name}'s phone`
+  String introHowTodayTitle(Object name) {
+    return Intl.message(
+      'Connect $name\'s phone',
+      name: 'introHowTodayTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Install Safini on {name}'s phone and scan the code. The plan starts right away.`
+  String introHowTodayBody(Object name) {
+    return Intl.message(
+      'Install Safini on $name\'s phone and scan the code. The plan starts right away.',
+      name: 'introHowTodayBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `EVERY MONDAY`
+  String get introHowMondayWhen {
+    return Intl.message(
+      'EVERY MONDAY',
+      name: 'introHowMondayWhen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini takes one small step`
+  String get introHowMondayTitle {
+    return Intl.message(
+      'Fini takes one small step',
+      name: 'introHowMondayTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Limits come down a little each week. You get a short report every Sunday.`
+  String get introHowMondayBody {
+    return Intl.message(
+      'Limits come down a little each week. You get a short report every Sunday.',
+      name: 'introHowMondayBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `EVERY DAY`
+  String get introHowDailyWhen {
+    return Intl.message(
+      'EVERY DAY',
+      name: 'introHowDailyWhen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} earns extra time`
+  String introHowDailyTitle(Object name) {
+    return Intl.message(
+      '$name earns extra time',
+      name: 'introHowDailyTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Finished tasks pay coins. You approve with one tap, {name} spends them on minutes or gifts.`
+  String introHowDailyBody(Object name) {
+    return Intl.message(
+      'Finished tasks pay coins. You approve with one tap, $name spends them on minutes or gifts.',
+      name: 'introHowDailyBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `You're always in charge. Change a limit or give extra time in one tap.`
+  String get introInCharge {
+    return Intl.message(
+      'You\'re always in charge. Change a limit or give extra time in one tap.',
+      name: 'introInCharge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save the plan`
+  String get introSavePlan {
+    return Intl.message(
+      'Save the plan',
+      name: 'introSavePlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name}'s plan`
+  String introPlanCardTitle(Object name) {
+    return Intl.message(
+      '$name\'s plan',
+      name: 'introPlanCardTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `{from} → {to} a day · {goals}`
+  String introPlanSummary(Object from, Object to, Object goals) {
+    return Intl.message(
+      '$from → $to a day · $goals',
+      name: 'introPlanSummary',
+      desc: '',
+      args: [from, to, goals],
+    );
+  }
+
+  /// `Save the plan to your account`
+  String get introSaveTitle {
+    return Intl.message(
+      'Save the plan to your account',
+      name: 'introSaveTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We create your family from it, so there's nothing to fill in twice.`
+  String get introSaveBody {
+    return Intl.message(
+      'We create your family from it, so there\'s nothing to fill in twice.',
+      name: 'introSaveBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Setting up the plan…`
+  String get introSettingUp {
+    return Intl.message(
+      'Setting up the plan…',
+      name: 'introSettingUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The plan is saved on this phone. Check the connection and try again.`
+  String get introSetupFailed {
+    return Intl.message(
+      'The plan is saved on this phone. Check the connection and try again.',
+      name: 'introSetupFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{1 day} other{{count} days}}`
+  String pwDays(num count) {
+    return Intl.plural(
+      count,
+      one: '1 day',
+      other: '$count days',
+      name: 'pwDays',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, one{1 month} other{{count} months}}`
+  String pwMonths(num count) {
+    return Intl.plural(
+      count,
+      one: '1 month',
+      other: '$count months',
+      name: 'pwMonths',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `We want you to try Safini Pro for free`
+  String get trialTryTitle {
+    return Intl.message(
+      'We want you to try Safini Pro for free',
+      name: 'trialTryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini runs {name}'s plan free for {length}. If it doesn't help at home, you don't pay anything.`
+  String trialTryBody(Object name, Object length) {
+    return Intl.message(
+      'Fini runs $name\'s plan free for $length. If it doesn\'t help at home, you don\'t pay anything.',
+      name: 'trialTryBody',
+      desc: '',
+      args: [name, length],
+    );
+  }
+
+  /// `No payment due now`
+  String get trialNoPayment {
+    return Intl.message(
+      'No payment due now',
+      name: 'trialNoPayment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We'll remind you 2 days before the trial ends`
+  String get trialRemindTitle {
+    return Intl.message(
+      'We\'ll remind you 2 days before the trial ends',
+      name: 'trialRemindTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No surprise charges. Turn on notifications so the reminder reaches you, along with {name}'s task requests.`
+  String trialRemindBody(Object name) {
+    return Intl.message(
+      'No surprise charges. Turn on notifications so the reminder reaches you, along with $name\'s task requests.',
+      name: 'trialRemindBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Trial ends soon`
+  String get trialRemindEnds {
+    return Intl.message(
+      'Trial ends soon',
+      name: 'trialRemindEnds',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{date}, 2 days before`
+  String trialRemindEndsSub(Object date) {
+    return Intl.message(
+      '$date, 2 days before',
+      name: 'trialRemindEndsSub',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `{name} asks for time`
+  String trialRemindTasks(Object name) {
+    return Intl.message(
+      '$name asks for time',
+      name: 'trialRemindTasks',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Approve tasks in one tap`
+  String get trialRemindTasksSub {
+    return Intl.message(
+      'Approve tasks in one tap',
+      name: 'trialRemindTasksSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sunday report`
+  String get trialRemindReport {
+    return Intl.message(
+      'Sunday report',
+      name: 'trialRemindReport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The week, goal by goal`
+  String get trialRemindReportSub {
+    return Intl.message(
+      'The week, goal by goal',
+      name: 'trialRemindReportSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Then tap Allow`
+  String get trialThenAllow {
+    return Intl.message(
+      'Then tap Allow',
+      name: 'trialThenAllow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name}'s plan · {target} a day by {date}`
+  String pwEyebrowPlan(Object name, Object target, Object date) {
+    return Intl.message(
+      '$name\'s plan · $target a day by $date',
+      name: 'pwEyebrowPlan',
+      desc: '',
+      args: [name, target, date],
+    );
+  }
+
+  /// `Start the plan free for {length}`
+  String pwTitlePlanTrial(Object length) {
+    return Intl.message(
+      'Start the plan free for $length',
+      name: 'pwTitlePlanTrial',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `Try Safini Pro free for {length}`
+  String pwTitleTrial(Object length) {
+    return Intl.message(
+      'Try Safini Pro free for $length',
+      name: 'pwTitleTrial',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `Today, {date}`
+  String pwToday(Object date) {
+    return Intl.message(
+      'Today, $date',
+      name: 'pwToday',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Every Pro feature unlocks. Fini starts the plan.`
+  String get pwTodayBody {
+    return Intl.message(
+      'Every Pro feature unlocks. Fini starts the plan.',
+      name: 'pwTodayBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We remind you before the trial ends.`
+  String get pwRemindBody {
+    return Intl.message(
+      'We remind you before the trial ends.',
+      name: 'pwRemindBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{price} for the year. Cancel before then and you pay nothing.`
+  String pwChargeYear(Object price) {
+    return Intl.message(
+      '$price for the year. Cancel before then and you pay nothing.',
+      name: 'pwChargeYear',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{price} for the month. Cancel before then and you pay nothing.`
+  String pwChargeMonth(Object price) {
+    return Intl.message(
+      '$price for the month. Cancel before then and you pay nothing.',
+      name: 'pwChargeMonth',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{length} free`
+  String pwFreeFlag(Object length) {
+    return Intl.message(
+      '$length free',
+      name: 'pwFreeFlag',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `Just {price} a week`
+  String pwPerWeek(Object price) {
+    return Intl.message(
+      'Just $price a week',
+      name: 'pwPerWeek',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{price} a month`
+  String pwPerMonth(Object price) {
+    return Intl.message(
+      '$price a month',
+      name: 'pwPerMonth',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `No free trial, billed monthly`
+  String get pwNoTrialMonthly {
+    return Intl.message(
+      'No free trial, billed monthly',
+      name: 'pwNoTrialMonthly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No free trial`
+  String get pwNoTrial {
+    return Intl.message('No free trial', name: 'pwNoTrial', desc: '', args: []);
+  }
+
+  /// `{length} free, then {price} a year. Cancel any time.`
+  String pwUnderTrialYear(Object length, Object price) {
+    return Intl.message(
+      '$length free, then $price a year. Cancel any time.',
+      name: 'pwUnderTrialYear',
+      desc: '',
+      args: [length, price],
+    );
+  }
+
+  /// `{price} a year. Cancel any time.`
+  String pwUnderYear(Object price) {
+    return Intl.message(
+      '$price a year. Cancel any time.',
+      name: 'pwUnderYear',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{price} a month. Cancel any time.`
+  String pwUnderMonth(Object price) {
+    return Intl.message(
+      '$price a month. Cancel any time.',
+      name: 'pwUnderMonth',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `Secured by Apple`
+  String get pwSecured {
+    return Intl.message(
+      'Secured by Apple',
+      name: 'pwSecured',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What changes for {name}`
+  String pwChangesTitle(Object name) {
+    return Intl.message(
+      'What changes for $name',
+      name: 'pwChangesTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `a day now, by your guess`
+  String get pwNowCard {
+    return Intl.message(
+      'a day now, by your guess',
+      name: 'pwNowCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `a day, extra time earned with tasks`
+  String get pwTargetCard {
+    return Intl.message(
+      'a day, extra time earned with tasks',
+      name: 'pwTargetCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free vs Safini Pro`
+  String get pwCompareTitle {
+    return Intl.message(
+      'Free vs Safini Pro',
+      name: 'pwCompareTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free`
+  String get pwFree {
+    return Intl.message('Free', name: 'pwFree', desc: '', args: []);
+  }
+
+  /// `All`
+  String get pwAll {
+    return Intl.message('All', name: 'pwAll', desc: '', args: []);
+  }
+
+  /// `Fini's weekly plan`
+  String get pwRowFini {
+    return Intl.message(
+      'Fini\'s weekly plan',
+      name: 'pwRowFini',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Children`
+  String get pwRowChildren {
+    return Intl.message('Children', name: 'pwRowChildren', desc: '', args: []);
+  }
+
+  /// `Apps with limits`
+  String get pwRowApps {
+    return Intl.message(
+      'Apps with limits',
+      name: 'pwRowApps',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Repeating tasks`
+  String get pwRowTasks {
+    return Intl.message(
+      'Repeating tasks',
+      name: 'pwRowTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Second parent`
+  String get pwRowParent {
+    return Intl.message(
+      'Second parent',
+      name: 'pwRowParent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sunday report`
+  String get pwRowReport {
+    return Intl.message(
+      'Sunday report',
+      name: 'pwRowReport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Questions parents ask`
+  String get pwFaqTitle {
+    return Intl.message(
+      'Questions parents ask',
+      name: 'pwFaqTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How do I cancel?`
+  String get pwFaqCancelQ {
+    return Intl.message(
+      'How do I cancel?',
+      name: 'pwFaqCancelQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In iPhone Settings, under your name and Subscriptions, in two taps. Cancel before the trial ends and you are never charged.`
+  String get pwFaqCancelA {
+    return Intl.message(
+      'In iPhone Settings, under your name and Subscriptions, in two taps. Cancel before the trial ends and you are never charged.',
+      name: 'pwFaqCancelA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Does the other parent need to pay too?`
+  String get pwFaqPartnerQ {
+    return Intl.message(
+      'Does the other parent need to pay too?',
+      name: 'pwFaqPartnerQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No. Both parents and every child share one Safini Pro.`
+  String get pwFaqPartnerA {
+    return Intl.message(
+      'No. Both parents and every child share one Safini Pro.',
+      name: 'pwFaqPartnerA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What if I stop paying?`
+  String get pwFaqStopQ {
+    return Intl.message(
+      'What if I stop paying?',
+      name: 'pwFaqStopQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini goes back to the free plan. Your limits and tasks keep working, Fini stops stepping the plan down.`
+  String get pwFaqStopA {
+    return Intl.message(
+      'Safini goes back to the free plan. Your limits and tasks keep working, Fini stops stepping the plan down.',
+      name: 'pwFaqStopA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Will my child see the limits?`
+  String get pwFaqKnowQ {
+    return Intl.message(
+      'Will my child see the limits?',
+      name: 'pwFaqKnowQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Yes. They see the daily budget and earn extra time with tasks, so it feels fair, not secret.`
+  String get pwFaqKnowA {
+    return Intl.message(
+      'Yes. They see the daily budget and earn extra time with tasks, so it feels fair, not secret.',
+      name: 'pwFaqKnowA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Calmer evenings, free for {length}`
+  String pwShortTitle(Object length) {
+    return Intl.message(
+      'Calmer evenings, free for $length',
+      name: 'pwShortTitle',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `Close`
+  String get pwClose {
+    return Intl.message('Close', name: 'pwClose', desc: '', args: []);
+  }
+
+  /// `Fini runs the plan with Safini Pro`
+  String get finiNeedsProTitle {
+    return Intl.message(
+      'Fini runs the plan with Safini Pro',
+      name: 'finiNeedsProTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your limits and tasks already work. Start the free trial and Fini steps the plan down every Monday.`
+  String get finiNeedsProBody {
+    return Intl.message(
+      'Your limits and tasks already work. Start the free trial and Fini steps the plan down every Monday.',
+      name: 'finiNeedsProBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Try Safini Pro free`
+  String get finiTryPro {
+    return Intl.message(
+      'Try Safini Pro free',
+      name: 'finiTryPro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose an app from Safini’s catalog. {name} links the matching installed app in Screen Time setup on their iPhone.`
+  String iosAppCatalogBody(Object name) {
+    return Intl.message(
+      'Choose an app from Safini’s catalog. $name links the matching installed app in Screen Time setup on their iPhone.',
+      name: 'iosAppCatalogBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Search app catalog`
+  String get iosAppCatalogSearchHint {
+    return Intl.message(
+      'Search app catalog',
+      name: 'iosAppCatalogSearchHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No apps match your search.`
+  String get iosAppCatalogNoMatch {
+    return Intl.message(
+      'No apps match your search.',
+      name: 'iosAppCatalogNoMatch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The selected child changed. Close this rule and open it again.`
+  String get appRuleChildChanged {
+    return Intl.message(
+      'The selected child changed. Close this rule and open it again.',
+      name: 'appRuleChildChanged',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Installed apps`
+  String get iosInventoryTitle {
+    return Intl.message(
+      'Installed apps',
+      name: 'iosInventoryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.`
+  String get iosInventoryPrivacy {
+    return Intl.message(
+      'With your permission, Safini shares app names and identifiers with your parent. Usage reports stay on this iPhone.',
+      name: 'iosInventoryPrivacy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share installed apps`
+  String get iosInventoryAllow {
+    return Intl.message(
+      'Share installed apps',
+      name: 'iosInventoryAllow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow app data access to share the installed-app list with your parent.`
+  String get iosInventoryPermission {
+    return Intl.message(
+      'Allow app data access to share the installed-app list with your parent.',
+      name: 'iosInventoryPermission',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Installed-app sharing requires iOS 26.4 or later. Customer access is available in the EU with an EU-region Apple Account.`
+  String get iosInventoryUnavailable {
+    return Intl.message(
+      'Installed-app sharing requires iOS 26.4 or later. Customer access is available in the EU with an EU-region Apple Account.',
+      name: 'iosInventoryUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This is the last successfully synced app list. Open Safini on the child’s iPhone to refresh access.`
+  String get iosInventoryCached {
+    return Intl.message(
+      'This is the last successfully synced app list. Open Safini on the child’s iPhone to refresh access.',
+      name: 'iosInventoryCached',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not installed on this iPhone`
+  String get iosInventoryNotInstalled {
+    return Intl.message(
+      'Not installed on this iPhone',
+      name: 'iosInventoryNotInstalled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set up installed-app sharing on the child’s iPhone to see its full list. The catalog below does not show which apps are installed.`
+  String get iosInventorySetup {
+    return Intl.message(
+      'Set up installed-app sharing on the child’s iPhone to see its full list. The catalog below does not show which apps are installed.',
+      name: 'iosInventorySetup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This iPhone reported no installed apps.`
+  String get iosInventoryEmpty {
+    return Intl.message(
+      'This iPhone reported no installed apps.',
+      name: 'iosInventoryEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Which phone does {name} use?`
+  String introKidPhoneTitle(Object name) {
+    return Intl.message(
+      'Which phone does $name use?',
+      name: 'introKidPhoneTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Which phone does your kid use?`
+  String get introKidPhoneTitleNoName {
+    return Intl.message(
+      'Which phone does your kid use?',
+      name: 'introKidPhoneTitleNoName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We'll set up kid mode for that phone.`
+  String get introKidPhoneBody {
+    return Intl.message(
+      'We\'ll set up kid mode for that phone.',
+      name: 'introKidPhoneBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Beta`
+  String get introIphoneBetaBadge {
+    return Intl.message(
+      'Beta',
+      name: 'introIphoneBetaBadge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `iPhone kid mode is in beta`
+  String get introIphoneBetaTitle {
+    return Intl.message(
+      'iPhone kid mode is in beta',
+      name: 'introIphoneBetaTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tasks and app limits already work on iPhone, so you can try Safini now. Some features may be missing for now.`
+  String get introIphoneBetaBody {
+    return Intl.message(
+      'Tasks and app limits already work on iPhone, so you can try Safini now. Some features may be missing for now.',
+      name: 'introIphoneBetaBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini Pro for iPhone is coming soon.`
+  String get introIphoneBetaPro {
+    return Intl.message(
+      'Safini Pro for iPhone is coming soon.',
+      name: 'introIphoneBetaPro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stay tuned: we'll let you know when it's ready.`
+  String get introIphoneBetaStayTuned {
+    return Intl.message(
+      'Stay tuned: we\'ll let you know when it\'s ready.',
+      name: 'introIphoneBetaStayTuned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `iPhone usage reports are coming soon`
+  String get iosUsageSoonTitle {
+    return Intl.message(
+      'iPhone usage reports are coming soon',
+      name: 'iosUsageSoonTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Daily limits for apps already work on iPhone, so you can set them now.`
+  String get iosUsageSoonBody {
+    return Intl.message(
+      'Daily limits for apps already work on iPhone, so you can set them now.',
+      name: 'iosUsageSoonBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set app limits`
+  String get iosSetAppLimits {
+    return Intl.message(
+      'Set app limits',
+      name: 'iosSetAppLimits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini is coming to iPhone kid mode soon`
+  String get finiIosSoonTitle {
+    return Intl.message(
+      'Fini is coming to iPhone kid mode soon',
+      name: 'finiIosSoonTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Weekly plans with Fini aren't on iPhone yet. Until then, daily app limits and tasks already work.`
+  String get finiIosSoonBody {
+    return Intl.message(
+      'Weekly plans with Fini aren\'t on iPhone yet. Until then, daily app limits and tasks already work.',
+      name: 'finiIosSoonBody',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
@@ -7444,6 +11741,8 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
   List<Locale> get supportedLocales {
     return const <Locale>[
       Locale.fromSubtags(languageCode: 'en'),
+      Locale.fromSubtags(languageCode: 'kk'),
+      Locale.fromSubtags(languageCode: 'ky'),
       Locale.fromSubtags(languageCode: 'ru'),
       Locale.fromSubtags(languageCode: 'uz'),
     ];

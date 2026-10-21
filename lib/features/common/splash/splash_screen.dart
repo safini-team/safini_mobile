@@ -8,7 +8,7 @@ import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
-import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
+import 'package:safini/features/intro/after_sign_in.dart';
 
 @RoutePage()
 class SplashScreen extends StatefulWidget {
@@ -84,7 +84,9 @@ class _SplashScreenState extends State<SplashScreen>
     switch (state.status) {
       case AuthSessionStatus.unauthenticated:
       case AuthSessionStatus.signInError:
-        context.router.replace(const NamedRoute('login'));
+        // Signed out always opens the onboarding, even on a phone someone
+        // signed in on before (SAF-306); its welcome links to sign-in.
+        context.router.replace(const NamedRoute('intro'));
         break;
 
       case AuthSessionStatus.authenticated:
@@ -106,34 +108,8 @@ class _SplashScreenState extends State<SplashScreen>
     }
   }
 
-  Future<void> _routeByAccountType(String? accountType) async {
-    switch (accountType) {
-      case 'parent':
-        await _routeParent();
-        break;
-      case 'child':
-        if (!mounted) return;
-        context.router.replace(const NamedRoute('childHome'));
-        break;
-      default:
-        if (!mounted) return;
-        // null, missing, or any unexpected value -> Role Selection
-        context.router.replace(const NamedRoute('roleSelection'));
-    }
-  }
-
-  Future<void> _routeParent() async {
-    await context.read<ParentFamilyCubit>().loadCurrentFamily(refresh: true);
-    if (!mounted) return;
-
-    final authState = context.read<AuthSessionCubit>().state;
-    if (authState.status == AuthSessionStatus.unauthenticated) {
-      context.router.replace(const NamedRoute('login'));
-      return;
-    }
-
-    context.router.replace(const NamedRoute('parentHome'));
-  }
+  Future<void> _routeByAccountType(String? accountType) =>
+      routeSignedIn(context, accountType);
 
   @override
   Widget build(BuildContext context) {

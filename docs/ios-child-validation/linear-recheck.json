@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-10-20T07:35:35.023142+00:00",
+  "SAF-259": "In Progress",
+  "SAF-155": "Todo",
+  "SAF-154": "Done",
+  "SAF-156": "Done",
+  "linear_mutations_performed": false,
+  "SAF-135": "Done (previous read September 23 completion); cached distribution gaps remain to verify",
+  "note": "Latest read via Linear fetch. SAF-154 description still contains the stale no-status-upload claim; current code and live parent status supersede it. SAF-156 explicitly records PR83 implementation; SAF-155 remaining scope is branded extensions. SAF-259 requires signed-device evidence and gate removal later."
+}

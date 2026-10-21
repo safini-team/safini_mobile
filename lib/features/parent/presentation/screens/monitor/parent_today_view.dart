@@ -1,6 +1,5 @@
 import 'package:safini/features/parent/presentation/widgets/apps/overall_budget_card.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_shadows.dart';
@@ -8,9 +7,11 @@ import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/child_avatar_look.dart';
+import 'package:safini/core/utils/qa_ids.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/models/domain/models/device_usage.dart';
 import 'package:safini/features/models/presentation/widgets/app_time_list.dart';
+import 'package:safini/features/models/presentation/widgets/week_bars.dart';
 
 /// One kid in the scope strip.
 class TodayKid {
@@ -67,10 +68,14 @@ class TodayApp {
     required this.usedMinutes,
     required this.limitMinutes,
     this.iconUrl,
+    this.slug,
   });
 
   final String name;
   final String emoji;
+
+  /// The rule slug a limit is saved under; null for a row that cannot take one.
+  final String? slug;
 
   /// The child's own icon for this app; [emoji] stands in until it loads.
   final String? iconUrl;
@@ -169,6 +174,8 @@ class ParentTodayView extends StatelessWidget {
     required this.onOpenReview,
     required this.onApproveReview,
     required this.onOpenLimits,
+    this.onAddKid,
+    this.onOpenApp,
     this.onDeclineReview,
     this.onRefresh,
     this.banner,
@@ -177,6 +184,7 @@ class ParentTodayView extends StatelessWidget {
 
   final ParentTodayData data;
   final ValueChanged<int> onSelectKid;
+  final VoidCallback? onAddKid;
   final VoidCallback onOpenSettings;
   final ValueChanged<TodayReview> onOpenReview;
   final ValueChanged<TodayReview> onApproveReview;
@@ -184,6 +192,9 @@ class ParentTodayView extends StatelessWidget {
   /// Prize asks and wishes only; a task is sent back from its review sheet.
   final ValueChanged<TodayReview>? onDeclineReview;
   final VoidCallback onOpenLimits;
+
+  /// A tapped app row in "Where the time went" or "Last 7 days".
+  final ValueChanged<TodayApp>? onOpenApp;
   final Future<void> Function()? onRefresh;
 
   /// Above the screen-time card: the getting-started checklist while a new
@@ -204,31 +215,30 @@ class ParentTodayView extends StatelessWidget {
         if (data.kids.isNotEmpty)
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.textGutter,
-                16,
-                AppSpacing.textGutter,
-                0,
-              ),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: DsKidPicker(
-                  selectedKey: data
-                      .kids[data.selectedIndex.clamp(0, data.kids.length - 1)]
-                      .id,
-                  options: [
-                    for (final kid in data.kids)
-                      DsPickerOption(
-                        key: kid.id,
-                        label: kid.name,
-                        color: kid.color,
-                        avatar: kid.avatar,
-                        badge: kid.pendingReviewCount,
-                      ),
-                  ],
-                  onSelect: (id) =>
-                      onSelectKid(data.kids.indexWhere((kid) => kid.id == id)),
-                ),
+              padding: const EdgeInsets.only(top: 14),
+              child: DsKidStories(
+                showEveryone: false,
+                everyoneLabel: s.scopeEveryone,
+                addLabel: s.addShort,
+                selectedId: data
+                    .kids[data.selectedIndex.clamp(0, data.kids.length - 1)]
+                    .id,
+                kids: [
+                  for (final kid in data.kids)
+                    DsStoryKid(
+                      id: kid.id,
+                      name: kid.name,
+                      color: kid.color,
+                      avatar: kid.avatar,
+                      hasNews: kid.pendingReviewCount > 0,
+                    ),
+                ],
+                onSelect: (id) {
+                  if (id != null) {
+                    onSelectKid(data.kids.indexWhere((kid) => kid.id == id));
+                  }
+                },
+                onAdd: onAddKid,
               ),
             ),
           ),
@@ -277,6 +287,20 @@ class ParentTodayView extends StatelessWidget {
             ),
           ),
         ),
+        // iPhone keeps usage on the phone (Apple shares it only in the EU),
+        // so instead of an empty report, say it is coming and what works now.
+        if (!data.usageAvailable)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.gutter,
+                24,
+                AppSpacing.gutter,
+                0,
+              ),
+              child: _IosUsageSoon(onOpenLimits: onOpenLimits),
+            ),
+          ),
         if (data.apps.isNotEmpty) ...[
           SliverToBoxAdapter(
             child: DsSectionHeader(
@@ -299,7 +323,9 @@ class ParentTodayView extends StatelessWidget {
                       name: app.name,
                       iconUrl: app.iconUrl,
                       usedMinutes: app.usedMinutes,
+                      limitMinutes: app.limitMinutes,
                       isOver: app.isOver,
+                      onTap: _tapFor(app),
                     ),
                 ],
               ),
@@ -326,6 +352,7 @@ class ParentTodayView extends StatelessWidget {
                           name: app.name,
                           iconUrl: app.iconUrl,
                           usedMinutes: app.usedMinutes,
+                          onTap: _tapFor(app),
                         ),
                     ],
                   ),
@@ -337,24 +364,23 @@ class ParentTodayView extends StatelessWidget {
       ],
     );
   }
+
+  VoidCallback? _tapFor(TodayApp app) {
+    final open = onOpenApp;
+    if (open == null || app.slug == null) return null;
+    return () => open(app);
+  }
 }
 
-/// A bar per day, the busiest one darker, over the daily average.
+/// A bar per day over the daily average.
 class _WeekCard extends StatelessWidget {
   const _WeekCard({required this.week});
 
   final TodayWeek week;
 
-  static const double _barHeight = 64;
-
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final busiest = week.days.fold(
-      0,
-      (m, day) => day.minutes > m ? day.minutes : m,
-    );
 
     return DsCard(
       child: Column(
@@ -365,51 +391,7 @@ class _WeekCard extends StatelessWidget {
             style: AppText.rowTitleStrong,
           ),
           const SizedBox(height: 16),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              for (final day in week.days)
-                Expanded(
-                  child: Semantics(
-                    label:
-                        '${DateFormat.EEEE(locale).format(day.date)}, '
-                        '${formatHm(s, day.minutes)}',
-                    excludeSemantics: true,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 18,
-                          height: busiest == 0
-                              ? 4
-                              : (day.minutes / busiest * _barHeight).clamp(
-                                  4,
-                                  _barHeight,
-                                ),
-                          decoration: BoxDecoration(
-                            color: day.minutes == 0
-                                ? AppColors.track
-                                : day.minutes == busiest
-                                ? AppColors.primary
-                                : AppColors.primaryBar,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            DateFormat.E(locale).format(day.date),
-                            maxLines: 1,
-                            style: AppText.micro.copyWith(letterSpacing: 0.345),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
-          ),
+          WeekBars(days: week.days),
         ],
       ),
     );
@@ -426,20 +408,60 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return DsLargeTitle(
       title: S.of(context).tabToday,
-      trailing: Pressable(
-        onTap: onTap,
-        scale: 0.94,
-        child: Container(
-          width: 38,
-          height: 38,
-          alignment: Alignment.center,
-          decoration: const BoxDecoration(
-            color: AppColors.surface,
-            shape: BoxShape.circle,
-            boxShadow: AppShadows.hairline,
+      trailing: Semantics(
+        identifier: QaIds.openSettings,
+        container: true,
+        child: Pressable(
+          onTap: onTap,
+          scale: 0.94,
+          child: Container(
+            width: 38,
+            height: 38,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
+              color: AppColors.surface,
+              shape: BoxShape.circle,
+              boxShadow: AppShadows.hairline,
+            ),
+            child: AppIcons.gear(),
           ),
-          child: AppIcons.gear(),
         ),
+      ),
+    );
+  }
+}
+
+class _IosUsageSoon extends StatelessWidget {
+  const _IosUsageSoon({required this.onOpenLimits});
+
+  final VoidCallback onOpenLimits;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return DsCard(
+      key: const ValueKey('today-ios-usage-soon'),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Image.asset('assets/mascot/fini-point.png', height: 72),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(s.iosUsageSoonTitle, style: AppText.rowTitleLg),
+                const SizedBox(height: 6),
+                Text(s.iosUsageSoonBody, style: AppText.meta),
+                const SizedBox(height: 12),
+                DsPrimaryButton.secondary(
+                  label: s.iosSetAppLimits,
+                  onTap: onOpenLimits,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

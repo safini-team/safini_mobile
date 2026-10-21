@@ -21,9 +21,26 @@ Do not reuse this password for real Google accounts or administrative access.
 For App Review, provide the account email and password through App Store
 Connect's private review information, not through source control.
 
+For disposable payment tests, see [Payment QA](commands/payments.md). The test
+runner creates and deletes its own accounts; keep the demo accounts intact.
+
 ## Localization
 
-Translation workflow and locale setup are documented in `commands/localization.md`.
+The app ships in Uzbek (Latin), Russian, English, Kyrgyz and Kazakh. Only
+Russian and English follow the phone language; the other three are used only
+after the user picks them in the language picker. Translation workflow and
+locale setup are documented in `commands/localization.md`.
+
+## Screenshots
+
+`make screenshots` takes EN + RU shots of the parent tabs from the iOS
+simulator and the Android emulator, plus one contact sheet for the PR. See
+`commands/screenshots.md`.
+
+## Pull requests and CI
+
+See [PR checks](commands/ci.md) for check selection, local validation and full
+release preflight.
 
 ## Store version
 
