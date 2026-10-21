@@ -3,6 +3,7 @@ import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/utils/child_avatar_look.dart';
 import 'package:safini/features/child/presentation/widgets/safini_avatar.dart';
+import 'package:safini/features/child/presentation/widgets/utils/avatar_character_catalog.dart';
 
 /// Round initial badge - the design's stand-in for a photo everywhere a person
 /// appears. White bold initial on the child's own colour.
@@ -72,21 +73,18 @@ class DsInitialAvatar extends StatelessWidget {
   }
 }
 
-/// The child's avatar. Renders an illustrated [SafiniAvatar] when a
-/// [characterId] is set; falls back to the legacy emoji disc otherwise.
+/// The child's avatar: always an illustrated penguin, never an emoji. A child
+/// with no saved character shows [fallbackCharacterId], the server's default
+/// for a child with no gender.
 class DsChildAvatar extends StatelessWidget {
   const DsChildAvatar({
     super.key,
     required this.color,
-    this.faceEmoji,
-    this.accessoryEmoji,
     this.characterId,
     this.headItemId,
     this.accessoryItemId,
     this.vehicleItemId,
     this.size = 38,
-    this.showAccessory,
-    this.accessoryOnTop = false,
   });
 
   factory DsChildAvatar.fromLook({
@@ -94,110 +92,36 @@ class DsChildAvatar extends StatelessWidget {
     required ChildAvatarLook look,
     required Color color,
     double size = 38,
-    bool? showAccessory,
-    bool accessoryOnTop = false,
   }) {
     return DsChildAvatar(
       key: key,
       color: color,
-      faceEmoji: look.faceEmoji,
-      accessoryEmoji: look.accessoryEmoji,
       characterId: look.characterId,
       headItemId: look.headItemId,
       accessoryItemId: look.accessoryItemId,
       vehicleItemId: look.vehicleItemId,
       size: size,
-      showAccessory: showAccessory,
-      accessoryOnTop: accessoryOnTop,
     );
   }
 
+  /// Kept for callers that tint around the avatar; the penguin art has its
+  /// own background.
   final Color color;
-  final String? faceEmoji;
-  final String? accessoryEmoji;
-
-  // v2 illustrated avatar fields
   final String? characterId;
   final String? headItemId;
   final String? accessoryItemId;
   final String? vehicleItemId;
-
   final double size;
-
-  /// Defaults to on at 24px and above, so the kid picker still shows extras.
-  final bool? showAccessory;
-
-  /// Child Me/Today put a level pill under the chin, so the extra moves up.
-  final bool accessoryOnTop;
 
   @override
   Widget build(BuildContext context) {
-    // Use the illustrated renderer when a character has been selected.
-    if (characterId != null && characterId!.isNotEmpty) {
-      return SafiniAvatar(
-        characterId: characterId!,
-        headItemId: headItemId,
-        accessoryItemId: accessoryItemId,
-        vehicleItemId: vehicleItemId,
-        size: size,
-      );
-    }
-    final k = size / 88;
-    final face = (faceEmoji ?? '').trim().isEmpty
-        ? ChildAvatarLook.defaultFaceEmoji
-        : faceEmoji!.trim();
-    final extra = accessoryEmoji?.trim();
-    final drawExtra =
-        extra != null &&
-        extra.isNotEmpty &&
-        (showAccessory ?? size >= 24);
-    final bubble = 32 * k;
-
-    return SizedBox(
-      width: size,
-      height: size,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned.fill(
-            child: Container(
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-              child: Text(
-                face,
-                style: TextStyle(fontSize: 42 * k, height: 1.15),
-              ),
-            ),
-          ),
-          if (drawExtra)
-            Positioned(
-              right: -2 * k,
-              top: accessoryOnTop ? -2 * k : null,
-              bottom: accessoryOnTop ? null : -2 * k,
-              child: Container(
-                width: bubble,
-                height: bubble,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: AppColors.surface,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0x4D0C231C),
-                      offset: Offset(0, 2),
-                      blurRadius: 8,
-                      spreadRadius: -2,
-                    ),
-                  ],
-                ),
-                child: Text(
-                  extra,
-                  style: TextStyle(fontSize: 17 * k, height: 1.15),
-                ),
-              ),
-            ),
-        ],
-      ),
+    final id = characterId;
+    return SafiniAvatar(
+      characterId: id == null || id.isEmpty ? fallbackCharacterId : id,
+      headItemId: headItemId,
+      accessoryItemId: accessoryItemId,
+      vehicleItemId: vehicleItemId,
+      size: size,
     );
   }
 }

@@ -14,20 +14,18 @@ class FriendCardData {
   const FriendCardData({
     required this.childId,
     required this.nickname,
-    required this.faceEmoji,
     required this.color,
     required this.level,
     required this.tasksDoneToday,
     required this.tasksTotalToday,
     required this.prizesClaimedCount,
-    this.accessoryEmoji,
+    this.characterId,
   });
 
   final String childId;
   final String nickname;
-  final String faceEmoji;
   final Color color;
-  final String? accessoryEmoji;
+  final String? characterId;
   final int level;
   final int tasksDoneToday;
   final int tasksTotalToday;
@@ -40,8 +38,7 @@ class FriendCardData {
     return FriendCardData(
       childId: friend.childId,
       nickname: friend.nickname,
-      faceEmoji: friend.faceEmoji,
-      accessoryEmoji: friend.accessoryEmoji,
+      characterId: friend.characterId,
       color: AppColors.kidColor(friend.childId),
       level: friend.level,
       tasksDoneToday: friend.tasksDoneToday,
@@ -213,9 +210,8 @@ class _FriendCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 2),
             child: ChildAvatar(
-              faceEmoji: friend.faceEmoji,
+              characterId: friend.characterId,
               color: friend.color,
-              accessoryEmoji: friend.accessoryEmoji,
               size: 64,
             ),
           ),
