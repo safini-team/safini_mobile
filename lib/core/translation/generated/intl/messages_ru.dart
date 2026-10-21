@@ -242,7 +242,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m94(name) => "${name}: подключаем телефон";
 
-  static String m95(name) => "Какой телефон у ${name}?";
+  static String m95(name) => "Каким телефоном пользуется ${name}?";
 
   static String m96(name) =>
       "Fini понемногу снижает лимит каждый понедельник, и ${name} успевает привыкнуть. Начните мягко, ускориться можно в любую неделю.";
@@ -1511,7 +1511,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "introKidPhoneTitle": m95,
     "introKidPhoneTitleNoName": MessageLookupByLibrary.simpleMessage(
-      "Какой телефон у вашего ребёнка?",
+      "Каким телефоном пользуется ваш ребёнок?",
     ),
     "introMakePlan": MessageLookupByLibrary.simpleMessage(
       "Составить план для ребёнка",
