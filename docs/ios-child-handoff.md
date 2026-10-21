@@ -5,7 +5,17 @@ This document supersedes older conclusions in the chronological audit files.
 **Campaign release acceptance is incomplete. Simulator success is not proof of
 iPhone enforcement, and no App Store release has been submitted.**
 
-## Latest phone install: 1.1.3 (51)
+## Build-number correction: iOS 1.1.3 (1)
+
+The owner requested iOS build **1**, rather than the shared Flutter build 51.
+All five app/extension targets now use Xcode `CURRENT_PROJECT_VERSION=1` for
+`CFBundleVersion` in Debug, Profile and Release. Marketing version remains
+1.1.3. `pubspec.yaml` keeps +51 for Android's independent, increasing versionCode;
+resetting the iOS sequence does not downgrade Android's release code. Future
+iOS builds must advance CURRENT_PROJECT_VERSION consistently across these
+five targets; each new marketing version can start its iOS sequence at 1.
+
+## Previous phone install: 1.1.3 (51)
 
 [Version PR #216](https://github.com/safini-team/safini_mobile/pull/216) is merged.
 A normal production-configured Release was built from latest main

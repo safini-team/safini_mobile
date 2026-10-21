@@ -52,7 +52,7 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>GIDClientID</key>
 	<string>82130591868-33vccthbac202r7n1cthp64cj5kn9an8.apps.googleusercontent.com</string>
 	<key>LSRequiresIPhoneOS</key>
