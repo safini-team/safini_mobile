@@ -158,11 +158,7 @@ class _ProfileCard extends StatelessWidget {
                     characterId: data.characterId!,
                     size: 88,
                   )
-                : ChildAvatar(
-                    faceEmoji: data.faceEmoji,
-                    color: data.avatarColor,
-                    accessoryEmoji: data.accessoryEmoji,
-                  ),
+                : ChildAvatar(color: data.avatarColor),
           ),
           const SizedBox(height: 14),
           Pressable(

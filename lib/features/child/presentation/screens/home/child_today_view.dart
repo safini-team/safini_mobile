@@ -274,10 +274,8 @@ class ChildTodayView extends StatelessWidget {
                               size: 54,
                             )
                           : ChildAvatar(
-                              faceEmoji: data.faceEmoji!,
                               color:
                                   data.avatarColor ?? AppColors.avatarPalette[1],
-                              accessoryEmoji: data.accessoryEmoji,
                               level: data.level,
                               size: 54,
                             ),

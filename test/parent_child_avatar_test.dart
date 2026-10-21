@@ -6,6 +6,7 @@ import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/child_avatar_look.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/design_preview_data.dart';
+import 'package:safini/features/child/presentation/widgets/safini_avatar.dart';
 import 'package:safini/features/parent/presentation/screens/family/parent_family_view.dart';
 import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart';
 import 'package:safini/features/parent/presentation/screens/tasks/parent_tasks_view.dart';
@@ -24,6 +25,11 @@ Widget _host(Widget child) {
     home: child,
   );
 }
+
+/// Penguin art is a bundled asset; what must never appear is a photo.
+final _networkImages = find.byWidgetPredicate(
+  (w) => w is Image && w.image is NetworkImage,
+);
 
 void main() {
   const amir = ChildAvatarLook(
@@ -48,13 +54,12 @@ void main() {
       ),
     );
 
-    expect(find.text('😎'), findsOneWidget);
-    expect(find.text('🦸'), findsOneWidget);
-    expect(find.byType(Image), findsNothing);
+    expect(find.byType(SafiniAvatar), findsWidgets);
+    expect(_networkImages, findsNothing);
     expect(find.byType(DsChildAvatar), findsOneWidget);
   });
 
-  testWidgets('an unequipped child still gets the default smile', (
+  testWidgets('an unequipped child still gets the default penguin', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -69,8 +74,8 @@ void main() {
       ),
     );
 
-    expect(find.text('😊'), findsOneWidget);
-    expect(find.byType(Image), findsNothing);
+    expect(find.byType(SafiniAvatar), findsWidgets);
+    expect(_networkImages, findsNothing);
   });
 
   testWidgets('Everyone keeps the middot instead of a child face', (
@@ -127,15 +132,14 @@ void main() {
       ),
     );
 
-    expect(find.text('😎'), findsOneWidget);
-    expect(find.byType(Image), findsNothing);
+    expect(find.byType(SafiniAvatar), findsWidgets);
+    expect(_networkImages, findsNothing);
 
     await tester.tap(find.text('Amir'));
     await tester.pumpAndSettle();
 
-    expect(find.text('😎'), findsWidgets);
-    expect(find.text('🥰'), findsOneWidget);
-    expect(find.byType(Image), findsNothing);
+    expect(find.byType(SafiniAvatar), findsWidgets);
+    expect(_networkImages, findsNothing);
   });
 
   testWidgets('parent Today, Tasks and Family render in-app faces', (
@@ -159,9 +163,9 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.text('😎'), findsWidgets);
+    expect(find.byType(SafiniAvatar), findsWidgets);
     expect(find.byType(DsChildAvatar), findsWidgets);
-    expect(find.byType(Image), findsNothing);
+    expect(_networkImages, findsNothing);
 
     await tester.pumpWidget(
       _host(
@@ -178,8 +182,8 @@ void main() {
     );
     await tester.pump();
     expect(find.byType(DsChildAvatar), findsWidgets);
-    expect(find.text('😎'), findsWidgets);
-    expect(find.byType(Image), findsNothing);
+    expect(find.byType(SafiniAvatar), findsWidgets);
+    expect(_networkImages, findsNothing);
 
     await tester.pumpWidget(
       _host(
@@ -194,9 +198,8 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.text('😎'), findsOneWidget);
-    expect(find.text('🥰'), findsOneWidget);
-    expect(find.byType(Image), findsNothing);
+    expect(find.byType(SafiniAvatar), findsWidgets);
+    expect(_networkImages, findsNothing);
   });
 
   testWidgets('task create chips show each child face, not initials', (
@@ -231,10 +234,9 @@ void main() {
       ),
     );
 
-    expect(find.text('😎'), findsOneWidget);
-    expect(find.text('🥰'), findsOneWidget);
+    expect(find.byType(SafiniAvatar), findsWidgets);
     expect(find.text('A'), findsNothing);
     expect(find.text('L'), findsNothing);
-    expect(find.byType(Image), findsNothing);
+    expect(_networkImages, findsNothing);
   });
 }
