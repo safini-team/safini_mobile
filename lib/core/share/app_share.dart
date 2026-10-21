@@ -12,7 +12,7 @@ import 'package:safini/core/utils/widgets/app_snack_bar.dart';
 Future<void> shareApp(BuildContext context) async {
   final s = S.of(context);
   final ok = await shareText(
-    '${s.shareAppMessage} ${AppConstants.websiteUrl}',
+    '${s.shareAppMessage} ${AppConstants.shareUrl}',
     subject: s.shareApp,
   );
   if (!ok && context.mounted) {
