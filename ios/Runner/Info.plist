@@ -61,6 +61,17 @@
 	<string>Safini uses the camera so you can photograph a finished task for your parent to check.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Safini uses the microphone so a parent can record a short voice instruction on a task.</string>
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>v9wttpbfk9.skadnetwork</string>
+		</dict>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>n38lu8286q.skadnetwork</string>
+		</dict>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

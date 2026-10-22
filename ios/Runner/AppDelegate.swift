@@ -7,12 +7,28 @@ import UIKit
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private static let screenTimeChannelName = "com.safini.app/screen_time"
   private static let storeChannelName = "com.safini.app/store"
+  private static let installAttributionKey = "skan_install_attribution_sent"
 
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    Self.reportInstallAttribution()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  /// Lets Apple send Meta an anonymous install postback for App promotion
+  /// campaigns, without any Meta SDK. Apple only sends the postback once the
+  /// app makes this call; it carries no user or device data. Retried on the
+  /// next launch until it succeeds.
+  private static func reportInstallAttribution() {
+    let defaults = UserDefaults.standard
+    guard !defaults.bool(forKey: installAttributionKey) else { return }
+    SKAdNetwork.updatePostbackConversionValue(0, coarseValue: .low, lockWindow: false) { error in
+      if error == nil {
+        defaults.set(true, forKey: installAttributionKey)
+      }
+    }
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
