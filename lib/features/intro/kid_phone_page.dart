@@ -15,20 +15,15 @@ import 'package:safini/features/intro/intro_option.dart';
 import 'package:safini/features/intro/intro_store.dart';
 import 'package:safini/features/onboarding/fini.dart';
 import 'package:safini/features/subscription/paywall_v3.dart';
-import 'package:safini/features/subscription/pro_cubit.dart';
 
 /// Right after onboarding's setup: which phone the kid uses. An iPhone
 /// answer is followed by a beta note: kid mode on iPhone is in beta and Pro
 /// is not sold for it yet, so there is no paywall and the family stays on the
 /// free plan. The answer is kept on the family for the funnel.
 class KidPhonePage extends StatefulWidget {
-  const KidPhonePage({super.key, this.plan, this.sells, this.send});
+  const KidPhonePage({super.key, this.plan, this.send});
 
   final PaywallPlan? plan;
-
-  /// Whether this phone sells Pro in the app. Tests fix it; the app asks
-  /// the shared [ProCubit].
-  final bool? sells;
 
   /// Stores the answer. Tests capture it; the app PUTs it to the API.
   final Future<void> Function(ChildPhone phone)? send;
@@ -46,10 +41,6 @@ class _KidPhonePageState extends State<KidPhonePage> {
     super.initState();
     trackFunnel(FunnelEvent.onboardingStep, step: 'kid_phone');
   }
-
-  bool get _sells =>
-      widget.sells ??
-      (getIt.isRegistered<ProCubit>() && getIt<ProCubit>().canSell);
 
   Future<void> _sendToApi(ChildPhone phone) => getIt<Dio>().put<void>(
     '/v1/families/current/kid-phone',
@@ -70,11 +61,8 @@ class _KidPhonePageState extends State<KidPhonePage> {
       setState(() => _beta = true);
       return;
     }
-    if (_sells) {
-      context.router.replaceAll([NamedRoute('trial', args: widget.plan)]);
-      return;
-    }
-    _home();
+    // The plans next: the App Store's on iPhone, the website's on Android.
+    context.router.replaceAll([NamedRoute('trial', args: widget.plan)]);
   }
 
   void _home() {

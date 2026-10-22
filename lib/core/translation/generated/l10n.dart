@@ -7728,6 +7728,16 @@ class S {
     );
   }
 
+  /// `You pay on safini.fun through Paddle, our reseller. The subscription renews automatically at the same price until you cancel. Manage or cancel it in your Safini account on safini.fun.`
+  String get proLegalWeb {
+    return Intl.message(
+      'You pay on safini.fun through Paddle, our reseller. The subscription renews automatically at the same price until you cancel. Manage or cancel it in your Safini account on safini.fun.',
+      name: 'proLegalWeb',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Your family has Safini Pro`
   String get proActiveTitle {
     return Intl.message(
@@ -11234,6 +11244,16 @@ class S {
     );
   }
 
+  /// `Secure checkout by Paddle`
+  String get pwSecuredWeb {
+    return Intl.message(
+      'Secure checkout by Paddle',
+      name: 'pwSecuredWeb',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `What changes for {name}`
   String pwChangesTitle(Object name) {
     return Intl.message(
@@ -11364,6 +11384,16 @@ class S {
     return Intl.message(
       'In iPhone Settings, under your name and Subscriptions, in two taps. Cancel before the trial ends and you are never charged.',
       name: 'pwFaqCancelA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In your Safini account on safini.fun, in two taps. Safini Pro stays on until the end of the period you paid for.`
+  String get pwFaqCancelWebA {
+    return Intl.message(
+      'In your Safini account on safini.fun, in two taps. Safini Pro stays on until the end of the period you paid for.',
+      name: 'pwFaqCancelWebA',
       desc: '',
       args: [],
     );

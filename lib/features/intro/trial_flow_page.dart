@@ -32,6 +32,10 @@ enum _TrialStep { tryFree, remind, paywall }
 /// Apple ID the paywall comes straight away. Closing it, or buying, opens
 /// the parent's home. A hard paywall (SAF-302) has no close, and opens again
 /// on the next launch until the family has Pro.
+///
+/// On Android the same paywall shows the website's plans with no trial
+/// steps; a plan opens safini.fun signed in, straight to its checkout, and
+/// the home opens once the family is Pro.
 class TrialFlowPage extends StatefulWidget {
   const TrialFlowPage({super.key, this.plan, this.cubit, this.today});
 
@@ -49,6 +53,12 @@ class TrialFlowPage extends StatefulWidget {
 
 class _TrialFlowPageState extends State<TrialFlowPage> {
   late final ProCubit _pro = widget.cubit ?? getIt<ProCubit>();
+  late final bool _web = !_pro.canSell;
+  bool _webOffersShown = false;
+
+  /// Android, back from the website's checkout: the webhook makes the
+  /// family Pro, and the listener below opens the home.
+  AppLifecycleListener? _lifecycle;
   late final IntroStore? _intro = getIt.isRegistered<IntroStore>()
       ? getIt<IntroStore>()
       : null;
@@ -63,7 +73,29 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
   void initState() {
     super.initState();
     unawaited(_pro.refresh());
-    unawaited(_pro.loadOffers(placement: ProPlacement.onboarding));
+    if (_web) {
+      _lifecycle = AppLifecycleListener(
+        onResume: () => unawaited(_pro.refresh()),
+      );
+    } else {
+      unawaited(_pro.loadOffers(placement: ProPlacement.onboarding));
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Before the first frame, so the trial steps never flash on Android.
+    if (_web && !_webOffersShown) {
+      _webOffersShown = true;
+      _pro.showWebOffers(Localizations.localeOf(context).languageCode);
+    }
+  }
+
+  @override
+  void dispose() {
+    _lifecycle?.dispose();
+    super.dispose();
   }
 
   void _home() {
@@ -139,7 +171,7 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
                       onBack: () => setState(() => _step = _TrialStep.tryFree),
                       onNext: _askForNotifications,
                     ),
-                    _TrialStep.paywall => _paywall(state),
+                    _TrialStep.paywall => _paywall(context, state),
                   },
                 ),
               ),
@@ -150,7 +182,8 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
     );
   }
 
-  Widget _paywall(ProState state) {
+  /// [context] is under the [ProCubit] provider, for the web link.
+  Widget _paywall(BuildContext context, ProState state) {
     final offering = state.offering;
     final session = _pro.sessionVersion;
     final hard = state.config.hard ||
@@ -184,9 +217,13 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
       plan: widget.plan,
       today: widget.today,
       onClose: onClose,
+      buyOnWeb: _web
+          ? (period) => openProOnWeb(context, period: period)
+          : null,
       footer: Padding(
         padding: const EdgeInsets.only(top: 10),
         child: ProLegalLinks(
+          restore: !_web,
           onRestore: state.busy ? null : () => _pro.restore(),
         ),
       ),

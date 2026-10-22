@@ -6,6 +6,7 @@ import 'package:safini/core/di/injection.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/pro_store.dart';
+import 'package:safini/features/subscription/web_offers.dart';
 
 /// True where the app sells Pro itself (iPhone). There the App Store's free
 /// trial is the one trial, so Fini's no-card trial is not offered (SAF-301).
@@ -355,15 +356,39 @@ class ProCubit extends Cubit<ProState> {
     }
   }
 
-  /// Android buys and manages Pro on safini.fun (SAF-216). Null when the
-  /// link could not be made.
-  Future<String?> webLink({required bool manage, required String lang}) async {
+  /// Android's onboarding paywall: the plans as safini.fun prices them for
+  /// [lang], so it reads like the iPhone one. Buying opens the website.
+  void showWebOffers(String lang) {
+    if (canSell) return;
+    emit(
+      state.copyWith(
+        placement: ProPlacement.onboarding,
+        offering: ProOffering(offers: webOffers(lang)),
+        loadingOffers: false,
+        offersFailed: false,
+      ),
+    );
+  }
+
+  /// Android buys and manages Pro on safini.fun (SAF-216). With [period]
+  /// the page opens checkout for that plan right after sign-in. Null when
+  /// the link could not be made.
+  Future<String?> webLink({
+    required bool manage,
+    required String lang,
+    ProPeriod? period,
+  }) async {
     final session = _sessionNow();
     if (state.busy) return null;
     emit(state.copyWith(busy: true));
     try {
       final url = await _api.webLink(manage: manage, lang: lang);
-      return _isCurrent(session) ? url : null;
+      if (!_isCurrent(session)) return null;
+      if (period == null) return url;
+      final uri = Uri.parse(url);
+      return uri.replace(
+        queryParameters: {...uri.queryParameters, 'plan': webPlan(period)},
+      ).toString();
     } catch (_) {
       return null;
     } finally {

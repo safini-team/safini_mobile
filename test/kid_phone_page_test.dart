@@ -21,7 +21,6 @@ void main() {
 
   Future<void> open(
     WidgetTester tester, {
-    required bool sells,
     Locale locale = const Locale('en'),
   }) async {
     tester.view.physicalSize = const Size(1170, 2532);
@@ -36,7 +35,6 @@ void main() {
             enabled: false,
             child: KidPhonePage(
               plan: _plan,
-              sells: sells,
               send: (phone) async => sent.add(phone),
             ),
           ),
@@ -78,7 +76,7 @@ void main() {
   }
 
   testWidgets('nothing happens until a phone is picked', (tester) async {
-    await open(tester, sells: true);
+    await open(tester);
     expect(find.text('Which phone does Mark use?'), findsOneWidget);
     await next(tester);
     expect(find.text('Parent home'), findsNothing);
@@ -86,7 +84,7 @@ void main() {
   });
 
   testWidgets('Android is offered first', (tester) async {
-    await open(tester, sells: true);
+    await open(tester);
     final android = tester.getTopLeft(
       find.byKey(const ValueKey('kidPhone.android')),
     );
@@ -99,7 +97,7 @@ void main() {
   testWidgets('the beta note comes after Continue, then home, no paywall', (
     tester,
   ) async {
-    await open(tester, sells: true);
+    await open(tester);
     await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
     await tester.pumpAndSettle();
     // Picking alone says nothing yet.
@@ -115,26 +113,16 @@ void main() {
     expect(find.textContaining('Trial'), findsNothing);
   });
 
-  testWidgets('an Android kid goes on to the paywall where the app sells', (
+  testWidgets('an Android kid goes on to the plans on either phone', (
     tester,
   ) async {
-    await open(tester, sells: true);
+    await open(tester);
     await tester.tap(find.byKey(const ValueKey('kidPhone.android')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('kidPhone.beta')), findsNothing);
     await next(tester);
     expect(find.text('Trial for Mark'), findsOneWidget);
     expect(sent, [ChildPhone.android]);
-  });
-
-  testWidgets('without in-app sales every answer opens the home', (
-    tester,
-  ) async {
-    await open(tester, sells: false);
-    await tester.tap(find.byKey(const ValueKey('kidPhone.android')));
-    await tester.pumpAndSettle();
-    await next(tester);
-    expect(find.text('Parent home'), findsOneWidget);
   });
 
   testWidgets('a failed send still lets the parent in', (tester) async {
@@ -149,7 +137,6 @@ void main() {
           builder: (_, _) => TickerMode(
             enabled: false,
             child: KidPhonePage(
-              sells: true,
               send: (_) async => throw StateError('offline'),
             ),
           ),
@@ -185,7 +172,7 @@ void main() {
 
   for (final lang in ['ru', 'uz', 'ky', 'kk']) {
     testWidgets('the beta step fits in $lang', (tester) async {
-      await open(tester, sells: true, locale: Locale(lang));
+      await open(tester, locale: Locale(lang));
       await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
       await tester.pumpAndSettle();
       await next(tester);

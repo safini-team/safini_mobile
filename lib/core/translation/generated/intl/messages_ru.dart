@@ -2267,6 +2267,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "proLegalTrial": MessageLookupByLibrary.simpleMessage(
       "Во время бесплатного периода ничего не списывается. Отмените минимум за 24 часа до его конца, и вы ничего не заплатите; иначе подписка начнётся, когда он закончится.",
     ),
+    "proLegalWeb": MessageLookupByLibrary.simpleMessage(
+      "Оплата проходит на safini.fun через нашего реселлера Paddle. Подписка продлевается автоматически по той же цене, пока вы её не отмените. Управлять подпиской и отменить её можно в аккаунте Safini на safini.fun.",
+    ),
     "proManage": MessageLookupByLibrary.simpleMessage("Управлять подпиской"),
     "proManageOnWeb": MessageLookupByLibrary.simpleMessage(
       "Управлять на safini.fun",
@@ -2361,6 +2364,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "В настройках iPhone, в разделе с вашим именем и «Подписки», в два касания. Отмените до конца пробного периода, и списаний не будет.",
     ),
     "pwFaqCancelQ": MessageLookupByLibrary.simpleMessage("Как отменить?"),
+    "pwFaqCancelWebA": MessageLookupByLibrary.simpleMessage(
+      "В аккаунте Safini на safini.fun, в два касания. Safini Pro работает до конца оплаченного периода.",
+    ),
     "pwFaqKnowA": MessageLookupByLibrary.simpleMessage(
       "Да. Ребёнок видит дневной лимит и зарабатывает время заданиями, поэтому всё честно и без секретов.",
     ),
@@ -2402,6 +2408,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwRowReport": MessageLookupByLibrary.simpleMessage("Отчёт в воскресенье"),
     "pwRowTasks": MessageLookupByLibrary.simpleMessage("Повторяющиеся задания"),
     "pwSecured": MessageLookupByLibrary.simpleMessage("Оплата через Apple"),
+    "pwSecuredWeb": MessageLookupByLibrary.simpleMessage(
+      "Безопасная оплата через Paddle",
+    ),
     "pwShortTitle": m189,
     "pwTargetCard": MessageLookupByLibrary.simpleMessage(
       "в день, плюс время за задания",
