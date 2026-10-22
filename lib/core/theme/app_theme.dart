@@ -98,6 +98,9 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      // Inter on Android, SF Pro on iOS (see AppText.platformFamily). Applied
+      // here so every AppText style, which leaves the family null, picks it up.
+      fontFamily: AppText.platformFamily,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.bgParent,
       canvasColor: AppColors.bgParent,

@@ -331,8 +331,7 @@ class _TaskDetailDialogState extends State<TaskDetailDialog> {
             child: Text(
               quest.isSubmitted ? s.waitingForParentCheck : s.paidOutNice,
               textAlign: TextAlign.center,
-              style: AppText.body.copyWith(
-                fontWeight: FontWeight.w600,
+              style: AppText.bodyRegular.copyWith(
                 color: AppColors.textSecondary,
               ),
             ),

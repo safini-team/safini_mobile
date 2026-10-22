@@ -149,7 +149,7 @@ class _Row extends StatelessWidget {
                           : formatHm(S.of(context), app.usedMinutes),
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w400,
                         height: 1.2,
                         color: app.isOver
                             ? AppColors.dangerDeep

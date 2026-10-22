@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:safini/core/theme/app_colors.dart';
 
@@ -8,9 +9,19 @@ import 'package:safini/core/theme/app_colors.dart';
 /// 660/680/700→w700, 800→w800. Letter-spacing is CSS `em × fontSize`.
 ///
 /// `fontFamily` stays null on purpose - that resolves to SF Pro on iOS, which
-/// is what the artboards were drawn in.
+/// is what the artboards were drawn in. Android has no SF Pro (and it can't be
+/// bundled), and its Roboto reads wider and heavier, so the theme swaps in
+/// [androidFamily] there. Every style below inherits it through the theme.
 class AppText {
   const AppText._();
+
+  /// Bundled Inter: the closest open match to SF Pro. Declared in pubspec.
+  static const String androidFamily = 'Inter';
+
+  /// The family the theme applies: Inter on Android, the platform default
+  /// (SF Pro) everywhere else.
+  static String? get platformFamily =>
+      defaultTargetPlatform == TargetPlatform.android ? androidFamily : null;
 
   // ── display / large titles ──
   /// 40 / 700 / -.028em - Welcome wordmark.
