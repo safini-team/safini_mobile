@@ -232,6 +232,8 @@
   "deleteAccountFailed": "Seans yaroqsiz. Hisobni oʻchirishdan oldin qayta kiring.",
   "privacyPolicy": "Maxfiylik siyosati",
   "privacyPolicySubtitle": "Safini oila maʼlumotlarini qanday qayta ishlaydi",
+  "rateApp": "Safini’ni baholash",
+  "rateAppSubtitle": "Ilovalar doʻkonida fikr qoldiring",
   "privacyPolicyOpenFailed": "Maxfiylik siyosatini ochib boʻlmadi.",
   "removeParent": "Oiladan chiqarish",
   "removeParentConfirmTitle": "Ota-ona chiqarilsinmi?",

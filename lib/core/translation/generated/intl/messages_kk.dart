@@ -2472,6 +2472,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Орындалған тапсырмалар",
     ),
     "questsText": MessageLookupByLibrary.simpleMessage("Тапсырмалар"),
+    "rateApp": MessageLookupByLibrary.simpleMessage("Safini-ге баға беру"),
+    "rateAppSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Қолданбалар дүкенінде пікір қалдырыңыз",
+    ),
     "readFor20Mins": MessageLookupByLibrary.simpleMessage("20 минут кітап оқу"),
     "readyToSpend": MessageLookupByLibrary.simpleMessage(
       "Монеталарыңды жұмсайсың ба?",
