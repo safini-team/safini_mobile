@@ -14,6 +14,7 @@ import 'package:safini/features/subscription/paywall_screen.dart';
 import 'package:safini/features/subscription/paywall_v3.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/features/subscription/pro_store.dart';
+import 'package:safini/features/subscription/web_offers.dart';
 
 const _parentId = '5e1b8c1a-2c49-4bb3-9f62-6c3b2f1c0d11';
 
@@ -850,6 +851,97 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Manage subscription'), findsNothing);
+    });
+  });
+
+  group('Android plans on the web', () {
+    test('priced like safini.fun: global in English, Central Asia else', () {
+      String prices(String lang) =>
+          webOffers(lang).map((offer) => offer.price).join(' ');
+      expect(prices('en'), r'$59.99 $9.99');
+      for (final lang in ['ru', 'uz', 'ky', 'kk']) {
+        expect(prices(lang), r'$29.99 $4.99', reason: lang);
+      }
+    });
+
+    test('a plan link opens its checkout, keeping the token', () async {
+      final cubit = ProCubit(api: _FakeApi(), currentUserId: () => _parentId);
+      expect(
+        await cubit.webLink(manage: false, lang: 'ru', period: ProPeriod.year),
+        'https://safini.fun/account/?lang=ru&plan=yearly#t=token',
+      );
+      expect(
+        await cubit.webLink(manage: false, lang: 'en'),
+        'https://safini.fun/account/?lang=en#t=token',
+      );
+    });
+
+    test('an iPhone keeps the App Store plans', () async {
+      final (cubit, _, _) = await _started();
+      cubit.showWebOffers('en');
+      expect(cubit.state.offer(ProPeriod.year)?.price, r'$66.99');
+    });
+
+    testWidgets('onboarding shows the website plans, no trial, no restore', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1170, 3600);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final cubit = ProCubit(api: _FakeApi(), currentUserId: () => _parentId);
+
+      await tester.pumpWidget(_host(TrialFlowPage(cubit: cubit)));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('free for'), findsNothing);
+      expect(find.text(r'$59.99'), findsOneWidget);
+      expect(find.text(r'$9.99'), findsOneWidget);
+      expect(find.text('Save 50%'), findsOneWidget);
+      expect(find.text('Secure checkout by Paddle'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Privacy Policy'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(
+        find.textContaining('through Paddle, our reseller'),
+        findsOneWidget,
+      );
+      expect(find.text('Restore purchases'), findsNothing);
+      expect(find.textContaining('Apple'), findsNothing);
+    });
+
+    testWidgets('Continue sends the picked plan to the website', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1170, 3600);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final cubit = ProCubit(api: _FakeApi(), currentUserId: () => _parentId)
+        ..showWebOffers('ru');
+      final picked = <ProPeriod>[];
+
+      await tester.pumpWidget(
+        _host(
+          BlocProvider.value(
+            value: cubit,
+            child: Scaffold(
+              body: ProPaywallV3(
+                layout: PaywallLayout.long,
+                onClose: () {},
+                buyOnWeb: picked.add,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('paywall.plan.month')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('paywall.continue')).first);
+      await tester.pumpAndSettle();
+
+      expect(picked, [ProPeriod.month]);
     });
   });
 

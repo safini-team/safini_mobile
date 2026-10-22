@@ -2337,6 +2337,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "proLegalTrial": MessageLookupByLibrary.simpleMessage(
       "Bepul sinov davomida hech narsa yechilmaydi. Tugashidan kamida 24 soat oldin bekor qilsangiz, hech narsa toʻlamaysiz; aks holda obuna sinov tugaganda boshlanadi.",
     ),
+    "proLegalWeb": MessageLookupByLibrary.simpleMessage(
+      "To‘lov safini.fun saytida hamkor resellerimiz Paddle orqali amalga oshiriladi. Obuna bekor qilmaguningizcha xuddi shu narxda avtomatik yangilanadi. Obunani safini.fun saytidagi Safini akkauntingizda boshqarish yoki bekor qilish mumkin.",
+    ),
     "proManage": MessageLookupByLibrary.simpleMessage("Obunani boshqarish"),
     "proManageOnWeb": MessageLookupByLibrary.simpleMessage(
       "safini.fun saytida boshqarish",
@@ -2429,6 +2432,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwFaqCancelQ": MessageLookupByLibrary.simpleMessage(
       "Qanday bekor qilaman?",
     ),
+    "pwFaqCancelWebA": MessageLookupByLibrary.simpleMessage(
+      "safini.fun saytidagi Safini akkauntingizda, ikki teginishda. Safini Pro to‘langan davr oxirigacha ishlaydi.",
+    ),
     "pwFaqKnowA": MessageLookupByLibrary.simpleMessage(
       "Ha. Bola kunlik limitni ko‘radi va vazifalar bilan qo‘shimcha vaqt topadi, shuning uchun hammasi adolatli va ochiq.",
     ),
@@ -2474,6 +2480,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Takrorlanuvchi vazifalar",
     ),
     "pwSecured": MessageLookupByLibrary.simpleMessage("Apple orqali to‘lov"),
+    "pwSecuredWeb": MessageLookupByLibrary.simpleMessage(
+      "Paddle orqali xavfsiz to‘lov",
+    ),
     "pwShortTitle": m189,
     "pwTargetCard": MessageLookupByLibrary.simpleMessage(
       "kuniga, vazifalar uchun qo‘shimcha vaqt",

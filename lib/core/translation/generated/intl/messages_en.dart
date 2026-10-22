@@ -2238,6 +2238,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "proLegalTrial": MessageLookupByLibrary.simpleMessage(
       "Nothing is charged during the free trial. Cancel at least 24 hours before it ends and you pay nothing; otherwise the subscription starts when the trial ends.",
     ),
+    "proLegalWeb": MessageLookupByLibrary.simpleMessage(
+      "You pay on safini.fun through Paddle, our reseller. The subscription renews automatically at the same price until you cancel. Manage or cancel it in your Safini account on safini.fun.",
+    ),
     "proManage": MessageLookupByLibrary.simpleMessage("Manage subscription"),
     "proManageOnWeb": MessageLookupByLibrary.simpleMessage(
       "Manage on safini.fun",
@@ -2330,6 +2333,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "In iPhone Settings, under your name and Subscriptions, in two taps. Cancel before the trial ends and you are never charged.",
     ),
     "pwFaqCancelQ": MessageLookupByLibrary.simpleMessage("How do I cancel?"),
+    "pwFaqCancelWebA": MessageLookupByLibrary.simpleMessage(
+      "In your Safini account on safini.fun, in two taps. Safini Pro stays on until the end of the period you paid for.",
+    ),
     "pwFaqKnowA": MessageLookupByLibrary.simpleMessage(
       "Yes. They see the daily budget and earn extra time with tasks, so it feels fair, not secret.",
     ),
@@ -2371,6 +2377,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwRowReport": MessageLookupByLibrary.simpleMessage("Sunday report"),
     "pwRowTasks": MessageLookupByLibrary.simpleMessage("Repeating tasks"),
     "pwSecured": MessageLookupByLibrary.simpleMessage("Secured by Apple"),
+    "pwSecuredWeb": MessageLookupByLibrary.simpleMessage(
+      "Secure checkout by Paddle",
+    ),
     "pwShortTitle": m189,
     "pwTargetCard": MessageLookupByLibrary.simpleMessage(
       "a day, extra time earned with tasks",

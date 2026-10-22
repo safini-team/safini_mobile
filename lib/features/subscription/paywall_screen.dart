@@ -20,6 +20,7 @@ import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/paywall_v3.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
+import 'package:safini/features/subscription/pro_store.dart';
 import 'package:safini/features/subscription/revenuecat_paywall.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -36,11 +37,16 @@ const String appleManageSubscriptionsUrl =
 /// one child, three controlled apps and three recurring tasks (SAF-158).
 /// Opens safini.fun signed in as this parent. Never on iOS: the App Store
 /// forbids sending buyers to the website.
-Future<void> openProOnWeb(BuildContext context, {bool manage = false}) async {
+Future<void> openProOnWeb(
+  BuildContext context, {
+  bool manage = false,
+  ProPeriod? period,
+}) async {
   final lang = Localizations.localeOf(context).languageCode;
   final url = await context.read<ProCubit>().webLink(
     manage: manage,
     lang: lang,
+    period: period,
   );
   final opened =
       url != null &&
@@ -354,9 +360,16 @@ class _ProPromoCodeState extends State<ProPromoCode> {
 }
 
 class ProLegalLinks extends StatelessWidget {
-  const ProLegalLinks({super.key, required this.onRestore});
+  const ProLegalLinks({
+    super.key,
+    required this.onRestore,
+    this.restore = true,
+  });
 
   final VoidCallback? onRestore;
+
+  /// False on Android: there is no store purchase to restore.
+  final bool restore;
 
   Future<void> _open(BuildContext context, String url) => launchUrl(
     Uri.parse(
@@ -379,7 +392,7 @@ class ProLegalLinks extends StatelessWidget {
     return Wrap(
       alignment: WrapAlignment.center,
       children: [
-        link(s.proRestore, onRestore),
+        if (restore) link(s.proRestore, onRestore),
         link(s.proTerms, () => _open(context, AppConstants.termsOfUseUrl)),
         link(
           s.privacyPolicy,

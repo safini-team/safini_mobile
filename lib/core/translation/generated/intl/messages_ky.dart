@@ -2321,6 +2321,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "proLegalTrial": MessageLookupByLibrary.simpleMessage(
       "Акысыз мезгилде эч нерсе алынбайт. Ал бүтөрдөн кеминде 24 саат мурун жокко чыгарсаңыз, эч нерсе төлөбөйсүз; антпесе жазылуу акысыз мезгил бүткөндө башталат.",
     ),
+    "proLegalWeb": MessageLookupByLibrary.simpleMessage(
+      "Төлөм safini.fun сайтында биздин реселлер Paddle аркылуу жүргүзүлөт. Жазылуу сиз жокко чыгармайынча ошол эле баада автоматтык түрдө узартылат. Жазылууну safini.fun сайтындагы Safini аккаунтуңуздан башкарып же жокко чыгарсаңыз болот.",
+    ),
     "proManage": MessageLookupByLibrary.simpleMessage("Жазылууну башкаруу"),
     "proManageOnWeb": MessageLookupByLibrary.simpleMessage(
       "safini.fun сайтында башкаруу",
@@ -2419,6 +2422,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwFaqCancelQ": MessageLookupByLibrary.simpleMessage(
       "Кантип жокко чыгарам?",
     ),
+    "pwFaqCancelWebA": MessageLookupByLibrary.simpleMessage(
+      "safini.fun сайтындагы Safini аккаунтуңузда, эки басуу менен. Safini Pro төлөнгөн мөөнөттүн аягына чейин иштейт.",
+    ),
     "pwFaqKnowA": MessageLookupByLibrary.simpleMessage(
       "Ооба. Бала күнүмдүк лимитти көрөт жана тапшырмалар менен кошумча убакыт табат, ошондуктан баары адилет жана ачык.",
     ),
@@ -2462,6 +2468,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Кайталануучу тапшырмалар",
     ),
     "pwSecured": MessageLookupByLibrary.simpleMessage("Apple аркылуу төлөм"),
+    "pwSecuredWeb": MessageLookupByLibrary.simpleMessage(
+      "Paddle аркылуу коопсуз төлөм",
+    ),
     "pwShortTitle": m189,
     "pwTargetCard": MessageLookupByLibrary.simpleMessage(
       "күнүнө, тапшырмалар үчүн кошумча убакыт",

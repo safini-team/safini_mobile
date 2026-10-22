@@ -2307,6 +2307,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "proLegalTrial": MessageLookupByLibrary.simpleMessage(
       "Тегін кезеңде ештеңе алынбайды. Ол аяқталудан кемінде 24 сағат бұрын бас тартсаңыз, ештеңе төлемейсіз; әйтпесе жазылым тегін кезең аяқталғанда басталады.",
     ),
+    "proLegalWeb": MessageLookupByLibrary.simpleMessage(
+      "Төлем safini.fun сайтында біздің реселлер Paddle арқылы жүргізіледі. Жазылым сіз тоқтатпайынша сол бағамен автоматты түрде ұзартылады. Жазылымды safini.fun сайтындағы Safini аккаунтыңызда басқаруға немесе тоқтатуға болады.",
+    ),
     "proManage": MessageLookupByLibrary.simpleMessage("Жазылымды басқару"),
     "proManageOnWeb": MessageLookupByLibrary.simpleMessage(
       "safini.fun сайтында басқару",
@@ -2403,6 +2406,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "iPhone баптауларында, атыңыз бен «Жазылымдар» бөлімінде, екі түртумен. Сынақ аяқталардан бұрын тоқтатсаңыз, ақша алынбайды.",
     ),
     "pwFaqCancelQ": MessageLookupByLibrary.simpleMessage("Қалай тоқтатамын?"),
+    "pwFaqCancelWebA": MessageLookupByLibrary.simpleMessage(
+      "safini.fun сайтындағы Safini аккаунтыңызда, екі түртумен. Safini Pro төленген кезеңнің соңына дейін жұмыс істейді.",
+    ),
     "pwFaqKnowA": MessageLookupByLibrary.simpleMessage(
       "Иә. Бала күндік лимитті көреді және тапсырмалармен қосымша уақыт табады, сондықтан бәрі әділ әрі ашық.",
     ),
@@ -2446,6 +2452,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Қайталанатын тапсырмалар",
     ),
     "pwSecured": MessageLookupByLibrary.simpleMessage("Apple арқылы төлем"),
+    "pwSecuredWeb": MessageLookupByLibrary.simpleMessage(
+      "Paddle арқылы қауіпсіз төлем",
+    ),
     "pwShortTitle": m189,
     "pwTargetCard": MessageLookupByLibrary.simpleMessage(
       "күніне, тапсырмалар үшін қосымша уақыт",

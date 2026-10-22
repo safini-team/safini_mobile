@@ -93,6 +93,7 @@ class ProPaywallV3 extends StatefulWidget {
     this.closeDelay = Duration.zero,
     this.footer,
     this.today,
+    this.buyOnWeb,
   });
 
   final PaywallLayout layout;
@@ -109,6 +110,10 @@ class ProPaywallV3 extends StatefulWidget {
 
   /// Fixed by tests and screenshots so dates do not move.
   final DateTime? today;
+
+  /// Android: the plans are sold on safini.fun, so Continue opens the
+  /// website for the picked plan and the small print says so.
+  final void Function(ProPeriod period)? buyOnWeb;
 
   @override
   State<ProPaywallV3> createState() => _ProPaywallV3State();
@@ -209,7 +214,9 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
         enabled: state.offer(period) != null && !state.busy &&
             !state.awaitingConfirmation && !state.loadingOffers &&
             !state.offersFailed,
-        onTap: () => context.read<ProCubit>().buy(period),
+        onTap: () => widget.buyOnWeb != null
+            ? widget.buyOnWeb!(period)
+            : context.read<ProCubit>().buy(period),
       ),
     );
   }
@@ -236,7 +243,12 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
           color: AppColors.success,
         ),
         const SizedBox(width: 6),
-        Text(S.of(context).pwSecured, style: AppText.metaSm),
+        Text(
+          widget.buyOnWeb != null
+              ? S.of(context).pwSecuredWeb
+              : S.of(context).pwSecured,
+          style: AppText.metaSm,
+        ),
       ],
     );
   }
@@ -377,7 +389,10 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
 
     final waiting = _waiting(state);
     final faq = [
-      (s.pwFaqCancelQ, s.pwFaqCancelA),
+      (
+        s.pwFaqCancelQ,
+        widget.buyOnWeb != null ? s.pwFaqCancelWebA : s.pwFaqCancelA,
+      ),
       (s.pwFaqPartnerQ, s.pwFaqPartnerA),
       (s.pwFaqStopQ, s.pwFaqStopA),
       (s.pwFaqKnowQ, s.pwFaqKnowA),
@@ -612,7 +627,7 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                 const SizedBox(height: 6),
               ],
               Text(
-                s.proLegal,
+                widget.buyOnWeb != null ? s.proLegalWeb : s.proLegal,
                 textAlign: TextAlign.center,
                 style: AppText.footnote,
               ),
@@ -735,7 +750,7 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
               ],
               const SizedBox(height: 12),
               Text(
-                s.proLegal,
+                widget.buyOnWeb != null ? s.proLegalWeb : s.proLegal,
                 textAlign: TextAlign.center,
                 style: AppText.footnote,
               ),
