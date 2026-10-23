@@ -1325,6 +1325,7 @@
   "introKidPhoneTitle": "Welches Handy nutzt {name}?",
   "introKidPhoneTitleNoName": "Welches Handy nutzt dein Kind?",
   "introKidPhoneBody": "Wir richten den Kindermodus für dieses Handy ein.",
+  "introKidPhoneNotYours": "Wähle das Handy deines Kindes, nicht deins",
   "introIphoneBetaBadge": "Beta",
   "introIphoneBetaTitle": "Kindermodus auf dem iPhone ist in der Beta",
   "introIphoneBetaBody": "Aufgaben und App-Limits laufen auf dem iPhone schon, du kannst Safini also jetzt testen. Manche Funktionen fehlen vielleicht noch.",

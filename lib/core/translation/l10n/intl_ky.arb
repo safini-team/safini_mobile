@@ -1325,6 +1325,7 @@
   "introKidPhoneTitle": "{name} кайсы телефонду колдонот?",
   "introKidPhoneTitleNoName": "Балаңыз кайсы телефонду колдонот?",
   "introKidPhoneBody": "Бала режимин ошол телефонго ылайыктап орнотобуз.",
+  "introKidPhoneNotYours": "Өзүңүздүкүн эмес, балаңыздын телефонун тандаңыз",
   "introIphoneBetaBadge": "Бета",
   "introIphoneBetaTitle": "iPhone'догу бала режими бета абалында",
   "introIphoneBetaBody": "Тапшырмалар жана колдонмо лимиттери iPhone'до иштейт, ошондуктан Safini'ни азыр эле сынап көрө аласыз. Айрым функциялар азырынча жок болушу мүмкүн.",

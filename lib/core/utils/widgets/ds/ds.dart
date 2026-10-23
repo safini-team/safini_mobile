@@ -22,5 +22,6 @@ export 'ds_screen.dart';
 export 'ds_section.dart';
 export 'ds_sheet.dart';
 export 'ds_tab_bar.dart';
+export 'ds_time_wheel.dart';
 export 'ds_toast.dart';
 export 'pressable.dart';

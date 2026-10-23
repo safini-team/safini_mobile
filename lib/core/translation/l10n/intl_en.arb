@@ -1509,6 +1509,7 @@
   "introKidPhoneTitle": "Which phone does {name} use?",
   "introKidPhoneTitleNoName": "Which phone does your kid use?",
   "introKidPhoneBody": "We'll set up kid mode for that phone.",
+  "introKidPhoneNotYours": "Pick your kid's phone, not yours",
   "introIphoneBetaBadge": "Beta",
   "introIphoneBetaTitle": "iPhone kid mode is in beta",
   "introIphoneBetaBody": "Tasks and app limits already work on iPhone, so you can try Safini now. Some features may be missing for now.",

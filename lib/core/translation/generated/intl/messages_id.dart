@@ -1555,6 +1555,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introKidPhoneBody": MessageLookupByLibrary.simpleMessage(
       "Kami akan menyiapkan mode anak untuk ponsel itu.",
     ),
+    "introKidPhoneNotYours": MessageLookupByLibrary.simpleMessage(
+      "Pilih ponsel anak Anda, bukan ponsel Anda",
+    ),
     "introKidPhoneTitle": m95,
     "introKidPhoneTitleNoName": MessageLookupByLibrary.simpleMessage(
       "Ponsel apa yang dipakai anak Anda?",

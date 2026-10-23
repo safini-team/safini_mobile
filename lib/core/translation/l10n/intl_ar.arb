@@ -1325,6 +1325,7 @@
   "introKidPhoneTitle": "أي هاتف يستخدم {name}؟",
   "introKidPhoneTitleNoName": "أي هاتف يستخدم طفلك؟",
   "introKidPhoneBody": "سنُعِدّ وضع الطفل لهذا الهاتف.",
+  "introKidPhoneNotYours": "اختر هاتف طفلك، لا هاتفك",
   "introIphoneBetaBadge": "تجريبي",
   "introIphoneBetaTitle": "وضع الطفل على iPhone تجريبي",
   "introIphoneBetaBody": "المهام وحدود التطبيقات تعمل على iPhone، لذا يمكنك تجربة Safini الآن. قد تنقص بعض المزايا حاليًا.",

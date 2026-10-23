@@ -1463,6 +1463,7 @@
   "introKidPhoneTitle": "Каким телефоном пользуется {name}?",
   "introKidPhoneTitleNoName": "Каким телефоном пользуется ваш ребёнок?",
   "introKidPhoneBody": "Мы настроим детский режим под этот телефон.",
+  "introKidPhoneNotYours": "Выберите телефон ребёнка, а не свой",
   "introIphoneBetaBadge": "Бета",
   "introIphoneBetaTitle": "Детский режим на iPhone в бете",
   "introIphoneBetaBody": "Задания и лимиты приложений уже работают на iPhone, так что Safini можно попробовать прямо сейчас. Некоторых функций пока может не хватать.",

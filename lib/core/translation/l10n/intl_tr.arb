@@ -1325,6 +1325,7 @@
   "introKidPhoneTitle": "{name} hangi telefonu kullanıyor?",
   "introKidPhoneTitleNoName": "Çocuğunuz hangi telefonu kullanıyor?",
   "introKidPhoneBody": "Çocuk modunu o telefon için kuracağız.",
+  "introKidPhoneNotYours": "Kendi telefonunuzu değil, çocuğunuzunkini seçin",
   "introIphoneBetaBadge": "Beta",
   "introIphoneBetaTitle": "iPhone çocuk modu beta aşamasında",
   "introIphoneBetaBody": "Görevler ve uygulama limitleri iPhone'da zaten çalışıyor, Safini'yi şimdi deneyebilirsiniz. Bazı özellikler şimdilik eksik olabilir.",
