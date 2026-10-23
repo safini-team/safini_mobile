@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection_channel_name">Alertas de proteção</string>
+    <string name="notification_channel_tasks">Tarefas</string>
+    <string name="notification_channel_screen_time">Tempo de tela</string>
+    <string name="notification_channel_family">Família</string>
+    <string name="notification_channel_reminders">Lembretes e resumos</string>
+    <string name="block_resting_title">%1$s está descansando</string>
+    <string name="block_resting_body">Seu tempo de hoje acabou. Amanhã ele acorda de novo.</string>
+    <string name="block_coins_only_body">Hoje não há tempo livre para este app. Libere um pouco com suas moedas.</string>
+    <string name="block_unavailable_body">Hoje ele não está liberado.</string>
+    <string name="block_today">Hoje</string>
+    <string name="block_minutes_of">%1$d / %2$d min</string>
+    <string name="block_back_in">Volta em %1$s</string>
+    <string name="block_hours_minutes">%1$dh %2$dmin</string>
+    <string name="block_hours">%1$dh</string>
+    <string name="block_minutes">%1$dmin</string>
+    <string name="block_unlock">Liberar %1$d min</string>
+    <string name="block_earn_title">Ou ganhe mais moedas</string>
+    <string name="block_earn_subtitle">Termine uma tarefa no Safini</string>
+    <string name="block_open_safini">Abrir o Safini</string>
+    <string name="block_close_app">Fechar %1$s</string>
+    <plurals name="block_confirm_title">
+        <item quantity="one">Gastar %d moeda?</item>
+        <item quantity="other">Gastar %d moedas?</item>
+    </plurals>
+    <plurals name="block_confirm_body">
+        <item quantity="one">Isso dá mais %1$d minuto de %2$s. Use hoje, expira à meia-noite.</item>
+        <item quantity="other">Isso dá mais %1$d minutos de %2$s. Use hoje, expiram à meia-noite.</item>
+    </plurals>
+    <string name="block_now">Agora</string>
+    <string name="block_after">Depois</string>
+    <string name="block_confirm_yes">Sim, liberar</string>
+    <string name="block_confirm_no">Ainda não</string>
+    <string name="block_unlocking">Liberando…</string>
+    <plurals name="block_need_title">
+        <item quantity="one">Falta %d moeda</item>
+        <item quantity="other">Faltam %d moedas</item>
+    </plurals>
+    <string name="block_need_body">Termine uma tarefa no Safini para ganhar.</string>
+    <string name="block_towards">Para %1$d min</string>
+    <string name="block_earn_coins">Ganhe moedas no Safini</string>
+    <string name="block_paused_title">%1$s está pausado</string>
+    <string name="block_paused_body">Um responsável pausou este app, então moedas não abrem. Peça para religar.</string>
+    <string name="block_day_title">Por hoje é só</string>
+    <string name="block_day_body">Você usou todo o tempo de tela. Amanhã tudo acorda de novo.</string>
+    <string name="block_pool_games_title">Os jogos acabaram por hoje</string>
+    <string name="block_pool_games_body">Você jogou todo o tempo de hoje. Os outros apps funcionam, e os jogos voltam amanhã.</string>
+    <string name="block_pool_scrolling_title">A rolagem acabou por hoje</string>
+    <string name="block_pool_scrolling_body">Você usou o tempo de rolagem de hoje. Os outros apps funcionam, e os feeds voltam amanhã.</string>
+    <string name="block_pool_title">%1$s descansa até amanhã</string>
+    <string name="block_pool_body">O tempo de hoje para apps assim acabou. Os outros apps funcionam.</string>
+    <string name="block_pool_new_apps_title">O app novo %1$s está descansando</string>
+    <string name="block_pool_new_apps_body">Apps novos dividem um pouco de tempo por dia até seu responsável classificá-los. O de hoje acabou. Os outros apps funcionam.</string>
+    <string name="block_window_bedtime_title">Telas descansando até %1$s</string>
+    <string name="block_window_bedtime_body">Hora de dormir. Telefone e mensagens funcionam.</string>
+    <string name="block_window_school_title">Hora da escola até %1$s</string>
+    <string name="block_window_school_body">Os apps descansam no horário da escola. Telefone e mensagens funcionam.</string>
+    <string name="block_window_dinner_title">Hora do jantar até %1$s</string>
+    <string name="block_window_dinner_body">As telas descansam enquanto a família janta. Telefone e mensagens funcionam.</string>
+    <string name="block_window_title">Telas descansando até %1$s</string>
+    <string name="block_window_body">Telefone e mensagens funcionam.</string>
+    <plurals name="block_unlocked_title">
+        <item quantity="one">%d minuto liberado</item>
+        <item quantity="other">%d minutos liberados</item>
+    </plurals>
+    <plurals name="block_unlocked_body">
+        <item quantity="one">Você gastou %d moeda. Divirta-se!</item>
+        <item quantity="other">Você gastou %d moedas. Divirta-se!</item>
+    </plurals>
+    <string name="block_left">restante</string>
+    <string name="block_back_to_app">Voltar para %1$s</string>
+    <string name="block_offline_title">Não foi possível falar com o Safini</string>
+    <string name="block_offline_body">Suas moedas estão seguras. Conecte-se e tente de novo.</string>
+    <string name="block_failed_title">Não foi possível liberar %1$s</string>
+    <string name="block_failed_body">Nada foi gasto. Abra o Safini para ver suas moedas e limites.</string>
+    <plurals name="block_still_coins">
+        <item quantity="one">Ainda %d moeda</item>
+        <item quantity="other">Ainda %d moedas</item>
+    </plurals>
+    <string name="block_try_again">Tentar de novo</string>
+    <string name="block_failed_hint">Verifique a conexão, seu saldo e os limites do seu responsável.</string>
+    <string name="block_task_instead">Ou ganhe com tarefas</string>
+    <string name="block_task_meanwhile">Enquanto isso, ganhe moedas</string>
+    <string name="block_tasks_today">Tarefas de hoje</string>
+    <plurals name="block_task_count">
+        <item quantity="one">%d tarefa</item>
+        <item quantity="other">%d tarefas</item>
+    </plurals>
+    <plurals name="block_coins">
+        <item quantity="one">%d moeda</item>
+        <item quantity="other">%d moedas</item>
+    </plurals>
+    <string name="device_admin_label">Limites de apps do Safini</string>
+    <string name="device_admin_description">Impede que os limites de apps do Safini sejam removidos. Enquanto estiver ativo, o Safini não pode ser desinstalado sem desligar isto antes, e um responsável é avisado.</string>
+    <string name="device_admin_explanation">Ative para que os limites não possam ser removidos sem um responsável saber. O Safini nunca bloqueia, apaga ou assume o controle do celular.</string>
+    <string name="device_admin_disable_warning">Os limites de apps vão parar de proteger este celular e um responsável será avisado.</string>
+</resources>

@@ -720,6 +720,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "approvedWhen": m8,
     "apps": MessageLookupByLibrary.simpleMessage("Приложения"),
+    "arabic": MessageLookupByLibrary.simpleMessage("Арабский"),
     "askForPrize": MessageLookupByLibrary.simpleMessage("Попросить"),
     "askForSomethingNew": MessageLookupByLibrary.simpleMessage(
       "Попроси что-то новое - родитель добавит это в магазин.",
@@ -1267,6 +1268,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "freeLimitWeb": MessageLookupByLibrary.simpleMessage(
       "Планы управляются в вашем аккаунте Safini.",
     ),
+    "french": MessageLookupByLibrary.simpleMessage("Французский"),
     "fri": MessageLookupByLibrary.simpleMessage("ПТ"),
     "friends": MessageLookupByLibrary.simpleMessage("Друзья"),
     "friendsAdd": MessageLookupByLibrary.simpleMessage("Добавить друга"),
@@ -1313,6 +1315,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "genericErrorRetry": MessageLookupByLibrary.simpleMessage(
       "Что-то пошло не так. Попробуйте ещё раз.",
     ),
+    "german": MessageLookupByLibrary.simpleMessage("Немецкий"),
     "gettingStartedCount": m65,
     "gettingStartedHide": MessageLookupByLibrary.simpleMessage("Скрыть"),
     "gettingStartedTitle": MessageLookupByLibrary.simpleMessage("Первые шаги"),
@@ -1406,6 +1409,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "imAKid": MessageLookupByLibrary.simpleMessage("Я ребенок!"),
     "imAParent": MessageLookupByLibrary.simpleMessage("Я родитель"),
     "inTheFamilySince": MessageLookupByLibrary.simpleMessage("В семье с"),
+    "indonesian": MessageLookupByLibrary.simpleMessage("Индонезийский"),
     "installedAppsAddBody": MessageLookupByLibrary.simpleMessage(
       "Добавьте его в лимиты этого телефона. Дневной лимит можно настроить дальше.",
     ),
@@ -2195,6 +2199,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "playVoice": MessageLookupByLibrary.simpleMessage("Слушать"),
     "poolUsedOf": m161,
     "poolUsedUp": m162,
+    "portuguese": MessageLookupByLibrary.simpleMessage("Португальский"),
     "priceLabel": MessageLookupByLibrary.simpleMessage("Цена"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Политика конфиденциальности",
@@ -2619,6 +2624,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage("Ждём ответа…"),
     "signoutWrongCode": m213,
+    "spanish": MessageLookupByLibrary.simpleMessage("Испанский"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Потратьте свои монеты времени",
     ),
@@ -2943,6 +2949,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tryAgain": MessageLookupByLibrary.simpleMessage("Повторить"),
     "tue": MessageLookupByLibrary.simpleMessage("ВТ"),
+    "turkish": MessageLookupByLibrary.simpleMessage("Турецкий"),
     "typeCodeFromOtherParent": MessageLookupByLibrary.simpleMessage(
       "Введите код от второго родителя",
     ),

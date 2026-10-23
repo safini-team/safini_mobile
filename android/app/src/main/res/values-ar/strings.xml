@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection_channel_name">تنبيهات الحماية</string>
+    <string name="notification_channel_tasks">المهام</string>
+    <string name="notification_channel_screen_time">وقت الشاشة</string>
+    <string name="notification_channel_family">العائلة</string>
+    <string name="notification_channel_reminders">التذكيرات والملخصات</string>
+    <string name="block_resting_title">%1$s يستريح</string>
+    <string name="block_resting_body">انتهى وقتك لهذا اليوم. يعود غدًا.</string>
+    <string name="block_coins_only_body">لا وقت مجاني له اليوم. افتح بعض الوقت بعملاتك.</string>
+    <string name="block_unavailable_body">غير متاح اليوم.</string>
+    <string name="block_today">اليوم</string>
+    <string name="block_minutes_of">%1$d / %2$d د</string>
+    <string name="block_back_in">يعود بعد %1$s</string>
+    <string name="block_hours_minutes">%1$d س %2$d د</string>
+    <string name="block_hours">%1$d س</string>
+    <string name="block_minutes">%1$d د</string>
+    <string name="block_unlock">افتح %1$d د</string>
+    <string name="block_earn_title">أو اكسب عملات أكثر</string>
+    <string name="block_earn_subtitle">أنجز مهمة في Safini</string>
+    <string name="block_open_safini">افتح Safini</string>
+    <string name="block_close_app">أغلق %1$s</string>
+    <plurals name="block_confirm_title">
+        <item quantity="one">إنفاق عملة واحدة؟</item>
+        <item quantity="two">إنفاق عملتين؟</item>
+        <item quantity="few">إنفاق %d عملات؟</item>
+        <item quantity="many">إنفاق %d عملة؟</item>
+        <item quantity="other">إنفاق %d عملة؟</item>
+    </plurals>
+    <plurals name="block_confirm_body">
+        <item quantity="one">هذا يمنحك دقيقة إضافية في %2$s. استخدمها اليوم، تنتهي عند منتصف الليل.</item>
+        <item quantity="two">هذا يمنحك دقيقتين إضافيتين في %2$s. استخدمهما اليوم، تنتهيان عند منتصف الليل.</item>
+        <item quantity="few">هذا يمنحك %1$d دقائق إضافية في %2$s. استخدمها اليوم، تنتهي عند منتصف الليل.</item>
+        <item quantity="many">هذا يمنحك %1$d دقيقة إضافية في %2$s. استخدمها اليوم، تنتهي عند منتصف الليل.</item>
+        <item quantity="other">هذا يمنحك %1$d دقيقة إضافية في %2$s. استخدمها اليوم، تنتهي عند منتصف الليل.</item>
+    </plurals>
+    <string name="block_now">الآن</string>
+    <string name="block_after">بعد</string>
+    <string name="block_confirm_yes">نعم، افتحه</string>
+    <string name="block_confirm_no">ليس بعد</string>
+    <string name="block_unlocking">جارٍ الفتح…</string>
+    <plurals name="block_need_title">
+        <item quantity="one">تحتاج عملة واحدة أخرى</item>
+        <item quantity="two">تحتاج عملتين أخريين</item>
+        <item quantity="few">تحتاج %d عملات أخرى</item>
+        <item quantity="many">تحتاج %d عملة أخرى</item>
+        <item quantity="other">تحتاج %d عملة أخرى</item>
+    </plurals>
+    <string name="block_need_body">أنجز مهمة في Safini لتكسبها.</string>
+    <string name="block_towards">نحو %1$d د</string>
+    <string name="block_earn_coins">اكسب العملات في Safini</string>
+    <string name="block_paused_title">%1$s متوقف مؤقتًا</string>
+    <string name="block_paused_body">أوقف وليّ أمرك هذا التطبيق مؤقتًا، فلا تفتحه العملات. اطلب منه إعادة تشغيله.</string>
+    <string name="block_day_title">هذا كل شيء لليوم</string>
+    <string name="block_day_body">استخدمت كل وقت الشاشة. كل شيء يعود غدًا.</string>
+    <string name="block_pool_games_title">انتهت الألعاب لليوم</string>
+    <string name="block_pool_games_body">لعبت كل وقت الألعاب اليوم. التطبيقات الأخرى تعمل، والألعاب تعود غدًا.</string>
+    <string name="block_pool_scrolling_title">انتهى التصفّح لليوم</string>
+    <string name="block_pool_scrolling_body">استخدمت وقت التصفّح اليوم. التطبيقات الأخرى تعمل، والخلاصات تعود غدًا.</string>
+    <string name="block_pool_title">%1$s يستريح حتى الغد</string>
+    <string name="block_pool_body">نفد وقت اليوم لهذا النوع من التطبيقات. التطبيقات الأخرى تعمل.</string>
+    <string name="block_pool_new_apps_title">التطبيق الجديد %1$s يستريح</string>
+    <string name="block_pool_new_apps_body">تتشارك التطبيقات الجديدة وقتًا قليلًا كل يوم حتى يصنّفها والداك. نفد وقت اليوم. التطبيقات الأخرى تعمل.</string>
+    <string name="block_window_bedtime_title">الشاشات تستريح حتى %1$s</string>
+    <string name="block_window_bedtime_body">حان وقت النوم. الهاتف والرسائل تعمل.</string>
+    <string name="block_window_school_title">وقت المدرسة حتى %1$s</string>
+    <string name="block_window_school_body">تستريح التطبيقات خلال ساعات المدرسة. الهاتف والرسائل تعمل.</string>
+    <string name="block_window_dinner_title">وقت العشاء حتى %1$s</string>
+    <string name="block_window_dinner_body">تستريح الشاشات بينما تتناول العائلة الطعام. الهاتف والرسائل تعمل.</string>
+    <string name="block_window_title">الشاشات تستريح حتى %1$s</string>
+    <string name="block_window_body">الهاتف والرسائل تعمل.</string>
+    <plurals name="block_unlocked_title">
+        <item quantity="one">فُتحت دقيقة واحدة</item>
+        <item quantity="two">فُتحت دقيقتان</item>
+        <item quantity="few">فُتحت %d دقائق</item>
+        <item quantity="many">فُتحت %d دقيقة</item>
+        <item quantity="other">فُتحت %d دقيقة</item>
+    </plurals>
+    <plurals name="block_unlocked_body">
+        <item quantity="one">أنفقت عملة واحدة. استمتع!</item>
+        <item quantity="two">أنفقت عملتين. استمتع!</item>
+        <item quantity="few">أنفقت %d عملات. استمتع!</item>
+        <item quantity="many">أنفقت %d عملة. استمتع!</item>
+        <item quantity="other">أنفقت %d عملة. استمتع!</item>
+    </plurals>
+    <string name="block_left">متبقٍ</string>
+    <string name="block_back_to_app">العودة إلى %1$s</string>
+    <string name="block_offline_title">تعذّر الوصول إلى Safini</string>
+    <string name="block_offline_body">عملاتك بأمان. اتصل بالإنترنت وحاول مجددًا.</string>
+    <string name="block_failed_title">تعذّر فتح %1$s</string>
+    <string name="block_failed_body">لم يُنفق شيء. افتح Safini لتتحقق من عملاتك وحدودك.</string>
+    <plurals name="block_still_coins">
+        <item quantity="one">ما زالت لديك عملة واحدة</item>
+        <item quantity="two">ما زالت لديك عملتان</item>
+        <item quantity="few">ما زالت لديك %d عملات</item>
+        <item quantity="many">ما زالت لديك %d عملة</item>
+        <item quantity="other">ما زالت لديك %d عملة</item>
+    </plurals>
+    <string name="block_try_again">حاول مجددًا</string>
+    <string name="block_failed_hint">تحقق من الاتصال ورصيدك وحدود والديك.</string>
+    <string name="block_task_instead">أو اكسبه بمهمة</string>
+    <string name="block_task_meanwhile">في الأثناء، اكسب العملات</string>
+    <string name="block_tasks_today">مهام اليوم</string>
+    <plurals name="block_task_count">
+        <item quantity="one">مهمة واحدة</item>
+        <item quantity="two">مهمتان</item>
+        <item quantity="few">%d مهام</item>
+        <item quantity="many">%d مهمة</item>
+        <item quantity="other">%d مهمة</item>
+    </plurals>
+    <plurals name="block_coins">
+        <item quantity="one">عملة واحدة</item>
+        <item quantity="two">عملتان</item>
+        <item quantity="few">%d عملات</item>
+        <item quantity="many">%d عملة</item>
+        <item quantity="other">%d عملة</item>
+    </plurals>
+    <string name="device_admin_label">حدود تطبيقات Safini</string>
+    <string name="device_admin_description">يمنع إزالة حدود تطبيقات Safini. ما دام مفعّلًا، لا يمكن إلغاء تثبيت Safini دون إيقافه أولًا، ويُبلَّغ وليّ الأمر بذلك.</string>
+    <string name="device_admin_explanation">فعّله كي لا تُزال حدود التطبيقات دون علم وليّ الأمر. Safini لا يقفل الهاتف ولا يمسحه ولا يتحكم به أبدًا.</string>
+    <string name="device_admin_disable_warning">ستتوقف حدود التطبيقات عن حماية هذا الهاتف وسيُبلَّغ وليّ الأمر.</string>
+</resources>

@@ -804,7 +804,10 @@ class _TrialBoard extends StatelessWidget {
                     Container(
                       width: 10,
                       height: 10,
-                      margin: const EdgeInsets.only(top: 5, right: 14),
+                      margin: const EdgeInsetsDirectional.only(
+                        top: 5,
+                        end: 14,
+                      ),
                       decoration: BoxDecoration(
                         color: index == 0
                             ? AppColors.primary
