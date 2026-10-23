@@ -147,7 +147,7 @@ class _KidPhonePageState extends State<KidPhonePage> {
       key: const ValueKey('kidPhone.question'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Center(child: Fini(size: 96, pose: FiniPose.point)),
+        const Center(child: Fini(size: 240, pose: FiniPose.kidPhone)),
         const SizedBox(height: 16),
         Text(
           name.isEmpty

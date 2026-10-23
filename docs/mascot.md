@@ -26,6 +26,8 @@ Shared prompt, with POSE replaced:
 | fini-wait.png | patiently waiting: holding a dark green smartphone in both flippers and looking at its screen, the screen shows three small white loading dots, a calm curious expression. | waiting for the kid's phone, kid Today "sent to parent" |
 | fini-relax.png | relaxing happily, leaning back on a small cream deck chair with both flippers behind the head, eyes content, a small warm sun with soft rays floating beside him. | kid Today with nothing to do |
 | fini-peek.png | curious and friendly, peeking from behind a large pine-green rounded card, only the head, cap, glasses and two flippers visible over its top edge, eyes looking to the side with a gentle smile. | kid hello "your parent sees" |
+| fini-kid-phone.png | scene, not a pose: Fini points at a smaller kid penguin (rosy cheeks, mint scarf, no cap) who holds its own glowing phone. References: fini-point.png + avatar char_01. | kid phone question |
+| fini-gift.png | scene: Fini beaming, holding out an open pine-green gift box with gold ribbon, a checklist, hourglass, star and heart rising out of it, confetti and sparkles. References: fini-cheer.png + fini-point.png. | "try Pro for free" |
 
 # Object art (no emoji)
 
