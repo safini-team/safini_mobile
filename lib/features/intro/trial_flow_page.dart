@@ -222,9 +222,19 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
           : null,
       footer: Padding(
         padding: const EdgeInsets.only(top: 10),
-        child: ProLegalLinks(
-          restore: !_web,
-          onRestore: state.busy ? null : () => _pro.restore(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ProLegalLinks(
+              restore: !_web,
+              onRestore: state.busy ? null : () => _pro.restore(),
+            ),
+            // A blogger's code works from the first paywall a parent sees.
+            if (!_web) ...[
+              const SizedBox(height: 18),
+              const ProPromoCode(),
+            ],
+          ],
         ),
       ),
     );

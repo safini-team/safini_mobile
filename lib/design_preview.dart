@@ -757,15 +757,38 @@ class _Switcher extends StatelessWidget {
 
 /// The SAF-294 prices, without the App Store.
 class _PreviewStore implements ProStore {
+  String _code = '';
+
   @override
   Future<void> start() async {}
 
   @override
   Future<void> useAccount(String userId) async {}
 
+  /// BLOGGER20 stands in for a RevenueCat targeting rule on `promo_code`.
   @override
   Future<ProOffering> offering(ProPlacement placement) async =>
-      const ProOffering(offers: _previewOffers);
+      _code == 'BLOGGER20'
+      ? ProOffering(
+          offers: _previewDiscountOffers,
+          config: PaywallConfig.fromMetadata(const {'promo': 'BLOGGER20'}),
+        )
+      : const ProOffering(offers: _previewOffers);
+
+  @override
+  Future<void> useCode(String code) async => _code = code;
+
+  @override
+  Future<void> refreshOfferings() async {}
+
+  @override
+  Future<void> attributeCode(String code) async {}
+
+  @override
+  Future<void> redeemOfferCode() async {}
+
+  @override
+  Future<void> paywallShown(ProOffering offering) async {}
 
   @override
   Future<PurchaseOutcome> buy(ProOffer offer) async => PurchaseOutcome.canceled;
@@ -795,6 +818,36 @@ const _previewOffers = [
   ),
 ];
 
+/// The 20% promo offering: the same plans, a discounted first period.
+const _previewDiscountOffers = [
+  ProOffer(
+    productId: 'pro.yearly.promo20',
+    period: ProPeriod.year,
+    price: r'$59.99',
+    rawPrice: 59.99,
+    currencyCode: 'USD',
+    intro: ProIntroPrice(
+      price: r'$47.99',
+      rawPrice: 47.99,
+      length: ProTrial(1, ProTrialUnit.year),
+      perPeriod: false,
+    ),
+  ),
+  ProOffer(
+    productId: 'pro.monthly.promo20',
+    period: ProPeriod.month,
+    price: r'$9.99',
+    rawPrice: 9.99,
+    currencyCode: 'USD',
+    intro: ProIntroPrice(
+      price: r'$7.99',
+      rawPrice: 7.99,
+      length: ProTrial(3, ProTrialUnit.month),
+      perPeriod: true,
+    ),
+  ),
+];
+
 class _PreviewPlans extends PlanApi {
   _PreviewPlans(this.plan) : super(Dio());
 
@@ -802,6 +855,16 @@ class _PreviewPlans extends PlanApi {
 
   @override
   Future<FamilyPlan> current() async => plan;
+
+  /// No team codes in the preview, so every code goes on to RevenueCat.
+  @override
+  Future<FamilyPlan> redeemPromo(String code) async {
+    final request = RequestOptions(path: '/v1/billing/promo-codes/redeem');
+    throw DioException(
+      requestOptions: request,
+      response: Response(requestOptions: request, statusCode: 404),
+    );
+  }
 }
 
 const _previewParent = '00000000-0000-4000-8000-000000000000';

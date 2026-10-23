@@ -24,6 +24,7 @@ enum ProNotice {
   failed,
   activating,
   promoApplied,
+  discountApplied,
 }
 
 /// Why a promo code did not work, from the API's 404, 409 or 429.
@@ -130,6 +131,7 @@ class ProCubit extends Cubit<ProState> {
     required this.currentUserId,
     ProStore? store,
     this.preparationTimeout = const Duration(seconds: 30),
+    this.discountWaits = const [Duration(seconds: 2), Duration(seconds: 3)],
     this.confirmWaits = const [
       Duration.zero,
       Duration(seconds: 1),
@@ -157,6 +159,11 @@ class ProCubit extends Cubit<ProState> {
   /// Pauses before each check that the server has seen a purchase.
   final List<Duration> confirmWaits;
 
+  /// Pauses before asking RevenueCat again for a code's offering. Its
+  /// targeting sees a new campaign 1-2 s after it is filed (measured
+  /// 2026-10-23), and the first answer comes back sooner than that.
+  final List<Duration> discountWaits;
+
   /// Store identity and catalog calls must release the paywall for retry.
   /// The native purchase/restore sheet can wait for the parent's response.
   final Duration preparationTimeout;
@@ -175,6 +182,8 @@ class ProCubit extends Cubit<ProState> {
     _offerRequest++;
     _planRequest++;
     _accountId = currentUserId();
+    _discountCode = null;
+    _shownOffering = null;
     if (!isClosed) emit(const ProState());
   }
 
@@ -397,24 +406,131 @@ class ProCubit extends Cubit<ProState> {
   }
 
   /// Works on every platform: the code gives the family Pro on the server,
-  /// so nothing goes through a store. Null means it worked.
+  /// so nothing goes through a store. On iPhone a code the server does not
+  /// know may still be a RevenueCat discount code. Null means it worked.
   Future<PromoError?> redeemPromo(String code) async {
     final session = _sessionNow();
     if (state.busy) return PromoError.failed;
-    if (code.trim().isEmpty) return PromoError.invalid;
+    final trimmed = code.trim();
+    if (trimmed.isEmpty) return PromoError.invalid;
     emit(state.copyWith(busy: true));
+    PromoError error;
     try {
-      final plan = await _api.redeemPromo(code.trim());
+      final plan = await _api.redeemPromo(trimmed);
       if (!_isCurrent(session)) return PromoError.failed;
       emit(state.withNotice(ProNotice.promoApplied, plan: plan));
       return null;
-    } on DioException catch (error) {
+    } on DioException catch (failure) {
+      error = _promoError(failure);
+    } catch (_) {
+      error = PromoError.failed;
+    }
+    if (error == PromoError.invalid && _isCurrent(session)) {
+      return _discount(trimmed.toUpperCase(), session);
+    }
+    if (_isCurrent(session)) emit(state.copyWith(busy: false));
+    return error;
+  }
+
+  /// The last code RevenueCat served a discount for in this session, put
+  /// back when a later code turns out unknown. Before one, the discount the
+  /// paywall already shows (from an earlier session) counts.
+  String? _discountCode;
+
+  /// Files [code] as the parent's `promo_code` and reloads the plans. A
+  /// targeting rule on it in RevenueCat decides which codes exist and what
+  /// they give, so new codes need no app release (only App Store products
+  /// for each discount).
+  Future<PromoError?> _discount(String code, int session) async {
+    final store = _store;
+    final placement = state.placement ?? ProPlacement.settings;
+    final earlier = _discountCode ?? state.config.promo;
+    if (store == null) {
+      emit(state.copyWith(busy: false));
+      return PromoError.invalid;
+    }
+    try {
+      await _useAccount(store);
+      await store.useCode(code).timeout(preparationTimeout);
+      if (!_isCurrent(session)) return PromoError.failed;
+      bool served(ProOffering offering) =>
+          offering.config.promo != null && offering.offers.isNotEmpty;
+      var offering =
+          await store.offering(placement).timeout(preparationTimeout);
+      for (final wait in discountWaits) {
+        if (!_isCurrent(session)) return PromoError.failed;
+        if (served(offering)) break;
+        await Future<void>.delayed(wait);
+        await store.refreshOfferings().timeout(preparationTimeout);
+        offering = await store.offering(placement).timeout(preparationTimeout);
+      }
+      if (!_isCurrent(session)) return PromoError.failed;
+      if (served(offering)) {
+        _discountCode = code;
+        _offerRequest++;
+        unawaited(store.attributeCode(code).catchError((Object _) {}));
+        emit(
+          state
+              .copyWith(
+                offering: offering,
+                loadingOffers: false,
+                offersFailed: false,
+              )
+              .withNotice(ProNotice.discountApplied),
+        );
+        return null;
+      }
+      // Unknown here too: no code stays filed under a typo, and an earlier
+      // code's discount comes back.
+      await store.useCode(earlier ?? '').timeout(preparationTimeout);
       if (_isCurrent(session)) emit(state.copyWith(busy: false));
-      return _promoError(error);
+      return PromoError.invalid;
     } catch (_) {
       if (_isCurrent(session)) emit(state.copyWith(busy: false));
       return PromoError.failed;
     }
+  }
+
+  /// Apple's offer code sheet. A redeemed code is a purchase like any
+  /// other: Apple tells the server, and the plan is read again after.
+  Future<void> redeemOfferCode() async {
+    final session = _sessionNow();
+    final store = _store;
+    if (store == null || state.busy) return;
+    try {
+      await _useAccount(store);
+      if (!_isCurrent(session)) return;
+      await store.redeemOfferCode();
+    } catch (_) {
+      if (_isCurrent(session)) emit(state.withNotice(ProNotice.failed));
+    } finally {
+      if (_isCurrent(session)) unawaited(_refreshSoon(session));
+    }
+  }
+
+  Object? _shownOffering;
+
+  /// Our own paywall shows the loaded plans: RevenueCat counts one view per
+  /// loaded offering, so reopening the paywall or a code's discount is a
+  /// new view and a rebuild is not.
+  void paywallShown() {
+    final store = _store;
+    final handle = state.offering;
+    if (store == null || handle == null || identical(handle, _shownOffering)) {
+      return;
+    }
+    _shownOffering = handle;
+    unawaited(
+      store
+          .paywallShown(
+            ProOffering(
+              offers: state.offers,
+              config: state.config,
+              handle: handle,
+            ),
+          )
+          .catchError((Object _) {}),
+    );
   }
 
   static PromoError _promoError(DioException error) {
