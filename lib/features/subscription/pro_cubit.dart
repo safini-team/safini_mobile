@@ -131,6 +131,7 @@ class ProCubit extends Cubit<ProState> {
     required this.currentUserId,
     ProStore? store,
     this.preparationTimeout = const Duration(seconds: 30),
+    this.discountWaits = const [Duration(seconds: 2), Duration(seconds: 3)],
     this.confirmWaits = const [
       Duration.zero,
       Duration(seconds: 1),
@@ -157,6 +158,11 @@ class ProCubit extends Cubit<ProState> {
 
   /// Pauses before each check that the server has seen a purchase.
   final List<Duration> confirmWaits;
+
+  /// Pauses before asking RevenueCat again for a code's offering. Its
+  /// targeting sees a new campaign 1-2 s after it is filed (measured
+  /// 2026-10-23), and the first answer comes back sooner than that.
+  final List<Duration> discountWaits;
 
   /// Store identity and catalog calls must release the paywall for retry.
   /// The native purchase/restore sheet can wait for the parent's response.
@@ -445,10 +451,19 @@ class ProCubit extends Cubit<ProState> {
       await _useAccount(store);
       await store.useCode(code).timeout(preparationTimeout);
       if (!_isCurrent(session)) return PromoError.failed;
-      final offering =
+      bool served(ProOffering offering) =>
+          offering.config.promo != null && offering.offers.isNotEmpty;
+      var offering =
           await store.offering(placement).timeout(preparationTimeout);
+      for (final wait in discountWaits) {
+        if (!_isCurrent(session)) return PromoError.failed;
+        if (served(offering)) break;
+        await Future<void>.delayed(wait);
+        await store.refreshOfferings().timeout(preparationTimeout);
+        offering = await store.offering(placement).timeout(preparationTimeout);
+      }
       if (!_isCurrent(session)) return PromoError.failed;
-      if (offering.config.promo != null && offering.offers.isNotEmpty) {
+      if (served(offering)) {
         _discountCode = code;
         _offerRequest++;
         emit(

@@ -766,6 +766,9 @@ class _PreviewStore implements ProStore {
   Future<void> useCode(String code) async => _code = code;
 
   @override
+  Future<void> refreshOfferings() async {}
+
+  @override
   Future<void> redeemOfferCode() async {}
 
   @override

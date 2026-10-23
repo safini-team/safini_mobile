@@ -131,7 +131,9 @@ class _FakeStore implements ProStore {
   @override
   Future<ProOffering> offering(ProPlacement placement) async {
     placements.add(placement);
-    if (discounts[_campaign] case (final offers, final promo)) {
+    if (staleOfferings > 0) {
+      staleOfferings--;
+    } else if (discounts[_campaign] case (final offers, final promo)) {
       return ProOffering(
         offers: offers,
         config: PaywallConfig.fromMetadata({...metadata, 'promo': promo}),
@@ -177,6 +179,14 @@ class _FakeStore implements ProStore {
     codes.add(code);
     _campaign = code;
   }
+
+  /// Offerings that still answer without the campaign, like RevenueCat in
+  /// the second after it is filed.
+  int staleOfferings = 0;
+  int refreshes = 0;
+
+  @override
+  Future<void> refreshOfferings() async => refreshes++;
 
   int offerCodeSheets = 0;
 
@@ -236,6 +246,7 @@ Future<(ProCubit, _FakeApi, _FakeStore)> _started({
     currentUserId: signedIn ?? () => _parentId,
     store: store,
     confirmWaits: List.filled(4, Duration.zero),
+    discountWaits: const [Duration.zero, Duration.zero],
   );
   await cubit.start();
   await cubit.loadOffers();
@@ -1101,6 +1112,21 @@ void main() {
       expect(cubit.state.notice, ProNotice.discountApplied);
       expect(cubit.state.busy, isFalse);
       expect(cubit.state.isPro, isFalse);
+    });
+
+    test('waits for RevenueCat to see the code', () async {
+      final (cubit, api, store) = await _started();
+      api.promoFails = _status(404);
+      store.discounts = {
+        'BLOGGER20': (const [_yearlyPromo, _monthly], 'BLOGGER20'),
+      };
+      store.staleOfferings = 1;
+
+      expect(await cubit.redeemPromo('BLOGGER20'), isNull);
+
+      expect(store.refreshes, 1);
+      expect(cubit.state.config.promo, 'BLOGGER20');
+      expect(store.codes, ['BLOGGER20']);
     });
 
     test('a typo drops its campaign and keeps the earlier discount', () async {

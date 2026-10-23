@@ -128,6 +128,11 @@ abstract class ProStore {
   /// [offering] on. An empty code removes it.
   Future<void> useCode(String code);
 
+  /// Fetches offerings again, past the cache. RevenueCat's targeting takes
+  /// a second or two to see a new campaign, so the first offerings after
+  /// [useCode] can still be the old ones.
+  Future<void> refreshOfferings();
+
   /// Opens Apple's sheet for offer codes made in App Store Connect.
   Future<void> redeemOfferCode();
 
@@ -328,6 +333,11 @@ class RevenueCatProStore implements ProStore {
   @override
   Future<void> useCode(String code) => _identify(() async {
     await Purchases.setCampaign(code);
+    await Purchases.syncAttributesAndOfferingsIfNeeded();
+  });
+
+  @override
+  Future<void> refreshOfferings() => _identify(() async {
     await Purchases.syncAttributesAndOfferingsIfNeeded();
   });
 
