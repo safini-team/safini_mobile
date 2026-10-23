@@ -1,0 +1,6 @@
+"shield.title" = "%@ dinleniyor";
+"shield.body" = "Süreni görmek ya da daha fazla jeton kazanmak için Safini'yi aç. Duraklatılan bir uygulamayı ebeveyn yeniden açabilir.";
+"shield.close" = "Uygulamayı kapat";
+"shield.open" = "Safini'yi aç";
+"shield.app" = "Bu uygulama";
+"shield.website" = "Bu web sitesi";

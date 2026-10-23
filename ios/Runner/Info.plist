@@ -13,6 +13,13 @@
 		<string>uz</string>
 		<string>ky</string>
 		<string>kk</string>
+		<string>tr</string>
+		<string>es</string>
+		<string>pt</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>id</string>
+		<string>ar</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Safini</string>

@@ -1,0 +1,3048 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a id locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'id';
+
+  static String m0(name) => "Tambah untuk ${name}";
+
+  static String m1(name) => "Tambah ke daftar ${name}";
+
+  static String m2(age, gender) => "${age} tahun • ${gender}";
+
+  static String m3(age) => "Usia: ${age}";
+
+  static String m4(app, minutes) => "${app} · ${minutes} mnt";
+
+  static String m5(minutes) => "${minutes} mnt";
+
+  static String m6(coins) => "Setujui · bayar ${coins}";
+
+  static String m7(name) => "Disetujui oleh ${name}";
+
+  static String m8(when) => "Disetujui · ${when}";
+
+  static String m9(name) => "${name} minta diulangi";
+
+  static String m10(time) => "Rata-rata ${time} per hari";
+
+  static String m11(count) =>
+      "${Intl.plural(count, one: '1 koin', other: '${count} koin')}";
+
+  static String m12(count) =>
+      "${Intl.plural(count, one: '1 tugas selesai', other: '${count} tugas selesai')}";
+
+  static String m13(time) => "Aplikasi yang dikelola dijeda sampai ${time}.";
+
+  static String m14(time) => "Reset: ${time}";
+
+  static String m15(name) => "Kemajuan ${name}";
+
+  static String m16(done, total, coins) =>
+      "${done} dari ${total} selesai hari ini · ${coins} koin menunggu";
+
+  static String m17(name) => "Kode untuk ${name} sudah siap";
+
+  static String m18(count) =>
+      "${Intl.plural(count, one: '${count} koin', other: '${count} koin')}";
+
+  static String m19(count) =>
+      "${Intl.plural(count, one: '1 koin', other: '${count} koin')}";
+
+  static String m20(count) =>
+      "${Intl.plural(count, one: '1 koin', other: '${count} koin')}";
+
+  static String m21(count) =>
+      "${Intl.plural(count, one: 'Hadiah ${count} koin', other: 'Hadiah ${count} koin')}";
+
+  static String m22(name) => "${name} · jatah harian";
+
+  static String m23(time) => "Batas harian · ${time}";
+
+  static String m24(name) => "Ubah ${name}";
+
+  static String m25(date, time) => "Berlaku hingga: ${date}, ${time}";
+
+  static String m26(name) => "Semua yang dilakukan Fini untuk ${name}";
+
+  static String m27(name) => "Tambah target untuk ${name}";
+
+  static String m28(time) => "Izinkan ${time} per hari";
+
+  static String m29(time) =>
+      "Fini tidak tahu ini aplikasi apa. Sampai Anda memilih, aplikasi baru berbagi ${time} per hari.";
+
+  static String m30(time) => "Berbagi ${time} per hari.";
+
+  static String m31(name, minutes) => "${name} minta tambahan ${minutes} menit";
+
+  static String m32(app, time) => "Turunkan ${app} ke ${time} per hari?";
+
+  static String m33(app, time) => "Naikkan ${app} ke ${time} per hari?";
+
+  static String m34(goal) => "${goal}: waktu hari ini habis.";
+
+  static String m35(app) => "Aplikasi baru: ${app}. Masuk ke mana?";
+
+  static String m36(app, category) => "Masukkan ${app} ke ${category}?";
+
+  static String m37(app, time) => "${app}: ${time} per hari sendiri";
+
+  static String m38(app) => "Memblokir ${app}";
+
+  static String m39(minutes) => "Memberi tambahan ${minutes} mnt";
+
+  static String m40(app, time) => "Mengatur ${app} ke ${time} per hari";
+
+  static String m41(name) => "Mengirim catatan ke ${name}";
+
+  static String m42(app, category) => "Memindahkan ${app} ke ${category}";
+
+  static String m43(app, category) => "Menambahkan ${app} ke ${category}";
+
+  static String m44(app) => "Membuka blokir ${app}";
+
+  static String m45(minutes) => "Beri ${minutes} mnt";
+
+  static String m46(name) => "Sekarang hubungkan ponsel ${name}.";
+
+  static String m47(name) => "Fini mulai setelah ponsel ${name} terhubung.";
+
+  static String m48(category) => "Bukan ${category}";
+
+  static String m49(name) => "Jeda Fini untuk ${name}";
+
+  static String m50(child) => "Minggu ${child}";
+
+  static String m51(name) => "Aktifkan lagi Fini untuk ${name}";
+
+  static String m52(minutes) => "Maksimal ${minutes} mnt per hari, sekali";
+
+  static String m53(name) => "Pilih target untuk ${name}, sisanya biar saya.";
+
+  static String m54(name) =>
+      "Saya menangani ${name}. Langkah kecil berikutnya hari Senin.";
+
+  static String m55(name) =>
+      "Saya dijeda untuk ${name}. Semua aturan tetap seperti semula.";
+
+  static String m56(count) =>
+      "${Intl.plural(count, one: '1 hal butuh Anda.', other: '${count} hal butuh Anda.')}";
+
+  static String m57(name) =>
+      "Saya akan menyarankan perubahan untuk ${name}; Anda yang memutuskan.";
+
+  static String m58(on, total) => "${on} dari ${total} aktif";
+
+  static String m59(count) =>
+      "${Intl.plural(count, zero: 'Belum ada hari ini', one: '1 hal hari ini', other: '${count} hal hari ini')}";
+
+  static String m60(count) =>
+      "${Intl.plural(count, one: 'Uji coba gratis · sisa ${count} hari', other: 'Uji coba gratis · sisa ${count} hari')}";
+
+  static String m61(app, used, needed) =>
+      "${app}: ${used} hari ini, tugasnya minta ${needed}.";
+
+  static String m62(count) =>
+      "${Intl.plural(count, one: '1 hadiah', other: '${count} hadiah')}";
+
+  static String m63(name) => "Hapus ${name}?";
+
+  static String m64(count) =>
+      "${Intl.plural(count, one: '1 tugas hari ini', other: '${count} tugas hari ini')}";
+
+  static String m65(done, total) => "${done} dari ${total}";
+
+  static String m66(target) => "Langsung ke ${target}";
+
+  static String m67(time) => "${time} per hari";
+
+  static String m68(target) =>
+      "Sudah di target: ${target} per hari. Aku pertahankan.";
+
+  static String m69(target) =>
+      "Di iPhone aku tidak bisa melihat waktu aplikasi, jadi target langsung berlaku: ${target} per hari, tanpa tahapan.";
+
+  static String m70(target) =>
+      "Mulai besok dengan ${target}. Mungkin ada penolakan di hari-hari awal.";
+
+  static String m71(current, next, weeks) =>
+      "Batas hari ini ${current}. Senin depan jadi ${next}, target dalam ${weeks} minggu.";
+
+  static String m72(start, target, weeks) =>
+      "Sekarang sekitar ${start} per hari. Langkah kecil tiap Senin, ${target} dalam ${weeks} minggu.";
+
+  static String m73(name) =>
+      "Aku mulai mengamati setelah ponsel ${name} terhubung.";
+
+  static String m74(seen, total, name) =>
+      "Mengamati: hari ${seen} dari ${total}. Lalu rencana dimulai dari pemakaian nyata ${name}.";
+
+  static String m75(from, to) => "Layar mati ${from}-${to}";
+
+  static String m76(n) => "mg ${n}";
+
+  static String m77(from, to) => "${from}-${to}";
+
+  static String m78(name) => "Batasi ${name}?";
+
+  static String m79(name) => "${name} sekarang diblokir";
+
+  static String m80(count) =>
+      "${Intl.plural(count, zero: 'Tidak ada aplikasi', one: '1 aplikasi', other: '${count} aplikasi')}";
+
+  static String m81(name) =>
+      "Saat ${name} membuka Safini di ponselnya, aplikasinya akan muncul di sini.";
+
+  static String m82(name) =>
+      "Apple tidak mengizinkan Safini membaca daftar aplikasi di iPhone milik ${name}, jadi batas belum bisa dipilih dari layar ini.";
+
+  static String m83(date) => "Terakhir sinkron ${date}";
+
+  static String m84(name) => "Semua yang terpasang di ponsel ${name}";
+
+  static String m85(date) => "pada ${date}";
+
+  static String m86(date) => "Aplikasi hiburan pada ${date}";
+
+  static String m87(count) =>
+      "${Intl.plural(count, one: '1 target', other: '${count} target')}";
+
+  static String m88(band) =>
+      "Fini mengisinya untuk usia ${band} tahun. Ubah apa saja, cukup sekali ketuk.";
+
+  static String m89(count, name) =>
+      "${Intl.plural(count, one: 'Sebuah rencana mengembalikan sekitar 1 jam per minggu untuk ${name} tidur, sekolah, dan bermain dengan teman.', other: 'Sebuah rencana mengembalikan sekitar ${count} jam per minggu untuk ${name} tidur, sekolah, dan bermain dengan teman.')}";
+
+  static String m90(name) =>
+      "\"Sekarang\" adalah tebakan Anda. Fini memakai angka nyata ${name} setelah ponselnya terhubung.";
+
+  static String m91(name) =>
+      "Tugas selesai menghasilkan koin. Anda setujui sekali ketuk, ${name} memakainya untuk menit atau hadiah.";
+
+  static String m92(name) => "${name} mendapat waktu tambahan";
+
+  static String m93(name) =>
+      "Pasang Safini di ponsel ${name} dan pindai kodenya. Rencana langsung dimulai.";
+
+  static String m94(name) => "Hubungkan ponsel ${name}";
+
+  static String m95(name) => "Ponsel apa yang dipakai ${name}?";
+
+  static String m96(name) =>
+      "Fini menurunkan batas sedikit tiap Senin agar ${name} sempat menyesuaikan. Mulai pelan, Anda bisa mempercepat kapan saja.";
+
+  static String m97(count) =>
+      "${Intl.plural(count, one: 'Langkah kecil tiap Senin, 1 minggu', other: 'Langkah kecil tiap Senin, ${count} minggu')}";
+
+  static String m98(count) =>
+      "${Intl.plural(count, one: 'Langkah lebih besar, 1 minggu', other: 'Langkah lebih besar, ${count} minggu')}";
+
+  static String m99(name) => "Rencana ${name}";
+
+  static String m100(time, date) => "${time} per hari pada ${date}";
+
+  static String m101(time) => "${time} per hari mulai besok";
+
+  static String m102(from, to, goals) => "${from} → ${to} per hari · ${goals}";
+
+  static String m103(name) => "${name} · hari ini";
+
+  static String m104(name, time) => "${name} mencapai ${time} per hari";
+
+  static String m105(band) => "Batas untuk usia ${band}";
+
+  static String m106(from, to) => "Langkah Senin, ${from} ke ${to}";
+
+  static String m107(name) =>
+      "Tebakan saja cukup. Fini mengukur angka sebenarnya setelah ponsel ${name} terhubung.";
+
+  static String m108(name) =>
+      "Berapa lama ${name} di depan layar pada hari sekolah?";
+
+  static String m109(name) => "Tetapkan target ${name}";
+
+  static String m110(step, total) => "${step} dari ${total}";
+
+  static String m111(time, name) =>
+      "Dengan ${time} per hari, ${name} akan menghabiskan";
+
+  static String m112(now, age, target, freed) =>
+      "Dari jawaban Anda: ${now} per hari dari usia ${age} sampai 18. Rencana ${target} per hari menghemat ${freed} per hari, 7 hari seminggu.";
+
+  static String m113(count) =>
+      "${Intl.plural(count, one: '1 minggu', other: '${count} minggu')}";
+
+  static String m114(years) => "${years} tahun";
+
+  static String m115(name) =>
+      "Pilih aplikasi dari katalog Safini. ${name} menautkan aplikasi terpasang yang sesuai saat menyiapkan Durasi Layar di iPhone-nya.";
+
+  static String m116(apps) => "${apps} · waktu hari ini habis";
+
+  static String m117(minutes) => "Minta ${minutes} ke orang tua";
+
+  static String m118(parent, minutes) => "${parent} setuju: +${minutes}";
+
+  static String m119(minutes) => "Ya: +${minutes}. Tugasmu sudah selesai.";
+
+  static String m120(limit) =>
+      "Rencana keluargamu: ${limit} main gim per hari.";
+
+  static String m121(limit) => "Rencana keluargamu: ${limit} per hari.";
+
+  static String m122(limit) => "Rencana keluargamu: ${limit} scroll per hari.";
+
+  static String m123(time) => "+${time} dari koin";
+
+  static String m124(name, time) => "${name} masih punya ${time} hari ini";
+
+  static String m125(time) => "Kembali pukul ${time}";
+
+  static String m126(time) => "${time} per hari";
+
+  static String m127(time) => "Sisa ${time} hari ini";
+
+  static String m128(step, total) => "${step} dari ${total}";
+
+  static String m129(name, time) => "${name} memakai ${time} hari ini";
+
+  static String m130(time) => "Layar istirahat sampai ${time}";
+
+  static String m131(time) => "Waktu makan malam sampai ${time}";
+
+  static String m132(time) => "Jam sekolah sampai ${time}";
+
+  static String m133(name) => "Aplikasi ${name}";
+
+  static String m134(level) => "Pahlawan level ${level}";
+
+  static String m135(level) => "Level ${level}";
+
+  static String m136(name) => "Ponsel ${name} · hari ini";
+
+  static String m137(count) =>
+      "${Intl.plural(count, one: '${count} menit', other: '${count} menit')}";
+
+  static String m138(minutes) => "Sisa ${minutes} mnt";
+
+  static String m139(minutes) => "Sisa ${minutes} mnt hari ini";
+
+  static String m140(minutes) =>
+      "${Intl.plural(minutes, one: 'Sisa 1 menit', other: 'Sisa ${minutes} menit')}";
+
+  static String m141(count) =>
+      "${Intl.plural(count, one: 'Butuh 1 koin lagi', other: 'Butuh ${count} koin lagi')}";
+
+  static String m142(app) => "Sebagian besar di ${app}";
+
+  static String m143(count) =>
+      "${Intl.plural(count, one: '1 hari beruntun', other: '${count} hari beruntun')}";
+
+  static String m144(name) => "Apa yang ingin Anda ubah untuk ${name}?";
+
+  static String m145(from, to) =>
+      "Dari ${from} sampai ${to}, aplikasi tetap tertutup.";
+
+  static String m146(name) =>
+      "Setelah ponsel ${name} terhubung, aku mempelajari hari biasa. Belum ada yang berubah.";
+
+  static String m147(age) =>
+      "Ragu? Ini titik awal yang kami sarankan untuk usia ${age}. Bisa diubah kapan saja.";
+
+  static String m148(day) => "Hari ${day}";
+
+  static String m149(name) =>
+      "Tujuan akhir Anda. Fini membawa ${name} ke sana langkah demi langkah.";
+
+  static String m150(total) => "dari ${total}";
+
+  static String m151(name, coins) => "${name} · dibayar ${coins}";
+
+  static String m152(name) => "Pasang Safini di ponsel ${name}";
+
+  static String m153(percent) => "${percent}% menuju level berikutnya";
+
+  static String m154(name) => "Ponsel ${name} sudah terhubung!";
+
+  static String m155(to) => "Target langsung berlaku: ${to} per hari.";
+
+  static String m156(from, to) =>
+      "${from} habis setiap hari minggu lalu. Longgarkan ke ${to} selama seminggu?";
+
+  static String m157(to) =>
+      "Minggu lalu batas tidak pernah habis. Langsung ke ${to} per hari?";
+
+  static String m158(to) => "Langsung ke target: ${to} per hari.";
+
+  static String m159(to) =>
+      "Rencana dimulai dari ${to} per hari, setelah pengamatan.";
+
+  static String m160(from, to, target) =>
+      "Langkah Senin: ${from} ke ${to} per hari, menuju ${target}.";
+
+  static String m161(used, limit) => "${used} dari ${limit} hari ini";
+
+  static String m162(limit) => "${limit} habis hari ini";
+
+  static String m163(coins) =>
+      "${coins} ditahan. Tandai sudah diberikan setelah Anda memberikannya.";
+
+  static String m164(name, prize) => "${name} meminta ${prize}";
+
+  static String m165(name) =>
+      "Saat ${name} meminta hadiah, koinnya ditahan. Tandai sudah diberikan saat Anda memberikannya, atau tolak dan koin kembali.";
+
+  static String m166(name) => "${name} memintanya";
+
+  static String m167(name) =>
+      "Hadiah nyata yang bisa ditabung ${name} dengan koin. Anda yang memberikannya.";
+
+  static String m168(name) => "Hadiah ${name}";
+
+  static String m169(date) => "Aktif sampai ${date}";
+
+  static String m170(price) => "${price} per bulan";
+
+  static String m171(price) => "${price} per tahun";
+
+  static String m172(date) => "Diperpanjang pada ${date}";
+
+  static String m173(percent) => "Hemat ${percent}%";
+
+  static String m174(count) =>
+      "${Intl.plural(count, one: 'Gratis ${count} hari', other: 'Gratis ${count} hari')}";
+
+  static String m175(count) =>
+      "${Intl.plural(count, one: 'Gratis ${count} bulan', other: 'Gratis ${count} bulan')}";
+
+  static String m176(trial, price) => "${trial}, lalu ${price}";
+
+  static String m177(date) => "Uji coba gratis sampai ${date}";
+
+  static String m178(count) =>
+      "${Intl.plural(count, one: 'Gratis ${count} minggu', other: 'Gratis ${count} minggu')}";
+
+  static String m179(count) =>
+      "${Intl.plural(count, one: 'Gratis ${count} tahun', other: 'Gratis ${count} tahun')}";
+
+  static String m180(name) => "Apa yang berubah untuk ${name}";
+
+  static String m181(price) =>
+      "${price} untuk sebulan. Batalkan sebelumnya dan Anda tidak membayar apa pun.";
+
+  static String m182(price) =>
+      "${price} untuk setahun. Batalkan sebelumnya dan Anda tidak membayar apa pun.";
+
+  static String m183(count) =>
+      "${Intl.plural(count, one: '1 hari', other: '${count} hari')}";
+
+  static String m184(name, target, date) =>
+      "Rencana ${name} · ${target} per hari pada ${date}";
+
+  static String m185(length) => "Gratis ${length}";
+
+  static String m186(count) =>
+      "${Intl.plural(count, one: '1 bulan', other: '${count} bulan')}";
+
+  static String m187(price) => "${price} per bulan";
+
+  static String m188(price) => "Hanya ${price} per minggu";
+
+  static String m189(length) => "Malam lebih tenang, gratis selama ${length}";
+
+  static String m190(length) => "Mulai rencana gratis selama ${length}";
+
+  static String m191(length) => "Coba Safini Pro gratis selama ${length}";
+
+  static String m192(date) => "Hari ini, ${date}";
+
+  static String m193(price) => "${price} per bulan. Batalkan kapan saja.";
+
+  static String m194(length, price) =>
+      "Gratis ${length}, lalu ${price} per tahun. Batalkan kapan saja.";
+
+  static String m195(price) => "${price} per tahun. Batalkan kapan saja.";
+
+  static String m196(name) =>
+      "Ketik di ponsel baru ${name}, di bagian \"Aku anak\". Koin, tugas, dan riwayat ikut pindah, dan ponsel lama tidak lagi mendapat batas.";
+
+  static String m197(cost, time) =>
+      "Anak bisa memakai ${cost} koin untuk membuka ${time} di luar batas harian.";
+
+  static String m198(minutes) => "Sisa ${minutes} mnt";
+
+  static String m199(name) =>
+      "Ini menghapus permanen akun anak ${name} dan semua datanya, termasuk tugas, koin, dan pengaturan aplikasi. Tidak bisa dibatalkan.";
+
+  static String m200(name) => "Hapus akun ${name}?";
+
+  static String m201(name) => "Akun ${name} sudah dihapus permanen.";
+
+  static String m202(name) => "Simpan untuk ${name}";
+
+  static String m203(name) => "Tersimpan untuk ${name}";
+
+  static String m204(count) => "Tampilkan semua ${count} aplikasi";
+
+  static String m205(code) => "Kode ${code} · batas aplikasi mati";
+
+  static String m206(name) => "${name} ingin keluar";
+
+  static String m207(count) =>
+      "${Intl.plural(count, one: 'Kode salah. Sisa 1 percobaan.', other: 'Kode salah. Sisa ${count} percobaan.')}";
+
+  static String m208(count) =>
+      "${Intl.plural(count, one: '1 tugas', other: '${count} tugas')}";
+
+  static String m209(app, used, needed) =>
+      "Fini: ${app}, ${used} dari ${needed} hari ini";
+
+  static String m210(note) => "Fini: ${note}";
+
+  static String m211(tasks, coins) => "${tasks} · ${coins}";
+
+  static String m212(scope, tasks) => "${scope} · ${tasks}";
+
+  static String m213(tasks, coins) => "Sisa ${tasks} - ${coins} menunggu";
+
+  static String m214(time) => "Sisa ${time}";
+
+  static String m215(time) => "${time} terpakai";
+
+  static String m216(count) => "Kurang ${count}";
+
+  static String m217(step, total) => "${step} dari ${total}";
+
+  static String m218(name) =>
+      "Tanpa tagihan kejutan. Nyalakan notifikasi agar pengingat dan permintaan tugas ${name} sampai ke Anda.";
+
+  static String m219(date) => "${date}, 2 hari sebelumnya";
+
+  static String m220(name) => "${name} minta waktu";
+
+  static String m221(name, length) =>
+      "Fini menjalankan rencana ${name} gratis selama ${length}. Jika tidak membantu di rumah, Anda tidak membayar apa pun.";
+
+  static String m222(name) =>
+      "Ketik di ponsel ${name}, di bagian \"Aku anak\".";
+
+  static String m223(used, limit) => "${used} terpakai / batas ${limit}";
+
+  static String m224(used) => "${used} · tanpa batas";
+
+  static String m225(used, limit) => "${used} dari ${limit}";
+
+  static String m226(used, limit) => "${used} dari ${limit} · lewat";
+
+  static String m227(time) => "${time} hari ini";
+
+  static String m228(seconds) => "Sisa ${seconds} dtk";
+
+  static String m229(count) =>
+      "${Intl.plural(count, one: '1 menunggu', other: '${count} menunggu')}";
+
+  static String m230(name) => "Menunggu ponsel ${name}…";
+
+  static String m231(name) =>
+      "Tentukan harga dan hadiah masuk ke toko ${name}.";
+
+  static String m232(name, prize) => "${name} ingin ${prize}";
+
+  static String m233(name, coins) => "${name} · senilai ${coins}";
+
+  static String m234(age) =>
+      "${Intl.plural(age, one: '1 tahun', other: '${age} tahun')}";
+
+  static String m235(count) =>
+      "${Intl.plural(count, one: 'Kamu butuh 1 koin lagi.', other: 'Kamu butuh ${count} koin lagi.')}";
+
+  static String m236(name) => "${name} (Anda)";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "achievements": MessageLookupByLibrary.simpleMessage("Pencapaian"),
+    "activeTasks": MessageLookupByLibrary.simpleMessage("Tugas aktif"),
+    "addAChild": MessageLookupByLibrary.simpleMessage("Tambah anak"),
+    "addAPrize": MessageLookupByLibrary.simpleMessage("Tambah hadiah"),
+    "addAnApp": MessageLookupByLibrary.simpleMessage("Tambah aplikasi"),
+    "addAnAppLimit": MessageLookupByLibrary.simpleMessage(
+      "Tambah batas aplikasi",
+    ),
+    "addAnotherApp": MessageLookupByLibrary.simpleMessage(
+      "Tambah aplikasi lain",
+    ),
+    "addAnotherChild": MessageLookupByLibrary.simpleMessage("Tambah anak lain"),
+    "addAppAction": MessageLookupByLibrary.simpleMessage("Tambah aplikasi"),
+    "addChild": MessageLookupByLibrary.simpleMessage("Tambah anak"),
+    "addLimitAction": MessageLookupByLibrary.simpleMessage("Tambah batas"),
+    "addPhoto": MessageLookupByLibrary.simpleMessage("Tambah foto"),
+    "addPrizeFor": m0,
+    "addShort": MessageLookupByLibrary.simpleMessage("Tambah"),
+    "addToEveryonesList": MessageLookupByLibrary.simpleMessage(
+      "Tambah untuk semua",
+    ),
+    "addToList": m1,
+    "addToStore": MessageLookupByLibrary.simpleMessage("Tambah ke toko"),
+    "admin": MessageLookupByLibrary.simpleMessage("Admin"),
+    "ageAndGender": m2,
+    "ageFieldLabel": MessageLookupByLibrary.simpleMessage("Usia"),
+    "ageLabel": m3,
+    "ageMustBeInteger": MessageLookupByLibrary.simpleMessage(
+      "Usia harus bilangan bulat.",
+    ),
+    "ageRange": MessageLookupByLibrary.simpleMessage(
+      "Usia harus antara 0 dan 18.",
+    ),
+    "ageRequired": MessageLookupByLibrary.simpleMessage("Usia wajib diisi."),
+    "alertDigestSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Ringkasan Minggu malam",
+    ),
+    "alertDigestTitle": MessageLookupByLibrary.simpleMessage(
+      "Ringkasan mingguan",
+    ),
+    "alertLimitsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Saat waktu anak habis",
+    ),
+    "alertLimitsTitle": MessageLookupByLibrary.simpleMessage("Batas tercapai"),
+    "alertSaveFailed": MessageLookupByLibrary.simpleMessage(
+      "Gagal menyimpan. Periksa koneksi dan coba lagi.",
+    ),
+    "alertSubmissionsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Notifikasi begitu tugas dikirim",
+    ),
+    "alertSubmissionsTitle": MessageLookupByLibrary.simpleMessage(
+      "Kiriman baru",
+    ),
+    "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
+      "Notifikasi tentang perlindungan di ponsel anak selalu aktif.",
+    ),
+    "allCaughtUp": MessageLookupByLibrary.simpleMessage("Semua beres"),
+    "allDoneToday": MessageLookupByLibrary.simpleMessage(
+      "Semua beres hari ini",
+    ),
+    "allDoneTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Semua tugas disetujui dan koin sudah masuk dompetmu.",
+    ),
+    "allTasks": MessageLookupByLibrary.simpleMessage("Semua tugas"),
+    "alwaysAllowedNoRedemption": MessageLookupByLibrary.simpleMessage(
+      "Selalu diizinkan · tanpa koin",
+    ),
+    "appLimits": MessageLookupByLibrary.simpleMessage("Batas aplikasi"),
+    "appLimitsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Atur batas waktu layar harian",
+    ),
+    "appLock": MessageLookupByLibrary.simpleMessage("Kunci aplikasi"),
+    "appLockChange": MessageLookupByLibrary.simpleMessage("Ganti PIN"),
+    "appLockChanged": MessageLookupByLibrary.simpleMessage("PIN diperbarui"),
+    "appLockConfirmNewPin": MessageLookupByLibrary.simpleMessage(
+      "Ketik PIN baru sekali lagi",
+    ),
+    "appLockConfirmPin": MessageLookupByLibrary.simpleMessage(
+      "Ketik sekali lagi",
+    ),
+    "appLockCreatePin": MessageLookupByLibrary.simpleMessage(
+      "Pilih PIN 4 digit",
+    ),
+    "appLockCurrentPin": MessageLookupByLibrary.simpleMessage(
+      "Masukkan PIN saat ini",
+    ),
+    "appLockDisabled": MessageLookupByLibrary.simpleMessage(
+      "Kunci aplikasi mati",
+    ),
+    "appLockEnabled": MessageLookupByLibrary.simpleMessage(
+      "Kunci aplikasi aktif",
+    ),
+    "appLockEnterPin": MessageLookupByLibrary.simpleMessage(
+      "Masukkan PIN Anda",
+    ),
+    "appLockForgot": MessageLookupByLibrary.simpleMessage(
+      "Keluar lalu masuk lagi. Ini menghapus PIN di ponsel ini.",
+    ),
+    "appLockForgotAction": MessageLookupByLibrary.simpleMessage(
+      "Lupa kata sandi?",
+    ),
+    "appLockInvalidPin": MessageLookupByLibrary.simpleMessage(
+      "Gunakan 4 digit",
+    ),
+    "appLockLockout": MessageLookupByLibrary.simpleMessage(
+      "Terlalu banyak percobaan. Tunggu sebentar.",
+    ),
+    "appLockMismatch": MessageLookupByLibrary.simpleMessage(
+      "PIN tidak sama. Coba lagi.",
+    ),
+    "appLockNewPin": MessageLookupByLibrary.simpleMessage("Pilih PIN baru"),
+    "appLockOff": MessageLookupByLibrary.simpleMessage("Mati"),
+    "appLockOffHint": MessageLookupByLibrary.simpleMessage(
+      "PIN 4 digit hanya tersimpan di ponsel ini. Keluar untuk meresetnya.",
+    ),
+    "appLockOn": MessageLookupByLibrary.simpleMessage("Aktif"),
+    "appLockSignOut": MessageLookupByLibrary.simpleMessage("Keluar"),
+    "appLockSignOutFailed": MessageLookupByLibrary.simpleMessage(
+      "Gagal keluar. Coba lagi.",
+    ),
+    "appLockStorageError": MessageLookupByLibrary.simpleMessage(
+      "PIN tidak bisa disimpan di ponsel ini.",
+    ),
+    "appLockSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Minta PIN saat membuka Safini",
+    ),
+    "appLockWrongPin": MessageLookupByLibrary.simpleMessage("PIN tidak cocok"),
+    "appName": MessageLookupByLibrary.simpleMessage("SAFINI"),
+    "appRuleChildChanged": MessageLookupByLibrary.simpleMessage(
+      "Anak yang dipilih berubah. Tutup aturan ini dan buka lagi.",
+    ),
+    "appTimeItem": m4,
+    "appTimeMinutes": m5,
+    "appTimeTab": MessageLookupByLibrary.simpleMessage("Waktu aplikasi"),
+    "approve": MessageLookupByLibrary.simpleMessage("Setujui"),
+    "approvePayCoins": m6,
+    "approvedBy": m7,
+    "approvedLabel": MessageLookupByLibrary.simpleMessage("Disetujui"),
+    "approvedTaskConflict": MessageLookupByLibrary.simpleMessage(
+      "Tugas yang sudah disetujui tidak bisa diubah atau dihapus.",
+    ),
+    "approvedWhen": m8,
+    "apps": MessageLookupByLibrary.simpleMessage("Aplikasi"),
+    "arabic": MessageLookupByLibrary.simpleMessage("Arab"),
+    "askForPrize": MessageLookupByLibrary.simpleMessage("Minta"),
+    "askForSomethingNew": MessageLookupByLibrary.simpleMessage(
+      "Minta sesuatu yang baru, orang tuamu bisa menambahkannya ke toko.",
+    ),
+    "askForThis": MessageLookupByLibrary.simpleMessage("Buka sekarang"),
+    "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
+      "Kalau ingin akunmu dihapus, minta ke orang tuamu.",
+    ),
+    "askToRedo": MessageLookupByLibrary.simpleMessage("Minta ulangi"),
+    "askedToRedoBy": m9,
+    "askedToRedoLabel": MessageLookupByLibrary.simpleMessage("Diminta ulangi"),
+    "avatarItem": MessageLookupByLibrary.simpleMessage("Barang avatar"),
+    "avatarItemsTab": MessageLookupByLibrary.simpleMessage("Barang avatar"),
+    "avatarTabAccessories": MessageLookupByLibrary.simpleMessage("Aksesori"),
+    "avatarTabCharacters": MessageLookupByLibrary.simpleMessage("Karakter"),
+    "avatarTabHead": MessageLookupByLibrary.simpleMessage("Kepala"),
+    "avatarTabVehicles": MessageLookupByLibrary.simpleMessage("Kendaraan"),
+    "averagePerDay": m10,
+    "backToSignIn": MessageLookupByLibrary.simpleMessage("Kembali ke masuk"),
+    "badgeCoins": m11,
+    "badgeTasksDone": m12,
+    "badges": MessageLookupByLibrary.simpleMessage("Lencana"),
+    "blockCompletely": MessageLookupByLibrary.simpleMessage("Blokir total"),
+    "blockSegment": MessageLookupByLibrary.simpleMessage("Blokir"),
+    "bothParentsSee": MessageLookupByLibrary.simpleMessage(
+      "Semua orang dewasa yang diundang melihat tugas yang sama dan bisa menyetujuinya.",
+    ),
+    "budgetEnabled": MessageLookupByLibrary.simpleMessage("Aktif"),
+    "budgetExplanation": MessageLookupByLibrary.simpleMessage(
+      "Saat anggaran habis, aplikasi yang dikelola dijeda. Batas per aplikasi tetap berlaku. Telepon, Pesan, dan aplikasi tanpa aturan Safini tetap bisa dipakai.",
+    ),
+    "budgetMinutesError": MessageLookupByLibrary.simpleMessage(
+      "Masukkan bilangan bulat dari 0 sampai 1440.",
+    ),
+    "budgetMinutesHint": MessageLookupByLibrary.simpleMessage(
+      "0 menit menjeda aplikasi yang dikelola.",
+    ),
+    "budgetNoFreeTime": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada waktu gratis",
+    ),
+    "budgetOffExplanation": MessageLookupByLibrary.simpleMessage(
+      "Hanya batas per aplikasi yang berlaku. Pemakaian hari ini tetap tercatat.",
+    ),
+    "budgetPaused": MessageLookupByLibrary.simpleMessage(
+      "Aplikasi yang dikelola dijeda sampai reset harian.",
+    ),
+    "budgetPausedUntil": m13,
+    "budgetRemaining": MessageLookupByLibrary.simpleMessage("Tersisa"),
+    "budgetResetAt": m14,
+    "budgetScope": MessageLookupByLibrary.simpleMessage(
+      "Untuk aplikasi yang dikelola Safini",
+    ),
+    "budgetUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Info anggaran tidak tersedia. Tarik untuk memuat ulang.",
+    ),
+    "budgetUsageUnknown": MessageLookupByLibrary.simpleMessage(
+      "Laporan pemakaian untuk iPhone segera hadir.",
+    ),
+    "budgetUsedToday": MessageLookupByLibrary.simpleMessage(
+      "Terpakai hari ini",
+    ),
+    "buyIt": MessageLookupByLibrary.simpleMessage("Beli!"),
+    "buyMoreTime": MessageLookupByLibrary.simpleMessage("Beli waktu tambahan"),
+    "buysLabel": MessageLookupByLibrary.simpleMessage("Dapat"),
+    "canBuyExtraTime": MessageLookupByLibrary.simpleMessage(
+      "Boleh beli waktu tambahan",
+    ),
+    "canBuyExtraTimeHint": MessageLookupByLibrary.simpleMessage(
+      "Mati berarti batas harian final",
+    ),
+    "cancel": MessageLookupByLibrary.simpleMessage("Batal"),
+    "catAll": MessageLookupByLibrary.simpleMessage("Semua"),
+    "catFitness": MessageLookupByLibrary.simpleMessage("Olahraga"),
+    "catHealth": MessageLookupByLibrary.simpleMessage("Kesehatan"),
+    "catHome": MessageLookupByLibrary.simpleMessage("Rumah"),
+    "catLearn": MessageLookupByLibrary.simpleMessage("Belajar"),
+    "catLogic": MessageLookupByLibrary.simpleMessage("Logika"),
+    "catOther": MessageLookupByLibrary.simpleMessage("Lainnya"),
+    "catOutdoor": MessageLookupByLibrary.simpleMessage("Luar ruangan"),
+    "catSchool": MessageLookupByLibrary.simpleMessage("Sekolah"),
+    "categoryAll": MessageLookupByLibrary.simpleMessage("Semua"),
+    "categoryFitness": MessageLookupByLibrary.simpleMessage("Olahraga"),
+    "categoryLearn": MessageLookupByLibrary.simpleMessage("Belajar"),
+    "categoryLogic": MessageLookupByLibrary.simpleMessage("Logika"),
+    "changeAvatar": MessageLookupByLibrary.simpleMessage("Ganti avatar"),
+    "changeLanguage": MessageLookupByLibrary.simpleMessage("Ganti bahasa"),
+    "changeOutfit": MessageLookupByLibrary.simpleMessage(
+      "Ganti baju, rambut & lainnya",
+    ),
+    "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Kode undangan anak",
+    ),
+    "childProgressTitle": m15,
+    "childTasksSubtitle": m16,
+    "childUpdatedSuccess": MessageLookupByLibrary.simpleMessage(
+      "Profil anak diperbarui.",
+    ),
+    "chooseFromLibrary": MessageLookupByLibrary.simpleMessage(
+      "Pilih dari galeri",
+    ),
+    "chooseTaskBody": MessageLookupByLibrary.simpleMessage(
+      "Mulai dari rutinitas siap pakai atau buat sendiri.",
+    ),
+    "chooseTaskTitle": MessageLookupByLibrary.simpleMessage("Buat tugas"),
+    "chooseYourRole": MessageLookupByLibrary.simpleMessage("Pilih peranmu"),
+    "cleanTheRoom": MessageLookupByLibrary.simpleMessage("Bersihkan kamar"),
+    "close": MessageLookupByLibrary.simpleMessage("Tutup"),
+    "codeCopied": MessageLookupByLibrary.simpleMessage("Kode disalin"),
+    "codeIsReady": m17,
+    "coinCount": m18,
+    "coinCountShort": m19,
+    "coins": MessageLookupByLibrary.simpleMessage("Koin"),
+    "coinsCount": m20,
+    "coinsPaidAfterApproval": MessageLookupByLibrary.simpleMessage(
+      "Koin hanya dibayarkan setelah Anda menyetujui. Tugas berulang muncul lagi keesokan harinya.",
+    ),
+    "coinsReward": m21,
+    "coinsText": MessageLookupByLibrary.simpleMessage("Koin"),
+    "comingSoon": MessageLookupByLibrary.simpleMessage("Segera hadir!"),
+    "comingSoonSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Kami sedang menambah hal seru. Cek lagi nanti!",
+    ),
+    "completeDailyQuests": MessageLookupByLibrary.simpleMessage(
+      "Selesaikan misi harianmu untuk dapat lebih banyak koin!",
+    ),
+    "completed": MessageLookupByLibrary.simpleMessage("Selesai"),
+    "continueAction": MessageLookupByLibrary.simpleMessage("Lanjut"),
+    "copy": MessageLookupByLibrary.simpleMessage("Salin"),
+    "copyCode": MessageLookupByLibrary.simpleMessage("Salin kode"),
+    "costsLabel": MessageLookupByLibrary.simpleMessage("Harga"),
+    "createAnInviteCode": MessageLookupByLibrary.simpleMessage(
+      "Buat kode undangan",
+    ),
+    "createChildButton": MessageLookupByLibrary.simpleMessage("Buat profil"),
+    "createChildInviteCode": MessageLookupByLibrary.simpleMessage(
+      "Buat kode undangan anak",
+    ),
+    "createChildProfileSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Isi data di bawah untuk menambahkan anak ke keluarga.",
+    ),
+    "createChildProfileTitle": MessageLookupByLibrary.simpleMessage(
+      "Buat profil anak",
+    ),
+    "createFamilyAction": MessageLookupByLibrary.simpleMessage("Buat keluarga"),
+    "createFamilySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Buat ruang keluarga dan undang yang lain",
+    ),
+    "createOrJoinFamily": MessageLookupByLibrary.simpleMessage(
+      "Buat keluarga atau bergabung dengan kode undangan.",
+    ),
+    "createParentInviteCode": MessageLookupByLibrary.simpleMessage(
+      "Buat kode undangan orang tua",
+    ),
+    "createTaskAddButton": MessageLookupByLibrary.simpleMessage("Tambah tugas"),
+    "createTaskCategoryDailyChore": MessageLookupByLibrary.simpleMessage(
+      "Tugas harian",
+    ),
+    "createTaskCategoryEducational": MessageLookupByLibrary.simpleMessage(
+      "Edukasi",
+    ),
+    "createTaskCategoryHobby": MessageLookupByLibrary.simpleMessage("Hobi"),
+    "createTaskCategoryOther": MessageLookupByLibrary.simpleMessage("Lainnya"),
+    "createTaskCategoryTitle": MessageLookupByLibrary.simpleMessage("Kategori"),
+    "createTaskNameHint": MessageLookupByLibrary.simpleMessage(
+      "mis. Rapikan kamarmu",
+    ),
+    "createTaskNameLabel": MessageLookupByLibrary.simpleMessage("Nama tugas"),
+    "createTaskPickEmojiLabel": MessageLookupByLibrary.simpleMessage(
+      "Pilih emoji",
+    ),
+    "createTaskRewardLabel": MessageLookupByLibrary.simpleMessage(
+      "Hadiah (Koin Waktu)",
+    ),
+    "createTaskSaveButton": MessageLookupByLibrary.simpleMessage("Simpan"),
+    "createTaskSheetTitle": MessageLookupByLibrary.simpleMessage("Tugas baru"),
+    "customizeAvatar": MessageLookupByLibrary.simpleMessage("Ubah avatar"),
+    "dailyAllowanceFor": m22,
+    "dailyChore": MessageLookupByLibrary.simpleMessage("Tugas harian"),
+    "dailyLimit": MessageLookupByLibrary.simpleMessage("Batas harian"),
+    "dailyLimitAppRuleMeaning": MessageLookupByLibrary.simpleMessage(
+      "Batas khusus sebuah aplikasi bisa menghentikannya lebih awal.",
+    ),
+    "dailyLimitAvailableMeaning": MessageLookupByLibrary.simpleMessage(
+      "Telepon, Pesan, dan aplikasi tanpa aturan Safini tetap bisa dipakai.",
+    ),
+    "dailyLimitSharedMeaning": MessageLookupByLibrary.simpleMessage(
+      "Satu jatah bersama berlaku untuk semua aplikasi yang dikelola Safini.",
+    ),
+    "dailyLimitValue": m23,
+    "dateToday": MessageLookupByLibrary.simpleMessage("Hari ini"),
+    "dateTomorrow": MessageLookupByLibrary.simpleMessage("Besok"),
+    "dateYesterday": MessageLookupByLibrary.simpleMessage("Kemarin"),
+    "dayStreak": MessageLookupByLibrary.simpleMessage("Hari beruntun"),
+    "deleteAccount": MessageLookupByLibrary.simpleMessage("Hapus akun"),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Hapus akun?",
+    ),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "Sesi Anda sudah tidak berlaku. Masuk lagi sebelum menghapus akun.",
+    ),
+    "deleteAccountParentConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Akun dan data pribadi Anda akan dihapus permanen. Jika Anda satu-satunya orang tua, keluarga dan semua aktivitas anak juga akan dihapus. Tindakan ini tidak bisa dibatalkan.",
+    ),
+    "deleteAccountRetry": MessageLookupByLibrary.simpleMessage(
+      "Penghapusan akun sedang tidak tersedia. Silakan coba lagi.",
+    ),
+    "deleteTaskBody": MessageLookupByLibrary.simpleMessage(
+      "Tindakan ini tidak bisa dibatalkan.",
+    ),
+    "deleteTaskButton": MessageLookupByLibrary.simpleMessage("Hapus"),
+    "deleteTaskTitle": MessageLookupByLibrary.simpleMessage("Hapus tugas?"),
+    "deletingAccount": MessageLookupByLibrary.simpleMessage(
+      "Menghapus akun Anda…",
+    ),
+    "detailsFieldLabel": MessageLookupByLibrary.simpleMessage("Detail"),
+    "detailsSection": MessageLookupByLibrary.simpleMessage("Detail"),
+    "displayNameFallback": MessageLookupByLibrary.simpleMessage(
+      "Orang tua ini",
+    ),
+    "doHomework": MessageLookupByLibrary.simpleMessage("Kerjakan PR"),
+    "doThisNext": MessageLookupByLibrary.simpleMessage("Kerjakan berikutnya"),
+    "doneAction": MessageLookupByLibrary.simpleMessage("Selesai"),
+    "doneTaskSheetTitle": MessageLookupByLibrary.simpleMessage("Tugas selesai"),
+    "doneToday": MessageLookupByLibrary.simpleMessage("Selesai hari ini"),
+    "earnMoreCoins": MessageLookupByLibrary.simpleMessage(
+      "Dapatkan lebih banyak koin",
+    ),
+    "earnedToday": MessageLookupByLibrary.simpleMessage("Didapat hari ini"),
+    "edit": MessageLookupByLibrary.simpleMessage("Ubah"),
+    "editChild": MessageLookupByLibrary.simpleMessage("Ubah anak"),
+    "editMyProfile": MessageLookupByLibrary.simpleMessage("Ubah profil saya"),
+    "editName": m24,
+    "editPrize": MessageLookupByLibrary.simpleMessage("Ubah hadiah"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("Ubah profil"),
+    "editProfileSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Perbarui data anak Anda di bawah.",
+    ),
+    "editTaskSheetTitle": MessageLookupByLibrary.simpleMessage("Ubah tugas"),
+    "educational": MessageLookupByLibrary.simpleMessage("Edukasi"),
+    "emailHint": MessageLookupByLibrary.simpleMessage("anda@contoh.com"),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Email"),
+    "emailRequired": MessageLookupByLibrary.simpleMessage(
+      "Masukkan alamat email yang valid",
+    ),
+    "emailSignInDescription": MessageLookupByLibrary.simpleMessage(
+      "Gunakan email dan kata sandi akun Safini yang sudah ada.",
+    ),
+    "emailSignInTitle": MessageLookupByLibrary.simpleMessage(
+      "Masuk dengan email",
+    ),
+    "emptyActiveBody": MessageLookupByLibrary.simpleMessage(
+      "Tambahkan lewat tombol di bawah.",
+    ),
+    "emptyDoneBody": MessageLookupByLibrary.simpleMessage(
+      "Tugas yang disetujui muncul di sini.",
+    ),
+    "emptyNoActiveTasks": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada tugas aktif",
+    ),
+    "emptyNothingPaidYet": MessageLookupByLibrary.simpleMessage(
+      "Belum ada yang dibayar",
+    ),
+    "emptyNothingToReview": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada yang perlu diperiksa",
+    ),
+    "emptyReviewBody": MessageLookupByLibrary.simpleMessage(
+      "Kiriman baru muncul di sini.",
+    ),
+    "enforcementActive": MessageLookupByLibrary.simpleMessage(
+      "Batas aplikasi berjalan",
+    ),
+    "enforcementAttention": MessageLookupByLibrary.simpleMessage(
+      "Batas aplikasi di ponsel anak perlu perhatian.",
+    ),
+    "enforcementNotConfigured": MessageLookupByLibrary.simpleMessage(
+      "Siapkan batas aplikasi di ponsel anak Anda.",
+    ),
+    "enforcementOffline": MessageLookupByLibrary.simpleMessage(
+      "Perangkat anak offline atau berhenti melapor. Periksa ponselnya.",
+    ),
+    "enforcementSignedOut": MessageLookupByLibrary.simpleMessage(
+      "Anak Anda keluar dari Safini di ponselnya. Batas aplikasi mati sampai ia masuk lagi.",
+    ),
+    "enforcementUnknown": MessageLookupByLibrary.simpleMessage(
+      "Tidak bisa memeriksa perlindungan. Ketuk untuk coba lagi.",
+    ),
+    "english": MessageLookupByLibrary.simpleMessage("Inggris"),
+    "equipped": MessageLookupByLibrary.simpleMessage("DIPAKAI"),
+    "everyAppSetUp": MessageLookupByLibrary.simpleMessage(
+      "Semua aplikasi sudah diatur",
+    ),
+    "everythingIsWithParent": MessageLookupByLibrary.simpleMessage(
+      "Semua ada di orang tuamu",
+    ),
+    "everythingSent": MessageLookupByLibrary.simpleMessage("Semua terkirim"),
+    "expiresLabel": m25,
+    "expiresTonight": MessageLookupByLibrary.simpleMessage(
+      "Pakai hari ini, hangus tengah malam.",
+    ),
+    "extraAccessory": MessageLookupByLibrary.simpleMessage("Aksesori"),
+    "extraBackpack": MessageLookupByLibrary.simpleMessage("Ransel"),
+    "extraHair": MessageLookupByLibrary.simpleMessage("Rambut"),
+    "extraHead": MessageLookupByLibrary.simpleMessage("Kepala"),
+    "extraOutfit": MessageLookupByLibrary.simpleMessage("Baju"),
+    "extraVehicle": MessageLookupByLibrary.simpleMessage("Kendaraan"),
+    "extrasFootnote": MessageLookupByLibrary.simpleMessage(
+      "Ekstra hanya bayar koin sekali. Tidak mengubah tugasmu.",
+    ),
+    "extrasSection": MessageLookupByLibrary.simpleMessage("Ekstra"),
+    "faceSection": MessageLookupByLibrary.simpleMessage("Wajah"),
+    "family": MessageLookupByLibrary.simpleMessage("Keluarga"),
+    "familyAdmin": MessageLookupByLibrary.simpleMessage("Admin keluarga"),
+    "familyDecisionSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Buat ruang keluarga Anda dan undang anak-anak untuk mulai mengumpulkan waktu layar.",
+    ),
+    "familyLabel": MessageLookupByLibrary.simpleMessage("Keluarga"),
+    "finiActAlone": MessageLookupByLibrary.simpleMessage(
+      "Biarkan Fini bertindak sendiri",
+    ),
+    "finiActAloneSub": MessageLookupByLibrary.simpleMessage(
+      "Mati: setiap perubahan menunggu Anda sebagai kartu",
+    ),
+    "finiActivity": MessageLookupByLibrary.simpleMessage("Aktivitas"),
+    "finiActivityEmpty": MessageLookupByLibrary.simpleMessage(
+      "Belum ada. Tindakan Fini muncul di sini, dengan tombol Urungkan.",
+    ),
+    "finiActivitySub": m26,
+    "finiAddGoal": MessageLookupByLibrary.simpleMessage("Tambah target"),
+    "finiAddGoalFor": m27,
+    "finiAllSet": MessageLookupByLibrary.simpleMessage(
+      "Semua siap! Awal yang hebat.",
+    ),
+    "finiAllowApp": m28,
+    "finiAlwaysAsks": MessageLookupByLibrary.simpleMessage(
+      "Selalu bertanya ke Anda",
+    ),
+    "finiAppCantSort": m29,
+    "finiAppCategoryEducation": MessageLookupByLibrary.simpleMessage("Belajar"),
+    "finiAppCategoryGames": MessageLookupByLibrary.simpleMessage("Gim"),
+    "finiAppCategoryOther": MessageLookupByLibrary.simpleMessage("Tanpa batas"),
+    "finiAppCategoryShortVideo": MessageLookupByLibrary.simpleMessage(
+      "Video pendek",
+    ),
+    "finiAppCategorySocial": MessageLookupByLibrary.simpleMessage(
+      "Media sosial",
+    ),
+    "finiAppCategoryVideo": MessageLookupByLibrary.simpleMessage("Video"),
+    "finiAppSortedBlocked": MessageLookupByLibrary.simpleMessage(
+      "Waktu itu sedang diblokir, jadi aplikasinya juga.",
+    ),
+    "finiAppSortedShares": m30,
+    "finiApprove": MessageLookupByLibrary.simpleMessage("Setujui"),
+    "finiAskApprove": MessageLookupByLibrary.simpleMessage(
+      "Setujui tugas ini?",
+    ),
+    "finiAskCoins": MessageLookupByLibrary.simpleMessage(
+      "Koin melebihi hadiah tugas",
+    ),
+    "finiAskGeneric": MessageLookupByLibrary.simpleMessage("Fini punya saran"),
+    "finiAskGrant": m31,
+    "finiAskLimit": m32,
+    "finiAskRaise": MessageLookupByLibrary.simpleMessage(
+      "Menaikkan batas apa pun",
+    ),
+    "finiAskRaiseLimit": m33,
+    "finiAskReason": m34,
+    "finiAskReject": MessageLookupByLibrary.simpleMessage("Menolak tugas"),
+    "finiAskSortApp": m35,
+    "finiAskSortedApp": m36,
+    "finiAskUnblock": MessageLookupByLibrary.simpleMessage(
+      "Membuka blokir aplikasi",
+    ),
+    "finiDayEarlier": MessageLookupByLibrary.simpleMessage("Sebelumnya"),
+    "finiDayToday": MessageLookupByLibrary.simpleMessage("Hari ini"),
+    "finiDidAllowApp": m37,
+    "finiDidApprove": MessageLookupByLibrary.simpleMessage("Menyetujui tugas"),
+    "finiDidBlock": m38,
+    "finiDidGoal": MessageLookupByLibrary.simpleMessage("Membuat draf target"),
+    "finiDidGrant": m39,
+    "finiDidLimit": m40,
+    "finiDidMessage": m41,
+    "finiDidMoveApp": m42,
+    "finiDidReject": MessageLookupByLibrary.simpleMessage(
+      "Mengembalikan tugas",
+    ),
+    "finiDidSortApp": m43,
+    "finiDidTasks": MessageLookupByLibrary.simpleMessage(
+      "Menyarankan tugas baru",
+    ),
+    "finiDidUnblock": m44,
+    "finiDone": MessageLookupByLibrary.simpleMessage("Selesai"),
+    "finiGive": m45,
+    "finiGoalsHeader": MessageLookupByLibrary.simpleMessage("Target"),
+    "finiIosNote": MessageLookupByLibrary.simpleMessage(
+      "Batas berfungsi; rencana bertahap butuh Android untuk saat ini.",
+    ),
+    "finiIosSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Rencana mingguan Fini belum ada di iPhone. Sementara itu, batas harian dan tugas sudah berfungsi.",
+    ),
+    "finiIosSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini segera hadir di mode anak iPhone",
+    ),
+    "finiKeepWithPro": MessageLookupByLibrary.simpleMessage(
+      "Lanjutkan dengan Fini Pro",
+    ),
+    "finiNeedsProBody": MessageLookupByLibrary.simpleMessage(
+      "Batas dan tugas Anda sudah berjalan. Mulai uji coba gratis dan Fini menurunkan rencana tiap Senin.",
+    ),
+    "finiNeedsProTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini menjalankan rencana dengan Safini Pro",
+    ),
+    "finiNeedsYou": MessageLookupByLibrary.simpleMessage("Butuh Anda"),
+    "finiNeverNames": MessageLookupByLibrary.simpleMessage(
+      "Tidak pernah nama atau foto anak",
+    ),
+    "finiNewApp": MessageLookupByLibrary.simpleMessage("Aplikasi baru"),
+    "finiNextAppLock": MessageLookupByLibrary.simpleMessage(
+      "Atur PIN agar hanya Anda yang bisa membuka Safini.",
+    ),
+    "finiNextChild": MessageLookupByLibrary.simpleMessage(
+      "Ayo tambahkan anak Anda dulu.",
+    ),
+    "finiNextLimit": MessageLookupByLibrary.simpleMessage(
+      "Berapa waktu layar per hari yang cukup?",
+    ),
+    "finiNextPhone": m46,
+    "finiNextPrize": MessageLookupByLibrary.simpleMessage(
+      "Tambah hadiah yang layak ditabung.",
+    ),
+    "finiNextTask": MessageLookupByLibrary.simpleMessage(
+      "Tambah tugas pertama. Tugas menghasilkan koin.",
+    ),
+    "finiNoChild": MessageLookupByLibrary.simpleMessage(
+      "Tambahkan anak Anda untuk bertemu Fini.",
+    ),
+    "finiNotAGame": MessageLookupByLibrary.simpleMessage("Bukan gim"),
+    "finiNotConnected": m47,
+    "finiNotInCategory": m48,
+    "finiNotNow": MessageLookupByLibrary.simpleMessage("Nanti"),
+    "finiNotToday": MessageLookupByLibrary.simpleMessage("Tidak hari ini"),
+    "finiOnItsOwn": MessageLookupByLibrary.simpleMessage("Mandiri"),
+    "finiPauseFor": m49,
+    "finiPauseNote": MessageLookupByLibrary.simpleMessage(
+      "Menjeda membuat semua aturan tetap seperti sekarang.",
+    ),
+    "finiPausedBody": MessageLookupByLibrary.simpleMessage(
+      "Uji coba gratis sudah berakhir. Semua batas tetap seperti semula.",
+    ),
+    "finiPausedTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini sedang istirahat. Aturan Anda tetap berjalan.",
+    ),
+    "finiPickGoal": MessageLookupByLibrary.simpleMessage("Pilih target"),
+    "finiPromise": MessageLookupByLibrary.simpleMessage(
+      "Saya tidak pernah melonggarkan batas tanpa bertanya.",
+    ),
+    "finiReportOverline": MessageLookupByLibrary.simpleMessage(
+      "Laporan Minggu",
+    ),
+    "finiReportTitle": m50,
+    "finiResultAccepted": MessageLookupByLibrary.simpleMessage("Anda setuju"),
+    "finiResultDismissed": MessageLookupByLibrary.simpleMessage("Anda menolak"),
+    "finiResultRefused": MessageLookupByLibrary.simpleMessage(
+      "Tidak diizinkan, jadi tidak dijalankan",
+    ),
+    "finiResultUndone": MessageLookupByLibrary.simpleMessage("Diurungkan"),
+    "finiResumeFor": m51,
+    "finiRuleLower": MessageLookupByLibrary.simpleMessage(
+      "Turunkan batas sesuai rencana",
+    ),
+    "finiRuleLowerSub": MessageLookupByLibrary.simpleMessage(
+      "Tidak pernah lebih cepat dari tempo pilihan Anda",
+    ),
+    "finiRulePhoto": MessageLookupByLibrary.simpleMessage("Periksa bukti foto"),
+    "finiRulePhotoSub": MessageLookupByLibrary.simpleMessage(
+      "Hanya menyetujui foto yang jelas; jika tidak, bertanya ke Anda",
+    ),
+    "finiRuleSort": MessageLookupByLibrary.simpleMessage(
+      "Kelompokkan aplikasi baru",
+    ),
+    "finiRuleSortSub": MessageLookupByLibrary.simpleMessage(
+      "Gim baru langsung mendapat batas",
+    ),
+    "finiRuleTime": MessageLookupByLibrary.simpleMessage("Beri waktu tambahan"),
+    "finiRuleTimeSub": m52,
+    "finiRuleUsage": MessageLookupByLibrary.simpleMessage(
+      "Setujui tugas dengan bukti aplikasi",
+    ),
+    "finiRuleUsageSub": MessageLookupByLibrary.simpleMessage(
+      "Duolingo 10 mnt selesai? Dibayar. Bisa diurungkan 24 jam",
+    ),
+    "finiStatusNoGoals": m53,
+    "finiStatusOnTrack": m54,
+    "finiStatusPaused": m55,
+    "finiStatusPending": m56,
+    "finiStatusSuggest": m57,
+    "finiSwitchesOn": m58,
+    "finiThingsToday": m59,
+    "finiTrialPill": m60,
+    "finiTryPro": MessageLookupByLibrary.simpleMessage(
+      "Coba Safini Pro gratis",
+    ),
+    "finiUndo": MessageLookupByLibrary.simpleMessage("Urungkan"),
+    "finiUsageProof": m61,
+    "finiWhatItCanDo": MessageLookupByLibrary.simpleMessage(
+      "Yang bisa dilakukan Fini",
+    ),
+    "finiWhatItLookedAt": MessageLookupByLibrary.simpleMessage(
+      "Yang diperiksa",
+    ),
+    "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
+      "Supaya Safini tetap aktif. Orang tuamu diberi tahu kalau dimatikan.",
+    ),
+    "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
+      "Supaya aku bisa menjeda aplikasi saat waktunya habis.",
+    ),
+    "finiWhyUsage": MessageLookupByLibrary.simpleMessage(
+      "Supaya aku tahu aplikasi mana yang terbuka dan bisa menghitung waktu.",
+    ),
+    "footerText": MessageLookupByLibrary.simpleMessage(
+      "Waktu layar aman untuk anak cerdas",
+    ),
+    "free": MessageLookupByLibrary.simpleMessage("GRATIS"),
+    "freeLimitApps": MessageLookupByLibrary.simpleMessage(
+      "Paket gratis membatasi lima aplikasi per anak. Dengan Safini Pro Anda bisa membatasi semua aplikasi.",
+    ),
+    "freeLimitChildren": MessageLookupByLibrary.simpleMessage(
+      "Paket gratis untuk satu anak. Dengan Safini Pro Anda bisa menambahkan semua anak di keluarga.",
+    ),
+    "freeLimitParents": MessageLookupByLibrary.simpleMessage(
+      "Paket gratis untuk satu orang tua. Dengan Safini Pro orang tua kedua bisa bergabung.",
+    ),
+    "freeLimitSeePro": MessageLookupByLibrary.simpleMessage("Lihat Safini Pro"),
+    "freeLimitTasks": MessageLookupByLibrary.simpleMessage(
+      "Paket gratis mengulang lima tugas per anak. Dengan Safini Pro semua tugas bisa berulang.",
+    ),
+    "freeLimitTitle": MessageLookupByLibrary.simpleMessage(
+      "Itu batas paket gratis",
+    ),
+    "freeLimitWeb": MessageLookupByLibrary.simpleMessage(
+      "Paket dikelola di akun Safini Anda.",
+    ),
+    "french": MessageLookupByLibrary.simpleMessage("Prancis"),
+    "fri": MessageLookupByLibrary.simpleMessage("JUM"),
+    "friends": MessageLookupByLibrary.simpleMessage("Teman"),
+    "friendsAdd": MessageLookupByLibrary.simpleMessage("Tambah teman"),
+    "friendsAddHint": MessageLookupByLibrary.simpleMessage(
+      "Ketik ID Safini 6 digit miliknya.",
+    ),
+    "friendsAddTitle": MessageLookupByLibrary.simpleMessage("Tambah teman"),
+    "friendsAlready": MessageLookupByLibrary.simpleMessage(
+      "Kalian sudah berteman.",
+    ),
+    "friendsCopied": MessageLookupByLibrary.simpleMessage("ID disalin"),
+    "friendsCopy": MessageLookupByLibrary.simpleMessage("Salin"),
+    "friendsEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "Minta ID Safini temanmu dan tambahkan di sini.",
+    ),
+    "friendsEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Belum ada teman",
+    ),
+    "friendsError": MessageLookupByLibrary.simpleMessage(
+      "Teman gagal dimuat. Tarik untuk coba lagi.",
+    ),
+    "friendsInvalid": MessageLookupByLibrary.simpleMessage(
+      "Masukkan ke-6 digit.",
+    ),
+    "friendsNotFound": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada yang punya ID itu.",
+    ),
+    "friendsPrizes": m62,
+    "friendsRemove": MessageLookupByLibrary.simpleMessage("Hapus"),
+    "friendsRemoveBody": MessageLookupByLibrary.simpleMessage(
+      "Kamu bisa menambahkannya lagi dengan ID-nya.",
+    ),
+    "friendsRemoveTitle": m63,
+    "friendsRowSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Lihat kabar teman-temanmu",
+    ),
+    "friendsSortLevel": MessageLookupByLibrary.simpleMessage("Menurut level"),
+    "friendsSortRecent": MessageLookupByLibrary.simpleMessage("Terbaru"),
+    "friendsTasksToday": m64,
+    "friendsYourId": MessageLookupByLibrary.simpleMessage("ID Safini-mu"),
+    "friendsYourIdHint": MessageLookupByLibrary.simpleMessage(
+      "Temanmu mengetik ini untuk menambahkanmu.",
+    ),
+    "friendsYourself": MessageLookupByLibrary.simpleMessage(
+      "Itu ID-mu sendiri.",
+    ),
+    "genderBoy": MessageLookupByLibrary.simpleMessage("Laki-laki"),
+    "genderGirl": MessageLookupByLibrary.simpleMessage("Perempuan"),
+    "genderOptional": MessageLookupByLibrary.simpleMessage(
+      "Jenis kelamin (opsional)",
+    ),
+    "genericErrorRetry": MessageLookupByLibrary.simpleMessage(
+      "Terjadi kesalahan. Silakan coba lagi.",
+    ),
+    "german": MessageLookupByLibrary.simpleMessage("Jerman"),
+    "gettingStartedCount": m65,
+    "gettingStartedHide": MessageLookupByLibrary.simpleMessage("Sembunyikan"),
+    "gettingStartedTitle": MessageLookupByLibrary.simpleMessage("Mulai"),
+    "goToMyFamily": MessageLookupByLibrary.simpleMessage("Ke keluarga saya"),
+    "goToTasks": MessageLookupByLibrary.simpleMessage("Ke tugas"),
+    "goalADayTogether": MessageLookupByLibrary.simpleMessage(
+      "per hari, semuanya digabung",
+    ),
+    "goalAdded": MessageLookupByLibrary.simpleMessage("Ditambahkan"),
+    "goalBedtime": MessageLookupByLibrary.simpleMessage("Waktu tidur"),
+    "goalDinner": MessageLookupByLibrary.simpleMessage(
+      "Makan malam tanpa layar",
+    ),
+    "goalFrom": MessageLookupByLibrary.simpleMessage("Dari"),
+    "goalGames": MessageLookupByLibrary.simpleMessage("Kurangi gim"),
+    "goalGamesSub": MessageLookupByLibrary.simpleMessage(
+      "Roblox, Minecraft, Brawl Stars…",
+    ),
+    "goalHomework": MessageLookupByLibrary.simpleMessage("PR dulu"),
+    "goalHomeworkDetail": MessageLookupByLibrary.simpleMessage(
+      "Gim tetap tertutup sampai satu tugas belajar disetujui.",
+    ),
+    "goalHomeworkSub": MessageLookupByLibrary.simpleMessage(
+      "Gim terbuka setelah PR selesai",
+    ),
+    "goalJumpNote": MessageLookupByLibrary.simpleMessage(
+      "Melewati sisa tahapan. Mungkin ada penolakan di hari-hari awal.",
+    ),
+    "goalJumpNow": m66,
+    "goalLearning": MessageLookupByLibrary.simpleMessage(
+      "Aplikasi belajar bebas",
+    ),
+    "goalLearningDetail": MessageLookupByLibrary.simpleMessage(
+      "Aplikasi belajar tidak pernah dihitung dalam batas.",
+    ),
+    "goalLearningSub": MessageLookupByLibrary.simpleMessage(
+      "Duolingo tidak dihitung",
+    ),
+    "goalMinutesADay": m67,
+    "goalNoMoreThan": MessageLookupByLibrary.simpleMessage("Maksimal"),
+    "goalPlanAtTarget": m68,
+    "goalPlanIphone": m69,
+    "goalPlanNow": m70,
+    "goalPlanStepping": m71,
+    "goalPlanText": m72,
+    "goalPlanWaitingPhone": m73,
+    "goalPlanWatching": MessageLookupByLibrary.simpleMessage(
+      "Saya amati pemakaian 3 hari dulu, lalu merencanakan langkahnya.",
+    ),
+    "goalPlanWatchingDays": m74,
+    "goalPoolNote": MessageLookupByLibrary.simpleMessage(
+      "Fini memasukkan aplikasi ke target ini sambil mengenalinya.",
+    ),
+    "goalRemove": MessageLookupByLibrary.simpleMessage("Hapus target"),
+    "goalRemoveNote": MessageLookupByLibrary.simpleMessage(
+      "Batas yang sudah dipasang tetap seperti semula.",
+    ),
+    "goalSchool": MessageLookupByLibrary.simpleMessage("Jam sekolah"),
+    "goalScreensOff": m75,
+    "goalScrolling": MessageLookupByLibrary.simpleMessage("Kurangi scroll"),
+    "goalScrollingSub": MessageLookupByLibrary.simpleMessage(
+      "TikTok, Shorts, Reels",
+    ),
+    "goalThePlan": MessageLookupByLibrary.simpleMessage("Rencananya"),
+    "goalUntil": MessageLookupByLibrary.simpleMessage("Sampai"),
+    "goalVideo": MessageLookupByLibrary.simpleMessage("Kurangi video"),
+    "goalVideoSub": MessageLookupByLibrary.simpleMessage(
+      "YouTube, bukan Shorts · segera",
+    ),
+    "goalWeekN": m76,
+    "goalWeekNow": MessageLookupByLibrary.simpleMessage("kini"),
+    "goalWeekendExtra": MessageLookupByLibrary.simpleMessage(
+      "Tambahan akhir pekan",
+    ),
+    "goalWeekendExtraSub": MessageLookupByLibrary.simpleMessage(
+      "+30 mnt Sabtu dan Minggu",
+    ),
+    "goalWindow": m77,
+    "goalWindowDays": MessageLookupByLibrary.simpleMessage("Hari"),
+    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Selamat siang"),
+    "goodEvening": MessageLookupByLibrary.simpleMessage("Selamat sore"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("Selamat pagi"),
+    "goodNight": MessageLookupByLibrary.simpleMessage("Selamat malam"),
+    "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
+      "Google Web Client ID tidak ada. Atur GOOGLE_WEB_CLIENT_ID (klien Web OAuth dari Google Cloud).",
+    ),
+    "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
+      "Tahan untuk menandai selesai",
+    ),
+    "home": MessageLookupByLibrary.simpleMessage("Beranda"),
+    "howDailyLimitWorks": MessageLookupByLibrary.simpleMessage(
+      "Cara kerja batas harian",
+    ),
+    "iconSection": MessageLookupByLibrary.simpleMessage("Ikon"),
+    "imAKid": MessageLookupByLibrary.simpleMessage("Aku anak!"),
+    "imAParent": MessageLookupByLibrary.simpleMessage("Saya orang tua"),
+    "inTheFamilySince": MessageLookupByLibrary.simpleMessage(
+      "Di keluarga sejak",
+    ),
+    "indonesian": MessageLookupByLibrary.simpleMessage("Indonesia"),
+    "installedAppsAddBody": MessageLookupByLibrary.simpleMessage(
+      "Tambahkan ke batas ponsel ini. Batas harian bisa diatur setelahnya.",
+    ),
+    "installedAppsAddTitle": m78,
+    "installedAppsAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
+      "Selalu diizinkan",
+    ),
+    "installedAppsAlwaysAllowedInfo": MessageLookupByLibrary.simpleMessage(
+      "Telepon, Pesan, dan Pengaturan selalu diizinkan agar anak Anda selalu bisa menghubungi Anda.",
+    ),
+    "installedAppsBlockCompletely": MessageLookupByLibrary.simpleMessage(
+      "Blokir total",
+    ),
+    "installedAppsBlockedSnack": m79,
+    "installedAppsCount": m80,
+    "installedAppsEmptyBody": m81,
+    "installedAppsEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Belum ada aplikasi tersinkron",
+    ),
+    "installedAppsIosBody": m82,
+    "installedAppsIosTitle": MessageLookupByLibrary.simpleMessage(
+      "Aplikasi iPhone tidak tampil di sini",
+    ),
+    "installedAppsLastSynced": m83,
+    "installedAppsLimited": MessageLookupByLibrary.simpleMessage("Dibatasi"),
+    "installedAppsNoMatch": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada aplikasi yang cocok.",
+    ),
+    "installedAppsNotControllable": MessageLookupByLibrary.simpleMessage(
+      "Safini belum bisa membatasi aplikasi ini.",
+    ),
+    "installedAppsSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Cari aplikasi terpasang",
+    ),
+    "installedAppsSetLimit": MessageLookupByLibrary.simpleMessage(
+      "Atur batas harian",
+    ),
+    "installedAppsSubtitle": m84,
+    "installedAppsTapHint": MessageLookupByLibrary.simpleMessage(
+      "Ketuk aplikasi yang Anda kenal untuk membatasi atau memblokirnya.",
+    ),
+    "installedAppsTitle": MessageLookupByLibrary.simpleMessage(
+      "Aplikasi terpasang",
+    ),
+    "introAge": MessageLookupByLibrary.simpleMessage("Usia"),
+    "introBadgeBold": MessageLookupByLibrary.simpleMessage("Tegas"),
+    "introBadgeGentle": MessageLookupByLibrary.simpleMessage("Pelan"),
+    "introBadgeRecommended": MessageLookupByLibrary.simpleMessage("Disarankan"),
+    "introBuildMyPlan": MessageLookupByLibrary.simpleMessage("Buat rencanaku"),
+    "introBuildPlanFor": MessageLookupByLibrary.simpleMessage("Buat rencana"),
+    "introBuilding": MessageLookupByLibrary.simpleMessage(
+      "Fini sedang membuat rencana",
+    ),
+    "introByDate": m85,
+    "introEarnHow": MessageLookupByLibrary.simpleMessage(
+      "Tugas menghasilkan koin, koin membeli menit.",
+    ),
+    "introEarnRule": MessageLookupByLibrary.simpleMessage(
+      "Maksimal 30 menit per hari",
+    ),
+    "introEarnTitle": MessageLookupByLibrary.simpleMessage(
+      "Dapatkan waktu tambahan",
+    ),
+    "introFiniHello": MessageLookupByLibrary.simpleMessage(
+      "Hai, aku Fini. Tiga pertanyaan singkat, lalu aku buat rencana yang pas untuk keluarga Anda.",
+    ),
+    "introFourToSix": MessageLookupByLibrary.simpleMessage("4 sampai 6 jam"),
+    "introFromTomorrow": MessageLookupByLibrary.simpleMessage("mulai besok"),
+    "introFunAppsBy": m86,
+    "introFunAppsNow": MessageLookupByLibrary.simpleMessage(
+      "Aplikasi hiburan mulai besok",
+    ),
+    "introGoalCount": m87,
+    "introGoalsSub": m88,
+    "introGoodNews": MessageLookupByLibrary.simpleMessage("KABAR BAIKNYA"),
+    "introGoodNewsBody": m89,
+    "introGuessNote": m90,
+    "introHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "Saya sudah punya akun",
+    ),
+    "introHonest": MessageLookupByLibrary.simpleMessage("Mari jujur sejenak"),
+    "introHowDailyBody": m91,
+    "introHowDailyTitle": m92,
+    "introHowDailyWhen": MessageLookupByLibrary.simpleMessage("TIAP HARI"),
+    "introHowMondayBody": MessageLookupByLibrary.simpleMessage(
+      "Batas turun sedikit tiap minggu. Anda dapat laporan singkat tiap Minggu.",
+    ),
+    "introHowMondayTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini mengambil satu langkah kecil",
+    ),
+    "introHowMondayWhen": MessageLookupByLibrary.simpleMessage("TIAP SENIN"),
+    "introHowSub": MessageLookupByLibrary.simpleMessage(
+      "Atur sekali saja. Setelah itu sekitar satu menit per hari.",
+    ),
+    "introHowTitle": MessageLookupByLibrary.simpleMessage(
+      "Cara rencana berjalan",
+    ),
+    "introHowTodayBody": m93,
+    "introHowTodayTitle": m94,
+    "introHowTodayWhen": MessageLookupByLibrary.simpleMessage(
+      "HARI INI · 2 MENIT",
+    ),
+    "introImAChild": MessageLookupByLibrary.simpleMessage("Aku anak"),
+    "introInCharge": MessageLookupByLibrary.simpleMessage(
+      "Anda selalu memegang kendali. Ubah batas atau beri waktu tambahan sekali ketuk.",
+    ),
+    "introIphoneBetaBadge": MessageLookupByLibrary.simpleMessage("Beta"),
+    "introIphoneBetaBody": MessageLookupByLibrary.simpleMessage(
+      "Tugas dan batas aplikasi sudah berfungsi di iPhone, jadi Anda bisa mencoba Safini sekarang. Beberapa fitur mungkin belum ada.",
+    ),
+    "introIphoneBetaPro": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro untuk iPhone segera hadir.",
+    ),
+    "introIphoneBetaStayTuned": MessageLookupByLibrary.simpleMessage(
+      "Nantikan: kami kabari saat sudah siap.",
+    ),
+    "introIphoneBetaTitle": MessageLookupByLibrary.simpleMessage(
+      "Mode anak di iPhone masih beta",
+    ),
+    "introKidPhoneBody": MessageLookupByLibrary.simpleMessage(
+      "Kami akan menyiapkan mode anak untuk ponsel itu.",
+    ),
+    "introKidPhoneTitle": m95,
+    "introKidPhoneTitleNoName": MessageLookupByLibrary.simpleMessage(
+      "Ponsel apa yang dipakai anak Anda?",
+    ),
+    "introMakePlan": MessageLookupByLibrary.simpleMessage(
+      "Buat rencana untuk anak saya",
+    ),
+    "introNeverCount": MessageLookupByLibrary.simpleMessage(
+      "Telepon, pesan, peta, dan aplikasi belajar seperti Duolingo tidak pernah dihitung.",
+    ),
+    "introNow": MessageLookupByLibrary.simpleMessage("Sekarang"),
+    "introOverSix": MessageLookupByLibrary.simpleMessage("Lebih dari 6 jam"),
+    "introPaceBody": m96,
+    "introPaceGentle": MessageLookupByLibrary.simpleMessage("Pelan"),
+    "introPaceGentleSub": m97,
+    "introPaceNow": MessageLookupByLibrary.simpleMessage("Langsung"),
+    "introPaceNowSub": MessageLookupByLibrary.simpleMessage(
+      "Mulai besok. Minggu pertama mungkin agak berat",
+    ),
+    "introPaceSteady": MessageLookupByLibrary.simpleMessage("Stabil"),
+    "introPaceSteadySub": m98,
+    "introPaceTitle": MessageLookupByLibrary.simpleMessage(
+      "Seberapa cepat Fini sebaiknya bergerak?",
+    ),
+    "introPainSub": MessageLookupByLibrary.simpleMessage(
+      "Pilih semua yang sesuai. Masing-masing jadi target yang dijalankan Fini.",
+    ),
+    "introPainTitle": MessageLookupByLibrary.simpleMessage(
+      "Apa yang paling sulit sekarang?",
+    ),
+    "introPlanCardTitle": m99,
+    "introPlanHeadline": m100,
+    "introPlanHeadlineNow": m101,
+    "introPlanReady": MessageLookupByLibrary.simpleMessage("Rencana siap"),
+    "introPlanSub": MessageLookupByLibrary.simpleMessage(
+      "Satu langkah kecil tiap Senin. Ini fungsi tiap target.",
+    ),
+    "introPlanSummary": m102,
+    "introPreviewCoins": MessageLookupByLibrary.simpleMessage("+15 koin"),
+    "introPreviewHomework": MessageLookupByLibrary.simpleMessage(
+      "PR selesai ✓",
+    ),
+    "introPreviewToday": m103,
+    "introPreviewUsed": MessageLookupByLibrary.simpleMessage(
+      "1j 15m dari 2j terpakai",
+    ),
+    "introReaches": m104,
+    "introRowAge": m105,
+    "introRowAgeNote": MessageLookupByLibrary.simpleMessage("dimuat"),
+    "introRowAnswers": MessageLookupByLibrary.simpleMessage(
+      "Membaca jawaban Anda",
+    ),
+    "introRowSort": MessageLookupByLibrary.simpleMessage(
+      "Mengelompokkan aplikasi per target",
+    ),
+    "introRowSteps": m106,
+    "introSaveBody": MessageLookupByLibrary.simpleMessage(
+      "Kami membuat keluarga Anda dari rencana ini, jadi tidak perlu mengisi dua kali.",
+    ),
+    "introSavePlan": MessageLookupByLibrary.simpleMessage("Simpan rencana"),
+    "introSaveTitle": MessageLookupByLibrary.simpleMessage(
+      "Simpan rencana ke akun Anda",
+    ),
+    "introScreenTimeBody": m107,
+    "introScreenTimeTitle": m108,
+    "introSeePlan": MessageLookupByLibrary.simpleMessage("Lihat rencana"),
+    "introSetGoals": m109,
+    "introSettingUp": MessageLookupByLibrary.simpleMessage(
+      "Menyiapkan rencana…",
+    ),
+    "introSetupFailed": MessageLookupByLibrary.simpleMessage(
+      "Rencana tersimpan di ponsel ini. Periksa koneksi dan coba lagi.",
+    ),
+    "introStepOf": m110,
+    "introTruthLead": m111,
+    "introTruthMath": m112,
+    "introTruthTail": MessageLookupByLibrary.simpleMessage(
+      "di depan layar, siang dan malam, sebelum usia 18.",
+    ),
+    "introTwoToFour": MessageLookupByLibrary.simpleMessage("2 sampai 4 jam"),
+    "introUnderTwo": MessageLookupByLibrary.simpleMessage("Kurang dari 2 jam"),
+    "introWeekCount": m113,
+    "introWelcomeBody": MessageLookupByLibrary.simpleMessage(
+      "Anak mendapatkan waktu layar lewat tugas nyata. Anda atur aturannya sekali, Fini menjalankannya setiap hari.",
+    ),
+    "introWelcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Waktu layar tanpa pertengkaran.",
+    ),
+    "introWhoTitle": MessageLookupByLibrary.simpleMessage(
+      "Rencana ini untuk siapa?",
+    ),
+    "introWindowHow": MessageLookupByLibrary.simpleMessage(
+      "Telepon dan pesan ke keluarga tetap bisa.",
+    ),
+    "introYears": m114,
+    "inviteAParent": MessageLookupByLibrary.simpleMessage("Undang orang tua"),
+    "inviteAParentBody": MessageLookupByLibrary.simpleMessage(
+      "Pasang Safini, masuk, lalu masukkan kode ini.",
+    ),
+    "inviteChildOrRefresh": MessageLookupByLibrary.simpleMessage(
+      "Undang anak atau muat ulang setelah menautkan anggota keluarga.",
+    ),
+    "inviteCodeCopied": MessageLookupByLibrary.simpleMessage(
+      "Kode undangan disalin",
+    ),
+    "inviteCodeValid": MessageLookupByLibrary.simpleMessage(
+      "Kode undangan · berlaku 24 jam",
+    ),
+    "invited": MessageLookupByLibrary.simpleMessage("Diundang"),
+    "iosAppCatalogBody": m115,
+    "iosAppCatalogNoMatch": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada aplikasi yang cocok.",
+    ),
+    "iosAppCatalogSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Cari di katalog aplikasi",
+    ),
+    "iosInventoryAllow": MessageLookupByLibrary.simpleMessage(
+      "Bagikan aplikasi terpasang",
+    ),
+    "iosInventoryCached": MessageLookupByLibrary.simpleMessage(
+      "Ini daftar aplikasi terakhir yang berhasil disinkronkan. Buka Safini di iPhone anak untuk memperbarui akses.",
+    ),
+    "iosInventoryEmpty": MessageLookupByLibrary.simpleMessage(
+      "iPhone ini tidak melaporkan aplikasi terpasang.",
+    ),
+    "iosInventoryNotInstalled": MessageLookupByLibrary.simpleMessage(
+      "Tidak terpasang di iPhone ini",
+    ),
+    "iosInventoryPermission": MessageLookupByLibrary.simpleMessage(
+      "Izinkan akses data aplikasi untuk membagikan daftar aplikasi ke orang tuamu.",
+    ),
+    "iosInventoryPrivacy": MessageLookupByLibrary.simpleMessage(
+      "Dengan izinmu, Safini membagikan nama dan ID aplikasi ke orang tuamu. Laporan pemakaian tetap di iPhone ini.",
+    ),
+    "iosInventorySetup": MessageLookupByLibrary.simpleMessage(
+      "Siapkan berbagi aplikasi di iPhone anak untuk melihat daftar lengkapnya. Katalog di bawah tidak menunjukkan aplikasi mana yang terpasang.",
+    ),
+    "iosInventoryTitle": MessageLookupByLibrary.simpleMessage(
+      "Aplikasi terpasang",
+    ),
+    "iosInventoryUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Berbagi aplikasi terpasang butuh iOS 26.4 atau lebih baru. Tersedia di UE dengan Akun Apple wilayah UE.",
+    ),
+    "iosScreenTimeAllow": MessageLookupByLibrary.simpleMessage(
+      "Izinkan Durasi Layar",
+    ),
+    "iosScreenTimeChoose": MessageLookupByLibrary.simpleMessage(
+      "Untuk tiap aturan, pilih aplikasinya di pemilih Apple. Pilih tepat satu aplikasi, bukan kategori. Untuk mengubah tautan tersimpan, cabut akses Durasi Layar Safini di Pengaturan, lalu izinkan lagi.",
+    ),
+    "iosScreenTimeDone": MessageLookupByLibrary.simpleMessage("Selesai"),
+    "iosScreenTimeErrorCanceled": MessageLookupByLibrary.simpleMessage(
+      "Akses Durasi Layar dibatalkan.",
+    ),
+    "iosScreenTimeErrorGeneric": MessageLookupByLibrary.simpleMessage(
+      "Akses Durasi Layar tidak bisa diberikan. Coba lagi.",
+    ),
+    "iosScreenTimeErrorInvalidAccount": MessageLookupByLibrary.simpleMessage(
+      "Akun Apple ini tidak bisa memberi akses Durasi Layar. Periksa Akun Apple dan pengaturan Durasi Layar, lalu coba lagi.",
+    ),
+    "iosScreenTimeErrorNetwork": MessageLookupByLibrary.simpleMessage(
+      "Tidak bisa menghubungi Apple untuk konfirmasi akses. Periksa koneksi dan coba lagi.",
+    ),
+    "iosScreenTimeErrorRestricted": MessageLookupByLibrary.simpleMessage(
+      "Durasi Layar dibatasi di perangkat ini. Orang tua atau profil manajemen perangkat telah mematikannya.",
+    ),
+    "iosScreenTimeErrorSelection": MessageLookupByLibrary.simpleMessage(
+      "Pilih tepat satu aplikasi yang belum tertaut. Jangan pilih kategori atau situs web.",
+    ),
+    "iosScreenTimeErrorUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Durasi Layar tidak tersedia. Nyalakan di Pengaturan, lalu coba lagi.",
+    ),
+    "iosScreenTimeFamily": MessageLookupByLibrary.simpleMessage(
+      "Izinkan Durasi Layar di iPhone atau iPad ini dan konfirmasi permintaan otorisasi Apple. Berbagi Keluarga tidak diperlukan. Pengguna perangkat bisa mencabut akses atau menghapus Safini.",
+    ),
+    "iosScreenTimeLinked": MessageLookupByLibrary.simpleMessage(
+      "Tertaut di perangkat ini",
+    ),
+    "iosScreenTimeLocalUsage": MessageLookupByLibrary.simpleMessage(
+      "Lihat penggunaan sebenarnya di Durasi Layar pada perangkat anak.",
+    ),
+    "iosScreenTimeLocalUsageShort": MessageLookupByLibrary.simpleMessage(
+      "Penggunaan di perangkat anak",
+    ),
+    "iosScreenTimeNoRules": MessageLookupByLibrary.simpleMessage(
+      "Orang tuamu bisa menambah aturan di Batas.",
+    ),
+    "iosScreenTimeNotSetUp": MessageLookupByLibrary.simpleMessage(
+      "Durasi Layar belum disiapkan di iPhone anak Anda, jadi batas aplikasi tidak berjalan. Buka Safini di sana dan izinkan Durasi Layar.",
+    ),
+    "iosScreenTimeOff": MessageLookupByLibrary.simpleMessage(
+      "Penyiapan perlu perhatian",
+    ),
+    "iosScreenTimeOn": MessageLookupByLibrary.simpleMessage("Pemantauan aktif"),
+    "iosScreenTimeParent": MessageLookupByLibrary.simpleMessage(
+      "Durasi Layar iOS · status terakhir",
+    ),
+    "iosScreenTimePrivacy": MessageLookupByLibrary.simpleMessage(
+      "Laporan penggunaan tetap di perangkat ini. Safini menyinkronkan aturan dan status perlindungan, bukan riwayat penggunaan aplikasi Anda.",
+    ),
+    "iosScreenTimeReport": MessageLookupByLibrary.simpleMessage(
+      "Lihat laporan aktivitas",
+    ),
+    "iosScreenTimeRetry": MessageLookupByLibrary.simpleMessage(
+      "Durasi Layar gagal diperbarui. Periksa koneksi dan izin, lalu coba lagi. Batas tersimpan tetap berlaku.",
+    ),
+    "iosScreenTimeSelect": MessageLookupByLibrary.simpleMessage(
+      "Pilih aplikasinya",
+    ),
+    "iosScreenTimeSetup": MessageLookupByLibrary.simpleMessage(
+      "Siapkan Durasi Layar",
+    ),
+    "iosScreenTimeSync": MessageLookupByLibrary.simpleMessage(
+      "Sinkronkan aturan dan status",
+    ),
+    "iosScreenTimeSyncHint": MessageLookupByLibrary.simpleMessage(
+      "Buka Safini di perangkat ini untuk menerima aturan baru. Batas tersimpan tetap berlaku saat Safini ditutup. Menit yang didapat hangus tengah malam waktu keluarga; batas berlaku untuk perangkat ini.",
+    ),
+    "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 hari"),
+    "iosSetAppLimits": MessageLookupByLibrary.simpleMessage(
+      "Atur batas aplikasi",
+    ),
+    "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Batas harian aplikasi sudah berfungsi di iPhone, jadi Anda bisa mengaturnya sekarang.",
+    ),
+    "iosUsageSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Laporan pemakaian iPhone segera hadir",
+    ),
+    "joinFamilyAction": MessageLookupByLibrary.simpleMessage(
+      "Gabung dengan kode",
+    ),
+    "joinFamilySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Pakai kode undangan dari orang tua lainnya",
+    ),
+    "kazakh": MessageLookupByLibrary.simpleMessage("Kazakh"),
+    "keepHolding": MessageLookupByLibrary.simpleMessage("Terus tahan…"),
+    "kidAppBlocked": MessageLookupByLibrary.simpleMessage("Diblokir"),
+    "kidAppBlockedBody": MessageLookupByLibrary.simpleMessage(
+      "Orang tuamu mematikan aplikasi ini",
+    ),
+    "kidAppTimesUp": MessageLookupByLibrary.simpleMessage("Waktu habis"),
+    "kidAskAppsUp": m116,
+    "kidAskButton": m117,
+    "kidAskDeclined": MessageLookupByLibrary.simpleMessage(
+      "Tidak hari ini. Waktumu kembali besok.",
+    ),
+    "kidAskGrantedBy": m118,
+    "kidAskGrantedFini": m119,
+    "kidAskOnceADay": MessageLookupByLibrary.simpleMessage(
+      "Kamu bisa minta sekali sehari.",
+    ),
+    "kidAskPending": MessageLookupByLibrary.simpleMessage(
+      "Sudah diminta! Orang tua akan segera menjawab.",
+    ),
+    "kidAskPlanGames": m120,
+    "kidAskPlanOther": m121,
+    "kidAskPlanScrolling": m122,
+    "kidAskTitleGames": MessageLookupByLibrary.simpleMessage(
+      "Mau waktu main gim lagi?",
+    ),
+    "kidAskTitleOther": MessageLookupByLibrary.simpleMessage(
+      "Mau waktu tambahan?",
+    ),
+    "kidAskTitleScrolling": MessageLookupByLibrary.simpleMessage(
+      "Mau waktu scroll lagi?",
+    ),
+    "kidBonusFromCoins": m123,
+    "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
+      "Dibagi untuk aplikasi yang dikelola orang tuamu",
+    ),
+    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage("Segera di iOS"),
+    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
+      "Mode anak belum tersedia di iPhone. Siapkan Safini di ponsel Android anak Anda. Mode orang tua berfungsi di iPhone.",
+    ),
+    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
+      "Mode anak segera hadir di iPhone",
+    ),
+    "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
+      "Dapatkan waktu tambahan di Toko",
+    ),
+    "kidHasLeftToday": m124,
+    "kidHelloGo": MessageLookupByLibrary.simpleMessage("Ayo mulai"),
+    "kidHelloParent": MessageLookupByLibrary.simpleMessage(
+      "Orang tuamu bisa melihat aplikasi yang kamu pakai",
+    ),
+    "kidHelloSpend": MessageLookupByLibrary.simpleMessage(
+      "Pakai koin untuk waktu layar dan hadiah",
+    ),
+    "kidHelloTasks": MessageLookupByLibrary.simpleMessage(
+      "Kerjakan tugas, kumpulkan koin",
+    ),
+    "kidHelloTitle": MessageLookupByLibrary.simpleMessage("Hai! Aku Fini."),
+    "kidScreenTimeBackAt": m125,
+    "kidScreenTimeDaily": m126,
+    "kidScreenTimeLeft": m127,
+    "kidScreenTimeUp": MessageLookupByLibrary.simpleMessage(
+      "Waktu gratis hari ini habis",
+    ),
+    "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("Hampir selesai!"),
+    "kidSetupBadge": MessageLookupByLibrary.simpleMessage("Ponsel anak"),
+    "kidSetupBatteryLink": MessageLookupByLibrary.simpleMessage(
+      "Safini terus tertutup?",
+    ),
+    "kidSetupGo": MessageLookupByLibrary.simpleMessage("Bawa aku ke sana"),
+    "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
+      "Gulir ke bawah dan ketuk Aktifkan.",
+    ),
+    "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
+      "Cari Safini di daftar lalu nyalakan.",
+    ),
+    "kidSetupStepOf": m128,
+    "kidSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Kumpulkan koin & main",
+    ),
+    "kidUsedToday": m129,
+    "kidWindowBedtime": m130,
+    "kidWindowDinner": m131,
+    "kidWindowSchool": m132,
+    "kidWindowSub": MessageLookupByLibrary.simpleMessage(
+      "Aplikasi istirahat sampai saat itu. Telepon dan pesan tetap bisa.",
+    ),
+    "kidsApps": m133,
+    "kidsEarnTimeCoins": MessageLookupByLibrary.simpleMessage(
+      "Anak mengumpulkan Koin Waktu untuk membuka menit tambahan di aplikasi ini.",
+    ),
+    "kyrgyz": MessageLookupByLibrary.simpleMessage("Kirgiz"),
+    "laneActive": MessageLookupByLibrary.simpleMessage("Aktif"),
+    "laneDone": MessageLookupByLibrary.simpleMessage("Selesai"),
+    "laneToReview": MessageLookupByLibrary.simpleMessage("Perlu diperiksa"),
+    "lastSevenDays": MessageLookupByLibrary.simpleMessage("7 hari terakhir"),
+    "lessons": MessageLookupByLibrary.simpleMessage("Pelajaran"),
+    "lessonsChangeText": MessageLookupByLibrary.simpleMessage("+1 hari ini"),
+    "levelHero": m134,
+    "levelShort": MessageLookupByLibrary.simpleMessage("Level"),
+    "levelValue": m135,
+    "limitThisApp": MessageLookupByLibrary.simpleMessage("Batasi aplikasi ini"),
+    "limitsBattery": MessageLookupByLibrary.simpleMessage("Pengaturan baterai"),
+    "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
+      "Di Samsung, izinkan baterai tanpa batasan. Di Xiaomi, aktifkan juga mulai otomatis. Jangan masukkan Safini ke daftar aplikasi tidur.",
+    ),
+    "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage("Cegah uninstal"),
+    "limitsDeviceAdminHint": MessageLookupByLibrary.simpleMessage(
+      "Mencegah batas aplikasi dihapus; orang tua diberi tahu jika dimatikan.",
+    ),
+    "limitsFootnote": MessageLookupByLibrary.simpleMessage(
+      "Saat batas harian habis, aplikasi tidak bisa dibuka dan layar Safini muncul.",
+    ),
+    "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
+      "Pemblokiran dimulai setelah Safini disiapkan di ponsel anak Anda.",
+    ),
+    "limitsOverlayAccess": MessageLookupByLibrary.simpleMessage(
+      "Tampil di atas aplikasi lain",
+    ),
+    "limitsPools": MessageLookupByLibrary.simpleMessage("Anggaran Fini"),
+    "limitsPoolsNote": MessageLookupByLibrary.simpleMessage(
+      "Satu batas bersama untuk semua aplikasi di grup. Gim baru bergabung saat Fini melihatnya.",
+    ),
+    "limitsRetry": MessageLookupByLibrary.simpleMessage(
+      "Periksa dan hubungkan",
+    ),
+    "limitsSetupError": MessageLookupByLibrary.simpleMessage(
+      "Batas aplikasi gagal terhubung. Periksa koneksi dan coba lagi.",
+    ),
+    "limitsSubtitle": m136,
+    "limitsUsageAccess": MessageLookupByLibrary.simpleMessage(
+      "Akses penggunaan",
+    ),
+    "lockedLabel": MessageLookupByLibrary.simpleMessage("Terkunci"),
+    "loginBack": MessageLookupByLibrary.simpleMessage("Kembali"),
+    "loginSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Masuk untuk melanjutkan",
+    ),
+    "loginTitle": MessageLookupByLibrary.simpleMessage("Masuk"),
+    "loginWithApple": MessageLookupByLibrary.simpleMessage(
+      "Lanjutkan dengan Apple",
+    ),
+    "loginWithEmail": MessageLookupByLibrary.simpleMessage(
+      "Masuk dengan email",
+    ),
+    "loginWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Lanjutkan dengan Google",
+    ),
+    "logout": MessageLookupByLibrary.simpleMessage("Keluar"),
+    "logoutConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Yakin ingin keluar?",
+    ),
+    "logoutConfirmTitle": MessageLookupByLibrary.simpleMessage("Keluar?"),
+    "lookCloser": MessageLookupByLibrary.simpleMessage("Lihat lebih dekat"),
+    "manageAll": MessageLookupByLibrary.simpleMessage("Kelola semua"),
+    "manualBlockHint": MessageLookupByLibrary.simpleMessage(
+      "Jeda aplikasi ini, termasuk waktu yang dibeli.",
+    ),
+    "markGiven": MessageLookupByLibrary.simpleMessage("Sudah diberikan"),
+    "markItDone": MessageLookupByLibrary.simpleMessage("Tandai selesai"),
+    "micPermissionDenied": MessageLookupByLibrary.simpleMessage(
+      "Mikrofon mati. Nyalakan di Pengaturan untuk merekam instruksi suara.",
+    ),
+    "minuteCount": m137,
+    "minutes": MessageLookupByLibrary.simpleMessage("Menit"),
+    "minutesLeftShort": m138,
+    "minutesLeftToday": m139,
+    "minutesPerPurchase": MessageLookupByLibrary.simpleMessage(
+      "Menit per pembelian",
+    ),
+    "minutesRemainingLong": m140,
+    "mon": MessageLookupByLibrary.simpleMessage("SEN"),
+    "monitor": MessageLookupByLibrary.simpleMessage("Pantau"),
+    "moreCoinsNeeded": m141,
+    "mostOfItIn": m142,
+    "myAvatar": MessageLookupByLibrary.simpleMessage("Avatarku"),
+    "myFamily": MessageLookupByLibrary.simpleMessage("Keluarga saya"),
+    "myProfile": MessageLookupByLibrary.simpleMessage("Profil saya"),
+    "myQuests": MessageLookupByLibrary.simpleMessage("Misiku"),
+    "myUsageToday": MessageLookupByLibrary.simpleMessage(
+      "Pemakaianku hari ini",
+    ),
+    "nDayStreak": m143,
+    "name": MessageLookupByLibrary.simpleMessage("Nama"),
+    "nameHintExample": MessageLookupByLibrary.simpleMessage("Budi"),
+    "nameYourFamily": MessageLookupByLibrary.simpleMessage(
+      "Beri nama yang dikenali seluruh keluarga. Anda bisa mengundang orang setelah dibuat.",
+    ),
+    "navBack": MessageLookupByLibrary.simpleMessage("Kembali"),
+    "needsPhotoProof": MessageLookupByLibrary.simpleMessage("Perlu bukti foto"),
+    "needsYourReview": MessageLookupByLibrary.simpleMessage(
+      "Perlu Anda periksa",
+    ),
+    "networkError": MessageLookupByLibrary.simpleMessage(
+      "Kesalahan jaringan. Periksa koneksi Anda.",
+    ),
+    "newBtn": MessageLookupByLibrary.simpleMessage("Baru"),
+    "newCustomTask": MessageLookupByLibrary.simpleMessage("Tugas kustom baru"),
+    "newSubmissionsLandHere": MessageLookupByLibrary.simpleMessage(
+      "Kiriman baru muncul di sini.",
+    ),
+    "newTask": MessageLookupByLibrary.simpleMessage("Tugas baru"),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("Nama panggilan"),
+    "nicknameRequired": MessageLookupByLibrary.simpleMessage(
+      "Nama panggilan wajib diisi.",
+    ),
+    "nicknameTooLong": MessageLookupByLibrary.simpleMessage(
+      "Nama panggilan maksimal 80 karakter.",
+    ),
+    "noChildYetBody": MessageLookupByLibrary.simpleMessage(
+      "Tambahkan anak dan harinya akan tampil di sini.",
+    ),
+    "noChildrenFoundYet": MessageLookupByLibrary.simpleMessage(
+      "Belum ada anak",
+    ),
+    "noChildrenYet": MessageLookupByLibrary.simpleMessage("Belum ada anak"),
+    "noChildrenYetBody": MessageLookupByLibrary.simpleMessage(
+      "Tambahkan anak dan ia akan mendapat kode pasangan.",
+    ),
+    "noCodeAskParent": MessageLookupByLibrary.simpleMessage(
+      "Tidak punya kode? Minta orang tuamu buka Safini, lalu Keluarga saya.",
+    ),
+    "noCodeAskThem": MessageLookupByLibrary.simpleMessage(
+      "Tidak punya kode? Minta mereka buka Safini, lalu Keluarga saya.",
+    ),
+    "noCosmeticsYet": MessageLookupByLibrary.simpleMessage("Belum ada barang"),
+    "noDailyLimit": MessageLookupByLibrary.simpleMessage("Tanpa batas harian"),
+    "noFamilySetupYet": MessageLookupByLibrary.simpleMessage(
+      "Belum ada keluarga",
+    ),
+    "noFreeTime": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada waktu gratis",
+    ),
+    "noLimitLabel": MessageLookupByLibrary.simpleMessage("Tanpa batas"),
+    "noLimitsSet": MessageLookupByLibrary.simpleMessage("Belum ada batas"),
+    "noOverallDailyBudget": MessageLookupByLibrary.simpleMessage("Mati"),
+    "noPrizesYet": MessageLookupByLibrary.simpleMessage(
+      "Belum ada hadiah. Buat permintaan, orang tuamu bisa menambahkannya.",
+    ),
+    "noQuestsInCategory": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada misi di kategori ini",
+    ),
+    "noScreenTimeCap": MessageLookupByLibrary.simpleMessage(
+      "Tanpa batas total",
+    ),
+    "noTasksYet": MessageLookupByLibrary.simpleMessage(
+      "Belum ada tugas untuk hari ini.",
+    ),
+    "notEnoughCoins": MessageLookupByLibrary.simpleMessage("Koin tidak cukup!"),
+    "notPairedYet": MessageLookupByLibrary.simpleMessage("Belum terhubung"),
+    "notRecorded": MessageLookupByLibrary.simpleMessage("Tidak tercatat"),
+    "notSet": MessageLookupByLibrary.simpleMessage("Belum diatur"),
+    "notThisTime": MessageLookupByLibrary.simpleMessage("Tidak kali ini"),
+    "notUsedLastSevenDays": MessageLookupByLibrary.simpleMessage(
+      "Tidak dipakai 7 hari terakhir",
+    ),
+    "notYet": MessageLookupByLibrary.simpleMessage("Belum"),
+    "noteForParent": MessageLookupByLibrary.simpleMessage("Catatan"),
+    "noteFromParent": MessageLookupByLibrary.simpleMessage(
+      "Catatan dari orang tuamu",
+    ),
+    "nothingForToday": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada untuk hari ini",
+    ),
+    "nothingForTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Belum ada tugas. Nikmati harimu.",
+    ),
+    "nothingHereYet": MessageLookupByLibrary.simpleMessage("Belum ada apa-apa"),
+    "nothingInStore": MessageLookupByLibrary.simpleMessage(
+      "Toko masih kosong.",
+    ),
+    "nothingLeft": MessageLookupByLibrary.simpleMessage("Sudah habis"),
+    "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada yang dikirim dengan tugas ini",
+    ),
+    "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
+      "Nyalakan di pengaturan ponsel untuk menerima notifikasi ini.",
+    ),
+    "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
+      "Notifikasi Safini mati",
+    ),
+    "obADayAtMost": MessageLookupByLibrary.simpleMessage("per hari, maksimal"),
+    "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),
+    "obAndroid": MessageLookupByLibrary.simpleMessage("Android"),
+    "obAnyStudyTask": MessageLookupByLibrary.simpleMessage(
+      "Tugas belajar apa pun yang Anda setujui",
+    ),
+    "obChangeLimits": MessageLookupByLibrary.simpleMessage("Ubah batas"),
+    "obChildName": MessageLookupByLibrary.simpleMessage("Nama anak"),
+    "obGoalsSub": MessageLookupByLibrary.simpleMessage(
+      "Pilih sebanyak yang Anda mau.",
+    ),
+    "obGoalsTitle": m144,
+    "obHiWho": MessageLookupByLibrary.simpleMessage(
+      "Hai, aku Fini! Siapa yang kita bantu?",
+    ),
+    "obHomeworkGate": MessageLookupByLibrary.simpleMessage(
+      "Gim terbuka setelah tugas ini",
+    ),
+    "obInCharge": MessageLookupByLibrary.simpleMessage(
+      "Anda tetap memegang kendali. Aku tidak pernah melonggarkan batas atau membuka blokir tanpa bertanya.",
+    ),
+    "obIphone": MessageLookupByLibrary.simpleMessage("iPhone"),
+    "obPlanHomeworkBody": MessageLookupByLibrary.simpleMessage(
+      "Gim tetap tertutup sampai Anda menyetujui tugas belajar.",
+    ),
+    "obPlanHomeworkTitle": MessageLookupByLibrary.simpleMessage(
+      "Tiap hari: PR dulu",
+    ),
+    "obPlanMondayBody": MessageLookupByLibrary.simpleMessage(
+      "Sekitar seperempat lebih sedikit tiap minggu, sampai tiap batas mencapai angka Anda.",
+    ),
+    "obPlanMondayTitle": MessageLookupByLibrary.simpleMessage(
+      "Tiap Senin: langkah kecil",
+    ),
+    "obPlanNightBody": m145,
+    "obPlanNightTitle": MessageLookupByLibrary.simpleMessage(
+      "Tiap malam: layar mati",
+    ),
+    "obPlanTitle": MessageLookupByLibrary.simpleMessage(
+      "Ini rencanaku. Tanpa pemutusan mendadak, jadi lebih sedikit pertengkaran.",
+    ),
+    "obPlanWatchBody": m146,
+    "obPlanWatchTitle": MessageLookupByLibrary.simpleMessage(
+      "3 hari pertama: aku mengamati",
+    ),
+    "obScreensOff": MessageLookupByLibrary.simpleMessage("Layar mati"),
+    "obSkip": MessageLookupByLibrary.simpleMessage("Lewati"),
+    "obSoundsGood": MessageLookupByLibrary.simpleMessage("Setuju"),
+    "obStartTrial": MessageLookupByLibrary.simpleMessage("Mulai 7 hari gratis"),
+    "obSuggested": m147,
+    "obTheirPhone": MessageLookupByLibrary.simpleMessage("Ponselnya"),
+    "obTrialDay": m148,
+    "obTrialDay12Body": MessageLookupByLibrary.simpleMessage(
+      "Kami ingatkan sebelum uji coba berakhir",
+    ),
+    "obTrialDay14Body": MessageLookupByLibrary.simpleMessage(
+      "Lanjutkan dengan Safini Pro. Atau Fini berhenti sejenak dan aturan Anda tetap berlaku.",
+    ),
+    "obTrialLead": MessageLookupByLibrary.simpleMessage("Kami memberi Anda"),
+    "obTrialSub": MessageLookupByLibrary.simpleMessage(
+      "Tanpa kartu. Fini menjalankan rencana, Anda cukup memantau.",
+    ),
+    "obTrialTitle": MessageLookupByLibrary.simpleMessage("7 hari Fini gratis"),
+    "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Semua fitur Fini, untuk setiap anak",
+    ),
+    "obTuneSub": m149,
+    "obTuneTitle": MessageLookupByLibrary.simpleMessage(
+      "Atur batas yang Anda inginkan",
+    ),
+    "ofTotal": m150,
+    "offMeansAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
+      "Mati berarti selalu diizinkan",
+    ),
+    "ok": MessageLookupByLibrary.simpleMessage("OK"),
+    "on": MessageLookupByLibrary.simpleMessage("AKTIF"),
+    "openOneFromList": MessageLookupByLibrary.simpleMessage(
+      "Buka salah satu dari daftar untuk mengubah batasnya.",
+    ),
+    "outfitsAndItems": MessageLookupByLibrary.simpleMessage("Baju & barang"),
+    "overallDailyBudget": MessageLookupByLibrary.simpleMessage(
+      "Anggaran harian total",
+    ),
+    "paceGentle": MessageLookupByLibrary.simpleMessage("Pelan"),
+    "paceNow": MessageLookupByLibrary.simpleMessage("Langsung"),
+    "paceSteady": MessageLookupByLibrary.simpleMessage("Stabil"),
+    "paidCoinsTo": m151,
+    "paidOutNice": MessageLookupByLibrary.simpleMessage(
+      "Sudah dibayar. Keren!",
+    ),
+    "pairStepAllow": MessageLookupByLibrary.simpleMessage(
+      "Izinkan akses waktu layar saat diminta",
+    ),
+    "pairStepInstall": m152,
+    "pairStepTap": MessageLookupByLibrary.simpleMessage(
+      "Ketuk \"Aku anak\" lalu ketik kodenya",
+    ),
+    "paired": MessageLookupByLibrary.simpleMessage("Terhubung"),
+    "pairingCodeCaption": MessageLookupByLibrary.simpleMessage("Kode pasangan"),
+    "parentAccount": MessageLookupByLibrary.simpleMessage("AKUN ORANG TUA"),
+    "parentHomeScreen": MessageLookupByLibrary.simpleMessage(
+      "Beranda orang tua",
+    ),
+    "parentInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Kode undangan orang tua",
+    ),
+    "parentName": MessageLookupByLibrary.simpleMessage("Orang tua Safini"),
+    "parentReviewsNext": MessageLookupByLibrary.simpleMessage(
+      "Orang tuamu akan memeriksanya. Setelah itu koin masuk.",
+    ),
+    "parentSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Pantau & beri hadiah",
+    ),
+    "parentVoiceInstruction": MessageLookupByLibrary.simpleMessage(
+      "Pesan suara dari orang tuamu",
+    ),
+    "parents": MessageLookupByLibrary.simpleMessage("Orang tua"),
+    "parentsNote": MessageLookupByLibrary.simpleMessage("Catatan orang tua"),
+    "passwordHint": MessageLookupByLibrary.simpleMessage("Masukkan kata sandi"),
+    "passwordLabel": MessageLookupByLibrary.simpleMessage("Kata sandi"),
+    "passwordRequired": MessageLookupByLibrary.simpleMessage(
+      "Masukkan kata sandi Anda",
+    ),
+    "pauseVoice": MessageLookupByLibrary.simpleMessage("Jeda"),
+    "pendingApproval": MessageLookupByLibrary.simpleMessage(
+      "Menunggu persetujuan",
+    ),
+    "percentToNextLevel": m153,
+    "phoneConnectedBody": MessageLookupByLibrary.simpleMessage(
+      "Tugas dan batas kini sampai ke sana.",
+    ),
+    "phoneConnectedTitle": m154,
+    "photoProofAsked": MessageLookupByLibrary.simpleMessage(
+      "Diminta bukti foto",
+    ),
+    "photoRequired": MessageLookupByLibrary.simpleMessage(
+      "Tugas ini perlu foto.",
+    ),
+    "photoUploadFailed": MessageLookupByLibrary.simpleMessage(
+      "Foto gagal diunggah. Coba lagi.",
+    ),
+    "pickAtLeastOneDay": MessageLookupByLibrary.simpleMessage(
+      "Pilih minimal satu hari.",
+    ),
+    "pillCheck": MessageLookupByLibrary.simpleMessage("Periksa"),
+    "pillPaid": MessageLookupByLibrary.simpleMessage("Dibayar"),
+    "pillWaiting": MessageLookupByLibrary.simpleMessage("Menunggu"),
+    "planAccountTitle": MessageLookupByLibrary.simpleMessage("Paket dan akun"),
+    "planLineAtTarget": m155,
+    "planLineEase": m156,
+    "planLineJump": m157,
+    "planLineJumped": m158,
+    "planLineStart": m159,
+    "planLineStep": m160,
+    "playVoice": MessageLookupByLibrary.simpleMessage("Putar"),
+    "poolUsedOf": m161,
+    "poolUsedUp": m162,
+    "portuguese": MessageLookupByLibrary.simpleMessage("Portugis"),
+    "priceLabel": MessageLookupByLibrary.simpleMessage("Harga"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("Kebijakan Privasi"),
+    "privacyPolicyOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "Tidak bisa membuka Kebijakan Privasi.",
+    ),
+    "privacyPolicySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Cara Safini menangani data keluarga",
+    ),
+    "prizeAskReviewBody": m163,
+    "prizeAskReviewTitle": m164,
+    "prizeAsked": MessageLookupByLibrary.simpleMessage(
+      "Sudah diminta! Orang tuamu akan melihatnya.",
+    ),
+    "prizeBlurb": MessageLookupByLibrary.simpleMessage(
+      "Orang tuamu yang memberikannya. Sampai saat itu koinmu ditahan.",
+    ),
+    "prizeHoldExplainer": m165,
+    "prizeIdeaBackpack": MessageLookupByLibrary.simpleMessage("Ransel baru"),
+    "prizeIdeaBike": MessageLookupByLibrary.simpleMessage("Sepeda baru"),
+    "prizeIdeaBook": MessageLookupByLibrary.simpleMessage("Buku baru"),
+    "prizeIdeaCinema": MessageLookupByLibrary.simpleMessage("Nonton bioskop"),
+    "prizeIdeaIceCream": MessageLookupByLibrary.simpleMessage("Es krim"),
+    "prizeIdeaLego": MessageLookupByLibrary.simpleMessage("Set Lego"),
+    "prizeIdeaNewToy": MessageLookupByLibrary.simpleMessage("Mainan baru"),
+    "prizeIdeaPet": MessageLookupByLibrary.simpleMessage("Hewan peliharaan"),
+    "prizeIdeaPizzaNight": MessageLookupByLibrary.simpleMessage("Malam pizza"),
+    "prizeIdeaVideoGame": MessageLookupByLibrary.simpleMessage(
+      "Gim video baru",
+    ),
+    "prizeIdeasTitle": MessageLookupByLibrary.simpleMessage("Ide"),
+    "prizeLabel": MessageLookupByLibrary.simpleMessage("Hadiah"),
+    "prizeNameHint": MessageLookupByLibrary.simpleMessage("Es krim"),
+    "prizeNameLabel": MessageLookupByLibrary.simpleMessage("Nama"),
+    "prizeNoteHint": MessageLookupByLibrary.simpleMessage("Hanya akhir pekan"),
+    "prizeNoteLabel": MessageLookupByLibrary.simpleMessage("Catatan"),
+    "prizePriceLabel": MessageLookupByLibrary.simpleMessage("Harga"),
+    "prizeWaiting": MessageLookupByLibrary.simpleMessage("Menunggu"),
+    "prizeWaitingBody": MessageLookupByLibrary.simpleMessage(
+      "Orang tuamu akan melihatnya. Koinmu ditahan sampai mereka menjawab.",
+    ),
+    "prizeWaitingForYou": m166,
+    "prizesBody": m167,
+    "prizesFootnote": MessageLookupByLibrary.simpleMessage(
+      "Hadiah nyata dari orang tuamu. Menabung, minta, lalu mereka memberikannya.",
+    ),
+    "prizesFor": m168,
+    "prizesTab": MessageLookupByLibrary.simpleMessage("Hadiah"),
+    "proActivating": MessageLookupByLibrary.simpleMessage(
+      "Pembayaran diterima. Pro aktif dalam satu menit.",
+    ),
+    "proActiveTitle": MessageLookupByLibrary.simpleMessage(
+      "Keluarga Anda punya Safini Pro",
+    ),
+    "proActiveUntil": m169,
+    "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Kelola akun"),
+    "proFailed": MessageLookupByLibrary.simpleMessage(
+      "Pembelian gagal. Coba lagi.",
+    ),
+    "proFeatureApps": MessageLookupByLibrary.simpleMessage(
+      "Batas untuk semua aplikasi, bukan hanya lima",
+    ),
+    "proFeatureChildren": MessageLookupByLibrary.simpleMessage(
+      "Semua anak, bukan hanya satu",
+    ),
+    "proFeatureFini": MessageLookupByLibrary.simpleMessage(
+      "Fini menjalankan rencana Anda, langkah demi langkah",
+    ),
+    "proFeatureParents": MessageLookupByLibrary.simpleMessage(
+      "Tempat untuk orang tua kedua",
+    ),
+    "proFeatureTasks": MessageLookupByLibrary.simpleMessage(
+      "Tugas berulang tanpa batas",
+    ),
+    "proHeadline": MessageLookupByLibrary.simpleMessage(
+      "Satu paket untuk seluruh keluarga",
+    ),
+    "proLede": MessageLookupByLibrary.simpleMessage(
+      "Kedua orang tua dan semua anak memakainya bersama. Batalkan kapan saja.",
+    ),
+    "proLegal": MessageLookupByLibrary.simpleMessage(
+      "Pembayaran ditagihkan ke ID Apple Anda. Langganan diperpanjang otomatis dengan harga yang sama kecuali Anda membatalkan minimal 24 jam sebelum periode berakhir. Kelola atau batalkan di pengaturan App Store.",
+    ),
+    "proLegalTrial": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada tagihan selama uji coba gratis. Batalkan minimal 24 jam sebelum berakhir dan Anda tidak membayar apa pun; jika tidak, langganan dimulai saat uji coba berakhir.",
+    ),
+    "proLegalWeb": MessageLookupByLibrary.simpleMessage(
+      "Anda membayar di safini.fun melalui Paddle, reseller kami. Langganan diperpanjang otomatis dengan harga yang sama sampai Anda membatalkan. Kelola atau batalkan di akun Safini Anda di safini.fun.",
+    ),
+    "proManage": MessageLookupByLibrary.simpleMessage("Kelola langganan"),
+    "proManageOnWeb": MessageLookupByLibrary.simpleMessage(
+      "Kelola di safini.fun",
+    ),
+    "proMonthly": MessageLookupByLibrary.simpleMessage("Bulanan"),
+    "proNothingToRestore": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada langganan Safini Pro di ID Apple ini.",
+    ),
+    "proPaidByOtherParent": MessageLookupByLibrary.simpleMessage(
+      "Orang tua lain di keluarga Anda membayar Safini Pro. Hanya dia yang bisa mengubah atau membatalkannya.",
+    ),
+    "proPaymentIssue": MessageLookupByLibrary.simpleMessage(
+      "Apple tidak bisa menagih kartu Anda. Perbarui untuk mempertahankan Pro.",
+    ),
+    "proPending": MessageLookupByLibrary.simpleMessage(
+      "Menunggu persetujuan. Pro aktif setelah disetujui.",
+    ),
+    "proPerMonth": m170,
+    "proPerYear": m171,
+    "proRenewsOn": m172,
+    "proRestore": MessageLookupByLibrary.simpleMessage("Pulihkan pembelian"),
+    "proRestored": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro dipulihkan.",
+    ),
+    "proSave": m173,
+    "proSettingsFree": MessageLookupByLibrary.simpleMessage("Paket gratis"),
+    "proStartTrial": MessageLookupByLibrary.simpleMessage(
+      "Mulai uji coba gratis",
+    ),
+    "proStoreUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Tidak bisa terhubung ke App Store.",
+    ),
+    "proSubscribe": MessageLookupByLibrary.simpleMessage("Berlangganan"),
+    "proTerms": MessageLookupByLibrary.simpleMessage("Ketentuan Penggunaan"),
+    "proTitle": MessageLookupByLibrary.simpleMessage("Safini Pro"),
+    "proTrialDays": m174,
+    "proTrialMonths": m175,
+    "proTrialThen": m176,
+    "proTrialUntil": m177,
+    "proTrialWeeks": m178,
+    "proTrialYears": m179,
+    "proWebFailed": MessageLookupByLibrary.simpleMessage(
+      "Tidak bisa membuka safini.fun. Coba lagi.",
+    ),
+    "proWebLede": MessageLookupByLibrary.simpleMessage(
+      "Paket dan pembayaran Anda dikelola di akun Safini. Anda tetap masuk. Punya kode promo? Masukkan di bawah.",
+    ),
+    "proWelcome": MessageLookupByLibrary.simpleMessage(
+      "Selamat datang di Safini Pro!",
+    ),
+    "proYearly": MessageLookupByLibrary.simpleMessage("Tahunan"),
+    "profile": MessageLookupByLibrary.simpleMessage("Profil"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage("Tersimpan"),
+    "promoAlreadyPro": MessageLookupByLibrary.simpleMessage(
+      "Keluarga Anda sudah punya Safini Pro.",
+    ),
+    "promoAlreadyUsed": MessageLookupByLibrary.simpleMessage(
+      "Keluarga Anda sudah memakai kode ini.",
+    ),
+    "promoApplied": MessageLookupByLibrary.simpleMessage(
+      "Kode promo berhasil. Keluarga Anda punya Safini Pro.",
+    ),
+    "promoApply": MessageLookupByLibrary.simpleMessage("Pakai"),
+    "promoFailed": MessageLookupByLibrary.simpleMessage(
+      "Kode tidak bisa diperiksa. Coba lagi.",
+    ),
+    "promoHint": MessageLookupByLibrary.simpleMessage("Masukkan kode"),
+    "promoInvalid": MessageLookupByLibrary.simpleMessage(
+      "Kode promo ini tidak valid.",
+    ),
+    "promoTitle": MessageLookupByLibrary.simpleMessage("Kode promo"),
+    "promoTooMany": MessageLookupByLibrary.simpleMessage(
+      "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
+    ),
+    "promoUsedUp": MessageLookupByLibrary.simpleMessage(
+      "Kode promo ini sudah habis.",
+    ),
+    "proofPhotoFailed": MessageLookupByLibrary.simpleMessage(
+      "Foto tidak bisa dimuat",
+    ),
+    "pwAll": MessageLookupByLibrary.simpleMessage("Semua"),
+    "pwChangesTitle": m180,
+    "pwChargeMonth": m181,
+    "pwChargeYear": m182,
+    "pwClose": MessageLookupByLibrary.simpleMessage("Tutup"),
+    "pwCompareTitle": MessageLookupByLibrary.simpleMessage(
+      "Gratis vs Safini Pro",
+    ),
+    "pwDays": m183,
+    "pwEyebrowPlan": m184,
+    "pwFaqCancelA": MessageLookupByLibrary.simpleMessage(
+      "Di Pengaturan iPhone, di nama Anda lalu Langganan, dengan dua ketukan. Batalkan sebelum uji coba berakhir dan Anda tidak pernah ditagih.",
+    ),
+    "pwFaqCancelQ": MessageLookupByLibrary.simpleMessage(
+      "Bagaimana cara membatalkan?",
+    ),
+    "pwFaqCancelWebA": MessageLookupByLibrary.simpleMessage(
+      "Di akun Safini Anda di safini.fun, dengan dua ketukan. Safini Pro tetap aktif sampai akhir periode yang sudah dibayar.",
+    ),
+    "pwFaqKnowA": MessageLookupByLibrary.simpleMessage(
+      "Ya. Ia melihat jatah harian dan mendapat waktu tambahan lewat tugas, jadi terasa adil, bukan rahasia.",
+    ),
+    "pwFaqKnowQ": MessageLookupByLibrary.simpleMessage(
+      "Apakah anak saya akan melihat batasnya?",
+    ),
+    "pwFaqPartnerA": MessageLookupByLibrary.simpleMessage(
+      "Tidak. Kedua orang tua dan semua anak memakai satu Safini Pro bersama.",
+    ),
+    "pwFaqPartnerQ": MessageLookupByLibrary.simpleMessage(
+      "Apakah orang tua lain juga harus membayar?",
+    ),
+    "pwFaqStopA": MessageLookupByLibrary.simpleMessage(
+      "Safini kembali ke paket gratis. Batas dan tugas tetap berjalan, Fini berhenti menurunkan rencana.",
+    ),
+    "pwFaqStopQ": MessageLookupByLibrary.simpleMessage(
+      "Bagaimana jika saya berhenti membayar?",
+    ),
+    "pwFaqTitle": MessageLookupByLibrary.simpleMessage(
+      "Pertanyaan para orang tua",
+    ),
+    "pwFree": MessageLookupByLibrary.simpleMessage("Gratis"),
+    "pwFreeFlag": m185,
+    "pwMonths": m186,
+    "pwNoTrial": MessageLookupByLibrary.simpleMessage("Tanpa uji coba gratis"),
+    "pwNoTrialMonthly": MessageLookupByLibrary.simpleMessage(
+      "Tanpa uji coba gratis, ditagih bulanan",
+    ),
+    "pwNowCard": MessageLookupByLibrary.simpleMessage(
+      "per hari sekarang, menurut tebakan Anda",
+    ),
+    "pwPerMonth": m187,
+    "pwPerWeek": m188,
+    "pwRemindBody": MessageLookupByLibrary.simpleMessage(
+      "Kami ingatkan sebelum uji coba berakhir.",
+    ),
+    "pwRowApps": MessageLookupByLibrary.simpleMessage("Aplikasi dengan batas"),
+    "pwRowChildren": MessageLookupByLibrary.simpleMessage("Anak"),
+    "pwRowFini": MessageLookupByLibrary.simpleMessage("Rencana mingguan Fini"),
+    "pwRowParent": MessageLookupByLibrary.simpleMessage("Orang tua kedua"),
+    "pwRowReport": MessageLookupByLibrary.simpleMessage("Laporan Minggu"),
+    "pwRowTasks": MessageLookupByLibrary.simpleMessage("Tugas berulang"),
+    "pwSecured": MessageLookupByLibrary.simpleMessage("Diamankan oleh Apple"),
+    "pwSecuredWeb": MessageLookupByLibrary.simpleMessage(
+      "Pembayaran aman lewat Paddle",
+    ),
+    "pwShortTitle": m189,
+    "pwTargetCard": MessageLookupByLibrary.simpleMessage(
+      "per hari, waktu tambahan dari tugas",
+    ),
+    "pwTitlePlanTrial": m190,
+    "pwTitleTrial": m191,
+    "pwToday": m192,
+    "pwTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Semua fitur Pro terbuka. Fini memulai rencana.",
+    ),
+    "pwUnderMonth": m193,
+    "pwUnderTrialYear": m194,
+    "pwUnderYear": m195,
+    "questsDone": MessageLookupByLibrary.simpleMessage("Misi selesai"),
+    "questsText": MessageLookupByLibrary.simpleMessage("Misi"),
+    "readFor20Mins": MessageLookupByLibrary.simpleMessage("Membaca 20 menit"),
+    "readyToSpend": MessageLookupByLibrary.simpleMessage(
+      "Siap memakai koinmu?",
+    ),
+    "readyWhenYouAre": MessageLookupByLibrary.simpleMessage(
+      "Siap kapan pun kamu siap",
+    ),
+    "realWorldTasks": MessageLookupByLibrary.simpleMessage(
+      "Tugas di dunia nyata",
+    ),
+    "reconnectCodeValid": MessageLookupByLibrary.simpleMessage(
+      "Kode sambung ulang · berlaku 24 jam",
+    ),
+    "reconnectMovesProfile": m196,
+    "reconnectWithCode": MessageLookupByLibrary.simpleMessage(
+      "Sambung ulang dengan kode",
+    ),
+    "recordVoiceInstruction": MessageLookupByLibrary.simpleMessage(
+      "Rekam instruksi suara",
+    ),
+    "recordingVoice": MessageLookupByLibrary.simpleMessage("Merekam"),
+    "redeemExplainer": m197,
+    "redoNoteHint": MessageLookupByLibrary.simpleMessage(
+      "Apa yang perlu diperbaiki? Opsional.",
+    ),
+    "reject": MessageLookupByLibrary.simpleMessage("Tolak"),
+    "remaining": MessageLookupByLibrary.simpleMessage("Tersisa"),
+    "remainingTime": m198,
+    "removeChild": MessageLookupByLibrary.simpleMessage("Hapus akun anak"),
+    "removeChildConfirmBody": m199,
+    "removeChildConfirmTitle": m200,
+    "removeChildDeletedSuccess": m201,
+    "removeChildError": MessageLookupByLibrary.simpleMessage(
+      "Akun anak ini gagal dihapus. Silakan coba lagi.",
+    ),
+    "removeChildForbidden": MessageLookupByLibrary.simpleMessage(
+      "Anda tidak punya izin menghapus akun anak ini.",
+    ),
+    "removeChildInProgress": MessageLookupByLibrary.simpleMessage(
+      "Menghapus akun anak…",
+    ),
+    "removeChildNetworkError": MessageLookupByLibrary.simpleMessage(
+      "Tidak bisa terhubung. Periksa internet dan coba lagi.",
+    ),
+    "removeChildNotFound": MessageLookupByLibrary.simpleMessage(
+      "Anak ini sudah tidak ada di keluarga Anda. Daftar keluarga sudah diperbarui.",
+    ),
+    "removeChildRefreshError": MessageLookupByLibrary.simpleMessage(
+      "Akun anak sudah dihapus, tapi daftar keluarga gagal dimuat ulang. Silakan muat ulang lagi.",
+    ),
+    "removeChildUnauthorized": MessageLookupByLibrary.simpleMessage(
+      "Sesi Anda berakhir. Masuk lagi untuk menghapus akun anak ini.",
+    ),
+    "removeFromFamily": MessageLookupByLibrary.simpleMessage(
+      "Keluarkan dari keluarga",
+    ),
+    "removeLimit": MessageLookupByLibrary.simpleMessage("Hapus batas"),
+    "removeParent": MessageLookupByLibrary.simpleMessage(
+      "Keluarkan dari keluarga",
+    ),
+    "removeParentConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Yakin ingin mengeluarkan orang tua ini dari keluarga?",
+    ),
+    "removeParentConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Keluarkan orang tua?",
+    ),
+    "removePrize": MessageLookupByLibrary.simpleMessage("Hapus hadiah"),
+    "removeVoice": MessageLookupByLibrary.simpleMessage("Hapus"),
+    "repeatDaily": MessageLookupByLibrary.simpleMessage("Setiap hari"),
+    "repeatDailyShort": MessageLookupByLibrary.simpleMessage("Harian"),
+    "repeatLabel": MessageLookupByLibrary.simpleMessage("Ulangi"),
+    "repeatOnce": MessageLookupByLibrary.simpleMessage("Sekali"),
+    "repeatWeekly": MessageLookupByLibrary.simpleMessage("Hari tertentu"),
+    "repeatWeeklyShort": MessageLookupByLibrary.simpleMessage("Mingguan"),
+    "rerecordVoice": MessageLookupByLibrary.simpleMessage("Rekam ulang"),
+    "retakePhoto": MessageLookupByLibrary.simpleMessage("Foto ulang"),
+    "retry": MessageLookupByLibrary.simpleMessage("Coba lagi"),
+    "reviewNoteHint": MessageLookupByLibrary.simpleMessage("Opsional"),
+    "reviewTaskSheetTitle": MessageLookupByLibrary.simpleMessage(
+      "Periksa tugas",
+    ),
+    "rewardBlurbAppTime": MessageLookupByLibrary.simpleMessage(
+      "Langsung ditambahkan. Pakai hari ini, hangus tengah malam.",
+    ),
+    "rewardBlurbAvatar": MessageLookupByLibrary.simpleMessage(
+      "Pakai di avatarmu. Jadi milikmu.",
+    ),
+    "rewardFieldLabel": MessageLookupByLibrary.simpleMessage("Hadiah"),
+    "rewardStore": MessageLookupByLibrary.simpleMessage("Toko hadiah"),
+    "rewardsForYou": MessageLookupByLibrary.simpleMessage("Hadiah untukmu"),
+    "roleLabel": MessageLookupByLibrary.simpleMessage("Peran"),
+    "roleOwner": MessageLookupByLibrary.simpleMessage("Pemilik"),
+    "roleParent": MessageLookupByLibrary.simpleMessage("Orang tua"),
+    "roleSelectionSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Bagaimana kamu akan memakai Safini?",
+    ),
+    "russian": MessageLookupByLibrary.simpleMessage("Rusia"),
+    "sat": MessageLookupByLibrary.simpleMessage("SAB"),
+    "save": MessageLookupByLibrary.simpleMessage("Simpan"),
+    "saveChanges": MessageLookupByLibrary.simpleMessage("Simpan perubahan"),
+    "saveForName": m202,
+    "saveMyLook": MessageLookupByLibrary.simpleMessage("Simpan gayaku!"),
+    "savedForName": m203,
+    "scopeEveryone": MessageLookupByLibrary.simpleMessage("Semua"),
+    "screenTime": MessageLookupByLibrary.simpleMessage("Waktu layar"),
+    "screenTimeCap": MessageLookupByLibrary.simpleMessage("Waktu layar harian"),
+    "screenTimeCapHint": MessageLookupByLibrary.simpleMessage(
+      "Untuk semua aplikasi yang dikontrol. Mati berarti hanya batas per aplikasi.",
+    ),
+    "sectionAccount": MessageLookupByLibrary.simpleMessage("Akun"),
+    "sectionAlerts": MessageLookupByLibrary.simpleMessage("Notifikasi"),
+    "sectionApp": MessageLookupByLibrary.simpleMessage("Aplikasi"),
+    "seeAllApps": MessageLookupByLibrary.simpleMessage(
+      "Lihat semua aplikasi di ponsel ini",
+    ),
+    "seeAllRewards": MessageLookupByLibrary.simpleMessage("Lihat semua"),
+    "selectLanguage": MessageLookupByLibrary.simpleMessage("Pilih bahasa"),
+    "sendWish": MessageLookupByLibrary.simpleMessage("Kirim permintaan"),
+    "sentForApproval": MessageLookupByLibrary.simpleMessage(
+      "Dikirim untuk disetujui",
+    ),
+    "setUpANewProfile": MessageLookupByLibrary.simpleMessage(
+      "Buat profil baru",
+    ),
+    "settings": MessageLookupByLibrary.simpleMessage("Pengaturan"),
+    "setupStepAppLock": MessageLookupByLibrary.simpleMessage(
+      "Atur PIN kunci aplikasi",
+    ),
+    "setupStepChild": MessageLookupByLibrary.simpleMessage("Tambah anak Anda"),
+    "setupStepLimit": MessageLookupByLibrary.simpleMessage("Atur batas harian"),
+    "setupStepPhone": MessageLookupByLibrary.simpleMessage(
+      "Hubungkan ponselnya",
+    ),
+    "setupStepPrize": MessageLookupByLibrary.simpleMessage("Tambah hadiah"),
+    "setupStepTask": MessageLookupByLibrary.simpleMessage("Buat tugas"),
+    "setupYourFamily": MessageLookupByLibrary.simpleMessage(
+      "Siapkan keluarga Anda",
+    ),
+    "showAllAppsCount": m204,
+    "showFewerApps": MessageLookupByLibrary.simpleMessage(
+      "Tampilkan lebih sedikit",
+    ),
+    "signInAction": MessageLookupByLibrary.simpleMessage("Masuk"),
+    "signInError": MessageLookupByLibrary.simpleMessage(
+      "Gagal masuk. Silakan coba lagi.",
+    ),
+    "signedInSuccess": MessageLookupByLibrary.simpleMessage("Berhasil masuk"),
+    "signingIn": MessageLookupByLibrary.simpleMessage("Sedang masuk..."),
+    "signoutAllow": MessageLookupByLibrary.simpleMessage("Izinkan"),
+    "signoutAskAgain": MessageLookupByLibrary.simpleMessage("Minta lagi"),
+    "signoutAskBody": MessageLookupByLibrary.simpleMessage(
+      "Keluar akan mematikan batas aplikasimu, jadi orang tuamu harus setuju. Kami sudah mengirim permintaan.",
+    ),
+    "signoutAskTitle": MessageLookupByLibrary.simpleMessage(
+      "Minta izin orang tua untuk keluar",
+    ),
+    "signoutDenied": MessageLookupByLibrary.simpleMessage(
+      "Orang tuamu bilang tidak, jadi kamu tetap masuk.",
+    ),
+    "signoutEnded": MessageLookupByLibrary.simpleMessage(
+      "Permintaan ini sudah berakhir. Minta lagi kalau masih perlu keluar.",
+    ),
+    "signoutKeep": MessageLookupByLibrary.simpleMessage("Tetap masuk"),
+    "signoutReviewMeta": m205,
+    "signoutReviewTitle": m206,
+    "signoutTypeCode": MessageLookupByLibrary.simpleMessage(
+      "Atau ketik kode dari orang tuamu",
+    ),
+    "signoutWaiting": MessageLookupByLibrary.simpleMessage("Menunggu jawaban…"),
+    "signoutWrongCode": m207,
+    "spanish": MessageLookupByLibrary.simpleMessage("Spanyol"),
+    "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
+      "Pakai Koin Waktumu",
+    ),
+    "statCoins": MessageLookupByLibrary.simpleMessage("Koin"),
+    "statDayStreak": MessageLookupByLibrary.simpleMessage("Hari beruntun"),
+    "statTasksDone": MessageLookupByLibrary.simpleMessage("Tugas selesai"),
+    "statusActive": MessageLookupByLibrary.simpleMessage("AKTIF"),
+    "statusDone": MessageLookupByLibrary.simpleMessage("SELESAI"),
+    "statusPending": MessageLookupByLibrary.simpleMessage("MENUNGGU"),
+    "step1of2": MessageLookupByLibrary.simpleMessage(
+      "Langkah 1 dari 2 - anak lain bisa ditambah nanti.",
+    ),
+    "step2of2": MessageLookupByLibrary.simpleMessage(
+      "Langkah 2 dari 2 - kode berlaku 24 jam.",
+    ),
+    "steps": MessageLookupByLibrary.simpleMessage("Langkah"),
+    "stepsChangeText": MessageLookupByLibrary.simpleMessage(
+      "+12% dari kemarin",
+    ),
+    "stepsToday": MessageLookupByLibrary.simpleMessage("Langkah hari ini"),
+    "stopRecording": MessageLookupByLibrary.simpleMessage("Berhenti"),
+    "store": MessageLookupByLibrary.simpleMessage("Toko"),
+    "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("Waktu aplikasi"),
+    "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Avatar"),
+    "storeSubtitle": MessageLookupByLibrary.simpleMessage("Koinmu, pilihanmu"),
+    "streakText": MessageLookupByLibrary.simpleMessage("Beruntun"),
+    "sun": MessageLookupByLibrary.simpleMessage("MIN"),
+    "supabaseConfigMissing": MessageLookupByLibrary.simpleMessage(
+      "URL atau anon key Supabase tidak ada. Atur SUPABASE_URL dan SUPABASE_ANON_KEY saat menjalankan aplikasi.",
+    ),
+    "surname": MessageLookupByLibrary.simpleMessage("Nama belakang"),
+    "switchToKidMode": MessageLookupByLibrary.simpleMessage(
+      "Beralih ke mode anak / Keluar",
+    ),
+    "tabFamily": MessageLookupByLibrary.simpleMessage("Keluarga"),
+    "tabFini": MessageLookupByLibrary.simpleMessage("Fini"),
+    "tabLimits": MessageLookupByLibrary.simpleMessage("Batas"),
+    "tabMe": MessageLookupByLibrary.simpleMessage("Aku"),
+    "tabStore": MessageLookupByLibrary.simpleMessage("Toko"),
+    "tabTasks": MessageLookupByLibrary.simpleMessage("Tugas"),
+    "tabToday": MessageLookupByLibrary.simpleMessage("Hari ini"),
+    "tagline": MessageLookupByLibrary.simpleMessage("Belajar. Dapatkan. Main."),
+    "takePhoto": MessageLookupByLibrary.simpleMessage("Ambil foto"),
+    "taskApprovedMessage": MessageLookupByLibrary.simpleMessage(
+      "Tugas disetujui!",
+    ),
+    "taskChessSub": MessageLookupByLibrary.simpleMessage("Kuasai papan catur"),
+    "taskChessTitle": MessageLookupByLibrary.simpleMessage("Les catur"),
+    "taskCount": m208,
+    "taskCreatedMessage": MessageLookupByLibrary.simpleMessage("Tugas dibuat!"),
+    "taskDeletedMessage": MessageLookupByLibrary.simpleMessage(
+      "Tugas dihapus.",
+    ),
+    "taskDetailsHint": MessageLookupByLibrary.simpleMessage(
+      "Kapan dianggap selesai? Opsional.",
+    ),
+    "taskDuolingoSub": MessageLookupByLibrary.simpleMessage(
+      "Bonus beruntun harian!",
+    ),
+    "taskDuolingoTitle": MessageLookupByLibrary.simpleMessage(
+      "Selesaikan Duolingo",
+    ),
+    "taskFieldLabel": MessageLookupByLibrary.simpleMessage("Tugas"),
+    "taskFiniApproved": MessageLookupByLibrary.simpleMessage("Disetujui Fini"),
+    "taskFiniCheck": MessageLookupByLibrary.simpleMessage(
+      "Biar Fini memeriksa",
+    ),
+    "taskFiniCheckSub": MessageLookupByLibrary.simpleMessage(
+      "Fini membaca tugas bersama waktu aplikasi hari ini dan fotonya jika ada, lalu hanya menyetujui jika jelas. Bisa diurungkan selama 24 jam.",
+    ),
+    "taskFiniCheckingTask": MessageLookupByLibrary.simpleMessage(
+      "Fini sedang memeriksa",
+    ),
+    "taskFiniNoSignals": MessageLookupByLibrary.simpleMessage(
+      "Fini: tidak ada waktu aplikasi atau foto untuk diperiksa hari ini",
+    ),
+    "taskFiniSawApp": m209,
+    "taskFiniSawPhoto": m210,
+    "taskFiniUndo": MessageLookupByLibrary.simpleMessage("Urungkan"),
+    "taskGroupSummary": m211,
+    "taskIdeaBrushTeethDetails": MessageLookupByLibrary.simpleMessage(
+      "Sikat gigi dua menit setelah bangun, lalu kirim foto.",
+    ),
+    "taskIdeaBrushTeethTitle": MessageLookupByLibrary.simpleMessage(
+      "Sikat gigi pagi hari",
+    ),
+    "taskIdeaDuolingoDetails": MessageLookupByLibrary.simpleMessage(
+      "Selesaikan minimal satu pelajaran di Duolingo hari ini.",
+    ),
+    "taskIdeaDuolingoTitle": MessageLookupByLibrary.simpleMessage(
+      "Selesaikan pelajaran Duolingo",
+    ),
+    "taskIdeaExerciseDetails": MessageLookupByLibrary.simpleMessage(
+      "Bergerak aktif minimal 20 menit di dalam atau di luar rumah.",
+    ),
+    "taskIdeaExerciseTitle": MessageLookupByLibrary.simpleMessage(
+      "Olahraga 20 menit",
+    ),
+    "taskIdeaFeedPetDetails": MessageLookupByLibrary.simpleMessage(
+      "Beri hewan peliharaan makanan yang tepat dan air bersih.",
+    ),
+    "taskIdeaFeedPetTitle": MessageLookupByLibrary.simpleMessage(
+      "Beri makan hewan peliharaan",
+    ),
+    "taskIdeaHomeworkDetails": MessageLookupByLibrary.simpleMessage(
+      "Kerjakan PR untuk hari sekolah berikutnya.",
+    ),
+    "taskIdeaHomeworkTitle": MessageLookupByLibrary.simpleMessage(
+      "Selesaikan PR",
+    ),
+    "taskIdeaMakeBedDetails": MessageLookupByLibrary.simpleMessage(
+      "Rapikan tempat tidurmu setelah bangun lalu kirim foto.",
+    ),
+    "taskIdeaMakeBedTitle": MessageLookupByLibrary.simpleMessage(
+      "Rapikan tempat tidur",
+    ),
+    "taskIdeaPackSchoolBagDetails": MessageLookupByLibrary.simpleMessage(
+      "Masukkan buku dan perlengkapan untuk hari sekolah berikutnya.",
+    ),
+    "taskIdeaPackSchoolBagTitle": MessageLookupByLibrary.simpleMessage(
+      "Siapkan tas sekolah",
+    ),
+    "taskIdeaPracticeInstrumentDetails": MessageLookupByLibrary.simpleMessage(
+      "Latih alat musikmu dengan fokus minimal 20 menit.",
+    ),
+    "taskIdeaPracticeInstrumentTitle": MessageLookupByLibrary.simpleMessage(
+      "Latihan alat musik",
+    ),
+    "taskIdeaPutAwayLaundryDetails": MessageLookupByLibrary.simpleMessage(
+      "Lipat baju bersihmu dan simpan di laci yang benar.",
+    ),
+    "taskIdeaPutAwayLaundryTitle": MessageLookupByLibrary.simpleMessage(
+      "Simpan baju bersih",
+    ),
+    "taskIdeaPutAwayToysDetails": MessageLookupByLibrary.simpleMessage(
+      "Kembalikan setiap mainan ke kotak atau raknya.",
+    ),
+    "taskIdeaPutAwayToysTitle": MessageLookupByLibrary.simpleMessage(
+      "Bereskan mainan",
+    ),
+    "taskIdeaRead20Details": MessageLookupByLibrary.simpleMessage(
+      "Baca buku minimal 20 menit tanpa memakai aplikasi lain.",
+    ),
+    "taskIdeaRead20Title": MessageLookupByLibrary.simpleMessage(
+      "Membaca 20 menit",
+    ),
+    "taskIdeaSetTableDetails": MessageLookupByLibrary.simpleMessage(
+      "Tata piring, gelas, dan sendok garpu untuk makan bersama keluarga.",
+    ),
+    "taskIdeaSetTableTitle": MessageLookupByLibrary.simpleMessage(
+      "Siapkan meja makan",
+    ),
+    "taskIdeaSolvePuzzleDetails": MessageLookupByLibrary.simpleMessage(
+      "Selesaikan satu puzzle, tebakan, atau latihan catur yang sesuai usia.",
+    ),
+    "taskIdeaSolvePuzzleTitle": MessageLookupByLibrary.simpleMessage(
+      "Pecahkan teka-teki",
+    ),
+    "taskIdeaTidyRoomDetails": MessageLookupByLibrary.simpleMessage(
+      "Kembalikan barang ke tempatnya dan biarkan lantai bersih.",
+    ),
+    "taskIdeaTidyRoomTitle": MessageLookupByLibrary.simpleMessage(
+      "Rapikan kamarmu",
+    ),
+    "taskIdeaWaterPlantsDetails": MessageLookupByLibrary.simpleMessage(
+      "Cek tanaman dan siram yang membutuhkannya.",
+    ),
+    "taskIdeaWaterPlantsTitle": MessageLookupByLibrary.simpleMessage(
+      "Siram tanaman",
+    ),
+    "taskIdeasEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Belum ada tugas",
+    ),
+    "taskIdeasHint": MessageLookupByLibrary.simpleMessage(
+      "Ketuk ide untuk melihat detailnya, lalu tambahkan.",
+    ),
+    "taskIdeasMoreTitle": MessageLookupByLibrary.simpleMessage("Ide lainnya"),
+    "taskPuzzleSub": MessageLookupByLibrary.simpleMessage("Asah otakmu"),
+    "taskPuzzleTitle": MessageLookupByLibrary.simpleMessage("Teka-teki logika"),
+    "taskReadingSub": MessageLookupByLibrary.simpleMessage("Perluas wawasanmu"),
+    "taskReadingTitle": MessageLookupByLibrary.simpleMessage(
+      "Membaca 20 menit",
+    ),
+    "taskRejectedMessage": MessageLookupByLibrary.simpleMessage(
+      "Tugas ditolak.",
+    ),
+    "taskRoomSub": MessageLookupByLibrary.simpleMessage("Tugas harian"),
+    "taskRoomTitle": MessageLookupByLibrary.simpleMessage("Rapikan kamarmu"),
+    "taskScopeLine": m212,
+    "taskStepsSub": MessageLookupByLibrary.simpleMessage("Terus bergerak!"),
+    "taskStepsTitle": MessageLookupByLibrary.simpleMessage(
+      "Jalan 5.000 langkah",
+    ),
+    "taskSubmittedForReview": MessageLookupByLibrary.simpleMessage(
+      "Terkirim ke orang tuamu",
+    ),
+    "taskTemplatesTitle": MessageLookupByLibrary.simpleMessage("Templat"),
+    "taskTitleHint": MessageLookupByLibrary.simpleMessage("Siram tanaman"),
+    "taskUpdatedMessage": MessageLookupByLibrary.simpleMessage(
+      "Tugas diperbarui!",
+    ),
+    "tasks": MessageLookupByLibrary.simpleMessage("Tugas"),
+    "tasksAndRewards": MessageLookupByLibrary.simpleMessage("Tugas & hadiah"),
+    "tasksLeftCoinsOnTable": m213,
+    "theirNote": MessageLookupByLibrary.simpleMessage("Catatannya"),
+    "theyInstallSafini": MessageLookupByLibrary.simpleMessage(
+      "Pasang Safini, masuk, lalu masukkan kode ini.",
+    ),
+    "thisWeek": MessageLookupByLibrary.simpleMessage("Minggu ini"),
+    "thu": MessageLookupByLibrary.simpleMessage("KAM"),
+    "timeCoins": MessageLookupByLibrary.simpleMessage("Koin Waktu"),
+    "timeLeft": m214,
+    "timeUsed": m215,
+    "tip1": MessageLookupByLibrary.simpleMessage(
+      "Beri tugas bermakna yang mengajarkan tanggung jawab",
+    ),
+    "tip2": MessageLookupByLibrary.simpleMessage(
+      "Seimbangkan hadiah waktu layar dengan kegiatan di luar",
+    ),
+    "tip3": MessageLookupByLibrary.simpleMessage(
+      "Rayakan pencapaian bersama anak Anda",
+    ),
+    "tip4": MessageLookupByLibrary.simpleMessage(
+      "Sesuaikan jumlah koin dengan usahanya",
+    ),
+    "tipsForParents": MessageLookupByLibrary.simpleMessage(
+      "Tips untuk orang tua",
+    ),
+    "toGo": m216,
+    "todayOffline": MessageLookupByLibrary.simpleMessage("Tidak ada koneksi"),
+    "todayOfflineBody": MessageLookupByLibrary.simpleMessage(
+      "Tugasmu muncul saat kamu online. Tarik ke bawah untuk coba lagi.",
+    ),
+    "todaysQuests": MessageLookupByLibrary.simpleMessage("Misi hari ini"),
+    "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
+      "Tambah teman dengan ID Safini 6 digit dan lihat kabarnya.",
+    ),
+    "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage(
+      "Teman-temanmu",
+    ),
+    "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
+      "Buat avatarmu sesuai gayamu dan lihat kemajuanmu di sini.",
+    ),
+    "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Ruangmu"),
+    "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
+      "Pakai koin untuk waktu aplikasi tambahan, barang avatar, atau hadiah nyata. Orang tuamu yang mengurus permintaan hadiah.",
+    ),
+    "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage("Pakai koinmu"),
+    "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
+      "Selesaikan tugas dan kirim ke orang tuamu. Koin masuk setelah disetujui.",
+    ),
+    "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage("Tugasmu"),
+    "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Lihat waktumu, koin, hari beruntun, dan tugas berikutnya. Orang tuamu juga bisa melihat aplikasi yang kamu pakai.",
+    ),
+    "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
+      "Halaman hari inimu",
+    ),
+    "tourDone": MessageLookupByLibrary.simpleMessage("Mengerti"),
+    "tourNext": MessageLookupByLibrary.simpleMessage("Berikutnya"),
+    "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
+      "Tambah anak dan hubungkan ponselnya di sini. Daftar penyiapan tetap di Hari ini sampai Anda siap.",
+    ),
+    "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Keluarga"),
+    "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
+      "Tambah hadiah nyata yang bisa ditabung anak. Saat ia meminta, koin ditahan sampai Anda menandai sudah diberikan atau menolaknya.",
+    ),
+    "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Hadiah"),
+    "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
+      "Atur anggaran waktu layar harian dan aturan aplikasi. Anda yang menentukan apakah koin bisa membeli waktu tambahan.",
+    ),
+    "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Batas"),
+    "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
+      "Tugas selesai dan permintaan hadiah masuk ke sini. Setujui tugas untuk membayar koinnya, atau lihat lebih dekat dulu.",
+    ),
+    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
+      "Perlu Anda periksa",
+    ),
+    "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
+      "Buat tugas, pilih hadiah koinnya, dan periksa kiriman anak Anda.",
+    ),
+    "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Tugas"),
+    "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Lihat waktu layar, tugas, hari beruntun, dan saldo koin tiap anak hari ini di sini.",
+    ),
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Dasbor Anda"),
+    "tourSkip": MessageLookupByLibrary.simpleMessage("Lewati tur"),
+    "tourStep": m217,
+    "trialNoPayment": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada pembayaran sekarang",
+    ),
+    "trialRemindBody": m218,
+    "trialRemindEnds": MessageLookupByLibrary.simpleMessage(
+      "Uji coba segera berakhir",
+    ),
+    "trialRemindEndsSub": m219,
+    "trialRemindReport": MessageLookupByLibrary.simpleMessage("Laporan Minggu"),
+    "trialRemindReportSub": MessageLookupByLibrary.simpleMessage(
+      "Seminggu, per target",
+    ),
+    "trialRemindTasks": m220,
+    "trialRemindTasksSub": MessageLookupByLibrary.simpleMessage(
+      "Setujui tugas sekali ketuk",
+    ),
+    "trialRemindTitle": MessageLookupByLibrary.simpleMessage(
+      "Kami ingatkan 2 hari sebelum uji coba berakhir",
+    ),
+    "trialThenAllow": MessageLookupByLibrary.simpleMessage(
+      "Lalu ketuk Izinkan",
+    ),
+    "trialTryBody": m221,
+    "trialTryTitle": MessageLookupByLibrary.simpleMessage(
+      "Kami ingin Anda mencoba Safini Pro gratis",
+    ),
+    "tryAgain": MessageLookupByLibrary.simpleMessage("Coba lagi"),
+    "tue": MessageLookupByLibrary.simpleMessage("SEL"),
+    "turkish": MessageLookupByLibrary.simpleMessage("Turki"),
+    "typeCodeFromOtherParent": MessageLookupByLibrary.simpleMessage(
+      "Ketik kode dari orang tua lainnya",
+    ),
+    "typeCodeFromParent": MessageLookupByLibrary.simpleMessage(
+      "Ketik kode dari orang tuamu",
+    ),
+    "typeItOnPhone": m222,
+    "unitHour": MessageLookupByLibrary.simpleMessage("j"),
+    "unitMinute": MessageLookupByLibrary.simpleMessage("m"),
+    "unlockExtraTime": MessageLookupByLibrary.simpleMessage(
+      "Buka waktu tambahan",
+    ),
+    "unlockOnceKeepForever": MessageLookupByLibrary.simpleMessage(
+      "Buka sekali, milikmu selamanya",
+    ),
+    "unlocked": MessageLookupByLibrary.simpleMessage("terbuka"),
+    "updateCta": MessageLookupByLibrary.simpleMessage("Perbarui"),
+    "updateDismiss": MessageLookupByLibrary.simpleMessage("Nanti"),
+    "updateHardBody": MessageLookupByLibrary.simpleMessage(
+      "Versi ini sudah tidak didukung. Silakan perbarui untuk melanjutkan.",
+    ),
+    "updateHardTitle": MessageLookupByLibrary.simpleMessage("Perlu pembaruan"),
+    "updateSoftBody": MessageLookupByLibrary.simpleMessage(
+      "Versi baru sudah siap.",
+    ),
+    "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
+      "Pembaruan tersedia",
+    ),
+    "usedLimit": m223,
+    "usedNoLimit": m224,
+    "usedOfLimit": m225,
+    "usedOfLimitOver": m226,
+    "usedTodayShort": m227,
+    "uzbek": MessageLookupByLibrary.simpleMessage("Uzbek"),
+    "viewAsKid": MessageLookupByLibrary.simpleMessage("Lihat sebagai anak"),
+    "viewPhoto": MessageLookupByLibrary.simpleMessage("Lihat foto"),
+    "voiceAttachFailed": MessageLookupByLibrary.simpleMessage(
+      "Pesan suara gagal dilampirkan. Coba lagi.",
+    ),
+    "voiceInstructionLabel": MessageLookupByLibrary.simpleMessage(
+      "Instruksi suara",
+    ),
+    "voicePlaybackFailed": MessageLookupByLibrary.simpleMessage(
+      "Pesan suara tidak bisa diputar.",
+    ),
+    "voiceSecondsLeft": m228,
+    "waitingCount": m229,
+    "waitingForParentCheck": MessageLookupByLibrary.simpleMessage(
+      "Menunggu dicek orang tuamu",
+    ),
+    "waitingForPhone": m230,
+    "wearLabel": MessageLookupByLibrary.simpleMessage("Pakai"),
+    "wed": MessageLookupByLibrary.simpleMessage("RAB"),
+    "weekdayFri": MessageLookupByLibrary.simpleMessage("Jum"),
+    "weekdayMon": MessageLookupByLibrary.simpleMessage("Sen"),
+    "weekdaySat": MessageLookupByLibrary.simpleMessage("Sab"),
+    "weekdaySun": MessageLookupByLibrary.simpleMessage("Min"),
+    "weekdayThu": MessageLookupByLibrary.simpleMessage("Kam"),
+    "weekdayTue": MessageLookupByLibrary.simpleMessage("Sel"),
+    "weekdayWed": MessageLookupByLibrary.simpleMessage("Rab"),
+    "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
+      "Waktu layar mingguan",
+    ),
+    "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
+      "Ke mana waktunya habis",
+    ),
+    "whoAreWeSettingUp": MessageLookupByLibrary.simpleMessage(
+      "Siapa yang kita siapkan?",
+    ),
+    "whoSection": MessageLookupByLibrary.simpleMessage("Siapa"),
+    "wishForSomething": MessageLookupByLibrary.simpleMessage("Buat permintaan"),
+    "wishLabel": MessageLookupByLibrary.simpleMessage("Keinginan"),
+    "wishNameHint": MessageLookupByLibrary.simpleMessage("Bola sepak"),
+    "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Nilai"),
+    "wishReviewBody": m231,
+    "wishReviewTitle": m232,
+    "wishSent": MessageLookupByLibrary.simpleMessage(
+      "Permintaan terkirim. Orang tuamu akan melihatnya.",
+    ),
+    "wishSheetBody": MessageLookupByLibrary.simpleMessage(
+      "Sebutkan nilainya. Orang tuamu bisa menambahkannya ke tokomu.",
+    ),
+    "wishSheetTitle": MessageLookupByLibrary.simpleMessage(
+      "Apa yang kamu inginkan?",
+    ),
+    "wornLabel": MessageLookupByLibrary.simpleMessage("Dipakai"),
+    "worthCoins": m233,
+    "yearsOld": m234,
+    "youNeedMoreCoins": m235,
+    "youSuffix": m236,
+    "yourAccount": MessageLookupByLibrary.simpleMessage("Akun Anda"),
+    "yourAvatar": MessageLookupByLibrary.simpleMessage("Avatarmu"),
+    "yourChildren": MessageLookupByLibrary.simpleMessage("ANAK ANDA"),
+    "yourName": MessageLookupByLibrary.simpleMessage("Nama Anda"),
+    "yourOwnPrize": MessageLookupByLibrary.simpleMessage("Hadiah Anda sendiri"),
+    "yoursLabel": MessageLookupByLibrary.simpleMessage("Punyamu"),
+  };
+}

@@ -104,7 +104,20 @@ class _DesignPreviewAppState extends State<DesignPreviewApp> {
           : _Gallery(
         locale: _locale,
         onCycleLocale: () => setState(() {
-          const order = ['ru', 'en', 'ky', 'uz', 'kk'];
+          const order = [
+            'ru',
+            'en',
+            'ky',
+            'uz',
+            'kk',
+            'tr',
+            'es',
+            'pt',
+            'de',
+            'fr',
+            'id',
+            'ar',
+          ];
           final next =
               order[(order.indexOf(_locale.languageCode) + 1) % order.length];
           _locale = Locale(next);
