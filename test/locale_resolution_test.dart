@@ -99,7 +99,7 @@ void main() {
     });
 
     test(
-      'without an override, a uz-only device still falls back to Russian',
+      'without an override, a uz-only device still falls back to English',
       () {
         expect(
           LocaleCubit.resolvePreferred([const Locale('uz')], null),
@@ -108,7 +108,7 @@ void main() {
       },
     );
 
-    test('falls back to Russian when nothing auto-selectable matches', () {
+    test('falls back to English when nothing auto-selectable matches', () {
       expect(
         LocaleCubit.resolve([const Locale('kk')]),
         LocaleCubit.parentDefault,
@@ -123,6 +123,7 @@ void main() {
       );
       expect(LocaleCubit.resolve(const []), LocaleCubit.parentDefault);
       expect(LocaleCubit.resolve(null), LocaleCubit.parentDefault);
+      expect(LocaleCubit.resolve([const Locale('ja')]).languageCode, 'en');
     });
   });
 
@@ -286,7 +287,7 @@ void main() {
       },
     );
 
-    test('assigns Russian when the device only offers Uzbek', () async {
+    test('assigns English when the device only offers Uzbek', () async {
       final cubit = LocaleCubit(await _prefs());
       await cubit.bindAccount('child-1', deviceLocales: [const Locale('uz')]);
       expect(cubit.state, LocaleCubit.parentDefault);

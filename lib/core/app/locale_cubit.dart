@@ -48,7 +48,7 @@ class LocaleCubit extends Cubit<Locale?> {
 
   /// Fallback when no device language is auto-selectable (including the
   /// picker-only languages).
-  static const Locale parentDefault = Locale('ru');
+  static const Locale parentDefault = Locale('en');
 
   static const String _key = 'app_locale';
   static const String _chosenKey = 'app_locale_chosen';
