@@ -133,7 +133,7 @@ class _FakeStore implements ProStore {
     placements.add(placement);
     if (staleOfferings > 0) {
       staleOfferings--;
-    } else if (discounts[_campaign] case (final offers, final promo)) {
+    } else if (discounts[_promoCode] case (final offers, final promo)) {
       return ProOffering(
         offers: offers,
         config: PaywallConfig.fromMetadata({...metadata, 'promo': promo}),
@@ -169,24 +169,30 @@ class _FakeStore implements ProStore {
   @override
   Future<void> manage() async => manages++;
 
-  /// Codes a targeting rule on Campaign knows, and the offering each gets.
+  /// Codes a targeting rule on `promo_code` knows, and the offering each
+  /// gets.
   Map<String, (List<ProOffer>, String)> discounts = const {};
   final codes = <String>[];
-  String _campaign = '';
+  String _promoCode = '';
 
   @override
   Future<void> useCode(String code) async {
     codes.add(code);
-    _campaign = code;
+    _promoCode = code;
   }
 
-  /// Offerings that still answer without the campaign, like RevenueCat in
+  /// Offerings that still answer without the code, like RevenueCat in
   /// the second after it is filed.
   int staleOfferings = 0;
   int refreshes = 0;
 
   @override
   Future<void> refreshOfferings() async => refreshes++;
+
+  final attributed = <String>[];
+
+  @override
+  Future<void> attributeCode(String code) async => attributed.add(code);
 
   int offerCodeSheets = 0;
 
@@ -1129,7 +1135,7 @@ void main() {
       expect(store.codes, ['BLOGGER20']);
     });
 
-    test('a typo drops its campaign and keeps the earlier discount', () async {
+    test('a typo drops its code and keeps the earlier discount', () async {
       final (cubit, api, store) = await _started();
       api.promoFails = _status(404);
 
@@ -1143,8 +1149,32 @@ void main() {
       expect(await cubit.redeemPromo('BLOGER20'), PromoError.invalid);
 
       expect(store.codes, ['TYPO', '', 'BLOGGER20', 'BLOGER20', 'BLOGGER20']);
+      expect(store.attributed, ['BLOGGER20']);
       expect(cubit.state.config.promo, 'BLOGGER20');
       expect(cubit.state.busy, isFalse);
+    });
+
+    test('a typo after a relaunch keeps the discount already shown', () async {
+      final api = _FakeApi()..promoFails = _status(404);
+      final store = _FakeStore(api)
+        ..discounts = {
+          'BLOGGER20': (const [_yearlyPromo, _monthly], 'BLOGGER20'),
+        };
+      await store.useCode('BLOGGER20');
+      store.codes.clear();
+      final cubit = ProCubit(
+        api: api,
+        currentUserId: () => _parentId,
+        store: store,
+        discountWaits: const [Duration.zero, Duration.zero],
+      );
+      await cubit.loadOffers();
+      expect(cubit.state.config.promo, 'BLOGGER20');
+
+      expect(await cubit.redeemPromo('TYPO'), PromoError.invalid);
+
+      expect(store.codes, ['TYPO', 'BLOGGER20']);
+      expect(store.attributed, isEmpty);
     });
 
     test('only an unknown code goes on to RevenueCat', () async {

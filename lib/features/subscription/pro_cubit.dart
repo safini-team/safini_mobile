@@ -433,16 +433,18 @@ class ProCubit extends Cubit<ProState> {
   }
 
   /// The last code RevenueCat served a discount for in this session, put
-  /// back when a later code turns out unknown.
+  /// back when a later code turns out unknown. Before one, the discount the
+  /// paywall already shows (from an earlier session) counts.
   String? _discountCode;
 
-  /// Files [code] as the parent's campaign and reloads the plans. A
-  /// targeting rule on Campaign in RevenueCat decides which codes exist and
-  /// what they give, so new codes need no app release (only App Store
-  /// products for each discount).
+  /// Files [code] as the parent's `promo_code` and reloads the plans. A
+  /// targeting rule on it in RevenueCat decides which codes exist and what
+  /// they give, so new codes need no app release (only App Store products
+  /// for each discount).
   Future<PromoError?> _discount(String code, int session) async {
     final store = _store;
     final placement = state.placement ?? ProPlacement.settings;
+    final earlier = _discountCode ?? state.config.promo;
     if (store == null) {
       emit(state.copyWith(busy: false));
       return PromoError.invalid;
@@ -466,6 +468,7 @@ class ProCubit extends Cubit<ProState> {
       if (served(offering)) {
         _discountCode = code;
         _offerRequest++;
+        unawaited(store.attributeCode(code).catchError((Object _) {}));
         emit(
           state
               .copyWith(
@@ -477,9 +480,9 @@ class ProCubit extends Cubit<ProState> {
         );
         return null;
       }
-      // Unknown here too: no campaign stays filed under a typo, and an
-      // earlier code's discount comes back.
-      await store.useCode(_discountCode ?? '').timeout(preparationTimeout);
+      // Unknown here too: no code stays filed under a typo, and an earlier
+      // code's discount comes back.
+      await store.useCode(earlier ?? '').timeout(preparationTimeout);
       if (_isCurrent(session)) emit(state.copyWith(busy: false));
       return PromoError.invalid;
     } catch (_) {

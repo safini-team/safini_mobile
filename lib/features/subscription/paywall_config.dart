@@ -36,10 +36,11 @@ enum PaywallRenderer { native, revenueCat }
 /// comes back on the next launch until the family has Pro. RevenueCat serves
 /// it by App Store country, never by the app's language.
 ///
-/// `"promo"` marks a discount offering, served by a targeting rule on
-/// Campaign to parents who typed one of its codes in the promo box. The
-/// paywall shows it as "Code BLOGGER20 applied"; an offering without it
-/// tells the box the code is unknown.
+/// `"promo"` marks a discount offering, served by a targeting rule on the
+/// `promo_code` customer attribute to parents who typed one of its codes in
+/// the promo box. Its value is the code, upper case, as the paywall shows it
+/// ("Code BLOGGER20 applied"); an offering without it tells the box the code
+/// is unknown.
 class PaywallConfig {
   const PaywallConfig({
     this.layout = PaywallLayout.long,

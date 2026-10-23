@@ -123,15 +123,19 @@ abstract class ProStore {
   /// (SAF-309).
   Future<void> manage();
 
-  /// Files [code] as this customer's campaign, so a RevenueCat targeting
-  /// rule on Campaign can serve that code's offering from the next
-  /// [offering] on. An empty code removes it.
+  /// Files [code] as this customer's `promo_code` attribute, so a
+  /// RevenueCat targeting rule on it can serve that code's offering from the
+  /// next [offering] on. An empty code removes it.
   Future<void> useCode(String code);
 
   /// Fetches offerings again, past the cache. RevenueCat's targeting takes
-  /// a second or two to see a new campaign, so the first offerings after
+  /// a second or two to see a new code, so the first offerings after
   /// [useCode] can still be the old ones.
   Future<void> refreshOfferings();
+
+  /// [code] gave a discount: it becomes the customer's campaign, so
+  /// RevenueCat's charts and events credit it with what the parent buys.
+  Future<void> attributeCode(String code);
 
   /// Opens Apple's sheet for offer codes made in App Store Connect.
   Future<void> redeemOfferCode();
@@ -327,14 +331,22 @@ class RevenueCatProStore implements ProStore {
   Future<void> manage() =>
       _storeChannel.invokeMethod<void>('showManageSubscriptions');
 
-  /// The attribute only reaches RevenueCat on the next sync, so it syncs
-  /// now; [offering] then reads offerings picked with the code. RevenueCat
-  /// allows five of these syncs a minute and serves the cache after that.
+  /// A custom attribute, not `$campaign`: RevenueCat keeps the first
+  /// campaign a customer gets for good, so a typo filed there could never
+  /// be taken back and a second code never applied. The attribute only
+  /// reaches RevenueCat on the next sync, so it syncs now; [offering] then
+  /// reads offerings picked with the code. RevenueCat allows five of these
+  /// syncs a minute and serves the cache after that.
   @override
   Future<void> useCode(String code) => _identify(() async {
-    await Purchases.setCampaign(code);
+    await Purchases.setAttributes({'promo_code': code});
     await Purchases.syncAttributesAndOfferingsIfNeeded();
   });
+
+  /// RevenueCat keeps only the first campaign, so the code that brought
+  /// the parent in stays theirs.
+  @override
+  Future<void> attributeCode(String code) => Purchases.setCampaign(code);
 
   @override
   Future<void> refreshOfferings() => _identify(() async {

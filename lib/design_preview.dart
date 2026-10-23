@@ -752,7 +752,7 @@ class _PreviewStore implements ProStore {
   @override
   Future<void> useAccount(String userId) async {}
 
-  /// BLOGGER20 stands in for a RevenueCat targeting rule on Campaign.
+  /// BLOGGER20 stands in for a RevenueCat targeting rule on `promo_code`.
   @override
   Future<ProOffering> offering(ProPlacement placement) async =>
       _code == 'BLOGGER20'
@@ -767,6 +767,9 @@ class _PreviewStore implements ProStore {
 
   @override
   Future<void> refreshOfferings() async {}
+
+  @override
+  Future<void> attributeCode(String code) async {}
 
   @override
   Future<void> redeemOfferCode() async {}
