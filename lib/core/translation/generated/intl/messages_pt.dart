@@ -1572,6 +1572,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introKidPhoneBody": MessageLookupByLibrary.simpleMessage(
       "Vamos configurar o modo criança para esse celular.",
     ),
+    "introKidPhoneNotYours": MessageLookupByLibrary.simpleMessage(
+      "Escolha o celular do seu filho, não o seu",
+    ),
     "introKidPhoneTitle": m95,
     "introKidPhoneTitleNoName": MessageLookupByLibrary.simpleMessage(
       "Qual celular seu filho usa?",

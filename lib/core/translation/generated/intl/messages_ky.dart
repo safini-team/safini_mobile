@@ -1579,6 +1579,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introKidPhoneBody": MessageLookupByLibrary.simpleMessage(
       "Бала режимин ошол телефонго ылайыктап орнотобуз.",
     ),
+    "introKidPhoneNotYours": MessageLookupByLibrary.simpleMessage(
+      "Өзүңүздүкүн эмес, балаңыздын телефонун тандаңыз",
+    ),
     "introKidPhoneTitle": m95,
     "introKidPhoneTitleNoName": MessageLookupByLibrary.simpleMessage(
       "Балаңыз кайсы телефонду колдонот?",

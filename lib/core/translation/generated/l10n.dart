@@ -11781,6 +11781,16 @@ class S {
     );
   }
 
+  /// `Pick your kid's phone, not yours`
+  String get introKidPhoneNotYours {
+    return Intl.message(
+      'Pick your kid\'s phone, not yours',
+      name: 'introKidPhoneNotYours',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Beta`
   String get introIphoneBetaBadge {
     return Intl.message(

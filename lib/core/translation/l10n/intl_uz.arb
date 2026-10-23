@@ -1363,6 +1363,7 @@
   "introKidPhoneTitle": "{name} qaysi telefondan foydalanadi?",
   "introKidPhoneTitleNoName": "Farzandingiz qaysi telefondan foydalanadi?",
   "introKidPhoneBody": "Bola rejimini shu telefonga moslab sozlaymiz.",
+  "introKidPhoneNotYours": "O‘zingiznikini emas, farzandingiz telefonini tanlang",
   "introIphoneBetaBadge": "Beta",
   "introIphoneBetaTitle": "iPhone’dagi bola rejimi beta holatida",
   "introIphoneBetaBody": "Vazifalar va ilova limitlari iPhone’da allaqachon ishlaydi, Safini’ni hozir sinab koʻrishingiz mumkin. Baʼzi funksiyalar hozircha boʻlmasligi mumkin.",

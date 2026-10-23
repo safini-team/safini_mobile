@@ -15,8 +15,6 @@ import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/intro/intro_store.dart';
 import 'package:safini/features/onboarding/fini.dart';
-import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
-    show formatHm;
 import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/paywall_screen.dart';
 import 'package:safini/features/subscription/paywall_v3.dart';
@@ -247,8 +245,8 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
 bool paidFor(ProState state) =>
     state.isPro || state.notice == ProNotice.activating;
 
-/// 12 · "We want you to try Safini Pro for free", over a phone showing the
-/// plan running.
+/// 12 · "We want you to try Safini Pro for free", under Fini holding out a
+/// gift.
 class _TryFree extends StatelessWidget {
   const _TryFree({
     required this.plan,
@@ -273,10 +271,7 @@ class _TryFree extends StatelessWidget {
           children: [
             Expanded(
               child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: _Phone(plan: plan),
-                ),
+                child: Fini(size: 280, pose: FiniPose.gift),
               ),
             ),
             const SizedBox(height: 14),
@@ -309,148 +304,6 @@ class _TryFree extends StatelessWidget {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A phone with today's screen of the plan: the child, screen time against
-/// the target, Fini's note and a task.
-class _Phone extends StatelessWidget {
-  const _Phone({required this.plan});
-
-  final PaywallPlan? plan;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-    final name = plan?.name ?? '';
-    final target = plan?.targetMinutes ?? 120;
-    return Transform.rotate(
-      angle: -0.035,
-      child: Container(
-        width: 200,
-        height: 470,
-        padding: const EdgeInsets.all(7),
-        decoration: BoxDecoration(
-          color: AppColors.ink,
-          borderRadius: BorderRadius.circular(40),
-          boxShadow: AppShadows.deep,
-        ),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(12, 36, 12, 14),
-          decoration: BoxDecoration(
-            color: AppColors.bgParent,
-            borderRadius: BorderRadius.circular(33),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(s.tabToday, style: AppText.title3),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  CircleAvatar(
-                    radius: 14,
-                    backgroundColor: AppColors.primary,
-                    child: Text(
-                      name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-                      style: AppText.metaSm.copyWith(
-                        color: AppColors.textOnPrimary,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      name,
-                      style: AppText.metaSm.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 9),
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${formatHm(s, (target * 0.4).round())} / '
-                      '${formatHm(s, target)}',
-                      style: AppText.rowTitleStrong,
-                    ),
-                    const SizedBox(height: 6),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(99),
-                      child: TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0, end: 0.4),
-                        duration: const Duration(milliseconds: 1400),
-                        curve: Curves.easeOutCubic,
-                        builder: (context, value, _) => LinearProgressIndicator(
-                          value: value,
-                          minHeight: 6,
-                          backgroundColor: AppColors.track,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 9),
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Row(
-                  children: [
-                    Image.asset(FiniPose.point.asset, width: 26),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(s.introHowMondayTitle, style: AppText.metaSm),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 9),
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppColors.coinPillBg,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Text(
-                  '${s.introPreviewHomework} · ${s.introPreviewCoins}',
-                  style: AppText.metaSm.copyWith(
-                    color: AppColors.coinInk,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const Spacer(),
-              Center(
-                child: Container(
-                  width: 70,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppColors.ink,
-                    borderRadius: BorderRadius.circular(99),
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

@@ -1325,6 +1325,7 @@
   "introKidPhoneTitle": "Ponsel apa yang dipakai {name}?",
   "introKidPhoneTitleNoName": "Ponsel apa yang dipakai anak Anda?",
   "introKidPhoneBody": "Kami akan menyiapkan mode anak untuk ponsel itu.",
+  "introKidPhoneNotYours": "Pilih ponsel anak Anda, bukan ponsel Anda",
   "introIphoneBetaBadge": "Beta",
   "introIphoneBetaTitle": "Mode anak di iPhone masih beta",
   "introIphoneBetaBody": "Tugas dan batas aplikasi sudah berfungsi di iPhone, jadi Anda bisa mencoba Safini sekarang. Beberapa fitur mungkin belum ada.",
