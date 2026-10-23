@@ -702,6 +702,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "approvedWhen": m8,
     "apps": MessageLookupByLibrary.simpleMessage("Apps"),
+    "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "askForPrize": MessageLookupByLibrary.simpleMessage("Ask for it"),
     "askForSomethingNew": MessageLookupByLibrary.simpleMessage(
       "Ask for something new and your parent can add it to the store.",
@@ -1223,6 +1224,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "freeLimitWeb": MessageLookupByLibrary.simpleMessage(
       "Plans are managed in your Safini account.",
     ),
+    "french": MessageLookupByLibrary.simpleMessage("French"),
     "fri": MessageLookupByLibrary.simpleMessage("FRI"),
     "friends": MessageLookupByLibrary.simpleMessage("Friends"),
     "friendsAdd": MessageLookupByLibrary.simpleMessage("Add a friend"),
@@ -1273,6 +1275,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "genericErrorRetry": MessageLookupByLibrary.simpleMessage(
       "Something went wrong. Please try again.",
     ),
+    "german": MessageLookupByLibrary.simpleMessage("German"),
     "gettingStartedCount": m65,
     "gettingStartedHide": MessageLookupByLibrary.simpleMessage("Hide"),
     "gettingStartedTitle": MessageLookupByLibrary.simpleMessage(
@@ -1370,6 +1373,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "inTheFamilySince": MessageLookupByLibrary.simpleMessage(
       "In the family since",
     ),
+    "indonesian": MessageLookupByLibrary.simpleMessage("Indonesian"),
     "installedAppsAddBody": MessageLookupByLibrary.simpleMessage(
       "Add it to this phone\'s limits. You can adjust the daily limit next.",
     ),
@@ -2151,6 +2155,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "playVoice": MessageLookupByLibrary.simpleMessage("Play"),
     "poolUsedOf": m161,
     "poolUsedUp": m162,
+    "portuguese": MessageLookupByLibrary.simpleMessage("Portuguese"),
     "priceLabel": MessageLookupByLibrary.simpleMessage("Price"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacyPolicyOpenFailed": MessageLookupByLibrary.simpleMessage(
@@ -2561,6 +2566,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Waiting for an answer…",
     ),
     "signoutWrongCode": m207,
+    "spanish": MessageLookupByLibrary.simpleMessage("Spanish"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Spend your Time Coins",
     ),
@@ -2869,6 +2875,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tryAgain": MessageLookupByLibrary.simpleMessage("Try again"),
     "tue": MessageLookupByLibrary.simpleMessage("TUE"),
+    "turkish": MessageLookupByLibrary.simpleMessage("Turkish"),
     "typeCodeFromOtherParent": MessageLookupByLibrary.simpleMessage(
       "Type the code from the other parent",
     ),

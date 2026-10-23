@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection_channel_name">Peringatan perlindungan</string>
+    <string name="notification_channel_tasks">Tugas</string>
+    <string name="notification_channel_screen_time">Waktu layar</string>
+    <string name="notification_channel_family">Keluarga</string>
+    <string name="notification_channel_reminders">Pengingat dan ringkasan</string>
+    <string name="block_resting_title">%1$s sedang istirahat</string>
+    <string name="block_resting_body">Waktumu hari ini sudah habis. Besok aktif lagi.</string>
+    <string name="block_coins_only_body">Hari ini tidak ada waktu gratis untuk aplikasi ini. Buka sebentar dengan koinmu.</string>
+    <string name="block_unavailable_body">Hari ini tidak bisa dibuka.</string>
+    <string name="block_today">Hari ini</string>
+    <string name="block_minutes_of">%1$d / %2$d mnt</string>
+    <string name="block_back_in">Kembali dalam %1$s</string>
+    <string name="block_hours_minutes">%1$dj %2$dm</string>
+    <string name="block_hours">%1$dj</string>
+    <string name="block_minutes">%1$dm</string>
+    <string name="block_unlock">Buka %1$d mnt</string>
+    <string name="block_earn_title">Atau kumpulkan koin lagi</string>
+    <string name="block_earn_subtitle">Selesaikan tugas di Safini</string>
+    <string name="block_open_safini">Buka Safini</string>
+    <string name="block_close_app">Tutup %1$s</string>
+    <plurals name="block_confirm_title">
+        <item quantity="one">Pakai %d koin?</item>
+        <item quantity="other">Pakai %d koin?</item>
+    </plurals>
+    <plurals name="block_confirm_body">
+        <item quantity="one">Itu tambahan %1$d menit untuk %2$s. Pakai hari ini, hangus tengah malam.</item>
+        <item quantity="other">Itu tambahan %1$d menit untuk %2$s. Pakai hari ini, hangus tengah malam.</item>
+    </plurals>
+    <string name="block_now">Sekarang</string>
+    <string name="block_after">Sesudah</string>
+    <string name="block_confirm_yes">Ya, buka</string>
+    <string name="block_confirm_no">Belum</string>
+    <string name="block_unlocking">Membuka…</string>
+    <plurals name="block_need_title">
+        <item quantity="one">Kurang %d koin</item>
+        <item quantity="other">Kurang %d koin</item>
+    </plurals>
+    <string name="block_need_body">Selesaikan tugas di Safini untuk mendapatkannya.</string>
+    <string name="block_towards">Menuju %1$d mnt</string>
+    <string name="block_earn_coins">Kumpulkan koin di Safini</string>
+    <string name="block_paused_title">%1$s dijeda</string>
+    <string name="block_paused_body">Orang tua menjeda aplikasi ini, jadi koin tidak bisa membukanya. Minta mereka menyalakannya lagi.</string>
+    <string name="block_day_title">Sudah cukup untuk hari ini</string>
+    <string name="block_day_body">Waktu layarmu sudah habis. Besok semuanya aktif lagi.</string>
+    <string name="block_pool_games_title">Gim selesai untuk hari ini</string>
+    <string name="block_pool_games_body">Waktu main gim hari ini sudah habis. Aplikasi lain tetap jalan, gim aktif lagi besok.</string>
+    <string name="block_pool_scrolling_title">Scroll selesai untuk hari ini</string>
+    <string name="block_pool_scrolling_body">Waktu scroll hari ini sudah habis. Aplikasi lain tetap jalan, feed aktif lagi besok.</string>
+    <string name="block_pool_title">%1$s istirahat sampai besok</string>
+    <string name="block_pool_body">Waktu hari ini untuk aplikasi sejenis sudah habis. Aplikasi lain tetap jalan.</string>
+    <string name="block_pool_new_apps_title">Aplikasi baru %1$s sedang istirahat</string>
+    <string name="block_pool_new_apps_body">Aplikasi baru berbagi sedikit waktu tiap hari sampai orang tuamu mengelompokkannya. Jatah hari ini habis. Aplikasi lain tetap jalan.</string>
+    <string name="block_window_bedtime_title">Layar istirahat sampai %1$s</string>
+    <string name="block_window_bedtime_body">Waktunya tidur. Telepon dan pesan tetap bisa.</string>
+    <string name="block_window_school_title">Jam sekolah sampai %1$s</string>
+    <string name="block_window_school_body">Aplikasi istirahat selama jam sekolah. Telepon dan pesan tetap bisa.</string>
+    <string name="block_window_dinner_title">Waktu makan malam sampai %1$s</string>
+    <string name="block_window_dinner_body">Layar istirahat saat keluarga makan. Telepon dan pesan tetap bisa.</string>
+    <string name="block_window_title">Layar istirahat sampai %1$s</string>
+    <string name="block_window_body">Telepon dan pesan tetap bisa.</string>
+    <plurals name="block_unlocked_title">
+        <item quantity="one">%d menit terbuka</item>
+        <item quantity="other">%d menit terbuka</item>
+    </plurals>
+    <plurals name="block_unlocked_body">
+        <item quantity="one">%d koin terpakai. Selamat bersenang-senang!</item>
+        <item quantity="other">%d koin terpakai. Selamat bersenang-senang!</item>
+    </plurals>
+    <string name="block_left">tersisa</string>
+    <string name="block_back_to_app">Kembali ke %1$s</string>
+    <string name="block_offline_title">Tidak bisa terhubung ke Safini</string>
+    <string name="block_offline_body">Koinmu aman. Sambungkan internet dan coba lagi.</string>
+    <string name="block_failed_title">Tidak bisa membuka %1$s</string>
+    <string name="block_failed_body">Tidak ada yang terpakai. Buka Safini untuk cek koin dan batasmu.</string>
+    <plurals name="block_still_coins">
+        <item quantity="one">Masih %d koin</item>
+        <item quantity="other">Masih %d koin</item>
+    </plurals>
+    <string name="block_try_again">Coba lagi</string>
+    <string name="block_failed_hint">Cek koneksi, saldo, dan batas dari orang tuamu.</string>
+    <string name="block_task_instead">Atau dapatkan dengan tugas</string>
+    <string name="block_task_meanwhile">Sementara itu, kumpulkan koin</string>
+    <string name="block_tasks_today">Tugas hari ini</string>
+    <plurals name="block_task_count">
+        <item quantity="one">%d tugas</item>
+        <item quantity="other">%d tugas</item>
+    </plurals>
+    <plurals name="block_coins">
+        <item quantity="one">%d koin</item>
+        <item quantity="other">%d koin</item>
+    </plurals>
+    <string name="device_admin_label">Batas aplikasi Safini</string>
+    <string name="device_admin_description">Mencegah batas aplikasi Safini dihapus. Selama aktif, Safini tidak bisa diuninstal tanpa mematikan ini dulu, dan orang tua diberi tahu.</string>
+    <string name="device_admin_explanation">Nyalakan agar batas aplikasi tidak bisa dihapus tanpa sepengetahuan orang tua. Safini tidak pernah mengunci, menghapus, atau mengambil alih ponsel.</string>
+    <string name="device_admin_disable_warning">Batas aplikasi berhenti melindungi ponsel ini dan orang tua akan diberi tahu.</string>
+</resources>

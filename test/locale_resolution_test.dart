@@ -22,6 +22,16 @@ void main() {
       );
     });
 
+    test('maps the global launch languages from the device', () {
+      for (final code in ['tr', 'es', 'pt', 'de', 'fr', 'id', 'ar']) {
+        expect(LocaleCubit.resolve([Locale(code)]).languageCode, code);
+      }
+      expect(
+        LocaleCubit.resolve([const Locale('pt', 'BR')]).languageCode,
+        'pt',
+      );
+    });
+
     test('matches on language, ignoring the region', () {
       expect(
         LocaleCubit.resolve([const Locale('uz', 'UZ')]),
@@ -38,10 +48,10 @@ void main() {
     });
 
     test('walks the device preference order, skipping Uzbek', () {
-      // German first, Russian second: Russian is the highest auto language.
+      // Japanese first, Russian second: Russian is the highest auto language.
       expect(
         LocaleCubit.resolve([
-          const Locale('de'),
+          const Locale('ja'),
           const Locale('ru'),
           const Locale('en'),
         ]).languageCode,
@@ -49,7 +59,7 @@ void main() {
       );
       expect(
         LocaleCubit.resolve([
-          const Locale('tr'),
+          const Locale('ko'),
           const Locale('en'),
         ]).languageCode,
         'en',
@@ -137,7 +147,7 @@ void main() {
 
     test('ignores a stored language we do not ship', () async {
       final cubit = LocaleCubit(
-        await _prefs({'app_locale': 'de', 'app_locale_chosen': true}),
+        await _prefs({'app_locale': 'ja', 'app_locale_chosen': true}),
       );
       expect(cubit.state, isNull);
     });

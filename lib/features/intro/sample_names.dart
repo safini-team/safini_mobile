@@ -5,5 +5,12 @@ String sampleChildName(String languageCode) => switch (languageCode) {
   'uz' => 'Aisha',
   'ky' => 'Акылай',
   'kk' => 'Аида',
+  'tr' => 'Elif',
+  'es' => 'Sofía',
+  'pt' => 'Ana',
+  'de' => 'Mia',
+  'fr' => 'Léa',
+  'id' => 'Putri',
+  'ar' => 'ليلى',
   _ => 'Mark',
 };

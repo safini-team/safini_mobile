@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// App language: Uzbek (Latin), Russian, English, Kyrgyz, Kazakh.
+/// App language: Uzbek (Latin), Russian, English, Kyrgyz, Kazakh, Turkish,
+/// Spanish, Portuguese, German, French, Indonesian, Arabic.
 ///
 /// State is the *override*: `null` means "follow the phone" via [resolve].
-/// Auto-mapping from the device is Russian or English only. Uzbek, Kyrgyz and
-/// Kazakh are never inferred from the OS; they come only from the in-app
-/// picker.
+/// Uzbek, Kyrgyz and Kazakh are never inferred from the OS; they come only
+/// from the in-app picker. Every other shipped language follows the phone.
 ///
 /// Once a language is picked or assigned to a signed-in account, it is stored
 /// under that user id so logout then login restores it instead of following
@@ -18,12 +18,35 @@ import 'package:shared_preferences/shared_preferences.dart';
 class LocaleCubit extends Cubit<Locale?> {
   LocaleCubit(this._prefs) : super(_saved(_prefs));
 
-  static const List<String> supported = ['uz', 'ru', 'en', 'ky', 'kk'];
+  static const List<String> supported = [
+    'uz',
+    'ru',
+    'en',
+    'ky',
+    'kk',
+    'tr',
+    'es',
+    'pt',
+    'de',
+    'fr',
+    'id',
+    'ar',
+  ];
 
   /// Device languages that may become the app default without a picker tap.
-  static const List<String> autoFromDevice = ['ru', 'en'];
+  static const List<String> autoFromDevice = [
+    'ru',
+    'en',
+    'tr',
+    'es',
+    'pt',
+    'de',
+    'fr',
+    'id',
+    'ar',
+  ];
 
-  /// Fallback when the device is neither Russian nor English (including the
+  /// Fallback when no device language is auto-selectable (including the
   /// picker-only languages).
   static const Locale parentDefault = Locale('ru');
 
@@ -57,7 +80,7 @@ class LocaleCubit extends Cubit<Locale?> {
 
   /// Picks the language for a device that reports [deviceLocales], in its own
   /// order of preference. Picker-only languages are skipped. Falls back to
-  /// [parentDefault] when neither Russian nor English appears.
+  /// [parentDefault] when no [autoFromDevice] language appears.
   ///
   /// Wired into `MaterialApp.localeListResolutionCallback`, so it re-runs
   /// whenever the system language changes rather than only at startup, and

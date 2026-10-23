@@ -713,6 +713,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "approvedWhen": m8,
     "apps": MessageLookupByLibrary.simpleMessage("Қолданбалар"),
+    "arabic": MessageLookupByLibrary.simpleMessage("Арабша"),
     "askForPrize": MessageLookupByLibrary.simpleMessage("Сұрау"),
     "askForSomethingNew": MessageLookupByLibrary.simpleMessage(
       "Жаңа нәрсе сұра - ата-анаң оны дүкенге қосады.",
@@ -1280,6 +1281,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "freeLimitWeb": MessageLookupByLibrary.simpleMessage(
       "Жоспарлар Safini аккаунтыңызда басқарылады.",
     ),
+    "french": MessageLookupByLibrary.simpleMessage("Французша"),
     "fri": MessageLookupByLibrary.simpleMessage("ЖМ"),
     "friends": MessageLookupByLibrary.simpleMessage("Достар"),
     "friendsAdd": MessageLookupByLibrary.simpleMessage("Дос қосу"),
@@ -1332,6 +1334,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "genericErrorRetry": MessageLookupByLibrary.simpleMessage(
       "Бірдеңе дұрыс болмады. Қайталап көріңіз.",
     ),
+    "german": MessageLookupByLibrary.simpleMessage("Немісше"),
     "gettingStartedCount": m65,
     "gettingStartedHide": MessageLookupByLibrary.simpleMessage("Жасыру"),
     "gettingStartedTitle": MessageLookupByLibrary.simpleMessage(
@@ -1431,6 +1434,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "inTheFamilySince": MessageLookupByLibrary.simpleMessage(
       "Отбасында қашаннан бері",
     ),
+    "indonesian": MessageLookupByLibrary.simpleMessage("Индонезияша"),
     "installedAppsAddBody": MessageLookupByLibrary.simpleMessage(
       "Оны осы телефонның лимиттеріне қосыңыз. Күнделікті лимитті кейін реттей аласыз.",
     ),
@@ -2220,6 +2224,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "playVoice": MessageLookupByLibrary.simpleMessage("Тыңдау"),
     "poolUsedOf": m161,
     "poolUsedUp": m162,
+    "portuguese": MessageLookupByLibrary.simpleMessage("Португалша"),
     "priceLabel": MessageLookupByLibrary.simpleMessage("Бағасы"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Құпиялылық саясаты"),
     "privacyPolicyOpenFailed": MessageLookupByLibrary.simpleMessage(
@@ -2640,6 +2645,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жауапты күтудеміз…",
     ),
     "signoutWrongCode": m207,
+    "spanish": MessageLookupByLibrary.simpleMessage("Испанша"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Уақыт монеталарыңды жұмса",
     ),
@@ -2960,6 +2966,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tryAgain": MessageLookupByLibrary.simpleMessage("Қайталау"),
     "tue": MessageLookupByLibrary.simpleMessage("СС"),
+    "turkish": MessageLookupByLibrary.simpleMessage("Түрікше"),
     "typeCodeFromOtherParent": MessageLookupByLibrary.simpleMessage(
       "Екінші ата-анадан алған кодты енгізіңіз",
     ),

@@ -199,6 +199,41 @@ class S {
     return Intl.message('Kazakh', name: 'kazakh', desc: '', args: []);
   }
 
+  /// `Turkish`
+  String get turkish {
+    return Intl.message('Turkish', name: 'turkish', desc: '', args: []);
+  }
+
+  /// `Spanish`
+  String get spanish {
+    return Intl.message('Spanish', name: 'spanish', desc: '', args: []);
+  }
+
+  /// `Portuguese`
+  String get portuguese {
+    return Intl.message('Portuguese', name: 'portuguese', desc: '', args: []);
+  }
+
+  /// `German`
+  String get german {
+    return Intl.message('German', name: 'german', desc: '', args: []);
+  }
+
+  /// `French`
+  String get french {
+    return Intl.message('French', name: 'french', desc: '', args: []);
+  }
+
+  /// `Indonesian`
+  String get indonesian {
+    return Intl.message('Indonesian', name: 'indonesian', desc: '', args: []);
+  }
+
+  /// `Arabic`
+  String get arabic {
+    return Intl.message('Arabic', name: 'arabic', desc: '', args: []);
+  }
+
   /// `My Profile`
   String get myProfile {
     return Intl.message('My Profile', name: 'myProfile', desc: '', args: []);
@@ -11771,9 +11806,16 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
   List<Locale> get supportedLocales {
     return const <Locale>[
       Locale.fromSubtags(languageCode: 'en'),
+      Locale.fromSubtags(languageCode: 'ar'),
+      Locale.fromSubtags(languageCode: 'de'),
+      Locale.fromSubtags(languageCode: 'es'),
+      Locale.fromSubtags(languageCode: 'fr'),
+      Locale.fromSubtags(languageCode: 'id'),
       Locale.fromSubtags(languageCode: 'kk'),
       Locale.fromSubtags(languageCode: 'ky'),
+      Locale.fromSubtags(languageCode: 'pt'),
       Locale.fromSubtags(languageCode: 'ru'),
+      Locale.fromSubtags(languageCode: 'tr'),
       Locale.fromSubtags(languageCode: 'uz'),
     ];
   }

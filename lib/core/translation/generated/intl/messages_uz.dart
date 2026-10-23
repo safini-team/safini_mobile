@@ -715,6 +715,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "approvedWhen": m8,
     "apps": MessageLookupByLibrary.simpleMessage("Ilovalar"),
+    "arabic": MessageLookupByLibrary.simpleMessage("Arab"),
     "askForPrize": MessageLookupByLibrary.simpleMessage("Soʻrash"),
     "askForSomethingNew": MessageLookupByLibrary.simpleMessage(
       "Yangi narsa soʻra - ota-onang doʻkonga qoʻshadi.",
@@ -1294,6 +1295,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "freeLimitWeb": MessageLookupByLibrary.simpleMessage(
       "Tariflar Safini akkauntingizda boshqariladi.",
     ),
+    "french": MessageLookupByLibrary.simpleMessage("Fransuz"),
     "fri": MessageLookupByLibrary.simpleMessage("JUM"),
     "friends": MessageLookupByLibrary.simpleMessage("Doʻstlar"),
     "friendsAdd": MessageLookupByLibrary.simpleMessage("Doʻst qoʻshish"),
@@ -1344,6 +1346,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "genericErrorRetry": MessageLookupByLibrary.simpleMessage(
       "Nimadir xato ketdi. Qayta urinib koʻring.",
     ),
+    "german": MessageLookupByLibrary.simpleMessage("Nemis"),
     "gettingStartedCount": m65,
     "gettingStartedHide": MessageLookupByLibrary.simpleMessage("Yashirish"),
     "gettingStartedTitle": MessageLookupByLibrary.simpleMessage("Ilk qadamlar"),
@@ -1439,6 +1442,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "imAKid": MessageLookupByLibrary.simpleMessage("Men bolaman!"),
     "imAParent": MessageLookupByLibrary.simpleMessage("Men ota-onaman"),
     "inTheFamilySince": MessageLookupByLibrary.simpleMessage("Oilada"),
+    "indonesian": MessageLookupByLibrary.simpleMessage("Indonez"),
     "installedAppsAddBody": MessageLookupByLibrary.simpleMessage(
       "Uni shu telefon cheklovlariga qoʻshing. Kunlik limitni keyin sozlashingiz mumkin.",
     ),
@@ -2248,6 +2252,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "playVoice": MessageLookupByLibrary.simpleMessage("Tinglash"),
     "poolUsedOf": m161,
     "poolUsedUp": m162,
+    "portuguese": MessageLookupByLibrary.simpleMessage("Portugal"),
     "priceLabel": MessageLookupByLibrary.simpleMessage("Narx"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Maxfiylik siyosati"),
     "privacyPolicyOpenFailed": MessageLookupByLibrary.simpleMessage(
@@ -2680,6 +2685,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage("Javob kutilmoqda…"),
     "signoutWrongCode": m207,
+    "spanish": MessageLookupByLibrary.simpleMessage("Ispan"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Vaqt tangalaringni sarfla",
     ),
@@ -3016,6 +3022,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tryAgain": MessageLookupByLibrary.simpleMessage("Qayta urinish"),
     "tue": MessageLookupByLibrary.simpleMessage("SES"),
+    "turkish": MessageLookupByLibrary.simpleMessage("Turk"),
     "typeCodeFromOtherParent": MessageLookupByLibrary.simpleMessage(
       "Ikkinchi ota-ona bergan kodni kiriting",
     ),
