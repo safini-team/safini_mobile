@@ -33,6 +33,21 @@ const _yearly = ProOffer(
   currencyCode: 'USD',
 );
 
+/// 20% off the first year, from a promo offering.
+const _yearlyPromo = ProOffer(
+  productId: 'pro.yearly.promo20',
+  period: ProPeriod.year,
+  price: r'$66.99',
+  rawPrice: 66.99,
+  currencyCode: 'USD',
+  intro: ProIntroPrice(
+    price: r'$53.59',
+    rawPrice: 53.59,
+    length: ProTrial(1, ProTrialUnit.year),
+    perPeriod: false,
+  ),
+);
+
 const _pro = FamilyPlan(
   isPro: true,
   status: 'active',
@@ -116,9 +131,17 @@ class _FakeStore implements ProStore {
   @override
   Future<ProOffering> offering(ProPlacement placement) async {
     placements.add(placement);
+    if (discounts[_campaign] case (final offers, final promo)) {
+      return ProOffering(
+        offers: offers,
+        config: PaywallConfig.fromMetadata({...metadata, 'promo': promo}),
+        handle: promo,
+      );
+    }
     return ProOffering(
       offers: catalog,
       config: PaywallConfig.fromMetadata(metadata),
+      handle: catalog,
     );
   }
 
@@ -143,6 +166,27 @@ class _FakeStore implements ProStore {
 
   @override
   Future<void> manage() async => manages++;
+
+  /// Codes a targeting rule on Campaign knows, and the offering each gets.
+  Map<String, (List<ProOffer>, String)> discounts = const {};
+  final codes = <String>[];
+  String _campaign = '';
+
+  @override
+  Future<void> useCode(String code) async {
+    codes.add(code);
+    _campaign = code;
+  }
+
+  int offerCodeSheets = 0;
+
+  @override
+  Future<void> redeemOfferCode() async => offerCodeSheets++;
+
+  final shown = <ProOffering>[];
+
+  @override
+  Future<void> paywallShown(ProOffering offering) async => shown.add(offering);
 }
 
 class _BrokenStore extends _FakeStore {
@@ -1038,6 +1082,102 @@ void main() {
 
       expect(find.text("This promo code isn't valid."), findsOneWidget);
       expect(cubit.state.isPro, isFalse);
+    });
+
+    test('a code the API does not know can be a RevenueCat discount', () async {
+      final (cubit, api, store) = await _started();
+      api.promoFails = _status(404);
+      store.discounts = {
+        'BLOGGER20': (const [_yearlyPromo, _monthly], 'BLOGGER20'),
+      };
+
+      final error = await cubit.redeemPromo(' blogger20 ');
+
+      expect(error, isNull);
+      expect(api.promos, ['blogger20']);
+      expect(store.codes, ['BLOGGER20']);
+      expect(cubit.state.config.promo, 'BLOGGER20');
+      expect(cubit.state.offer(ProPeriod.year)?.intro?.price, r'$53.59');
+      expect(cubit.state.notice, ProNotice.discountApplied);
+      expect(cubit.state.busy, isFalse);
+      expect(cubit.state.isPro, isFalse);
+    });
+
+    test('a typo drops its campaign and keeps the earlier discount', () async {
+      final (cubit, api, store) = await _started();
+      api.promoFails = _status(404);
+
+      expect(await cubit.redeemPromo('TYPO'), PromoError.invalid);
+      expect(store.codes, ['TYPO', '']);
+
+      store.discounts = {
+        'BLOGGER20': (const [_yearlyPromo, _monthly], 'BLOGGER20'),
+      };
+      expect(await cubit.redeemPromo('BLOGGER20'), isNull);
+      expect(await cubit.redeemPromo('BLOGER20'), PromoError.invalid);
+
+      expect(store.codes, ['TYPO', '', 'BLOGGER20', 'BLOGER20', 'BLOGGER20']);
+      expect(cubit.state.config.promo, 'BLOGGER20');
+      expect(cubit.state.busy, isFalse);
+    });
+
+    test('only an unknown code goes on to RevenueCat', () async {
+      final (cubit, api, store) = await _started();
+      api.promoFails = _status(409, detail: 'This promo code has been used up.');
+
+      expect(await cubit.redeemPromo('FRIENDS30'), PromoError.usedUp);
+      expect(store.codes, isEmpty);
+    });
+
+    test('Android has no discount codes', () async {
+      final api = _FakeApi()..promoFails = _status(404);
+      final cubit = ProCubit(api: api, currentUserId: () => _parentId);
+
+      expect(await cubit.redeemPromo('BLOGGER20'), PromoError.invalid);
+      expect(cubit.state.busy, isFalse);
+    });
+
+    testWidgets('the paywall shows a discount code and its price', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1170, 4800);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final (cubit, api, store) = await _started();
+      api.promoFails = _status(404);
+      store.discounts = {
+        'BLOGGER20': (const [_yearlyPromo, _monthly], 'BLOGGER20'),
+      };
+
+      await tester.pumpWidget(_host(PaywallScreen(cubit: cubit)));
+      await tester.pumpAndSettle();
+      expect(store.shown, hasLength(1));
+      await tester.scrollUntilVisible(
+        find.byType(TextField),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.enterText(find.byType(TextField), 'blogger20');
+      await tester.tap(find.text('Apply'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Code BLOGGER20 applied'), findsOneWidget);
+      expect(find.text(r'$53.59'), findsOneWidget);
+      expect(find.text('1 year at a discount'), findsOneWidget);
+      expect(
+        find.text(r'$53.59 for 1 year, then $66.99 a year. Cancel any time.'),
+        findsOneWidget,
+      );
+      expect(store.shown, hasLength(2));
+      expect(store.shown.last.config.promo, 'BLOGGER20');
+
+      await tester.ensureVisible(find.text('Redeem an App Store code'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Redeem an App Store code'));
+      await tester.pump();
+      expect(store.offerCodeSheets, 1);
+      // Let the snack bar and the plan checks after the sheet run out.
+      await tester.pump(const Duration(seconds: 10));
     });
   });
 }

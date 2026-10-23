@@ -277,6 +277,8 @@ class _Features extends StatelessWidget {
 
 /// A code the team shared gives the family Pro for a while (API
 /// `POST /v1/billing/promo-codes/redeem`). The only way to Pro on Android.
+/// On iPhone a code the API does not know can be a RevenueCat discount
+/// code instead, and Apple's own offer codes open from the link below.
 class ProPromoCode extends StatefulWidget {
   const ProPromoCode({super.key});
 
@@ -297,7 +299,9 @@ class _ProPromoCodeState extends State<ProPromoCode> {
   Future<void> _apply() async {
     FocusScope.of(context).unfocus();
     final error = await context.read<ProCubit>().redeemPromo(_code.text);
-    if (mounted) setState(() => _error = error);
+    if (!mounted) return;
+    if (error == null) _code.clear();
+    setState(() => _error = error);
   }
 
   String _message(S s, PromoError error) => switch (error) {
@@ -313,6 +317,7 @@ class _ProPromoCodeState extends State<ProPromoCode> {
   Widget build(BuildContext context) {
     final s = S.of(context);
     final busy = context.select((ProCubit pro) => pro.state.busy);
+    final canSell = context.read<ProCubit>().canSell;
     final error = _error;
 
     return Column(
@@ -354,6 +359,13 @@ class _ProPromoCodeState extends State<ProPromoCode> {
             style: AppText.footnote.copyWith(color: AppColors.danger),
           ),
         ],
+        if (canSell)
+          TextButton(
+            onPressed: busy
+                ? null
+                : () => context.read<ProCubit>().redeemOfferCode(),
+            child: Text(s.promoRedeemAppStore, style: AppText.link),
+          ),
       ],
     );
   }
@@ -422,6 +434,8 @@ void showProNotice(BuildContext context, ProNotice notice) {
       AppSnackBar.info(context, s.proActivating);
     case ProNotice.promoApplied:
       AppSnackBar.success(context, s.promoApplied);
+    case ProNotice.discountApplied:
+      AppSnackBar.success(context, s.promoDiscountApplied);
     case ProNotice.none:
       break;
   }

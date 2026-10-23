@@ -29,12 +29,17 @@ enum PaywallRenderer { native, revenueCat }
 ///
 /// ```json
 /// {"layout": "short", "paywall": "native", "close_delay_s": 5,
-///  "default_period": "year", "hard": false}
+///  "default_period": "year", "hard": false, "promo": "BLOGGER20"}
 /// ```
 ///
 /// `"hard": true` is the hard paywall (SAF-302): no close button, and it
 /// comes back on the next launch until the family has Pro. RevenueCat serves
 /// it by App Store country, never by the app's language.
+///
+/// `"promo"` marks a discount offering, served by a targeting rule on
+/// Campaign to parents who typed one of its codes in the promo box. The
+/// paywall shows it as "Code BLOGGER20 applied"; an offering without it
+/// tells the box the code is unknown.
 class PaywallConfig {
   const PaywallConfig({
     this.layout = PaywallLayout.long,
@@ -42,6 +47,7 @@ class PaywallConfig {
     this.closeDelay = const Duration(seconds: 5),
     this.defaultPeriod = ProPeriod.year,
     this.hard = false,
+    this.promo,
   });
 
   static const PaywallConfig defaults = PaywallConfig();
@@ -77,6 +83,10 @@ class PaywallConfig {
         _ => fallback.defaultPeriod,
       },
       hard: metadata['hard'] == true,
+      promo: switch (metadata['promo']) {
+        final String promo when promo.trim().isNotEmpty => promo.trim(),
+        _ => null,
+      },
     );
   }
 
@@ -91,4 +101,8 @@ class PaywallConfig {
 
   /// No way out but buying or restoring (SAF-302).
   final bool hard;
+
+  /// The code this discount offering was served for; null on every other
+  /// offering.
+  final String? promo;
 }

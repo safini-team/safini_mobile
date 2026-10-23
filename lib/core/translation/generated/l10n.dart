@@ -11234,6 +11234,88 @@ class S {
     );
   }
 
+  /// `{count, plural, one{1 year} other{{count} years}}`
+  String pwYears(num count) {
+    return Intl.plural(
+      count,
+      one: '1 year',
+      other: '$count years',
+      name: 'pwYears',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{price} a year`
+  String pwPerYear(Object price) {
+    return Intl.message(
+      '$price a year',
+      name: 'pwPerYear',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{length} at a discount`
+  String pwIntroFor(Object length) {
+    return Intl.message(
+      '$length at a discount',
+      name: 'pwIntroFor',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `{first} for {length}, then {price} a year. Cancel any time.`
+  String pwUnderIntroYear(Object first, Object length, Object price) {
+    return Intl.message(
+      '$first for $length, then $price a year. Cancel any time.',
+      name: 'pwUnderIntroYear',
+      desc: '',
+      args: [first, length, price],
+    );
+  }
+
+  /// `{first} for {length}, then {price} a month. Cancel any time.`
+  String pwUnderIntroMonth(Object first, Object length, Object price) {
+    return Intl.message(
+      '$first for $length, then $price a month. Cancel any time.',
+      name: 'pwUnderIntroMonth',
+      desc: '',
+      args: [first, length, price],
+    );
+  }
+
+  /// `Code {code} applied`
+  String pwCodeApplied(Object code) {
+    return Intl.message(
+      'Code $code applied',
+      name: 'pwCodeApplied',
+      desc: '',
+      args: [code],
+    );
+  }
+
+  /// `Discount applied. The new price is on your plans.`
+  String get promoDiscountApplied {
+    return Intl.message(
+      'Discount applied. The new price is on your plans.',
+      name: 'promoDiscountApplied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Redeem an App Store code`
+  String get promoRedeemAppStore {
+    return Intl.message(
+      'Redeem an App Store code',
+      name: 'promoRedeemAppStore',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Secured by Apple`
   String get pwSecured {
     return Intl.message(
