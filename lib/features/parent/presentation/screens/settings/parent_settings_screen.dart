@@ -21,6 +21,7 @@ import 'package:safini/core/utils/widgets/app_version_label.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/core/utils/widgets/language_sheet.dart';
 import 'package:safini/core/utils/widgets/on_app_resume.dart';
+import 'package:safini/features/app_rating/app_rating_service.dart';
 import 'package:safini/features/common/auth/presentation/account_deletion_flow.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/app_lock/parent_app_lock_cubit.dart';
@@ -131,6 +132,18 @@ class ParentSettingsScreen extends StatelessWidget {
                           verticalPadding: 15,
                           trailing: AppIcons.chevronRight(),
                         ),
+                        // Opens the store page; the OS rating sheet itself is
+                        // asked for after the third approved task.
+                        if (getIt.isRegistered<AppRatingService>())
+                          DsRow(
+                            key: const ValueKey('settings-rate-app'),
+                            onTap: () =>
+                                getIt<AppRatingService>().openStoreListing(),
+                            title: s.rateApp,
+                            subtitle: s.rateAppSubtitle,
+                            verticalPadding: 15,
+                            trailing: AppIcons.chevronRight(),
+                          ),
                       ],
                     ),
                   ),

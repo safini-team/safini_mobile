@@ -339,6 +339,8 @@
   "deleteAccountFailed": "Your session is no longer valid. Sign in again before deleting your account.",
   "privacyPolicy": "Privacy Policy",
   "privacyPolicySubtitle": "How Safini handles family data",
+  "rateApp": "Rate Safini",
+  "rateAppSubtitle": "Leave a review in the store",
   "privacyPolicyOpenFailed": "Could not open the Privacy Policy.",
   "removeParent": "Remove from Family",
   "removeParentConfirmTitle": "Remove Parent?",

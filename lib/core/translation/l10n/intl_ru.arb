@@ -339,6 +339,8 @@
   "deleteAccountFailed": "Сессия недействительна. Войдите снова, прежде чем удалять аккаунт.",
   "privacyPolicy": "Политика конфиденциальности",
   "privacyPolicySubtitle": "Как Safini обрабатывает данные семьи",
+  "rateApp": "Оценить Safini",
+  "rateAppSubtitle": "Оставьте отзыв в магазине приложений",
   "privacyPolicyOpenFailed": "Не удалось открыть политику конфиденциальности.",
   "removeParent": "Удалить из семьи",
   "removeParentConfirmTitle": "Удалить родителя?",

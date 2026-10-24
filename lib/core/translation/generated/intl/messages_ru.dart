@@ -2461,6 +2461,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwYears": m201,
     "questsDone": MessageLookupByLibrary.simpleMessage("Заданий выполнено"),
     "questsText": MessageLookupByLibrary.simpleMessage("Задания"),
+    "rateApp": MessageLookupByLibrary.simpleMessage("Оценить Safini"),
+    "rateAppSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Оставьте отзыв в магазине приложений",
+    ),
     "readFor20Mins": MessageLookupByLibrary.simpleMessage("Читать 20 м"),
     "readyToSpend": MessageLookupByLibrary.simpleMessage(
       "Готовы потратить монеты?",

@@ -20,6 +20,7 @@ import 'package:safini/core/version_gate/version_policy_client.dart';
 import 'package:safini/core/version_gate/version_policy_store.dart';
 import 'package:safini/core/version_gate/version_update_launcher.dart';
 import 'package:safini/features/onboarding/onboarding_store.dart';
+import 'package:safini/features/app_rating/app_rating_service.dart';
 import 'package:safini/features/child/child_injection.dart';
 import 'package:safini/features/child/data/services/app_block_service.dart';
 import 'package:safini/features/common/common_injection.dart';
@@ -136,6 +137,17 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
       getIt.isRegistered<SharedPreferences>()) {
     getIt.registerLazySingleton<IntroStore>(
       () => IntroStore(getIt<SharedPreferences>()),
+    );
+  }
+
+  // Store rating prompt after the parent's third approved task.
+  if (!getIt.isRegistered<AppRatingService>()) {
+    getIt.registerLazySingleton<AppRatingService>(
+      () => AppRatingService(
+        getIt.isRegistered<SharedPreferences>()
+            ? getIt<SharedPreferences>()
+            : null,
+      ),
     );
   }
 

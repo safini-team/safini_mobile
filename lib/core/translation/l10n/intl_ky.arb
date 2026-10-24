@@ -238,6 +238,8 @@
   "deleteAccountFailed": "Сессияңыз жараксыз. Аккаунтту өчүрүүдөн мурун кайра кириңиз.",
   "privacyPolicy": "Купуялык саясаты",
   "privacyPolicySubtitle": "Safini үй-бүлө маалыматтарын кантип иштетет",
+  "rateApp": "Safini'ге баа берүү",
+  "rateAppSubtitle": "Колдонмолор дүкөнүндө пикир калтырыңыз",
   "privacyPolicyOpenFailed": "Купуялык саясатын ачуу мүмкүн болгон жок.",
   "removeParent": "Үй-бүлөдөн чыгаруу",
   "removeParentConfirmTitle": "Ата-энени чыгарасызбы?",

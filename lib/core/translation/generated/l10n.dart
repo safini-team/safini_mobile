@@ -1956,6 +1956,21 @@ class S {
     );
   }
 
+  /// `Rate Safini`
+  String get rateApp {
+    return Intl.message('Rate Safini', name: 'rateApp', desc: '', args: []);
+  }
+
+  /// `Leave a review in the store`
+  String get rateAppSubtitle {
+    return Intl.message(
+      'Leave a review in the store',
+      name: 'rateAppSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Could not open the Privacy Policy.`
   String get privacyPolicyOpenFailed {
     return Intl.message(
