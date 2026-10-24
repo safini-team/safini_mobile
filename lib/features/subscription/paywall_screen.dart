@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' show Offering;
 import 'package:safini/core/analytics/funnel_analytics.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -97,12 +98,15 @@ class _PaywallViewState extends State<_PaywallView>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     final pro = context.read<ProCubit>();
+    pro.paywallOpened();
     pro.refresh();
     pro.loadOffers(placement: widget.placement);
     trackFunnel(FunnelEvent.paywallView, step: widget.placement.name);
+    trackMetaEvent(MetaEvent.paywallViewed);
   }
 
   void _close() {
+    trackMetaEvent(MetaEvent.paywallClosed);
     trackFunnel(FunnelEvent.paywallDismiss, step: widget.placement.name);
     context.router.maybePop();
   }
@@ -149,6 +153,9 @@ class _PaywallViewState extends State<_PaywallView>
               !state.loadingOffers &&
               !state.offersFailed &&
               !state.isPro) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted && pro.isCurrentSession(session)) pro.paywallShown();
+            });
             return RevenueCatPaywall(
               offering: rcOffering,
               onPurchased: pro.purchasedOnPaywall,

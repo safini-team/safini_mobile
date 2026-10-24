@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 
 /// The two Safini Pro products in App Store Connect (SAF-212). A price test
@@ -89,6 +90,7 @@ class ProOffering {
     this.offers = const [],
     this.config = PaywallConfig.defaults,
     this.handle,
+    this.placement,
   });
 
   final List<ProOffer> offers;
@@ -96,6 +98,7 @@ class ProOffering {
 
   /// The store's own offering, needed to show a RevenueCat-built paywall.
   final Object? handle;
+  final String? placement;
 }
 
 /// What the paywall needs from the App Store. iOS only: the Android parent
@@ -303,16 +306,38 @@ class RevenueCatProStore implements ProStore {
     if (package is! Package) {
       throw StateError('Unknown plan ${offer.productId}');
     }
+    final measurementSession = MetaAppEvents.shared?.sessionGeneration;
     try {
-      await Purchases.purchase(PurchaseParams.package(package));
+      trackMetaEvent(
+        MetaEvent.checkoutStarted,
+        productId: package.storeProduct.identifier,
+      );
+      final result = await Purchases.purchase(PurchaseParams.package(package));
+      trackMetaTransaction(
+        productId: result.storeTransaction.productIdentifier,
+        transactionId: result.storeTransaction.transactionIdentifier,
+        expectedSession: measurementSession,
+      );
       return PurchaseOutcome.purchased;
     } on PlatformException catch (error) {
       switch (PurchasesErrorHelper.getErrorCode(error)) {
         case PurchasesErrorCode.purchaseCancelledError:
+          trackMetaEvent(
+            MetaEvent.checkoutCancelled,
+            expectedSession: measurementSession,
+          );
           return PurchaseOutcome.canceled;
         case PurchasesErrorCode.paymentPendingError:
+          trackMetaEvent(
+            MetaEvent.checkoutPending,
+            expectedSession: measurementSession,
+          );
           return PurchaseOutcome.pending;
         default:
+          trackMetaEvent(
+            MetaEvent.checkoutFailed,
+            expectedSession: measurementSession,
+          );
           rethrow;
       }
     }
@@ -360,6 +385,14 @@ class RevenueCatProStore implements ProStore {
   Future<void> paywallShown(ProOffering offering) async {
     final handle = offering.handle;
     if (handle is! Offering) return;
+    MetaAppEvents.shared?.paywallExposure(
+      offering: handle.identifier,
+      placement: offering.placement ?? '',
+      layout: offering.config.layout.name,
+      renderer: offering.config.renderer.name,
+    );
+    // RevenueCat-built paywalls record their own impressions.
+    if (offering.config.renderer == PaywallRenderer.revenueCat) return;
     await Purchases.trackCustomPaywallImpression(
       params: CustomPaywallImpressionParams(
         paywallId: 'safini_${offering.config.layout.name}',
