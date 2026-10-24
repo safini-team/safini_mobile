@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_shadows.dart';
@@ -149,6 +150,11 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
     super.dispose();
   }
 
+  void _selectPlan(ProOffer offer) {
+    trackMetaEvent(MetaEvent.planSelected, productId: offer.productId);
+    setState(() => _picked = offer.period);
+  }
+
   String _date(BuildContext context, DateTime date, {bool weekday = false}) =>
       DateFormat(
         weekday ? 'EEE, d MMM' : 'd MMM',
@@ -225,8 +231,11 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
         key: const ValueKey('paywall.continue'),
         label: s.continueAction,
         busy: state.busy,
-        enabled: state.offer(period) != null && !state.busy &&
-            !state.awaitingConfirmation && !state.loadingOffers &&
+        enabled:
+            state.offer(period) != null &&
+            !state.busy &&
+            !state.awaitingConfirmation &&
+            !state.loadingOffers &&
             !state.offersFailed,
         onTap: () => widget.buyOnWeb != null
             ? widget.buyOnWeb!(period)
@@ -552,14 +561,16 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                   _PlanRow(
                     key: const ValueKey('paywall.plan.year'),
                     selected: period == ProPeriod.year,
-                    onTap: () => setState(() => _picked = ProPeriod.year),
+                    onTap: () => _selectPlan(year),
                     flag: year.trial == null
                         ? null
                         : s.pwFreeFlag(trialLength(s, year.trial!)),
                     name: s.proYearly,
                     sub: year.intro != null
                         ? s.pwIntroFor(introLength(s, year.intro!.length))
-                        : s.pwPerWeek(_money(context, year, year.rawPrice / 52)),
+                        : s.pwPerWeek(
+                            _money(context, year, year.rawPrice / 52),
+                          ),
                     price: year.intro?.price ?? year.price,
                     was: year.intro != null
                         ? year.price
@@ -578,7 +589,7 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                   _PlanRow(
                     key: const ValueKey('paywall.plan.month'),
                     selected: period == ProPeriod.month,
-                    onTap: () => setState(() => _picked = ProPeriod.month),
+                    onTap: () => _selectPlan(month),
                     name: s.proMonthly,
                     sub: month.intro != null
                         ? s.pwIntroFor(introLength(s, month.intro!.length))
@@ -774,8 +785,7 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                           child: _PlanCard(
                             key: const ValueKey('paywall.plan.year'),
                             selected: period == ProPeriod.year,
-                            onTap: () =>
-                                setState(() => _picked = ProPeriod.year),
+                            onTap: () => _selectPlan(year),
                             flag: state.yearlySavingPercent == null
                                 ? null
                                 : s
@@ -805,8 +815,7 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                           child: _PlanCard(
                             key: const ValueKey('paywall.plan.month'),
                             selected: period == ProPeriod.month,
-                            onTap: () =>
-                                setState(() => _picked = ProPeriod.month),
+                            onTap: () => _selectPlan(month),
                             name: s.proMonthly,
                             price: month.intro?.price ?? month.price,
                             was: month.intro != null ? month.price : null,

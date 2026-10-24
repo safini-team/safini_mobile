@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:safini/core/analytics/funnel_analytics.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/app/app.dart';
 import 'package:safini/core/config/supabase_bootstrap.dart';
 import 'package:safini/core/di/injection.dart';
@@ -35,6 +36,7 @@ Future<void> main() async {
   await initializeSupabaseIfConfigured();
 
   startFunnel();
+  MetaAppEvents.shared = MetaAppEvents()..attach();
 
   // RevenueCat starts before anyone signs in, so an experiment can choose
   // this phone's onboarding (SAF-297). It reuses the last signed-in parent.
@@ -46,7 +48,9 @@ Future<void> main() async {
 /// SAF-143: anonymous onboarding steps, sent to our own API only.
 void startFunnel() {
   Future<SharedPreferences?> preferences() async =>
-      getIt.isRegistered<SharedPreferences>() ? getIt<SharedPreferences>() : null;
+      getIt.isRegistered<SharedPreferences>()
+      ? getIt<SharedPreferences>()
+      : null;
   final funnel = FunnelAnalytics.forApi(
     baseUrl: ApiConst.baseUrl,
     platform: detectAppPlatform(),

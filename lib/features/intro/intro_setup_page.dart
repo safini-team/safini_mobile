@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/di/injection.dart';
@@ -59,6 +60,7 @@ class _IntroSetupPageState extends State<IntroSetupPage> {
     );
     try {
       await setup.run(answers);
+      trackMetaEvent(MetaEvent.onboardingCompleted);
       await family.loadCurrentFamily(refresh: true);
       // Which phone the kid uses comes first: an iPhone kid skips the
       // paywall while iPhone kid mode is in beta.

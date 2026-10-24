@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
@@ -229,10 +230,12 @@ class ProCubit extends Cubit<ProState> {
       final plan = await _api.current();
       if (_isCurrent(session) && request == _planRequest) {
         if (plan.isPro) _confirmationTimer?.cancel();
-        emit(state.copyWith(
-          plan: plan,
-          awaitingConfirmation: state.awaitingConfirmation && !plan.isPro,
-        ));
+        emit(
+          state.copyWith(
+            plan: plan,
+            awaitingConfirmation: state.awaitingConfirmation && !plan.isPro,
+          ),
+        );
       }
     } catch (_) {
       // The plan stays as it was; the next open tries again.
@@ -269,7 +272,9 @@ class ProCubit extends Cubit<ProState> {
         await store.useAccount(userId).timeout(preparationTimeout);
       }
       if (!_isCurrent(session) || request != _offerRequest) return;
-      final offering = await store.offering(placement).timeout(preparationTimeout);
+      final offering = await store
+          .offering(placement)
+          .timeout(preparationTimeout);
       if (!_isCurrent(session) || request != _offerRequest) return;
       emit(
         state.copyWith(
@@ -289,8 +294,13 @@ class ProCubit extends Cubit<ProState> {
     final session = _sessionNow();
     final store = _store;
     final offer = state.offer(period);
-    if (store == null || offer == null || state.busy || state.isPro ||
-        state.awaitingConfirmation || state.loadingOffers || state.offersFailed) {
+    if (store == null ||
+        offer == null ||
+        state.busy ||
+        state.isPro ||
+        state.awaitingConfirmation ||
+        state.loadingOffers ||
+        state.offersFailed) {
       return;
     }
     emit(state.copyWith(busy: true));
@@ -322,16 +332,20 @@ class ProCubit extends Cubit<ProState> {
     final session = _sessionNow();
     final store = _store;
     if (store == null || state.busy) return;
+    trackMetaEvent(MetaEvent.restoreStarted);
     emit(state.copyWith(busy: true));
     try {
       await _useAccount(store);
       if (!_isCurrent(session)) return;
       if (await store.restore()) {
+        if (_isCurrent(session)) trackMetaEvent(MetaEvent.restoreCompleted);
         if (_isCurrent(session)) await _confirm(ProNotice.restored, session);
       } else if (_isCurrent(session)) {
+        trackMetaEvent(MetaEvent.restoreEmpty);
         emit(state.withNotice(ProNotice.nothingToRestore));
       }
     } catch (_) {
+      if (_isCurrent(session)) trackMetaEvent(MetaEvent.restoreFailed);
       if (_isCurrent(session)) emit(state.withNotice(ProNotice.failed));
     }
   }
@@ -395,9 +409,11 @@ class ProCubit extends Cubit<ProState> {
       if (!_isCurrent(session)) return null;
       if (period == null) return url;
       final uri = Uri.parse(url);
-      return uri.replace(
-        queryParameters: {...uri.queryParameters, 'plan': webPlan(period)},
-      ).toString();
+      return uri
+          .replace(
+            queryParameters: {...uri.queryParameters, 'plan': webPlan(period)},
+          )
+          .toString();
     } catch (_) {
       return null;
     } finally {
@@ -455,8 +471,9 @@ class ProCubit extends Cubit<ProState> {
       if (!_isCurrent(session)) return PromoError.failed;
       bool served(ProOffering offering) =>
           offering.config.promo != null && offering.offers.isNotEmpty;
-      var offering =
-          await store.offering(placement).timeout(preparationTimeout);
+      var offering = await store
+          .offering(placement)
+          .timeout(preparationTimeout);
       for (final wait in discountWaits) {
         if (!_isCurrent(session)) return PromoError.failed;
         if (served(offering)) break;
@@ -510,6 +527,11 @@ class ProCubit extends Cubit<ProState> {
 
   Object? _shownOffering;
 
+  void paywallOpened() {
+    _shownOffering = null;
+    MetaAppEvents.shared?.clearPaywallContext();
+  }
+
   /// Our own paywall shows the loaded plans: RevenueCat counts one view per
   /// loaded offering, so reopening the paywall or a code's discount is a
   /// new view and a rebuild is not.
@@ -526,6 +548,7 @@ class ProCubit extends Cubit<ProState> {
             ProOffering(
               offers: state.offers,
               config: state.config,
+              placement: state.placement?.id,
               handle: handle,
             ),
           )
@@ -607,7 +630,9 @@ class ProCubit extends Cubit<ProState> {
       // Keep reconciling after the parent leaves the paywall. A slow webhook
       // must not leave an already-paid family showing Free until relaunch.
       _confirmationTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
-        if (!_isCurrent(session) || !state.awaitingConfirmation || timer.tick >= 24) {
+        if (!_isCurrent(session) ||
+            !state.awaitingConfirmation ||
+            timer.tick >= 24) {
           timer.cancel();
           return;
         }

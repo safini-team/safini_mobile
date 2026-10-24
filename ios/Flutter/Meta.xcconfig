@@ -1,0 +1,3 @@
+// Meta App settings > Advanced > Security > Client token. Never use App Secret.
+// A client token is shipped in the app; it is not a server access token.
+META_FACEBOOK_CLIENT_TOKEN = f5eb7609ba10873eeee0464f687872da

@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
@@ -235,6 +236,7 @@ class _Welcome extends StatelessWidget {
 /// parent's code (SAF-307). When the backend disables iPhone child mode,
 /// it explains that instead, like the role picker does.
 Future<void> _startAsChild(BuildContext context) async {
+  setMetaParentMode(false);
   if (!isChildModeAvailable) {
     final s = S.of(context);
     await showDsSheet<void>(

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 
 import 'package:safini/core/app/app_router.dart';
 import 'package:safini/core/app/locale_cubit.dart';
@@ -48,7 +49,9 @@ class MyApp extends StatelessWidget {
       ],
       child: BlocListener<AuthSessionCubit, AuthSessionState>(
         listenWhen: (previous, next) =>
-            previous.status != next.status || previous.userId != next.userId,
+            previous.status != next.status ||
+            previous.userId != next.userId ||
+            previous.accountType != next.accountType,
         listener: (context, state) {
           final locales = context.read<LocaleCubit>();
           final userId = state.userId;
@@ -56,7 +59,13 @@ class MyApp extends StatelessWidget {
               userId != null &&
               userId.isNotEmpty) {
             unawaited(locales.bindAccount(userId));
+            if (state.accountType == 'parent') {
+              setMetaParentMode(true);
+            } else if (state.accountType == 'child') {
+              setMetaParentMode(false);
+            }
           } else if (state.status == AuthSessionStatus.unauthenticated) {
+            setMetaParentMode(false);
             unawaited(locales.unbindAccount());
           }
         },

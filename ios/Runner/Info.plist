@@ -62,6 +62,18 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>GIDClientID</key>
 	<string>82130591868-33vccthbac202r7n1cthp64cj5kn9an8.apps.googleusercontent.com</string>
+	<key>FacebookAppID</key>
+	<string>1856800318808561</string>
+	<key>FacebookDisplayName</key>
+	<string>Safini</string>
+	<key>FacebookClientToken</key>
+	<string>$(META_FACEBOOK_CLIENT_TOKEN)</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<false/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<false/>
+	<key>FacebookSKAdNetworkReportEnabled</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
