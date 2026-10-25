@@ -1373,5 +1373,8 @@
   "iosUsageSoonBody": "Ilovalar uchun kunlik limitlar iPhone’da allaqachon ishlaydi, ularni hozir sozlashingiz mumkin.",
   "iosSetAppLimits": "Limitlarni sozlash",
   "finiIosSoonTitle": "Fini tez orada iPhone’dagi bola rejimiga keladi",
-  "finiIosSoonBody": "Fini bilan haftalik rejalar hozircha iPhone’da yoʻq. Ungacha ilovalar uchun kunlik limitlar va vazifalar ishlaydi."
+  "finiIosSoonBody": "Fini bilan haftalik rejalar hozircha iPhone’da yoʻq. Ungacha ilovalar uchun kunlik limitlar va vazifalar ishlaydi.",
+  "separateSpaceTitle": "Alohida makondagi ilovalar cheklanmaydi",
+  "separateSpaceBody": "Bola telefonida himoyalangan papka, shaxsiy makon, ish profili yoki ilova nusxalari bor. Safini u yerdagi ilovalarni ko‘rmaydi va cheklay olmaydi.",
+  "separateSpaceTime": "Bugun u yerda taxminan {time} o‘tkazildi"
 }
