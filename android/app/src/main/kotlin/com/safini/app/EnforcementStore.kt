@@ -19,6 +19,8 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
     private val usage = JSONObject(prefs.getString("usage", "{}")!!)
     /** Every app the child opened, uncapped, for "where the time went". Nothing is spent from it. */
     private val device = JSONObject(prefs.getString("device_usage", "{}")!!)
+    /** Time in another space ([SpaceGap]) per day; nothing is spent from it either. */
+    private val spaceUsage = JSONObject(prefs.getString("space_usage", "{}")!!)
     var cursor: Long = prefs.getLong("cursor", System.currentTimeMillis())
     /** When this pairing started counting live. The backfill covers the week before it. */
     var trackedFrom: Long = prefs.getLong("tracked_from", cursor)
@@ -87,6 +89,7 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
 
     fun record(pkg: String, from: Long, to: Long) = add(usage, pkg, from, to)
     fun recordDevice(pkg: String, from: Long, to: Long) = add(device, pkg, from, to)
+    fun recordSpace(from: Long, to: Long) = add(spaceUsage, SPACE, from, to)
 
     private fun add(days: JSONObject, pkg: String, from: Long, to: Long) {
         var start = from
@@ -288,11 +291,22 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
         return reports
     }
 
+    /** Cumulative whole minutes in another space for today and yesterday; the server keeps the larger total. */
+    fun spaceReports(): JSONArray {
+        val reports = JSONArray()
+        for (date in spaceUsage.keys().asSequence().sorted().toList().takeLast(2).asReversed()) {
+            val minutes = spaceUsage.getJSONObject(date).optLong(SPACE)/60000
+            if (minutes > 0) reports.put(JSONObject().put("usage_date", date).put("used_minutes", minutes))
+        }
+        return reports
+    }
+
     fun persist() {
         usage.keys().asSequence().sorted().toList().dropLast(7).forEach { usage.remove(it) }
         device.keys().asSequence().sorted().toList().dropLast(deviceDays()).forEach { device.remove(it) }
+        spaceUsage.keys().asSequence().sorted().toList().dropLast(2).forEach { spaceUsage.remove(it) }
         prefs.edit().putLong("tracked_from", trackedFrom).putString("snapshot", snapshot.toString()).putString("usage", usage.toString())
-            .putString("device_usage", device.toString())
+            .putString("device_usage", device.toString()).putString("space_usage", spaceUsage.toString())
             .putLong("cursor", cursor).putString("foreground", foreground)
             .putString("foreground_activity", foregroundActivity).putBoolean("covered", covered).commit()
     }
@@ -304,6 +318,7 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
         snapshot = JSONObject()
         usage.keys().asSequence().toList().forEach { usage.remove(it) }
         device.keys().asSequence().toList().forEach { device.remove(it) }
+        spaceUsage.keys().asSequence().toList().forEach { spaceUsage.remove(it) }
         cursor = System.currentTimeMillis()
         trackedFrom = cursor
         foreground = null
@@ -316,6 +331,7 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
 const val BACKFILL_NONE = 0
 const val BACKFILL_READ = 1
 const val BACKFILL_SENT = 2
+private const val SPACE = "space"
 
 /** Device default for the block screen until Flutter sends the app language. Uzbek, Kyrgyz and Kazakh are never inferred. */
 internal fun resolvePhoneLanguage(languageCodes: Iterable<String>): String =
