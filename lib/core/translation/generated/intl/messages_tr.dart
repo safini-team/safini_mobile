@@ -510,80 +510,82 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m209(name) => "${name} için kaydedildi";
 
-  static String m210(count) => "${count} uygulamanın hepsini göster";
+  static String m210(time) => "Bugün orada yaklaşık ${time} geçirildi";
 
-  static String m211(code) => "Kod ${code} · uygulama limitleri kapanır";
+  static String m211(count) => "${count} uygulamanın hepsini göster";
 
-  static String m212(name) => "${name} çıkış yapmak istiyor";
+  static String m212(code) => "Kod ${code} · uygulama limitleri kapanır";
 
-  static String m213(count) =>
-      "${Intl.plural(count, one: 'Kod yanlış. 1 deneme hakkın kaldı.', other: 'Kod yanlış. ${count} deneme hakkın kaldı.')}";
+  static String m213(name) => "${name} çıkış yapmak istiyor";
 
   static String m214(count) =>
+      "${Intl.plural(count, one: 'Kod yanlış. 1 deneme hakkın kaldı.', other: 'Kod yanlış. ${count} deneme hakkın kaldı.')}";
+
+  static String m215(count) =>
       "${Intl.plural(count, one: '1 görev', other: '${count} görev')}";
 
-  static String m215(app, used, needed) =>
+  static String m216(app, used, needed) =>
       "Fini: ${app}, bugün ${needed} sürenin ${used} kadarı";
 
-  static String m216(note) => "Fini: ${note}";
+  static String m217(note) => "Fini: ${note}";
 
-  static String m217(tasks, coins) => "${tasks} · ${coins}";
+  static String m218(tasks, coins) => "${tasks} · ${coins}";
 
-  static String m218(scope, tasks) => "${scope} · ${tasks}";
+  static String m219(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m219(tasks, coins) => "${tasks} kaldı - ${coins} seni bekliyor";
+  static String m220(tasks, coins) => "${tasks} kaldı - ${coins} seni bekliyor";
 
-  static String m220(time) => "${time} kaldı";
+  static String m221(time) => "${time} kaldı";
 
-  static String m221(time) => "${time} kullanıldı";
+  static String m222(time) => "${time} kullanıldı";
 
-  static String m222(count) => "${count} kaldı";
+  static String m223(count) => "${count} kaldı";
 
-  static String m223(step, total) => "${step} / ${total}";
+  static String m224(step, total) => "${step} / ${total}";
 
-  static String m224(name) =>
+  static String m225(name) =>
       "Sürpriz ücret yok. Hatırlatma ve ${name} görev istekleri size ulaşsın diye bildirimleri açın.";
 
-  static String m225(date) => "${date}, 2 gün önce";
+  static String m226(date) => "${date}, 2 gün önce";
 
-  static String m226(name) => "${name} süre istiyor";
+  static String m227(name) => "${name} süre istiyor";
 
-  static String m227(name, length) =>
+  static String m228(name, length) =>
       "Fini ${length} boyunca ${name} planını ücretsiz yürütür. Evde işe yaramazsa hiçbir şey ödemezsiniz.";
 
-  static String m228(name) =>
+  static String m229(name) =>
       "Bunu ${name} telefonunda \"Ben çocuğum\" altına yazın.";
 
-  static String m229(used, limit) => "${used} kullanıldı / ${limit} limit";
+  static String m230(used, limit) => "${used} kullanıldı / ${limit} limit";
 
-  static String m230(used) => "${used} · limit yok";
+  static String m231(used) => "${used} · limit yok";
 
-  static String m231(used, limit) => "${used} / ${limit}";
+  static String m232(used, limit) => "${used} / ${limit}";
 
-  static String m232(used, limit) => "${used} / ${limit} · aşıldı";
+  static String m233(used, limit) => "${used} / ${limit} · aşıldı";
 
-  static String m233(time) => "Bugün ${time}";
+  static String m234(time) => "Bugün ${time}";
 
-  static String m234(seconds) => "${seconds} sn kaldı";
+  static String m235(seconds) => "${seconds} sn kaldı";
 
-  static String m235(count) =>
+  static String m236(count) =>
       "${Intl.plural(count, one: '1 bekliyor', other: '${count} bekliyor')}";
 
-  static String m236(name) => "${name} telefonu bekleniyor…";
+  static String m237(name) => "${name} telefonu bekleniyor…";
 
-  static String m237(name) => "Bir fiyat koyun, ${name} mağazasına eklensin.";
+  static String m238(name) => "Bir fiyat koyun, ${name} mağazasına eklensin.";
 
-  static String m238(name, prize) => "${name} ${prize} istiyor";
+  static String m239(name, prize) => "${name} ${prize} istiyor";
 
-  static String m239(name, coins) => "${name} · değeri ${coins}";
+  static String m240(name, coins) => "${name} · değeri ${coins}";
 
-  static String m240(age) =>
+  static String m241(age) =>
       "${Intl.plural(age, one: '1 yaşında', other: '${age} yaşında')}";
 
-  static String m241(count) =>
+  static String m242(count) =>
       "${Intl.plural(count, one: '1 jeton daha lazım.', other: '${count} jeton daha lazım.')}";
 
-  static String m242(name) => "${name} (siz)";
+  static String m243(name) => "${name} (siz)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -2608,6 +2610,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectLanguage": MessageLookupByLibrary.simpleMessage("Dil seç"),
     "sendWish": MessageLookupByLibrary.simpleMessage("Dileği gönder"),
     "sentForApproval": MessageLookupByLibrary.simpleMessage("Onaya gönderildi"),
+    "separateSpaceBody": MessageLookupByLibrary.simpleMessage(
+      "Çocuğunuzun telefonunda güvenli klasör, özel alan, iş profili veya klonlanmış uygulamalar var. Safini oradaki uygulamaları göremez ve sınırlayamaz.",
+    ),
+    "separateSpaceTime": m210,
+    "separateSpaceTitle": MessageLookupByLibrary.simpleMessage(
+      "Ayrı bir alandaki uygulamalar sınırlanmıyor",
+    ),
     "setUpANewProfile": MessageLookupByLibrary.simpleMessage(
       "Yeni profil oluşturun",
     ),
@@ -2627,7 +2636,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupStepPrize": MessageLookupByLibrary.simpleMessage("Hediye ekleyin"),
     "setupStepTask": MessageLookupByLibrary.simpleMessage("Görev oluşturun"),
     "setupYourFamily": MessageLookupByLibrary.simpleMessage("Aileni kur"),
-    "showAllAppsCount": m210,
+    "showAllAppsCount": m211,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Daha az göster"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Giriş yap"),
     "signInError": MessageLookupByLibrary.simpleMessage(
@@ -2650,13 +2659,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bu istek sona erdi. Hâlâ çıkış yapman gerekiyorsa tekrar sor.",
     ),
     "signoutKeep": MessageLookupByLibrary.simpleMessage("Girişte kalsın"),
-    "signoutReviewMeta": m211,
-    "signoutReviewTitle": m212,
+    "signoutReviewMeta": m212,
+    "signoutReviewTitle": m213,
     "signoutTypeCode": MessageLookupByLibrary.simpleMessage(
       "Ya da ebeveyninin söylediği kodu yaz",
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage("Cevap bekleniyor…"),
-    "signoutWrongCode": m213,
+    "signoutWrongCode": m214,
     "spanish": MessageLookupByLibrary.simpleMessage("İspanyolca"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Zaman Jetonlarını harca",
@@ -2706,7 +2715,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskChessSub": MessageLookupByLibrary.simpleMessage("Tahtaya hükmet"),
     "taskChessTitle": MessageLookupByLibrary.simpleMessage("Satranç dersi"),
-    "taskCount": m214,
+    "taskCount": m215,
     "taskCreatedMessage": MessageLookupByLibrary.simpleMessage(
       "Görev oluşturuldu!",
     ),
@@ -2734,10 +2743,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskFiniNoSignals": MessageLookupByLibrary.simpleMessage(
       "Fini: bugün kontrol edilecek uygulama süresi ya da fotoğraf yok",
     ),
-    "taskFiniSawApp": m215,
-    "taskFiniSawPhoto": m216,
+    "taskFiniSawApp": m216,
+    "taskFiniSawPhoto": m217,
     "taskFiniUndo": MessageLookupByLibrary.simpleMessage("Geri al"),
-    "taskGroupSummary": m217,
+    "taskGroupSummary": m218,
     "taskIdeaBrushTeethDetails": MessageLookupByLibrary.simpleMessage(
       "Uyanınca iki dakika fırçala, sonra fotoğraf gönder.",
     ),
@@ -2846,7 +2855,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskRoomSub": MessageLookupByLibrary.simpleMessage("Günlük iş"),
     "taskRoomTitle": MessageLookupByLibrary.simpleMessage("Odanı topla"),
-    "taskScopeLine": m218,
+    "taskScopeLine": m219,
     "taskStepsSub": MessageLookupByLibrary.simpleMessage(
       "Hareket etmeye devam!",
     ),
@@ -2863,7 +2872,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tasksAndRewards": MessageLookupByLibrary.simpleMessage(
       "Görevler ve ödüller",
     ),
-    "tasksLeftCoinsOnTable": m219,
+    "tasksLeftCoinsOnTable": m220,
     "theirNote": MessageLookupByLibrary.simpleMessage("Notu"),
     "theyInstallSafini": MessageLookupByLibrary.simpleMessage(
       "Safini\'yi kurup giriş yapsınlar, sonra bu kodu girsinler.",
@@ -2871,8 +2880,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "thisWeek": MessageLookupByLibrary.simpleMessage("Bu hafta"),
     "thu": MessageLookupByLibrary.simpleMessage("PER"),
     "timeCoins": MessageLookupByLibrary.simpleMessage("Zaman Jetonları"),
-    "timeLeft": m220,
-    "timeUsed": m221,
+    "timeLeft": m221,
+    "timeUsed": m222,
     "tip1": MessageLookupByLibrary.simpleMessage(
       "Sorumluluk öğreten anlamlı görevler verin",
     ),
@@ -2888,7 +2897,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tipsForParents": MessageLookupByLibrary.simpleMessage(
       "Ebeveynler için ipuçları",
     ),
-    "toGo": m222,
+    "toGo": m223,
     "todayOffline": MessageLookupByLibrary.simpleMessage("Bağlantı yok"),
     "todayOfflineBody": MessageLookupByLibrary.simpleMessage(
       "Görevlerin internete bağlanınca görünür. Tekrar denemek için aşağı çek.",
@@ -2947,18 +2956,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Paneliniz"),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Turu atla"),
-    "tourStep": m223,
+    "tourStep": m224,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage("Şimdi ödeme yok"),
-    "trialRemindBody": m224,
+    "trialRemindBody": m225,
     "trialRemindEnds": MessageLookupByLibrary.simpleMessage(
       "Deneme yakında bitiyor",
     ),
-    "trialRemindEndsSub": m225,
+    "trialRemindEndsSub": m226,
     "trialRemindReport": MessageLookupByLibrary.simpleMessage("Pazar raporu"),
     "trialRemindReportSub": MessageLookupByLibrary.simpleMessage(
       "Hafta, hedef hedef",
     ),
-    "trialRemindTasks": m226,
+    "trialRemindTasks": m227,
     "trialRemindTasksSub": MessageLookupByLibrary.simpleMessage(
       "Görevleri tek dokunuşla onaylayın",
     ),
@@ -2968,7 +2977,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialThenAllow": MessageLookupByLibrary.simpleMessage(
       "Sonra İzin Ver\'e dokunun",
     ),
-    "trialTryBody": m227,
+    "trialTryBody": m228,
     "trialTryTitle": MessageLookupByLibrary.simpleMessage(
       "Safini Pro\'yu ücretsiz denemenizi istiyoruz",
     ),
@@ -2981,7 +2990,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "typeCodeFromParent": MessageLookupByLibrary.simpleMessage(
       "Ebeveyninden aldığın kodu yaz",
     ),
-    "typeItOnPhone": m228,
+    "typeItOnPhone": m229,
     "unitHour": MessageLookupByLibrary.simpleMessage("sa"),
     "unitMinute": MessageLookupByLibrary.simpleMessage("dk"),
     "unlockExtraTime": MessageLookupByLibrary.simpleMessage("Ekstra süre aç"),
@@ -3001,11 +3010,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Yeni bir sürüm hazır.",
     ),
     "updateSoftTitle": MessageLookupByLibrary.simpleMessage("Güncelleme var"),
-    "usedLimit": m229,
-    "usedNoLimit": m230,
-    "usedOfLimit": m231,
-    "usedOfLimitOver": m232,
-    "usedTodayShort": m233,
+    "usedLimit": m230,
+    "usedNoLimit": m231,
+    "usedOfLimit": m232,
+    "usedOfLimitOver": m233,
+    "usedTodayShort": m234,
     "uzbek": MessageLookupByLibrary.simpleMessage("Özbekçe"),
     "viewAsKid": MessageLookupByLibrary.simpleMessage("Çocuk gözüyle gör"),
     "viewPhoto": MessageLookupByLibrary.simpleMessage("Fotoğrafı gör"),
@@ -3018,12 +3027,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "voicePlaybackFailed": MessageLookupByLibrary.simpleMessage(
       "Sesli not oynatılamadı.",
     ),
-    "voiceSecondsLeft": m234,
-    "waitingCount": m235,
+    "voiceSecondsLeft": m235,
+    "waitingCount": m236,
     "waitingForParentCheck": MessageLookupByLibrary.simpleMessage(
       "Ebeveyninin kontrolünü bekliyor",
     ),
-    "waitingForPhone": m236,
+    "waitingForPhone": m237,
     "wearLabel": MessageLookupByLibrary.simpleMessage("Giy"),
     "wed": MessageLookupByLibrary.simpleMessage("ÇAR"),
     "weekdayFri": MessageLookupByLibrary.simpleMessage("Cum"),
@@ -3047,8 +3056,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishLabel": MessageLookupByLibrary.simpleMessage("Dilek"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Bir futbol topu"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Değeri"),
-    "wishReviewBody": m237,
-    "wishReviewTitle": m238,
+    "wishReviewBody": m238,
+    "wishReviewTitle": m239,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Dilek gönderildi. Ebeveynin görecek.",
     ),
@@ -3057,10 +3066,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "wishSheetTitle": MessageLookupByLibrary.simpleMessage("Ne istersin?"),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Giyili"),
-    "worthCoins": m239,
-    "yearsOld": m240,
-    "youNeedMoreCoins": m241,
-    "youSuffix": m242,
+    "worthCoins": m240,
+    "yearsOld": m241,
+    "youNeedMoreCoins": m242,
+    "youSuffix": m243,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Hesabınız"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Avatarın"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("ÇOCUKLARINIZ"),

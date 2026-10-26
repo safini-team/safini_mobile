@@ -1335,5 +1335,8 @@
   "iosUsageSoonBody": "Tageslimits für Apps laufen auf dem iPhone schon, du kannst sie jetzt festlegen.",
   "iosSetAppLimits": "App-Limits festlegen",
   "finiIosSoonTitle": "Fini kommt bald in den iPhone-Kindermodus",
-  "finiIosSoonBody": "Wochenpläne mit Fini gibt es auf dem iPhone noch nicht. Bis dahin laufen Tageslimits und Aufgaben schon."
+  "finiIosSoonBody": "Wochenpläne mit Fini gibt es auf dem iPhone noch nicht. Bis dahin laufen Tageslimits und Aufgaben schon.",
+  "separateSpaceTitle": "Für Apps in einem separaten Bereich gelten keine Limits",
+  "separateSpaceBody": "Auf dem Handy deines Kindes gibt es einen sicheren Ordner, einen privaten Bereich, ein Arbeitsprofil oder geklonte Apps. Safini kann Apps dort weder sehen noch begrenzen.",
+  "separateSpaceTime": "Heute etwa {time} dort verbracht"
 }

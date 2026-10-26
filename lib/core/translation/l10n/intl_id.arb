@@ -1335,5 +1335,8 @@
   "iosUsageSoonBody": "Batas harian aplikasi sudah berfungsi di iPhone, jadi Anda bisa mengaturnya sekarang.",
   "iosSetAppLimits": "Atur batas aplikasi",
   "finiIosSoonTitle": "Fini segera hadir di mode anak iPhone",
-  "finiIosSoonBody": "Rencana mingguan Fini belum ada di iPhone. Sementara itu, batas harian dan tugas sudah berfungsi."
+  "finiIosSoonBody": "Rencana mingguan Fini belum ada di iPhone. Sementara itu, batas harian dan tugas sudah berfungsi.",
+  "separateSpaceTitle": "Aplikasi di ruang terpisah tidak dibatasi",
+  "separateSpaceBody": "Ponsel anak Anda punya folder aman, ruang pribadi, profil kerja, atau aplikasi ganda. Safini tidak bisa melihat atau membatasi aplikasi di sana.",
+  "separateSpaceTime": "Sekitar {time} di sana hari ini"
 }

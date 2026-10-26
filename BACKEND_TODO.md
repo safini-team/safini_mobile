@@ -209,6 +209,55 @@ show each child's face the app fetches that child's `/dashboard` separately.
 
 ---
 
+## 6. Separate spaces on the child's Android phone - ✅ DONE in safini-api#138 (SAF-330)
+
+**Problem:** apps in Secure Folder, Private space, a work profile, Dual Messenger
+or cloned apps run as another Android user, so Safini cannot see or limit them.
+The child's phone now detects these spaces and measures the time spent in them
+(`docs/android-app-blocking.md`), but the parent sees nothing until the API keeps
+and returns it.
+
+**Fix:** additive, no new route. `POST /v1/children/{child_id}/enforcement/sync`
+already carries an optional `spaces` object; `SyncRequest` does not forbid extra
+fields, so today's API drops it without an error.
+
+```json
+"spaces": {
+  "count": 1,
+  "open": 1,
+  "kinds": ["secure_folder"],
+  "usage": [
+    {"usage_date": "2026-10-25", "used_minutes": 42},
+    {"usage_date": "2026-10-24", "used_minutes": 10}
+  ]
+}
+```
+
+- `count`: spaces on the phone; `0` means none any more, so clear the record.
+  `open`: how many are unlocked and running. `kinds`: one per space, each one of
+  `secure_folder`, `private`, `work`, `clone`, `other`.
+- `usage`: cumulative whole minutes per family-local date, today and yesterday
+  only, dates without time left out. Keep the larger total per date, as for
+  `device_usage`.
+- No `spaces` (older builds) means unknown: keep what was last reported.
+
+`GET /v1/children/{child_id}/enforcement/status` adds the latest report:
+
+```json
+"spaces": {"count": 1, "open": 1, "kinds": ["secure_folder"], "used_minutes": 42, "reported_at": "2026-10-25T10:00:00Z"}
+```
+
+- `used_minutes` is today's, by the family's timezone, `0` when none. `spaces` is
+  `null` until the device first reports it. The parent banner shows when
+  `count > 0`.
+- Optional: a protection alert when `count` goes from `0` to more, through the
+  existing parent push.
+
+**Unblocks:** the parent's "Apps in a separate space aren't limited" banner,
+with the time spent there today.
+
+---
+
 ## Summary
 
 | # | Endpoint | Type | Status |
@@ -219,6 +268,7 @@ show each child's face the app fetches that child's `/dashboard` separately.
 | 3 | `avatar_state` in `families/current.children[]` | change | optional |
 | 4 | `PUT/GET /children/{id}/installed-apps` | new | ✅ live — client wired ([SAF-153](https://linear.app/safini-team/issue/SAF-153)) |
 | 5 | `PUT/GET /children/{id}/screen-time-status` | new | needed — [SAF-154](https://linear.app/safini-team/issue/SAF-154) iOS parent status |
+| 6 | `spaces` on `enforcement/sync` and `enforcement/status` | change | ✅ safini-api#138 - separate-space banner ([SAF-330](https://linear.app/safini-team/issue/SAF-330)) |
 
 Per `AGENTS.md`: branch `codex/...`, test-first, access control on every route,
 Alembic migration if schema changes, update the Scalar docs, then
