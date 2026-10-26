@@ -1266,6 +1266,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
       "Осылай Safini өшпейді. Егер оны өшірсе, ата-анаң біледі.",
     ),
+    "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
+      "Телефон қолданбаларды өзі жабады. Автоіске қосу Safini-ге қайта оралуға мүмкіндік береді.",
+    ),
+    "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
+      "Телефон қолданбаларды ұйықтатып қояды. Онсыз лимиттер жұмыс істемей қалады.",
+    ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Осылай уақыт біткенде қолданбаны кідірте аламын.",
     ),
@@ -1874,6 +1880,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Бүгінге уақыт бітті",
     ),
     "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("Аз қалды!"),
+    "kidSetupAutostartDone": MessageLookupByLibrary.simpleMessage(
+      "Дайын, қосылды",
+    ),
     "kidSetupBadge": MessageLookupByLibrary.simpleMessage("Баланың телефоны"),
     "kidSetupBatteryLink": MessageLookupByLibrary.simpleMessage(
       "Safini өздігінен жабыла бере ме?",
@@ -1882,8 +1891,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
       "Төмен айналдырып, «Іске қосу» батырмасын басыңыз.",
     ),
+    "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
+      "Safini-ді тауып, автоіске қосуды қосыңыз да, осында оралыңыз.",
+    ),
+    "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
+      "«Рұқсат беру» түймесін басыңыз.",
+    ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Тізімнен Safini-ді тауып, қосыңыз.",
+    ),
+    "kidSetupSkip": MessageLookupByLibrary.simpleMessage(
+      "Әзірге өткізіп жіберу",
     ),
     "kidSetupStepOf": m128,
     "kidSubtitle": MessageLookupByLibrary.simpleMessage("Монета жинап, ойна"),
@@ -1909,9 +1927,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "levelShort": MessageLookupByLibrary.simpleMessage("Деңгей"),
     "levelValue": m135,
     "limitThisApp": MessageLookupByLibrary.simpleMessage("Қолданбаны шектеу"),
+    "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
+      "Автоіске қосуды қосыңыз",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Батарея баптаулары"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Samsung-та батареяны шектеусіз пайдалануға рұқсат беріңіз. Xiaomi-де автоіске қосуды да қосыңыз. Safini-ді ұйықтайтын қолданбалар тізімінен алып тастаңыз.",
+    ),
+    "limitsBatteryStep": MessageLookupByLibrary.simpleMessage(
+      "Safini ұйықтап қалмасын",
     ),
     "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage("Жоюдан қорғау"),
     "limitsDeviceAdminHint": MessageLookupByLibrary.simpleMessage(

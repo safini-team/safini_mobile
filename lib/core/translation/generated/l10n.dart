@@ -6599,6 +6599,86 @@ class S {
     );
   }
 
+  /// `Keep Safini running`
+  String get limitsBatteryStep {
+    return Intl.message(
+      'Keep Safini running',
+      name: 'limitsBatteryStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your phone puts apps to sleep. Without this, limits stop working.`
+  String get finiWhyBattery {
+    return Intl.message(
+      'Your phone puts apps to sleep. Without this, limits stop working.',
+      name: 'finiWhyBattery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap Allow.`
+  String get kidSetupHintBattery {
+    return Intl.message(
+      'Tap Allow.',
+      name: 'kidSetupHintBattery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on autostart`
+  String get limitsAutostartStep {
+    return Intl.message(
+      'Turn on autostart',
+      name: 'limitsAutostartStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your phone closes apps on its own. Autostart lets Safini come back.`
+  String get finiWhyAutostart {
+    return Intl.message(
+      'Your phone closes apps on its own. Autostart lets Safini come back.',
+      name: 'finiWhyAutostart',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Find Safini, switch autostart on, then come back here.`
+  String get kidSetupHintAutostart {
+    return Intl.message(
+      'Find Safini, switch autostart on, then come back here.',
+      name: 'kidSetupHintAutostart',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Done, it's on`
+  String get kidSetupAutostartDone {
+    return Intl.message(
+      'Done, it\'s on',
+      name: 'kidSetupAutostartDone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Skip for now`
+  String get kidSetupSkip {
+    return Intl.message(
+      'Skip for now',
+      name: 'kidSetupSkip',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `This lets me see which app is open, so I can count time.`
   String get finiWhyUsage {
     return Intl.message(

@@ -1245,6 +1245,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
       "Safini açık kalsın diye. Kapatılırsa ebeveynine haber gider.",
     ),
+    "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
+      "Telefonun uygulamaları kendiliğinden kapatıyor. Otomatik başlatma Safini\'nin geri gelmesini sağlar.",
+    ),
+    "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
+      "Telefonun uygulamaları uyutuyor. Bu olmadan limitler çalışmaz.",
+    ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Böylece süre bitince uygulamayı duraklatabilirim.",
     ),
@@ -1847,6 +1853,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bugün ücretsiz süre kalmadı",
     ),
     "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("Az kaldı!"),
+    "kidSetupAutostartDone": MessageLookupByLibrary.simpleMessage(
+      "Tamam, açık",
+    ),
     "kidSetupBadge": MessageLookupByLibrary.simpleMessage("Çocuğun telefonu"),
     "kidSetupBatteryLink": MessageLookupByLibrary.simpleMessage(
       "Safini kapanıp duruyor mu?",
@@ -1855,9 +1864,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
       "Aşağı kaydır ve Etkinleştir\'e dokun.",
     ),
+    "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
+      "Safini\'yi bul, otomatik başlatmayı aç, sonra buraya dön.",
+    ),
+    "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
+      "İzin ver\'e dokun.",
+    ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Listede Safini\'yi bul ve aç.",
     ),
+    "kidSetupSkip": MessageLookupByLibrary.simpleMessage("Şimdilik geç"),
     "kidSetupStepOf": m128,
     "kidSubtitle": MessageLookupByLibrary.simpleMessage("Jeton kazan ve oyna"),
     "kidUsedToday": m129,
@@ -1884,9 +1900,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitThisApp": MessageLookupByLibrary.simpleMessage(
       "Bu uygulamayı sınırla",
     ),
+    "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
+      "Otomatik başlatmayı aç",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Pil ayarları"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Samsung\'da sınırsız pil kullanımına izin verin. Xiaomi\'de otomatik başlatmayı da açın. Safini\'yi uyku listelerine eklemeyin.",
+    ),
+    "limitsBatteryStep": MessageLookupByLibrary.simpleMessage(
+      "Safini açık kalsın",
     ),
     "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage(
       "Kaldırmayı engelle",

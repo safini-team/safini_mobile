@@ -79,6 +79,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             if (Build.VERSION.SDK_INT >= 35) { addAction(Intent.ACTION_PROFILE_AVAILABLE); addAction(Intent.ACTION_PROFILE_UNAVAILABLE) }
         })
         handler.post(tick)
+        Watchdog.schedule(this)
     }
     private fun listen(receiver: BroadcastReceiver, filter: IntentFilter) {
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
@@ -90,11 +91,17 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         return START_STICKY
     }
     override fun onBind(intent: Intent?): IBinder? = null
+    /** A recents swipe on Xiaomi/HONOR takes the process with it; ask to come back in seconds. */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        if (!stopped) Watchdog.schedule(this, 3_000)
+        super.onTaskRemoved(rootIntent)
+    }
     fun shutdown() {
         stopped = true
         if (instance === this) instance = null
         store.enabled = false
         store.clear()
+        Watchdog.cancel(this)
         stopSelf()
     }
 
@@ -277,6 +284,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             .put("usage_access", usageAccess(this)).put("overlay_permission", Settings.canDrawOverlays(this))
             .put("service_running", true).put("manufacturer", Build.MANUFACTURER.take(80))
             .put("device_admin_active", deviceAdminFlag())
+            .put("battery_unrestricted", if (batteryMatters()) batteryUnrestricted(this) else JSONObject.NULL)
             .put("spaces", Spaces.report(spaces, store.spaceReports()))
         threads.network.execute {
             val response = runCatching { client.request("/sync", body) }
@@ -403,6 +411,30 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         else startForeground(4711, notification)
     }
 }
+
+/**
+ * Android 15+ is where the watchdog needs the battery exemption: a background
+ * start there wants a visible overlay or the exemption. Up to Android 14 the
+ * overlay permission kid setup already grants is enough (below 12 nothing is
+ * needed), so the step and the heartbeat flag stay off on those phones.
+ */
+fun batteryMatters(sdk: Int = Build.VERSION.SDK_INT): Boolean = sdk >= 35
+
+/**
+ * Whether kid setup lists the battery step (granted shows as done). A skip
+ * drops it: the way out on OEM builds that never grant the exemption. The
+ * heartbeat still reports the real flag, so the parent hears the cause.
+ */
+fun batteryStepNeeded(context: Context): Boolean =
+    batteryMatters() && (batteryUnrestricted(context) || !setupPrefs(context).getBoolean("battery_skipped", false))
+
+fun skipBatteryStep(context: Context) { setupPrefs(context).edit().putBoolean("battery_skipped", true).apply() }
+
+fun setupPrefs(context: Context): SharedPreferences = context.getSharedPreferences("safini_setup", Context.MODE_PRIVATE)
+
+/** Exempt from battery optimisation: the OS lets the watchdog restart us from the background. */
+fun batteryUnrestricted(context: Context): Boolean =
+    context.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(context.packageName) == true
 
 fun usageAccess(context: Context): Boolean {
     val ops = context.getSystemService(AppOpsManager::class.java)

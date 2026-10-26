@@ -1202,6 +1202,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
       "ليبقى Safini يعمل. يعلم والداك إذا أُوقف.",
     ),
+    "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
+      "هاتفك يغلق التطبيقات من تلقاء نفسه. التشغيل التلقائي يتيح لـ Safini العودة.",
+    ),
+    "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
+      "هاتفك يُنيم التطبيقات. بدون هذا تتوقف الحدود عن العمل.",
+    ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "هكذا أستطيع إيقاف التطبيق مؤقتًا عند انتهاء الوقت.",
     ),
@@ -1780,6 +1786,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "لم يتبقَّ وقت مجاني اليوم",
     ),
     "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("اقتربنا!"),
+    "kidSetupAutostartDone": MessageLookupByLibrary.simpleMessage("تم، مفعّل"),
     "kidSetupBadge": MessageLookupByLibrary.simpleMessage("هاتف الطفل"),
     "kidSetupBatteryLink": MessageLookupByLibrary.simpleMessage(
       "Safini يُغلق باستمرار؟",
@@ -1788,9 +1795,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
       "مرّر لأسفل واضغط تفعيل.",
     ),
+    "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
+      "ابحث عن Safini، فعّل التشغيل التلقائي، ثم عُد إلى هنا.",
+    ),
+    "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage("اضغط سماح."),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "ابحث عن Safini في القائمة وفعّله.",
     ),
+    "kidSetupSkip": MessageLookupByLibrary.simpleMessage("تخطَّ الآن"),
     "kidSetupStepOf": m128,
     "kidSubtitle": MessageLookupByLibrary.simpleMessage("اجمع العملات والعب"),
     "kidUsedToday": m129,
@@ -1815,9 +1827,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "levelShort": MessageLookupByLibrary.simpleMessage("المستوى"),
     "levelValue": m135,
     "limitThisApp": MessageLookupByLibrary.simpleMessage("قيّد هذا التطبيق"),
+    "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
+      "فعّل التشغيل التلقائي",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("إعدادات البطارية"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "على Samsung، اسمح باستخدام البطارية دون قيود. على Xiaomi، فعّل التشغيل التلقائي أيضًا. أبقِ Safini خارج قوائم التطبيقات النائمة.",
+    ),
+    "limitsBatteryStep": MessageLookupByLibrary.simpleMessage(
+      "أبقِ Safini يعمل",
     ),
     "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage(
       "منع إلغاء التثبيت",
