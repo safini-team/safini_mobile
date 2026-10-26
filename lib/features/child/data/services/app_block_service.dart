@@ -28,8 +28,12 @@ class AppBlockService {
   Future<void> requestOverlayPermission() => _call('requestOverlayPermission');
   Future<void> requestBatterySettings() => _call('requestBatterySettings');
 
-  /// Battery-optimisation exemption. Without it Android 12+ will not let the
-  /// watchdog restart enforcement after the OS kills it (SAF-331).
+  /// Battery-optimisation exemption. Without it Android 15+ will not let the
+  /// watchdog restart enforcement after the OS kills it (SAF-331). Older
+  /// Androids restart on the overlay permission alone, so the step is skipped.
+  Future<bool> batteryStepNeeded() async =>
+      isSupported &&
+      (await channel.invokeMethod<bool>('batteryStepNeeded') ?? false);
   Future<bool> hasBatteryExemption() => _bool('hasBatteryExemption');
   Future<void> requestBatteryExemption() => _call('requestBatteryExemption');
 

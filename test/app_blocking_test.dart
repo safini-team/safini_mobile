@@ -26,6 +26,7 @@ class NativeFake extends AppBlockService {
   bool usage = true;
   bool overlay = true;
   bool admin = true;
+  bool batteryStep = true;
   bool battery = true;
   bool autostart = false;
   int autostartConfirms = 0;
@@ -44,6 +45,8 @@ class NativeFake extends AppBlockService {
   Future<bool> hasOverlayPermission() async => overlay;
   @override
   Future<bool> hasDeviceAdmin() async => admin;
+  @override
+  Future<bool> batteryStepNeeded() async => batteryStep;
   @override
   Future<bool> hasBatteryExemption() async => battery;
   @override
@@ -338,6 +341,18 @@ void main() {
     expect(cubit.state.autostartOpened, isTrue);
     await cubit.confirmAutostart();
     expect(native.autostartConfirms, 1);
+    expect(cubit.state.status, AppBlockStatus.active);
+    await cubit.close();
+  });
+  test('Android 14 and below never ask for the battery exemption', () async {
+    // The overlay permission already lets the watchdog restart the service
+    // there, so the step would be noise.
+    final native = NativeFake()
+      ..batteryStep = false
+      ..battery = false;
+    final cubit = ChildAppBlockCubit(native, RulesFake(), ProfileFake());
+    await cubit.start();
+    expect(cubit.state.asksBattery, isFalse);
     expect(cubit.state.status, AppBlockStatus.active);
     await cubit.close();
   });

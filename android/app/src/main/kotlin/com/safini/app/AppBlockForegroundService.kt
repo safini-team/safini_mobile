@@ -242,7 +242,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             .put("usage_access", usageAccess(this)).put("overlay_permission", Settings.canDrawOverlays(this))
             .put("service_running", true).put("manufacturer", Build.MANUFACTURER.take(80))
             .put("device_admin_active", deviceAdminFlag())
-            .put("battery_unrestricted", batteryUnrestricted(this))
+            .put("battery_unrestricted", if (batteryStepNeeded()) batteryUnrestricted(this) else JSONObject.NULL)
         threads.network.execute {
             val response = runCatching { client.request("/sync", body) }
             handler.post {
@@ -360,6 +360,14 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         else startForeground(4711, notification)
     }
 }
+
+/**
+ * Android 15+ is where the watchdog needs the battery exemption: a background
+ * start there wants a visible overlay or the exemption. Up to Android 14 the
+ * overlay permission kid setup already grants is enough (below 12 nothing is
+ * needed), so the step and the heartbeat flag stay off on those phones.
+ */
+fun batteryStepNeeded(): Boolean = Build.VERSION.SDK_INT >= 35
 
 /** Exempt from battery optimisation: the OS lets the watchdog restart us from the background. */
 fun batteryUnrestricted(context: Context): Boolean =

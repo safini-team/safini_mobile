@@ -49,6 +49,7 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
       final usage = await _blockService.hasUsageAccess();
       final overlay = await _blockService.hasOverlayPermission();
       final admin = await _blockService.hasDeviceAdmin();
+      final asksBattery = await _blockService.batteryStepNeeded();
       final battery = await _blockService.hasBatteryExemption();
       final autostart = await _blockService.needsAutostart();
       if (isClosed) return;
@@ -57,6 +58,7 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
           hasUsageAccess: usage,
           hasOverlayPermission: overlay,
           hasDeviceAdmin: admin,
+          asksBattery: asksBattery,
           hasBatteryExemption: battery,
           needsAutostart: autostart,
         ),

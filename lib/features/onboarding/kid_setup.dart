@@ -12,8 +12,9 @@ enum KidPermission { usage, overlay, admin, battery, autostart }
 /// The Android permissions a kid's phone needs, one per screen with Fini
 /// saying why. Coming back from Settings re-checks (the gate calls
 /// `onResumed`), so a granted step just moves on. Battery and autostart keep
-/// the phone from killing Safini; autostart only shows on brands that have
-/// the switch, and the child confirms it because Android cannot read it.
+/// the phone from killing Safini. Battery only shows on Android 15+, autostart
+/// only on brands that have the switch, and the child confirms autostart
+/// because Android cannot read it.
 class KidSetup extends StatelessWidget {
   const KidSetup({
     super.key,
@@ -42,7 +43,13 @@ class KidSetup extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = S.of(context);
     final steps = KidPermission.values
-        .where((p) => p != KidPermission.autostart || state.needsAutostart)
+        .where(
+          (p) => switch (p) {
+            KidPermission.battery => state.asksBattery,
+            KidPermission.autostart => state.needsAutostart,
+            _ => true,
+          },
+        )
         .toList();
     final current = steps.where((p) => !_granted(p)).firstOrNull;
     final done = steps.where(_granted).length;

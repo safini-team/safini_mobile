@@ -15,8 +15,9 @@ import android.os.SystemClock
  * starts the service when enforcement is on but nothing is running.
  *
  * Android 12+ only lets a background app start a foreground service with an
- * exemption; the battery-optimisation exemption from kid setup is that
- * exemption, and the overlay permission covers it below Android 15.
+ * exemption. Up to Android 14 the overlay permission is one; from Android 15
+ * it needs a visible overlay, so kid setup asks for the battery exemption
+ * there (see [batteryStepNeeded]).
  */
 object Watchdog {
     const val PERIOD_MS = 15 * 60_000L

@@ -550,6 +550,7 @@ class _GalleryState extends State<_Gallery> {
       (context) => KidSetup(
         state: const AppBlockState(
           status: AppBlockStatus.needsPermissions,
+          asksBattery: true,
           hasUsageAccess: true,
           hasOverlayPermission: true,
           hasDeviceAdmin: true,
@@ -567,6 +568,7 @@ class _GalleryState extends State<_Gallery> {
       (context) => KidSetup(
         state: const AppBlockState(
           status: AppBlockStatus.needsPermissions,
+          asksBattery: true,
           hasUsageAccess: true,
           hasOverlayPermission: true,
           hasDeviceAdmin: true,

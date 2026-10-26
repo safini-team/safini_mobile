@@ -390,7 +390,10 @@ void main() {
     testWidgets('one permission at a time, in order', (tester) async {
       var asked = await pump(
         tester,
-        const AppBlockState(status: AppBlockStatus.needsPermissions),
+        const AppBlockState(
+          status: AppBlockStatus.needsPermissions,
+          asksBattery: true,
+        ),
       );
       expect(find.text('1 of 4'), findsOneWidget);
       expect(find.text('Usage Access'), findsOneWidget);
@@ -402,6 +405,7 @@ void main() {
         tester,
         const AppBlockState(
           status: AppBlockStatus.needsPermissions,
+          asksBattery: true,
           hasUsageAccess: true,
           hasOverlayPermission: true,
         ),
@@ -415,6 +419,7 @@ void main() {
         tester,
         const AppBlockState(
           status: AppBlockStatus.needsPermissions,
+          asksBattery: true,
           hasUsageAccess: true,
           hasOverlayPermission: true,
           hasDeviceAdmin: true,
@@ -426,11 +431,27 @@ void main() {
       expect(asked, [KidPermission.battery]);
     });
 
+    testWidgets('Android 14 and below keep the original three steps', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        const AppBlockState(
+          status: AppBlockStatus.needsPermissions,
+          hasUsageAccess: true,
+          hasOverlayPermission: true,
+        ),
+      );
+      expect(find.text('3 of 3'), findsOneWidget);
+      expect(find.text('Keep Safini running'), findsNothing);
+    });
+
     testWidgets('autostart shows on brands with the switch, child confirms', (
       tester,
     ) async {
       const state = AppBlockState(
         status: AppBlockStatus.needsPermissions,
+        asksBattery: true,
         hasUsageAccess: true,
         hasOverlayPermission: true,
         hasDeviceAdmin: true,

@@ -25,6 +25,10 @@ class AppBlockState {
   /// limits quietly (removal is still possible, just not silent). Part of setup.
   final bool hasDeviceAdmin;
 
+  /// Android 15+ only: the battery exemption is what lets a killed service
+  /// come back. Older phones never see the step.
+  final bool asksBattery;
+
   /// Exempt from battery optimisation, so a killed service can come back.
   final bool hasBatteryExemption;
 
@@ -41,6 +45,7 @@ class AppBlockState {
     this.hasUsageAccess = false,
     this.hasOverlayPermission = false,
     this.hasDeviceAdmin = false,
+    this.asksBattery = false,
     this.hasBatteryExemption = false,
     this.needsAutostart = false,
     this.autostartOpened = false,
@@ -57,7 +62,8 @@ class AppBlockState {
       hasUsageAccess && hasOverlayPermission && hasDeviceAdmin;
 
   /// What keeps enforcement alive after the OS kills it.
-  bool get keepsRunning => hasBatteryExemption && !needsAutostart;
+  bool get keepsRunning =>
+      (!asksBattery || hasBatteryExemption) && !needsAutostart;
 
   /// The permissions checklist is only for a confirmed gap or activation
   /// failure. [AppBlockStatus.initial] is the in-flight check, including the
@@ -72,6 +78,7 @@ class AppBlockState {
     bool? hasUsageAccess,
     bool? hasOverlayPermission,
     bool? hasDeviceAdmin,
+    bool? asksBattery,
     bool? hasBatteryExemption,
     bool? needsAutostart,
     bool? autostartOpened,
@@ -83,6 +90,7 @@ class AppBlockState {
       hasUsageAccess: hasUsageAccess ?? this.hasUsageAccess,
       hasOverlayPermission: hasOverlayPermission ?? this.hasOverlayPermission,
       hasDeviceAdmin: hasDeviceAdmin ?? this.hasDeviceAdmin,
+      asksBattery: asksBattery ?? this.asksBattery,
       hasBatteryExemption: hasBatteryExemption ?? this.hasBatteryExemption,
       needsAutostart: needsAutostart ?? this.needsAutostart,
       autostartOpened: autostartOpened ?? this.autostartOpened,

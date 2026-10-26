@@ -57,6 +57,7 @@ class MainActivity : FlutterActivity() {
                         "requestBatterySettings" -> {
                             startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); result.success(null)
                         }
+                        "batteryStepNeeded" -> result.success(batteryStepNeeded())
                         "hasBatteryExemption" -> result.success(batteryUnrestricted(this))
                         "requestBatteryExemption" -> {
                             // The one-tap system dialog; some OEM builds drop it, so fall back to the list.
