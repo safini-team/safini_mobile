@@ -87,7 +87,9 @@ jobs:
         with:
           flutter-version: 3.47.1
           channel: stable
-          cache: true
+          # The SDK and pub cache stay in the runner's tool cache; saving
+          # them to GitHub's cache uploaded 2.25 GB per job from this Mac.
+          cache: false
       - run: flutter pub get
       - name: Verify generated localisations are in sync
         if: needs.checks.outputs.localization == 'true'
@@ -131,7 +133,9 @@ jobs:
         with:
           flutter-version: 3.47.1
           channel: stable
-          cache: true
+          # The SDK and pub cache stay in the runner's tool cache; saving
+          # them to GitHub's cache uploaded 2.25 GB per job from this Mac.
+          cache: false
       - run: flutter pub get
       # One ABI is enough for a compile smoke check; store builds remain multi-ABI.
       # Flutter also creates the ignored wrapper and local SDK configuration.
@@ -157,7 +161,9 @@ jobs:
         with:
           flutter-version: 3.47.1
           channel: stable
-          cache: true
+          # The SDK and pub cache stay in the runner's tool cache; saving
+          # them to GitHub's cache uploaded 2.25 GB per job from this Mac.
+          cache: false
       - run: flutter pub get
         if: needs.checks.outputs.ios == 'true'
       - name: Compile app and Screen Time extensions without distribution signing
