@@ -1237,6 +1237,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
       "Так Safini не удалить. Если его выключат, родители узнают.",
     ),
+    "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
+      "Телефон сам закрывает приложения. Автозапуск даёт Safini вернуться.",
+    ),
+    "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
+      "Телефон усыпляет приложения. Без этого лимиты перестанут работать.",
+    ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Так я смогу поставить приложение на паузу, когда время выйдет.",
     ),
@@ -1829,6 +1835,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "На сегодня время закончилось",
     ),
     "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("Почти готово!"),
+    "kidSetupAutostartDone": MessageLookupByLibrary.simpleMessage(
+      "Готово, включено",
+    ),
     "kidSetupBadge": MessageLookupByLibrary.simpleMessage("Телефон ребёнка"),
     "kidSetupBatteryLink": MessageLookupByLibrary.simpleMessage(
       "Safini закрывается сам?",
@@ -1836,6 +1845,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupGo": MessageLookupByLibrary.simpleMessage("Открыть настройки"),
     "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
       "Пролистайте вниз и нажмите «Активировать».",
+    ),
+    "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
+      "Найдите Safini, включите автозапуск и вернитесь сюда.",
+    ),
+    "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
+      "Нажмите «Разрешить».",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Найдите Safini в списке и включите.",
@@ -1868,9 +1883,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitThisApp": MessageLookupByLibrary.simpleMessage(
       "Ограничить приложение",
     ),
+    "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
+      "Включить автозапуск",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Настройки батареи"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "На Samsung разрешите работу без ограничений батареи. На Xiaomi также включите автозапуск. Исключите Safini из спящих приложений.",
+    ),
+    "limitsBatteryStep": MessageLookupByLibrary.simpleMessage(
+      "Не давать Safini засыпать",
     ),
     "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage(
       "Защита от удаления",

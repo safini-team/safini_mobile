@@ -23,6 +23,18 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
   Future<void> requestBatterySettings() =>
       _blockService.requestBatterySettings();
   Future<void> requestDeviceAdmin() => _blockService.requestDeviceAdmin();
+  Future<void> requestBatteryExemption() =>
+      _blockService.requestBatteryExemption();
+  Future<void> openAutostart() async {
+    await _blockService.openAutostart();
+    if (!isClosed) emit(state.copyWith(autostartOpened: true));
+  }
+
+  Future<void> confirmAutostart() async {
+    await _blockService.confirmAutostart();
+    await refreshPermissions();
+  }
+
   Future<void> syncNow() => _blockService.syncNow();
 
   Future<void> refreshPermissions() async {
@@ -37,12 +49,16 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
       final usage = await _blockService.hasUsageAccess();
       final overlay = await _blockService.hasOverlayPermission();
       final admin = await _blockService.hasDeviceAdmin();
+      final battery = await _blockService.hasBatteryExemption();
+      final autostart = await _blockService.needsAutostart();
       if (isClosed) return;
       emit(
         state.copyWith(
           hasUsageAccess: usage,
           hasOverlayPermission: overlay,
           hasDeviceAdmin: admin,
+          hasBatteryExemption: battery,
+          needsAutostart: autostart,
         ),
       );
       // All three are part of a complete setup: the two permissions enforcement
@@ -75,8 +91,17 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
         });
       }
       await _blockService.startService();
+      // The service runs either way, but until the phone stops killing it the
+      // limits only hold while Safini is open, so setup asks for the rest.
       if (!isClosed) {
-        emit(state.copyWith(status: AppBlockStatus.active, isChecking: false));
+        emit(
+          state.copyWith(
+            status: state.keepsRunning
+                ? AppBlockStatus.active
+                : AppBlockStatus.needsPermissions,
+            isChecking: false,
+          ),
+        );
       }
       // Native owns the background path. A failed native PUT (older API that
       // still wants a bearer on this route) falls back while the UI is open.

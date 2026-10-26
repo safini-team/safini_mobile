@@ -24,6 +24,15 @@ class AppBlockState {
   /// paths and alerts the parent when it is removed, so a child cannot drop the
   /// limits quietly (removal is still possible, just not silent). Part of setup.
   final bool hasDeviceAdmin;
+
+  /// Exempt from battery optimisation, so a killed service can come back.
+  final bool hasBatteryExemption;
+
+  /// The phone has an OEM autostart switch the child has not confirmed yet.
+  final bool needsAutostart;
+
+  /// The autostart screen was opened this session, so "Done" can show.
+  final bool autostartOpened;
   final bool isChecking;
   final String? errorMessage;
 
@@ -32,6 +41,9 @@ class AppBlockState {
     this.hasUsageAccess = false,
     this.hasOverlayPermission = false,
     this.hasDeviceAdmin = false,
+    this.hasBatteryExemption = false,
+    this.needsAutostart = false,
+    this.autostartOpened = false,
     this.isChecking = false,
     this.errorMessage,
   });
@@ -43,6 +55,9 @@ class AppBlockState {
   bool get needsDeviceAdmin => !hasDeviceAdmin;
   bool get hasAllPermissions =>
       hasUsageAccess && hasOverlayPermission && hasDeviceAdmin;
+
+  /// What keeps enforcement alive after the OS kills it.
+  bool get keepsRunning => hasBatteryExemption && !needsAutostart;
 
   /// The permissions checklist is only for a confirmed gap or activation
   /// failure. [AppBlockStatus.initial] is the in-flight check, including the
@@ -57,6 +72,9 @@ class AppBlockState {
     bool? hasUsageAccess,
     bool? hasOverlayPermission,
     bool? hasDeviceAdmin,
+    bool? hasBatteryExemption,
+    bool? needsAutostart,
+    bool? autostartOpened,
     bool? isChecking,
     String? errorMessage,
   }) {
@@ -65,6 +83,9 @@ class AppBlockState {
       hasUsageAccess: hasUsageAccess ?? this.hasUsageAccess,
       hasOverlayPermission: hasOverlayPermission ?? this.hasOverlayPermission,
       hasDeviceAdmin: hasDeviceAdmin ?? this.hasDeviceAdmin,
+      hasBatteryExemption: hasBatteryExemption ?? this.hasBatteryExemption,
+      needsAutostart: needsAutostart ?? this.needsAutostart,
+      autostartOpened: autostartOpened ?? this.autostartOpened,
       isChecking: isChecking ?? this.isChecking,
       errorMessage: errorMessage,
     );

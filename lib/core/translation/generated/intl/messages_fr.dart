@@ -1293,6 +1293,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
       "Pour que Safini reste actif. Ton parent est prévenu s\'il est désactivé.",
     ),
+    "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
+      "Ton téléphone ferme les applis tout seul. Le démarrage auto permet à Safini de revenir.",
+    ),
+    "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
+      "Ton téléphone met les applis en veille. Sans ça, les limites ne marchent plus.",
+    ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Comme ça je peux mettre une app en pause quand le temps est fini.",
     ),
@@ -1907,6 +1913,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Plus de temps libre aujourd\'hui",
     ),
     "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("Presque fini !"),
+    "kidSetupAutostartDone": MessageLookupByLibrary.simpleMessage(
+      "C’est fait, activé",
+    ),
     "kidSetupBadge": MessageLookupByLibrary.simpleMessage(
       "Téléphone de l\'enfant",
     ),
@@ -1916,6 +1925,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupGo": MessageLookupByLibrary.simpleMessage("Y aller"),
     "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
       "Fais défiler et touche Activer.",
+    ),
+    "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
+      "Trouve Safini, active le démarrage auto, puis reviens ici.",
+    ),
+    "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
+      "Appuie sur Autoriser.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Trouve Safini dans la liste et active-le.",
@@ -1948,9 +1963,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "levelShort": MessageLookupByLibrary.simpleMessage("Niveau"),
     "levelValue": m135,
     "limitThisApp": MessageLookupByLibrary.simpleMessage("Limiter cette app"),
+    "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
+      "Activer le démarrage auto",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Réglages batterie"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Sur Samsung, autorisez la batterie sans restriction. Sur Xiaomi, activez aussi le démarrage auto. Ne mettez pas Safini en veille.",
+    ),
+    "limitsBatteryStep": MessageLookupByLibrary.simpleMessage(
+      "Garder Safini actif",
     ),
     "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage(
       "Empêcher la désinstallation",

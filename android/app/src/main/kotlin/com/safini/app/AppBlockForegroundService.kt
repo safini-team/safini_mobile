@@ -56,6 +56,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(packageChanges, filter, Context.RECEIVER_NOT_EXPORTED)
         else registerReceiver(packageChanges, filter)
         handler.post(tick)
+        Watchdog.schedule(this)
     }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         store.enabled = true
@@ -63,11 +64,17 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         return START_STICKY
     }
     override fun onBind(intent: Intent?): IBinder? = null
+    /** A recents swipe on Xiaomi/HONOR takes the process with it; ask to come back in seconds. */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        if (!stopped) Watchdog.schedule(this, 3_000)
+        super.onTaskRemoved(rootIntent)
+    }
     fun shutdown() {
         stopped = true
         if (instance === this) instance = null
         store.enabled = false
         store.clear()
+        Watchdog.cancel(this)
         stopSelf()
     }
 
@@ -235,6 +242,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             .put("usage_access", usageAccess(this)).put("overlay_permission", Settings.canDrawOverlays(this))
             .put("service_running", true).put("manufacturer", Build.MANUFACTURER.take(80))
             .put("device_admin_active", deviceAdminFlag())
+            .put("battery_unrestricted", batteryUnrestricted(this))
         threads.network.execute {
             val response = runCatching { client.request("/sync", body) }
             handler.post {
@@ -352,6 +360,10 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         else startForeground(4711, notification)
     }
 }
+
+/** Exempt from battery optimisation: the OS lets the watchdog restart us from the background. */
+fun batteryUnrestricted(context: Context): Boolean =
+    context.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(context.packageName) == true
 
 fun usageAccess(context: Context): Boolean {
     val ops = context.getSystemService(AppOpsManager::class.java)

@@ -360,6 +360,7 @@ void main() {
   });
 
   group('KidSetup', () {
+    var confirmed = 0;
     Future<List<KidPermission>> pump(
       WidgetTester tester,
       AppBlockState state,
@@ -377,6 +378,7 @@ void main() {
               onRequest: asked.add,
               onCheck: () {},
               onBattery: () {},
+              onAutostartDone: () => confirmed++,
             ),
           ),
         ),
@@ -390,7 +392,7 @@ void main() {
         tester,
         const AppBlockState(status: AppBlockStatus.needsPermissions),
       );
-      expect(find.text('1 of 3'), findsOneWidget);
+      expect(find.text('1 of 4'), findsOneWidget);
       expect(find.text('Usage Access'), findsOneWidget);
       expect(find.text('Display over other apps'), findsNothing);
       await tester.tap(find.text('Take me there'));
@@ -404,10 +406,48 @@ void main() {
           hasOverlayPermission: true,
         ),
       );
-      expect(find.text('3 of 3'), findsOneWidget);
+      expect(find.text('3 of 4'), findsOneWidget);
       expect(find.text('Prevent uninstall'), findsOneWidget);
       await tester.tap(find.text('Take me there'));
       expect(asked, [KidPermission.admin]);
+
+      asked = await pump(
+        tester,
+        const AppBlockState(
+          status: AppBlockStatus.needsPermissions,
+          hasUsageAccess: true,
+          hasOverlayPermission: true,
+          hasDeviceAdmin: true,
+        ),
+      );
+      expect(find.text('4 of 4'), findsOneWidget);
+      expect(find.text('Keep Safini running'), findsOneWidget);
+      await tester.tap(find.text('Take me there'));
+      expect(asked, [KidPermission.battery]);
+    });
+
+    testWidgets('autostart shows on brands with the switch, child confirms', (
+      tester,
+    ) async {
+      const state = AppBlockState(
+        status: AppBlockStatus.needsPermissions,
+        hasUsageAccess: true,
+        hasOverlayPermission: true,
+        hasDeviceAdmin: true,
+        hasBatteryExemption: true,
+        needsAutostart: true,
+      );
+      var asked = await pump(tester, state);
+      expect(find.text('5 of 5'), findsOneWidget);
+      expect(find.text('Turn on autostart'), findsOneWidget);
+      // Nothing to confirm until the settings screen was opened once.
+      expect(find.text("Done, it's on"), findsNothing);
+      await tester.tap(find.text('Take me there'));
+      expect(asked, [KidPermission.autostart]);
+
+      asked = await pump(tester, state.copyWith(autostartOpened: true));
+      await tester.tap(find.text("Done, it's on"));
+      expect(confirmed, 1);
     });
 
     testWidgets('all granted but not connected offers a retry only', (
@@ -420,6 +460,7 @@ void main() {
           hasUsageAccess: true,
           hasOverlayPermission: true,
           hasDeviceAdmin: true,
+          hasBatteryExemption: true,
         ),
       );
       expect(find.text('Take me there'), findsNothing);

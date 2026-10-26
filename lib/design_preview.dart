@@ -526,6 +526,7 @@ class _GalleryState extends State<_Gallery> {
         onRequest: (_) {},
         onCheck: () {},
         onBattery: () => showKidBatteryTips(context, onOpenSettings: () {}),
+        onAutostartDone: () {},
       ),
     ),
     _Entry(
@@ -540,6 +541,43 @@ class _GalleryState extends State<_Gallery> {
         onRequest: (_) {},
         onCheck: () {},
         onBattery: () {},
+        onAutostartDone: () {},
+      ),
+    ),
+    _Entry(
+      'Kid setup · battery',
+      AppColors.bgChild,
+      (context) => KidSetup(
+        state: const AppBlockState(
+          status: AppBlockStatus.needsPermissions,
+          hasUsageAccess: true,
+          hasOverlayPermission: true,
+          hasDeviceAdmin: true,
+          needsAutostart: true,
+        ),
+        onRequest: (_) {},
+        onCheck: () {},
+        onBattery: () {},
+        onAutostartDone: () {},
+      ),
+    ),
+    _Entry(
+      'Kid setup · autostart',
+      AppColors.bgChild,
+      (context) => KidSetup(
+        state: const AppBlockState(
+          status: AppBlockStatus.needsPermissions,
+          hasUsageAccess: true,
+          hasOverlayPermission: true,
+          hasDeviceAdmin: true,
+          hasBatteryExemption: true,
+          needsAutostart: true,
+          autostartOpened: true,
+        ),
+        onRequest: (_) {},
+        onCheck: () {},
+        onBattery: () {},
+        onAutostartDone: () {},
       ),
     ),
     _Entry(

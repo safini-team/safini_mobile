@@ -57,6 +57,18 @@ class MainActivity : FlutterActivity() {
                         "requestBatterySettings" -> {
                             startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); result.success(null)
                         }
+                        "hasBatteryExemption" -> result.success(batteryUnrestricted(this))
+                        "requestBatteryExemption" -> {
+                            // The one-tap system dialog; some OEM builds drop it, so fall back to the list.
+                            val asked = runCatching {
+                                startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
+                            }.isSuccess
+                            if (!asked) startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                            result.success(null)
+                        }
+                        "needsAutostart" -> result.success(!Autostart.confirmed(this))
+                        "openAutostart" -> { Autostart.open(this); result.success(null) }
+                        "confirmAutostart" -> { Autostart.confirm(this); result.success(null) }
                         "hasDeviceAdmin" -> result.success(SafiniDeviceAdminReceiver.isActive(this))
                         "requestDeviceAdmin" -> {
                             startActivity(
@@ -86,6 +98,7 @@ class MainActivity : FlutterActivity() {
                                     requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 4711)
                                 }
                                 startForegroundService(Intent(this, AppBlockForegroundService::class.java))
+                                Watchdog.schedule(this)
                                 syncWhenStarted(result, 0)
                             }
                         }

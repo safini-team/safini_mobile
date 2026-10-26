@@ -1248,6 +1248,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
       "Supaya Safini tetap aktif. Orang tuamu diberi tahu kalau dimatikan.",
     ),
+    "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
+      "Ponselmu menutup aplikasi sendiri. Mulai otomatis membuat Safini bisa kembali.",
+    ),
+    "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
+      "Ponselmu menidurkan aplikasi. Tanpa ini, batas waktu berhenti bekerja.",
+    ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Supaya aku bisa menjeda aplikasi saat waktunya habis.",
     ),
@@ -1856,6 +1862,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Waktu gratis hari ini habis",
     ),
     "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("Hampir selesai!"),
+    "kidSetupAutostartDone": MessageLookupByLibrary.simpleMessage(
+      "Selesai, sudah nyala",
+    ),
     "kidSetupBadge": MessageLookupByLibrary.simpleMessage("Ponsel anak"),
     "kidSetupBatteryLink": MessageLookupByLibrary.simpleMessage(
       "Safini terus tertutup?",
@@ -1863,6 +1872,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupGo": MessageLookupByLibrary.simpleMessage("Bawa aku ke sana"),
     "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
       "Gulir ke bawah dan ketuk Aktifkan.",
+    ),
+    "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
+      "Cari Safini, nyalakan mulai otomatis, lalu kembali ke sini.",
+    ),
+    "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
+      "Ketuk Izinkan.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Cari Safini di daftar lalu nyalakan.",
@@ -1893,9 +1908,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "levelShort": MessageLookupByLibrary.simpleMessage("Level"),
     "levelValue": m135,
     "limitThisApp": MessageLookupByLibrary.simpleMessage("Batasi aplikasi ini"),
+    "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
+      "Nyalakan mulai otomatis",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Pengaturan baterai"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Di Samsung, izinkan baterai tanpa batasan. Di Xiaomi, aktifkan juga mulai otomatis. Jangan masukkan Safini ke daftar aplikasi tidur.",
+    ),
+    "limitsBatteryStep": MessageLookupByLibrary.simpleMessage(
+      "Biarkan Safini tetap jalan",
     ),
     "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage("Cegah uninstal"),
     "limitsDeviceAdminHint": MessageLookupByLibrary.simpleMessage(

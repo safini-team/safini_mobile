@@ -1278,6 +1278,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
       "Shunda Safini oʻchmaydi. Oʻchirilsa, ota-onang biladi.",
     ),
+    "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
+      "Telefon ilovalarni oʻzi yopadi. Avtoishga tushirish Safini qaytishiga imkon beradi.",
+    ),
+    "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
+      "Telefon ilovalarni uxlatib qoʻyadi. Busiz limitlar ishlamay qoladi.",
+    ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Shunda vaqt tugaganda ilovani pauza qila olaman.",
     ),
@@ -1888,6 +1894,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bugungi boʻsh vaqt tugadi",
     ),
     "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("Deyarli tayyor!"),
+    "kidSetupAutostartDone": MessageLookupByLibrary.simpleMessage(
+      "Tayyor, yoqildi",
+    ),
     "kidSetupBadge": MessageLookupByLibrary.simpleMessage("Bola telefoni"),
     "kidSetupBatteryLink": MessageLookupByLibrary.simpleMessage(
       "Safini oʻzi yopilyaptimi?",
@@ -1895,6 +1904,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupGo": MessageLookupByLibrary.simpleMessage("Sozlamalarni ochish"),
     "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
       "Pastga suring va «Faollashtirish» ni bosing.",
+    ),
+    "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
+      "Safini’ni toping, avtoishga tushirishni yoqing va bu yerga qayting.",
+    ),
+    "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
+      "«Ruxsat berish»ni bosing.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Roʻyxatdan Safini ni toping va yoqing.",
@@ -1925,11 +1940,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "levelShort": MessageLookupByLibrary.simpleMessage("Daraja"),
     "levelValue": m135,
     "limitThisApp": MessageLookupByLibrary.simpleMessage("Ilovani cheklash"),
+    "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
+      "Avtoishga tushirishni yoqing",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage(
       "Batareya sozlamalari",
     ),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Samsung’da batareya cheklovlarini o‘chiring. Xiaomi’da avtomatik ishga tushirishni ham yoqing. Safini’ni uyqudagi ilovalardan chiqaring.",
+    ),
+    "limitsBatteryStep": MessageLookupByLibrary.simpleMessage(
+      "Safini uxlab qolmasin",
     ),
     "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage(
       "O‘chirishdan himoya",

@@ -26,6 +26,9 @@ class NativeFake extends AppBlockService {
   bool usage = true;
   bool overlay = true;
   bool admin = true;
+  bool battery = true;
+  bool autostart = false;
+  int autostartConfirms = 0;
   bool cached = false;
   bool failStart = false;
   bool running = true;
@@ -41,6 +44,17 @@ class NativeFake extends AppBlockService {
   Future<bool> hasOverlayPermission() async => overlay;
   @override
   Future<bool> hasDeviceAdmin() async => admin;
+  @override
+  Future<bool> hasBatteryExemption() async => battery;
+  @override
+  Future<bool> needsAutostart() async => autostart;
+  @override
+  Future<void> openAutostart() async {}
+  @override
+  Future<void> confirmAutostart() async {
+    autostartConfirms++;
+    autostart = false;
+  }
   @override
   Future<bool> isConfigured(String id) async => true;
   @override
@@ -302,6 +316,28 @@ void main() {
     expect(native.starts, 0);
     native.admin = true;
     await cubit.onResumed();
+    expect(cubit.state.status, AppBlockStatus.active);
+    await cubit.close();
+  });
+  test('battery and autostart are asked for, but limits start meanwhile', () async {
+    // SAF-331: an OEM-killed service never came back. The service still runs
+    // while setup asks, so a phone that has not finished is never less
+    // protected than before.
+    final native = NativeFake()
+      ..battery = false
+      ..autostart = true;
+    final cubit = ChildAppBlockCubit(native, RulesFake(), ProfileFake());
+    await cubit.start();
+    expect(native.starts, 1);
+    expect(cubit.state.status, AppBlockStatus.needsPermissions);
+    expect(cubit.state.showsSetup, isTrue);
+    native.battery = true;
+    await cubit.onResumed();
+    expect(cubit.state.status, AppBlockStatus.needsPermissions);
+    await cubit.openAutostart();
+    expect(cubit.state.autostartOpened, isTrue);
+    await cubit.confirmAutostart();
+    expect(native.autostartConfirms, 1);
     expect(cubit.state.status, AppBlockStatus.active);
     await cubit.close();
   });

@@ -1262,6 +1262,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
       "Damit Safini an bleibt. Deine Eltern erfahren, wenn es ausgeschaltet wird.",
     ),
+    "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
+      "Dein Handy schließt Apps von selbst. Mit Autostart kommt Safini zurück.",
+    ),
+    "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
+      "Dein Handy schickt Apps schlafen. Ohne das funktionieren die Limits nicht.",
+    ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "So kann ich eine App pausieren, wenn die Zeit um ist.",
     ),
@@ -1868,6 +1874,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Heute keine freie Zeit mehr",
     ),
     "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("Fast geschafft!"),
+    "kidSetupAutostartDone": MessageLookupByLibrary.simpleMessage(
+      "Fertig, ist an",
+    ),
     "kidSetupBadge": MessageLookupByLibrary.simpleMessage("Handy des Kindes"),
     "kidSetupBatteryLink": MessageLookupByLibrary.simpleMessage(
       "Safini schließt sich ständig?",
@@ -1875,6 +1884,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupGo": MessageLookupByLibrary.simpleMessage("Hinbringen"),
     "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
       "Scroll nach unten und tippe auf Aktivieren.",
+    ),
+    "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
+      "Such Safini, schalte Autostart ein und komm dann hierher zurück.",
+    ),
+    "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
+      "Tippe auf Zulassen.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Such Safini in der Liste und schalte es ein.",
@@ -1905,9 +1920,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "levelShort": MessageLookupByLibrary.simpleMessage("Level"),
     "levelValue": m135,
     "limitThisApp": MessageLookupByLibrary.simpleMessage("App begrenzen"),
+    "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
+      "Autostart einschalten",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Akku-Einstellungen"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Bei Samsung uneingeschränkte Akkunutzung erlauben. Bei Xiaomi zusätzlich Autostart aktivieren. Safini nicht in Schlaf-Listen aufnehmen.",
+    ),
+    "limitsBatteryStep": MessageLookupByLibrary.simpleMessage(
+      "Safini wach halten",
     ),
     "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage(
       "Deinstallation sperren",

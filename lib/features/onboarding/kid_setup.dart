@@ -7,11 +7,13 @@ import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/child/presentation/cubit/app_block_state.dart';
 import 'package:safini/features/onboarding/fini.dart';
 
-enum KidPermission { usage, overlay, admin }
+enum KidPermission { usage, overlay, admin, battery, autostart }
 
 /// The Android permissions a kid's phone needs, one per screen with Fini
 /// saying why. Coming back from Settings re-checks (the gate calls
-/// `onResumed`), so a granted step just moves on.
+/// `onResumed`), so a granted step just moves on. Battery and autostart keep
+/// the phone from killing Safini; autostart only shows on brands that have
+/// the switch, and the child confirms it because Android cannot read it.
 class KidSetup extends StatelessWidget {
   const KidSetup({
     super.key,
@@ -19,23 +21,29 @@ class KidSetup extends StatelessWidget {
     required this.onRequest,
     required this.onCheck,
     required this.onBattery,
+    required this.onAutostartDone,
   });
 
   final AppBlockState state;
   final ValueChanged<KidPermission> onRequest;
   final VoidCallback onCheck;
   final VoidCallback onBattery;
+  final VoidCallback onAutostartDone;
 
   bool _granted(KidPermission p) => switch (p) {
     KidPermission.usage => state.hasUsageAccess,
     KidPermission.overlay => state.hasOverlayPermission,
     KidPermission.admin => state.hasDeviceAdmin,
+    KidPermission.battery => state.hasBatteryExemption,
+    KidPermission.autostart => !state.needsAutostart,
   };
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final steps = KidPermission.values;
+    final steps = KidPermission.values
+        .where((p) => p != KidPermission.autostart || state.needsAutostart)
+        .toList();
     final current = steps.where((p) => !_granted(p)).firstOrNull;
     final done = steps.where(_granted).length;
     final failed = state.status == AppBlockStatus.error;
@@ -54,7 +62,10 @@ class KidSetup extends StatelessWidget {
                   const Spacer(),
                   Text(
                     s.kidSetupStepOf(
-                      (current == null ? done : done + 1).clamp(1, 3),
+                      (current == null ? done : done + 1).clamp(
+                        1,
+                        steps.length,
+                      ),
                       steps.length,
                     ),
                     style: AppText.meta,
@@ -105,12 +116,7 @@ class KidSetup extends StatelessWidget {
                           if (current != null) ...[
                             Text(_title(s, current), style: AppText.title1),
                             const SizedBox(height: 8),
-                            Text(
-                              current == KidPermission.admin
-                                  ? s.kidSetupHintAdmin
-                                  : s.kidSetupHintList,
-                              style: AppText.bodyRegular,
-                            ),
+                            Text(_hint(s, current), style: AppText.bodyRegular),
                           ],
                         ],
                       ),
@@ -124,6 +130,15 @@ class KidSetup extends StatelessWidget {
                   label: s.kidSetupGo,
                   onTap: () => onRequest(current),
                 ),
+              if (current == KidPermission.autostart &&
+                  state.autostartOpened) ...[
+                const SizedBox(height: 9),
+                DsPrimaryButton.secondary(
+                  key: const ValueKey('kid-setup-autostart-done'),
+                  label: s.kidSetupAutostartDone,
+                  onTap: onAutostartDone,
+                ),
+              ],
               if (current != null) const SizedBox(height: 9),
               DsPrimaryButton.secondary(
                 key: const ValueKey('kid-setup-check'),
@@ -150,12 +165,23 @@ class KidSetup extends StatelessWidget {
     KidPermission.usage => s.limitsUsageAccess,
     KidPermission.overlay => s.limitsOverlayAccess,
     KidPermission.admin => s.limitsDeviceAdmin,
+    KidPermission.battery => s.limitsBatteryStep,
+    KidPermission.autostart => s.limitsAutostartStep,
+  };
+
+  static String _hint(S s, KidPermission p) => switch (p) {
+    KidPermission.admin => s.kidSetupHintAdmin,
+    KidPermission.battery => s.kidSetupHintBattery,
+    KidPermission.autostart => s.kidSetupHintAutostart,
+    _ => s.kidSetupHintList,
   };
 
   static String _why(S s, KidPermission p) => switch (p) {
     KidPermission.usage => s.finiWhyUsage,
     KidPermission.overlay => s.finiWhyOverlay,
     KidPermission.admin => s.finiWhyAdmin,
+    KidPermission.battery => s.finiWhyBattery,
+    KidPermission.autostart => s.finiWhyAutostart,
   };
 }
 

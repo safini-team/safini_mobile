@@ -28,6 +28,19 @@ class AppBlockService {
   Future<void> requestOverlayPermission() => _call('requestOverlayPermission');
   Future<void> requestBatterySettings() => _call('requestBatterySettings');
 
+  /// Battery-optimisation exemption. Without it Android 12+ will not let the
+  /// watchdog restart enforcement after the OS kills it (SAF-331).
+  Future<bool> hasBatteryExemption() => _bool('hasBatteryExemption');
+  Future<void> requestBatteryExemption() => _call('requestBatteryExemption');
+
+  /// The OEM autostart switch (Xiaomi, HONOR, ...). Android cannot read it, so
+  /// the child confirms it; false on brands without one.
+  Future<bool> needsAutostart() async =>
+      isSupported &&
+      (await channel.invokeMethod<bool>('needsAutostart') ?? false);
+  Future<void> openAutostart() => _call('openAutostart');
+  Future<void> confirmAutostart() => _call('confirmAutostart');
+
   /// Uninstall guard. An active device admin blocks adb/programmatic uninstall
   /// and Force stop, gates a hands-on uninstall behind a deactivate step, and
   /// alerts the parent the instant it is removed (it cannot prevent removal).
