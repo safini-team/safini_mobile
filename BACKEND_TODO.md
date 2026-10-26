@@ -209,7 +209,7 @@ show each child's face the app fetches that child's `/dashboard` separately.
 
 ---
 
-## 6. Separate spaces on the child's Android phone — MISSING
+## 6. Separate spaces on the child's Android phone - ✅ DONE in safini-api#138 (SAF-330)
 
 **Problem:** apps in Secure Folder, Private space, a work profile, Dual Messenger
 or cloned apps run as another Android user, so Safini cannot see or limit them.
@@ -268,7 +268,7 @@ with the time spent there today.
 | 3 | `avatar_state` in `families/current.children[]` | change | optional |
 | 4 | `PUT/GET /children/{id}/installed-apps` | new | ✅ live — client wired ([SAF-153](https://linear.app/safini-team/issue/SAF-153)) |
 | 5 | `PUT/GET /children/{id}/screen-time-status` | new | needed — [SAF-154](https://linear.app/safini-team/issue/SAF-154) iOS parent status |
-| 6 | `spaces` on `enforcement/sync` and `enforcement/status` | change | needed — separate-space banner |
+| 6 | `spaces` on `enforcement/sync` and `enforcement/status` | change | ✅ safini-api#138 - separate-space banner ([SAF-330](https://linear.app/safini-team/issue/SAF-330)) |
 
 Per `AGENTS.md`: branch `codex/...`, test-first, access control on every route,
 Alembic migration if schema changes, update the Scalar docs, then

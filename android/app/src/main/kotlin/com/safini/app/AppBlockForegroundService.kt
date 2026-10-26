@@ -178,10 +178,11 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
                 }
                 // MOVE_TO_BACKGROUND == ACTIVITY_PAUSED.
                 UsageEvents.Event.MOVE_TO_BACKGROUND -> {
-                    val front = store.foreground
                     tracker.paused(event.packageName, event.className)
-                    // Before API 28 no event says the screen went off, so a pause cannot start a stretch.
-                    if (front != null && store.foreground == null && Build.VERSION.SDK_INT >= 28) gap.left(event.timeStamp)
+                    // A pause is proof this user's front activity left, even when its resume came before
+                    // counting started (pairing, a service restart): the home screen opening a space is
+                    // the usual way in. Before API 28 no event says the screen went off, so it cannot start a stretch.
+                    if (store.foreground == null && Build.VERSION.SDK_INT >= 28) gap.left(event.timeStamp)
                 }
                 UsageEvents.Event.SCREEN_NON_INTERACTIVE -> { tracker.screenOff(); gap.screenOff() }
                 UsageEvents.Event.KEYGUARD_SHOWN -> { tracker.screenOff(); gap.keyguardShown() }
