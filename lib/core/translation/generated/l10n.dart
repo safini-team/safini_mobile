@@ -11970,6 +11970,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Apps in a separate space aren't limited`
+  String get separateSpaceTitle {
+    return Intl.message(
+      'Apps in a separate space aren\'t limited',
+      name: 'separateSpaceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your child's phone has a secure folder, private space, work profile or cloned apps. Safini can't see or limit apps there.`
+  String get separateSpaceBody {
+    return Intl.message(
+      'Your child\'s phone has a secure folder, private space, work profile or cloned apps. Safini can\'t see or limit apps there.',
+      name: 'separateSpaceBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About {time} spent there today`
+  String separateSpaceTime(Object time) {
+    return Intl.message(
+      'About $time spent there today',
+      name: 'separateSpaceTime',
+      desc: '',
+      args: [time],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

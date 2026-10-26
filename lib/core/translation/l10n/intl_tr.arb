@@ -1343,5 +1343,8 @@
   "iosUsageSoonBody": "Uygulamalar için günlük limitler iPhone'da zaten çalışıyor, şimdi koyabilirsiniz.",
   "iosSetAppLimits": "Uygulama limitlerini koy",
   "finiIosSoonTitle": "Fini yakında iPhone çocuk moduna geliyor",
-  "finiIosSoonBody": "Fini ile haftalık planlar henüz iPhone'da yok. O zamana kadar günlük uygulama limitleri ve görevler çalışıyor."
+  "finiIosSoonBody": "Fini ile haftalık planlar henüz iPhone'da yok. O zamana kadar günlük uygulama limitleri ve görevler çalışıyor.",
+  "separateSpaceTitle": "Ayrı bir alandaki uygulamalar sınırlanmıyor",
+  "separateSpaceBody": "Çocuğunuzun telefonunda güvenli klasör, özel alan, iş profili veya klonlanmış uygulamalar var. Safini oradaki uygulamaları göremez ve sınırlayamaz.",
+  "separateSpaceTime": "Bugün orada yaklaşık {time} geçirildi"
 }

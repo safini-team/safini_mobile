@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
+import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
+    show formatHm;
 
 /// A stale heartbeat means unknown connectivity, not confirmed tampering.
 class EnforcementStatusCard extends StatefulWidget {
@@ -17,6 +19,7 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
     with WidgetsBindingObserver {
   String? _status;
   Map<String, dynamic>? _ios;
+  Map<String, dynamic>? _spaces;
   Timer? _timer;
   bool _loading = false;
   bool _iosCheckFailed = false;
@@ -34,6 +37,7 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
     if (oldWidget.childId != widget.childId) {
       _status = null;
       _ios = null;
+      _spaces = null;
       _iosCheckFailed = false;
       _load();
     }
@@ -66,7 +70,10 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
           _ios = _isCurrentIosDevice(iosData, installedAppsUpdatedAt)
               ? iosData
               : null;
-          if (_ios != null) _status = null;
+          if (_ios != null) {
+            _status = null;
+            _spaces = null;
+          }
         });
         if (_ios != null) return;
       } on DioException catch (_) {
@@ -79,7 +86,11 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
         '/v1/children/$id/enforcement/status',
       );
       if (mounted && widget.childId == id) {
-        setState(() => _status = response.data?['status'] as String?);
+        final spaces = response.data?['spaces'];
+        setState(() {
+          _status = response.data?['status'] as String?;
+          _spaces = spaces is Map<String, dynamic> ? spaces : null;
+        });
       }
     } catch (_) {
       if (mounted && widget.childId == id) {
@@ -142,8 +153,11 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
         onTap: _load,
       );
     }
-    if (_status == null || _status == 'active') return const SizedBox.shrink();
     final s = S.of(context);
+    final spaces = _spacesBanner(s);
+    if (_status == null || _status == 'active') {
+      return spaces ?? const SizedBox.shrink();
+    }
     final message = switch (_status) {
       'not_configured' => s.enforcementNotConfigured,
       'attention_required' => s.enforcementAttention,
@@ -151,7 +165,37 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
       'signed_out' => s.enforcementSignedOut,
       _ => s.enforcementUnknown,
     };
-    return _Banner(warning: true, title: message, onTap: _load);
+    final status = _Banner(warning: true, title: message, onTap: _load);
+    if (spaces == null) return status;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        status,
+        MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          child: spaces,
+        ),
+      ],
+    );
+  }
+
+  /// Secure Folder, Private space, a work profile or cloned apps run as
+  /// another user on the child's phone, where Safini cannot limit anything.
+  Widget? _spacesBanner(S s) {
+    final count = _spaces?['count'];
+    if (count is! num || count <= 0) return null;
+    final minutes = _spaces?['used_minutes'];
+    return _Banner(
+      warning: true,
+      title: s.separateSpaceTitle,
+      subtitle: [
+        s.separateSpaceBody,
+        if (minutes is num && minutes >= 1)
+          s.separateSpaceTime(formatHm(s, minutes.toInt())),
+      ].join('\n'),
+      onTap: _load,
+    );
   }
 }
 

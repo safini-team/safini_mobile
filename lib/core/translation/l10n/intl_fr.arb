@@ -1343,5 +1343,8 @@
   "iosUsageSoonBody": "Les limites quotidiennes d'apps marchent déjà sur iPhone, vous pouvez les fixer maintenant.",
   "iosSetAppLimits": "Fixer les limites d'apps",
   "finiIosSoonTitle": "Fini arrive bientôt dans le mode enfant iPhone",
-  "finiIosSoonBody": "Les plans hebdo avec Fini ne sont pas encore sur iPhone. En attendant, limites quotidiennes et tâches fonctionnent."
+  "finiIosSoonBody": "Les plans hebdo avec Fini ne sont pas encore sur iPhone. En attendant, limites quotidiennes et tâches fonctionnent.",
+  "separateSpaceTitle": "Les apps d'un espace séparé ne sont pas limitées",
+  "separateSpaceBody": "Le téléphone de votre enfant a un dossier sécurisé, un espace privé, un profil professionnel ou des apps clonées. Safini ne peut ni voir ni limiter les apps qui s'y trouvent.",
+  "separateSpaceTime": "Temps passé dans cet espace aujourd'hui : environ {time}"
 }
