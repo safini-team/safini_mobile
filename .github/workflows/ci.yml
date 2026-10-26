@@ -20,7 +20,9 @@ jobs:
     # Every job runs on this Mac, registered as a repo runner (GitHub-hosted
     # minutes ran out 2026-10-26). ANDROID_HOME comes from the runner's .env.
     runs-on: [self-hosted, macOS]
-    timeout-minutes: 5
+    # The full-history fetch is incremental once the runner's workspace has
+    # the repo; a fresh runner needs longer for the first clone.
+    timeout-minutes: 15
     outputs:
       flutter: ${{ steps.plan.outputs.flutter }}
       android: ${{ steps.plan.outputs.android }}
