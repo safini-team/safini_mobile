@@ -39,7 +39,9 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
     }
     private val gap = SpaceGap()
     private var spaces: List<Space> = emptyList()
-    private val spacesSoon = Runnable { if (refreshSpaces()) syncNow() }
+    /** The spaces were just read for a profile broadcast; the next sync sends that read. */
+    private var spacesFresh = false
+    private val spacesSoon = Runnable { if (refreshSpaces()) { spacesFresh = true; syncNow() } }
     private val profileChanges = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             // A new space sends several of these at once; one read covers them.
@@ -181,7 +183,8 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
                     tracker.paused(event.packageName, event.className)
                     // A pause is proof this user's front activity left, even when its resume came before
                     // counting started (pairing, a service restart): the home screen opening a space is
-                    // the usual way in. Before API 28 no event says the screen went off, so it cannot start a stretch.
+                    // the usual way in. SpaceGap ignores the pause of a phone going to sleep. Before
+                    // API 28 no event says the screen went off, so a pause cannot start a stretch there.
                     if (store.foreground == null && Build.VERSION.SDK_INT >= 28) gap.left(event.timeStamp)
                 }
                 UsageEvents.Event.SCREEN_NON_INTERACTIVE -> { tracker.screenOff(); gap.screenOff() }
@@ -262,7 +265,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         done?.let { waiters.add(it) }
         if (syncing || stopped) return
         if (!getSystemService(UserManager::class.java).isUserUnlocked) return
-        refreshSpaces()
+        if (spacesFresh) spacesFresh = false else refreshSpaces()
         // Heartbeats must still run when Usage Access has been revoked.
         if (usageAccess(this)) runCatching { account(System.currentTimeMillis()) }
         syncing = true

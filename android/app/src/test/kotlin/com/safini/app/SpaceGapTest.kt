@@ -92,4 +92,41 @@ class SpaceGapTest {
         assertNull(gap.take(at(20), spaceOpen = true))
         assertNull(gap.take(at(19), spaceOpen = true))
     }
+
+    @Test fun aPauseAfterTheScreenGoesOffIsThePhoneSleeping() {
+        val gap = SpaceGap()
+        gap.screenOff()
+        gap.left(at(1))
+        assertNull(gap.take(at(600), spaceOpen = true))
+        gap.screenOn(at(600))
+        assertNull(gap.take(at(700), spaceOpen = true))
+    }
+
+    @Test fun aPauseAfterTheLockScreenShowsIsThePhoneSleeping() {
+        val gap = SpaceGap()
+        gap.screenOff()
+        gap.keyguardShown()
+        gap.left(at(1))
+        gap.screenOn(at(300))
+        assertNull(gap.take(at(400), spaceOpen = true))
+        gap.keyguardHidden(at(400))
+        assertNull(gap.take(at(500), spaceOpen = true))
+    }
+
+    @Test fun aPauseWithTheLockScreenUpButTheScreenOnStillDoesNotCount() {
+        val gap = SpaceGap()
+        gap.keyguardShown()
+        gap.left(at(0))
+        assertNull(gap.take(at(60), spaceOpen = true))
+    }
+
+    @Test fun afterWakingUpAPauseStartsAStretchAgain() {
+        val gap = SpaceGap()
+        gap.screenOff()
+        gap.keyguardShown()
+        gap.screenOn(at(10))
+        gap.keyguardHidden(at(12))
+        gap.left(at(20))
+        assertEquals(at(20) to at(40), gap.take(at(40), spaceOpen = true))
+    }
 }

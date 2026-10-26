@@ -18,15 +18,20 @@ class SpaceGap {
     private var counted = 0L
     private var away = false
     private var locked = false
+    private var dark = false
 
-    /** This user's front activity paused and nothing took its place. */
-    fun left(at: Long) = start(at)
+    /**
+     * This user's front activity paused and nothing took its place. Going to sleep
+     * pauses the top app after the screen-off and lock screen events, so a pause
+     * while dark or locked is the phone sleeping, never the child opening a space.
+     */
+    fun left(at: Long) { if (!dark && !locked) start(at) }
     /** Something of this user's is in front again. */
     fun resumed() { since = null; away = false }
-    fun screenOff() { since = null }
+    fun screenOff() { dark = true; since = null }
     fun keyguardShown() { locked = true; since = null }
-    fun screenOn(at: Long) { if (!locked && away) start(at) }
-    fun keyguardHidden(at: Long) { locked = false; if (away) start(at) }
+    fun screenOn(at: Long) { dark = false; if (!locked && away) start(at) }
+    fun keyguardHidden(at: Long) { locked = false; dark = false; if (away) start(at) }
     /** Boot, a clock change or Usage Access coming back: what came before is unknown. */
     fun reset() { since = null; away = false }
 
