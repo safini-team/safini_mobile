@@ -82,14 +82,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-      # Pin the SDK: changing text metrics must be a deliberate upgrade.
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.47.1
-          channel: stable
-          # The SDK and pub cache stay in the runner's tool cache; saving
-          # them to GitHub's cache uploaded 2.25 GB per job from this Mac.
-          cache: false
+      - uses: ./.github/actions/flutter
       - run: flutter pub get
       - name: Verify generated localisations are in sync
         if: needs.checks.outputs.localization == 'true'
@@ -129,13 +122,7 @@ jobs:
       # JDK 17 is JAVA_HOME in the runner's .env, and ~/.gradle persists on
       # this Mac, so no setup-java or setup-gradle (their downloads from
       # GitHub time out on this network).
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.47.1
-          channel: stable
-          # The SDK and pub cache stay in the runner's tool cache; saving
-          # them to GitHub's cache uploaded 2.25 GB per job from this Mac.
-          cache: false
+      - uses: ./.github/actions/flutter
       - run: flutter pub get
       # One ABI is enough for a compile smoke check; store builds remain multi-ABI.
       # Flutter also creates the ignored wrapper and local SDK configuration.
@@ -156,14 +143,8 @@ jobs:
       - name: Swift policy tests
         if: needs.checks.outputs.swift == 'true'
         run: swift test
-      - uses: subosito/flutter-action@v2
+      - uses: ./.github/actions/flutter
         if: needs.checks.outputs.ios == 'true'
-        with:
-          flutter-version: 3.47.1
-          channel: stable
-          # The SDK and pub cache stay in the runner's tool cache; saving
-          # them to GitHub's cache uploaded 2.25 GB per job from this Mac.
-          cache: false
       - run: flutter pub get
         if: needs.checks.outputs.ios == 'true'
       - name: Compile app and Screen Time extensions without distribution signing
