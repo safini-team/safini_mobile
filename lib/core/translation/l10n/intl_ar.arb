@@ -779,6 +779,7 @@
   "finiWhyAutostart": "هاتفك يغلق التطبيقات من تلقاء نفسه. التشغيل التلقائي يتيح لـ Safini العودة.",
   "kidSetupHintAutostart": "ابحث عن Safini، فعّل التشغيل التلقائي، ثم عُد إلى هنا.",
   "kidSetupAutostartDone": "تم، مفعّل",
+  "kidSetupSkip": "تخطَّ الآن",
   "finiWhyUsage": "هكذا أعرف أي تطبيق مفتوح لأحسب الوقت.",
   "finiWhyOverlay": "هكذا أستطيع إيقاف التطبيق مؤقتًا عند انتهاء الوقت.",
   "kidHelloTitle": "مرحبًا! أنا Fini.",

@@ -779,6 +779,7 @@
   "finiWhyAutostart": "Telefonun uygulamaları kendiliğinden kapatıyor. Otomatik başlatma Safini'nin geri gelmesini sağlar.",
   "kidSetupHintAutostart": "Safini'yi bul, otomatik başlatmayı aç, sonra buraya dön.",
   "kidSetupAutostartDone": "Tamam, açık",
+  "kidSetupSkip": "Şimdilik geç",
   "finiWhyUsage": "Böylece hangi uygulamanın açık olduğunu görüp süreyi sayabilirim.",
   "finiWhyOverlay": "Böylece süre bitince uygulamayı duraklatabilirim.",
   "kidHelloTitle": "Merhaba! Ben Fini.",

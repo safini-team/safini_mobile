@@ -242,7 +242,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             .put("usage_access", usageAccess(this)).put("overlay_permission", Settings.canDrawOverlays(this))
             .put("service_running", true).put("manufacturer", Build.MANUFACTURER.take(80))
             .put("device_admin_active", deviceAdminFlag())
-            .put("battery_unrestricted", if (batteryStepNeeded()) batteryUnrestricted(this) else JSONObject.NULL)
+            .put("battery_unrestricted", if (batteryMatters()) batteryUnrestricted(this) else JSONObject.NULL)
         threads.network.execute {
             val response = runCatching { client.request("/sync", body) }
             handler.post {
@@ -367,7 +367,19 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
  * overlay permission kid setup already grants is enough (below 12 nothing is
  * needed), so the step and the heartbeat flag stay off on those phones.
  */
-fun batteryStepNeeded(): Boolean = Build.VERSION.SDK_INT >= 35
+fun batteryMatters(sdk: Int = Build.VERSION.SDK_INT): Boolean = sdk >= 35
+
+/**
+ * Whether kid setup lists the battery step (granted shows as done). A skip
+ * drops it: the way out on OEM builds that never grant the exemption. The
+ * heartbeat still reports the real flag, so the parent hears the cause.
+ */
+fun batteryStepNeeded(context: Context): Boolean =
+    batteryMatters() && (batteryUnrestricted(context) || !setupPrefs(context).getBoolean("battery_skipped", false))
+
+fun skipBatteryStep(context: Context) { setupPrefs(context).edit().putBoolean("battery_skipped", true).apply() }
+
+fun setupPrefs(context: Context): SharedPreferences = context.getSharedPreferences("safini_setup", Context.MODE_PRIVATE)
 
 /** Exempt from battery optimisation: the OS lets the watchdog restart us from the background. */
 fun batteryUnrestricted(context: Context): Boolean =

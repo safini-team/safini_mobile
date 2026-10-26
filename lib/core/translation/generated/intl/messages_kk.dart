@@ -1898,6 +1898,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Тізімнен Safini-ді тауып, қосыңыз.",
     ),
+    "kidSetupSkip": MessageLookupByLibrary.simpleMessage(
+      "Әзірге өткізіп жіберу",
+    ),
     "kidSetupStepOf": m128,
     "kidSubtitle": MessageLookupByLibrary.simpleMessage("Монета жинап, ойна"),
     "kidUsedToday": m129,

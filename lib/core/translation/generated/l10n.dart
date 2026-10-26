@@ -6669,6 +6669,16 @@ class S {
     );
   }
 
+  /// `Skip for now`
+  String get kidSetupSkip {
+    return Intl.message(
+      'Skip for now',
+      name: 'kidSetupSkip',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `This lets me see which app is open, so I can count time.`
   String get finiWhyUsage {
     return Intl.message(

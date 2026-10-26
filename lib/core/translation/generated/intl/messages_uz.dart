@@ -1914,6 +1914,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Roʻyxatdan Safini ni toping va yoqing.",
     ),
+    "kidSetupSkip": MessageLookupByLibrary.simpleMessage(
+      "Hozircha oʻtkazib yuborish",
+    ),
     "kidSetupStepOf": m128,
     "kidSubtitle": MessageLookupByLibrary.simpleMessage(
       "Tanga ishlab top va oʻyna",

@@ -527,6 +527,7 @@ class _GalleryState extends State<_Gallery> {
         onCheck: () {},
         onBattery: () => showKidBatteryTips(context, onOpenSettings: () {}),
         onAutostartDone: () {},
+        onSkipBattery: () {},
       ),
     ),
     _Entry(
@@ -542,6 +543,7 @@ class _GalleryState extends State<_Gallery> {
         onCheck: () {},
         onBattery: () {},
         onAutostartDone: () {},
+        onSkipBattery: () {},
       ),
     ),
     _Entry(
@@ -551,6 +553,7 @@ class _GalleryState extends State<_Gallery> {
         state: const AppBlockState(
           status: AppBlockStatus.needsPermissions,
           asksBattery: true,
+          batteryAsked: true,
           hasUsageAccess: true,
           hasOverlayPermission: true,
           hasDeviceAdmin: true,
@@ -560,6 +563,7 @@ class _GalleryState extends State<_Gallery> {
         onCheck: () {},
         onBattery: () {},
         onAutostartDone: () {},
+        onSkipBattery: () {},
       ),
     ),
     _Entry(
@@ -574,12 +578,12 @@ class _GalleryState extends State<_Gallery> {
           hasDeviceAdmin: true,
           hasBatteryExemption: true,
           needsAutostart: true,
-          autostartOpened: true,
         ),
         onRequest: (_) {},
         onCheck: () {},
         onBattery: () {},
         onAutostartDone: () {},
+        onSkipBattery: () {},
       ),
     ),
     _Entry(

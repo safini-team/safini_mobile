@@ -361,6 +361,7 @@ void main() {
 
   group('KidSetup', () {
     var confirmed = 0;
+    var skipped = 0;
     Future<List<KidPermission>> pump(
       WidgetTester tester,
       AppBlockState state,
@@ -379,6 +380,7 @@ void main() {
               onCheck: () {},
               onBattery: () {},
               onAutostartDone: () => confirmed++,
+              onSkipBattery: () => skipped++,
             ),
           ),
         ),
@@ -461,14 +463,25 @@ void main() {
       var asked = await pump(tester, state);
       expect(find.text('5 of 5'), findsOneWidget);
       expect(find.text('Turn on autostart'), findsOneWidget);
-      // Nothing to confirm until the settings screen was opened once.
-      expect(find.text("Done, it's on"), findsNothing);
       await tester.tap(find.text('Take me there'));
       expect(asked, [KidPermission.autostart]);
-
-      asked = await pump(tester, state.copyWith(autostartOpened: true));
       await tester.tap(find.text("Done, it's on"));
       expect(confirmed, 1);
+    });
+
+    testWidgets('battery offers a skip only after one try', (tester) async {
+      const state = AppBlockState(
+        status: AppBlockStatus.needsPermissions,
+        asksBattery: true,
+        hasUsageAccess: true,
+        hasOverlayPermission: true,
+        hasDeviceAdmin: true,
+      );
+      await pump(tester, state);
+      expect(find.text('Skip for now'), findsNothing);
+      await pump(tester, state.copyWith(batteryAsked: true));
+      await tester.tap(find.text('Skip for now'));
+      expect(skipped, 1);
     });
 
     testWidgets('all granted but not connected offers a retry only', (

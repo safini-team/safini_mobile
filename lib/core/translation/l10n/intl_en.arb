@@ -946,6 +946,7 @@
   "finiWhyAutostart": "Your phone closes apps on its own. Autostart lets Safini come back.",
   "kidSetupHintAutostart": "Find Safini, switch autostart on, then come back here.",
   "kidSetupAutostartDone": "Done, it's on",
+  "kidSetupSkip": "Skip for now",
   "finiWhyUsage": "This lets me see which app is open, so I can count time.",
   "finiWhyOverlay": "This lets me pause an app when time is up.",
   "kidHelloTitle": "Hi! I'm Fini.",

@@ -23,6 +23,7 @@ class KidSetup extends StatelessWidget {
     required this.onCheck,
     required this.onBattery,
     required this.onAutostartDone,
+    required this.onSkipBattery,
   });
 
   final AppBlockState state;
@@ -30,6 +31,7 @@ class KidSetup extends StatelessWidget {
   final VoidCallback onCheck;
   final VoidCallback onBattery;
   final VoidCallback onAutostartDone;
+  final VoidCallback onSkipBattery;
 
   bool _granted(KidPermission p) => switch (p) {
     KidPermission.usage => state.hasUsageAccess,
@@ -137,13 +139,23 @@ class KidSetup extends StatelessWidget {
                   label: s.kidSetupGo,
                   onTap: () => onRequest(current),
                 ),
-              if (current == KidPermission.autostart &&
-                  state.autostartOpened) ...[
+              // Android cannot read the autostart switch, so the child says so.
+              if (current == KidPermission.autostart) ...[
                 const SizedBox(height: 9),
                 DsPrimaryButton.secondary(
                   key: const ValueKey('kid-setup-autostart-done'),
                   label: s.kidSetupAutostartDone,
                   onTap: onAutostartDone,
+                ),
+              ],
+              // Some OEM builds never grant the exemption; after one try the
+              // child can move on instead of being locked out of Safini.
+              if (current == KidPermission.battery && state.batteryAsked) ...[
+                const SizedBox(height: 9),
+                DsPrimaryButton.secondary(
+                  key: const ValueKey('kid-setup-battery-skip'),
+                  label: s.kidSetupSkip,
+                  onTap: onSkipBattery,
                 ),
               ],
               if (current != null) const SizedBox(height: 9),

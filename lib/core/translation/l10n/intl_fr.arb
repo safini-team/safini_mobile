@@ -779,6 +779,7 @@
   "finiWhyAutostart": "Ton téléphone ferme les applis tout seul. Le démarrage auto permet à Safini de revenir.",
   "kidSetupHintAutostart": "Trouve Safini, active le démarrage auto, puis reviens ici.",
   "kidSetupAutostartDone": "C’est fait, activé",
+  "kidSetupSkip": "Passer pour l’instant",
   "finiWhyUsage": "Comme ça je vois quelle app est ouverte et je compte le temps.",
   "finiWhyOverlay": "Comme ça je peux mettre une app en pause quand le temps est fini.",
   "kidHelloTitle": "Salut ! Je suis Fini.",

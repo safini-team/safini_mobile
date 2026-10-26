@@ -1889,6 +1889,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Busca Safini en la lista y actívalo.",
     ),
+    "kidSetupSkip": MessageLookupByLibrary.simpleMessage("Omitir por ahora"),
     "kidSetupStepOf": m128,
     "kidSubtitle": MessageLookupByLibrary.simpleMessage("Gana monedas y juega"),
     "kidUsedToday": m129,

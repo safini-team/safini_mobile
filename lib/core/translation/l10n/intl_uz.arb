@@ -807,6 +807,7 @@
   "finiWhyAutostart": "Telefon ilovalarni oʻzi yopadi. Avtoishga tushirish Safini qaytishiga imkon beradi.",
   "kidSetupHintAutostart": "Safini’ni toping, avtoishga tushirishni yoqing va bu yerga qayting.",
   "kidSetupAutostartDone": "Tayyor, yoqildi",
+  "kidSetupSkip": "Hozircha oʻtkazib yuborish",
   "finiWhyUsage": "Shunda qaysi ilova ochiqligini koʻrib, vaqtni hisoblayman.",
   "finiWhyOverlay": "Shunda vaqt tugaganda ilovani pauza qila olaman.",
   "kidHelloTitle": "Salom! Men Finiman.",

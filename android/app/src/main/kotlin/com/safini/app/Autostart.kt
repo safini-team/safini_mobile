@@ -31,11 +31,9 @@ object Autostart {
     fun applies(): Boolean =
         Build.MANUFACTURER.lowercase() in brands || Build.BRAND.lowercase() in brands
 
-    private fun prefs(context: Context) = context.getSharedPreferences("safini_setup", Context.MODE_PRIVATE)
+    fun confirmed(context: Context): Boolean = !applies() || setupPrefs(context).getBoolean("autostart_confirmed", false)
 
-    fun confirmed(context: Context): Boolean = !applies() || prefs(context).getBoolean("autostart_confirmed", false)
-
-    fun confirm(context: Context) { prefs(context).edit().putBoolean("autostart_confirmed", true).apply() }
+    fun confirm(context: Context) { setupPrefs(context).edit().putBoolean("autostart_confirmed", true).apply() }
 
     /** The brand's autostart list, else Safini's App info page (MIUI keeps an Autostart toggle there). */
     fun open(context: Context) {

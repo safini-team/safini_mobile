@@ -30,6 +30,7 @@ class NativeFake extends AppBlockService {
   bool battery = true;
   bool autostart = false;
   int autostartConfirms = 0;
+  int refreshes = 0;
   bool cached = false;
   bool failStart = false;
   bool running = true;
@@ -40,13 +41,20 @@ class NativeFake extends AppBlockService {
   @override
   bool get isSupported => true;
   @override
-  Future<bool> hasUsageAccess() async => usage;
+  Future<bool> hasUsageAccess() async {
+    refreshes++;
+    return usage;
+  }
   @override
   Future<bool> hasOverlayPermission() async => overlay;
   @override
   Future<bool> hasDeviceAdmin() async => admin;
   @override
   Future<bool> batteryStepNeeded() async => batteryStep;
+  @override
+  Future<void> skipBatteryStep() async => batteryStep = false;
+  @override
+  Future<void> requestBatteryExemption() async {}
   @override
   Future<bool> hasBatteryExemption() async => battery;
   @override
@@ -337,10 +345,31 @@ void main() {
     native.battery = true;
     await cubit.onResumed();
     expect(cubit.state.status, AppBlockStatus.needsPermissions);
-    await cubit.openAutostart();
-    expect(cubit.state.autostartOpened, isTrue);
     await cubit.confirmAutostart();
     expect(native.autostartConfirms, 1);
+    expect(cubit.state.status, AppBlockStatus.active);
+    await cubit.close();
+  });
+  test('a phone that never grants the exemption can skip, not lock the kid out', () async {
+    final native = NativeFake()..battery = false;
+    final cubit = ChildAppBlockCubit(native, RulesFake(), ProfileFake());
+    await cubit.start();
+    expect(cubit.state.status, AppBlockStatus.needsPermissions);
+    await cubit.requestBatteryExemption();
+    expect(cubit.state.batteryAsked, isTrue);
+    await cubit.skipBatteryStep();
+    expect(cubit.state.asksBattery, isFalse);
+    expect(cubit.state.status, AppBlockStatus.active);
+    await cubit.close();
+  });
+  test('Done tapped while a resume check runs is not dropped', () async {
+    final native = NativeFake()..autostart = true;
+    final cubit = ChildAppBlockCubit(native, RulesFake(), ProfileFake());
+    final resumed = cubit.onResumed();
+    await cubit.confirmAutostart();
+    // The first pass read autostart as missing; the queued pass sees Done.
+    await resumed;
+    expect(native.refreshes, 2);
     expect(cubit.state.status, AppBlockStatus.active);
     await cubit.close();
   });

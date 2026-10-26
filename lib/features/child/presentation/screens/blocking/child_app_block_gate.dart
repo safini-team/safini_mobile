@@ -65,6 +65,7 @@ class _ChildAppBlockGateState extends State<ChildAppBlockGate>
             KidPermission.autostart => cubit.openAutostart(),
           },
           onAutostartDone: cubit.confirmAutostart,
+          onSkipBattery: cubit.skipBatteryStep,
           onCheck: cubit.refreshPermissions,
           onBattery: () => showKidBatteryTips(
             context,

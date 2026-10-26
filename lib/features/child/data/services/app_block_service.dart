@@ -18,6 +18,10 @@ class AppBlockService {
   bool get isSupported => _supported ?? (!kIsWeb && Platform.isAndroid);
   Future<bool> _bool(String method, [Map<String, dynamic>? args]) async =>
       !isSupported || (await channel.invokeMethod<bool>(method, args) ?? false);
+
+  /// Like [_bool] for "is there something left to do": false off Android.
+  Future<bool> _todo(String method) async =>
+      isSupported && (await channel.invokeMethod<bool>(method) ?? false);
   Future<void> _call(String method, [Map<String, dynamic>? args]) async {
     if (isSupported) await channel.invokeMethod<void>(method, args);
   }
@@ -31,17 +35,17 @@ class AppBlockService {
   /// Battery-optimisation exemption. Without it Android 15+ will not let the
   /// watchdog restart enforcement after the OS kills it (SAF-331). Older
   /// Androids restart on the overlay permission alone, so the step is skipped.
-  Future<bool> batteryStepNeeded() async =>
-      isSupported &&
-      (await channel.invokeMethod<bool>('batteryStepNeeded') ?? false);
+  /// Whether setup lists the battery step: Android 15+, until the child skips
+  /// it on a phone that will not grant it. The heartbeat still tells the
+  /// parent the real state.
+  Future<bool> batteryStepNeeded() => _todo('batteryStepNeeded');
   Future<bool> hasBatteryExemption() => _bool('hasBatteryExemption');
   Future<void> requestBatteryExemption() => _call('requestBatteryExemption');
+  Future<void> skipBatteryStep() => _call('skipBatteryStep');
 
   /// The OEM autostart switch (Xiaomi, HONOR, ...). Android cannot read it, so
   /// the child confirms it; false on brands without one.
-  Future<bool> needsAutostart() async =>
-      isSupported &&
-      (await channel.invokeMethod<bool>('needsAutostart') ?? false);
+  Future<bool> needsAutostart() => _todo('needsAutostart');
   Future<void> openAutostart() => _call('openAutostart');
   Future<void> confirmAutostart() => _call('confirmAutostart');
 

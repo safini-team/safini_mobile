@@ -26,7 +26,8 @@ class AppBlockState {
   final bool hasDeviceAdmin;
 
   /// Android 15+ only: the battery exemption is what lets a killed service
-  /// come back. Older phones never see the step.
+  /// come back. Older phones never see the step, and it ends once granted or
+  /// skipped.
   final bool asksBattery;
 
   /// Exempt from battery optimisation, so a killed service can come back.
@@ -35,8 +36,9 @@ class AppBlockState {
   /// The phone has an OEM autostart switch the child has not confirmed yet.
   final bool needsAutostart;
 
-  /// The autostart screen was opened this session, so "Done" can show.
-  final bool autostartOpened;
+  /// The battery dialog was shown this session, so "Skip for now" can show:
+  /// the way out on OEM builds that never grant the exemption.
+  final bool batteryAsked;
   final bool isChecking;
   final String? errorMessage;
 
@@ -48,7 +50,7 @@ class AppBlockState {
     this.asksBattery = false,
     this.hasBatteryExemption = false,
     this.needsAutostart = false,
-    this.autostartOpened = false,
+    this.batteryAsked = false,
     this.isChecking = false,
     this.errorMessage,
   });
@@ -81,7 +83,7 @@ class AppBlockState {
     bool? asksBattery,
     bool? hasBatteryExemption,
     bool? needsAutostart,
-    bool? autostartOpened,
+    bool? batteryAsked,
     bool? isChecking,
     String? errorMessage,
   }) {
@@ -93,7 +95,7 @@ class AppBlockState {
       asksBattery: asksBattery ?? this.asksBattery,
       hasBatteryExemption: hasBatteryExemption ?? this.hasBatteryExemption,
       needsAutostart: needsAutostart ?? this.needsAutostart,
-      autostartOpened: autostartOpened ?? this.autostartOpened,
+      batteryAsked: batteryAsked ?? this.batteryAsked,
       isChecking: isChecking ?? this.isChecking,
       errorMessage: errorMessage,
     );

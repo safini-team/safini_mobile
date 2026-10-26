@@ -17,7 +17,7 @@ import android.os.SystemClock
  * Android 12+ only lets a background app start a foreground service with an
  * exemption. Up to Android 14 the overlay permission is one; from Android 15
  * it needs a visible overlay, so kid setup asks for the battery exemption
- * there (see [batteryStepNeeded]).
+ * there (see [batteryMatters]).
  */
 object Watchdog {
     const val PERIOD_MS = 15 * 60_000L
@@ -52,8 +52,10 @@ class WatchdogReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         // Signed out or never paired: let the chain end here.
         if (!EnforcementStore(context).enabled) return
-        val started = Watchdog.ensureRunning(context)
-        // A refused start (no exemption yet) retries sooner than a healthy check.
-        Watchdog.schedule(context, if (started) Watchdog.PERIOD_MS else 60_000L)
+        // A refused start (no exemption) waits for the next check too: retrying
+        // sooner only spawns the process to be refused again. Opening Safini
+        // starts the service directly anyway.
+        Watchdog.ensureRunning(context)
+        Watchdog.schedule(context)
     }
 }
