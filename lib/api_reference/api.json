@@ -833,6 +833,195 @@
         ]
       }
     },
+    "/v1/me/interview-offer": {
+      "get": {
+        "tags": [
+          "interview"
+        ],
+        "summary": "Get The Interview Offer",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** From day 3 after sign-up, parents are offered a month of Safini Pro (a month more if the family already has Pro) for a 5-minute call with the team. The form is in builds that call this route; calling it is what makes the parent eligible for the day-3 evening push.\n\n**Frontend note:** Call on every parent launch. `show` true: open the form once (a parent the push missed sees it here). `has_pro` picks the wording: false is a free month, true is a month more. `name` greets the parent and may be null. `submitted` true: the form says the number is in and the team will call. Child accounts always get `show` false.",
+        "operationId": "get_interview_offer_v1_me_interview_offer_get",
+        "responses": {
+          "200": {
+            "description": "The offer.",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "example": {
+                  "show": true,
+                  "eligible": true,
+                  "submitted": false,
+                  "has_pro": false,
+                  "name": "Dilnoza"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/interview-offer/dismiss": {
+      "post": {
+        "tags": [
+          "interview"
+        ],
+        "summary": "Dismiss The Interview Offer",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** A parent who closes the form is not asked again.\n\n**Frontend note:** Send when the parent closes the form without sending a number. A number already sent stays.",
+        "operationId": "dismiss_interview_offer_v1_me_interview_offer_dismiss_post",
+        "responses": {
+          "200": {
+            "description": "Dismissed.",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "example": {
+                  "dismissed": true
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/interview-lead": {
+      "post": {
+        "tags": [
+          "interview"
+        ],
+        "summary": "Leave A Number For The Interview",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** The parent's WhatsApp number for the team's 5-minute call. The team is told on Telegram and grants the month after the call.\n\n**Frontend note:** `whatsapp` with the country code; spaces, dashes and brackets are fine. 400 means it does not look like a phone number: show the message and keep the form open. Sending again replaces the number. Pro is not granted here, only after the call.",
+        "operationId": "leave_interview_number_v1_me_interview_lead_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewLeadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Saved.",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "example": {
+                  "submitted": true,
+                  "has_pro": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Avatar state references items the child does not own."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated user does not have access to the requested child or resource.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "You do not have access to this child."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ]
+      }
+    },
     "/v1/system/feature-flags": {
       "get": {
         "tags": [
@@ -14029,6 +14218,25 @@
               "package_name": "com.google.android.dialer"
             }
           ]
+        }
+      },
+      "InterviewLeadRequest": {
+        "properties": {
+          "whatsapp": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 7,
+            "title": "Whatsapp"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "whatsapp"
+        ],
+        "title": "InterviewLeadRequest",
+        "example": {
+          "whatsapp": "+996 555 123 456"
         }
       },
       "IosAppInventoryRequest": {

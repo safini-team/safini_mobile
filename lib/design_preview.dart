@@ -23,6 +23,8 @@ import 'package:safini/features/child/presentation/cubit/app_block_state.dart';
 import 'package:safini/features/child/presentation/screens/home/child_today_view.dart';
 import 'package:safini/features/fini/domain/fini_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/features/interview/interview_offer.dart';
+import 'package:safini/features/interview/interview_offer_screen.dart';
 import 'package:safini/core/notifications/notification_inbox.dart';
 import 'package:safini/features/parent/presentation/screens/notifications/parent_notifications_screen.dart';
 import 'package:safini/features/fini/demo/fini_demo.dart';
@@ -354,6 +356,26 @@ class _GalleryState extends State<_Gallery> {
       (context) => BlocProvider(
         create: (_) => NotificationInboxCubit(_PreviewInbox()),
         child: ParentNotificationsScreen(now: _PreviewInbox.now),
+      ),
+    ),
+    _Entry(
+      'Interview offer',
+      AppColors.bgParent,
+      (context) => InterviewOfferScreen(
+        offer: InterviewOffer(
+          name: Localizations.localeOf(context).languageCode == 'ru'
+              ? 'Анна'
+              : 'Sarah',
+        ),
+        service: _PreviewInterview(),
+      ),
+    ),
+    _Entry(
+      'Interview offer · Pro',
+      AppColors.bgParent,
+      (context) => InterviewOfferScreen(
+        offer: const InterviewOffer(hasPro: true),
+        service: _PreviewInterview(),
       ),
     ),
     _Entry(
@@ -1116,4 +1138,16 @@ class _PreviewInbox extends NotificationInboxService {
 
   @override
   Future<int> markRead([List<String>? ids]) async => 0;
+}
+
+
+/// The interview form without a server: every number is taken.
+class _PreviewInterview extends InterviewOfferService {
+  _PreviewInterview() : super(Dio());
+
+  @override
+  Future<InterviewSendError?> submit(String whatsapp) async => null;
+
+  @override
+  Future<void> dismiss() async {}
 }

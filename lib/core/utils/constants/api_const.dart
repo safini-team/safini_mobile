@@ -34,6 +34,14 @@ class ApiConst {
 
   /// POST - mark `ids` read, or everything with no body.
   static const String notificationsRead = '/v1/me/notifications/read';
+
+  /// GET on every parent launch, POST `/dismiss` when closed: the day-3
+  /// interview offer (a month of Pro for a call).
+  static const String interviewOffer = '/v1/me/interview-offer';
+  static const String interviewOfferDismiss = '/v1/me/interview-offer/dismiss';
+
+  /// POST `{whatsapp}` - the parent's number for the interview call.
+  static const String interviewLead = '/v1/me/interview-lead';
   static const String currentFamily = '/v1/families/current';
 
   /// GET - the family's Safini Pro plan, whoever paid and however (SAF-208).

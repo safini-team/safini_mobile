@@ -287,6 +287,7 @@ void main() {
           taskId: _task,
         ),
         'friend_added': const PushTarget(PushDestination.childFriends),
+        'interview_invite': const PushTarget(PushDestination.parentInterview),
       };
       // The set of types is the API's KINDS plus protection alerts.
       expect(PushType.values.map((t) => t.wire).toSet(), {
