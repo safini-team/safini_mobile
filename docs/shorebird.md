@@ -72,8 +72,8 @@ Our store version rules (`make version`, android/DEPLOY.md) stay the same.
 Shorebird adds these:
 
 1. **Every store upload is a `shorebird release`.** Use `make release-android` /
-   `release-ios` / `release`, not `make build-*`. A build made with plain Flutter
-   can never receive a patch.
+   `release-ios` / `release` (`make build-*` now run the same targets). A build
+   made with plain Flutter can never receive a patch: 1.1.5 shipped that way.
 2. **Release version = `pubspec.yaml` `version:`** (`1.0.9+34`). Shorebird reads it
    from the build, so there's nothing extra to keep in sync.
 3. **A patch never changes the version.** No `bump-*` for a patch. Users on
@@ -98,7 +98,7 @@ Shorebird adds these:
     differ between Android and iOS. Always read the number the CLI prints or the
     console shows before promoting or rolling back.
 11. **Flutter version is pinned:** `SB_FLUTTER_VERSION` in the Makefile must equal
-    `flutter-version` in `.github/workflows/ci.yml` (the guard checks). Upgrade
+    `VERSION` in `.github/actions/flutter/action.yml` (the guard checks). Upgrade
     Flutter only through a store release, and change both values in the same PR.
 12. **Build flags must stay identical between release and patch.** We use none
     today (no `--dart-define`, no `--obfuscate`). If you add one, add it to both the
@@ -106,7 +106,7 @@ Shorebird adds these:
 
 ## 4. Workflows
 
-### 4.1 Store release (replaces `make build-*`)
+### 4.1 Store release (`make build-*` is the same thing)
 
 ```bash
 git switch main && git pull
@@ -216,8 +216,9 @@ the version gate is guaranteed.
 | `make patch-rollback RELEASE=x PATCH=n` | pull a patch |
 
 `RELEASE` defaults to the version in `pubspec.yaml`, which is right on a hotfix
-branch. On `main`, always pass it explicitly. `make build-*` still exist for
-local or non-store builds, but they are **not patchable**.
+branch. On `main`, always pass it explicitly. `make build-*` are aliases of
+`release-*`. For a local, non-store build use `make build-ios-plain` /
+`build-android-plain`: **not patchable**, never upload them.
 
 ## Sources
 

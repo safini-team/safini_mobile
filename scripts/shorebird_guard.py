@@ -21,14 +21,21 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import NoReturn
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBSPEC = ROOT / "pubspec.yaml"
 SHOREBIRD_YAML = ROOT / "shorebird.yaml"
+# CI installs Flutter through this local action (VERSION: x.y.z) since the move
+# to the self-hosted Mac; before that ci.yml pinned it as flutter-version.
+CI_FLUTTER_ACTION = ROOT / ".github" / "actions" / "flutter" / "action.yml"
 CI_YML = ROOT / ".github" / "workflows" / "ci.yml"
 
 VERSION_RE = re.compile(r"^version:\s*(\S+)\s*$", re.M)
-CI_FLUTTER_RE = re.compile(r"flutter-version:\s*['\"]?([0-9][0-9A-Za-z.\-+]*)")
+CI_FLUTTER_PINS = (
+    (CI_FLUTTER_ACTION, re.compile(r"^\s*VERSION:\s*['\"]?([0-9][0-9A-Za-z.\-+]*)", re.M)),
+    (CI_YML, re.compile(r"flutter-version:\s*['\"]?([0-9][0-9A-Za-z.\-+]*)")),
+)
 
 # Anything here ships inside the native binary or the asset bundle, which a
 # patch cannot replace. Shorebird blocks these too, but only after a full build;
@@ -42,7 +49,7 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True, check=check)
 
 
-def fail(message: str) -> None:
+def fail(message: str) -> NoReturn:
     sys.stderr.write(f"\n[shorebird] STOP: {message}\n\n")
     raise SystemExit(1)
 
@@ -90,17 +97,32 @@ def require_init() -> None:
         fail("shorebird.yaml is missing. One-time setup: `shorebird init`, then commit shorebird.yaml.")
 
 
+def ci_flutter_version() -> tuple[Path, str]:
+    """The Flutter version CI tests with. Fails when no pin is found: a check that
+    silently finds nothing is how this one stopped working once already."""
+    for path, pattern in CI_FLUTTER_PINS:
+        if not path.exists():
+            continue
+        match = pattern.search(path.read_text(encoding="utf-8"))
+        if match:
+            return path, match.group(1)
+    fail(
+        "Cannot find the Flutter version CI pins. Looked in:\n    "
+        + "\n    ".join(str(path.relative_to(ROOT)) for path, _ in CI_FLUTTER_PINS)
+        + "\n  Update CI_FLUTTER_PINS in scripts/shorebird_guard.py to where CI pins it now."
+    )
+
+
 def cmd_release_preflight(args: argparse.Namespace) -> None:
     require_cli()
     require_init()
 
-    ci_text = CI_YML.read_text(encoding="utf-8") if CI_YML.exists() else ""
-    match = CI_FLUTTER_RE.search(ci_text)
-    if match and match.group(1) != args.flutter_version:
+    pin_file, ci_flutter = ci_flutter_version()
+    if ci_flutter != args.flutter_version:
         fail(
-            f"SB_FLUTTER_VERSION={args.flutter_version} but CI tests with Flutter {match.group(1)}.\n"
+            f"SB_FLUTTER_VERSION={args.flutter_version} but CI tests with Flutter {ci_flutter}.\n"
             "  The store build must use the Flutter version CI tested. Change both together\n"
-            "  (Makefile SB_FLUTTER_VERSION and .github/workflows/ci.yml)."
+            f"  (Makefile SB_FLUTTER_VERSION and {pin_file.relative_to(ROOT)})."
         )
 
     dirty = [d for d in dirty_files() if not (args.retry and d == "pubspec.yaml")]
