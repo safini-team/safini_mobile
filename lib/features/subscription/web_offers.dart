@@ -1,11 +1,16 @@
 import 'package:safini/features/subscription/pro_store.dart';
 
-/// The plans safini.fun sells on Android (SAF-305): English pages at the
-/// global price, every other language at the Central Asia price. Mirrors
-/// `pricesFor` in the landing's `assets/checkout.js`; change both together.
+/// The languages safini.fun sells at the Central Asia price. Same set as
+/// `REGIONAL` in the landing's `assets/checkout.js`; change both together.
+const Set<String> webRegionalLanguages = {'ru', 'uz', 'ky', 'kk'};
+
+/// The plans safini.fun sells on Android (SAF-305): Russian, Uzbek, Kyrgyz
+/// and Kazakh at the Central Asia price, every other language at the global
+/// price, which is what the account page charges for that language.
 List<ProOffer> webOffers(String lang) {
-  final global = lang.toLowerCase().split(RegExp('[-_]')).first == 'en';
-  final (month, year) = global ? (9.99, 59.99) : (4.99, 29.99);
+  final code = lang.toLowerCase().split(RegExp('[-_]')).first;
+  final regional = webRegionalLanguages.contains(code);
+  final (month, year) = regional ? (4.99, 29.99) : (9.99, 59.99);
   return [
     ProOffer(
       productId: 'web.yearly',
