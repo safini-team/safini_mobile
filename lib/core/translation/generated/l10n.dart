@@ -12105,6 +12105,121 @@ class S {
       args: [time],
     );
   }
+
+  /// `Wait, a gift before you go`
+  String get giftTitle {
+    return Intl.message(
+      'Wait, a gift before you go',
+      name: 'giftTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini Pro is easier to judge after a couple of real weeks at home than from a price. So it's yours free for {length}, then you decide.`
+  String giftBody(Object length) {
+    return Intl.message(
+      'Safini Pro is easier to judge after a couple of real weeks at home than from a price. So it\'s yours free for $length, then you decide.',
+      name: 'giftBody',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `Fini runs the weekly plan`
+  String get giftRowPlan {
+    return Intl.message(
+      'Fini runs the weekly plan',
+      name: 'giftRowPlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tasks, rewards and screen time, set up for you`
+  String get giftRowPlanSub {
+    return Intl.message(
+      'Tasks, rewards and screen time, set up for you',
+      name: 'giftRowPlanSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every child, every app`
+  String get giftRowAll {
+    return Intl.message(
+      'Every child, every app',
+      name: 'giftRowAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No free-plan limits while you try`
+  String get giftRowAllSub {
+    return Intl.message(
+      'No free-plan limits while you try',
+      name: 'giftRowAllSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing to pay`
+  String get giftRowFree {
+    return Intl.message(
+      'Nothing to pay',
+      name: 'giftRowFree',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No card. It simply ends, nothing renews`
+  String get giftRowFreeSub {
+    return Intl.message(
+      'No card. It simply ends, nothing renews',
+      name: 'giftRowFreeSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Take {length} free`
+  String giftTake(Object length) {
+    return Intl.message(
+      'Take $length free',
+      name: 'giftTake',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `No thanks`
+  String get giftNoThanks {
+    return Intl.message('No thanks', name: 'giftNoThanks', desc: '', args: []);
+  }
+
+  /// `We'll remind you 2 days before it ends`
+  String get giftRemind {
+    return Intl.message(
+      'We\'ll remind you 2 days before it ends',
+      name: 'giftRemind',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini Pro is on. Enjoy!`
+  String get giftApplied {
+    return Intl.message(
+      'Safini Pro is on. Enjoy!',
+      name: 'giftApplied',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

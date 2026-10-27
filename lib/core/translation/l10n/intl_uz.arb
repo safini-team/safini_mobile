@@ -1396,5 +1396,17 @@
   "finiIosSoonBody": "Fini bilan haftalik rejalar hozircha iPhone’da yoʻq. Ungacha ilovalar uchun kunlik limitlar va vazifalar ishlaydi.",
   "separateSpaceTitle": "Alohida makondagi ilovalar cheklanmaydi",
   "separateSpaceBody": "Bola telefonida himoyalangan papka, shaxsiy makon, ish profili yoki ilova nusxalari bor. Safini u yerdagi ilovalarni ko‘rmaydi va cheklay olmaydi.",
-  "separateSpaceTime": "Bugun u yerda taxminan {time} o‘tkazildi"
+  "separateSpaceTime": "Bugun u yerda taxminan {time} o‘tkazildi",
+  "giftTitle": "Shoshmang, sizga sovg‘a bor",
+  "giftBody": "Safini Pro’ni narxidan ko‘ra uyda bir-ikki hafta sinab baholash osonroq. Shuning uchun u {length} bepul sizniki, keyin o‘zingiz qaror qilasiz.",
+  "giftRowPlan": "Fini haftalik rejani yuritadi",
+  "giftRowPlanSub": "Vazifalar, mukofotlar va ekran vaqtini siz uchun sozlaydi",
+  "giftRowAll": "Barcha bolalar, barcha ilovalar",
+  "giftRowAllSub": "Sinab ko‘rayotganda bepul cheklovlar yo‘q",
+  "giftRowFree": "Hech narsa to‘lamaysiz",
+  "giftRowFreeSub": "Kartasiz. Shunchaki tugaydi, uzaytirilmaydi",
+  "giftTake": "{length} bepul olish",
+  "giftNoThanks": "Yo‘q, rahmat",
+  "giftRemind": "Tugashidan 2 kun oldin eslatamiz",
+  "giftApplied": "Safini Pro yoqildi. Marhamat!"
 }

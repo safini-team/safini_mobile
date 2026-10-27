@@ -45,6 +45,7 @@ import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/features/child/presentation/screens/profile/child_me_view.dart';
 import 'package:safini/features/child/presentation/screens/store/child_store_view.dart';
 import 'package:safini/features/child/presentation/screens/tasks/child_tasks_view.dart';
+import 'package:safini/features/intro/trial_flow_page.dart';
 import 'package:safini/features/onboarding/fini.dart';
 import 'package:safini/features/onboarding/getting_started_card.dart';
 import 'package:safini/features/onboarding/getting_started_cubit.dart';
@@ -302,6 +303,28 @@ class _GalleryState extends State<_Gallery> {
       'Safini Pro · Android',
       AppColors.bgParent,
       (context) => PaywallScreen(cubit: _PreviewPro.android),
+    ),
+    _Entry(
+      'Onboarding paywall · Android',
+      AppColors.bgParent,
+      (context) => TrialFlowPage(
+        cubit: ProCubit(
+          api: _PreviewPlans(FamilyPlan.free),
+          currentUserId: () => _previewParent,
+        ),
+        today: DateTime(2026, 10, 27),
+      ),
+    ),
+    _Entry(
+      'Paywall gift · closed paywall',
+      AppColors.bgParent,
+      (context) => PaywallGift(
+        days: 14,
+        busy: false,
+        onTake: () {},
+        onBack: () {},
+        onSkip: () {},
+      ),
     ),
     _Entry(
       'Free limit · iPhone',

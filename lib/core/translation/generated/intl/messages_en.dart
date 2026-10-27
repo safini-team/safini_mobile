@@ -170,425 +170,430 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m65(done, total) => "${done} of ${total}";
 
-  static String m66(target) => "Go to ${target} now";
+  static String m66(length) =>
+      "Safini Pro is easier to judge after a couple of real weeks at home than from a price. So it\'s yours free for ${length}, then you decide.";
 
-  static String m67(time) => "${time} a day";
+  static String m67(length) => "Take ${length} free";
 
-  static String m68(target) => "At the goal: ${target} a day. I keep it there.";
+  static String m68(target) => "Go to ${target} now";
 
-  static String m69(target) =>
+  static String m69(time) => "${time} a day";
+
+  static String m70(target) => "At the goal: ${target} a day. I keep it there.";
+
+  static String m71(target) =>
       "On iPhone I can\'t see app time, so the goal applies as set: ${target} a day, with no steps.";
 
-  static String m70(target) =>
+  static String m72(target) =>
       "Starts tomorrow at ${target}. Expect some push-back the first days.";
 
-  static String m71(current, next, weeks) =>
+  static String m73(current, next, weeks) =>
       "Today\'s limit is ${current}. Next Monday it goes to ${next}, the goal in ${weeks} weeks.";
 
-  static String m72(start, target, weeks) =>
+  static String m74(start, target, weeks) =>
       "About ${start} a day now. A small step every Monday, ${target} in ${weeks} weeks.";
 
-  static String m73(name) =>
+  static String m75(name) =>
       "I start watching when ${name}\'s phone is connected.";
 
-  static String m74(seen, total, name) =>
+  static String m76(seen, total, name) =>
       "Watching: day ${seen} of ${total}. Then the plan starts at what ${name} really uses.";
 
-  static String m75(from, to) => "Screens off ${from}-${to}";
+  static String m77(from, to) => "Screens off ${from}-${to}";
 
-  static String m76(n) => "wk ${n}";
+  static String m78(n) => "wk ${n}";
 
-  static String m77(from, to) => "${from}-${to}";
+  static String m79(from, to) => "${from}-${to}";
 
-  static String m78(name) => "Limit ${name}?";
+  static String m80(name) => "Limit ${name}?";
 
-  static String m79(name) => "${name} is now blocked";
+  static String m81(name) => "${name} is now blocked";
 
-  static String m80(count) =>
+  static String m82(count) =>
       "${Intl.plural(count, zero: 'No apps', one: '1 app', other: '${count} apps')}";
 
-  static String m81(name) =>
+  static String m83(name) =>
       "When ${name} opens Safini on their phone, their installed apps show up here.";
 
-  static String m82(name) =>
+  static String m84(name) =>
       "Apple doesn\'t let Safini read the app list on ${name}\'s iPhone, so limits can\'t be picked from this screen yet.";
 
-  static String m83(date) => "Last synced ${date}";
+  static String m85(date) => "Last synced ${date}";
 
-  static String m84(name) => "Everything installed on ${name}\'s phone";
+  static String m86(name) => "Everything installed on ${name}\'s phone";
 
-  static String m85(name) => "Hi, ${name}!";
+  static String m87(name) => "Hi, ${name}!";
 
-  static String m86(date) => "by ${date}";
+  static String m88(date) => "by ${date}";
 
-  static String m87(date) => "Fun apps by ${date}";
+  static String m89(date) => "Fun apps by ${date}";
 
-  static String m88(count) =>
+  static String m90(count) =>
       "${Intl.plural(count, one: '1 goal', other: '${count} goals')}";
 
-  static String m89(band) =>
+  static String m91(band) =>
       "Fini filled these in for a ${band} year old. Change anything, it\'s one tap.";
 
-  static String m90(count, name) =>
+  static String m92(count, name) =>
       "${Intl.plural(count, one: 'A plan gives ${name} back about 1 hour a week for sleep, school and friends.', other: 'A plan gives ${name} back about ${count} hours a week for sleep, school and friends.')}";
 
-  static String m91(name) =>
+  static String m93(name) =>
       "\"Now\" is your guess. Fini uses ${name}\'s real numbers once the phone is connected.";
 
-  static String m92(name) =>
+  static String m94(name) =>
       "Finished tasks pay coins. You approve with one tap, ${name} spends them on minutes or gifts.";
 
-  static String m93(name) => "${name} earns extra time";
+  static String m95(name) => "${name} earns extra time";
 
-  static String m94(name) =>
+  static String m96(name) =>
       "Install Safini on ${name}\'s phone and scan the code. The plan starts right away.";
 
-  static String m95(name) => "Connect ${name}\'s phone";
+  static String m97(name) => "Connect ${name}\'s phone";
 
-  static String m96(name) => "Which phone does ${name} use?";
+  static String m98(name) => "Which phone does ${name} use?";
 
-  static String m97(name) =>
+  static String m99(name) =>
       "Fini lowers the limit a little every Monday, so ${name} has time to adjust. Start gentle, you can speed up any week.";
 
-  static String m98(count) =>
+  static String m100(count) =>
       "${Intl.plural(count, one: 'A small step every Monday, 1 week', other: 'A small step every Monday, ${count} weeks')}";
 
-  static String m99(count) =>
+  static String m101(count) =>
       "${Intl.plural(count, one: 'Bigger steps, 1 week', other: 'Bigger steps, ${count} weeks')}";
 
-  static String m100(name) => "${name}\'s plan";
+  static String m102(name) => "${name}\'s plan";
 
-  static String m101(time, date) => "${time} a day by ${date}";
+  static String m103(time, date) => "${time} a day by ${date}";
 
-  static String m102(time) => "${time} a day from tomorrow";
+  static String m104(time) => "${time} a day from tomorrow";
 
-  static String m103(from, to, goals) => "${from} → ${to} a day · ${goals}";
+  static String m105(from, to, goals) => "${from} → ${to} a day · ${goals}";
 
-  static String m104(name) => "${name} · today";
+  static String m106(name) => "${name} · today";
 
-  static String m105(name, time) => "${name} reaches ${time} a day";
+  static String m107(name, time) => "${name} reaches ${time} a day";
 
-  static String m106(band) => "Limits for ages ${band}";
+  static String m108(band) => "Limits for ages ${band}";
 
-  static String m107(from, to) => "Monday steps, ${from} to ${to}";
+  static String m109(from, to) => "Monday steps, ${from} to ${to}";
 
-  static String m108(name) =>
+  static String m110(name) =>
       "A guess is fine. Fini measures the real number once ${name}\'s phone is connected.";
 
-  static String m109(name) => "How long is ${name} on screens on a school day?";
+  static String m111(name) => "How long is ${name} on screens on a school day?";
 
-  static String m110(name) => "Set ${name}\'s goals";
+  static String m112(name) => "Set ${name}\'s goals";
 
-  static String m111(step, total) => "${step} of ${total}";
+  static String m113(step, total) => "${step} of ${total}";
 
-  static String m112(time, name) => "At ${time} a day, ${name} will spend";
+  static String m114(time, name) => "At ${time} a day, ${name} will spend";
 
-  static String m113(now, age, target, freed) =>
+  static String m115(now, age, target, freed) =>
       "From your answer: ${now} a day from age ${age} to 18. A plan of ${target} a day frees ${freed} a day, 7 days a week.";
 
-  static String m114(count) =>
+  static String m116(count) =>
       "${Intl.plural(count, one: '1 week', other: '${count} weeks')}";
 
-  static String m115(years) => "${years} years";
+  static String m117(years) => "${years} years";
 
-  static String m116(name) =>
+  static String m118(name) =>
       "Choose an app from Safini’s catalog. ${name} links the matching installed app in Screen Time setup on their iPhone.";
 
-  static String m117(apps) => "${apps} · time\'s up for today";
+  static String m119(apps) => "${apps} · time\'s up for today";
 
-  static String m118(minutes) => "Ask a parent for ${minutes}";
+  static String m120(minutes) => "Ask a parent for ${minutes}";
 
-  static String m119(parent, minutes) => "${parent} said yes: +${minutes}";
+  static String m121(parent, minutes) => "${parent} said yes: +${minutes}";
 
-  static String m120(minutes) => "Yes: +${minutes}. Your tasks are done.";
-
-  static String m121(limit) =>
-      "Your family\'s plan is ${limit} of games a day.";
-
-  static String m122(limit) => "Your family\'s plan is ${limit} a day.";
+  static String m122(minutes) => "Yes: +${minutes}. Your tasks are done.";
 
   static String m123(limit) =>
+      "Your family\'s plan is ${limit} of games a day.";
+
+  static String m124(limit) => "Your family\'s plan is ${limit} a day.";
+
+  static String m125(limit) =>
       "Your family\'s plan is ${limit} of scrolling a day.";
 
-  static String m124(time) => "+${time} from coins";
+  static String m126(time) => "+${time} from coins";
 
-  static String m125(name, time) => "${name} has ${time} left today";
+  static String m127(name, time) => "${name} has ${time} left today";
 
-  static String m126(time) => "Back at ${time}";
+  static String m128(time) => "Back at ${time}";
 
-  static String m127(time) => "${time} a day";
+  static String m129(time) => "${time} a day";
 
-  static String m128(time) => "${time} left today";
+  static String m130(time) => "${time} left today";
 
-  static String m129(step, total) => "${step} of ${total}";
+  static String m131(step, total) => "${step} of ${total}";
 
-  static String m130(name, time) => "${name} used ${time} today";
+  static String m132(name, time) => "${name} used ${time} today";
 
-  static String m131(time) => "Screens rest until ${time}";
+  static String m133(time) => "Screens rest until ${time}";
 
-  static String m132(time) => "Dinner time until ${time}";
+  static String m134(time) => "Dinner time until ${time}";
 
-  static String m133(time) => "School time until ${time}";
+  static String m135(time) => "School time until ${time}";
 
-  static String m134(name) => "${name}\'s apps";
+  static String m136(name) => "${name}\'s apps";
 
-  static String m135(level) => "Level ${level} Hero";
+  static String m137(level) => "Level ${level} Hero";
 
-  static String m136(level) => "Level ${level}";
+  static String m138(level) => "Level ${level}";
 
-  static String m137(name) => "${name}\'s phone · today";
+  static String m139(name) => "${name}\'s phone · today";
 
-  static String m138(count) =>
+  static String m140(count) =>
       "${Intl.plural(count, one: '${count} minute', other: '${count} minutes')}";
 
-  static String m139(minutes) => "${minutes} m left";
+  static String m141(minutes) => "${minutes} m left";
 
-  static String m140(minutes) => "${minutes} m left today";
+  static String m142(minutes) => "${minutes} m left today";
 
-  static String m141(minutes) =>
+  static String m143(minutes) =>
       "${Intl.plural(minutes, one: '1 minute remaining', other: '${minutes} minutes remaining')}";
 
-  static String m142(count) =>
+  static String m144(count) =>
       "${Intl.plural(count, one: '1 more coin needed', other: '${count} more coins needed')}";
 
-  static String m143(app) => "Most of it in ${app}";
+  static String m145(app) => "Most of it in ${app}";
 
-  static String m144(count) =>
+  static String m146(count) =>
       "${Intl.plural(count, one: '1-day streak', other: '${count}-day streak')}";
 
-  static String m145(name) => "What would you like to change for ${name}?";
+  static String m147(name) => "What would you like to change for ${name}?";
 
-  static String m146(from, to) => "From ${from} until ${to}, apps stay closed.";
+  static String m148(from, to) => "From ${from} until ${to}, apps stay closed.";
 
-  static String m147(name) =>
+  static String m149(name) =>
       "Once ${name}\'s phone is connected I learn a normal day. Nothing changes yet.";
 
-  static String m148(age) =>
+  static String m150(age) =>
       "Not sure? These are our suggested starting points for age ${age}. You can change them any time.";
 
-  static String m149(day) => "Day ${day}";
+  static String m151(day) => "Day ${day}";
 
-  static String m150(name) =>
+  static String m152(name) =>
       "Where you want to end up. Fini gets ${name} there step by step.";
 
-  static String m151(total) => "of ${total}";
+  static String m153(total) => "of ${total}";
 
-  static String m152(name, coins) => "${name} · paid ${coins}";
+  static String m154(name, coins) => "${name} · paid ${coins}";
 
-  static String m153(name) => "Install Safini on ${name}\'s phone";
+  static String m155(name) => "Install Safini on ${name}\'s phone";
 
-  static String m154(percent) => "${percent}% to the next level";
+  static String m156(percent) => "${percent}% to the next level";
 
-  static String m155(name) => "${name}\'s phone is connected!";
+  static String m157(name) => "${name}\'s phone is connected!";
 
-  static String m156(to) => "The goal applies as set: ${to} a day.";
+  static String m158(to) => "The goal applies as set: ${to} a day.";
 
-  static String m157(from, to) =>
+  static String m159(from, to) =>
       "${from} ran out every day last week. Ease off to ${to} for a week?";
 
-  static String m158(to) =>
+  static String m160(to) =>
       "The limit never ran out last week. Go to ${to} a day now?";
 
-  static String m159(to) => "Jumped to the goal: ${to} a day.";
+  static String m161(to) => "Jumped to the goal: ${to} a day.";
 
-  static String m160(to) => "The plan started at ${to} a day, after watching.";
+  static String m162(to) => "The plan started at ${to} a day, after watching.";
 
-  static String m161(from, to, target) =>
+  static String m163(from, to, target) =>
       "Monday step: ${from} to ${to} a day, on the way to ${target}.";
 
-  static String m162(used, limit) => "${used} of ${limit} today";
+  static String m164(used, limit) => "${used} of ${limit} today";
 
-  static String m163(limit) => "${limit} used up today";
+  static String m165(limit) => "${limit} used up today";
 
-  static String m164(coins) =>
+  static String m166(coins) =>
       "${coins} are on hold. Mark it given once you hand it over.";
 
-  static String m165(name, prize) => "${name} asked for ${prize}";
-
-  static String m166(name) =>
-      "When ${name} asks for a gift, its coins are held. Mark it given when you hand it over, or decline and the coins go back.";
-
-  static String m167(name) => "${name} asked for it";
+  static String m167(name, prize) => "${name} asked for ${prize}";
 
   static String m168(name) =>
+      "When ${name} asks for a gift, its coins are held. Mark it given when you hand it over, or decline and the coins go back.";
+
+  static String m169(name) => "${name} asked for it";
+
+  static String m170(name) =>
       "Real gifts ${name} can save coins for. You hand them over.";
 
-  static String m169(name) => "${name}\'s gifts";
+  static String m171(name) => "${name}\'s gifts";
 
-  static String m170(date) => "Active until ${date}";
+  static String m172(date) => "Active until ${date}";
 
-  static String m171(price) => "${price} per month";
+  static String m173(price) => "${price} per month";
 
-  static String m172(price) => "${price} per year";
+  static String m174(price) => "${price} per year";
 
-  static String m173(date) => "Renews on ${date}";
+  static String m175(date) => "Renews on ${date}";
 
-  static String m174(percent) => "Save ${percent}%";
+  static String m176(percent) => "Save ${percent}%";
 
-  static String m175(count) =>
+  static String m177(count) =>
       "${Intl.plural(count, one: '${count} day free', other: '${count} days free')}";
 
-  static String m176(count) =>
+  static String m178(count) =>
       "${Intl.plural(count, one: '${count} month free', other: '${count} months free')}";
 
-  static String m177(trial, price) => "${trial}, then ${price}";
+  static String m179(trial, price) => "${trial}, then ${price}";
 
-  static String m178(date) => "Free trial until ${date}";
+  static String m180(date) => "Free trial until ${date}";
 
-  static String m179(count) =>
+  static String m181(count) =>
       "${Intl.plural(count, one: '${count} week free', other: '${count} weeks free')}";
 
-  static String m180(count) =>
+  static String m182(count) =>
       "${Intl.plural(count, one: '${count} year free', other: '${count} years free')}";
 
-  static String m181(name) => "What changes for ${name}";
+  static String m183(name) => "What changes for ${name}";
 
-  static String m182(price) =>
+  static String m184(price) =>
       "${price} for the month. Cancel before then and you pay nothing.";
 
-  static String m183(price) =>
+  static String m185(price) =>
       "${price} for the year. Cancel before then and you pay nothing.";
 
-  static String m184(code) => "Code ${code} applied";
+  static String m186(code) => "Code ${code} applied";
 
-  static String m185(count) =>
+  static String m187(count) =>
       "${Intl.plural(count, one: '1 day', other: '${count} days')}";
 
-  static String m186(name, target, date) =>
+  static String m188(name, target, date) =>
       "${name}\'s plan · ${target} a day by ${date}";
 
-  static String m187(length) => "${length} free";
+  static String m189(length) => "${length} free";
 
-  static String m188(length) => "${length} at a discount";
+  static String m190(length) => "${length} at a discount";
 
-  static String m189(count) =>
+  static String m191(count) =>
       "${Intl.plural(count, one: '1 month', other: '${count} months')}";
 
-  static String m190(price) => "${price} a month";
+  static String m192(price) => "${price} a month";
 
-  static String m191(price) => "Just ${price} a week";
+  static String m193(price) => "Just ${price} a week";
 
-  static String m192(price) => "${price} a year";
+  static String m194(price) => "${price} a year";
 
-  static String m193(length) => "Calmer evenings, free for ${length}";
+  static String m195(length) => "Calmer evenings, free for ${length}";
 
-  static String m194(length) => "Start the plan free for ${length}";
+  static String m196(length) => "Start the plan free for ${length}";
 
-  static String m195(length) => "Try Safini Pro free for ${length}";
+  static String m197(length) => "Try Safini Pro free for ${length}";
 
-  static String m196(date) => "Today, ${date}";
+  static String m198(date) => "Today, ${date}";
 
-  static String m197(first, length, price) =>
+  static String m199(first, length, price) =>
       "${first} for ${length}, then ${price} a month. Cancel any time.";
 
-  static String m198(first, length, price) =>
+  static String m200(first, length, price) =>
       "${first} for ${length}, then ${price} a year. Cancel any time.";
 
-  static String m199(price) => "${price} a month. Cancel any time.";
+  static String m201(price) => "${price} a month. Cancel any time.";
 
-  static String m200(length, price) =>
+  static String m202(length, price) =>
       "${length} free, then ${price} a year. Cancel any time.";
 
-  static String m201(price) => "${price} a year. Cancel any time.";
+  static String m203(price) => "${price} a year. Cancel any time.";
 
-  static String m202(count) =>
+  static String m204(count) =>
       "${Intl.plural(count, one: '1 year', other: '${count} years')}";
 
-  static String m203(name) =>
+  static String m205(name) =>
       "Type it on ${name}\'s new phone, under \"I\'m a kid\". Coins, tasks and history move over, and the old phone stops getting app limits.";
 
-  static String m204(cost, time) =>
+  static String m206(cost, time) =>
       "The child can spend ${cost} coins to unlock ${time} beyond the daily limit.";
 
-  static String m205(minutes) => "${minutes}m remaining";
+  static String m207(minutes) => "${minutes}m remaining";
 
-  static String m206(name) =>
+  static String m208(name) =>
       "This permanently deletes ${name}\'s child account and all associated data, including tasks, coins, and app settings. This cannot be undone.";
 
-  static String m207(name) => "Remove ${name}\'s account?";
+  static String m209(name) => "Remove ${name}\'s account?";
 
-  static String m208(name) => "${name}\'s account was permanently deleted.";
+  static String m210(name) => "${name}\'s account was permanently deleted.";
 
-  static String m209(name) => "Save for ${name}";
+  static String m211(name) => "Save for ${name}";
 
-  static String m210(name) => "Saved for ${name}";
+  static String m212(name) => "Saved for ${name}";
 
-  static String m211(time) => "About ${time} spent there today";
+  static String m213(time) => "About ${time} spent there today";
 
-  static String m212(count) => "Show all ${count} apps";
+  static String m214(count) => "Show all ${count} apps";
 
-  static String m213(code) => "Code ${code} · app limits turn off";
+  static String m215(code) => "Code ${code} · app limits turn off";
 
-  static String m214(name) => "${name} wants to sign out";
+  static String m216(name) => "${name} wants to sign out";
 
-  static String m215(count) =>
+  static String m217(count) =>
       "${Intl.plural(count, one: 'That code is not right. 1 try left.', other: 'That code is not right. ${count} tries left.')}";
 
-  static String m216(count) =>
+  static String m218(count) =>
       "${Intl.plural(count, one: '1 task', other: '${count} tasks')}";
 
-  static String m217(app, used, needed) =>
+  static String m219(app, used, needed) =>
       "Fini: ${app}, ${used} of ${needed} today";
 
-  static String m218(note) => "Fini: ${note}";
+  static String m220(note) => "Fini: ${note}";
 
-  static String m219(tasks, coins) => "${tasks} · ${coins}";
+  static String m221(tasks, coins) => "${tasks} · ${coins}";
 
-  static String m220(scope, tasks) => "${scope} · ${tasks}";
+  static String m222(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m221(tasks, coins) => "${tasks} left - ${coins} on the table";
+  static String m223(tasks, coins) => "${tasks} left - ${coins} on the table";
 
-  static String m222(time) => "${time} left";
+  static String m224(time) => "${time} left";
 
-  static String m223(time) => "${time} used";
+  static String m225(time) => "${time} used";
 
-  static String m224(count) => "${count} to go";
+  static String m226(count) => "${count} to go";
 
-  static String m225(step, total) => "${step} of ${total}";
+  static String m227(step, total) => "${step} of ${total}";
 
-  static String m226(name) =>
+  static String m228(name) =>
       "No surprise charges. Turn on notifications so the reminder reaches you, along with ${name}\'s task requests.";
 
-  static String m227(date) => "${date}, 2 days before";
+  static String m229(date) => "${date}, 2 days before";
 
-  static String m228(name) => "${name} asks for time";
+  static String m230(name) => "${name} asks for time";
 
-  static String m229(name, length) =>
+  static String m231(name, length) =>
       "Fini runs ${name}\'s plan free for ${length}. If it doesn\'t help at home, you don\'t pay anything.";
 
-  static String m230(name) =>
+  static String m232(name) =>
       "Type it on ${name}\'s phone, under \"I\'m a kid\".";
 
-  static String m231(used, limit) => "${used} used / ${limit} limit";
+  static String m233(used, limit) => "${used} used / ${limit} limit";
 
-  static String m232(used) => "${used} · no limit";
+  static String m234(used) => "${used} · no limit";
 
-  static String m233(used, limit) => "${used} of ${limit}";
+  static String m235(used, limit) => "${used} of ${limit}";
 
-  static String m234(used, limit) => "${used} of ${limit} · over";
+  static String m236(used, limit) => "${used} of ${limit} · over";
 
-  static String m235(time) => "${time} today";
+  static String m237(time) => "${time} today";
 
-  static String m236(seconds) => "${seconds}s left";
+  static String m238(seconds) => "${seconds}s left";
 
-  static String m237(count) =>
+  static String m239(count) =>
       "${Intl.plural(count, one: '1 waiting', other: '${count} waiting')}";
 
-  static String m238(name) => "Waiting for ${name}\'s phone…";
+  static String m240(name) => "Waiting for ${name}\'s phone…";
 
-  static String m239(name) => "Set a price and it goes into ${name}\'s store.";
+  static String m241(name) => "Set a price and it goes into ${name}\'s store.";
 
-  static String m240(name, prize) => "${name} wishes for ${prize}";
+  static String m242(name, prize) => "${name} wishes for ${prize}";
 
-  static String m241(name, coins) => "${name} · worth ${coins}";
+  static String m243(name, coins) => "${name} · worth ${coins}";
 
-  static String m242(age) =>
+  static String m244(age) =>
       "${Intl.plural(age, one: '1 year old', other: '${age} years old')}";
 
-  static String m243(count) =>
+  static String m245(count) =>
       "${Intl.plural(count, one: 'You need 1 more coin.', other: 'You need ${count} more coins.')}";
 
-  static String m244(name) => "${name} (you)";
+  static String m246(name) => "${name} (you)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1306,6 +1311,34 @@ class MessageLookup extends MessageLookupByLibrary {
     "gettingStartedTitle": MessageLookupByLibrary.simpleMessage(
       "Getting started",
     ),
+    "giftApplied": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro is on. Enjoy!",
+    ),
+    "giftBody": m66,
+    "giftNoThanks": MessageLookupByLibrary.simpleMessage("No thanks"),
+    "giftRemind": MessageLookupByLibrary.simpleMessage(
+      "We\'ll remind you 2 days before it ends",
+    ),
+    "giftRowAll": MessageLookupByLibrary.simpleMessage(
+      "Every child, every app",
+    ),
+    "giftRowAllSub": MessageLookupByLibrary.simpleMessage(
+      "No free-plan limits while you try",
+    ),
+    "giftRowFree": MessageLookupByLibrary.simpleMessage("Nothing to pay"),
+    "giftRowFreeSub": MessageLookupByLibrary.simpleMessage(
+      "No card. It simply ends, nothing renews",
+    ),
+    "giftRowPlan": MessageLookupByLibrary.simpleMessage(
+      "Fini runs the weekly plan",
+    ),
+    "giftRowPlanSub": MessageLookupByLibrary.simpleMessage(
+      "Tasks, rewards and screen time, set up for you",
+    ),
+    "giftTake": m67,
+    "giftTitle": MessageLookupByLibrary.simpleMessage(
+      "Wait, a gift before you go",
+    ),
     "goToMyFamily": MessageLookupByLibrary.simpleMessage("Go to my family"),
     "goToTasks": MessageLookupByLibrary.simpleMessage("Go to Tasks"),
     "goalADayTogether": MessageLookupByLibrary.simpleMessage(
@@ -1329,7 +1362,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "goalJumpNote": MessageLookupByLibrary.simpleMessage(
       "Skips the rest of the steps. Expect some push-back the first days.",
     ),
-    "goalJumpNow": m66,
+    "goalJumpNow": m68,
     "goalLearning": MessageLookupByLibrary.simpleMessage("Learning apps free"),
     "goalLearningDetail": MessageLookupByLibrary.simpleMessage(
       "Learning apps never count against a limit.",
@@ -1337,18 +1370,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "goalLearningSub": MessageLookupByLibrary.simpleMessage(
       "Duolingo never counts",
     ),
-    "goalMinutesADay": m67,
+    "goalMinutesADay": m69,
     "goalNoMoreThan": MessageLookupByLibrary.simpleMessage("No more than"),
-    "goalPlanAtTarget": m68,
-    "goalPlanIphone": m69,
-    "goalPlanNow": m70,
-    "goalPlanStepping": m71,
-    "goalPlanText": m72,
-    "goalPlanWaitingPhone": m73,
+    "goalPlanAtTarget": m70,
+    "goalPlanIphone": m71,
+    "goalPlanNow": m72,
+    "goalPlanStepping": m73,
+    "goalPlanText": m74,
+    "goalPlanWaitingPhone": m75,
     "goalPlanWatching": MessageLookupByLibrary.simpleMessage(
       "I\'ll watch 3 days of usage first, then plan the steps.",
     ),
-    "goalPlanWatchingDays": m74,
+    "goalPlanWatchingDays": m76,
     "goalPoolNote": MessageLookupByLibrary.simpleMessage(
       "Fini sorts apps into this goal as it learns them.",
     ),
@@ -1357,7 +1390,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Limits it already set stay as they are.",
     ),
     "goalSchool": MessageLookupByLibrary.simpleMessage("School hours"),
-    "goalScreensOff": m75,
+    "goalScreensOff": m77,
     "goalScrolling": MessageLookupByLibrary.simpleMessage("Less scrolling"),
     "goalScrollingSub": MessageLookupByLibrary.simpleMessage(
       "TikTok, Shorts, Reels",
@@ -1368,7 +1401,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "goalVideoSub": MessageLookupByLibrary.simpleMessage(
       "YouTube, not Shorts · soon",
     ),
-    "goalWeekN": m76,
+    "goalWeekN": m78,
     "goalWeekNow": MessageLookupByLibrary.simpleMessage("now"),
     "goalWeekendExtra": MessageLookupByLibrary.simpleMessage(
       "Extra on weekends",
@@ -1376,7 +1409,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "goalWeekendExtraSub": MessageLookupByLibrary.simpleMessage(
       "+30 min Saturday and Sunday",
     ),
-    "goalWindow": m77,
+    "goalWindow": m79,
     "goalWindowDays": MessageLookupByLibrary.simpleMessage("Days"),
     "goodAfternoon": MessageLookupByLibrary.simpleMessage("Good afternoon"),
     "goodEvening": MessageLookupByLibrary.simpleMessage("Good evening"),
@@ -1402,7 +1435,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "installedAppsAddBody": MessageLookupByLibrary.simpleMessage(
       "Add it to this phone\'s limits. You can adjust the daily limit next.",
     ),
-    "installedAppsAddTitle": m78,
+    "installedAppsAddTitle": m80,
     "installedAppsAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
       "Always allowed",
     ),
@@ -1412,17 +1445,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "installedAppsBlockCompletely": MessageLookupByLibrary.simpleMessage(
       "Block completely",
     ),
-    "installedAppsBlockedSnack": m79,
-    "installedAppsCount": m80,
-    "installedAppsEmptyBody": m81,
+    "installedAppsBlockedSnack": m81,
+    "installedAppsCount": m82,
+    "installedAppsEmptyBody": m83,
     "installedAppsEmptyTitle": MessageLookupByLibrary.simpleMessage(
       "No apps synced yet",
     ),
-    "installedAppsIosBody": m82,
+    "installedAppsIosBody": m84,
     "installedAppsIosTitle": MessageLookupByLibrary.simpleMessage(
       "iPhone apps aren\'t listed here",
     ),
-    "installedAppsLastSynced": m83,
+    "installedAppsLastSynced": m85,
     "installedAppsLimited": MessageLookupByLibrary.simpleMessage("Limited"),
     "installedAppsNoMatch": MessageLookupByLibrary.simpleMessage(
       "No installed apps match your search.",
@@ -1436,7 +1469,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "installedAppsSetLimit": MessageLookupByLibrary.simpleMessage(
       "Set a daily limit",
     ),
-    "installedAppsSubtitle": m84,
+    "installedAppsSubtitle": m86,
     "installedAppsTapHint": MessageLookupByLibrary.simpleMessage(
       "Tap an app you recognise to set a limit or block it.",
     ),
@@ -1452,7 +1485,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "interviewBodyPro": MessageLookupByLibrary.simpleMessage(
       "Share your experience with Safini in a 5-minute phone call. Leave your WhatsApp and we\'ll get in touch. As a thank-you, we\'ll add 1 month to your Safini Pro.",
     ),
-    "interviewHi": m85,
+    "interviewHi": m87,
     "interviewHiNoName": MessageLookupByLibrary.simpleMessage("Hi!"),
     "interviewNotNow": MessageLookupByLibrary.simpleMessage("Not now"),
     "interviewSend": MessageLookupByLibrary.simpleMessage("Send"),
@@ -1471,7 +1504,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "introBuilding": MessageLookupByLibrary.simpleMessage(
       "Fini is building the plan",
     ),
-    "introByDate": m86,
+    "introByDate": m88,
     "introEarnHow": MessageLookupByLibrary.simpleMessage(
       "Tasks pay coins, coins buy minutes.",
     ),
@@ -1484,23 +1517,23 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "introFourToSix": MessageLookupByLibrary.simpleMessage("4 to 6 hours"),
     "introFromTomorrow": MessageLookupByLibrary.simpleMessage("from tomorrow"),
-    "introFunAppsBy": m87,
+    "introFunAppsBy": m89,
     "introFunAppsNow": MessageLookupByLibrary.simpleMessage(
       "Fun apps from tomorrow",
     ),
-    "introGoalCount": m88,
-    "introGoalsSub": m89,
+    "introGoalCount": m90,
+    "introGoalsSub": m91,
     "introGoodNews": MessageLookupByLibrary.simpleMessage("THE GOOD NEWS"),
-    "introGoodNewsBody": m90,
-    "introGuessNote": m91,
+    "introGoodNewsBody": m92,
+    "introGuessNote": m93,
     "introHaveAccount": MessageLookupByLibrary.simpleMessage(
       "I already have an account",
     ),
     "introHonest": MessageLookupByLibrary.simpleMessage(
       "Let\'s be honest for a second",
     ),
-    "introHowDailyBody": m92,
-    "introHowDailyTitle": m93,
+    "introHowDailyBody": m94,
+    "introHowDailyTitle": m95,
     "introHowDailyWhen": MessageLookupByLibrary.simpleMessage("EVERY DAY"),
     "introHowMondayBody": MessageLookupByLibrary.simpleMessage(
       "Limits come down a little each week. You get a short report every Sunday.",
@@ -1513,8 +1546,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "You set it up once. After that it takes about a minute a day.",
     ),
     "introHowTitle": MessageLookupByLibrary.simpleMessage("How the plan runs"),
-    "introHowTodayBody": m94,
-    "introHowTodayTitle": m95,
+    "introHowTodayBody": m96,
+    "introHowTodayTitle": m97,
     "introHowTodayWhen": MessageLookupByLibrary.simpleMessage(
       "TODAY · 2 MINUTES",
     ),
@@ -1541,7 +1574,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "introKidPhoneNotYours": MessageLookupByLibrary.simpleMessage(
       "Pick your kid\'s phone, not yours",
     ),
-    "introKidPhoneTitle": m96,
+    "introKidPhoneTitle": m98,
     "introKidPhoneTitleNoName": MessageLookupByLibrary.simpleMessage(
       "Which phone does your kid use?",
     ),
@@ -1553,15 +1586,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "introNow": MessageLookupByLibrary.simpleMessage("Now"),
     "introOverSix": MessageLookupByLibrary.simpleMessage("More than 6 hours"),
-    "introPaceBody": m97,
+    "introPaceBody": m99,
     "introPaceGentle": MessageLookupByLibrary.simpleMessage("Gentle"),
-    "introPaceGentleSub": m98,
+    "introPaceGentleSub": m100,
     "introPaceNow": MessageLookupByLibrary.simpleMessage("Right away"),
     "introPaceNowSub": MessageLookupByLibrary.simpleMessage(
       "From tomorrow. Expect a bumpy first week",
     ),
     "introPaceSteady": MessageLookupByLibrary.simpleMessage("Steady"),
-    "introPaceSteadySub": m99,
+    "introPaceSteadySub": m101,
     "introPaceTitle": MessageLookupByLibrary.simpleMessage(
       "How fast should Fini go?",
     ),
@@ -1571,24 +1604,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "introPainTitle": MessageLookupByLibrary.simpleMessage(
       "What\'s the hardest part right now?",
     ),
-    "introPlanCardTitle": m100,
-    "introPlanHeadline": m101,
-    "introPlanHeadlineNow": m102,
+    "introPlanCardTitle": m102,
+    "introPlanHeadline": m103,
+    "introPlanHeadlineNow": m104,
     "introPlanReady": MessageLookupByLibrary.simpleMessage("The plan is ready"),
     "introPlanSub": MessageLookupByLibrary.simpleMessage(
       "One small step every Monday. Here\'s what each goal does.",
     ),
-    "introPlanSummary": m103,
+    "introPlanSummary": m105,
     "introPreviewCoins": MessageLookupByLibrary.simpleMessage("+15 coins"),
     "introPreviewHomework": MessageLookupByLibrary.simpleMessage(
       "Homework done ✓",
     ),
-    "introPreviewToday": m104,
+    "introPreviewToday": m106,
     "introPreviewUsed": MessageLookupByLibrary.simpleMessage(
       "1h 15m of 2h used",
     ),
-    "introReaches": m105,
-    "introRowAge": m106,
+    "introReaches": m107,
+    "introRowAge": m108,
     "introRowAgeNote": MessageLookupByLibrary.simpleMessage("loaded"),
     "introRowAnswers": MessageLookupByLibrary.simpleMessage(
       "Reading your answers",
@@ -1596,7 +1629,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "introRowSort": MessageLookupByLibrary.simpleMessage(
       "Sorting apps by goal",
     ),
-    "introRowSteps": m107,
+    "introRowSteps": m109,
     "introSaveBody": MessageLookupByLibrary.simpleMessage(
       "We create your family from it, so there\'s nothing to fill in twice.",
     ),
@@ -1604,25 +1637,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "introSaveTitle": MessageLookupByLibrary.simpleMessage(
       "Save the plan to your account",
     ),
-    "introScreenTimeBody": m108,
-    "introScreenTimeTitle": m109,
+    "introScreenTimeBody": m110,
+    "introScreenTimeTitle": m111,
     "introSeePlan": MessageLookupByLibrary.simpleMessage("See the plan"),
-    "introSetGoals": m110,
+    "introSetGoals": m112,
     "introSettingUp": MessageLookupByLibrary.simpleMessage(
       "Setting up the plan…",
     ),
     "introSetupFailed": MessageLookupByLibrary.simpleMessage(
       "The plan is saved on this phone. Check the connection and try again.",
     ),
-    "introStepOf": m111,
-    "introTruthLead": m112,
-    "introTruthMath": m113,
+    "introStepOf": m113,
+    "introTruthLead": m114,
+    "introTruthMath": m115,
     "introTruthTail": MessageLookupByLibrary.simpleMessage(
       "on screens, day and night, before turning 18.",
     ),
     "introTwoToFour": MessageLookupByLibrary.simpleMessage("2 to 4 hours"),
     "introUnderTwo": MessageLookupByLibrary.simpleMessage("Under 2 hours"),
-    "introWeekCount": m114,
+    "introWeekCount": m116,
     "introWelcomeBody": MessageLookupByLibrary.simpleMessage(
       "Kids earn their screen time with real tasks. You set the rules once, Fini runs them every day.",
     ),
@@ -1635,7 +1668,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "introWindowHow": MessageLookupByLibrary.simpleMessage(
       "Calls and messages to family still work.",
     ),
-    "introYears": m115,
+    "introYears": m117,
     "inviteAParent": MessageLookupByLibrary.simpleMessage("Invite a parent"),
     "inviteAParentBody": MessageLookupByLibrary.simpleMessage(
       "They install Safini, sign in, then enter this code.",
@@ -1650,7 +1683,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Invite code · valid 24 hours",
     ),
     "invited": MessageLookupByLibrary.simpleMessage("Invited"),
-    "iosAppCatalogBody": m116,
+    "iosAppCatalogBody": m118,
     "iosAppCatalogNoMatch": MessageLookupByLibrary.simpleMessage(
       "No apps match your search.",
     ),
@@ -1779,22 +1812,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "Your parent turned this app off",
     ),
     "kidAppTimesUp": MessageLookupByLibrary.simpleMessage("Time\'s up"),
-    "kidAskAppsUp": m117,
-    "kidAskButton": m118,
+    "kidAskAppsUp": m119,
+    "kidAskButton": m120,
     "kidAskDeclined": MessageLookupByLibrary.simpleMessage(
       "Not today. Your time comes back tomorrow.",
     ),
-    "kidAskGrantedBy": m119,
-    "kidAskGrantedFini": m120,
+    "kidAskGrantedBy": m121,
+    "kidAskGrantedFini": m122,
     "kidAskOnceADay": MessageLookupByLibrary.simpleMessage(
       "You can ask once a day.",
     ),
     "kidAskPending": MessageLookupByLibrary.simpleMessage(
       "Asked! A parent will answer soon.",
     ),
-    "kidAskPlanGames": m121,
-    "kidAskPlanOther": m122,
-    "kidAskPlanScrolling": m123,
+    "kidAskPlanGames": m123,
+    "kidAskPlanOther": m124,
+    "kidAskPlanScrolling": m125,
     "kidAskTitleGames": MessageLookupByLibrary.simpleMessage(
       "Want more game time?",
     ),
@@ -1802,7 +1835,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidAskTitleScrolling": MessageLookupByLibrary.simpleMessage(
       "Want more scrolling time?",
     ),
-    "kidBonusFromCoins": m124,
+    "kidBonusFromCoins": m126,
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Shared by the apps your parent manages",
     ),
@@ -1818,7 +1851,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Get more time in the Store",
     ),
-    "kidHasLeftToday": m125,
+    "kidHasLeftToday": m127,
     "kidHelloGo": MessageLookupByLibrary.simpleMessage("Let\'s go"),
     "kidHelloParent": MessageLookupByLibrary.simpleMessage(
       "Your parent can see which apps you use",
@@ -1830,9 +1863,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Do tasks, earn coins",
     ),
     "kidHelloTitle": MessageLookupByLibrary.simpleMessage("Hi! I\'m Fini."),
-    "kidScreenTimeBackAt": m126,
-    "kidScreenTimeDaily": m127,
-    "kidScreenTimeLeft": m128,
+    "kidScreenTimeBackAt": m128,
+    "kidScreenTimeDaily": m129,
+    "kidScreenTimeLeft": m130,
     "kidScreenTimeUp": MessageLookupByLibrary.simpleMessage(
       "No free time left today",
     ),
@@ -1856,16 +1889,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Find Safini in the list and switch it on.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage("Skip for now"),
-    "kidSetupStepOf": m129,
+    "kidSetupStepOf": m131,
     "kidSubtitle": MessageLookupByLibrary.simpleMessage("Earn coins & play"),
-    "kidUsedToday": m130,
-    "kidWindowBedtime": m131,
-    "kidWindowDinner": m132,
-    "kidWindowSchool": m133,
+    "kidUsedToday": m132,
+    "kidWindowBedtime": m133,
+    "kidWindowDinner": m134,
+    "kidWindowSchool": m135,
     "kidWindowSub": MessageLookupByLibrary.simpleMessage(
       "Apps rest until then. Phone and messages still work.",
     ),
-    "kidsApps": m134,
+    "kidsApps": m136,
     "kidsEarnTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Kids earn Time Coins to unlock extra minutes for these apps.",
     ),
@@ -1876,9 +1909,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "lastSevenDays": MessageLookupByLibrary.simpleMessage("Last 7 days"),
     "lessons": MessageLookupByLibrary.simpleMessage("Lessons"),
     "lessonsChangeText": MessageLookupByLibrary.simpleMessage("+1 today"),
-    "levelHero": m135,
+    "levelHero": m137,
     "levelShort": MessageLookupByLibrary.simpleMessage("Level"),
-    "levelValue": m136,
+    "levelValue": m138,
     "limitThisApp": MessageLookupByLibrary.simpleMessage("Limit this app"),
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Turn on autostart",
@@ -1913,7 +1946,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsSetupError": MessageLookupByLibrary.simpleMessage(
       "Could not connect app limits. Check the connection and try again.",
     ),
-    "limitsSubtitle": m137,
+    "limitsSubtitle": m139,
     "limitsUsageAccess": MessageLookupByLibrary.simpleMessage("Usage Access"),
     "lockedLabel": MessageLookupByLibrary.simpleMessage("Locked"),
     "loginBack": MessageLookupByLibrary.simpleMessage("Back"),
@@ -1945,24 +1978,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "micPermissionDenied": MessageLookupByLibrary.simpleMessage(
       "Microphone is off. Turn it on in Settings to record a voice instruction.",
     ),
-    "minuteCount": m138,
+    "minuteCount": m140,
     "minutes": MessageLookupByLibrary.simpleMessage("Minutes"),
-    "minutesLeftShort": m139,
-    "minutesLeftToday": m140,
+    "minutesLeftShort": m141,
+    "minutesLeftToday": m142,
     "minutesPerPurchase": MessageLookupByLibrary.simpleMessage(
       "Minutes per purchase",
     ),
-    "minutesRemainingLong": m141,
+    "minutesRemainingLong": m143,
     "mon": MessageLookupByLibrary.simpleMessage("MON"),
     "monitor": MessageLookupByLibrary.simpleMessage("Monitor"),
-    "moreCoinsNeeded": m142,
-    "mostOfItIn": m143,
+    "moreCoinsNeeded": m144,
+    "mostOfItIn": m145,
     "myAvatar": MessageLookupByLibrary.simpleMessage("My Avatar"),
     "myFamily": MessageLookupByLibrary.simpleMessage("My Family"),
     "myProfile": MessageLookupByLibrary.simpleMessage("My Profile"),
     "myQuests": MessageLookupByLibrary.simpleMessage("My Quests"),
     "myUsageToday": MessageLookupByLibrary.simpleMessage("My usage today"),
-    "nDayStreak": m144,
+    "nDayStreak": m146,
     "name": MessageLookupByLibrary.simpleMessage("Name"),
     "nameHintExample": MessageLookupByLibrary.simpleMessage("Amir"),
     "nameYourFamily": MessageLookupByLibrary.simpleMessage(
@@ -2077,7 +2110,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "obGoalsSub": MessageLookupByLibrary.simpleMessage(
       "Pick as many as you like.",
     ),
-    "obGoalsTitle": m145,
+    "obGoalsTitle": m147,
     "obHiWho": MessageLookupByLibrary.simpleMessage(
       "Hi, I\'m Fini! Who are we helping?",
     ),
@@ -2100,14 +2133,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "obPlanMondayTitle": MessageLookupByLibrary.simpleMessage(
       "Every Monday: a small step",
     ),
-    "obPlanNightBody": m146,
+    "obPlanNightBody": m148,
     "obPlanNightTitle": MessageLookupByLibrary.simpleMessage(
       "Every night: screens off",
     ),
     "obPlanTitle": MessageLookupByLibrary.simpleMessage(
       "Here\'s my plan. No sudden cut-offs, so fewer fights.",
     ),
-    "obPlanWatchBody": m147,
+    "obPlanWatchBody": m149,
     "obPlanWatchTitle": MessageLookupByLibrary.simpleMessage(
       "First 3 days: I watch",
     ),
@@ -2115,9 +2148,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "obSkip": MessageLookupByLibrary.simpleMessage("Skip"),
     "obSoundsGood": MessageLookupByLibrary.simpleMessage("Sounds good"),
     "obStartTrial": MessageLookupByLibrary.simpleMessage("Start 7 days free"),
-    "obSuggested": m148,
+    "obSuggested": m150,
     "obTheirPhone": MessageLookupByLibrary.simpleMessage("Their phone"),
-    "obTrialDay": m149,
+    "obTrialDay": m151,
     "obTrialDay12Body": MessageLookupByLibrary.simpleMessage(
       "We remind you before the trial ends",
     ),
@@ -2134,11 +2167,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
       "Every Fini feature, for every child",
     ),
-    "obTuneSub": m150,
+    "obTuneSub": m152,
     "obTuneTitle": MessageLookupByLibrary.simpleMessage(
       "Set the limits you want",
     ),
-    "ofTotal": m151,
+    "ofTotal": m153,
     "offMeansAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
       "Off means it is always allowed",
     ),
@@ -2154,12 +2187,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceGentle": MessageLookupByLibrary.simpleMessage("Gentle"),
     "paceNow": MessageLookupByLibrary.simpleMessage("Right away"),
     "paceSteady": MessageLookupByLibrary.simpleMessage("Steady"),
-    "paidCoinsTo": m152,
+    "paidCoinsTo": m154,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("Paid out. Nice one."),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "Allow screen time access when asked",
     ),
-    "pairStepInstall": m153,
+    "pairStepInstall": m155,
     "pairStepTap": MessageLookupByLibrary.simpleMessage(
       "Tap \"I\'m a kid\" and type the code",
     ),
@@ -2189,11 +2222,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pauseVoice": MessageLookupByLibrary.simpleMessage("Pause"),
     "pendingApproval": MessageLookupByLibrary.simpleMessage("Pending Approval"),
-    "percentToNextLevel": m154,
+    "percentToNextLevel": m156,
     "phoneConnectedBody": MessageLookupByLibrary.simpleMessage(
       "Tasks and limits now reach it.",
     ),
-    "phoneConnectedTitle": m155,
+    "phoneConnectedTitle": m157,
     "photoProofAsked": MessageLookupByLibrary.simpleMessage(
       "Photo proof was asked for",
     ),
@@ -2212,15 +2245,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "planAccountTitle": MessageLookupByLibrary.simpleMessage(
       "Plan and account",
     ),
-    "planLineAtTarget": m156,
-    "planLineEase": m157,
-    "planLineJump": m158,
-    "planLineJumped": m159,
-    "planLineStart": m160,
-    "planLineStep": m161,
+    "planLineAtTarget": m158,
+    "planLineEase": m159,
+    "planLineJump": m160,
+    "planLineJumped": m161,
+    "planLineStart": m162,
+    "planLineStep": m163,
     "playVoice": MessageLookupByLibrary.simpleMessage("Play"),
-    "poolUsedOf": m162,
-    "poolUsedUp": m163,
+    "poolUsedOf": m164,
+    "poolUsedUp": m165,
     "portuguese": MessageLookupByLibrary.simpleMessage("Portuguese"),
     "priceLabel": MessageLookupByLibrary.simpleMessage("Price"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
@@ -2230,15 +2263,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicySubtitle": MessageLookupByLibrary.simpleMessage(
       "How Safini handles family data",
     ),
-    "prizeAskReviewBody": m164,
-    "prizeAskReviewTitle": m165,
+    "prizeAskReviewBody": m166,
+    "prizeAskReviewTitle": m167,
     "prizeAsked": MessageLookupByLibrary.simpleMessage(
       "Asked! Your parent will see it.",
     ),
     "prizeBlurb": MessageLookupByLibrary.simpleMessage(
       "Your parent hands it over. Until then your coins wait on hold.",
     ),
-    "prizeHoldExplainer": m166,
+    "prizeHoldExplainer": m168,
     "prizeIdeaBackpack": MessageLookupByLibrary.simpleMessage("A new backpack"),
     "prizeIdeaBike": MessageLookupByLibrary.simpleMessage("A new bike"),
     "prizeIdeaBook": MessageLookupByLibrary.simpleMessage("A new book"),
@@ -2264,12 +2297,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "prizeWaitingBody": MessageLookupByLibrary.simpleMessage(
       "Your parent will see it. Your coins wait on hold until they answer.",
     ),
-    "prizeWaitingForYou": m167,
-    "prizesBody": m168,
+    "prizeWaitingForYou": m169,
+    "prizesBody": m170,
     "prizesFootnote": MessageLookupByLibrary.simpleMessage(
       "Real gifts from your parent. Save up, ask, and they hand it over.",
     ),
-    "prizesFor": m169,
+    "prizesFor": m171,
     "prizesTab": MessageLookupByLibrary.simpleMessage("Gifts"),
     "proActivating": MessageLookupByLibrary.simpleMessage(
       "Payment received. Pro turns on in a minute.",
@@ -2277,7 +2310,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "proActiveTitle": MessageLookupByLibrary.simpleMessage(
       "Your family has Safini Pro",
     ),
-    "proActiveUntil": m170,
+    "proActiveUntil": m172,
     "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Manage account"),
     "proFailed": MessageLookupByLibrary.simpleMessage(
       "The purchase didn\'t go through. Try again.",
@@ -2329,14 +2362,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "proPending": MessageLookupByLibrary.simpleMessage(
       "Waiting for approval. Pro turns on once it\'s approved.",
     ),
-    "proPerMonth": m171,
-    "proPerYear": m172,
-    "proRenewsOn": m173,
+    "proPerMonth": m173,
+    "proPerYear": m174,
+    "proRenewsOn": m175,
     "proRestore": MessageLookupByLibrary.simpleMessage("Restore purchases"),
     "proRestored": MessageLookupByLibrary.simpleMessage(
       "Safini Pro is restored.",
     ),
-    "proSave": m174,
+    "proSave": m176,
     "proSettingsFree": MessageLookupByLibrary.simpleMessage("Free plan"),
     "proStartTrial": MessageLookupByLibrary.simpleMessage("Start free trial"),
     "proStoreUnavailable": MessageLookupByLibrary.simpleMessage(
@@ -2345,12 +2378,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "proSubscribe": MessageLookupByLibrary.simpleMessage("Subscribe"),
     "proTerms": MessageLookupByLibrary.simpleMessage("Terms of Use"),
     "proTitle": MessageLookupByLibrary.simpleMessage("Safini Pro"),
-    "proTrialDays": m175,
-    "proTrialMonths": m176,
-    "proTrialThen": m177,
-    "proTrialUntil": m178,
-    "proTrialWeeks": m179,
-    "proTrialYears": m180,
+    "proTrialDays": m177,
+    "proTrialMonths": m178,
+    "proTrialThen": m179,
+    "proTrialUntil": m180,
+    "proTrialWeeks": m181,
+    "proTrialYears": m182,
     "proWebFailed": MessageLookupByLibrary.simpleMessage(
       "Couldn\'t open safini.fun. Try again.",
     ),
@@ -2397,16 +2430,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Couldn\'t load the photo",
     ),
     "pwAll": MessageLookupByLibrary.simpleMessage("All"),
-    "pwChangesTitle": m181,
-    "pwChargeMonth": m182,
-    "pwChargeYear": m183,
+    "pwChangesTitle": m183,
+    "pwChargeMonth": m184,
+    "pwChargeYear": m185,
     "pwClose": MessageLookupByLibrary.simpleMessage("Close"),
-    "pwCodeApplied": m184,
+    "pwCodeApplied": m186,
     "pwCompareTitle": MessageLookupByLibrary.simpleMessage(
       "Free vs Safini Pro",
     ),
-    "pwDays": m185,
-    "pwEyebrowPlan": m186,
+    "pwDays": m187,
+    "pwEyebrowPlan": m188,
     "pwFaqCancelA": MessageLookupByLibrary.simpleMessage(
       "In iPhone Settings, under your name and Subscriptions, in two taps. Cancel before the trial ends and you are never charged.",
     ),
@@ -2434,9 +2467,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "pwFaqTitle": MessageLookupByLibrary.simpleMessage("Questions parents ask"),
     "pwFree": MessageLookupByLibrary.simpleMessage("Free"),
-    "pwFreeFlag": m187,
-    "pwIntroFor": m188,
-    "pwMonths": m189,
+    "pwFreeFlag": m189,
+    "pwIntroFor": m190,
+    "pwMonths": m191,
     "pwNoTrial": MessageLookupByLibrary.simpleMessage("No free trial"),
     "pwNoTrialMonthly": MessageLookupByLibrary.simpleMessage(
       "No free trial, billed monthly",
@@ -2444,9 +2477,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwNowCard": MessageLookupByLibrary.simpleMessage(
       "a day now, by your guess",
     ),
-    "pwPerMonth": m190,
-    "pwPerWeek": m191,
-    "pwPerYear": m192,
+    "pwPerMonth": m192,
+    "pwPerWeek": m193,
+    "pwPerYear": m194,
     "pwRemindBody": MessageLookupByLibrary.simpleMessage(
       "We remind you before the trial ends.",
     ),
@@ -2460,22 +2493,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwSecuredWeb": MessageLookupByLibrary.simpleMessage(
       "Secure checkout by Paddle",
     ),
-    "pwShortTitle": m193,
+    "pwShortTitle": m195,
     "pwTargetCard": MessageLookupByLibrary.simpleMessage(
       "a day, extra time earned with tasks",
     ),
-    "pwTitlePlanTrial": m194,
-    "pwTitleTrial": m195,
-    "pwToday": m196,
+    "pwTitlePlanTrial": m196,
+    "pwTitleTrial": m197,
+    "pwToday": m198,
     "pwTodayBody": MessageLookupByLibrary.simpleMessage(
       "Every Pro feature unlocks. Fini starts the plan.",
     ),
-    "pwUnderIntroMonth": m197,
-    "pwUnderIntroYear": m198,
-    "pwUnderMonth": m199,
-    "pwUnderTrialYear": m200,
-    "pwUnderYear": m201,
-    "pwYears": m202,
+    "pwUnderIntroMonth": m199,
+    "pwUnderIntroYear": m200,
+    "pwUnderMonth": m201,
+    "pwUnderTrialYear": m202,
+    "pwUnderYear": m203,
+    "pwYears": m204,
     "questsDone": MessageLookupByLibrary.simpleMessage("Quests Done"),
     "questsText": MessageLookupByLibrary.simpleMessage("Quests"),
     "readFor20Mins": MessageLookupByLibrary.simpleMessage("Read for 20 mins"),
@@ -2489,7 +2522,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reconnectCodeValid": MessageLookupByLibrary.simpleMessage(
       "Re-connect code · valid 24 hours",
     ),
-    "reconnectMovesProfile": m203,
+    "reconnectMovesProfile": m205,
     "reconnectWithCode": MessageLookupByLibrary.simpleMessage(
       "Re-connect with a code",
     ),
@@ -2497,17 +2530,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "Record a voice instruction",
     ),
     "recordingVoice": MessageLookupByLibrary.simpleMessage("Recording"),
-    "redeemExplainer": m204,
+    "redeemExplainer": m206,
     "redoNoteHint": MessageLookupByLibrary.simpleMessage(
       "What should they fix? Optional.",
     ),
     "reject": MessageLookupByLibrary.simpleMessage("Reject"),
     "remaining": MessageLookupByLibrary.simpleMessage("Remaining"),
-    "remainingTime": m205,
+    "remainingTime": m207,
     "removeChild": MessageLookupByLibrary.simpleMessage("Remove child account"),
-    "removeChildConfirmBody": m206,
-    "removeChildConfirmTitle": m207,
-    "removeChildDeletedSuccess": m208,
+    "removeChildConfirmBody": m208,
+    "removeChildConfirmTitle": m209,
+    "removeChildDeletedSuccess": m210,
     "removeChildError": MessageLookupByLibrary.simpleMessage(
       "Could not delete this child account. Please try again.",
     ),
@@ -2572,9 +2605,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "sat": MessageLookupByLibrary.simpleMessage("SAT"),
     "save": MessageLookupByLibrary.simpleMessage("Save"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Save Changes"),
-    "saveForName": m209,
+    "saveForName": m211,
     "saveMyLook": MessageLookupByLibrary.simpleMessage("Save My Look!"),
-    "savedForName": m210,
+    "savedForName": m212,
     "scopeEveryone": MessageLookupByLibrary.simpleMessage("Everyone"),
     "screenTime": MessageLookupByLibrary.simpleMessage("Screen time"),
     "screenTimeCap": MessageLookupByLibrary.simpleMessage("Daily screen time"),
@@ -2596,7 +2629,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "separateSpaceBody": MessageLookupByLibrary.simpleMessage(
       "Your child\'s phone has a secure folder, private space, work profile or cloned apps. Safini can\'t see or limit apps there.",
     ),
-    "separateSpaceTime": m211,
+    "separateSpaceTime": m213,
     "separateSpaceTitle": MessageLookupByLibrary.simpleMessage(
       "Apps in a separate space aren\'t limited",
     ),
@@ -2617,7 +2650,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupYourFamily": MessageLookupByLibrary.simpleMessage(
       "Set Up Your Family",
     ),
-    "showAllAppsCount": m212,
+    "showAllAppsCount": m214,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Show fewer"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Sign in"),
     "signInError": MessageLookupByLibrary.simpleMessage(
@@ -2642,15 +2675,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "This request has ended. Ask again if you still need to sign out.",
     ),
     "signoutKeep": MessageLookupByLibrary.simpleMessage("Keep signed in"),
-    "signoutReviewMeta": m213,
-    "signoutReviewTitle": m214,
+    "signoutReviewMeta": m215,
+    "signoutReviewTitle": m216,
     "signoutTypeCode": MessageLookupByLibrary.simpleMessage(
       "Or type the code your parent tells you",
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage(
       "Waiting for an answer…",
     ),
-    "signoutWrongCode": m215,
+    "signoutWrongCode": m217,
     "spanish": MessageLookupByLibrary.simpleMessage("Spanish"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Spend your Time Coins",
@@ -2702,7 +2735,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskChessSub": MessageLookupByLibrary.simpleMessage("Master the board"),
     "taskChessTitle": MessageLookupByLibrary.simpleMessage("Chess Lesson"),
-    "taskCount": m216,
+    "taskCount": m218,
     "taskCreatedMessage": MessageLookupByLibrary.simpleMessage("Task created!"),
     "taskDeletedMessage": MessageLookupByLibrary.simpleMessage("Task deleted."),
     "taskDetailsHint": MessageLookupByLibrary.simpleMessage(
@@ -2728,10 +2761,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskFiniNoSignals": MessageLookupByLibrary.simpleMessage(
       "Fini: no app time or photo to check today",
     ),
-    "taskFiniSawApp": m217,
-    "taskFiniSawPhoto": m218,
+    "taskFiniSawApp": m219,
+    "taskFiniSawPhoto": m220,
     "taskFiniUndo": MessageLookupByLibrary.simpleMessage("Undo"),
-    "taskGroupSummary": m219,
+    "taskGroupSummary": m221,
     "taskIdeaBrushTeethDetails": MessageLookupByLibrary.simpleMessage(
       "Brush for two minutes after you wake up, then send a photo.",
     ),
@@ -2838,7 +2871,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskRoomSub": MessageLookupByLibrary.simpleMessage("Daily chore"),
     "taskRoomTitle": MessageLookupByLibrary.simpleMessage("Clean your room"),
-    "taskScopeLine": m220,
+    "taskScopeLine": m222,
     "taskStepsSub": MessageLookupByLibrary.simpleMessage("Keep it moving!"),
     "taskStepsTitle": MessageLookupByLibrary.simpleMessage("Walk 5,000 Steps"),
     "taskSubmittedForReview": MessageLookupByLibrary.simpleMessage(
@@ -2849,7 +2882,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskUpdatedMessage": MessageLookupByLibrary.simpleMessage("Task updated!"),
     "tasks": MessageLookupByLibrary.simpleMessage("Tasks"),
     "tasksAndRewards": MessageLookupByLibrary.simpleMessage("Tasks & Rewards"),
-    "tasksLeftCoinsOnTable": m221,
+    "tasksLeftCoinsOnTable": m223,
     "theirNote": MessageLookupByLibrary.simpleMessage("Their note"),
     "theyInstallSafini": MessageLookupByLibrary.simpleMessage(
       "They install Safini and sign in, then enter this code.",
@@ -2857,8 +2890,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "thisWeek": MessageLookupByLibrary.simpleMessage("This week"),
     "thu": MessageLookupByLibrary.simpleMessage("THU"),
     "timeCoins": MessageLookupByLibrary.simpleMessage("Time Coins"),
-    "timeLeft": m222,
-    "timeUsed": m223,
+    "timeLeft": m224,
+    "timeUsed": m225,
     "tip1": MessageLookupByLibrary.simpleMessage(
       "Set meaningful tasks that teach responsibility",
     ),
@@ -2872,7 +2905,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Adjust coin values to match effort levels",
     ),
     "tipsForParents": MessageLookupByLibrary.simpleMessage("Tips for Parents"),
-    "toGo": m224,
+    "toGo": m226,
     "todayOffline": MessageLookupByLibrary.simpleMessage("No connection"),
     "todayOfflineBody": MessageLookupByLibrary.simpleMessage(
       "Your tasks show up once you are online. Pull down to try again.",
@@ -2935,18 +2968,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Your dashboard",
     ),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Skip tour"),
-    "tourStep": m225,
+    "tourStep": m227,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage(
       "No payment due now",
     ),
-    "trialRemindBody": m226,
+    "trialRemindBody": m228,
     "trialRemindEnds": MessageLookupByLibrary.simpleMessage("Trial ends soon"),
-    "trialRemindEndsSub": m227,
+    "trialRemindEndsSub": m229,
     "trialRemindReport": MessageLookupByLibrary.simpleMessage("Sunday report"),
     "trialRemindReportSub": MessageLookupByLibrary.simpleMessage(
       "The week, goal by goal",
     ),
-    "trialRemindTasks": m228,
+    "trialRemindTasks": m230,
     "trialRemindTasksSub": MessageLookupByLibrary.simpleMessage(
       "Approve tasks in one tap",
     ),
@@ -2954,7 +2987,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "We\'ll remind you 2 days before the trial ends",
     ),
     "trialThenAllow": MessageLookupByLibrary.simpleMessage("Then tap Allow"),
-    "trialTryBody": m229,
+    "trialTryBody": m231,
     "trialTryTitle": MessageLookupByLibrary.simpleMessage(
       "We want you to try Safini Pro for free",
     ),
@@ -2967,7 +3000,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "typeCodeFromParent": MessageLookupByLibrary.simpleMessage(
       "Type the code from your parent",
     ),
-    "typeItOnPhone": m230,
+    "typeItOnPhone": m232,
     "unitHour": MessageLookupByLibrary.simpleMessage("h"),
     "unitMinute": MessageLookupByLibrary.simpleMessage("m"),
     "unlockExtraTime": MessageLookupByLibrary.simpleMessage(
@@ -2987,11 +3020,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "A newer version is ready.",
     ),
     "updateSoftTitle": MessageLookupByLibrary.simpleMessage("Update available"),
-    "usedLimit": m231,
-    "usedNoLimit": m232,
-    "usedOfLimit": m233,
-    "usedOfLimitOver": m234,
-    "usedTodayShort": m235,
+    "usedLimit": m233,
+    "usedNoLimit": m234,
+    "usedOfLimit": m235,
+    "usedOfLimitOver": m236,
+    "usedTodayShort": m237,
     "uzbek": MessageLookupByLibrary.simpleMessage("Uzbek"),
     "viewAsKid": MessageLookupByLibrary.simpleMessage("View as Kid"),
     "viewPhoto": MessageLookupByLibrary.simpleMessage("View photo"),
@@ -3004,12 +3037,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "voicePlaybackFailed": MessageLookupByLibrary.simpleMessage(
       "Could not play the voice note.",
     ),
-    "voiceSecondsLeft": m236,
-    "waitingCount": m237,
+    "voiceSecondsLeft": m238,
+    "waitingCount": m239,
     "waitingForParentCheck": MessageLookupByLibrary.simpleMessage(
       "Waiting for your parent to check it",
     ),
-    "waitingForPhone": m238,
+    "waitingForPhone": m240,
     "wearLabel": MessageLookupByLibrary.simpleMessage("Wear"),
     "wed": MessageLookupByLibrary.simpleMessage("WED"),
     "weekdayFri": MessageLookupByLibrary.simpleMessage("Fri"),
@@ -3035,8 +3068,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishLabel": MessageLookupByLibrary.simpleMessage("Wish"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("A football"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Worth"),
-    "wishReviewBody": m239,
-    "wishReviewTitle": m240,
+    "wishReviewBody": m241,
+    "wishReviewTitle": m242,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Wish sent. Your parent will see it.",
     ),
@@ -3047,10 +3080,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "What do you wish for?",
     ),
     "wornLabel": MessageLookupByLibrary.simpleMessage("On"),
-    "worthCoins": m241,
-    "yearsOld": m242,
-    "youNeedMoreCoins": m243,
-    "youSuffix": m244,
+    "worthCoins": m243,
+    "yearsOld": m244,
+    "youNeedMoreCoins": m245,
+    "youSuffix": m246,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Your account"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Your avatar"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("YOUR CHILDREN"),
