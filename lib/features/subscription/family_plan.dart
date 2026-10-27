@@ -83,6 +83,13 @@ class PlanApi {
     return FamilyPlan.fromJson(_map(response.data));
   }
 
+  /// [days] of free Pro for a family that closed the onboarding paywall.
+  /// 409 when the family already had Pro of any kind.
+  Future<FamilyPlan> takeGift(int days) async {
+    final response = await _dio.post(ApiConst.proGift, data: {'days': days});
+    return FamilyPlan.fromJson(_map(response.data));
+  }
+
   /// A one-time link that opens safini.fun signed in as this parent, for
   /// buying ([manage] false) or managing a website subscription.
   Future<String> webLink({required bool manage, required String lang}) async {

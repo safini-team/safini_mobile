@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' show Offering;
+import 'package:safini/core/art/safini_art.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/notifications/push_service.dart';
 import 'package:safini/core/theme/app_colors.dart';
@@ -22,14 +23,16 @@ import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/features/subscription/pro_store.dart';
 import 'package:safini/features/subscription/revenuecat_paywall.dart';
 
-enum _TrialStep { tryFree, remind, paywall }
+enum _TrialStep { tryFree, remind, paywall, gift }
 
 /// Right after onboarding's setup on iPhone (SAF-299, canvas row 2): "try
 /// Safini Pro free", "we'll remind you" with the notification prompt, then
 /// the paywall for the `onboarding` placement. Without a free trial for this
 /// Apple ID the paywall comes straight away. Closing it, or buying, opens
 /// the parent's home. A hard paywall (SAF-302) has no close, and opens again
-/// on the next launch until the family has Pro.
+/// on the next launch until the family has Pro. Where RevenueCat sets
+/// `exit_gift_days`, closing the paywall first offers that many days of
+/// free Pro, once.
 ///
 /// On Android the same paywall shows the website's plans with no trial
 /// steps; a plan opens safini.fun signed in, straight to its checkout, and
@@ -53,6 +56,7 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
   late final ProCubit _pro = widget.cubit ?? getIt<ProCubit>();
   late final bool _web = !_pro.canSell;
   bool _webOffersShown = false;
+  bool _giftOffered = false;
 
   /// Android, back from the website's checkout: the webhook makes the
   /// family Pro, and the listener below opens the home.
@@ -96,6 +100,33 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
     super.dispose();
   }
 
+  /// The paywall's close: the gift first, when RevenueCat offers one and it
+  /// was not turned down yet, then the home.
+  void _close(ProState state) {
+    if (!_web && !_giftOffered && state.config.exitGiftDays > 0) {
+      setState(() {
+        _giftOffered = true;
+        _step = _TrialStep.gift;
+      });
+      return;
+    }
+    _home();
+  }
+
+  Future<void> _takeGift(int days) async {
+    final result = await _pro.takeGift(days);
+    if (!mounted) return;
+    switch (result) {
+      // The plan listener opens the home.
+      case GiftResult.taken:
+        break;
+      case GiftResult.alreadyTried:
+        _home();
+      case GiftResult.failed:
+        showProNotice(context, ProNotice.failed);
+    }
+  }
+
   void _home() {
     if (!mounted) return;
     unawaited(_intro?.setPaywallDue(false));
@@ -134,8 +165,10 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
         builder: (context, state) {
           final trial = state.offer(ProPeriod.year)?.trial;
           // No free trial for this Apple ID: nothing to explain first.
-          final step = state.offersFailed ||
-                  (state.offers.isNotEmpty && trial == null)
+          final step =
+              _step != _TrialStep.gift &&
+                  (state.offersFailed ||
+                      (state.offers.isNotEmpty && trial == null))
               ? _TrialStep.paywall
               : _step;
           return PopScope(
@@ -145,6 +178,7 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
               if (state.config.hard && step == _TrialStep.paywall) return;
               setState(
                 () => _step = switch (_step) {
+                  _TrialStep.gift => _TrialStep.paywall,
                   _TrialStep.paywall => _TrialStep.remind,
                   _ => _TrialStep.tryFree,
                 },
@@ -170,6 +204,13 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
                       onNext: _askForNotifications,
                     ),
                     _TrialStep.paywall => _paywall(context, state),
+                    _TrialStep.gift => PaywallGift(
+                      days: state.config.exitGiftDays,
+                      busy: state.busy,
+                      onTake: () => _takeGift(state.config.exitGiftDays),
+                      onBack: () => setState(() => _step = _TrialStep.paywall),
+                      onSkip: _home,
+                    ),
                   },
                 ),
               ),
@@ -189,7 +230,7 @@ class _TrialFlowPageState extends State<TrialFlowPage> {
     if (hard && !(_intro?.paywallDue ?? true)) {
       unawaited(_intro?.setPaywallDue(true));
     }
-    final onClose = hard ? null : _home;
+    final onClose = hard ? null : () => _close(state);
     if (state.config.renderer == PaywallRenderer.revenueCat &&
         state.plan != null &&
         !state.loadingOffers &&
@@ -448,6 +489,156 @@ class _Remind extends StatelessWidget {
               s.trialThenAllow,
               textAlign: TextAlign.center,
               style: AppText.meta,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The paywall was closed: "wait, a gift before you go", [days] of free Pro
+/// under Fini holding out a gift. Turning it down opens the home. Public for
+/// the design preview.
+class PaywallGift extends StatelessWidget {
+  const PaywallGift({
+    super.key,
+    required this.days,
+    required this.busy,
+    required this.onTake,
+    required this.onBack,
+    required this.onSkip,
+  });
+
+  final int days;
+  final bool busy;
+  final VoidCallback onTake;
+  final VoidCallback onBack;
+  final VoidCallback onSkip;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final length = s.pwDays(days);
+    final rows = [
+      (SafiniArt.calendar, s.giftRowPlan, s.giftRowPlanSub),
+      (SafiniArt.phone, s.giftRowAll, s.giftRowAllSub),
+      (SafiniArt.gift, s.giftRowFree, s.giftRowFreeSub),
+    ];
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Pressable(
+                onTap: onBack,
+                child: SizedBox(
+                  width: 44,
+                  height: 44,
+                  child: Center(child: AppIcons.chevronLeft()),
+                ),
+              ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(child: Fini(size: 130, pose: FiniPose.gift)),
+                    const SizedBox(height: 14),
+                    Text(s.giftTitle, style: AppText.title1),
+                    const SizedBox(height: 10),
+                    Text(s.giftBody(length), style: AppText.subtitle),
+                    const SizedBox(height: 16),
+                    DsCard(
+                      shadow: AppShadows.cardSoft,
+                      radius: AppRadius.card,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 4,
+                      ),
+                      child: Column(
+                        children: [
+                          for (final (index, (art, title, sub)) in rows.indexed)
+                            Container(
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              decoration: BoxDecoration(
+                                border: index == 0
+                                    ? null
+                                    : const Border(
+                                        top: BorderSide(
+                                          color: AppColors.hairline,
+                                        ),
+                                      ),
+                              ),
+                              child: Row(
+                                children: [
+                                  SafiniArtImage(art, size: 40),
+                                  const SizedBox(width: 14),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          title,
+                                          style: AppText.rowTitleStrong,
+                                        ),
+                                        Text(sub, style: AppText.meta),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Semantics(
+              identifier: 'gift.take',
+              container: true,
+              child: DsPrimaryButton(
+                label: s.giftTake(length),
+                busy: busy,
+                onTap: onTake,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Semantics(
+              identifier: 'gift.skip',
+              container: true,
+              child: DsPrimaryButton.secondary(
+                label: s.giftNoThanks,
+                enabled: !busy,
+                onTap: onSkip,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.notifications_active_rounded,
+                  size: 16,
+                  color: AppColors.success,
+                ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    s.giftRemind,
+                    style: AppText.meta,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
             ),
           ],
         ),

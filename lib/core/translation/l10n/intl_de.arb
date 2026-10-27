@@ -1349,5 +1349,17 @@
   "finiIosSoonBody": "Wochenpläne mit Fini gibt es auf dem iPhone noch nicht. Bis dahin laufen Tageslimits und Aufgaben schon.",
   "separateSpaceTitle": "Für Apps in einem separaten Bereich gelten keine Limits",
   "separateSpaceBody": "Auf dem Handy deines Kindes gibt es einen sicheren Ordner, einen privaten Bereich, ein Arbeitsprofil oder geklonte Apps. Safini kann Apps dort weder sehen noch begrenzen.",
-  "separateSpaceTime": "Heute etwa {time} dort verbracht"
+  "separateSpaceTime": "Heute etwa {time} dort verbracht",
+  "giftTitle": "Moment, wir haben ein Geschenk",
+  "giftBody": "Safini Pro lässt sich nach ein paar echten Wochen zu Hause besser beurteilen als am Preis. Darum gehört es dir {length} gratis, danach entscheidest du.",
+  "giftRowPlan": "Fini führt den Wochenplan",
+  "giftRowPlanSub": "Aufgaben, Belohnungen und Bildschirmzeit, für dich eingerichtet",
+  "giftRowAll": "Alle Kinder, alle Apps",
+  "giftRowAllSub": "Keine Gratis-Grenzen, solange du testest",
+  "giftRowFree": "Nichts zu zahlen",
+  "giftRowFreeSub": "Keine Karte. Es endet einfach, nichts verlängert sich",
+  "giftTake": "{length} gratis nehmen",
+  "giftNoThanks": "Nein, danke",
+  "giftRemind": "Wir erinnern dich 2 Tage vor dem Ende",
+  "giftApplied": "Safini Pro ist an. Viel Spaß!"
 }

@@ -1349,5 +1349,17 @@
   "finiIosSoonBody": "Rencana mingguan Fini belum ada di iPhone. Sementara itu, batas harian dan tugas sudah berfungsi.",
   "separateSpaceTitle": "Aplikasi di ruang terpisah tidak dibatasi",
   "separateSpaceBody": "Ponsel anak Anda punya folder aman, ruang pribadi, profil kerja, atau aplikasi ganda. Safini tidak bisa melihat atau membatasi aplikasi di sana.",
-  "separateSpaceTime": "Sekitar {time} di sana hari ini"
+  "separateSpaceTime": "Sekitar {time} di sana hari ini",
+  "giftTitle": "Tunggu, ada hadiah untuk Anda",
+  "giftBody": "Safini Pro lebih mudah dinilai setelah beberapa minggu nyata di rumah daripada dari harganya. Jadi gratis untuk Anda selama {length}, lalu Anda yang memutuskan.",
+  "giftRowPlan": "Fini menjalankan rencana mingguan",
+  "giftRowPlanSub": "Tugas, hadiah, dan waktu layar disiapkan untuk Anda",
+  "giftRowAll": "Semua anak, semua aplikasi",
+  "giftRowAllSub": "Tanpa batas paket gratis selama mencoba",
+  "giftRowFree": "Tidak perlu bayar",
+  "giftRowFreeSub": "Tanpa kartu. Berakhir begitu saja, tidak diperpanjang",
+  "giftTake": "Ambil {length} gratis",
+  "giftNoThanks": "Tidak, terima kasih",
+  "giftRemind": "Kami ingatkan 2 hari sebelum berakhir",
+  "giftApplied": "Safini Pro aktif. Selamat menikmati!"
 }

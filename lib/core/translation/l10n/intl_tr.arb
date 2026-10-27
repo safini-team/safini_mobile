@@ -1349,5 +1349,17 @@
   "finiIosSoonBody": "Fini ile haftalık planlar henüz iPhone'da yok. O zamana kadar günlük uygulama limitleri ve görevler çalışıyor.",
   "separateSpaceTitle": "Ayrı bir alandaki uygulamalar sınırlanmıyor",
   "separateSpaceBody": "Çocuğunuzun telefonunda güvenli klasör, özel alan, iş profili veya klonlanmış uygulamalar var. Safini oradaki uygulamaları göremez ve sınırlayamaz.",
-  "separateSpaceTime": "Bugün orada yaklaşık {time} geçirildi"
+  "separateSpaceTime": "Bugün orada yaklaşık {time} geçirildi",
+  "giftTitle": "Bekleyin, size bir hediyemiz var",
+  "giftBody": "Safini Pro'yu fiyatından çok evde birkaç gerçek haftada değerlendirmek daha kolay. Bu yüzden {length} boyunca ücretsiz sizin, sonra siz karar verin.",
+  "giftRowPlan": "Fini haftalık planı yürütür",
+  "giftRowPlanSub": "Görevler, ödüller ve ekran süresi sizin için ayarlanır",
+  "giftRowAll": "Her çocuk, her uygulama",
+  "giftRowAllSub": "Denerken ücretsiz plan sınırı yok",
+  "giftRowFree": "Ödeme yok",
+  "giftRowFreeSub": "Kart gerekmez. Sadece biter, yenilenmez",
+  "giftTake": "{length} ücretsiz al",
+  "giftNoThanks": "Hayır, teşekkürler",
+  "giftRemind": "Bitmeden 2 gün önce hatırlatırız",
+  "giftApplied": "Safini Pro açık. Keyfini çıkarın!"
 }

@@ -11797,6 +11797,105 @@
         ]
       }
     },
+    "/v1/billing/pro-gift": {
+      "post": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Take The Paywall Gift",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** A parent who closes a soft paywall without buying is offered Safini Pro free for a while, so the family can try it before deciding. RevenueCat sets the days per country (`exit_gift_days` on the offering, 0 means no offer, 14 in Central Asia). Nothing renews and nothing is charged; when it ends the family is back on the free plan, keeping everything it set up, and every parent gets a push two days before.\n\n**Frontend note:** Offer it only when the onboarding offering's `exit_gift_days` is above 0 and the paywall has a close button, then send those days. 200 returns the family plan (same shape as `GET /v1/families/current/subscription`, `source` is `promo`, `product_id` is `pro.gift`, `is_trial` is true, `expires_at` is when it ends). 409 means this family already had Pro of any kind, a store trial or a promo code included: close the paywall as if the offer was declined.",
+        "operationId": "take_pro_gift_v1_billing_pro_gift_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProGiftRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Family plan with the gift.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Take Pro Gift V1 Billing Pro Gift Post"
+                },
+                "example": {
+                  "plan": "pro",
+                  "status": "active",
+                  "source": "promo",
+                  "product_id": "pro.gift",
+                  "is_trial": true,
+                  "expires_at": "2026-11-10T12:00:00Z",
+                  "will_renew": false,
+                  "payer": "family"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Avatar state references items the child does not own."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The action conflicts with current business state.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Task has already been completed."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ]
+      }
+    },
     "/v1/billing/revenuecat/webhook": {
       "post": {
         "tags": [
@@ -14380,6 +14479,26 @@
         "title": "PrizeUpdateRequest",
         "example": {
           "coin_cost": 900
+        }
+      },
+      "ProGiftRequest": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Days",
+            "description": "`exit_gift_days` from the RevenueCat offering the paywall showed."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "days"
+        ],
+        "title": "ProGiftRequest",
+        "example": {
+          "days": 14
         }
       },
       "ProfileResponse": {
