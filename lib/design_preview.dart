@@ -303,6 +303,17 @@ class _GalleryState extends State<_Gallery> {
       (context) => PaywallScreen(cubit: _PreviewPro.android),
     ),
     _Entry(
+      'Onboarding paywall · Android',
+      AppColors.bgParent,
+      (context) => TrialFlowPage(
+        cubit: ProCubit(
+          api: _PreviewPlans(FamilyPlan.free),
+          currentUserId: () => _previewParent,
+        ),
+        today: DateTime(2026, 10, 27),
+      ),
+    ),
+    _Entry(
       'Paywall gift · closed paywall',
       AppColors.bgParent,
       (context) => PaywallGift(

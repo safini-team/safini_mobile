@@ -948,12 +948,16 @@ void main() {
   });
 
   group('Android plans on the web', () {
-    test('priced like safini.fun: global in English, Central Asia else', () {
+    test('priced like safini.fun: Central Asia languages, global else', () {
       String prices(String lang) =>
           webOffers(lang).map((offer) => offer.price).join(' ');
-      expect(prices('en'), r'$59.99 $9.99');
-      for (final lang in ['ru', 'uz', 'ky', 'kk']) {
+      for (final lang in ['ru', 'uz', 'ky', 'kk', 'ru-KG', 'uz_UZ']) {
         expect(prices(lang), r'$29.99 $4.99', reason: lang);
+      }
+      // The account page charges the global price in every other language,
+      // so the app must not show a Central Asia price there.
+      for (final lang in ['en', 'de', 'es', 'fr', 'pt', 'tr', 'id', 'ar']) {
+        expect(prices(lang), r'$59.99 $9.99', reason: lang);
       }
     });
 
