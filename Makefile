@@ -1,5 +1,5 @@
 .PHONY: help version version-check bump-build bump-patch bump-minor increment-build \
-	build-ios build-android build clean icons generate get openapi screenshots \
+	build-ios build-android build build-ios-plain build-android-plain clean icons generate get openapi screenshots \
 	sb-doctor release-android release-ios release hotfix-start \
 	patch-android patch-ios patch patch-preview-android patch-preview-ios \
 	patch-promote patch-rollback
@@ -20,9 +20,10 @@ help:
 	@echo "  make openapi         - Refresh lib/api_reference/api.json from production"
 	@echo "  make icons           - Generate app launcher icons (flutter_launcher_icons)"
 	@echo "  make screenshots     - EN+RU shots from the iOS simulator + Android emulator (LANGS=, SCREENS=)"
-	@echo "  make build-ios       - bump-build, then plain Flutter IPA (NOT patchable - prefer release-ios)"
-	@echo "  make build-android   - bump-build, then plain Flutter .aab + APK (NOT patchable)"
-	@echo "  make build           - bump-build once, then plain Flutter builds for both"
+	@echo "  make build-ios       - store build = make release-ios (Shorebird, patchable)"
+	@echo "  make build-android   - store build = make release-android (Shorebird, patchable)"
+	@echo "  make build           - store builds for both = make release"
+	@echo "  make build-ios-plain / build-android-plain - plain Flutter, no bump, NEVER upload these"
 	@echo "  make clean           - Clean build artifacts and re-fetch dependencies"
 	@echo ""
 	@echo "Shorebird code push (docs/shorebird.md):"
@@ -87,18 +88,18 @@ screenshots:
 icons:
 	flutter pub run flutter_launcher_icons
 
-# Build iOS release IPA (bumps build number first)
-build-ios: bump-build
+# Store builds are always Shorebird releases (docs/shorebird.md). 1.1.5 went to
+# the stores as a plain `flutter build ipa` and can never receive a patch.
+build-ios: release-ios
+build-android: release-android
+build: release
+
+# Plain Flutter builds for local checks only: no bump, not patchable. Never
+# upload these to the App Store or Play.
+build-ios-plain:
 	flutter build ipa --release
 
-# Build Android App Bundle + APK (bumps build number first)
-build-android: bump-build
-	flutter build appbundle --release
-	flutter build apk --release
-
-# Build both platforms (one bump, then both artifacts)
-build: bump-build
-	flutter build ipa --release
+build-android-plain:
 	flutter build appbundle --release
 	flutter build apk --release
 
@@ -112,7 +113,8 @@ build: bump-build
 SHOREBIRD ?= shorebird
 SB_GUARD := $(PYTHON) scripts/shorebird_guard.py
 
-# Must equal flutter-version in .github/workflows/ci.yml (the guard checks).
+# Must equal VERSION in .github/actions/flutter/action.yml, the Flutter CI
+# tests with (the guard checks).
 # Patches reuse the release's Flutter version automatically.
 SB_FLUTTER_VERSION ?= 3.47.1
 
