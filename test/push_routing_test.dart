@@ -249,7 +249,7 @@ void main() {
       });
       expect(preferences[AlertSwitch.taskSubmissions], isTrue);
       expect(preferences[AlertSwitch.limitReached], isTrue);
-      expect(preferences[AlertSwitch.weeklyDigest], isFalse);
+      expect(preferences[AlertSwitch.weeklyDigest], isTrue);
     });
   });
 }

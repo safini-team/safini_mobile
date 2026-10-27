@@ -16,6 +16,9 @@ import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/core/notifications/push_event.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
 import 'package:safini/core/notifications/push_shell.dart';
+import 'package:safini/core/notifications/push_service.dart';
+import 'package:safini/core/notifications/notification_inbox.dart';
+import 'package:dio/dio.dart';
 import 'package:safini/features/parent/presentation/cubit/home/home_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/home/home_state.dart';
 import 'package:safini/features/fini/presentation/cubit/fini_inbox_cubit.dart';
@@ -56,6 +59,11 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     // The Family tab only needs to be shown; it refreshes on its own.
     consumedHere: const {PushDestination.parentFamily},
   );
+  // The bell on Today: its badge follows every push and every return.
+  late final NotificationInboxCubit _inbox = NotificationInboxCubit(
+    NotificationInboxService(getIt<Dio>()),
+  );
+  StreamSubscription<PushEvent>? _pushEvents;
   late final ParentHomeCubit _home = ParentHomeCubit(
     initialIndex: _push.initialTab(0),
     initialChildId: getIt<PushDeepLinks>().pending?.childId,
@@ -66,6 +74,12 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _push.attach();
+    unawaited(_inbox.refreshCount());
+    if (getIt.isRegistered<PushService>()) {
+      _pushEvents = getIt<PushService>().events.listen(
+        (_) => _inbox.refreshCount(),
+      );
+    }
     // Reads this family's plan and picks up App Store renewals and purchases
     // that were left unfinished.
     getIt<ProCubit>().start();
@@ -99,7 +113,10 @@ class _ParentMainScreenState extends State<ParentMainScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _push.resumed();
+    if (state == AppLifecycleState.resumed) {
+      _push.resumed();
+      unawaited(_inbox.refreshCount());
+    }
   }
 
   @override
@@ -107,6 +124,8 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     WidgetsBinding.instance.removeObserver(this);
     _freeLimits?.cancel();
     _push.dispose();
+    _pushEvents?.cancel();
+    _inbox.close();
     _home.close();
     super.dispose();
   }
@@ -116,6 +135,7 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: _home),
+        BlocProvider.value(value: _inbox),
         BlocProvider(create: (_) => getIt<ParentCubit>()..loadProfile()),
         // Hoisted so the Tasks tab and its badge read the same list.
         BlocProvider(create: (_) => getIt<ParentTasksCubit>()..loadAllTasks()),

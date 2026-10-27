@@ -2128,11 +2128,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
       "Topshiriqqa hech narsa biriktirilmagan",
     ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Hozircha hech narsa yo‘q. Safini yuborgan hamma narsa shu yerda chiqadi.",
+    ),
     "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
       "Bu ogohlantirishlarni olish uchun ularni telefon sozlamalarida yoqing.",
     ),
     "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
       "Safini bildirishnomalari oʻchiq",
+    ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "Hammasini o‘qilgan deb belgilash",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage(
+      "Bildirishnomalar",
     ),
     "obADayAtMost": MessageLookupByLibrary.simpleMessage("kuniga, ko‘pi bilan"),
     "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),

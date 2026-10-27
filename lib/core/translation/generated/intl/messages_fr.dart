@@ -2158,12 +2158,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
       "Rien n\'a été envoyé avec cette tâche",
     ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Rien pour l’instant. Tout ce que Safini vous envoie apparaîtra ici.",
+    ),
     "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
       "Activez-les dans les réglages du téléphone pour recevoir ces alertes.",
     ),
     "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
       "Les notifications de Safini sont désactivées",
     ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "Tout marquer comme lu",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage("Notifications"),
     "obADayAtMost": MessageLookupByLibrary.simpleMessage(
       "par jour, au maximum",
     ),

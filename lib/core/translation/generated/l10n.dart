@@ -8996,6 +8996,36 @@ class S {
     return Intl.message('Earlier', name: 'finiDayEarlier', desc: '', args: []);
   }
 
+  /// `Notifications`
+  String get notificationsTitle {
+    return Intl.message(
+      'Notifications',
+      name: 'notificationsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mark all as read`
+  String get notificationsReadAll {
+    return Intl.message(
+      'Mark all as read',
+      name: 'notificationsReadAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing yet. Everything Safini sends you will show up here.`
+  String get notificationsEmpty {
+    return Intl.message(
+      'Nothing yet. Everything Safini sends you will show up here.',
+      name: 'notificationsEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Set {app} to {time} a day`
   String finiDidLimit(Object app, Object time) {
     return Intl.message(

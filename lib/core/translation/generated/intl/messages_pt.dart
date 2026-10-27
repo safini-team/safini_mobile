@@ -2105,12 +2105,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
       "Nada foi enviado com esta tarefa",
     ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Nada por aqui ainda. Tudo o que o Safini enviar aparecerá aqui.",
+    ),
     "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
       "Ative nas configurações do celular para receber esses alertas.",
     ),
     "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
       "As notificações do Safini estão desativadas",
     ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "Marcar tudo como lido",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage("Notificações"),
     "obADayAtMost": MessageLookupByLibrary.simpleMessage("por dia, no máximo"),
     "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),
     "obAndroid": MessageLookupByLibrary.simpleMessage("Android"),

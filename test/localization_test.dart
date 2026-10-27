@@ -149,6 +149,7 @@ const Map<String, Set<String>> _sameAsEnglishInLocale = {
     'tourParentLimitsTitle',
   },
   'fr': {
+    'notificationsTitle',
     'apps',
     'kazakh',
     'minutes',
