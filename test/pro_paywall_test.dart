@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/theme/app_theme.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
+import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/intro/trial_flow_page.dart';
@@ -92,6 +93,25 @@ class _FakeApi extends PlanApi {
       status: 'active',
       source: 'promo',
       productId: 'pro.promo',
+      isTrial: true,
+    );
+  }
+
+  final gifts = <int>[];
+
+  /// Thrown by the next gift instead of answering.
+  Object? giftFails;
+
+  @override
+  Future<FamilyPlan> takeGift(int days) async {
+    gifts.add(days);
+    final error = giftFails;
+    if (error != null) throw error;
+    return plan = const FamilyPlan(
+      isPro: true,
+      status: 'active',
+      source: 'promo',
+      productId: 'pro.gift',
       isTrial: true,
     );
   }
@@ -625,6 +645,18 @@ void main() {
         PaywallConfig.fromMetadata(const {'close_delay_s': 600}).closeDelay,
         PaywallConfig.maxCloseDelay,
       );
+    });
+
+    test('the paywall gift is off unless RevenueCat gives days', () {
+      int days(Object? value) =>
+          PaywallConfig.fromMetadata({'exit_gift_days': value}).exitGiftDays;
+      expect(PaywallConfig.defaults.exitGiftDays, 0);
+      expect(days(14), 14);
+      expect(days(7.4), 7);
+      expect(days(90), PaywallConfig.maxExitGiftDays);
+      for (final off in [null, 0, -3, '14', true]) {
+        expect(days(off), 0, reason: '$off');
+      }
     });
 
     test('only a real true makes the paywall hard', () {
@@ -1238,6 +1270,84 @@ void main() {
       expect(store.offerCodeSheets, 1);
       // Let the snack bar and the plan checks after the sheet run out.
       await tester.pump(const Duration(seconds: 10));
+    });
+  });
+
+  group('paywall gift', () {
+    test('a new family gets Pro, one that had Pro gets a 409', () async {
+      final (cubit, api, _) = await _started();
+
+      expect(await cubit.takeGift(14), GiftResult.taken);
+      expect(api.gifts, [14]);
+      expect(cubit.state.isPro, isTrue);
+      expect(cubit.state.notice, ProNotice.giftApplied);
+      expect(cubit.state.busy, isFalse);
+
+      api.giftFails = _status(
+        409,
+        detail: 'Your family already tried Safini Pro.',
+      );
+      expect(await cubit.takeGift(14), GiftResult.alreadyTried);
+      api.giftFails = _status(500);
+      expect(await cubit.takeGift(14), GiftResult.failed);
+      api.giftFails = StateError('offline');
+      expect(await cubit.takeGift(14), GiftResult.failed);
+      expect(cubit.state.busy, isFalse);
+    });
+
+    testWidgets('closing the soft paywall offers the gift once', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1206, 2622);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final (cubit, api, store) = await _started();
+      store.metadata = const {'close_delay_s': 0, 'exit_gift_days': 14};
+      api.giftFails = _status(500);
+
+      await tester.pumpWidget(_host(TrialFlowPage(cubit: cubit)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.close_rounded));
+      // Fini bobs forever, so frames are pumped, not settled.
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.text('Wait, a gift before you go'), findsOneWidget);
+      expect(find.text('Take 14 days free'), findsOneWidget);
+      expect(find.text('No thanks'), findsOneWidget);
+
+      await tester.tap(find.text('Take 14 days free'));
+      await tester.pump(const Duration(seconds: 1));
+      expect(api.gifts, [14]);
+      // A failed call keeps the offer up, with the error said.
+      expect(find.text('Take 14 days free'), findsOneWidget);
+      expect(find.text(S.current.proFailed), findsOneWidget);
+
+      // Back goes to the paywall, whose close now leads straight home.
+      await tester.tap(find.byType(Pressable).first);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byIcon(Icons.close_rounded), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      // Lets the error toast's timer run out.
+      await tester.pump(const Duration(seconds: 10));
+      await cubit.close();
+    });
+
+    testWidgets('a hard paywall has no close, so no gift', (tester) async {
+      tester.view.physicalSize = const Size(1206, 2622);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final (cubit, _, store) = await _started();
+      store.metadata = const {'hard': true, 'exit_gift_days': 14};
+
+      await tester.pumpWidget(_host(TrialFlowPage(cubit: cubit)));
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.close_rounded), findsNothing);
+      expect(find.text('Wait, a gift before you go'), findsNothing);
+
+      await tester.pumpWidget(const SizedBox());
+      await cubit.close();
     });
   });
 }

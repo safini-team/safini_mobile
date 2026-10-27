@@ -26,7 +26,12 @@ enum ProNotice {
   activating,
   promoApplied,
   discountApplied,
+  giftApplied,
 }
+
+/// How taking the paywall gift went. [alreadyTried] is the API's 409: the
+/// family had Pro before, so the paywall just closes.
+enum GiftResult { taken, alreadyTried, failed }
 
 /// Why a promo code did not work, from the API's 404, 409 or 429.
 enum PromoError { invalid, usedUp, alreadyUsed, alreadyPro, tooMany, failed }
@@ -446,6 +451,28 @@ class ProCubit extends Cubit<ProState> {
     }
     if (_isCurrent(session)) emit(state.copyWith(busy: false));
     return error;
+  }
+
+  /// [days] of free Pro from the onboarding paywall's gift. The server
+  /// decides whether this family may have it.
+  Future<GiftResult> takeGift(int days) async {
+    final session = _sessionNow();
+    if (state.busy) return GiftResult.failed;
+    emit(state.copyWith(busy: true));
+    try {
+      final plan = await _api.takeGift(days);
+      if (!_isCurrent(session)) return GiftResult.failed;
+      emit(state.withNotice(ProNotice.giftApplied, plan: plan));
+      return GiftResult.taken;
+    } on DioException catch (failure) {
+      if (_isCurrent(session)) emit(state.copyWith(busy: false));
+      return failure.response?.statusCode == 409
+          ? GiftResult.alreadyTried
+          : GiftResult.failed;
+    } catch (_) {
+      if (_isCurrent(session)) emit(state.copyWith(busy: false));
+      return GiftResult.failed;
+    }
   }
 
   /// The last code RevenueCat served a discount for in this session, put

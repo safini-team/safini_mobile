@@ -1533,5 +1533,17 @@
   "finiIosSoonBody": "Weekly plans with Fini aren't on iPhone yet. Until then, daily app limits and tasks already work.",
   "separateSpaceTitle": "Apps in a separate space aren't limited",
   "separateSpaceBody": "Your child's phone has a secure folder, private space, work profile or cloned apps. Safini can't see or limit apps there.",
-  "separateSpaceTime": "About {time} spent there today"
+  "separateSpaceTime": "About {time} spent there today",
+  "giftTitle": "Wait, a gift before you go",
+  "giftBody": "Safini Pro is easier to judge after a couple of real weeks at home than from a price. So it's yours free for {length}, then you decide.",
+  "giftRowPlan": "Fini runs the weekly plan",
+  "giftRowPlanSub": "Tasks, rewards and screen time, set up for you",
+  "giftRowAll": "Every child, every app",
+  "giftRowAllSub": "No free-plan limits while you try",
+  "giftRowFree": "Nothing to pay",
+  "giftRowFreeSub": "No card. It simply ends, nothing renews",
+  "giftTake": "Take {length} free",
+  "giftNoThanks": "No thanks",
+  "giftRemind": "We'll remind you 2 days before it ends",
+  "giftApplied": "Safini Pro is on. Enjoy!"
 }

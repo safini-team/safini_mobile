@@ -27,6 +27,7 @@ enum PushType {
   setupReminder('setup_reminder'),
   finiTrialEnding('fini_trial_ending'),
   storeTrialEnding('store_trial_ending'),
+  promoEnding('promo_ending'),
   finiTimeRequest('fini_time_request'),
   finiAppSorted('fini_app_sorted'),
   finiAppSort('fini_app_sort'),
@@ -157,6 +158,7 @@ class PushEvent {
     ),
     PushType.finiTrialEnding ||
     PushType.storeTrialEnding ||
+    PushType.promoEnding ||
     PushType.finiTimeRequest ||
     PushType.finiAppSorted ||
     PushType.finiAppSort ||

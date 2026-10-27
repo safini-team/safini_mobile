@@ -443,6 +443,8 @@ void showProNotice(BuildContext context, ProNotice notice) {
       AppSnackBar.success(context, s.promoApplied);
     case ProNotice.discountApplied:
       AppSnackBar.success(context, s.promoDiscountApplied);
+    case ProNotice.giftApplied:
+      AppSnackBar.success(context, s.giftApplied);
     case ProNotice.none:
       break;
   }

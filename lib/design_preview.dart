@@ -314,6 +314,17 @@ class _GalleryState extends State<_Gallery> {
       ),
     ),
     _Entry(
+      'Paywall gift · closed paywall',
+      AppColors.bgParent,
+      (context) => PaywallGift(
+        days: 14,
+        busy: false,
+        onTake: () {},
+        onBack: () {},
+        onSkip: () {},
+      ),
+    ),
+    _Entry(
       'Free limit · iPhone',
       AppColors.bgParent,
       (context) => const _FreeLimitPreview(canBuy: true),

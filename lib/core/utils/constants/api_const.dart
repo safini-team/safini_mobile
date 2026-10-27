@@ -40,6 +40,7 @@ class ApiConst {
   static const String familySubscription = '/v1/families/current/subscription';
 
   static const String promoRedeem = '/v1/billing/promo-codes/redeem';
+  static const String proGift = '/v1/billing/pro-gift';
   static const String webLink = '/v1/billing/web-link';
   static const String children = '/v1/families/current/children';
 
