@@ -40,7 +40,8 @@ enum PushType {
   signoutApproved('signout_approved'),
   signoutDenied('signout_denied'),
   dailyTasks('daily_tasks'),
-  friendAdded('friend_added');
+  friendAdded('friend_added'),
+  interviewInvite('interview_invite');
 
   const PushType(this.wire);
 
@@ -61,12 +62,14 @@ enum PushDestination {
   parentLimits,
   parentFini,
   parentFamily,
+  // Not a tab: the parent shell opens the interview form over Today.
+  parentInterview,
   childToday,
   childTasks,
   childStore,
   childFriends;
 
-  bool get isParent => index <= parentFamily.index;
+  bool get isParent => index <= parentInterview.index;
 }
 
 class PushTarget {
@@ -175,5 +178,8 @@ class PushEvent {
     PushType.prizeGiven ||
     PushType.prizeDeclined => const PushTarget(PushDestination.childStore),
     PushType.friendAdded => const PushTarget(PushDestination.childFriends),
+    PushType.interviewInvite => const PushTarget(
+      PushDestination.parentInterview,
+    ),
   };
 }

@@ -9026,6 +9026,81 @@ class S {
     );
   }
 
+  /// `Hi, {name}!`
+  String interviewHi(Object name) {
+    return Intl.message(
+      'Hi, $name!',
+      name: 'interviewHi',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Hi!`
+  String get interviewHiNoName {
+    return Intl.message('Hi!', name: 'interviewHiNoName', desc: '', args: []);
+  }
+
+  /// `Share your experience with Safini in a 5-minute phone call. Leave your WhatsApp and we'll get in touch. As a thank-you, you get 1 month of Safini Pro free.`
+  String get interviewBodyFree {
+    return Intl.message(
+      'Share your experience with Safini in a 5-minute phone call. Leave your WhatsApp and we\'ll get in touch. As a thank-you, you get 1 month of Safini Pro free.',
+      name: 'interviewBodyFree',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share your experience with Safini in a 5-minute phone call. Leave your WhatsApp and we'll get in touch. As a thank-you, we'll add 1 month to your Safini Pro.`
+  String get interviewBodyPro {
+    return Intl.message(
+      'Share your experience with Safini in a 5-minute phone call. Leave your WhatsApp and we\'ll get in touch. As a thank-you, we\'ll add 1 month to your Safini Pro.',
+      name: 'interviewBodyPro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your number with the country code, for example +996 555 123 456.`
+  String get interviewBadNumber {
+    return Intl.message(
+      'Enter your number with the country code, for example +996 555 123 456.',
+      name: 'interviewBadNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send`
+  String get interviewSend {
+    return Intl.message('Send', name: 'interviewSend', desc: '', args: []);
+  }
+
+  /// `Not now`
+  String get interviewNotNow {
+    return Intl.message('Not now', name: 'interviewNotNow', desc: '', args: []);
+  }
+
+  /// `Thank you!`
+  String get interviewThanksTitle {
+    return Intl.message(
+      'Thank you!',
+      name: 'interviewThanksTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We'll message you on WhatsApp soon. Your month of Pro comes right after the call.`
+  String get interviewThanksBody {
+    return Intl.message(
+      'We\'ll message you on WhatsApp soon. Your month of Pro comes right after the call.',
+      name: 'interviewThanksBody',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Set {app} to {time} a day`
   String finiDidLimit(Object app, Object time) {
     return Intl.message(
