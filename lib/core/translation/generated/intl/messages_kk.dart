@@ -2100,11 +2100,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
       "Тапсырмаға ештеңе тіркелмеген",
     ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Әзірге ештеңе жоқ. Safini жіберген барлық хабар осында шығады.",
+    ),
     "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
       "Бұл хабарландыруларды алу үшін оларды телефон баптауларынан қосыңыз.",
     ),
     "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
       "Safini хабарландырулары өшірулі",
+    ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "Барлығын оқылды деп белгілеу",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage(
+      "Хабарландырулар",
     ),
     "obADayAtMost": MessageLookupByLibrary.simpleMessage("күніне, көп дегенде"),
     "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),

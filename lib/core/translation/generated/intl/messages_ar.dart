@@ -1992,12 +1992,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
       "لم يُرسل شيء مع هذه المهمة",
     ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "لا شيء بعد. كل ما يرسله Safini سيظهر هنا.",
+    ),
     "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
       "فعّلها من إعدادات الهاتف لتصلك هذه التنبيهات.",
     ),
     "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
       "إشعارات Safini متوقفة",
     ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "تعليم الكل كمقروء",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "obADayAtMost": MessageLookupByLibrary.simpleMessage("يوميًا، كحد أقصى"),
     "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),
     "obAndroid": MessageLookupByLibrary.simpleMessage("Android"),

@@ -2090,12 +2090,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
       "Tidak ada yang dikirim dengan tugas ini",
     ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Belum ada apa-apa. Semua yang dikirim Safini akan muncul di sini.",
+    ),
     "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
       "Nyalakan di pengaturan ponsel untuk menerima notifikasi ini.",
     ),
     "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
       "Notifikasi Safini mati",
     ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "Tandai semua sudah dibaca",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage("Notifikasi"),
     "obADayAtMost": MessageLookupByLibrary.simpleMessage("per hari, maksimal"),
     "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),
     "obAndroid": MessageLookupByLibrary.simpleMessage("Android"),

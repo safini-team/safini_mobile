@@ -2034,12 +2034,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
       "Nothing was sent with this task",
     ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Nothing yet. Everything Safini sends you will show up here.",
+    ),
     "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
       "Turn them on in the phone\'s settings to get these alerts.",
     ),
     "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
       "Notifications are off for Safini",
     ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "Mark all as read",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage("Notifications"),
     "obADayAtMost": MessageLookupByLibrary.simpleMessage("a day, at most"),
     "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),
     "obAndroid": MessageLookupByLibrary.simpleMessage("Android"),

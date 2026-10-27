@@ -2079,12 +2079,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
       "Bu görevle bir şey gönderilmedi",
     ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Henüz bir şey yok. Safini\'nin gönderdiği her şey burada görünecek.",
+    ),
     "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
       "Bu bildirimleri almak için telefon ayarlarından açın.",
     ),
     "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
       "Safini bildirimleri kapalı",
     ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "Tümünü okundu olarak işaretle",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage("Bildirimler"),
     "obADayAtMost": MessageLookupByLibrary.simpleMessage("günde, en fazla"),
     "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),
     "obAndroid": MessageLookupByLibrary.simpleMessage("Android"),

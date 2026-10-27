@@ -38,6 +38,8 @@ import 'package:safini/features/prizes/prize_asks_cubit.dart';
 import 'package:safini/features/prizes/widgets/prize_sheets.dart';
 import 'package:safini/features/signout/signout_asks_cubit.dart';
 import 'package:safini/features/signout/signout_request.dart';
+import 'package:safini/core/notifications/notification_inbox.dart';
+import 'package:safini/features/parent/presentation/screens/notifications/parent_notifications_screen.dart';
 
 /// Pull-to-refresh on Today. It takes the cubits rather than a BuildContext:
 /// the monitor reload used to swap Today for its skeleton, which unmounted the
@@ -211,6 +213,11 @@ class _ParentMonitorView extends StatelessWidget {
               onAddKid: () => openAddChild(context),
               onOpenSettings: () =>
                   context.router.push(const NamedRoute('parentSettings')),
+              onOpenNotifications: () => openParentNotifications(context),
+              unreadNotifications: context
+                  .watch<NotificationInboxCubit>()
+                  .state
+                  .unread,
               onOpenLimits: () => context.read<ParentHomeCubit>().selectTab(2),
               onOpenApp: (app) => _openAppLimit(context, state, app),
               onOpenReview: (review) => switch (review.kind) {

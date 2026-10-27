@@ -2063,12 +2063,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
       "К заданию ничего не приложено",
     ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Пока ничего нет. Здесь будет всё, что присылает Safini.",
+    ),
     "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
       "Включите их в настройках телефона, чтобы получать эти оповещения.",
     ),
     "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
       "Уведомления Safini выключены",
     ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "Отметить все прочитанными",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage("Уведомления"),
     "obADayAtMost": MessageLookupByLibrary.simpleMessage("в день, не больше"),
     "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),
     "obAndroid": MessageLookupByLibrary.simpleMessage("Android"),

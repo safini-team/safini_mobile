@@ -23,6 +23,8 @@ import 'package:safini/features/child/presentation/cubit/app_block_state.dart';
 import 'package:safini/features/child/presentation/screens/home/child_today_view.dart';
 import 'package:safini/features/fini/domain/fini_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/notifications/notification_inbox.dart';
+import 'package:safini/features/parent/presentation/screens/notifications/parent_notifications_screen.dart';
 import 'package:safini/features/fini/demo/fini_demo.dart';
 import 'package:safini/features/fini/demo/fini_demo_repository.dart';
 import 'package:safini/features/fini/kid/kid_ask_card.dart';
@@ -316,9 +318,19 @@ class _GalleryState extends State<_Gallery> {
         data: SampleData.parentToday,
         onSelectKid: (_) {},
         onOpenSettings: () {},
+        onOpenNotifications: () {},
+        unreadNotifications: 2,
         onOpenReview: (_) {},
         onApproveReview: (_) {},
         onOpenLimits: () {},
+      ),
+    ),
+    _Entry(
+      'Parent notifications',
+      AppColors.bgParent,
+      (context) => BlocProvider(
+        create: (_) => NotificationInboxCubit(_PreviewInbox()),
+        child: ParentNotificationsScreen(now: _PreviewInbox.now),
       ),
     ),
     _Entry(
@@ -1028,4 +1040,57 @@ class _FiniGoalPreviewState extends State<_FiniGoalPreview> {
     value: _cubit,
     child: const FiniGoalScreen(goalId: 'amir-bedtime', childName: 'Amir'),
   );
+}
+
+
+/// The bell's list with the API's own copy, in English or Russian.
+class _PreviewInbox extends NotificationInboxService {
+  _PreviewInbox() : super(Dio());
+
+  static final now = DateTime(2026, 10, 27, 20, 30);
+
+  static const _copy = {
+    'en': [
+      ('Mark sent a task for review', '“Read for 20 minutes” is waiting for your approval. Reward: 15 coins.'),
+      ('Mark is out of YouTube time', "Today's time for YouTube is used up: 1 h."),
+      ("Mark's week in Safini", 'Tasks done: 5. Coins earned: 75. Screen time: 6 h 20 min.'),
+      ('Mark is now on Safini', 'Mark signed in on their own phone.'),
+    ],
+    'ru': [
+      ('Аня: задание на проверке', '«Почитать 20 минут» ждёт вашего одобрения. Награда: 15 монет.'),
+      ('Аня: время в YouTube закончилось', 'На сегодня всё время в YouTube использовано: 1 ч.'),
+      ('Аня: итоги недели', 'Выполнено заданий: 5. Заработано монет: 75. Экранное время: 6 ч 20 мин.'),
+      ('Аня теперь в Safini', 'Вход выполнен на телефоне ребёнка.'),
+    ],
+  };
+
+  @override
+  Future<(List<InboxItem>, int)> list(String locale) async {
+    final copy = _copy[locale] ?? _copy['en']!;
+    const types = ['task_submitted', 'app_limit_reached', 'weekly_digest', 'child_connected'];
+    final ages = [
+      const Duration(minutes: 12),
+      const Duration(hours: 3),
+      const Duration(days: 2),
+      const Duration(days: 6),
+    ];
+    final items = [
+      for (var i = 0; i < copy.length; i++)
+        InboxItem(
+          id: 'preview-$i',
+          title: copy[i].$1,
+          body: copy[i].$2,
+          createdAt: now.subtract(ages[i]),
+          read: i >= 2,
+          data: {'type': types[i]},
+        ),
+    ];
+    return (items, 2);
+  }
+
+  @override
+  Future<int> unreadCount() async => 2;
+
+  @override
+  Future<int> markRead([List<String>? ids]) async => 0;
 }

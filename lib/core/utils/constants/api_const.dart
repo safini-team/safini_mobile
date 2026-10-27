@@ -25,6 +25,15 @@ class ApiConst {
   /// GET/PATCH - the Alerts switches on parent Settings.
   static const String notificationPreferences =
       '/v1/me/notification-preferences';
+
+  /// GET - the bell on parent Today: everything this account was sent.
+  static const String notifications = '/v1/me/notifications';
+
+  /// GET - the bell's badge.
+  static const String notificationsUnread = '/v1/me/notifications/unread-count';
+
+  /// POST - mark `ids` read, or everything with no body.
+  static const String notificationsRead = '/v1/me/notifications/read';
   static const String currentFamily = '/v1/families/current';
 
   /// GET - the family's Safini Pro plan, whoever paid and however (SAF-208).

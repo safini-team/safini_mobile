@@ -2091,11 +2091,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
       "No se envió nada con esta tarea",
     ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay nada. Todo lo que Safini te envíe aparecerá aquí.",
+    ),
     "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
       "Actívalas en los ajustes del teléfono para recibir estas alertas.",
     ),
     "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
       "Las notificaciones de Safini están desactivadas",
+    ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "Marcar todo como leído",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage(
+      "Notificaciones",
     ),
     "obADayAtMost": MessageLookupByLibrary.simpleMessage("al día, como máximo"),
     "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),

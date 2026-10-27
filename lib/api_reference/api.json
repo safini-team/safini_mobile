@@ -488,7 +488,7 @@
           "push"
         ],
         "summary": "Get Notification Preferences",
-        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Backs the Alerts switches on the parent Settings screen.\n\n**Frontend note:** An account that never changed anything gets the defaults: submissions, limits and phone offline on, the weekly digest off. `phone_offline` covers only the \"Safini cannot reach the phone\" alert; the other protection alerts (a permission off, a sign-out), task reviews for children and family changes are always sent and have no switch.",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Backs the Alerts switches on the parent Settings screen.\n\n**Frontend note:** An account that never changed anything gets the defaults: everything on (the weekly digest has been on by default since 2026-10-27). `phone_offline` covers only the \"Safini cannot reach the phone\" alert; the other protection alerts (a permission off, a sign-out), task reviews for children and family changes are always sent and have no switch.",
         "operationId": "get_notification_preferences_v1_me_notification_preferences_get",
         "responses": {
           "200": {
@@ -499,7 +499,7 @@
                 "example": {
                   "task_submissions": true,
                   "limit_reached": true,
-                  "weekly_digest": false,
+                  "weekly_digest": true,
                   "phone_offline": true
                 }
               }
@@ -558,8 +558,239 @@
                 "example": {
                   "task_submissions": true,
                   "limit_reached": true,
-                  "weekly_digest": true,
+                  "weekly_digest": false,
                   "phone_offline": true
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/notifications": {
+      "get": {
+        "tags": [
+          "push"
+        ],
+        "summary": "List Notifications",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** The bell on the parent home screen: every notification this account was sent in the last 30 days, newest first, so nothing is lost when a push was missed or notifications are off on the phone.\n\n**Frontend note:** `title` and `body` are rendered in `locale` (the app language), falling back to the newest handset's language. A row is listed only while it is still true: a task sent for review disappears once it is reviewed, a prize ask once it is answered, a setup reminder once the child pairs. `data` is exactly what the push carried, so open it with the same code as a push tap, then mark it read. Switches turned off in Settings stop the push, not the list.",
+        "operationId": "list_notifications_v1_me_notifications_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Locale"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The inbox.",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "example": {
+                  "items": [
+                    {
+                      "id": "4f6c2a59-8d0e-4c4b-9f43-2b1d7e7f1a10",
+                      "kind": "task_submitted",
+                      "title": "Ali sent a task for review",
+                      "body": "“Read for 20 minutes” is waiting for your approval. Reward: 15 coins.",
+                      "created_at": "2026-10-27T15:04:05Z",
+                      "read": false,
+                      "child_id": "0b8f8f4e-7c55-4a8e-9a39-0c9c0d1f0a11",
+                      "task_id": "6a1d5d1e-2f5b-4a37-b1c9-7a3c1f0e9b22",
+                      "data": {
+                        "type": "task_submitted",
+                        "notification_id": "4f6c2a59-8d0e-4c4b-9f43-2b1d7e7f1a10",
+                        "child_id": "0b8f8f4e-7c55-4a8e-9a39-0c9c0d1f0a11",
+                        "task_id": "6a1d5d1e-2f5b-4a37-b1c9-7a3c1f0e9b22"
+                      }
+                    }
+                  ],
+                  "unread_count": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/notifications/unread-count": {
+      "get": {
+        "tags": [
+          "push"
+        ],
+        "summary": "Count Unread Notifications",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** The badge on the bell.\n\n**Frontend note:** Counts the same rows `GET /v1/me/notifications` lists, so the badge and the list always agree.",
+        "operationId": "count_unread_notifications_v1_me_notifications_unread_count_get",
+        "responses": {
+          "200": {
+            "description": "Unread count.",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "example": {
+                  "unread_count": 3
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/notifications/read": {
+      "post": {
+        "tags": [
+          "push"
+        ],
+        "summary": "Mark Notifications Read",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Lets a parent clear the bell, one item or all at once.\n\n**Frontend note:** Send `ids` when the parent opens an item, including from a push tap (`data.notification_id`), or no body / `{}` for Mark all read. Ids of other accounts are ignored. `unread_count` is the new badge.",
+        "operationId": "mark_notifications_read_v1_me_notifications_read_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/InboxReadRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Marked.",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "example": {
+                  "marked": 1,
+                  "unread_count": 2
                 }
               }
             }
@@ -4654,7 +4885,7 @@
           "enforcement"
         ],
         "summary": "Sync",
-        "description": "Auth: X-Safini-Device-Token from child pairing. Business requirement: native background usage, rule synchronization and heartbeat. Frontend note: cumulative whole-minute totals keyed by family-local usage_date, retried safely; do not send deltas. `usage` carries configured apps only and is capped at what the child may spend; `device_usage` carries every app opened, keyed by package and uncapped, for `GET /children/{child_id}/device-usage`. `device_admin_active` is the optional uninstall-guard flag; omit it or send null until the guard has been on once for this pairing (the server reads null as unknown, an explicit false as attention required). Send `X-App-Version`, `X-App-Build` and `X-App-Platform` when the binary knows them; older builds may omit them. Unknown fields are ignored so a newer client never breaks the heartbeat. Missing heartbeat means offline/unknown, not confirmed tampering. The snapshot's `tasks` lists up to three of today's open tasks (id, title, category, coin_reward), best paid first, for the block screen.",
+        "description": "Auth: X-Safini-Device-Token from child pairing. Business requirement: native background usage, rule synchronization and heartbeat. Frontend note: cumulative whole-minute totals keyed by family-local usage_date, retried safely; do not send deltas. `usage` carries configured apps only and is capped at what the child may spend; `device_usage` carries every app opened, keyed by package and uncapped, for `GET /children/{child_id}/device-usage`. `spaces` is optional: older builds omit it and the last snapshot is kept; `count` 0 clears it so the parent Limits banner stays quiet. `device_admin_active` is the optional uninstall-guard flag; omit it or send null until the guard has been on once for this pairing (the server reads null as unknown, an explicit false as attention required). Send `X-App-Version`, `X-App-Build` and `X-App-Platform` when the binary knows them; older builds may omit them. Unknown fields are ignored so a newer client never breaks the heartbeat. Missing heartbeat means offline/unknown, not confirmed tampering. The snapshot's `tasks` lists up to three of today's open tasks (id, title, category, coin_reward), best paid first, for the block screen.",
         "operationId": "sync_v1_children__child_id__enforcement_sync_post",
         "parameters": [
           {
@@ -4814,7 +5045,7 @@
           "enforcement"
         ],
         "summary": "Status",
-        "description": "Auth: parent or claimed child's Supabase bearer token. Business requirement: surface protection failures. Frontend note: poll every minute; offline after three missed heartbeats means unknown connectivity or stopped service, never proof of tampering. `signed_out` means the child signed out of Safini on the paired phone: limits are off until they sign back in. `app_version`, `app_build`, `app_platform` and `app_reported_at` are the last identity the child device sent; they are null on older builds.",
+        "description": "Auth: parent or claimed child's Supabase bearer token. Business requirement: surface protection failures. Frontend note: poll every minute; offline after three missed heartbeats means unknown connectivity or stopped service, never proof of tampering. `signed_out` means the child signed out of Safini on the paired phone: limits are off until they sign back in. `app_version`, `app_build`, `app_platform` and `app_reported_at` are the last identity the child device sent; they are null on older builds. `spaces` is omitted until the child device reports it; the parent Limits banner shows when `spaces.count > 0` and stays quiet when the field is absent or `count` is 0. `used_minutes` is today in the family timezone.",
         "operationId": "status_v1_children__child_id__enforcement_status_get",
         "security": [
           {
@@ -13551,6 +13782,35 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "InboxReadRequest": {
+        "properties": {
+          "ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": "array",
+                "maxItems": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ids",
+            "description": "Notifications to mark read. Leave out to mark everything read."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "InboxReadRequest",
+        "example": {
+          "ids": [
+            "4f6c2a59-8d0e-4c4b-9f43-2b1d7e7f1a10"
+          ]
+        }
+      },
       "InstalledAppEntry": {
         "properties": {
           "package_name": {
@@ -13894,7 +14154,7 @@
         "type": "object",
         "title": "NotificationPreferencesRequest",
         "example": {
-          "weekly_digest": true
+          "weekly_digest": false
         }
       },
       "PaddlePortalResponse": {
@@ -14511,6 +14771,72 @@
         ],
         "title": "ScreenTimeStatusRequest"
       },
+      "SpaceUsageReport": {
+        "properties": {
+          "usage_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Usage Date"
+          },
+          "used_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Used Minutes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "usage_date",
+          "used_minutes"
+        ],
+        "title": "SpaceUsageReport"
+      },
+      "SpacesReport": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "maximum": 64.0,
+            "minimum": 0.0,
+            "title": "Count"
+          },
+          "open": {
+            "type": "integer",
+            "maximum": 64.0,
+            "minimum": 0.0,
+            "title": "Open"
+          },
+          "kinds": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "secure_folder",
+                "private",
+                "work",
+                "clone",
+                "other"
+              ]
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Kinds"
+          },
+          "usage": {
+            "items": {
+              "$ref": "#/components/schemas/SpaceUsageReport"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Usage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "count",
+          "open"
+        ],
+        "title": "SpacesReport"
+      },
       "StepsReportRequest": {
         "properties": {
           "steps_count": {
@@ -14592,6 +14918,27 @@
             "maxLength": 80,
             "title": "Manufacturer",
             "default": ""
+          },
+          "spaces": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SpacesReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "battery_unrestricted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Battery Unrestricted"
           }
         },
         "type": "object",
