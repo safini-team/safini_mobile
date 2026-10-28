@@ -925,6 +925,8 @@
   "freeLimitApps": "Paket gratis membatasi lima aplikasi per anak. Dengan Safini Pro Anda bisa membatasi semua aplikasi.",
   "freeLimitTasks": "Paket gratis mengulang lima tugas per anak. Dengan Safini Pro semua tugas bisa berulang.",
   "freeLimitSeePro": "Lihat Safini Pro",
+  "proLockedTitle": "Batas {name} dijeda",
+  "proLockedBody": "Safini Pro telah berakhir. Paket gratis hanya untuk satu anak, jadi batas aplikasi, waktu harian, dan tugas berulang {name} dijeda. Tidak ada yang dihapus: dengan Pro, semuanya kembali seperti semula.",
   "freeLimitWeb": "Paket dikelola di akun Safini Anda.",
   "proStartTrial": "Mulai uji coba gratis",
   "proTrialThen": "{trial}, lalu {price}",

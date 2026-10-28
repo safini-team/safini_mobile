@@ -16,6 +16,11 @@ class ScreenTimeModel {
   /// Null exactly when [limitMinutes] is.
   final int? remainingMinutes;
 
+  /// Safini Pro ended and this child is over the free plan: nothing of theirs
+  /// is enforced until Pro is back (safini-api `pro_locks`). Sent next to
+  /// `screen_time`, carried here because the cap travels everywhere it does.
+  final bool proLocked;
+
   const ScreenTimeModel({
     this.usageAvailable = true,
     this.nextResetAt,
@@ -25,6 +30,7 @@ class ScreenTimeModel {
     required this.limitMinutes,
     required this.usedMinutes,
     required this.remainingMinutes,
+    this.proLocked = false,
   });
 
   /// What an older API - or a failed request - amounts to: usage we do not
@@ -53,6 +59,7 @@ class ScreenTimeModel {
       limitMinutes: asNullableInt(json['global_limit_minutes']),
       usedMinutes: asNullableInt(json['global_used_minutes']) ?? 0,
       remainingMinutes: asNullableInt(json['global_remaining_minutes']),
+      proLocked: json['pro_locked'] == true,
     );
   }
 }

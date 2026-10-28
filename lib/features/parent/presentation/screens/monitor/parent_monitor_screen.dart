@@ -38,6 +38,7 @@ import 'package:safini/features/prizes/prize_asks_cubit.dart';
 import 'package:safini/features/prizes/widgets/prize_sheets.dart';
 import 'package:safini/features/signout/signout_asks_cubit.dart';
 import 'package:safini/features/signout/signout_request.dart';
+import 'package:safini/features/subscription/pro_locked_card.dart';
 import 'package:safini/core/notifications/notification_inbox.dart';
 import 'package:safini/features/parent/presentation/screens/notifications/parent_notifications_screen.dart';
 
@@ -244,7 +245,11 @@ class _ParentMonitorView extends StatelessWidget {
                   review.kind == TodayReviewKind.signout
                   ? _answerSignout(context, signouts, review.id, approve: false)
                   : _answerAsk(context, asks, review.id, approve: false),
-              banner: GettingStartedHost(
+              banner: state.screenTime.proLocked
+                  ? ProLockedCard(
+                      childName: state.selectedChild?.nickname ?? '',
+                    )
+                  : GettingStartedHost(
                 familyId: context.watch<ParentFamilyCubit>().state.family?.id,
                 children: state.children,
                 selectedChildId: state.selectedChild?.id,

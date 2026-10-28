@@ -963,6 +963,8 @@
   "freeLimitApps": "Bepul tarifda har bir farzand uchun beshta ilovani cheklash mumkin. Safini Pro bilan barcha ilovalarni cheklay olasiz.",
   "freeLimitTasks": "Bepul tarifda har bir farzand uchun beshta vazifa takrorlanadi. Safini Pro bilan barcha vazifalar takrorlanishi mumkin.",
   "freeLimitSeePro": "Safini Pro haqida",
+  "proLockedTitle": "{name}: cheklovlar to‘xtatildi",
+  "proLockedBody": "Safini Pro tugadi. Bepul reja bitta bola uchun ishlaydi, shuning uchun {name} ilova cheklovlari, kunlik vaqti va takroriy vazifalari to‘xtatildi. Hech narsa o‘chirilmadi: Pro bilan hammasi avvalgidek qaytadi.",
   "freeLimitWeb": "Tariflar Safini akkauntingizda boshqariladi.",
   "proStartTrial": "Bepul sinovni boshlash",
   "proTrialThen": "{trial}, keyin {price}",

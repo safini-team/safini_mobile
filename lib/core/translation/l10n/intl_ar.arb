@@ -925,6 +925,8 @@
   "freeLimitApps": "الخطة المجانية تقيّد خمسة تطبيقات لكل طفل. مع Safini Pro يمكنك تقييد كل التطبيقات.",
   "freeLimitTasks": "الخطة المجانية تكرّر خمس مهام لكل طفل. مع Safini Pro يمكن تكرار كل مهمة.",
   "freeLimitSeePro": "اطّلع على Safini Pro",
+  "proLockedTitle": "حدود {name} متوقفة مؤقتًا",
+  "proLockedBody": "انتهى Safini Pro. تشمل الخطة المجانية طفلًا واحدًا، لذا توقفت حدود التطبيقات والوقت اليومي والمهام المتكررة لـ{name} مؤقتًا. لم يُحذف شيء: مع Pro يعود كل شيء كما كان.",
   "freeLimitWeb": "تُدار الخطط من حسابك في Safini.",
   "proStartTrial": "ابدأ التجربة المجانية",
   "proTrialThen": "{trial}، ثم {price}",
