@@ -8013,6 +8013,26 @@ class S {
     );
   }
 
+  /// `{name}'s limits are paused`
+  String proLockedTitle(Object name) {
+    return Intl.message(
+      '$name\'s limits are paused',
+      name: 'proLockedTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Safini Pro has ended. The free plan covers one child, so {name}'s app limits, daily time and repeating tasks are paused. Nothing is deleted: with Pro, everything comes back as it was.`
+  String proLockedBody(Object name) {
+    return Intl.message(
+      'Safini Pro has ended. The free plan covers one child, so $name\'s app limits, daily time and repeating tasks are paused. Nothing is deleted: with Pro, everything comes back as it was.',
+      name: 'proLockedBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
   /// `Plans are managed in your Safini account.`
   String get freeLimitWeb {
     return Intl.message(

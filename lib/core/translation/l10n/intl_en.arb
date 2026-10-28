@@ -1109,6 +1109,8 @@
   "freeLimitApps": "The free plan limits five apps per child. With Safini Pro you can limit every app.",
   "freeLimitTasks": "The free plan repeats five tasks per child. With Safini Pro every task can repeat.",
   "freeLimitSeePro": "See Safini Pro",
+  "proLockedTitle": "{name}'s limits are paused",
+  "proLockedBody": "Safini Pro has ended. The free plan covers one child, so {name}'s app limits, daily time and repeating tasks are paused. Nothing is deleted: with Pro, everything comes back as it was.",
   "freeLimitWeb": "Plans are managed in your Safini account.",
   "proStartTrial": "Start free trial",
   "proTrialThen": "{trial}, then {price}",

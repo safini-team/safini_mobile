@@ -23,6 +23,7 @@ import 'package:safini/features/child/presentation/cubit/app_block_state.dart';
 import 'package:safini/features/child/presentation/screens/home/child_today_view.dart';
 import 'package:safini/features/fini/domain/fini_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/features/subscription/pro_locked_card.dart';
 import 'package:safini/features/interview/interview_offer.dart';
 import 'package:safini/features/interview/interview_offer_screen.dart';
 import 'package:safini/core/notifications/notification_inbox.dart';
@@ -348,6 +349,23 @@ class _GalleryState extends State<_Gallery> {
         onOpenReview: (_) {},
         onApproveReview: (_) {},
         onOpenLimits: () {},
+      ),
+    ),
+    _Entry(
+      'Parent Today · Pro locked',
+      AppColors.bgParent,
+      (context) => ParentTodayView(
+        data: SampleData.parentToday,
+        onSelectKid: (_) {},
+        onOpenSettings: () {},
+        onOpenReview: (_) {},
+        onApproveReview: (_) {},
+        onOpenLimits: () {},
+        banner: ProLockedCard(
+          childName: Localizations.localeOf(context).languageCode == 'ru'
+              ? 'Аня'
+              : 'Mark',
+        ),
       ),
     ),
     _Entry(
