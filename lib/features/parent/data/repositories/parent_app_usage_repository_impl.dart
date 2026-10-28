@@ -123,9 +123,10 @@ class ParentAppUsageRepositoryImpl implements IParentAppUsageRepository {
     if (decoded is Map<String, dynamic>) {
       final rawScreenTime = decoded['screen_time'];
       final screenTime = rawScreenTime is Map
-          ? ScreenTimeModel.fromJson(
-              rawScreenTime.map((k, v) => MapEntry(k.toString(), v)),
-            )
+          ? ScreenTimeModel.fromJson({
+              ...rawScreenTime.map((k, v) => MapEntry(k.toString(), v)),
+              'pro_locked': decoded['pro_locked'],
+            })
           : ScreenTimeModel.none;
       final apps = decoded['apps'];
       if (apps is List) {

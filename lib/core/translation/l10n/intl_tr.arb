@@ -925,6 +925,8 @@
   "freeLimitApps": "Ücretsiz plan çocuk başına beş uygulamayı sınırlar. Safini Pro ile her uygulamayı sınırlayabilirsiniz.",
   "freeLimitTasks": "Ücretsiz planda çocuk başına beş görev tekrarlanır. Safini Pro ile her görev tekrarlanabilir.",
   "freeLimitSeePro": "Safini Pro'yu gör",
+  "proLockedTitle": "{name}: sınırlar duraklatıldı",
+  "proLockedBody": "Safini Pro sona erdi. Ücretsiz plan bir çocuk içindir, bu yüzden {name} için uygulama sınırları, günlük süre ve tekrarlanan görevler duraklatıldı. Hiçbir şey silinmedi: Pro ile her şey eskisi gibi geri gelir.",
   "freeLimitWeb": "Planlar Safini hesabınızdan yönetilir.",
   "proStartTrial": "Ücretsiz denemeyi başlat",
   "proTrialThen": "{trial}, sonra {price}",
