@@ -3375,6 +3375,26 @@ class S {
     );
   }
 
+  /// `Send to {name}'s phone`
+  String sendCodeToPhone(Object name) {
+    return Intl.message(
+      'Send to $name\'s phone',
+      name: 'sendCodeToPhone',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Install Safini: {link}\nOpen it, choose "I'm a kid" and enter the code {code}.`
+  String pairingShareText(Object link, Object code) {
+    return Intl.message(
+      'Install Safini: $link\nOpen it, choose "I\'m a kid" and enter the code $code.',
+      name: 'pairingShareText',
+      desc: '',
+      args: [link, code],
+    );
+  }
+
   /// `Edit my profile`
   String get editMyProfile {
     return Intl.message(

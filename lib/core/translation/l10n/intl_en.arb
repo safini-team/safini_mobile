@@ -510,6 +510,8 @@
   "pairingCodeCaption": "Pairing code",
   "theyInstallSafini": "They install Safini and sign in, then enter this code.",
   "typeItOnPhone": "Type it on {name}'s phone, under \"I'm a kid\".",
+  "sendCodeToPhone": "Send to {name}'s phone",
+  "pairingShareText": "Install Safini: {link}\nOpen it, choose \"I'm a kid\" and enter the code {code}.",
   "editMyProfile": "Edit my profile",
   "removeFromFamily": "Remove from family",
   "editName": "Edit {name}",

@@ -46,7 +46,9 @@ class ParentMainScreen extends StatefulWidget {
     PushDestination.parentTasks => 1,
     PushDestination.parentLimits => 2,
     PushDestination.parentFini => ParentTab.fini,
-    PushDestination.parentFamily => ParentTab.family,
+    PushDestination.parentFamily ||
+    PushDestination.parentPairChild ||
+    PushDestination.parentAddChild => ParentTab.family,
     // The form opens over Today; see _startInterview.
     PushDestination.parentInterview => 0,
     _ => null,

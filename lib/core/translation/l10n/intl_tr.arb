@@ -396,6 +396,8 @@
   "pairingCodeCaption": "Eşleştirme kodu",
   "theyInstallSafini": "Safini'yi kurup giriş yapsınlar, sonra bu kodu girsinler.",
   "typeItOnPhone": "Bunu {name} telefonunda \"Ben çocuğum\" altına yazın.",
+  "sendCodeToPhone": "{name} telefonuna gönder",
+  "pairingShareText": "Safini'yi yükle: {link}\nAç, \"Ben çocuğum\"u seç ve {code} kodunu gir.",
   "editMyProfile": "Profilimi düzenle",
   "removeFromFamily": "Aileden çıkar",
   "editName": "{name} düzenle",

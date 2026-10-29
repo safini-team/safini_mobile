@@ -229,11 +229,32 @@ class PushService {
     }
   }
 
-  /// A tapped notification: park where it goes for the shell to open.
+  /// A tapped notification: park where it goes for the shell to open, and
+  /// mark it read, which is how the server counts a push as opened.
   @visibleForTesting
   void handleMessage(RemoteMessage message) {
     final event = PushEvent.fromData(message.data);
-    if (event != null) _links.open(event.target);
+    if (event == null) return;
+    _links.open(event.target);
+    final id = message.data['notification_id'];
+    if (id is String && _notificationId.hasMatch(id)) {
+      unawaited(_markOpened(id));
+    }
+  }
+
+  static final RegExp _notificationId = RegExp(r'^[A-Fa-f0-9-]{36}$');
+
+  Future<void> _markOpened(String id) async {
+    try {
+      await _dio.post<Map<String, dynamic>>(
+        ApiConst.notificationsRead,
+        data: {
+          'ids': [id],
+        },
+      );
+    } catch (error) {
+      debugPrint('Push open not recorded (${error.runtimeType}).');
+    }
   }
 
   /// A push that arrived with the app open: show it, then tell the screens.

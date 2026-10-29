@@ -233,7 +233,12 @@ void main() {
           childId: _child,
         ),
         'setup_reminder': const PushTarget(
-          PushDestination.parentFamily,
+          PushDestination.parentPairChild,
+          childId: _child,
+        ),
+        'add_child_reminder': const PushTarget(PushDestination.parentAddChild),
+        'comeback': const PushTarget(
+          PushDestination.parentToday,
           childId: _child,
         ),
         'fini_trial_ending': const PushTarget(PushDestination.parentFini),
@@ -536,6 +541,27 @@ void main() {
       expect(links.take(PushDestination.parentLimits)?.childId, 'child-9');
       push.handleMessage(_push({'type': 'task_rejected', 'task_id': _task}));
       expect(links.take(PushDestination.childTasks)?.taskId, _task);
+    });
+
+    test('a tapped push is marked read, so the server counts it opened', () async {
+      final push = service(_FakeMessaging('token-1'));
+      const id = '4f6c2a59-8d0e-4c4b-9f43-2b1d7e7f1a10';
+      push.handleMessage(
+        _push({'type': 'setup_reminder', 'notification_id': id, 'child_id': _child}),
+      );
+      await _settle(() => adapter.requests.isNotEmpty);
+      expect(adapter.requests.single.method, 'POST');
+      expect(adapter.requests.single.path, '/v1/me/notifications/read');
+      expect(adapter.requests.single.data, {
+        'ids': [id],
+      });
+      // A push without a usable id still opens; it just is not counted.
+      push.handleMessage(
+        _push({'type': 'comeback', 'notification_id': '../x', 'child_id': _child}),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(adapter.requests.length, 1);
+      expect(links.take(PushDestination.parentToday)?.childId, _child);
     });
 
     test('anything that is not a Safini push is ignored', () {
