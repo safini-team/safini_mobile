@@ -396,6 +396,8 @@
   "pairingCodeCaption": "Código de vinculación",
   "theyInstallSafini": "Instala Safini, inicia sesión y escribe este código.",
   "typeItOnPhone": "Escríbelo en el teléfono de {name}, en \"Soy niño o niña\".",
+  "sendCodeToPhone": "Enviar al teléfono de {name}",
+  "pairingShareText": "Instala Safini: {link}\nÁbrela, elige \"Soy niño o niña\" y escribe el código {code}.",
   "editMyProfile": "Editar mi perfil",
   "removeFromFamily": "Quitar de la familia",
   "editName": "Editar a {name}",

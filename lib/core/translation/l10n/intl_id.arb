@@ -396,6 +396,8 @@
   "pairingCodeCaption": "Kode pasangan",
   "theyInstallSafini": "Pasang Safini, masuk, lalu masukkan kode ini.",
   "typeItOnPhone": "Ketik di ponsel {name}, di bagian \"Aku anak\".",
+  "sendCodeToPhone": "Kirim ke ponsel {name}",
+  "pairingShareText": "Pasang Safini: {link}\nBuka, pilih \"Aku anak\", lalu masukkan kode {code}.",
   "editMyProfile": "Ubah profil saya",
   "removeFromFamily": "Keluarkan dari keluarga",
   "editName": "Ubah {name}",

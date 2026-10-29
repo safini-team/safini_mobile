@@ -395,6 +395,8 @@
   "pairingCodeCaption": "Байланыс коды",
   "theyInstallSafini": "Олар Safini-ді орнатып, кіріп, осы кодты енгізеді.",
   "typeItOnPhone": "Оны {name} телефонында «Мен баламын» бөліміне енгізіңіз.",
+  "sendCodeToPhone": "{name} телефонына жіберу",
+  "pairingShareText": "Safini орнат: {link}\nАшып, «Мен баламын» дегенді таңда да, {code} кодын енгіз.",
   "editMyProfile": "Профилімді өзгерту",
   "removeFromFamily": "Отбасынан шығару",
   "editName": "{name}: өзгерту",

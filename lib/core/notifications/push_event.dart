@@ -25,6 +25,8 @@ enum PushType {
   prizeDeclined('prize_declined'),
   signoutRequested('signout_requested'),
   setupReminder('setup_reminder'),
+  addChildReminder('add_child_reminder'),
+  comeback('comeback'),
   finiTrialEnding('fini_trial_ending'),
   storeTrialEnding('store_trial_ending'),
   promoEnding('promo_ending'),
@@ -63,6 +65,10 @@ enum PushDestination {
   parentLimits,
   parentFini,
   parentFamily,
+  // On Family: the unpaired child's sheet with a fresh code to type or send.
+  parentPairChild,
+  // On Family: the add-child form.
+  parentAddChild,
   // Not a tab: the parent shell opens the interview form over Today.
   parentInterview,
   childToday,
@@ -148,16 +154,22 @@ class PushEvent {
     PushType.weeklyDigest ||
     PushType.prizeRequested ||
     PushType.wishRequested ||
+    PushType.comeback ||
     PushType.signoutRequested => PushTarget(
       PushDestination.parentToday,
       childId: childId,
     ),
-    // The unpaired child's card is on Family, with their code a tap away.
-    PushType.childConnected ||
-    PushType.parentJoined ||
-    PushType.setupReminder => PushTarget(
+    PushType.childConnected || PushType.parentJoined => PushTarget(
       PushDestination.parentFamily,
       childId: childId,
+    ),
+    // Straight to a fresh code, not just the list it would be found in.
+    PushType.setupReminder => PushTarget(
+      PushDestination.parentPairChild,
+      childId: childId,
+    ),
+    PushType.addChildReminder => const PushTarget(
+      PushDestination.parentAddChild,
     ),
     PushType.finiTrialEnding ||
     PushType.storeTrialEnding ||

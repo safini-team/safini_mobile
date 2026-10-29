@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -5,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:safini/core/app/locale_cubit.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/notifications/on_push.dart';
+import 'package:safini/core/notifications/push_deep_links.dart';
 import 'package:safini/core/notifications/push_event.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -34,6 +37,57 @@ class ParentFamilyScreen extends StatefulWidget {
 
 class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
   bool _refreshed = false;
+  StreamSubscription<PushTarget>? _pushTaps;
+  bool _sheetOpen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // A setup reminder opens the child's code, an add-child reminder the
+    // form: from a cold start (pending) or with the app open (stream).
+    _pushTaps = getIt<PushDeepLinks>().stream
+        .where((target) => _ownPush.contains(target.destination))
+        .listen((_) => _takePush());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _takePush());
+  }
+
+  @override
+  void dispose() {
+    _pushTaps?.cancel();
+    super.dispose();
+  }
+
+  static const _ownPush = {
+    PushDestination.parentPairChild,
+    PushDestination.parentAddChild,
+  };
+
+  /// Waits for the family to load: the child's card needs it, and the
+  /// listener below calls back once it has.
+  void _takePush() {
+    if (!mounted || _sheetOpen) return;
+    final links = getIt<PushDeepLinks>();
+    if (links.take(PushDestination.parentAddChild) != null) {
+      unawaited(_addChild());
+      return;
+    }
+    final target = links.pending;
+    final family = context.read<ParentFamilyCubit>().state.family;
+    if (target?.destination != PushDestination.parentPairChild ||
+        family == null) {
+      return;
+    }
+    links.take(PushDestination.parentPairChild);
+    final unpaired = family.children.where(
+      (child) => (child.claimedByUserId ?? '').isEmpty,
+    );
+    // The child named in the push, or, if they paired or were removed in
+    // the meantime, whoever is still waiting.
+    final child =
+        unpaired.where((child) => child.id == target!.childId).firstOrNull ??
+        unpaired.firstOrNull;
+    if (child != null) unawaited(_openChild(_card(child), freshCode: true));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,11 +101,26 @@ class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
           onPush: (_) => context.read<ParentFamilyCubit>().loadCurrentFamily(
             refresh: true,
           ),
-          child: Builder(builder: _buildScreen),
+          child: BlocListener<ParentFamilyCubit, ParentFamilyState>(
+            listenWhen: (previous, next) => previous.family != next.family,
+            listener: (_, _) => _takePush(),
+            child: Builder(builder: _buildScreen),
+          ),
         ),
       ),
     );
   }
+
+  FamilyChildCard _card(ChildSummaryModel child) => FamilyChildCard(
+    id: child.id,
+    name: child.nickname,
+    age: child.age,
+    color: AppColors.kidColor(child.id),
+    level: child.level,
+    coins: child.coinsBalance,
+    paired: (child.claimedByUserId ?? '').isNotEmpty,
+    avatar: child.avatarLook,
+  );
 
   Widget _buildScreen(BuildContext context) {
     if (!_refreshed) {
@@ -143,19 +212,7 @@ class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
                   isYou: parent.userId == currentUserId,
                 ),
             ],
-            children: [
-              for (final child in family.children)
-                FamilyChildCard(
-                  id: child.id,
-                  name: child.nickname,
-                  age: child.age,
-                  color: AppColors.kidColor(child.id),
-                  level: child.level,
-                  coins: child.coinsBalance,
-                  paired: (child.claimedByUserId ?? '').isNotEmpty,
-                  avatar: child.avatarLook,
-                ),
-            ],
+            children: [for (final child in family.children) _card(child)],
           ),
           banner: state.errorMessage == null
               ? null
@@ -313,16 +370,18 @@ class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
     );
   }
 
-  Future<void> _openChild(FamilyChildCard card) async {
+  Future<void> _openChild(FamilyChildCard card, {bool freshCode = false}) async {
     final cubit = context.read<ParentFamilyCubit>();
     final navigator = Navigator.of(context);
     // Resolved up front: the callback runs after an await, so reaching for
     // `context` inside it would be a use-after-async-gap.
     final fallbackError = S.of(context).genericErrorRetry;
 
+    _sheetOpen = true;
     final action = await showChildSheet(
       context,
       child: card,
+      freshCode: freshCode,
       onCreateCode: () async {
         final invite = await cubit.createChildInviteCode(card.id);
         if (invite != null) return (code: invite.inviteCode, error: null);
@@ -335,6 +394,7 @@ class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
         );
       },
     );
+    _sheetOpen = false;
 
     if (action == FamilySheetAction.removeChild) {
       await _removeChild(cubit, card);

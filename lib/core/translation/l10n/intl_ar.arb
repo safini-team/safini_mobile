@@ -396,6 +396,8 @@
   "pairingCodeCaption": "رمز الربط",
   "theyInstallSafini": "يثبّت Safini ويسجّل الدخول، ثم يُدخل هذا الرمز.",
   "typeItOnPhone": "اكتبه على هاتف {name} تحت \"أنا طفل\".",
+  "sendCodeToPhone": "أرسله إلى هاتف {name}",
+  "pairingShareText": "ثبّت Safini: {link}\nافتحه واختر \"أنا طفل\" ثم أدخل الرمز {code}.",
   "editMyProfile": "تعديل ملفي",
   "removeFromFamily": "إزالة من العائلة",
   "editName": "تعديل {name}",

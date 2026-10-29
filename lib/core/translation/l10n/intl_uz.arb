@@ -396,6 +396,8 @@
   "pairingCodeCaption": "Ulanish kodi",
   "theyInstallSafini": "Safini oʻrnatib, kirsin va shu kodni kiritsin.",
   "typeItOnPhone": "{name} telefonida \"Men bolaman\" boʻlimiga kiriting.",
+  "sendCodeToPhone": "{name} telefoniga yuborish",
+  "pairingShareText": "Safini ilovasini oʻrnat: {link}\nOch, \"Men bolaman\"ni tanla va {code} kodini kirit.",
   "editMyProfile": "Profilimni tahrirlash",
   "removeFromFamily": "Oiladan chiqarish",
   "editName": "{name}ni tahrirlash",

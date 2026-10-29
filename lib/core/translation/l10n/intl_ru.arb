@@ -496,6 +496,8 @@
   "pairingCodeCaption": "Код связи",
   "theyInstallSafini": "Пусть установят Safini, войдут и введут этот код.",
   "typeItOnPhone": "Введите его на телефоне {name} в разделе «Я ребёнок».",
+  "sendCodeToPhone": "Отправить на телефон {name}",
+  "pairingShareText": "Установи Safini: {link}\nОткрой, выбери «Я ребёнок» и введи код {code}.",
   "editMyProfile": "Изменить мой профиль",
   "removeFromFamily": "Убрать из семьи",
   "editName": "Изменить {name}",

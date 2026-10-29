@@ -396,6 +396,8 @@
   "pairingCodeCaption": "Código de pareamento",
   "theyInstallSafini": "A pessoa instala o Safini, entra e digita este código.",
   "typeItOnPhone": "Digite no celular de {name}, em \"Sou criança\".",
+  "sendCodeToPhone": "Enviar para o celular de {name}",
+  "pairingShareText": "Instale o Safini: {link}\nAbra, escolha \"Sou criança\" e digite o código {code}.",
   "editMyProfile": "Editar meu perfil",
   "removeFromFamily": "Remover da família",
   "editName": "Editar {name}",
