@@ -2,7 +2,7 @@ name: safini
 description: "Safini - kids earn their screen time with Time Coins."
 publish_to: 'none'
 
-version: 1.1.6+62
+version: 1.1.7+63
 environment:
   sdk: ^3.10.7
 
