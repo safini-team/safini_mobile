@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
@@ -218,7 +219,13 @@ class _Welcome extends StatelessWidget {
               identifier: 'intro.signIn',
               container: true,
               child: TextButton(
-                onPressed: () => context.router.push(const NamedRoute('login')),
+                onPressed: () {
+                  trackFunnel(
+                    FunnelEvent.onboardingStep,
+                    step: 'welcome_sign_in',
+                  );
+                  context.router.push(const NamedRoute('login'));
+                },
                 child: Text(
                   s.introHaveAccount,
                   style: AppText.button.copyWith(color: AppColors.primary),
@@ -236,6 +243,7 @@ class _Welcome extends StatelessWidget {
 /// parent's code (SAF-307). When the backend disables iPhone child mode,
 /// it explains that instead, like the role picker does.
 Future<void> _startAsChild(BuildContext context) async {
+  trackFunnel(FunnelEvent.onboardingStep, step: 'welcome_child');
   setMetaParentMode(false);
   if (!isChildModeAvailable) {
     final s = S.of(context);

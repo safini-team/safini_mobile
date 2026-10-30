@@ -21,7 +21,12 @@ Future<void> routeSignedIn(BuildContext context, String? accountType) async {
   final wantsChild = store?.wantsChild ?? false;
   if (wantsChild) await store?.setWantsChild(false);
 
-  FunnelAnalytics.shared?.role = accountType == 'child' ? 'child' : 'parent';
+  final role = funnelRole(
+    accountType,
+    wantsChild: wantsChild,
+    hasAnswers: pending != null,
+  );
+  if (role != null) FunnelAnalytics.shared?.role = role;
 
   switch (accountType) {
     case 'child':
@@ -72,3 +77,18 @@ Future<bool> _stillNeedsPro() async {
   }
   return true;
 }
+
+/// The funnel role of a signed-in account, or null while it is neither: a
+/// kid who tapped "I'm a child" signs in before entering the parent's code,
+/// and a returning account without a family has not chosen yet.
+String? funnelRole(
+  String? accountType, {
+  required bool wantsChild,
+  required bool hasAnswers,
+}) => switch (accountType) {
+  'child' => 'child',
+  'parent' => 'parent',
+  _ when wantsChild => 'child',
+  _ when hasAnswers => 'parent',
+  _ => null,
+};
