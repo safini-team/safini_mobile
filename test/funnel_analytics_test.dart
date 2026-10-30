@@ -85,6 +85,39 @@ void main() {
       expect(event.keys.toSet(), {'name', 'occurred_at'});
     });
 
+    test(
+      'a signed-in batch carries the token, an anonymous one none',
+      () async {
+        final headers = <Object?>[];
+        final dio = Dio()
+          ..interceptors.add(
+            InterceptorsWrapper(
+              onRequest: (options, handler) {
+                headers.add(options.headers['Authorization']);
+                handler.resolve(
+                  Response(requestOptions: options, statusCode: 202),
+                );
+              },
+            ),
+          );
+        String? token;
+        final funnel = FunnelAnalytics.forApi(
+          baseUrl: 'https://api.test',
+          platform: 'ios',
+          preferences: () async => prefs,
+          accessToken: () async => token,
+          dio: dio,
+        );
+        await funnel.installId();
+        await funnel.flush();
+        token = 'jwt';
+        funnel.track(FunnelEvent.paywallView, step: 'trial');
+        await funnel.flush();
+
+        expect(headers, [null, 'Bearer jwt']);
+      },
+    );
+
     test('a failed send is swallowed', () async {
       final funnel = FunnelAnalytics(
         preferences: () async => prefs,
