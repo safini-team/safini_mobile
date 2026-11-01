@@ -310,7 +310,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m121(waiting, total) =>
       "Buka Safini di iPhone anak Anda dan ketuk setiap aplikasi untuk menyalakan batasnya. Menunggu: ${waiting} dari ${total}.";
 
-  static String m122(name) => "Batas di iPhone ${name} belum aktif";
+  static String m122(name) => "Batas di iPhone milik ${name} belum aktif";
 
   static String m123(apps) => "${apps} · waktu hari ini habis";
 

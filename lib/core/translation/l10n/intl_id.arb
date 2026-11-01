@@ -1337,7 +1337,7 @@
   "iosAppCatalogSearchHint": "Cari di katalog aplikasi",
   "iosAppCatalogNoMatch": "Tidak ada aplikasi yang cocok.",
   "iosCatalogIntro": "Pilih aplikasi yang ingin dibatasi. Lalu {name} membuka Safini di iPhone dan mengetuk aplikasi itu sekali untuk menyalakan batasnya.",
-  "iosLinkWaitingTitle": "Batas di iPhone {name} belum aktif",
+  "iosLinkWaitingTitle": "Batas di iPhone milik {name} belum aktif",
   "iosLinkWaitingBody": "Buka Safini di iPhone anak Anda dan ketuk setiap aplikasi untuk menyalakan batasnya. Menunggu: {waiting} dari {total}.",
   "iosKidPendingBanner": "Orang tuamu memasang batas baru. Ketuk untuk menyalakannya ({count})",
   "iosKidLinkTitle": "Nyalakan batasmu",
