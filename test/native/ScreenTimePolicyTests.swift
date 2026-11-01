@@ -16,6 +16,19 @@ final class ScreenTimePolicyTests: XCTestCase {
               is_limited: limited, daily_limit_minutes: base, bonus_minutes: bonus)
       ])
   }
+  func testBlockedAppWithBundleIdNeedsNoPickerToken() {
+    let p = ScreenTimePolicy(child_id: "child", family_timezone: "Asia/Bishkek", global_limit_minutes: nil,
+      bonus_expires_at: "2026-09-14T18:00:00+00:00", apps: [
+        .init(app_slug: "safari", display_name: "Safari", is_blocked: true, is_limited: false,
+              daily_limit_minutes: 60, bonus_minutes: 0, ios_bundle_id: "com.apple.mobilesafari"),
+        .init(app_slug: "ios:unknown", display_name: "Unknown", is_blocked: true, is_limited: false,
+              daily_limit_minutes: 60, bonus_minutes: 0),
+      ])
+    XCTAssertEqual(p.requiredAppSlugs, ["ios:unknown"])
+    // Older policies without the field still decode.
+    let old = #"{"app_slug":"x","display_name":"X","is_blocked":true,"is_limited":false,"daily_limit_minutes":1,"bonus_minutes":0}"#
+    XCTAssertNil(try JSONDecoder().decode(ScreenTimePolicy.Rule.self, from: Data(old.utf8)).ios_bundle_id)
+  }
   func testEarnedMinutesExpireAtFamilyMidnightWithoutNetwork() {
     let p = policy()
     let midnight = ISO8601DateFormatter().date(from: p.bonus_expires_at)!

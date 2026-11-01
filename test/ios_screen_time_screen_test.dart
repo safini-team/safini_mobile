@@ -144,7 +144,7 @@ void main() {
       },
     );
   }
-  testWidgets('an unlinked limit is a banner, not a wall in front of the kid', (
+  testWidgets('an unlinked limit never stands between the kid and Safini', (
     tester,
   ) async {
     final session = _Session();
@@ -192,12 +192,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(cubit.state.ready, isFalse);
     expect(cubit.state.pending, {'youtube'});
+    // Rules apply by themselves: no setup page and no nagging banner.
     expect(find.text('kid shell'), findsOneWidget);
-    expect(find.byKey(const ValueKey('ios-pending-links')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('ios-pending-links')));
-    await tester.pumpAndSettle();
-    expect(find.byType(IosScreenTimeScreen), findsOneWidget);
-    expect(find.text('YouTube'), findsOneWidget);
+    expect(find.byType(IosScreenTimeScreen), findsNothing);
+    expect(find.byKey(const ValueKey('ios-pending-links')), findsNothing);
   });
   for (final locale in ['en', 'ru', 'uz', 'ky', 'kk']) {
     testWidgets(

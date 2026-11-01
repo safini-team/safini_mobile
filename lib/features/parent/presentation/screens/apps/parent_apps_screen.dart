@@ -220,7 +220,6 @@ class _ParentLimitsViewState extends State<_ParentLimitsView> {
               EnforcementStatusCard(
                 key: ValueKey(selectedId),
                 childId: selectedId,
-                childName: selected?.nickname ?? '',
                 linkableRules: apps
                     .where(
                       (app) =>

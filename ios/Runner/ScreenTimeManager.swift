@@ -299,7 +299,8 @@ extension ScreenTimeManager {
     if shared.allApplications.isEmpty {
       // Retained selections still need cleanup when their rules are disabled.
       shared.clearMonitoringForSavedSelections()
-      shared.defaults.set(false, forKey: "shieldActive")
+      // Apps blocked by bundle id need no selection.
+      shared.refreshShields()
       return
     }
     if previous != incoming || mappingsChanged || !DeviceActivityCenter().activities.contains(ScreenTimeStore.activity) {
@@ -364,7 +365,9 @@ extension ScreenTimeManager {
       "selected_applications": shared.allApplications.count,
       "selected_categories": 0,
       "shield_active": authorized && shared.defaults.bool(forKey: "shieldActive"),
-      "monitoring_active": authorized && !required.isEmpty && allMapped && DeviceActivityCenter().activities.contains(ScreenTimeStore.activity),
+      // With nothing to count, every rule is applied by bundle id already.
+      "monitoring_active": authorized && shared.policy != nil && (required.isEmpty
+        || (allMapped && DeviceActivityCenter().activities.contains(ScreenTimeStore.activity))),
       "global_blocked": shared.policy?.global_limit_minutes.map { $0 == 0 || shared.reached("@global", minutes: $0) } ?? false,
       "mapped_slugs": slugs,
     ]

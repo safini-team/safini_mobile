@@ -68,14 +68,19 @@ final class ScreenTimeStore {
     let mapped = selections
     let blockedSlugs = policy.blockedSlugs(at: now) { reached($0, minutes: $1, at: now) }
     var blocked = Set<ApplicationToken>()
-    for rule in policy.apps {
-      if blockedSlugs.contains(rule.app_slug) {
-        blocked.formUnion(mapped[rule.app_slug]?.applicationTokens ?? [])
+    var byBundle = Set<Application>()
+    for rule in policy.apps where blockedSlugs.contains(rule.app_slug) {
+      if let tokens = mapped[rule.app_slug]?.applicationTokens, !tokens.isEmpty {
+        blocked.formUnion(tokens)
+      } else if let bundle = rule.ios_bundle_id, !bundle.isEmpty {
+        // No picker token: block by bundle id, like Android blocks a package.
+        byBundle.insert(Application(bundleIdentifier: bundle))
       }
     }
     Self.managed.shield.applications = blocked.isEmpty ? nil : blocked
     Self.managed.shield.applicationCategories = nil
-    defaults.set(!blocked.isEmpty, forKey: "shieldActive")
+    Self.managed.application.blockedApplications = byBundle.isEmpty ? nil : byBundle
+    defaults.set(!blocked.isEmpty || !byBundle.isEmpty, forKey: "shieldActive")
   }
   func installMonitoring() throws {
     guard let policy else { return }

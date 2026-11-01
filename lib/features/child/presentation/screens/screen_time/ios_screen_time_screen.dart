@@ -116,8 +116,7 @@ class _IosScreenTimeGateState extends State<IosScreenTimeGate>
         // instead of flashing setup at a child who is set up.
         if (!state.checked) return const Scaffold();
         // Like the Android gate, only Screen Time access is required to use
-        // Safini. A limit whose app is not linked yet, or not on this phone,
-        // must not lock the kid out of tasks and coins: it is a banner.
+        // Safini. Rules apply by themselves; nothing here waits on the kid.
         if (!state.authorized || state.status['policy_loaded'] != true) {
           return const IosScreenTimeScreen(setup: true);
         }
@@ -135,53 +134,11 @@ class _IosScreenTimeGateState extends State<IosScreenTimeGate>
                     ),
                   ),
                 ),
-              )
-            else if (state.pending.isNotEmpty)
-              _PendingLinksBanner(count: state.pending.length),
+              ),
             Expanded(child: widget.child),
           ],
         );
       },
-    );
-  }
-}
-
-/// Top banner in the kid shell while a parent limit is not linked yet.
-class _PendingLinksBanner extends StatelessWidget {
-  const _PendingLinksBanner({required this.count});
-
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-    return Material(
-      color: AppColors.warnBg,
-      child: SafeArea(
-        bottom: false,
-        child: InkWell(
-          key: const ValueKey('ios-pending-links'),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const IosScreenTimeScreen()),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
-            child: Row(
-              children: [
-                const Icon(Icons.shield_outlined, color: AppColors.warnFg),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    s.iosKidPendingBanner(count),
-                    style: AppText.rowTitle.copyWith(color: AppColors.warnFg),
-                  ),
-                ),
-                const Icon(Icons.chevron_right_rounded, color: AppColors.warnFg),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

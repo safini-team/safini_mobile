@@ -8,6 +8,9 @@ struct ScreenTimePolicy: Codable, Equatable {
     let is_limited: Bool
     let daily_limit_minutes: Int
     let bonus_minutes: Int
+    /// App Store bundle id when the server knows it. Lets the phone block
+    /// the app itself, with no token from Apple's app picker.
+    var ios_bundle_id: String? = nil
   }
   let child_id: String
   let family_timezone: String
@@ -18,8 +21,11 @@ struct ScreenTimePolicy: Codable, Equatable {
   // Retained price/rule metadata can be inactive. Only apps whose access can
   // currently be restricted need a token; an aggregate cap covers every rule.
   var requiredAppSlugs: Set<String> {
-    Set(apps.filter { global_limit_minutes != nil || $0.is_blocked || $0.is_limited }
-      .map(\.app_slug))
+    // A blocked app with a bundle id is blocked by bundle id and needs no token.
+    Set(apps.filter {
+      global_limit_minutes != nil || $0.is_limited
+        || ($0.is_blocked && ($0.ios_bundle_id ?? "").isEmpty)
+    }.map(\.app_slug))
   }
 
   func requiredAppSlugs(installedSlugs: Set<String>?) -> Set<String> {

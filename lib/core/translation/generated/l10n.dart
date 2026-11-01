@@ -11876,43 +11876,13 @@ class S {
     );
   }
 
-  /// `Choose an app to limit. Then {name} opens Safini on the iPhone and taps the app once to turn its limit on.`
+  /// `Choose an app to limit or block on {name}'s iPhone.`
   String iosCatalogIntro(Object name) {
     return Intl.message(
-      'Choose an app to limit. Then $name opens Safini on the iPhone and taps the app once to turn its limit on.',
+      'Choose an app to limit or block on $name\'s iPhone.',
       name: 'iosCatalogIntro',
       desc: '',
       args: [name],
-    );
-  }
-
-  /// `Limits aren't on yet on {name}'s iPhone`
-  String iosLinkWaitingTitle(Object name) {
-    return Intl.message(
-      'Limits aren\'t on yet on $name\'s iPhone',
-      name: 'iosLinkWaitingTitle',
-      desc: '',
-      args: [name],
-    );
-  }
-
-  /// `Open Safini on your child's iPhone and tap each app to turn its limit on. Waiting: {waiting} of {total}.`
-  String iosLinkWaitingBody(Object waiting, Object total) {
-    return Intl.message(
-      'Open Safini on your child\'s iPhone and tap each app to turn its limit on. Waiting: $waiting of $total.',
-      name: 'iosLinkWaitingBody',
-      desc: '',
-      args: [waiting, total],
-    );
-  }
-
-  /// `Your parent set new limits. Tap to turn them on ({count})`
-  String iosKidPendingBanner(Object count) {
-    return Intl.message(
-      'Your parent set new limits. Tap to turn them on ($count)',
-      name: 'iosKidPendingBanner',
-      desc: '',
-      args: [count],
     );
   }
 

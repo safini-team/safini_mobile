@@ -81,7 +81,6 @@ Future<void> pumpCard(
       home: Scaffold(
         body: EnforcementStatusCard(
           childId: childId,
-          childName: 'Mark',
           linkableRules: linkableRules,
         ),
       ),
@@ -314,25 +313,6 @@ void main() {
       find.textContaining('View actual usage in Screen Time'),
       findsNothing,
     );
-  });
-
-  testWidgets('iPhone limits the kid has not linked yet are counted', (
-    tester,
-  ) async {
-    adapter.ios = {
-      'platform': 'ios',
-      'authorization': 'approved',
-      'selected_applications': 1,
-      'monitoring_active': true,
-      'updated_at': DateTime.now().toUtc().toIso8601String(),
-    };
-    await pumpCard(tester, 'child-ios-waiting', linkableRules: 3);
-    expect(find.byKey(const ValueKey('ios-limits-waiting')), findsOneWidget);
-    expect(
-      find.text("Limits aren't on yet on Mark's iPhone"),
-      findsOneWidget,
-    );
-    expect(find.textContaining('Waiting: 2 of 3.'), findsOneWidget);
   });
 
   testWidgets('an allowed iPhone with no limits needs nothing', (
