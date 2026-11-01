@@ -151,7 +151,53 @@ void main() {
       ),
       isFalse,
     );
-    iosDate = 'unknown';
+    dio.close();
+  });
+
+  test('before any report, the onboarding answer picks iPhone', () async {
+    String? kidPhone = 'ios';
+    final dio = Dio()
+      ..interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (request, handler) => handler.resolve(
+            Response(
+              requestOptions: request,
+              data: request.path.endsWith('/families/current')
+                  ? {'kid_phone': kidPhone}
+                  : null,
+            ),
+          ),
+        ),
+      );
+    final service = ParentAppBlockingService(dio);
+    expect(await service.isIosDevice('qa'), isTrue);
+    // A synced Android list wins over the answer.
+    expect(
+      await service.isIosDevice(
+        'qa',
+        installedAppsUpdatedAt: DateTime.parse('2026-10-19T09:00:00Z'),
+      ),
+      isFalse,
+    );
+    kidPhone = 'android';
+    expect(await service.isIosDevice('qa'), isFalse);
+    dio.close();
+  });
+
+  test('an unknown iPhone report date does not hide a newer Android list', () async {
+    const iosDate = 'unknown';
+    final dio = Dio()
+      ..interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (request, handler) => handler.resolve(
+            Response(
+              requestOptions: request,
+              data: {'platform': 'ios', 'updated_at': iosDate},
+            ),
+          ),
+        ),
+      );
+    final service = ParentAppBlockingService(dio);
     expect(
       await service.isIosDevice(
         'qa',

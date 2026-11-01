@@ -66,6 +66,7 @@ Future<void> pumpCard(
   WidgetTester tester,
   String childId, {
   Locale locale = const Locale('en'),
+  int? linkableRules,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -77,7 +78,13 @@ Future<void> pumpCard(
       ],
       supportedLocales: S.delegate.supportedLocales,
       locale: locale,
-      home: Scaffold(body: EnforcementStatusCard(childId: childId)),
+      home: Scaffold(
+        body: EnforcementStatusCard(
+          childId: childId,
+          childName: 'Mark',
+          linkableRules: linkableRules,
+        ),
+      ),
     ),
   );
   await tester.pump();
@@ -307,6 +314,40 @@ void main() {
       find.textContaining('View actual usage in Screen Time'),
       findsNothing,
     );
+  });
+
+  testWidgets('iPhone limits the kid has not linked yet are counted', (
+    tester,
+  ) async {
+    adapter.ios = {
+      'platform': 'ios',
+      'authorization': 'approved',
+      'selected_applications': 1,
+      'monitoring_active': true,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    };
+    await pumpCard(tester, 'child-ios-waiting', linkableRules: 3);
+    expect(find.byKey(const ValueKey('ios-limits-waiting')), findsOneWidget);
+    expect(
+      find.text("Limits aren't on yet on Mark's iPhone"),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Waiting: 2 of 3.'), findsOneWidget);
+  });
+
+  testWidgets('an allowed iPhone with no limits needs nothing', (
+    tester,
+  ) async {
+    adapter.ios = {
+      'platform': 'ios',
+      'authorization': 'approved',
+      'selected_applications': 0,
+      'monitoring_active': false,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    };
+    await pumpCard(tester, 'child-ios-no-rules', linkableRules: 0);
+    expect(find.byType(Icon), findsNothing);
+    expect(find.textContaining('Setup needs attention'), findsNothing);
   });
 
   testWidgets('a newer Android report suppresses historical iOS status', (

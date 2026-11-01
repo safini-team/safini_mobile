@@ -103,8 +103,6 @@ class _ParentInstalledAppsView extends StatelessWidget {
                             childId: childId,
                             childName: childName,
                             repository: getIt<IParentAppUsageRepository>(),
-                            inventoryNotice:
-                                '${s.iosInventorySetup}\n\n${s.iosInventoryUnavailable}',
                           );
                         }
                         if (state.isEmpty) {

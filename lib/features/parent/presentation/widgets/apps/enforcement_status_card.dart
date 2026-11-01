@@ -10,7 +10,20 @@ import 'package:safini/features/parent/presentation/screens/monitor/parent_today
 /// A stale heartbeat means unknown connectivity, not confirmed tampering.
 class EnforcementStatusCard extends StatefulWidget {
   final String childId;
-  const EnforcementStatusCard({super.key, required this.childId});
+
+  /// The kid's name, for the iPhone "waiting for {name}" banner.
+  final String childName;
+
+  /// Rules an iPhone has to link before they work: blocked or limited apps,
+  /// or every rule while an overall daily limit is on. Null when unknown.
+  final int? linkableRules;
+
+  const EnforcementStatusCard({
+    super.key,
+    required this.childId,
+    this.childName = '',
+    this.linkableRules,
+  });
   @override
   State<EnforcementStatusCard> createState() => _EnforcementStatusCardState();
 }
@@ -130,9 +143,25 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
       final reported = DateTime.tryParse(_ios!['updated_at']?.toString() ?? '');
       final authorized = _ios!['authorization'] == 'approved';
       final active = authorized && _ios!['monitoring_active'] == true;
+      final rules = widget.linkableRules;
+      final linked = (_ios!['selected_applications'] as num?)?.toInt() ?? 0;
+      // An iPhone limit works only once the kid has picked that app in
+      // Apple's list on the iPhone. The phone reports how many it has.
+      if (authorized && !_iosCheckFailed && rules != null && linked < rules) {
+        return _Banner(
+          key: const ValueKey('ios-limits-waiting'),
+          warning: true,
+          title: s.iosLinkWaitingTitle(widget.childName),
+          subtitle: s.iosLinkWaitingBody(rules - linked, rules),
+          onTap: _load,
+        );
+      }
       // Like Android, a working phone gets no banner. The iPhone only reports
-      // when Safini is open, so an old report is normal, not a problem.
-      if (active && !_iosCheckFailed) return const SizedBox.shrink();
+      // when Safini is open, so an old report is normal, not a problem. With
+      // no rules there is nothing to link, so nothing needs attention.
+      if ((active || (authorized && rules == 0)) && !_iosCheckFailed) {
+        return const SizedBox.shrink();
+      }
       // Without Screen Time nothing is limited on the iPhone at all, so say
       // that and what fixes it, not a status label (SAF-191).
       final lastSeen = _iosLastSeen(context, reported);
@@ -203,6 +232,7 @@ class _EnforcementStatusCardState extends State<EnforcementStatusCard>
 /// unstyled list tile.
 class _Banner extends StatelessWidget {
   const _Banner({
+    super.key,
     required this.warning,
     required this.title,
     required this.onTap,

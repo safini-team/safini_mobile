@@ -15,6 +15,7 @@ class CatalogAppModel {
     this.defaultIsLimited = true,
     this.defaultCanRedeem = true,
     this.isDefaultForNewChild = false,
+    this.iosBundleId,
   });
 
   final String appSlug;
@@ -26,6 +27,9 @@ class CatalogAppModel {
   final bool defaultIsLimited;
   final bool defaultCanRedeem;
   final bool isDefaultForNewChild;
+
+  /// App Store bundle id for the public name and icon; null when unknown.
+  final String? iosBundleId;
 
   factory CatalogAppModel.fromJson(Map<String, dynamic> json) {
     int asInt(dynamic value, int fallback) =>
@@ -43,6 +47,7 @@ class CatalogAppModel {
       defaultIsLimited: json['default_is_limited'] as bool? ?? true,
       defaultCanRedeem: json['default_can_redeem'] as bool? ?? true,
       isDefaultForNewChild: json['is_default_for_new_child'] as bool? ?? false,
+      iosBundleId: json['ios_bundle_id'] as String?,
     );
   }
 }

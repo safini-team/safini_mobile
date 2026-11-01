@@ -39,6 +39,9 @@ class IosScreenTimeState {
               rules.map((r) => r['app_slug']).toList())
           .cast<String>()
           .toSet();
+  /// Limits the parent set that are not linked to an app on this iPhone yet.
+  Set<String> get pending =>
+      authorized ? required.difference(mapped) : const <String>{};
   bool get ready =>
       status["policy_loaded"] == true &&
       status["all_mapped"] == true &&

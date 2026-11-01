@@ -220,6 +220,15 @@ class _ParentLimitsViewState extends State<_ParentLimitsView> {
               EnforcementStatusCard(
                 key: ValueKey(selectedId),
                 childId: selectedId,
+                childName: selected?.nickname ?? '',
+                linkableRules: apps
+                    .where(
+                      (app) =>
+                          state.screenTime.limitMinutes != null ||
+                          app.isBlocked ||
+                          app.isLimited,
+                    )
+                    .length,
               ),
             Expanded(
               child: ParentLimitsView(

@@ -11876,6 +11876,86 @@ class S {
     );
   }
 
+  /// `Choose an app to limit. Then {name} opens Safini on the iPhone and taps the app once to turn its limit on.`
+  String iosCatalogIntro(Object name) {
+    return Intl.message(
+      'Choose an app to limit. Then $name opens Safini on the iPhone and taps the app once to turn its limit on.',
+      name: 'iosCatalogIntro',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Limits aren't on yet on {name}'s iPhone`
+  String iosLinkWaitingTitle(Object name) {
+    return Intl.message(
+      'Limits aren\'t on yet on $name\'s iPhone',
+      name: 'iosLinkWaitingTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Open Safini on your child's iPhone and tap each app to turn its limit on. Waiting: {waiting} of {total}.`
+  String iosLinkWaitingBody(Object waiting, Object total) {
+    return Intl.message(
+      'Open Safini on your child\'s iPhone and tap each app to turn its limit on. Waiting: $waiting of $total.',
+      name: 'iosLinkWaitingBody',
+      desc: '',
+      args: [waiting, total],
+    );
+  }
+
+  /// `Your parent set new limits. Tap to turn them on ({count})`
+  String iosKidPendingBanner(Object count) {
+    return Intl.message(
+      'Your parent set new limits. Tap to turn them on ($count)',
+      name: 'iosKidPendingBanner',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Turn on your limits`
+  String get iosKidLinkTitle {
+    return Intl.message(
+      'Turn on your limits',
+      name: 'iosKidLinkTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your parent set limits for these apps. Tap each one and pick the same app in the list that opens.`
+  String get iosKidLinkBody {
+    return Intl.message(
+      'Your parent set limits for these apps. Tap each one and pick the same app in the list that opens.',
+      name: 'iosKidLinkBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your parent set limits for these apps. They turn on by themselves on this iPhone.`
+  String get iosKidLinkListed {
+    return Intl.message(
+      'Your parent set limits for these apps. They turn on by themselves on this iPhone.',
+      name: 'iosKidLinkListed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick one app, not a whole category. If an app is not on this iPhone, skip it.`
+  String get iosKidLinkHint {
+    return Intl.message(
+      'Pick one app, not a whole category. If an app is not on this iPhone, skip it.',
+      name: 'iosKidLinkHint',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `The selected child changed. Close this rule and open it again.`
   String get appRuleChildChanged {
     return Intl.message(

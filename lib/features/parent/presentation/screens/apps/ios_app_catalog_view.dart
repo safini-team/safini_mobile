@@ -2,6 +2,8 @@ import 'package:dartz/dartz.dart' show Either;
 import 'package:flutter/material.dart';
 import 'package:safini/core/art/safini_art.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/app_icons/app_icon_tile.dart';
+import 'package:safini/core/app_icons/ios_app_metadata_cache.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/core/theme/app_typography.dart';
@@ -9,27 +11,32 @@ import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/parent/data/app_data.dart';
+import 'package:safini/features/models/domain/models/installed_app.dart';
+import 'package:safini/features/models/domain/models/ios_app_inventory.dart';
 import 'package:safini/features/parent/domain/models/catalog_app_model.dart';
 import 'package:safini/features/parent/domain/repositories/i_parent_app_usage_repository.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_apps_cubit.dart';
 import 'package:safini/features/parent/presentation/screens/apps/parent_limits_view.dart';
 import 'package:safini/features/parent/presentation/widgets/apps/app_limit_sheet.dart';
 
-/// Fallback when authorized iPhone inventory is unavailable. The catalog is
-/// explicitly labeled and never presented as a list of installed apps.
+/// What an iPhone parent picks from when the iPhone cannot list its apps,
+/// which is every phone outside the EU. The kid then links each picked app
+/// once in Safini on the iPhone; this is never shown as the installed list.
 class IosAppCatalogView extends StatefulWidget {
   const IosAppCatalogView({
     super.key,
     required this.childId,
     required this.childName,
     required this.repository,
-    this.inventoryNotice,
+    this.metadata,
   });
 
   final String childId;
   final String childName;
   final IParentAppUsageRepository repository;
-  final String? inventoryNotice;
+
+  /// Public App Store names and icons; defaults to the shared cache.
+  final IosAppMetadataCache? metadata;
 
   @override
   State<IosAppCatalogView> createState() => _IosAppCatalogViewState();
@@ -40,6 +47,35 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
       .repository
       .fetchCatalog();
   String _query = '';
+  Map<String, String> _icons = const {};
+  bool _iconsRequested = false;
+
+  /// App Store artwork by slug. A failed lookup keeps the emoji tiles.
+  Future<void> _loadIcons(List<CatalogAppModel> apps) async {
+    final metadata = widget.metadata ?? IosAppMetadataCache.shared;
+    final decorated = await metadata.enrich(
+      IosAppInventory(
+        apps: [
+          for (final app in apps)
+            if (app.iosBundleId ?? metadata.bundleForRule(app.appSlug)
+                case final String bundle)
+              InstalledApp(
+                packageName: bundle,
+                appName: app.displayName,
+                appSlug: app.appSlug,
+              ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    setState(() {
+      _icons = {
+        for (final app in decorated.apps)
+          if (app.appSlug != null && app.iconUrl != null)
+            app.appSlug!: app.iconUrl!,
+      };
+    });
+  }
 
   @override
   Widget build(BuildContext context) => FutureBuilder(
@@ -75,6 +111,10 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
 
   Widget _catalog(List<CatalogAppModel> apps) {
     final s = S.of(context);
+    if (!_iconsRequested) {
+      _iconsRequested = true;
+      _loadIcons(apps);
+    }
     final seen = <String>{};
     final filtered =
         apps
@@ -93,15 +133,11 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.gutter),
       children: [
-        if (widget.inventoryNotice != null) ...[
-          Text(
-            widget.inventoryNotice!,
-            key: const ValueKey('ios-inventory-unavailable'),
-            style: AppText.bodyRegular,
-          ),
-          const SizedBox(height: 16),
-        ],
-        Text(s.iosAppCatalogBody(widget.childName), style: AppText.bodyRegular),
+        Text(
+          s.iosCatalogIntro(widget.childName),
+          key: const ValueKey('ios-app-catalog-intro'),
+          style: AppText.bodyRegular,
+        ),
         const SizedBox(height: 16),
         TextField(
           key: const ValueKey('ios-app-catalog-search'),
@@ -123,11 +159,17 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
                   title: app.displayName.isEmpty
                       ? app.appSlug
                       : app.displayName,
-                  leading: SafiniArtImage.emoji(
-                    AppData.getEmojiForApp(app.displayName),
-                    size: 30,
-                    fallback: SafiniArt.phone,
-                  ),
+                  leading: _icons.containsKey(app.appSlug)
+                      ? AppIconTile(
+                          emoji: AppData.getEmojiForApp(app.displayName),
+                          iconUrl: _icons[app.appSlug],
+                          size: 30,
+                        )
+                      : SafiniArtImage.emoji(
+                          AppData.getEmojiForApp(app.displayName),
+                          size: 30,
+                          fallback: SafiniArt.phone,
+                        ),
                   trailing: const Icon(
                     Icons.chevron_right_rounded,
                     color: AppColors.textTertiary,
@@ -167,7 +209,7 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
         redeemCoinCost: existing?.redeemCoinCost ?? app.defaultRedeemCoinCost,
         redeemRewardMinutes:
             existing?.redeemRewardMinutes ?? app.defaultRedeemRewardMinutes,
-        iconUrl: existing?.iconUrl ?? app.iconUrl,
+        iconUrl: existing?.iconUrl ?? app.iconUrl ?? _icons[app.appSlug],
       ),
     );
     if (mounted) setState(() {});

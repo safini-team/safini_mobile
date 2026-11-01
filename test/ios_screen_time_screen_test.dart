@@ -82,6 +82,28 @@ class _SelectionNative extends ScreenTimeService {
   }
 }
 
+/// Synced once up front; the gate's own start must not refresh again inside
+/// the fake test clock.
+class _SyncedCubit extends IosScreenTimeCubit {
+  _SyncedCubit(super.native, super.dio);
+  bool _synced = false;
+  @override
+  Future<void> start(String childId) async {
+    if (_synced) return;
+    _synced = true;
+    await super.start(childId);
+  }
+}
+
+class _UnlinkedNative extends _SelectionNative {
+  _UnlinkedNative() {
+    status['required_slugs'] = <String>['youtube'];
+    status['rules'] = [
+      {'app_slug': 'youtube', 'display_name': 'YouTube'},
+    ];
+  }
+}
+
 void main() {
   for (final wrongUser in [false, true]) {
     testWidgets(
@@ -122,6 +144,61 @@ void main() {
       },
     );
   }
+  testWidgets('an unlinked limit is a banner, not a wall in front of the kid', (
+    tester,
+  ) async {
+    final session = _Session();
+    final native = _UnlinkedNative();
+    final dio = Dio()
+      ..interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (r, h) => h.resolve(
+            Response(
+              requestOptions: r,
+              data: r.method == 'GET'
+                  ? {
+                      'child_id': 'child',
+                      'apps': [
+                        {'app_slug': 'youtube', 'display_name': 'YouTube'},
+                      ],
+                    }
+                  : {},
+            ),
+          ),
+        ),
+      );
+    final cubit = _SyncedCubit(native, dio);
+    await tester.runAsync(() => cubit.start('child'));
+    getIt.registerSingleton<IosScreenTimeCubit>(cubit);
+    getIt.registerSingleton<ProfileController>(_Profiles());
+    addTearDown(() async {
+      await getIt.reset();
+      await cubit.close();
+      await session.close();
+      dio.close();
+    });
+    await tester.pumpWidget(
+      BlocProvider<AuthSessionCubit>.value(
+        value: session,
+        child: MaterialApp(
+          localizationsDelegates: const [S.delegate],
+          supportedLocales: S.delegate.supportedLocales,
+          home: const Scaffold(
+            body: IosScreenTimeGate(child: Text('kid shell')),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(cubit.state.ready, isFalse);
+    expect(cubit.state.pending, {'youtube'});
+    expect(find.text('kid shell'), findsOneWidget);
+    expect(find.byKey(const ValueKey('ios-pending-links')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('ios-pending-links')));
+    await tester.pumpAndSettle();
+    expect(find.byType(IosScreenTimeScreen), findsOneWidget);
+    expect(find.text('YouTube'), findsOneWidget);
+  });
   for (final locale in ['en', 'ru', 'uz', 'ky', 'kk']) {
     testWidgets(
       'invalid app selection preserves authorization and explains retry in $locale',

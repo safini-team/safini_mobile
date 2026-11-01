@@ -229,6 +229,9 @@ void main() {
     await pump(tester, iosInventory: true);
     expect(find.byType(IosAppCatalogView), findsOneWidget);
     expect(find.text('YouTube'), findsOneWidget);
+    // Plain next step for the parent, no EU / iOS-version caveats.
+    expect(find.byKey(const ValueKey('ios-app-catalog-intro')), findsOneWidget);
+    expect(find.textContaining('EU'), findsNothing);
     expect(repo.writes, isEmpty);
   });
 

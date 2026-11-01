@@ -98,6 +98,9 @@ class ParentAppBlockingService {
   /// Whether the child's phone is an iPhone, from its Screen Time report.
   /// iPhone inventory has its own authorized-data endpoint. An older Android
   /// snapshot must not be presented as the iPhone's list.
+  ///
+  /// Before either phone has reported, the parent's onboarding answer decides,
+  /// so an iPhone family can pick apps to limit before the kid installs Safini.
   Future<bool> isIosDevice(
     String childId, {
     DateTime? installedAppsUpdatedAt,
@@ -106,6 +109,12 @@ class ParentAppBlockingService {
       final response = await _dio.get<Map<String, dynamic>>(
         ApiConst.childScreenTimeStatus(childId),
       );
+      if (response.data == null && installedAppsUpdatedAt == null) {
+        final family = await _dio.get<Map<String, dynamic>>(
+          ApiConst.currentFamily,
+        );
+        return family.data?['kid_phone'] == 'ios';
+      }
       if (response.data?['platform'] != 'ios') return false;
       if (installedAppsUpdatedAt == null) return true;
       final iosUpdatedAt = DateTime.tryParse(
