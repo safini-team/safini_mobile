@@ -1,8 +1,9 @@
 name: CI
 
+# Pull requests and manual runs only. The PR already checked the merged diff,
+# and every job shares the one self-hosted runner, so a second run on main
+# only queues ahead of the next PR.
 on:
-  push:
-    branches: [main]
   pull_request:
   # Release preflight: run all checks regardless of the changed paths.
   workflow_dispatch:

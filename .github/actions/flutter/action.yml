@@ -22,4 +22,6 @@ runs:
           rm -rf "$root" && mv "$root.tmp" "$root" && rm -f "$zip"
         fi
         echo "$root/flutter/bin" >> "$GITHUB_PATH"
-        "$root/flutter/bin/flutter" --version --suppress-analytics | head -1
+        # sed reads all of the output; head -1 closed the pipe early and flutter
+        # died on the next write (Broken pipe) under pipefail.
+        "$root/flutter/bin/flutter" --version --suppress-analytics | sed -n 1p
