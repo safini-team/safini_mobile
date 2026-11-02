@@ -4,3 +4,6 @@
 "shield.open" = "Safini öffnen";
 "shield.app" = "Diese App";
 "shield.website" = "Diese Website";
+"shield.learn.title" = "%@ wird vorbereitet";
+"shield.learn.body" = "Safini richtet diese App ein. Tippe auf „Weiter“, um sie zu öffnen.";
+"shield.learn.continue" = "Weiter";

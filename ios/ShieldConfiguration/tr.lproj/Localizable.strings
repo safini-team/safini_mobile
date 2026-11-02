@@ -4,3 +4,6 @@
 "shield.open" = "Safini'yi aç";
 "shield.app" = "Bu uygulama";
 "shield.website" = "Bu web sitesi";
+"shield.learn.title" = "%@ hazırlanıyor";
+"shield.learn.body" = "Safini bu uygulamayı ayarlıyor. Açmak için Devam’a dokun.";
+"shield.learn.continue" = "Devam";

@@ -3,8 +3,35 @@ import ManagedSettingsUI
 import UIKit
 
 /// Apple's native layout, with the same mascot and Pine & Sand palette as
-/// Android's BlockOverlay. No policy, tokens, reports or networking here.
+/// Android's BlockOverlay. No reports or networking here. A category shield on
+/// an app Safini has not met is the learning shield: record the app's token,
+/// lift its shield, and say so instead of "resting".
 final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
+  /// Nil when this shield is a real block.
+  private func learn(_ application: Application) -> ShieldConfiguration? {
+    let store = ScreenTimeStore()
+    guard store.learningEnabled, let bundle = application.bundleIdentifier, !bundle.isEmpty,
+          let token = application.token,
+          !(store.policy?.globalBlocked { store.reached($0, minutes: $1) } ?? false) else { return nil }
+    store.learn(bundle: bundle, name: application.localizedDisplayName, token: token)
+    store.applyLearned(bundle: bundle)
+    return learningConfiguration(name: application.localizedDisplayName)
+  }
+
+  private func learningConfiguration(name: String?) -> ShieldConfiguration {
+    let name = name?.isEmpty == false ? name! : text("shield.app")
+    let pineDeep = UIColor(red: 16 / 255, green: 59 / 255, blue: 47 / 255, alpha: 1)
+    let sand = UIColor(red: 251 / 255, green: 250 / 255, blue: 246 / 255, alpha: 1)
+    return ShieldConfiguration(
+      backgroundBlurStyle: .dark,
+      backgroundColor: pineDeep,
+      icon: mascot(),
+      title: .init(text: String(format: text("shield.learn.title"), name), color: .white),
+      subtitle: .init(text: text("shield.learn.body"), color: .white.withAlphaComponent(0.78)),
+      primaryButtonLabel: .init(text: text("shield.learn.continue"), color: pineDeep),
+      primaryButtonBackgroundColor: sand)
+  }
+
   private func configuration(name: String?) -> ShieldConfiguration {
     let name = name?.isEmpty == false ? name! : text("shield.app")
     let pineDeep = UIColor(red: 16 / 255, green: 59 / 255, blue: 47 / 255, alpha: 1)
@@ -42,7 +69,7 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     configuration(name: application.localizedDisplayName)
   }
   override func configuration(shielding application: Application, in category: ActivityCategory) -> ShieldConfiguration {
-    configuration(name: application.localizedDisplayName)
+    learn(application) ?? configuration(name: application.localizedDisplayName)
   }
   override func configuration(shielding webDomain: WebDomain) -> ShieldConfiguration {
     configuration(name: text("shield.website"))

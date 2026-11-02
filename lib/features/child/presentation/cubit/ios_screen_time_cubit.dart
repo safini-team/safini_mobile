@@ -153,6 +153,21 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       if (generation != _generation) return;
       if (status.isEmpty) throw StateError('Native policy child mismatch');
       rules = incomingRules;
+      if (status['sync_configured'] != true &&
+          status['authorization'] == 'approved') {
+        // Lets the phone apply a parent's change from a silent push while
+        // Safini is closed. A failure here only delays that to the next sync.
+        try {
+          final issued = await dio.post<Map<String, dynamic>>(
+            '/v1/children/$childId/screen-time-sync-token',
+          );
+          if (generation != _generation) return;
+          final token = issued.data?['token'];
+          if (token is String && token.isNotEmpty) {
+            readStatus(await native.setPolicySync(dio.options.baseUrl, token));
+          }
+        } catch (_) {}
+      }
       try {
         inventory = await native.installedAppInventory(childId);
         if (generation != _generation) return;

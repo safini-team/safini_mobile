@@ -88,6 +88,7 @@ class _ParentInstalledAppsView extends StatelessWidget {
                         if (state.iosDevice) {
                           final inventory = state.iosInventory;
                           if (inventory != null &&
+                              !inventory.learned &&
                               (inventory.available ||
                                   inventory.updatedAt != null)) {
                             return _AppsList(
@@ -103,6 +104,9 @@ class _ParentInstalledAppsView extends StatelessWidget {
                             childId: childId,
                             childName: childName,
                             repository: getIt<IParentAppUsageRepository>(),
+                            learnedApps: inventory?.learned == true
+                                ? inventory!.apps
+                                : const [],
                           );
                         }
                         if (state.isEmpty) {

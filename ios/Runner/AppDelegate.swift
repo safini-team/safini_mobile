@@ -22,6 +22,24 @@ import UIKit
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
+  /// A silent push from the API when a parent changed this kid's rules.
+  /// Applied natively, so it lands while Safini is closed, like Android's poll.
+  override func application(
+    _ application: UIApplication,
+    didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+    fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+  ) {
+    guard userInfo["safini_sync"] as? String == "policy" else {
+      super.application(application, didReceiveRemoteNotification: userInfo,
+        fetchCompletionHandler: completionHandler)
+      return
+    }
+    let manager = ScreenTimeManager.shared
+    PolicySync.fetchAndApply(isMonitoring: { manager.monitoringNow() }) { applied in
+      DispatchQueue.main.async { completionHandler(applied ? .newData : .failed) }
+    }
+  }
+
   /// Lets Apple send Meta an anonymous install postback for App promotion
   /// campaigns. Keep a single owner of SKAN conversion values: Meta's SKAN
   /// reporter is disabled. Retried on the next launch until it succeeds.
@@ -263,6 +281,14 @@ import UIKit
         } catch { result(FlutterError(code: "policy_failed", message: error.localizedDescription, details: nil)) }
       case "releaseStatus":
         manager.whenAuthorizationSettled { result(manager.releaseStatus()) }
+      case "setPolicySync":
+        let arguments = call.arguments as? [String: Any] ?? [:]
+        guard let base = arguments["base_url"] as? String, let token = arguments["token"] as? String,
+              !token.isEmpty, URL(string: base) != nil else {
+          result(FlutterError(code: "sync_failed", message: "Invalid sync settings.", details: nil)); return
+        }
+        PolicySync.configure(baseURL: base, token: token)
+        result(manager.releaseStatus())
       case "selectRule":
         let slug = (call.arguments as? [String: Any])?["slug"] as? String ?? ""
         manager.selectRule(slug) { outcome in

@@ -64,6 +64,16 @@ class Native extends ScreenTimeService {
     return status;
   }
 
+  final List<String> syncTokens = [];
+  @override
+  Future<Map<String, dynamic>> setPolicySync(
+    String baseUrl,
+    String token,
+  ) async {
+    syncTokens.add(token);
+    return status = {...status, 'sync_configured': true};
+  }
+
   @override
   Future<ScreenTimeAuthStatus> requestAuthorization({
     ScreenTimeMember member = ScreenTimeMember.individual,
@@ -115,6 +125,35 @@ void main() {
     cubit = IosScreenTimeCubit(native, dio);
   });
   tearDown(() => cubit.close());
+  test('an approved iPhone gets a sync token once, for closed-app updates', () async {
+    native.status = {...native.status, 'sync_configured': false};
+    dio.interceptors.clear();
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (request, handler) {
+          requests.add(request);
+          handler.resolve(
+            Response(
+              requestOptions: request,
+              data: request.method == 'GET'
+                  ? {'child_id': 'child', 'apps': []}
+                  : request.path.endsWith('/screen-time-sync-token')
+                  ? {'token': 'tok'}
+                  : {},
+            ),
+          );
+        },
+      ),
+    );
+    await cubit.start('child');
+    expect(native.syncTokens, ['tok']);
+    await cubit.refresh();
+    expect(native.syncTokens, ['tok']);
+    expect(
+      requests.where((r) => r.path.endsWith('/screen-time-sync-token')),
+      hasLength(1),
+    );
+  });
   test(
     'every authorized installed app reaches the separate endpoint and binds locally',
     () async {

@@ -11886,6 +11886,36 @@ class S {
     );
   }
 
+  /// `On {name}'s iPhone`
+  String iosLearnedAppsTitle(Object name) {
+    return Intl.message(
+      'On $name\'s iPhone',
+      name: 'iosLearnedAppsTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Apps opened on this iPhone since Safini was set up.`
+  String get iosLearnedAppsHint {
+    return Intl.message(
+      'Apps opened on this iPhone since Safini was set up.',
+      name: 'iosLearnedAppsHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More apps`
+  String get iosMoreAppsTitle {
+    return Intl.message(
+      'More apps',
+      name: 'iosMoreAppsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Turn on your limits`
   String get iosKidLinkTitle {
     return Intl.message(

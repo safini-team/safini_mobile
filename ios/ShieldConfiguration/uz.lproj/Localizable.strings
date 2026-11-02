@@ -4,3 +4,6 @@
 "shield.open" = "Safini’ni ochish";
 "shield.app" = "Bu ilova";
 "shield.website" = "Bu sayt";
+"shield.learn.title" = "%@ tayyorlanmoqda";
+"shield.learn.body" = "Safini bu ilovani sozlamoqda. Ochish uchun «Davom etish»ni bosing.";
+"shield.learn.continue" = "Davom etish";

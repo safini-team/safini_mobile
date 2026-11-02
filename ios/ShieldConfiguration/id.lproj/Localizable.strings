@@ -4,3 +4,6 @@
 "shield.open" = "Buka Safini";
 "shield.app" = "Aplikasi ini";
 "shield.website" = "Situs web ini";
+"shield.learn.title" = "Menyiapkan %@";
+"shield.learn.body" = "Safini sedang menyiapkan aplikasi ini. Ketuk Lanjutkan untuk membukanya.";
+"shield.learn.continue" = "Lanjutkan";

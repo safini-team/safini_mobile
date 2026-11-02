@@ -25,6 +25,8 @@ final class ScreenTimeManager {
 
   /// Whether the daily activity is scheduled; nil when Screen Time has not
   /// answered within a second. Called on the main thread, so never unbounded.
+  func monitoringNow() -> Bool? { isMonitoring() }
+
   private func isMonitoring() -> Bool? {
     monitoringCheck.value(timeout: 1) {
       DeviceActivityCenter().activities.contains(ScreenTimeStore.activity)
@@ -82,7 +84,19 @@ final class ScreenTimeManager {
 
   /// Apple's additional data-access grant is required. Never serialize tokens
   /// into the bridge response or turn a failed enumeration into an empty list.
-  func installedAppInventory(childId: String, completion: @escaping (Result<[String: Any], Error>) -> Void) {
+  func installedAppInventory(childId: String, completion done: @escaping (Result<[String: Any], Error>) -> Void) {
+    // Without Apple's full list (outside the EU), report the apps the shield
+    // has learned: names and bundle ids only, never tokens.
+    let completion: (Result<[String: Any], Error>) -> Void = { outcome in
+      guard case .success(let inventory) = outcome, inventory["availability"] as? String != "available" else {
+        done(outcome); return
+      }
+      let learned = ScreenTimeStore().learned
+      guard !learned.isEmpty else { done(outcome); return }
+      done(.success(["availability": "learned", "apps": learned.prefix(1000).map { bundle, app in
+        ["bundle_identifier": bundle, "app_name": app.name]
+      }]))
+    }
     Task { @MainActor in
       let shared = ScreenTimeStore()
       guard shared.policy?.child_id == childId else {
@@ -275,48 +289,8 @@ private struct FamilyPickerContainer: View {
 
 extension ScreenTimeManager {
   func configurePolicy(_ data: Data) throws {
-    let incoming = try JSONDecoder().decode(ScreenTimePolicy.self, from: data)
-    guard incoming.apps.count <= 50,
-          Set(incoming.apps.map(\.app_slug)).count == incoming.apps.count,
-          incoming.apps.allSatisfy({ !$0.app_slug.isEmpty && $0.daily_limit_minutes >= 0 && $0.bonus_minutes >= 0 }),
-          incoming.global_limit_minutes.map({ $0 >= 0 && $0 <= 1440 }) ?? true,
-          TimeZone(identifier: incoming.family_timezone) != nil else {
-      throw NSError(domain: "Safini", code: 1, userInfo: [NSLocalizedDescriptionKey: "Invalid Screen Time policy."])
-    }
-    let shared = ScreenTimeStore()
-    let authorized = authorizationStatus() == "approved"
-    if let previous = shared.policy, previous.child_id != incoming.child_id {
-      guard !authorized else {
-        throw NSError(domain: "Safini", code: 2, userInfo: [NSLocalizedDescriptionKey: "Revoke Safini's Screen Time access in Settings before changing the Safini child account on this device."])
-      }
-      shared.resetAfterRevocation()
-    }
-    let previous = shared.policy
-    let previousSelections = shared.selections
-    var mapped = previousSelections
-    if authorized && shared.inventoryAvailable && shared.inventoryChildId == incoming.child_id {
-      for rule in incoming.apps {
-        if let selection = shared.inventorySelections[rule.app_slug] { mapped[rule.app_slug] = selection }
-      }
-    }
-    let mappingsChanged = mapped.contains { key, value in
-      previousSelections[key]?.applicationTokens != value.applicationTokens
-    }
-    shared.selections = mapped
-    shared.policy = incoming
-    guard authorized else { return }
-    if shared.allApplications.isEmpty {
-      // Retained selections still need cleanup when their rules are disabled.
-      shared.clearMonitoringForSavedSelections()
-      // Apps blocked by bundle id need no selection.
-      shared.refreshShields()
-      return
-    }
-    // No answer means the agent is stuck; reinstalling would block on it too.
-    if previous != incoming || mappingsChanged || isMonitoring() == false {
-      do { try shared.installMonitoring() }
-      catch { shared.policy = previous; shared.selections = previousSelections; throw error }
-    } else { shared.refreshShields() }
+    try ScreenTimeStore().configure(data, authorized: authorizationStatus() == "approved",
+      isMonitoring: { self.isMonitoring() })
   }
 
   /// Right after launch FamilyControls reports `.notDetermined` until it has
@@ -351,12 +325,15 @@ extension ScreenTimeManager {
   func releaseStatus() -> [String: Any] {
     let shared = ScreenTimeStore()
     let authorized = authorizationStatus() == "approved"
-    let mapped = shared.selections
-    let slugs = shared.policy?.apps.compactMap { mapped[$0.app_slug]?.applicationTokens.isEmpty == false ? $0.app_slug : nil } ?? []
+    let mapped = shared.mappedTokens
+    let slugs = shared.policy?.apps.compactMap { mapped[$0.app_slug]?.isEmpty == false ? $0.app_slug : nil } ?? []
     let required = shared.requiredAppSlugs
-    let allMapped = shared.policy != nil && required.allSatisfy {
-      mapped[$0]?.applicationTokens.isEmpty == false
-    }
+    let allMapped = shared.policy != nil && required.allSatisfy { mapped[$0]?.isEmpty == false }
+    // Apps the kid has not opened yet sit behind the learning shield, so a
+    // limit on them already holds; they start counting on the first open.
+    let learning = required.subtracting(slugs)
+    let counting = required.isEmpty || slugs.isEmpty
+      || (shared.monitorIsCurrent && isMonitoring() == true)
     if authorized { shared.refreshShields() }
     return [
       "child_id": shared.policy?.child_id ?? "",
@@ -376,8 +353,11 @@ extension ScreenTimeManager {
       "selected_categories": 0,
       "shield_active": authorized && shared.defaults.bool(forKey: "shieldActive"),
       // With nothing to count, every rule is applied by bundle id already.
-      "monitoring_active": authorized && shared.policy != nil && (required.isEmpty
-        || (allMapped && isMonitoring() == true)),
+      "monitoring_active": authorized && shared.policy != nil
+        && (allMapped || shared.learningEnabled) && counting,
+      "learning_slugs": learning.sorted(),
+      "learned_apps": shared.learned.count,
+      "sync_configured": PolicySync.token(shared) != nil,
       "global_blocked": shared.policy?.global_limit_minutes.map { $0 == 0 || shared.reached("@global", minutes: $0) } ?? false,
       "mapped_slugs": slugs,
     ]

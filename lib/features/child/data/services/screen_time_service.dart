@@ -134,6 +134,8 @@ class ScreenTimeService {
   Future<Map<String, dynamic>> releaseStatus() => _releaseCall('releaseStatus');
   Future<Map<String, dynamic>> configurePolicy(Map<String, dynamic> policy) =>
       _releaseCall('configurePolicy', policy);
+  Future<Map<String, dynamic>> setPolicySync(String baseUrl, String token) =>
+      _releaseCall('setPolicySync', {'base_url': baseUrl, 'token': token});
   Future<Map<String, dynamic>> selectRule(String slug) =>
       _releaseCall('selectRule', {'slug': slug});
 

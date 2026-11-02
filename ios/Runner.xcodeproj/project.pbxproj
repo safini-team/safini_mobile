@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0EDE58BCEDA14CCA8FEF7318 /* ScreenTimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 597EE795E7E9A73E2433D67C /* ScreenTimePolicy.swift */; };
+		779A5488B44D3DC03DC6A274 /* ScreenTimePolicyModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DC508C2919BEDF04EBADA4 /* ScreenTimePolicyModel.swift */; };
+		AA32BA4971ECFB38D0259935 /* ScreenTimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 597EE795E7E9A73E2433D67C /* ScreenTimePolicy.swift */; };
+		5CDB0FAC0FD19296E3D687F0 /* ScreenTimePolicyModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DC508C2919BEDF04EBADA4 /* ScreenTimePolicyModel.swift */; };
+		FD930BA0D6356F67E1B975DC /* ScreenTimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 597EE795E7E9A73E2433D67C /* ScreenTimePolicy.swift */; };
+		9448A921550C1FF2FE54F020 /* ScreenTimePolicyModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DC508C2919BEDF04EBADA4 /* ScreenTimePolicyModel.swift */; };
 		A9A49121B1EE4A158F2C8A21 /* MetaPurchaseMeasurement.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A49121B1EE4A158F2C8A22 /* MetaPurchaseMeasurement.swift */; };
 		A9A49121B1EE4A158F2C8A13 /* FacebookCore in Frameworks */ = {isa = PBXBuildFile; productRef = A9A49121B1EE4A158F2C8A12 /* FacebookCore */; };
 		61006D03913B49B9B247B4B1 /* shield-mascot.png in Resources */ = {isa = PBXBuildFile; fileRef = 61006D03913B49B9B247B4B2 /* shield-mascot.png */; };
@@ -732,6 +738,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FD930BA0D6356F67E1B975DC /* ScreenTimePolicy.swift in Sources */,
+				9448A921550C1FF2FE54F020 /* ScreenTimePolicyModel.swift in Sources */,
 				331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */,
 				61006D03913B49B9B247B4B3 /* ShieldActionExtension.swift in Sources */,
 			);
@@ -741,6 +749,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0EDE58BCEDA14CCA8FEF7318 /* ScreenTimePolicy.swift in Sources */,
+				779A5488B44D3DC03DC6A274 /* ScreenTimePolicyModel.swift in Sources */,
 				C9C1CC725661E03E3A412579 /* ShieldConfigurationExtension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -757,6 +767,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA32BA4971ECFB38D0259935 /* ScreenTimePolicy.swift in Sources */,
+				5CDB0FAC0FD19296E3D687F0 /* ScreenTimePolicyModel.swift in Sources */,
 				77817A4E760C7C7870DA6A87 /* ShieldActionExtension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

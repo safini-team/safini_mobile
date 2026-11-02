@@ -16,9 +16,14 @@ class IosAppInventory {
 
   bool get available => availability == 'available';
 
+  /// The apps Safini's shield met when the kid opened them: real names, but a
+  /// partial list that grows. Outside the EU this is all an iPhone can tell.
+  bool get learned => availability == 'learned';
+
   factory IosAppInventory.fromJson(Map<String, dynamic> json) {
     const statuses = {
       'available',
+      'learned',
       'permission_required',
       'unsupported',
       'unavailable',
@@ -29,7 +34,7 @@ class IosAppInventory {
         ? rawStatus as String
         : 'unavailable';
     final rawApps = json['apps'];
-    if (status == 'available' && rawApps is! List) {
+    if ((status == 'available' || status == 'learned') && rawApps is! List) {
       throw const FormatException(
         'A complete inventory must include its app list.',
       );
@@ -85,7 +90,7 @@ class IosAppInventory {
     'availability': availability == 'not_reported'
         ? 'unavailable'
         : availability,
-    if (available)
+    if (available || learned)
       'apps': [
         for (final app in apps)
           {'bundle_identifier': app.packageName, 'app_name': app.appName},

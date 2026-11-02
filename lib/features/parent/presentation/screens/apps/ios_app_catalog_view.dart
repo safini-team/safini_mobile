@@ -29,11 +29,16 @@ class IosAppCatalogView extends StatefulWidget {
     required this.childName,
     required this.repository,
     this.metadata,
+    this.learnedApps = const [],
   });
 
   final String childId;
   final String childName;
   final IParentAppUsageRepository repository;
+
+  /// Apps Safini's shield met on the kid's iPhone, with their real names.
+  /// Listed first; the curated catalog follows for apps not opened yet.
+  final List<InstalledApp> learnedApps;
 
   /// Public App Store names and icons; defaults to the shared cache.
   final IosAppMetadataCache? metadata;
@@ -109,15 +114,30 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
     ),
   );
 
-  Widget _catalog(List<CatalogAppModel> apps) {
+  Widget _catalog(List<CatalogAppModel> catalog) {
     final s = S.of(context);
+    final byBundle = {
+      for (final app in catalog)
+        if (app.iosBundleId != null) app.iosBundleId!: app,
+    };
+    final onPhone = <CatalogAppModel>[
+      for (final app in widget.learnedApps)
+        if (!app.alwaysAllowed && (app.appSlug ?? '').isNotEmpty)
+          byBundle[app.packageName] ??
+              CatalogAppModel(
+                appSlug: app.appSlug!,
+                displayName: app.appName,
+                iosBundleId: app.packageName,
+              ),
+    ];
+    final apps = [...onPhone, ...catalog];
     if (!_iconsRequested) {
       _iconsRequested = true;
       _loadIcons(apps);
     }
     final seen = <String>{};
-    final filtered =
-        apps
+    List<CatalogAppModel> matching(List<CatalogAppModel> source) =>
+        source
             .where((app) => app.appSlug.isNotEmpty && seen.add(app.appSlug))
             .where(
               (app) => '${app.displayName} ${app.appSlug}'
@@ -130,6 +150,8 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
               b.displayName.toLowerCase(),
             ),
           );
+    final learned = matching(onPhone);
+    final filtered = matching(catalog);
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.gutter),
       children: [
@@ -148,13 +170,31 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
           ),
         ),
         const SizedBox(height: 16),
-        if (filtered.isEmpty)
+        if (learned.isNotEmpty) ...[
+          Text(
+            s.iosLearnedAppsTitle(widget.childName),
+            key: const ValueKey('ios-learned-apps-title'),
+            style: AppText.section,
+          ),
+          const SizedBox(height: 4),
+          Text(s.iosLearnedAppsHint, style: AppText.meta),
+          const SizedBox(height: 8),
+          DsGroup(children: [for (final app in learned) _row(app)]),
+          const SizedBox(height: 20),
+          if (filtered.isNotEmpty) ...[
+            Text(s.iosMoreAppsTitle, style: AppText.section),
+            const SizedBox(height: 8),
+          ],
+        ],
+        if (filtered.isEmpty && learned.isEmpty)
           Text(s.iosAppCatalogNoMatch, style: AppText.meta)
-        else
-          DsGroup(
-            children: [
-              for (final app in filtered)
-                DsRow(
+        else if (filtered.isNotEmpty)
+          DsGroup(children: [for (final app in filtered) _row(app)]),
+      ],
+    );
+  }
+
+  Widget _row(CatalogAppModel app) => DsRow(
                   key: ValueKey('ios-app-catalog-${app.appSlug}'),
                   title: app.displayName.isEmpty
                       ? app.appSlug
@@ -174,13 +214,8 @@ class _IosAppCatalogViewState extends State<IosAppCatalogView> {
                     Icons.chevron_right_rounded,
                     color: AppColors.textTertiary,
                   ),
-                  onTap: () => _select(app),
-                ),
-            ],
-          ),
-      ],
-    );
-  }
+    onTap: () => _select(app),
+  );
 
   Future<void> _select(CatalogAppModel app) async {
     final cubit = context.read<ParentAppsCubit>();

@@ -4,3 +4,6 @@
 "shield.open" = "Safini қолданбасын ашу";
 "shield.app" = "Бұл қолданба";
 "shield.website" = "Бұл сайт";
+"shield.learn.title" = "%@ дайындалуда";
+"shield.learn.body" = "Safini бұл қолданбаны баптап жатыр. Ашу үшін «Жалғастыру» түймесін басыңыз.";
+"shield.learn.continue" = "Жалғастыру";
