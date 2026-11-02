@@ -1475,7 +1475,7 @@
   "iosAppCatalogSearchHint": "Поиск по каталогу приложений",
   "iosAppCatalogNoMatch": "По вашему запросу ничего не найдено.",
   "iosCatalogIntro": "Выберите приложение, которое нужно ограничить или заблокировать на iPhone. Ребёнок: {name}.",
-  "iosLearnedAppsTitle": "На iPhone {name}",
+  "iosLearnedAppsTitle": "На iPhone у {name}",
   "iosLearnedAppsHint": "Приложения, которые открывали на этом iPhone после настройки Safini.",
   "iosMoreAppsTitle": "Другие приложения",
   "iosKidLinkTitle": "Включи свои лимиты",

@@ -302,7 +302,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m119(name) =>
       "Выберите приложение, которое нужно ограничить или заблокировать на iPhone. Ребёнок: ${name}.";
 
-  static String m120(name) => "На iPhone ${name}";
+  static String m120(name) => "На iPhone у ${name}";
 
   static String m121(apps) => "${apps} · на сегодня всё";
 

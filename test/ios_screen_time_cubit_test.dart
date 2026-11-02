@@ -46,6 +46,7 @@ class Native extends ScreenTimeService {
     'policy_loaded': true,
     'all_mapped': true,
     'private_token': 'never-upload',
+    'sync_configured': true,
   };
   @override
   Future<Map<String, dynamic>> releaseStatus() async {
@@ -146,8 +147,10 @@ void main() {
       ),
     );
     await cubit.start('child');
+    await pumpEventQueue();
     expect(native.syncTokens, ['tok']);
     await cubit.refresh();
+    await pumpEventQueue();
     expect(native.syncTokens, ['tok']);
     expect(
       requests.where((r) => r.path.endsWith('/screen-time-sync-token')),

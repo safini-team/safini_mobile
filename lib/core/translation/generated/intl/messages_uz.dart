@@ -299,7 +299,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m119(name) =>
       "${name} iPhone’ida cheklanadigan yoki bloklanadigan ilovani tanlang.";
 
-  static String m120(name) => "${name} iPhone\'ida";
+  static String m120(name) => "${name} iPhoneʼida";
 
   static String m121(apps) => "${apps} · bugunga tamom";
 
@@ -1820,7 +1820,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Cheklovlaringni yoq",
     ),
     "iosLearnedAppsHint": MessageLookupByLibrary.simpleMessage(
-      "Safini sozlangandan keyin bu iPhone\'da ochilgan ilovalar.",
+      "Safini sozlangandan keyin bu iPhoneʼda ochilgan ilovalar.",
     ),
     "iosLearnedAppsTitle": m120,
     "iosMoreAppsTitle": MessageLookupByLibrary.simpleMessage("Boshqa ilovalar"),

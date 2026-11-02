@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/features/child/data/services/screen_time_service.dart';
@@ -58,6 +60,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
   String? _childId;
   int _generation = 0;
   bool _acting = false;
+  bool _issuingSyncToken = false;
   Future<void>? _refreshing;
   IosScreenTimeCubit(this.native, this.dio) : super(const IosScreenTimeState());
 
@@ -91,6 +94,25 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
     return future.whenComplete(() {
       if (generation == _generation) _refreshing = null;
     });
+  }
+
+  /// Lets the phone apply a parent's change from a silent push while Safini
+  /// is closed. Never holds up the sync; a failure retries on the next one.
+  Future<void> _issueSyncToken(int generation, String childId) async {
+    if (_issuingSyncToken) return;
+    _issuingSyncToken = true;
+    try {
+      final issued = await dio.post<Map<String, dynamic>>(
+        '/v1/children/$childId/screen-time-sync-token',
+      );
+      final token = issued.data?['token'];
+      if (generation == _generation && token is String && token.isNotEmpty) {
+        await native.setPolicySync(dio.options.baseUrl, token);
+      }
+    } catch (_) {
+    } finally {
+      _issuingSyncToken = false;
+    }
   }
 
   Future<void> _sync(int generation, String childId) async {
@@ -155,18 +177,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       rules = incomingRules;
       if (status['sync_configured'] != true &&
           status['authorization'] == 'approved') {
-        // Lets the phone apply a parent's change from a silent push while
-        // Safini is closed. A failure here only delays that to the next sync.
-        try {
-          final issued = await dio.post<Map<String, dynamic>>(
-            '/v1/children/$childId/screen-time-sync-token',
-          );
-          if (generation != _generation) return;
-          final token = issued.data?['token'];
-          if (token is String && token.isNotEmpty) {
-            readStatus(await native.setPolicySync(dio.options.baseUrl, token));
-          }
-        } catch (_) {}
+        unawaited(_issueSyncToken(generation, childId));
       }
       try {
         inventory = await native.installedAppInventory(childId);

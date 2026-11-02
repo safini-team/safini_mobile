@@ -190,6 +190,28 @@ void main() {
     }
   }
 
+  testWidgets('apps learned on the kid iPhone come first, then the catalog', (tester) async {
+    final inventory = IosAppInventory.fromJson({
+      'availability': 'learned',
+      'apps': [
+        {'bundle_identifier': 'com.axlebolt.standoff2', 'app_name': 'Standoff 2', 'app_slug': 'ios:com.axlebolt.standoff2'},
+        {'bundle_identifier': 'com.apple.MobileSMS', 'app_name': 'Messages', 'app_slug': 'ios:com.apple.MobileSMS', 'always_allowed': true},
+      ],
+    });
+    expect(inventory.learned, isTrue);
+    expect(inventory.available, isFalse);
+    expect(inventory.toRequest()['apps'], hasLength(2));
+    await pump(tester, iosInventory: true, report: inventory);
+    expect(find.byType(IosAppCatalogView), findsOneWidget);
+    expect(find.byKey(const ValueKey('ios-learned-apps-title')), findsOneWidget);
+    expect(find.text('Standoff 2'), findsOneWidget);
+    expect(find.text('Messages'), findsNothing);
+    expect(find.text(S.current.iosMoreAppsTitle), findsOneWidget);
+    final learnedRow = tester.getTopLeft(find.byKey(const ValueKey('ios-app-catalog-ios:com.axlebolt.standoff2')));
+    final catalogRow = tester.getTopLeft(find.byKey(const ValueKey('ios-app-catalog-roblox')));
+    expect(learnedRow.dy, lessThan(catalogRow.dy));
+  });
+
   testWidgets('the full iPhone list is searchable and saves a rule beyond the catalog', (tester) async {
     final inventory = IosAppInventory.fromJson({
       'availability': 'available', 'updated_at': '2026-10-20T12:00:00Z',

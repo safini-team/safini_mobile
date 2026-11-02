@@ -103,6 +103,7 @@ class _IosNative extends ScreenTimeService {
     'selected_applications': 1,
     'selected_categories': 0,
     'shield_active': false,
+    'sync_configured': true,
   };
   @override
   Future<Map<String, dynamic>> configurePolicy(Map<String, dynamic> policy) =>
