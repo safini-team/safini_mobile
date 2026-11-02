@@ -17,9 +17,18 @@ final class ScreenTimeManager {
   private var inventoryChildId: String?
   private var inventoryTokens: [String: ApplicationToken] = [:]
   private var authorizationWait: AnyCancellable?
+  private let monitoringCheck = BoundedCheck(label: "com.safini.app.device-activity")
 
   private init() {
     restoreSelection()
+  }
+
+  /// Whether the daily activity is scheduled; nil when Screen Time has not
+  /// answered within a second. Called on the main thread, so never unbounded.
+  private func isMonitoring() -> Bool? {
+    monitoringCheck.value(timeout: 1) {
+      DeviceActivityCenter().activities.contains(ScreenTimeStore.activity)
+    }
   }
 
   // MARK: - Authorization
@@ -303,7 +312,8 @@ extension ScreenTimeManager {
       shared.refreshShields()
       return
     }
-    if previous != incoming || mappingsChanged || !DeviceActivityCenter().activities.contains(ScreenTimeStore.activity) {
+    // No answer means the agent is stuck; reinstalling would block on it too.
+    if previous != incoming || mappingsChanged || isMonitoring() == false {
       do { try shared.installMonitoring() }
       catch { shared.policy = previous; shared.selections = previousSelections; throw error }
     } else { shared.refreshShields() }
@@ -367,7 +377,7 @@ extension ScreenTimeManager {
       "shield_active": authorized && shared.defaults.bool(forKey: "shieldActive"),
       // With nothing to count, every rule is applied by bundle id already.
       "monitoring_active": authorized && shared.policy != nil && (required.isEmpty
-        || (allMapped && DeviceActivityCenter().activities.contains(ScreenTimeStore.activity))),
+        || (allMapped && isMonitoring() == true)),
       "global_blocked": shared.policy?.global_limit_minutes.map { $0 == 0 || shared.reached("@global", minutes: $0) } ?? false,
       "mapped_slugs": slugs,
     ]

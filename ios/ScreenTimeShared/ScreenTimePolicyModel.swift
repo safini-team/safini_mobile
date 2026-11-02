@@ -96,3 +96,37 @@ struct ScreenTimeThresholdState {
     }
   }
 }
+
+/// Runs a blocking system call on its own queue and waits at most [timeout].
+/// DeviceActivityCenter answers through a synchronous call into Screen Time's
+/// UsageTrackingAgent; when that agent hung, Safini froze on its splash. A call
+/// still stuck from before is not started again, the last answer stands.
+final class BoundedCheck {
+  private let queue: DispatchQueue
+  private let lock = NSLock()
+  private var running = false
+  private var last: Bool?
+
+  init(label: String) { queue = DispatchQueue(label: label) }
+
+  /// The fresh answer, else the last one, else nil when there never was one.
+  func value(timeout: TimeInterval, _ check: @escaping () -> Bool) -> Bool? {
+    lock.lock()
+    if running { defer { lock.unlock() }; return last }
+    running = true
+    lock.unlock()
+    let done = DispatchSemaphore(value: 0)
+    queue.async {
+      let answer = check()
+      self.lock.lock()
+      self.last = answer
+      self.running = false
+      self.lock.unlock()
+      done.signal()
+    }
+    _ = done.wait(timeout: .now() + timeout)
+    lock.lock()
+    defer { lock.unlock() }
+    return last
+  }
+}

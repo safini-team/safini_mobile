@@ -141,4 +141,28 @@ final class ScreenTimePolicyTests: XCTestCase {
     let now = ISO8601DateFormatter().date(from: p.bonus_expires_at)!.addingTimeInterval(-1)
     XCTAssertEqual(p.allowance(p.apps[0], at: now), 1440)
   }
+
+  func testStuckCheckNeverBlocksTheCallerPastItsTimeout() {
+    let check = BoundedCheck(label: "test")
+    XCTAssertEqual(check.value(timeout: 1) { true }, true)
+    let release = DispatchSemaphore(value: 0)
+    let started = Date()
+    XCTAssertEqual(check.value(timeout: 0.2) { release.wait(); return false }, true)
+    // Still stuck: answered at once from the last value, no second call.
+    XCTAssertEqual(check.value(timeout: 5) { XCTFail("ran while stuck"); return false }, true)
+    XCTAssertLessThan(Date().timeIntervalSince(started), 1)
+    release.signal()
+    let fresh = expectation(description: "fresh")
+    DispatchQueue.global().asyncAfter(deadline: .now() + 0.2) {
+      XCTAssertEqual(check.value(timeout: 1) { false }, false)
+      fresh.fulfill()
+    }
+    wait(for: [fresh], timeout: 2)
+  }
+
+  func testCheckThatNeverAnsweredIsNil() {
+    let release = DispatchSemaphore(value: 0)
+    XCTAssertNil(BoundedCheck(label: "test").value(timeout: 0.1) { release.wait(); return true })
+    release.signal()
+  }
 }
