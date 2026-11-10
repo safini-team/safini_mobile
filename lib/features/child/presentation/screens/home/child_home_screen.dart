@@ -69,6 +69,7 @@ List<TodayGift> todayGifts(RewardStoreState store, int coins) {
           cost: cost,
           coins: coins,
           isAvatarItem: true,
+          characterId: item.slot == 'character' ? item.id : null,
         ),
   ]..sort((a, b) => a.cost.compareTo(b.cost));
   return [

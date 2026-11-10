@@ -99,10 +99,10 @@ class S {
     );
   }
 
-  /// `Safe screen time for smart kids 🌟`
+  /// `Safe screen time for smart kids`
   String get footerText {
     return Intl.message(
-      'Safe screen time for smart kids 🌟',
+      'Safe screen time for smart kids',
       name: 'footerText',
       desc: '',
       args: [],
@@ -197,6 +197,41 @@ class S {
   /// `Kazakh`
   String get kazakh {
     return Intl.message('Kazakh', name: 'kazakh', desc: '', args: []);
+  }
+
+  /// `Turkish`
+  String get turkish {
+    return Intl.message('Turkish', name: 'turkish', desc: '', args: []);
+  }
+
+  /// `Spanish`
+  String get spanish {
+    return Intl.message('Spanish', name: 'spanish', desc: '', args: []);
+  }
+
+  /// `Portuguese`
+  String get portuguese {
+    return Intl.message('Portuguese', name: 'portuguese', desc: '', args: []);
+  }
+
+  /// `German`
+  String get german {
+    return Intl.message('German', name: 'german', desc: '', args: []);
+  }
+
+  /// `French`
+  String get french {
+    return Intl.message('French', name: 'french', desc: '', args: []);
+  }
+
+  /// `Indonesian`
+  String get indonesian {
+    return Intl.message('Indonesian', name: 'indonesian', desc: '', args: []);
+  }
+
+  /// `Arabic`
+  String get arabic {
+    return Intl.message('Arabic', name: 'arabic', desc: '', args: []);
   }
 
   /// `My Profile`
@@ -363,39 +398,39 @@ class S {
     );
   }
 
-  /// `Good morning 👋`
+  /// `Good morning`
   String get goodMorning {
     return Intl.message(
-      'Good morning 👋',
+      'Good morning',
       name: 'goodMorning',
       desc: '',
       args: [],
     );
   }
 
-  /// `Good afternoon 👋`
+  /// `Good afternoon`
   String get goodAfternoon {
     return Intl.message(
-      'Good afternoon 👋',
+      'Good afternoon',
       name: 'goodAfternoon',
       desc: '',
       args: [],
     );
   }
 
-  /// `Good evening 👋`
+  /// `Good evening`
   String get goodEvening {
     return Intl.message(
-      'Good evening 👋',
+      'Good evening',
       name: 'goodEvening',
       desc: '',
       args: [],
     );
   }
 
-  /// `Good night 🌙`
+  /// `Good night`
   String get goodNight {
-    return Intl.message('Good night 🌙', name: 'goodNight', desc: '', args: []);
+    return Intl.message('Good night', name: 'goodNight', desc: '', args: []);
   }
 
   /// `Safini Parent`
@@ -785,9 +820,9 @@ class S {
     );
   }
 
-  /// `Buy it! 🎉`
+  /// `Buy it!`
   String get buyIt {
-    return Intl.message('Buy it! 🎉', name: 'buyIt', desc: '', args: []);
+    return Intl.message('Buy it!', name: 'buyIt', desc: '', args: []);
   }
 
   /// `Not enough coins!`
@@ -3372,6 +3407,26 @@ class S {
       name: 'typeItOnPhone',
       desc: '',
       args: [name],
+    );
+  }
+
+  /// `Send to {name}'s phone`
+  String sendCodeToPhone(Object name) {
+    return Intl.message(
+      'Send to $name\'s phone',
+      name: 'sendCodeToPhone',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Install Safini: {link}\nOpen it, choose "I'm a kid" and enter the code {code}.`
+  String pairingShareText(Object link, Object code) {
+    return Intl.message(
+      'Install Safini: $link\nOpen it, choose "I\'m a kid" and enter the code $code.',
+      name: 'pairingShareText',
+      desc: '',
+      args: [link, code],
     );
   }
 
@@ -6599,6 +6654,86 @@ class S {
     );
   }
 
+  /// `Keep Safini running`
+  String get limitsBatteryStep {
+    return Intl.message(
+      'Keep Safini running',
+      name: 'limitsBatteryStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your phone puts apps to sleep. Without this, limits stop working.`
+  String get finiWhyBattery {
+    return Intl.message(
+      'Your phone puts apps to sleep. Without this, limits stop working.',
+      name: 'finiWhyBattery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap Allow.`
+  String get kidSetupHintBattery {
+    return Intl.message(
+      'Tap Allow.',
+      name: 'kidSetupHintBattery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on autostart`
+  String get limitsAutostartStep {
+    return Intl.message(
+      'Turn on autostart',
+      name: 'limitsAutostartStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your phone closes apps on its own. Autostart lets Safini come back.`
+  String get finiWhyAutostart {
+    return Intl.message(
+      'Your phone closes apps on its own. Autostart lets Safini come back.',
+      name: 'finiWhyAutostart',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Find Safini, switch autostart on, then come back here.`
+  String get kidSetupHintAutostart {
+    return Intl.message(
+      'Find Safini, switch autostart on, then come back here.',
+      name: 'kidSetupHintAutostart',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Done, it's on`
+  String get kidSetupAutostartDone {
+    return Intl.message(
+      'Done, it\'s on',
+      name: 'kidSetupAutostartDone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Skip for now`
+  String get kidSetupSkip {
+    return Intl.message(
+      'Skip for now',
+      name: 'kidSetupSkip',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `This lets me see which app is open, so I can count time.`
   String get finiWhyUsage {
     return Intl.message(
@@ -7763,6 +7898,16 @@ class S {
     );
   }
 
+  /// `You pay on safini.fun through Paddle, our reseller. The subscription renews automatically at the same price until you cancel. Manage or cancel it in your Safini account on safini.fun.`
+  String get proLegalWeb {
+    return Intl.message(
+      'You pay on safini.fun through Paddle, our reseller. The subscription renews automatically at the same price until you cancel. Manage or cancel it in your Safini account on safini.fun.',
+      name: 'proLegalWeb',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Your family has Safini Pro`
   String get proActiveTitle {
     return Intl.message(
@@ -7920,6 +8065,26 @@ class S {
       name: 'freeLimitSeePro',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `{name}'s limits are paused`
+  String proLockedTitle(Object name) {
+    return Intl.message(
+      '$name\'s limits are paused',
+      name: 'proLockedTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Safini Pro has ended. The free plan covers one child, so {name}'s app limits, daily time and repeating tasks are paused. Nothing is deleted: with Pro, everything comes back as it was.`
+  String proLockedBody(Object name) {
+    return Intl.message(
+      'Safini Pro has ended. The free plan covers one child, so $name\'s app limits, daily time and repeating tasks are paused. Nothing is deleted: with Pro, everything comes back as it was.',
+      name: 'proLockedBody',
+      desc: '',
+      args: [name],
     );
   }
 
@@ -8904,6 +9069,111 @@ class S {
   /// `Earlier`
   String get finiDayEarlier {
     return Intl.message('Earlier', name: 'finiDayEarlier', desc: '', args: []);
+  }
+
+  /// `Notifications`
+  String get notificationsTitle {
+    return Intl.message(
+      'Notifications',
+      name: 'notificationsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mark all as read`
+  String get notificationsReadAll {
+    return Intl.message(
+      'Mark all as read',
+      name: 'notificationsReadAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing yet. Everything Safini sends you will show up here.`
+  String get notificationsEmpty {
+    return Intl.message(
+      'Nothing yet. Everything Safini sends you will show up here.',
+      name: 'notificationsEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hi, {name}!`
+  String interviewHi(Object name) {
+    return Intl.message(
+      'Hi, $name!',
+      name: 'interviewHi',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Hi!`
+  String get interviewHiNoName {
+    return Intl.message('Hi!', name: 'interviewHiNoName', desc: '', args: []);
+  }
+
+  /// `Share your experience with Safini in a 5-minute phone call. Leave your WhatsApp and we'll get in touch. As a thank-you, you get 1 month of Safini Pro free.`
+  String get interviewBodyFree {
+    return Intl.message(
+      'Share your experience with Safini in a 5-minute phone call. Leave your WhatsApp and we\'ll get in touch. As a thank-you, you get 1 month of Safini Pro free.',
+      name: 'interviewBodyFree',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share your experience with Safini in a 5-minute phone call. Leave your WhatsApp and we'll get in touch. As a thank-you, we'll add 1 month to your Safini Pro.`
+  String get interviewBodyPro {
+    return Intl.message(
+      'Share your experience with Safini in a 5-minute phone call. Leave your WhatsApp and we\'ll get in touch. As a thank-you, we\'ll add 1 month to your Safini Pro.',
+      name: 'interviewBodyPro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your number with the country code, for example +996 555 123 456.`
+  String get interviewBadNumber {
+    return Intl.message(
+      'Enter your number with the country code, for example +996 555 123 456.',
+      name: 'interviewBadNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send`
+  String get interviewSend {
+    return Intl.message('Send', name: 'interviewSend', desc: '', args: []);
+  }
+
+  /// `Not now`
+  String get interviewNotNow {
+    return Intl.message('Not now', name: 'interviewNotNow', desc: '', args: []);
+  }
+
+  /// `Thank you!`
+  String get interviewThanksTitle {
+    return Intl.message(
+      'Thank you!',
+      name: 'interviewThanksTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We'll message you on WhatsApp soon. Your month of Pro comes right after the call.`
+  String get interviewThanksBody {
+    return Intl.message(
+      'We\'ll message you on WhatsApp soon. Your month of Pro comes right after the call.',
+      name: 'interviewThanksBody',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Set {app} to {time} a day`
@@ -11259,11 +11529,103 @@ class S {
     );
   }
 
+  /// `{count, plural, one{1 year} other{{count} years}}`
+  String pwYears(num count) {
+    return Intl.plural(
+      count,
+      one: '1 year',
+      other: '$count years',
+      name: 'pwYears',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{price} a year`
+  String pwPerYear(Object price) {
+    return Intl.message(
+      '$price a year',
+      name: 'pwPerYear',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `{length} at a discount`
+  String pwIntroFor(Object length) {
+    return Intl.message(
+      '$length at a discount',
+      name: 'pwIntroFor',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `{first} for {length}, then {price} a year. Cancel any time.`
+  String pwUnderIntroYear(Object first, Object length, Object price) {
+    return Intl.message(
+      '$first for $length, then $price a year. Cancel any time.',
+      name: 'pwUnderIntroYear',
+      desc: '',
+      args: [first, length, price],
+    );
+  }
+
+  /// `{first} for {length}, then {price} a month. Cancel any time.`
+  String pwUnderIntroMonth(Object first, Object length, Object price) {
+    return Intl.message(
+      '$first for $length, then $price a month. Cancel any time.',
+      name: 'pwUnderIntroMonth',
+      desc: '',
+      args: [first, length, price],
+    );
+  }
+
+  /// `Code {code} applied`
+  String pwCodeApplied(Object code) {
+    return Intl.message(
+      'Code $code applied',
+      name: 'pwCodeApplied',
+      desc: '',
+      args: [code],
+    );
+  }
+
+  /// `Discount applied. The new price is on your plans.`
+  String get promoDiscountApplied {
+    return Intl.message(
+      'Discount applied. The new price is on your plans.',
+      name: 'promoDiscountApplied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Redeem an App Store code`
+  String get promoRedeemAppStore {
+    return Intl.message(
+      'Redeem an App Store code',
+      name: 'promoRedeemAppStore',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Secured by Apple`
   String get pwSecured {
     return Intl.message(
       'Secured by Apple',
       name: 'pwSecured',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Secure checkout by Paddle`
+  String get pwSecuredWeb {
+    return Intl.message(
+      'Secure checkout by Paddle',
+      name: 'pwSecuredWeb',
       desc: '',
       args: [],
     );
@@ -11399,6 +11761,16 @@ class S {
     return Intl.message(
       'In iPhone Settings, under your name and Subscriptions, in two taps. Cancel before the trial ends and you are never charged.',
       name: 'pwFaqCancelA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In your Safini account on safini.fun, in two taps. Safini Pro stays on until the end of the period you paid for.`
+  String get pwFaqCancelWebA {
+    return Intl.message(
+      'In your Safini account on safini.fun, in two taps. Safini Pro stays on until the end of the period you paid for.',
+      name: 'pwFaqCancelWebA',
       desc: '',
       args: [],
     );
@@ -11669,6 +12041,16 @@ class S {
     );
   }
 
+  /// `Pick your kid's phone, not yours`
+  String get introKidPhoneNotYours {
+    return Intl.message(
+      'Pick your kid\'s phone, not yours',
+      name: 'introKidPhoneNotYours',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Beta`
   String get introIphoneBetaBadge {
     return Intl.message(
@@ -11768,6 +12150,151 @@ class S {
       args: [],
     );
   }
+
+  /// `Apps in a separate space aren't limited`
+  String get separateSpaceTitle {
+    return Intl.message(
+      'Apps in a separate space aren\'t limited',
+      name: 'separateSpaceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your child's phone has a secure folder, private space, work profile or cloned apps. Safini can't see or limit apps there.`
+  String get separateSpaceBody {
+    return Intl.message(
+      'Your child\'s phone has a secure folder, private space, work profile or cloned apps. Safini can\'t see or limit apps there.',
+      name: 'separateSpaceBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About {time} spent there today`
+  String separateSpaceTime(Object time) {
+    return Intl.message(
+      'About $time spent there today',
+      name: 'separateSpaceTime',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Wait, a gift before you go`
+  String get giftTitle {
+    return Intl.message(
+      'Wait, a gift before you go',
+      name: 'giftTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini Pro is easier to judge after a couple of real weeks at home than from a price. So it's yours free for {length}, then you decide.`
+  String giftBody(Object length) {
+    return Intl.message(
+      'Safini Pro is easier to judge after a couple of real weeks at home than from a price. So it\'s yours free for $length, then you decide.',
+      name: 'giftBody',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `Fini runs the weekly plan`
+  String get giftRowPlan {
+    return Intl.message(
+      'Fini runs the weekly plan',
+      name: 'giftRowPlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tasks, rewards and screen time, set up for you`
+  String get giftRowPlanSub {
+    return Intl.message(
+      'Tasks, rewards and screen time, set up for you',
+      name: 'giftRowPlanSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every child, every app`
+  String get giftRowAll {
+    return Intl.message(
+      'Every child, every app',
+      name: 'giftRowAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No free-plan limits while you try`
+  String get giftRowAllSub {
+    return Intl.message(
+      'No free-plan limits while you try',
+      name: 'giftRowAllSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing to pay`
+  String get giftRowFree {
+    return Intl.message(
+      'Nothing to pay',
+      name: 'giftRowFree',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No card. It simply ends, nothing renews`
+  String get giftRowFreeSub {
+    return Intl.message(
+      'No card. It simply ends, nothing renews',
+      name: 'giftRowFreeSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Take {length} free`
+  String giftTake(Object length) {
+    return Intl.message(
+      'Take $length free',
+      name: 'giftTake',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `No thanks`
+  String get giftNoThanks {
+    return Intl.message('No thanks', name: 'giftNoThanks', desc: '', args: []);
+  }
+
+  /// `We'll remind you 2 days before it ends`
+  String get giftRemind {
+    return Intl.message(
+      'We\'ll remind you 2 days before it ends',
+      name: 'giftRemind',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini Pro is on. Enjoy!`
+  String get giftApplied {
+    return Intl.message(
+      'Safini Pro is on. Enjoy!',
+      name: 'giftApplied',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
@@ -11776,9 +12303,16 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
   List<Locale> get supportedLocales {
     return const <Locale>[
       Locale.fromSubtags(languageCode: 'en'),
+      Locale.fromSubtags(languageCode: 'ar'),
+      Locale.fromSubtags(languageCode: 'de'),
+      Locale.fromSubtags(languageCode: 'es'),
+      Locale.fromSubtags(languageCode: 'fr'),
+      Locale.fromSubtags(languageCode: 'id'),
       Locale.fromSubtags(languageCode: 'kk'),
       Locale.fromSubtags(languageCode: 'ky'),
+      Locale.fromSubtags(languageCode: 'pt'),
       Locale.fromSubtags(languageCode: 'ru'),
+      Locale.fromSubtags(languageCode: 'tr'),
       Locale.fromSubtags(languageCode: 'uz'),
     ];
   }

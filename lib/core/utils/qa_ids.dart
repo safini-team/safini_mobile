@@ -32,6 +32,7 @@ abstract final class QaIds {
   static const finiActivity = 'fini.activity';
 
   static const openSettings = 'settings.open';
+  static const openNotifications = 'notifications.open';
   static const settingsLanguage = 'settings.language';
 
   static String language(String code) => 'lang.$code';
@@ -59,6 +60,7 @@ abstract final class QaIds {
     finiRules,
     finiActivity,
     openSettings,
+    openNotifications,
     settingsLanguage,
   ];
 }

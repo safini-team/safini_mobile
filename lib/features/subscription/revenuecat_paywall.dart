@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/features/subscription/pro_store.dart';
 
 /// A paywall built in RevenueCat's paywall editor (SAF-297), shown when a
@@ -36,6 +37,7 @@ class RevenueCatPaywall extends StatelessWidget {
   final VoidCallback onPurchaseCancelled;
   final bool Function() isCurrentSession;
   final bool busy;
+
   /// Null on a hard paywall: RevenueCat shows no close button.
   final VoidCallback? onClose;
   final Map<String, String> variables;
@@ -53,33 +55,63 @@ class RevenueCatPaywall extends StatelessWidget {
               for (final MapEntry(:key, :value) in variables.entries)
                 key: CustomVariableValue.string(value),
             },
-            onPurchaseStarted: (_) {
-              if (context.mounted && isCurrentSession()) onPurchaseStarted();
+            onPurchaseStarted: (package) {
+              if (context.mounted && isCurrentSession()) {
+                trackMetaEvent(
+                  MetaEvent.checkoutStarted,
+                  productId: package.storeProduct.identifier,
+                );
+                onPurchaseStarted();
+              }
             },
             onPurchaseCancelled: () {
-              if (context.mounted && isCurrentSession()) onPurchaseCancelled();
+              if (context.mounted && isCurrentSession()) {
+                trackMetaEvent(MetaEvent.checkoutCancelled);
+                onPurchaseCancelled();
+              }
             },
-            onPurchaseCompleted: (_, _) {
-              if (context.mounted && isCurrentSession()) onPurchased();
+            onPurchaseCompleted: (_, transaction) {
+              if (context.mounted && isCurrentSession()) {
+                trackMetaTransaction(
+                  productId: transaction.productIdentifier,
+                  transactionId: transaction.transactionIdentifier,
+                );
+                onPurchased();
+              }
             },
             onRestoreCompleted: (customer) {
               if (context.mounted && isCurrentSession()) {
-                onRestored(hasPro: RevenueCatProStore.hasProEntitlement(customer));
+                trackMetaEvent(
+                  RevenueCatProStore.hasProEntitlement(customer)
+                      ? MetaEvent.restoreCompleted
+                      : MetaEvent.restoreEmpty,
+                );
+                onRestored(
+                  hasPro: RevenueCatProStore.hasProEntitlement(customer),
+                );
               }
             },
             onPurchaseError: (error) {
               if (!context.mounted || !isCurrentSession()) return;
               if (error.code == PurchasesErrorCode.paymentPendingError) {
+                trackMetaEvent(MetaEvent.checkoutPending);
                 onPending();
               } else {
+                trackMetaEvent(MetaEvent.checkoutFailed);
                 onError();
               }
             },
             onRestoreError: (_) {
-              if (context.mounted && isCurrentSession()) onError();
+              if (context.mounted && isCurrentSession()) {
+                trackMetaEvent(MetaEvent.restoreFailed);
+                onError();
+              }
             },
             onDismiss: () {
-              if (context.mounted && isCurrentSession() && !busy) onClose?.call();
+              if (context.mounted && isCurrentSession() && !busy) {
+                trackMetaEvent(MetaEvent.paywallClosed);
+                onClose?.call();
+              }
             },
           ),
         ),

@@ -16,6 +16,12 @@ import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/core/notifications/push_event.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
 import 'package:safini/core/notifications/push_shell.dart';
+import 'package:safini/core/code_push/code_push_info.dart';
+import 'package:safini/features/interview/interview_offer.dart';
+import 'package:safini/features/interview/interview_offer_screen.dart';
+import 'package:safini/core/notifications/push_service.dart';
+import 'package:safini/core/notifications/notification_inbox.dart';
+import 'package:dio/dio.dart';
 import 'package:safini/features/parent/presentation/cubit/home/home_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/home/home_state.dart';
 import 'package:safini/features/fini/presentation/cubit/fini_inbox_cubit.dart';
@@ -40,7 +46,11 @@ class ParentMainScreen extends StatefulWidget {
     PushDestination.parentTasks => 1,
     PushDestination.parentLimits => 2,
     PushDestination.parentFini => ParentTab.fini,
-    PushDestination.parentFamily => ParentTab.family,
+    PushDestination.parentFamily ||
+    PushDestination.parentPairChild ||
+    PushDestination.parentAddChild => ParentTab.family,
+    // The form opens over Today; see _startInterview.
+    PushDestination.parentInterview => 0,
     _ => null,
   };
 
@@ -56,6 +66,13 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     // The Family tab only needs to be shown; it refreshes on its own.
     consumedHere: const {PushDestination.parentFamily},
   );
+  // The bell on Today: its badge follows every push and every return.
+  late final NotificationInboxCubit _inbox = NotificationInboxCubit(
+    NotificationInboxService(getIt<Dio>()),
+  );
+  StreamSubscription<PushEvent>? _pushEvents;
+  StreamSubscription<PushTarget>? _interviewTaps;
+  bool _interviewOpen = false;
   late final ParentHomeCubit _home = ParentHomeCubit(
     initialIndex: _push.initialTab(0),
     initialChildId: getIt<PushDeepLinks>().pending?.childId,
@@ -66,10 +83,46 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _push.attach();
+    unawaited(_inbox.refreshCount());
+    _startInterview();
+    if (getIt.isRegistered<PushService>()) {
+      _pushEvents = getIt<PushService>().events.listen(
+        (_) => _inbox.refreshCount(),
+      );
+    }
     // Reads this family's plan and picks up App Store renewals and purchases
     // that were left unfinished.
     getIt<ProCubit>().start();
     _freeLimits = FreeLimitAlerts.instance.stream.listen(_onFreeLimit);
+  }
+
+  /// The day-3 interview offer (a month of Pro for a call). A tapped push or
+  /// bell row opens the form; otherwise the server says on launch whether to
+  /// show it, which is also how a parent the push missed still sees it.
+  void _startInterview() {
+    final links = getIt<PushDeepLinks>();
+    _interviewTaps = links.stream
+        .where((target) => target.destination == PushDestination.parentInterview)
+        .listen((_) {
+          links.take(PushDestination.parentInterview);
+          _openInterview();
+        });
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (links.take(PushDestination.parentInterview) != null) {
+        return _openInterview();
+      }
+      try {
+        final offer = await InterviewOfferService(getIt<Dio>()).fetch();
+        if (offer.show) await _openInterview(offer: offer);
+      } catch (_) {}
+    });
+  }
+
+  Future<void> _openInterview({InterviewOffer? offer}) async {
+    if (_interviewOpen || !mounted) return;
+    _interviewOpen = true;
+    await openInterviewOffer(context, offer: offer);
+    _interviewOpen = false;
   }
 
   StreamSubscription<FreeLimit>? _freeLimits;
@@ -99,7 +152,11 @@ class _ParentMainScreenState extends State<ParentMainScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _push.resumed();
+    if (state == AppLifecycleState.resumed) {
+      _push.resumed();
+      unawaited(_inbox.refreshCount());
+      unawaited(CodePushInfo.downloadIfNewer());
+    }
   }
 
   @override
@@ -107,6 +164,9 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     WidgetsBinding.instance.removeObserver(this);
     _freeLimits?.cancel();
     _push.dispose();
+    _pushEvents?.cancel();
+    _interviewTaps?.cancel();
+    _inbox.close();
     _home.close();
     super.dispose();
   }
@@ -116,6 +176,7 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: _home),
+        BlocProvider.value(value: _inbox),
         BlocProvider(create: (_) => getIt<ParentCubit>()..loadProfile()),
         // Hoisted so the Tasks tab and its badge read the same list.
         BlocProvider(create: (_) => getIt<ParentTasksCubit>()..loadAllTasks()),

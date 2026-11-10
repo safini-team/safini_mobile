@@ -2,7 +2,7 @@ name: safini
 description: "Safini - kids earn their screen time with Time Coins."
 publish_to: 'none'
 
-version: 1.1.3+52
+version: 1.1.8+64
 environment:
   sdk: ^3.10.7
 
@@ -66,6 +66,8 @@ flutter:
     - assets/icons/
     - assets/logo/
     - assets/mascot/
+    # Safini object art (no emoji anywhere): lib/core/art/safini_art.dart
+    - assets/art/
     - assets/env/app.env
     - shorebird.yaml
     # Illustrated avatar characters (SAF-201): assets/avatar/characters/char_NN.webp

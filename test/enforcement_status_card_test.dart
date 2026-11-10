@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:safini/core/di/injection.dart';
@@ -21,6 +22,7 @@ class _StatusAdapter implements HttpClientAdapter {
   int code = 200;
   int calls = 0;
   Map<String, dynamic>? ios;
+  Map<String, dynamic>? spaces;
   DateTime? installedAppsUpdatedAt;
 
   @override
@@ -46,7 +48,7 @@ class _StatusAdapter implements HttpClientAdapter {
             'apps': <dynamic>[],
             'updated_at': installedAppsUpdatedAt?.toIso8601String(),
           }
-        : {'status': status};
+        : {'status': status, 'spaces': ?spaces};
     return ResponseBody.fromString(
       jsonEncode(body),
       200,
@@ -60,12 +62,21 @@ class _StatusAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
-Future<void> pumpCard(WidgetTester tester, String childId) async {
+Future<void> pumpCard(
+  WidgetTester tester,
+  String childId, {
+  Locale locale = const Locale('en'),
+}) async {
   await tester.pumpWidget(
     MaterialApp(
-      localizationsDelegates: const [S.delegate],
+      localizationsDelegates: const [
+        S.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       supportedLocales: S.delegate.supportedLocales,
-      locale: const Locale('en'),
+      locale: locale,
       home: Scaffold(body: EnforcementStatusCard(childId: childId)),
     ),
   );
@@ -315,6 +326,82 @@ void main() {
     expect(find.text('iOS Screen Time · last reported status'), findsNothing);
     expect(
       find.textContaining('offline or has stopped reporting'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a separate space warns that its apps are not limited', (
+    tester,
+  ) async {
+    adapter.spaces = {
+      'count': 1,
+      'open': 1,
+      'kinds': ['secure_folder'],
+      'used_minutes': 80,
+    };
+    await pumpCard(tester, 'child-space');
+    expect(
+      find.text("Apps in a separate space aren't limited"),
+      findsOneWidget,
+    );
+    expect(find.textContaining("Safini can't see or limit"), findsOneWidget);
+    expect(
+      find.textContaining('About 1 h 20 m spent there today'),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
+  });
+
+  testWidgets('no time line until time in the space was measured', (
+    tester,
+  ) async {
+    adapter.spaces = {
+      'count': 2,
+      'open': 0,
+      'kinds': ['work', 'clone'],
+      'used_minutes': 0,
+    };
+    await pumpCard(tester, 'child-space-locked');
+    expect(
+      find.text("Apps in a separate space aren't limited"),
+      findsOneWidget,
+    );
+    expect(find.textContaining('spent there today'), findsNothing);
+  });
+
+  testWidgets('no separate space stays quiet', (tester) async {
+    adapter.spaces = {
+      'count': 0,
+      'open': 0,
+      'kinds': <String>[],
+      'used_minutes': 12,
+    };
+    await pumpCard(tester, 'child-no-space');
+    expect(find.byType(ListTile), findsNothing);
+  });
+
+  testWidgets('a separate space shows under a problem state', (tester) async {
+    adapter.status = 'offline';
+    adapter.spaces = {'count': 1, 'used_minutes': 5};
+    await pumpCard(tester, 'child-offline-space');
+    expect(find.byType(ListTile), findsNWidgets(2));
+    final offline = find.textContaining('offline or has stopped reporting');
+    final space = find.text("Apps in a separate space aren't limited");
+    expect(
+      tester.getTopLeft(space).dy,
+      greaterThan(tester.getTopLeft(offline).dy),
+    );
+  });
+
+  testWidgets('the separate-space warning in Russian', (tester) async {
+    adapter.spaces = {'count': 1, 'used_minutes': 45};
+    await pumpCard(tester, 'child-space-ru', locale: const Locale('ru'));
+    expect(
+      find.text('Приложения в отдельном пространстве не ограничены'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('Сегодня там провели около 45 м'),
       findsOneWidget,
     );
   });

@@ -14,19 +14,18 @@ class FriendSummary {
     required this.publicId,
     required this.nickname,
     required this.level,
-    required this.faceEmoji,
     required this.tasksDoneToday,
     required this.tasksTotalToday,
     required this.prizesClaimedCount,
-    this.accessoryEmoji,
+    this.characterId,
   });
 
   final String childId;
   final String publicId;
   final String nickname;
   final int level;
-  final String faceEmoji;
-  final String? accessoryEmoji;
+  /// The friend's penguin; null draws the fallback one.
+  final String? characterId;
   final int tasksDoneToday;
   final int tasksTotalToday;
   final int prizesClaimedCount;
@@ -43,8 +42,7 @@ class FriendSummary {
       publicId: (json['public_id'] ?? '').toString(),
       nickname: (json['nickname'] ?? '').toString(),
       level: (json['level'] as num?)?.toInt() ?? 1,
-      faceEmoji: look.faceEmoji,
-      accessoryEmoji: look.accessoryEmoji,
+      characterId: look.characterId,
       tasksDoneToday: (json['tasks_done_today'] as num?)?.toInt() ?? 0,
       tasksTotalToday: (json['tasks_total_today'] as num?)?.toInt() ?? 0,
       prizesClaimedCount: (json['prizes_claimed_count'] as num?)?.toInt() ?? 0,

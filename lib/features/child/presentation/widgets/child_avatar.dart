@@ -3,23 +3,22 @@ import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/utils/widgets/ds/ds_avatar.dart';
 
-/// The child's avatar: their face sticker on a colour disc, the equipped
-/// accessory in a white bubble at the corner, and optionally their level on a
-/// small pill under the chin. Drawn at 88pt on Me and smaller on Today; every
-/// part scales from [size].
+/// The child's penguin, and optionally their level on a small pill under the
+/// chin. Drawn at 88pt on Me and smaller on Today; every part scales from
+/// [size].
 class ChildAvatar extends StatelessWidget {
   const ChildAvatar({
     super.key,
-    required this.faceEmoji,
     required this.color,
-    this.accessoryEmoji,
+    this.characterId,
     this.level,
     this.size = 88,
   });
 
-  final String faceEmoji;
   final Color color;
-  final String? accessoryEmoji;
+
+  /// Null draws the fallback penguin, never an emoji.
+  final String? characterId;
 
   /// Shown as "★ 4" under the disc when set.
   final int? level;
@@ -35,12 +34,9 @@ class ChildAvatar extends StatelessWidget {
         children: [
           Positioned.fill(
             child: DsChildAvatar(
-              faceEmoji: faceEmoji,
-              accessoryEmoji: accessoryEmoji,
+              characterId: characterId,
               color: color,
               size: size,
-              showAccessory: true,
-              accessoryOnTop: level != null,
             ),
           ),
           if (level != null)

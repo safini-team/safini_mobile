@@ -170,6 +170,10 @@ const List<SafiniCharacter> safiniiCharacters = [
 
 const String defaultCharacterId = 'char_01';
 
+/// Drawn for a child with no saved character, so nobody is ever an emoji.
+/// The server gives a child with no gender the same one.
+const String fallbackCharacterId = 'char_02';
+
 SafiniCharacter? characterById(String id) {
   try {
     return safiniiCharacters.firstWhere((c) => c.id == id);

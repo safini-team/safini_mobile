@@ -119,7 +119,7 @@ def print_rules(local: Version) -> None:
     print("  make bump-patch    1.0.9+33 -> 1.0.10+34  (fixes)")
     print("  make bump-minor    1.0.9+33 -> 1.1.0+34   (features)")
     print("  make version-check CI / pre-PR guard vs origin/main")
-    print("  make build-android / make build-ios  bump-build, then release artifacts")
+    print("  make build-android / make build-ios  bump-build, Shorebird release, tag")
 
 
 def cmd_show(_: argparse.Namespace) -> None:

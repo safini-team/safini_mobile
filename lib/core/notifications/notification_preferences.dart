@@ -30,7 +30,7 @@ class NotificationPreferences {
   static const NotificationPreferences defaults = NotificationPreferences({
     AlertSwitch.taskSubmissions: true,
     AlertSwitch.limitReached: true,
-    AlertSwitch.weeklyDigest: false,
+    AlertSwitch.weeklyDigest: true,
   });
 
   final Map<AlertSwitch, bool> values;

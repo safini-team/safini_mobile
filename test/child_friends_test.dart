@@ -20,7 +20,7 @@ FriendSummary _friend({
     publicId: '100001',
     nickname: name,
     level: level,
-    faceEmoji: '😊',
+    characterId: 'char_02',
     tasksDoneToday: done,
     tasksTotalToday: total,
     prizesClaimedCount: prizes,
@@ -119,7 +119,7 @@ void main() {
             FriendCardData(
               childId: 'done',
               nickname: 'Mia',
-              faceEmoji: '😎',
+              characterId: 'char_01',
               color: AppColors.kidColor('done'),
               level: 4,
               tasksDoneToday: 3,
@@ -129,7 +129,6 @@ void main() {
             FriendCardData(
               childId: 'open',
               nickname: 'Leo',
-              faceEmoji: '😊',
               color: AppColors.kidColor('open'),
               level: 2,
               tasksDoneToday: 1,

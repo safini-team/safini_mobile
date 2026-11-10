@@ -39,8 +39,16 @@ class CheckSelectionTest(unittest.TestCase):
         self.assertTrue(plan['swift'])
         self.assertFalse(plan['flutter'] or plan['ios'] or plan['android'])
 
+    def test_meta_measurement_sources_and_tests_select_swift_checks(self):
+        source = select(['ios/MetaMeasurement/MetaPurchaseMeasurement.swift'])
+        self.assertTrue(source['swift'] and source['ios'])
+        tests = select(['test/meta_native/MetaPurchaseMeasurementTests.swift'])
+        self.assertTrue(tests['swift'])
+        self.assertFalse(tests['flutter'] or tests['ios'] or tests['android'])
+
     def test_native_bridges_and_startup_keep_both_builds(self):
         for path in ('lib/features/subscription/pro_store.dart', 'lib/main.dart',
+                     'lib/core/analytics/meta_app_events.dart',
                      'lib/core/notifications/foreground_notifications.dart',
                      'lib/features/child/data/services/screen_time_service.dart'):
             with self.subTest(path=path):

@@ -10,13 +10,21 @@ import 'package:safini/core/utils/widgets/ds/app_flags.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 
 /// PRD v4 §9.3: Uzbek (Latin), Russian, English, plus Kyrgyz and Kazakh
-/// (Cyrillic) for those markets. Every picker lists them in this order.
+/// (Cyrillic) for those markets, then the global launch languages. Every
+/// picker lists them in this order.
 const List<({String code, String label})> appLanguages = [
   (code: 'ru', label: 'Русский'),
   (code: 'en', label: 'English'),
   (code: 'ky', label: 'Кыргызча'),
   (code: 'uz', label: 'Oʻzbekcha'),
   (code: 'kk', label: 'Қазақша'),
+  (code: 'tr', label: 'Türkçe'),
+  (code: 'es', label: 'Español'),
+  (code: 'pt', label: 'Português'),
+  (code: 'de', label: 'Deutsch'),
+  (code: 'fr', label: 'Français'),
+  (code: 'id', label: 'Bahasa Indonesia'),
+  (code: 'ar', label: 'العربية'),
 ];
 
 String languageName(String code, S s) => switch (code) {
@@ -24,6 +32,13 @@ String languageName(String code, S s) => switch (code) {
   'ru' => s.russian,
   'ky' => s.kyrgyz,
   'kk' => s.kazakh,
+  'tr' => s.turkish,
+  'es' => s.spanish,
+  'pt' => s.portuguese,
+  'de' => s.german,
+  'fr' => s.french,
+  'id' => s.indonesian,
+  'ar' => s.arabic,
   _ => s.english,
 };
 

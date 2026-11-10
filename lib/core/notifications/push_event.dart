@@ -25,8 +25,11 @@ enum PushType {
   prizeDeclined('prize_declined'),
   signoutRequested('signout_requested'),
   setupReminder('setup_reminder'),
+  addChildReminder('add_child_reminder'),
+  comeback('comeback'),
   finiTrialEnding('fini_trial_ending'),
   storeTrialEnding('store_trial_ending'),
+  promoEnding('promo_ending'),
   finiTimeRequest('fini_time_request'),
   finiAppSorted('fini_app_sorted'),
   finiAppSort('fini_app_sort'),
@@ -40,7 +43,8 @@ enum PushType {
   signoutApproved('signout_approved'),
   signoutDenied('signout_denied'),
   dailyTasks('daily_tasks'),
-  friendAdded('friend_added');
+  friendAdded('friend_added'),
+  interviewInvite('interview_invite');
 
   const PushType(this.wire);
 
@@ -61,12 +65,18 @@ enum PushDestination {
   parentLimits,
   parentFini,
   parentFamily,
+  // On Family: the unpaired child's sheet with a fresh code to type or send.
+  parentPairChild,
+  // On Family: the add-child form.
+  parentAddChild,
+  // Not a tab: the parent shell opens the interview form over Today.
+  parentInterview,
   childToday,
   childTasks,
   childStore,
   childFriends;
 
-  bool get isParent => index <= parentFamily.index;
+  bool get isParent => index <= parentInterview.index;
 }
 
 class PushTarget {
@@ -144,19 +154,26 @@ class PushEvent {
     PushType.weeklyDigest ||
     PushType.prizeRequested ||
     PushType.wishRequested ||
+    PushType.comeback ||
     PushType.signoutRequested => PushTarget(
       PushDestination.parentToday,
       childId: childId,
     ),
-    // The unpaired child's card is on Family, with their code a tap away.
-    PushType.childConnected ||
-    PushType.parentJoined ||
-    PushType.setupReminder => PushTarget(
+    PushType.childConnected || PushType.parentJoined => PushTarget(
       PushDestination.parentFamily,
       childId: childId,
     ),
+    // Straight to a fresh code, not just the list it would be found in.
+    PushType.setupReminder => PushTarget(
+      PushDestination.parentPairChild,
+      childId: childId,
+    ),
+    PushType.addChildReminder => const PushTarget(
+      PushDestination.parentAddChild,
+    ),
     PushType.finiTrialEnding ||
     PushType.storeTrialEnding ||
+    PushType.promoEnding ||
     PushType.finiTimeRequest ||
     PushType.finiAppSorted ||
     PushType.finiAppSort ||
@@ -175,5 +192,8 @@ class PushEvent {
     PushType.prizeGiven ||
     PushType.prizeDeclined => const PushTarget(PushDestination.childStore),
     PushType.friendAdded => const PushTarget(PushDestination.childFriends),
+    PushType.interviewInvite => const PushTarget(
+      PushDestination.parentInterview,
+    ),
   };
 }

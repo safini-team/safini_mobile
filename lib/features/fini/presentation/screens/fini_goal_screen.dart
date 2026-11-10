@@ -413,9 +413,9 @@ class _WindowCard extends StatelessWidget {
   final ValueChanged<int> onDays;
 
   Future<FiniTime?> _pick(BuildContext context, FiniTime current) async {
-    final picked = await showTimePicker(
+    final picked = await showDsTimeWheel(
       context: context,
-      initialTime: TimeOfDay(hour: current.hour, minute: current.minute),
+      initial: TimeOfDay(hour: current.hour, minute: current.minute),
     );
     return picked == null ? null : FiniTime(picked.hour, picked.minute);
   }

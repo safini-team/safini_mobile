@@ -1,0 +1,3205 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a es locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'es';
+
+  static String m0(name) => "Añadir para ${name}";
+
+  static String m1(name) => "Añadir a la lista de ${name}";
+
+  static String m2(age, gender) => "${age} años • ${gender}";
+
+  static String m3(age) => "Edad: ${age}";
+
+  static String m4(app, minutes) => "${app} · ${minutes} min";
+
+  static String m5(minutes) => "${minutes} min";
+
+  static String m6(coins) => "Aprobar · pagar ${coins}";
+
+  static String m7(name) => "Aprobada por ${name}";
+
+  static String m8(when) => "Aprobada · ${when}";
+
+  static String m9(name) => "${name} pidió repetirla";
+
+  static String m10(time) => "${time} al día de media";
+
+  static String m11(count) =>
+      "${Intl.plural(count, one: '1 moneda', other: '${count} monedas')}";
+
+  static String m12(count) =>
+      "${Intl.plural(count, one: '1 tarea hecha', other: '${count} tareas hechas')}";
+
+  static String m13(time) =>
+      "Las apps gestionadas están en pausa hasta las ${time}.";
+
+  static String m14(time) => "Se reinicia: ${time}";
+
+  static String m15(name) => "Progreso de ${name}";
+
+  static String m16(done, total, coins) =>
+      "${done} de ${total} hechas hoy · ${coins} monedas esperando";
+
+  static String m17(name) => "El código de ${name} está listo";
+
+  static String m18(count) =>
+      "${Intl.plural(count, one: '${count} moneda', other: '${count} monedas')}";
+
+  static String m19(count) =>
+      "${Intl.plural(count, one: '1 moneda', other: '${count} monedas')}";
+
+  static String m20(count) =>
+      "${Intl.plural(count, one: '1 moneda', other: '${count} monedas')}";
+
+  static String m21(count) =>
+      "${Intl.plural(count, one: 'Premio de ${count} moneda', other: 'Premio de ${count} monedas')}";
+
+  static String m22(name) => "${name} · tiempo diario";
+
+  static String m23(time) => "Límite diario · ${time}";
+
+  static String m24(name) => "Editar a ${name}";
+
+  static String m25(date, time) => "Caduca: ${date}, ${time}";
+
+  static String m26(name) => "Todo lo que Fini hizo para ${name}";
+
+  static String m27(name) => "Añadir objetivo para ${name}";
+
+  static String m28(time) => "Permitir ${time} al día";
+
+  static String m29(time) =>
+      "Fini no sabe qué es. Hasta que elijas, las apps nuevas comparten ${time} al día.";
+
+  static String m30(time) => "Comparte los ${time} al día.";
+
+  static String m31(name, minutes) => "${name} pide ${minutes} minutos más";
+
+  static String m32(app, time) => "¿Bajar ${app} a ${time} al día?";
+
+  static String m33(app, time) => "¿Subir ${app} a ${time} al día?";
+
+  static String m34(goal) => "${goal}: se acabó el tiempo de hoy.";
+
+  static String m35(app) => "App nueva: ${app}. ¿Dónde va?";
+
+  static String m36(app, category) => "¿Poner ${app} en ${category}?";
+
+  static String m37(app, time) => "${app}: ${time} al día propios";
+
+  static String m38(app) => "Bloqueó ${app}";
+
+  static String m39(minutes) => "Dio ${minutes} min extra";
+
+  static String m40(app, time) => "Puso ${app} a ${time} al día";
+
+  static String m41(name) => "Envió una nota a ${name}";
+
+  static String m42(app, category) => "Movió ${app} a ${category}";
+
+  static String m43(app, category) => "Añadió ${app} a ${category}";
+
+  static String m44(app) => "Desbloqueó ${app}";
+
+  static String m45(minutes) => "Dar ${minutes} min";
+
+  static String m46(name) => "Ahora conectemos el teléfono de ${name}.";
+
+  static String m47(name) =>
+      "Fini empieza cuando el teléfono de ${name} esté conectado.";
+
+  static String m48(category) => "No es ${category}";
+
+  static String m49(name) => "Pausar Fini para ${name}";
+
+  static String m50(child) => "La semana de ${child}";
+
+  static String m51(name) => "Reactivar Fini para ${name}";
+
+  static String m52(minutes) => "Hasta ${minutes} min al día, una vez";
+
+  static String m53(name) => "Elige un objetivo para ${name} y yo me encargo.";
+
+  static String m54(name) =>
+      "Me encargo de ${name}. El próximo pasito, el lunes.";
+
+  static String m55(name) =>
+      "Estoy en pausa para ${name}. Todas las reglas siguen igual.";
+
+  static String m56(count) =>
+      "${Intl.plural(count, one: '1 cosa te necesita.', other: '${count} cosas te necesitan.')}";
+
+  static String m57(name) => "Te sugeriré cambios para ${name}; tú decides.";
+
+  static String m58(on, total) => "${on} de ${total} activados";
+
+  static String m59(count) =>
+      "${Intl.plural(count, zero: 'Nada todavía hoy', one: '1 cosa hoy', other: '${count} cosas hoy')}";
+
+  static String m60(count) =>
+      "${Intl.plural(count, one: 'Prueba gratis · queda ${count} día', other: 'Prueba gratis · quedan ${count} días')}";
+
+  static String m61(app, used, needed) =>
+      "${app}: ${used} hoy, la tarea pedía ${needed}.";
+
+  static String m62(count) =>
+      "${Intl.plural(count, one: '1 premio', other: '${count} premios')}";
+
+  static String m63(name) => "¿Quitar a ${name}?";
+
+  static String m64(count) =>
+      "${Intl.plural(count, one: '1 tarea hoy', other: '${count} tareas hoy')}";
+
+  static String m65(done, total) => "${done} de ${total}";
+
+  static String m66(length) =>
+      "Safini Pro se juzga mejor tras un par de semanas reales en casa que por su precio. Así que es tuyo gratis durante ${length} y luego decides.";
+
+  static String m67(length) => "Llévate ${length} gratis";
+
+  static String m68(target) => "Ir a ${target} ya";
+
+  static String m69(time) => "${time} al día";
+
+  static String m70(target) =>
+      "En el objetivo: ${target} al día. Lo mantengo así.";
+
+  static String m71(target) =>
+      "En iPhone no veo el tiempo de las apps, así que el objetivo se aplica tal cual: ${target} al día, sin pasos.";
+
+  static String m72(target) =>
+      "Empieza mañana con ${target}. Espera algo de resistencia los primeros días.";
+
+  static String m73(current, next, weeks) =>
+      "El límite de hoy es ${current}. El próximo lunes pasa a ${next}, el objetivo en ${weeks} semanas.";
+
+  static String m74(start, target, weeks) =>
+      "Ahora unos ${start} al día. Un pasito cada lunes, ${target} en ${weeks} semanas.";
+
+  static String m75(name) =>
+      "Empiezo a observar cuando se conecte el teléfono de ${name}.";
+
+  static String m76(seen, total, name) =>
+      "Observando: día ${seen} de ${total}. Luego el plan empieza con lo que ${name} usa de verdad.";
+
+  static String m77(from, to) => "Pantallas apagadas ${from}-${to}";
+
+  static String m78(n) => "sem ${n}";
+
+  static String m79(from, to) => "${from}-${to}";
+
+  static String m80(name) => "¿Limitar ${name}?";
+
+  static String m81(name) => "${name} está bloqueada";
+
+  static String m82(count) =>
+      "${Intl.plural(count, zero: 'Sin apps', one: '1 app', other: '${count} apps')}";
+
+  static String m83(name) =>
+      "Cuando ${name} abra Safini en su teléfono, sus apps aparecerán aquí.";
+
+  static String m84(name) =>
+      "Apple no deja que Safini lea la lista de apps del iPhone de ${name}, así que aún no se pueden elegir límites desde aquí.";
+
+  static String m85(date) => "Última sincronización ${date}";
+
+  static String m86(name) => "Todo lo instalado en el teléfono de ${name}";
+
+  static String m87(name) => "¡Hola, ${name}!";
+
+  static String m88(date) => "para el ${date}";
+
+  static String m89(date) => "Apps de ocio para el ${date}";
+
+  static String m90(count) =>
+      "${Intl.plural(count, one: '1 objetivo', other: '${count} objetivos')}";
+
+  static String m91(band) =>
+      "Fini los rellenó para alguien de ${band} años. Cambia lo que quieras con un toque.";
+
+  static String m92(count, name) =>
+      "${Intl.plural(count, one: 'Un plan le devuelve a ${name} cerca de 1 hora a la semana para dormir, estudiar y estar con amigos.', other: 'Un plan le devuelve a ${name} cerca de ${count} horas a la semana para dormir, estudiar y estar con amigos.')}";
+
+  static String m93(name) =>
+      "\"Ahora\" es tu estimación. Fini usa los datos reales de ${name} cuando el teléfono esté conectado.";
+
+  static String m94(name) =>
+      "Las tareas terminadas dan monedas. Apruebas con un toque y ${name} las gasta en minutos o regalos.";
+
+  static String m95(name) => "${name} gana tiempo extra";
+
+  static String m96(name) =>
+      "Instala Safini en el teléfono de ${name} y escanea el código. El plan empieza al momento.";
+
+  static String m97(name) => "Conecta el teléfono de ${name}";
+
+  static String m98(name) => "¿Qué teléfono usa ${name}?";
+
+  static String m99(name) =>
+      "Fini baja un poco el límite cada lunes para que ${name} se adapte. Empieza suave; puedes acelerar cualquier semana.";
+
+  static String m100(count) =>
+      "${Intl.plural(count, one: 'Un pasito cada lunes, 1 semana', other: 'Un pasito cada lunes, ${count} semanas')}";
+
+  static String m101(count) =>
+      "${Intl.plural(count, one: 'Pasos más grandes, 1 semana', other: 'Pasos más grandes, ${count} semanas')}";
+
+  static String m102(name) => "Plan de ${name}";
+
+  static String m103(time, date) => "${time} al día para el ${date}";
+
+  static String m104(time) => "${time} al día desde mañana";
+
+  static String m105(from, to, goals) => "${from} → ${to} al día · ${goals}";
+
+  static String m106(name) => "${name} · hoy";
+
+  static String m107(name, time) => "${name} llega a ${time} al día";
+
+  static String m108(band) => "Límites para ${band} años";
+
+  static String m109(from, to) => "Pasos de los lunes, de ${from} a ${to}";
+
+  static String m110(name) =>
+      "Basta con una estimación. Fini mide el número real cuando se conecte el teléfono de ${name}.";
+
+  static String m111(name) =>
+      "¿Cuánto tiempo pasa ${name} frente a pantallas un día de clase?";
+
+  static String m112(name) => "Fija los objetivos de ${name}";
+
+  static String m113(step, total) => "${step} de ${total}";
+
+  static String m114(time, name) => "Con ${time} al día, ${name} pasará";
+
+  static String m115(now, age, target, freed) =>
+      "Según tu respuesta: ${now} al día desde los ${age} hasta los 18. Un plan de ${target} al día libera ${freed} al día, 7 días a la semana.";
+
+  static String m116(count) =>
+      "${Intl.plural(count, one: '1 semana', other: '${count} semanas')}";
+
+  static String m117(years) => "${years} años";
+
+  static String m118(name) =>
+      "Elige una app del catálogo de Safini. ${name} vincula la app instalada correspondiente en la configuración de Tiempo de uso de su iPhone.";
+
+  static String m119(apps) => "${apps} · se acabó el tiempo por hoy";
+
+  static String m120(minutes) => "Pedir ${minutes} a tu padre o madre";
+
+  static String m121(parent, minutes) => "${parent} dijo que sí: +${minutes}";
+
+  static String m122(minutes) => "Sí: +${minutes}. Tus tareas están hechas.";
+
+  static String m123(limit) =>
+      "El plan de tu familia es ${limit} de juegos al día.";
+
+  static String m124(limit) => "El plan de tu familia es ${limit} al día.";
+
+  static String m125(limit) =>
+      "El plan de tu familia es ${limit} de scroll al día.";
+
+  static String m126(time) => "+${time} con monedas";
+
+  static String m127(name, time) => "A ${name} le queda ${time} hoy";
+
+  static String m128(time) => "Vuelve a las ${time}";
+
+  static String m129(time) => "${time} al día";
+
+  static String m130(time) => "Te quedan ${time} hoy";
+
+  static String m131(step, total) => "${step} de ${total}";
+
+  static String m132(name, time) => "${name} usó ${time} hoy";
+
+  static String m133(time) => "Pantallas en reposo hasta las ${time}";
+
+  static String m134(time) => "Hora de cenar hasta las ${time}";
+
+  static String m135(time) => "Hora de clase hasta las ${time}";
+
+  static String m136(name) => "Apps de ${name}";
+
+  static String m137(level) => "Héroe de nivel ${level}";
+
+  static String m138(level) => "Nivel ${level}";
+
+  static String m139(name) => "Teléfono de ${name} · hoy";
+
+  static String m140(count) =>
+      "${Intl.plural(count, one: '${count} minuto', other: '${count} minutos')}";
+
+  static String m141(minutes) => "Quedan ${minutes} min";
+
+  static String m142(minutes) => "Quedan ${minutes} min hoy";
+
+  static String m143(minutes) =>
+      "${Intl.plural(minutes, one: 'Queda 1 minuto', other: 'Quedan ${minutes} minutos')}";
+
+  static String m144(count) =>
+      "${Intl.plural(count, one: 'Falta 1 moneda', other: 'Faltan ${count} monedas')}";
+
+  static String m145(app) => "Sobre todo en ${app}";
+
+  static String m146(count) =>
+      "${Intl.plural(count, one: 'Racha de 1 día', other: 'Racha de ${count} días')}";
+
+  static String m147(name) => "¿Qué te gustaría cambiar para ${name}?";
+
+  static String m148(from, to) =>
+      "De ${from} a ${to}, las apps siguen cerradas.";
+
+  static String m149(name) =>
+      "Cuando se conecte el teléfono de ${name}, aprendo cómo es un día normal. Aún no cambia nada.";
+
+  static String m150(age) =>
+      "¿No sabes? Estos son los puntos de partida que sugerimos para ${age} años. Puedes cambiarlos cuando quieras.";
+
+  static String m151(day) => "Día ${day}";
+
+  static String m152(name) =>
+      "A donde quieres llegar. Fini lleva a ${name} paso a paso.";
+
+  static String m153(total) => "de ${total}";
+
+  static String m154(name, coins) => "${name} · pagado ${coins}";
+
+  static String m155(name) => "Instala Safini en el teléfono de ${name}";
+
+  static String m156(link, code) =>
+      "Instala Safini: ${link}\nÁbrela, elige \"Soy niño o niña\" y escribe el código ${code}.";
+
+  static String m157(percent) => "${percent} % para el siguiente nivel";
+
+  static String m158(name) => "¡El teléfono de ${name} está conectado!";
+
+  static String m159(to) => "El objetivo se aplica tal cual: ${to} al día.";
+
+  static String m160(from, to) =>
+      "${from} se agotó cada día la semana pasada. ¿Aflojar a ${to} durante una semana?";
+
+  static String m161(to) =>
+      "La semana pasada el límite nunca se agotó. ¿Pasar ya a ${to} al día?";
+
+  static String m162(to) => "Saltó al objetivo: ${to} al día.";
+
+  static String m163(to) => "El plan empezó en ${to} al día, tras observar.";
+
+  static String m164(from, to, target) =>
+      "Paso del lunes: de ${from} a ${to} al día, camino de ${target}.";
+
+  static String m165(used, limit) => "${used} de ${limit} hoy";
+
+  static String m166(limit) => "${limit} agotado hoy";
+
+  static String m167(coins) =>
+      "${coins} reservadas. Márcalo como entregado cuando se lo des.";
+
+  static String m168(name, prize) => "${name} pidió ${prize}";
+
+  static String m169(name) =>
+      "Cuando ${name} pide un regalo, sus monedas se reservan. Márcalo como entregado al dárselo, o recházalo y las monedas vuelven.";
+
+  static String m170(name) => "${name} lo pidió";
+
+  static String m171(name) =>
+      "Regalos de verdad para los que ${name} puede ahorrar monedas. Tú se los das.";
+
+  static String m172(name) => "Regalos de ${name}";
+
+  static String m173(date) => "Activo hasta el ${date}";
+
+  static String m174(name) =>
+      "Safini Pro terminó. El plan gratis cubre un solo hijo, así que los límites de apps, el tiempo diario y las tareas repetidas de ${name} están en pausa. No se borró nada: con Pro todo vuelve como estaba.";
+
+  static String m175(name) => "Los límites de ${name} están en pausa";
+
+  static String m176(price) => "${price} al mes";
+
+  static String m177(price) => "${price} al año";
+
+  static String m178(date) => "Se renueva el ${date}";
+
+  static String m179(percent) => "Ahorra un ${percent} %";
+
+  static String m180(count) =>
+      "${Intl.plural(count, one: '${count} día gratis', other: '${count} días gratis')}";
+
+  static String m181(count) =>
+      "${Intl.plural(count, one: '${count} mes gratis', other: '${count} meses gratis')}";
+
+  static String m182(trial, price) => "${trial} y después ${price}";
+
+  static String m183(date) => "Prueba gratis hasta el ${date}";
+
+  static String m184(count) =>
+      "${Intl.plural(count, one: '${count} semana gratis', other: '${count} semanas gratis')}";
+
+  static String m185(count) =>
+      "${Intl.plural(count, one: '${count} año gratis', other: '${count} años gratis')}";
+
+  static String m186(name) => "Qué cambia para ${name}";
+
+  static String m187(price) =>
+      "${price} por el mes. Cancela antes y no pagas nada.";
+
+  static String m188(price) =>
+      "${price} por el año. Cancela antes y no pagas nada.";
+
+  static String m189(code) => "Código ${code} aplicado";
+
+  static String m190(count) =>
+      "${Intl.plural(count, one: '1 día', other: '${count} días')}";
+
+  static String m191(name, target, date) =>
+      "Plan de ${name} · ${target} al día para el ${date}";
+
+  static String m192(length) => "${length} gratis";
+
+  static String m193(length) => "${length} con descuento";
+
+  static String m194(count) =>
+      "${Intl.plural(count, one: '1 mes', other: '${count} meses')}";
+
+  static String m195(price) => "${price} al mes";
+
+  static String m196(price) => "Solo ${price} a la semana";
+
+  static String m197(price) => "${price} al año";
+
+  static String m198(length) =>
+      "Tardes más tranquilas, gratis durante ${length}";
+
+  static String m199(length) => "Empieza el plan gratis durante ${length}";
+
+  static String m200(length) => "Prueba Safini Pro gratis durante ${length}";
+
+  static String m201(date) => "Hoy, ${date}";
+
+  static String m202(first, length, price) =>
+      "${first} durante ${length}, luego ${price} al mes. Cancela cuando quieras.";
+
+  static String m203(first, length, price) =>
+      "${first} durante ${length}, luego ${price} al año. Cancela cuando quieras.";
+
+  static String m204(price) => "${price} al mes. Cancela cuando quieras.";
+
+  static String m205(length, price) =>
+      "${length} gratis, luego ${price} al año. Cancela cuando quieras.";
+
+  static String m206(price) => "${price} al año. Cancela cuando quieras.";
+
+  static String m207(count) =>
+      "${Intl.plural(count, one: '1 año', other: '${count} años')}";
+
+  static String m208(name) =>
+      "Escríbelo en el teléfono nuevo de ${name}, en \"Soy niño o niña\". Monedas, tareas e historial pasan al nuevo, y el antiguo deja de tener límites.";
+
+  static String m209(cost, time) =>
+      "El niño puede gastar ${cost} monedas para desbloquear ${time} más allá del límite diario.";
+
+  static String m210(minutes) => "Quedan ${minutes} min";
+
+  static String m211(name) =>
+      "Se eliminará para siempre la cuenta de ${name} y todos sus datos, incluidas tareas, monedas y ajustes de apps. No se puede deshacer.";
+
+  static String m212(name) => "¿Eliminar la cuenta de ${name}?";
+
+  static String m213(name) => "La cuenta de ${name} se eliminó para siempre.";
+
+  static String m214(name) => "Guardar para ${name}";
+
+  static String m215(name) => "Guardado para ${name}";
+
+  static String m216(name) => "Enviar al teléfono de ${name}";
+
+  static String m217(time) => "Hoy pasó ahí cerca de ${time}";
+
+  static String m218(count) => "Ver las ${count} apps";
+
+  static String m219(code) => "Código ${code} · los límites se desactivan";
+
+  static String m220(name) => "${name} quiere cerrar sesión";
+
+  static String m221(count) =>
+      "${Intl.plural(count, one: 'Código incorrecto. Te queda 1 intento.', other: 'Código incorrecto. Te quedan ${count} intentos.')}";
+
+  static String m222(count) =>
+      "${Intl.plural(count, one: '1 tarea', other: '${count} tareas')}";
+
+  static String m223(app, used, needed) =>
+      "Fini: ${app}, ${used} de ${needed} hoy";
+
+  static String m224(note) => "Fini: ${note}";
+
+  static String m225(tasks, coins) => "${tasks} · ${coins}";
+
+  static String m226(scope, tasks) => "${scope} · ${tasks}";
+
+  static String m227(tasks, coins) => "Quedan ${tasks} - ${coins} por ganar";
+
+  static String m228(time) => "Quedan ${time}";
+
+  static String m229(time) => "${time} usado";
+
+  static String m230(count) => "Faltan ${count}";
+
+  static String m231(step, total) => "${step} de ${total}";
+
+  static String m232(name) =>
+      "Sin cargos sorpresa. Activa las notificaciones para recibir el aviso y los pedidos de tareas de ${name}.";
+
+  static String m233(date) => "${date}, 2 días antes";
+
+  static String m234(name) => "${name} pide tiempo";
+
+  static String m235(name, length) =>
+      "Fini lleva el plan de ${name} gratis durante ${length}. Si no ayuda en casa, no pagas nada.";
+
+  static String m236(name) =>
+      "Escríbelo en el teléfono de ${name}, en \"Soy niño o niña\".";
+
+  static String m237(used, limit) => "${used} usado / ${limit} límite";
+
+  static String m238(used) => "${used} · sin límite";
+
+  static String m239(used, limit) => "${used} de ${limit}";
+
+  static String m240(used, limit) => "${used} de ${limit} · excedido";
+
+  static String m241(time) => "${time} hoy";
+
+  static String m242(seconds) => "Quedan ${seconds} s";
+
+  static String m243(count) =>
+      "${Intl.plural(count, one: '1 en espera', other: '${count} en espera')}";
+
+  static String m244(name) => "Esperando el teléfono de ${name}…";
+
+  static String m245(name) =>
+      "Ponle un precio y entra en la tienda de ${name}.";
+
+  static String m246(name, prize) => "${name} desea ${prize}";
+
+  static String m247(name, coins) => "${name} · vale ${coins}";
+
+  static String m248(age) =>
+      "${Intl.plural(age, one: '1 año', other: '${age} años')}";
+
+  static String m249(count) =>
+      "${Intl.plural(count, one: 'Te falta 1 moneda.', other: 'Te faltan ${count} monedas.')}";
+
+  static String m250(name) => "${name} (tú)";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "achievements": MessageLookupByLibrary.simpleMessage("Logros"),
+    "activeTasks": MessageLookupByLibrary.simpleMessage("Tareas activas"),
+    "addAChild": MessageLookupByLibrary.simpleMessage("Añadir un hijo"),
+    "addAPrize": MessageLookupByLibrary.simpleMessage("Añadir regalo"),
+    "addAnApp": MessageLookupByLibrary.simpleMessage("Añadir una app"),
+    "addAnAppLimit": MessageLookupByLibrary.simpleMessage(
+      "Añadir límite de app",
+    ),
+    "addAnotherApp": MessageLookupByLibrary.simpleMessage("Añadir otra app"),
+    "addAnotherChild": MessageLookupByLibrary.simpleMessage("Añadir otro hijo"),
+    "addAppAction": MessageLookupByLibrary.simpleMessage("Añadir app"),
+    "addChild": MessageLookupByLibrary.simpleMessage("Añadir hijo"),
+    "addLimitAction": MessageLookupByLibrary.simpleMessage("Añadir límite"),
+    "addPhoto": MessageLookupByLibrary.simpleMessage("Añadir foto"),
+    "addPrizeFor": m0,
+    "addShort": MessageLookupByLibrary.simpleMessage("Añadir"),
+    "addToEveryonesList": MessageLookupByLibrary.simpleMessage(
+      "Añadir para todos",
+    ),
+    "addToList": m1,
+    "addToStore": MessageLookupByLibrary.simpleMessage("Añadir a la tienda"),
+    "admin": MessageLookupByLibrary.simpleMessage("Admin"),
+    "ageAndGender": m2,
+    "ageFieldLabel": MessageLookupByLibrary.simpleMessage("Edad"),
+    "ageLabel": m3,
+    "ageMustBeInteger": MessageLookupByLibrary.simpleMessage(
+      "La edad debe ser un número entero.",
+    ),
+    "ageRange": MessageLookupByLibrary.simpleMessage(
+      "La edad debe estar entre 0 y 18.",
+    ),
+    "ageRequired": MessageLookupByLibrary.simpleMessage(
+      "La edad es obligatoria.",
+    ),
+    "alertDigestSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Resumen del domingo por la tarde",
+    ),
+    "alertDigestTitle": MessageLookupByLibrary.simpleMessage("Resumen semanal"),
+    "alertLimitsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Cuando a un hijo se le acaba el tiempo",
+    ),
+    "alertLimitsTitle": MessageLookupByLibrary.simpleMessage(
+      "Límite alcanzado",
+    ),
+    "alertSaveFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo guardar. Revisa la conexión e inténtalo de nuevo.",
+    ),
+    "alertSubmissionsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Aviso en cuanto se envía una tarea",
+    ),
+    "alertSubmissionsTitle": MessageLookupByLibrary.simpleMessage(
+      "Nuevos envíos",
+    ),
+    "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
+      "Las alertas sobre la protección en el teléfono de un hijo siempre están activas.",
+    ),
+    "allCaughtUp": MessageLookupByLibrary.simpleMessage("Todo al día"),
+    "allDoneToday": MessageLookupByLibrary.simpleMessage("Todo listo por hoy"),
+    "allDoneTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Todas las tareas están aprobadas y las monedas ya están en tu cartera.",
+    ),
+    "allTasks": MessageLookupByLibrary.simpleMessage("Todas las tareas"),
+    "alwaysAllowedNoRedemption": MessageLookupByLibrary.simpleMessage(
+      "Siempre permitida · sin monedas",
+    ),
+    "appLimits": MessageLookupByLibrary.simpleMessage("Límites de apps"),
+    "appLimitsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Fija límites diarios de pantalla",
+    ),
+    "appLock": MessageLookupByLibrary.simpleMessage("Bloqueo de la app"),
+    "appLockChange": MessageLookupByLibrary.simpleMessage("Cambiar PIN"),
+    "appLockChanged": MessageLookupByLibrary.simpleMessage("PIN actualizado"),
+    "appLockConfirmNewPin": MessageLookupByLibrary.simpleMessage(
+      "Escribe el PIN nuevo otra vez",
+    ),
+    "appLockConfirmPin": MessageLookupByLibrary.simpleMessage(
+      "Escríbelo otra vez",
+    ),
+    "appLockCreatePin": MessageLookupByLibrary.simpleMessage(
+      "Elige un PIN de 4 dígitos",
+    ),
+    "appLockCurrentPin": MessageLookupByLibrary.simpleMessage(
+      "Escribe tu PIN actual",
+    ),
+    "appLockDisabled": MessageLookupByLibrary.simpleMessage(
+      "Bloqueo desactivado",
+    ),
+    "appLockEnabled": MessageLookupByLibrary.simpleMessage("Bloqueo activado"),
+    "appLockEnterPin": MessageLookupByLibrary.simpleMessage("Escribe tu PIN"),
+    "appLockForgot": MessageLookupByLibrary.simpleMessage(
+      "Cierra sesión y vuelve a entrar. Así se borra el PIN de este teléfono.",
+    ),
+    "appLockForgotAction": MessageLookupByLibrary.simpleMessage(
+      "¿Olvidaste la contraseña?",
+    ),
+    "appLockInvalidPin": MessageLookupByLibrary.simpleMessage("Usa 4 dígitos"),
+    "appLockLockout": MessageLookupByLibrary.simpleMessage(
+      "Demasiados intentos. Espera un momento.",
+    ),
+    "appLockMismatch": MessageLookupByLibrary.simpleMessage(
+      "Los PIN no coinciden. Inténtalo de nuevo.",
+    ),
+    "appLockNewPin": MessageLookupByLibrary.simpleMessage("Elige un PIN nuevo"),
+    "appLockOff": MessageLookupByLibrary.simpleMessage("Desactivado"),
+    "appLockOffHint": MessageLookupByLibrary.simpleMessage(
+      "Un PIN de 4 dígitos solo en este teléfono. Cierra sesión para restablecerlo.",
+    ),
+    "appLockOn": MessageLookupByLibrary.simpleMessage("Activado"),
+    "appLockSignOut": MessageLookupByLibrary.simpleMessage("Cerrar sesión"),
+    "appLockSignOutFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo cerrar sesión. Inténtalo de nuevo.",
+    ),
+    "appLockStorageError": MessageLookupByLibrary.simpleMessage(
+      "No se pudo guardar el PIN en este teléfono.",
+    ),
+    "appLockSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Pedir un PIN al abrir Safini",
+    ),
+    "appLockWrongPin": MessageLookupByLibrary.simpleMessage(
+      "Ese PIN no coincide",
+    ),
+    "appName": MessageLookupByLibrary.simpleMessage("SAFINI"),
+    "appRuleChildChanged": MessageLookupByLibrary.simpleMessage(
+      "Cambió el hijo seleccionado. Cierra esta regla y ábrela otra vez.",
+    ),
+    "appTimeItem": m4,
+    "appTimeMinutes": m5,
+    "appTimeTab": MessageLookupByLibrary.simpleMessage("Tiempo de apps"),
+    "approve": MessageLookupByLibrary.simpleMessage("Aprobar"),
+    "approvePayCoins": m6,
+    "approvedBy": m7,
+    "approvedLabel": MessageLookupByLibrary.simpleMessage("Aprobada"),
+    "approvedTaskConflict": MessageLookupByLibrary.simpleMessage(
+      "Las tareas aprobadas no se pueden editar ni eliminar.",
+    ),
+    "approvedWhen": m8,
+    "apps": MessageLookupByLibrary.simpleMessage("Apps"),
+    "arabic": MessageLookupByLibrary.simpleMessage("Árabe"),
+    "askForPrize": MessageLookupByLibrary.simpleMessage("Pedirlo"),
+    "askForSomethingNew": MessageLookupByLibrary.simpleMessage(
+      "Pide algo nuevo y tu padre o madre puede añadirlo a la tienda.",
+    ),
+    "askForThis": MessageLookupByLibrary.simpleMessage("Desbloquear"),
+    "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
+      "Si quieres eliminar tu cuenta, pídeselo a tu padre o madre.",
+    ),
+    "askToRedo": MessageLookupByLibrary.simpleMessage("Pedir que la repita"),
+    "askedToRedoBy": m9,
+    "askedToRedoLabel": MessageLookupByLibrary.simpleMessage(
+      "Se pidió repetir",
+    ),
+    "avatarItem": MessageLookupByLibrary.simpleMessage("Objeto de avatar"),
+    "avatarItemsTab": MessageLookupByLibrary.simpleMessage("Objetos de avatar"),
+    "avatarTabAccessories": MessageLookupByLibrary.simpleMessage("Accesorios"),
+    "avatarTabCharacters": MessageLookupByLibrary.simpleMessage("Personajes"),
+    "avatarTabHead": MessageLookupByLibrary.simpleMessage("Cabeza"),
+    "avatarTabVehicles": MessageLookupByLibrary.simpleMessage("Vehículos"),
+    "averagePerDay": m10,
+    "backToSignIn": MessageLookupByLibrary.simpleMessage(
+      "Volver a iniciar sesión",
+    ),
+    "badgeCoins": m11,
+    "badgeTasksDone": m12,
+    "badges": MessageLookupByLibrary.simpleMessage("Insignias"),
+    "blockCompletely": MessageLookupByLibrary.simpleMessage(
+      "Bloquear del todo",
+    ),
+    "blockSegment": MessageLookupByLibrary.simpleMessage("Bloquear"),
+    "bothParentsSee": MessageLookupByLibrary.simpleMessage(
+      "Todos los adultos invitados ven las mismas tareas y pueden aprobarlas.",
+    ),
+    "budgetEnabled": MessageLookupByLibrary.simpleMessage("Activado"),
+    "budgetExplanation": MessageLookupByLibrary.simpleMessage(
+      "Cuando se agota el presupuesto, las apps gestionadas se pausan. Los límites por app siguen aplicándose. Teléfono, Mensajes y las apps sin reglas de Safini siguen disponibles.",
+    ),
+    "budgetMinutesError": MessageLookupByLibrary.simpleMessage(
+      "Escribe un número entero de 0 a 1440.",
+    ),
+    "budgetMinutesHint": MessageLookupByLibrary.simpleMessage(
+      "0 minutos pausa las apps gestionadas.",
+    ),
+    "budgetNoFreeTime": MessageLookupByLibrary.simpleMessage(
+      "Sin tiempo libre",
+    ),
+    "budgetOffExplanation": MessageLookupByLibrary.simpleMessage(
+      "Solo se aplican los límites por app. Se conserva el uso de hoy.",
+    ),
+    "budgetPaused": MessageLookupByLibrary.simpleMessage(
+      "Las apps gestionadas están en pausa hasta el reinicio diario.",
+    ),
+    "budgetPausedUntil": m13,
+    "budgetRemaining": MessageLookupByLibrary.simpleMessage("Restante"),
+    "budgetResetAt": m14,
+    "budgetScope": MessageLookupByLibrary.simpleMessage(
+      "Para las apps gestionadas por Safini",
+    ),
+    "budgetUnavailable": MessageLookupByLibrary.simpleMessage(
+      "La información del presupuesto no está disponible. Desliza para actualizar.",
+    ),
+    "budgetUsageUnknown": MessageLookupByLibrary.simpleMessage(
+      "Los informes de uso para iPhone llegan pronto.",
+    ),
+    "budgetUsedToday": MessageLookupByLibrary.simpleMessage("Usado hoy"),
+    "buyIt": MessageLookupByLibrary.simpleMessage("¡Comprar!"),
+    "buyMoreTime": MessageLookupByLibrary.simpleMessage("Comprar más tiempo"),
+    "buysLabel": MessageLookupByLibrary.simpleMessage("Compra"),
+    "canBuyExtraTime": MessageLookupByLibrary.simpleMessage(
+      "Puede comprar tiempo extra",
+    ),
+    "canBuyExtraTimeHint": MessageLookupByLibrary.simpleMessage(
+      "Desactivado: el límite diario es final",
+    ),
+    "cancel": MessageLookupByLibrary.simpleMessage("Cancelar"),
+    "catAll": MessageLookupByLibrary.simpleMessage("Todas"),
+    "catFitness": MessageLookupByLibrary.simpleMessage("Deporte"),
+    "catHealth": MessageLookupByLibrary.simpleMessage("Salud"),
+    "catHome": MessageLookupByLibrary.simpleMessage("Casa"),
+    "catLearn": MessageLookupByLibrary.simpleMessage("Aprender"),
+    "catLogic": MessageLookupByLibrary.simpleMessage("Lógica"),
+    "catOther": MessageLookupByLibrary.simpleMessage("Otra"),
+    "catOutdoor": MessageLookupByLibrary.simpleMessage("Al aire libre"),
+    "catSchool": MessageLookupByLibrary.simpleMessage("Escuela"),
+    "categoryAll": MessageLookupByLibrary.simpleMessage("Todas"),
+    "categoryFitness": MessageLookupByLibrary.simpleMessage("Deporte"),
+    "categoryLearn": MessageLookupByLibrary.simpleMessage("Aprender"),
+    "categoryLogic": MessageLookupByLibrary.simpleMessage("Lógica"),
+    "changeAvatar": MessageLookupByLibrary.simpleMessage("Cambiar avatar"),
+    "changeLanguage": MessageLookupByLibrary.simpleMessage("Cambiar idioma"),
+    "changeOutfit": MessageLookupByLibrary.simpleMessage(
+      "Cambia ropa, pelo y más",
+    ),
+    "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Código para hijo",
+    ),
+    "childProgressTitle": m15,
+    "childTasksSubtitle": m16,
+    "childUpdatedSuccess": MessageLookupByLibrary.simpleMessage(
+      "Perfil actualizado.",
+    ),
+    "chooseFromLibrary": MessageLookupByLibrary.simpleMessage(
+      "Elegir de la galería",
+    ),
+    "chooseTaskBody": MessageLookupByLibrary.simpleMessage(
+      "Empieza con una rutina lista o crea la tuya.",
+    ),
+    "chooseTaskTitle": MessageLookupByLibrary.simpleMessage("Crear una tarea"),
+    "chooseYourRole": MessageLookupByLibrary.simpleMessage("Elige tu rol"),
+    "cleanTheRoom": MessageLookupByLibrary.simpleMessage("Ordenar el cuarto"),
+    "close": MessageLookupByLibrary.simpleMessage("Cerrar"),
+    "codeCopied": MessageLookupByLibrary.simpleMessage("Código copiado"),
+    "codeIsReady": m17,
+    "coinCount": m18,
+    "coinCountShort": m19,
+    "coins": MessageLookupByLibrary.simpleMessage("Monedas"),
+    "coinsCount": m20,
+    "coinsPaidAfterApproval": MessageLookupByLibrary.simpleMessage(
+      "Las monedas se pagan solo cuando apruebas. Las tareas que se repiten vuelven al día siguiente.",
+    ),
+    "coinsReward": m21,
+    "coinsText": MessageLookupByLibrary.simpleMessage("Monedas"),
+    "comingSoon": MessageLookupByLibrary.simpleMessage("¡Muy pronto!"),
+    "comingSoonSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Estamos añadiendo más cosas divertidas. ¡Vuelve más tarde!",
+    ),
+    "completeDailyQuests": MessageLookupByLibrary.simpleMessage(
+      "¡Completa tus misiones diarias para ganar más monedas!",
+    ),
+    "completed": MessageLookupByLibrary.simpleMessage("Completadas"),
+    "continueAction": MessageLookupByLibrary.simpleMessage("Continuar"),
+    "copy": MessageLookupByLibrary.simpleMessage("Copiar"),
+    "copyCode": MessageLookupByLibrary.simpleMessage("Copiar código"),
+    "costsLabel": MessageLookupByLibrary.simpleMessage("Cuesta"),
+    "createAnInviteCode": MessageLookupByLibrary.simpleMessage(
+      "Crear código de invitación",
+    ),
+    "createChildButton": MessageLookupByLibrary.simpleMessage("Crear perfil"),
+    "createChildInviteCode": MessageLookupByLibrary.simpleMessage(
+      "Crear código para hijo",
+    ),
+    "createChildProfileSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Completa los datos para añadir un hijo a tu familia.",
+    ),
+    "createChildProfileTitle": MessageLookupByLibrary.simpleMessage(
+      "Crear perfil de hijo",
+    ),
+    "createFamilyAction": MessageLookupByLibrary.simpleMessage(
+      "Crear una familia",
+    ),
+    "createFamilySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Crea un espacio familiar e invita a otros",
+    ),
+    "createOrJoinFamily": MessageLookupByLibrary.simpleMessage(
+      "Crea una familia o únete con un código de invitación.",
+    ),
+    "createParentInviteCode": MessageLookupByLibrary.simpleMessage(
+      "Crear código para padre o madre",
+    ),
+    "createTaskAddButton": MessageLookupByLibrary.simpleMessage("Añadir tarea"),
+    "createTaskCategoryDailyChore": MessageLookupByLibrary.simpleMessage(
+      "Tarea diaria",
+    ),
+    "createTaskCategoryEducational": MessageLookupByLibrary.simpleMessage(
+      "Educativa",
+    ),
+    "createTaskCategoryHobby": MessageLookupByLibrary.simpleMessage("Hobby"),
+    "createTaskCategoryOther": MessageLookupByLibrary.simpleMessage("Otra"),
+    "createTaskCategoryTitle": MessageLookupByLibrary.simpleMessage(
+      "Categoría",
+    ),
+    "createTaskNameHint": MessageLookupByLibrary.simpleMessage(
+      "p. ej. Ordena tu cuarto",
+    ),
+    "createTaskNameLabel": MessageLookupByLibrary.simpleMessage(
+      "Nombre de la tarea",
+    ),
+    "createTaskPickEmojiLabel": MessageLookupByLibrary.simpleMessage(
+      "Elige un emoji",
+    ),
+    "createTaskRewardLabel": MessageLookupByLibrary.simpleMessage(
+      "Premio (Monedas de Tiempo)",
+    ),
+    "createTaskSaveButton": MessageLookupByLibrary.simpleMessage("Guardar"),
+    "createTaskSheetTitle": MessageLookupByLibrary.simpleMessage("Nueva tarea"),
+    "customizeAvatar": MessageLookupByLibrary.simpleMessage(
+      "Personalizar avatar",
+    ),
+    "dailyAllowanceFor": m22,
+    "dailyChore": MessageLookupByLibrary.simpleMessage("Tarea diaria"),
+    "dailyLimit": MessageLookupByLibrary.simpleMessage("Límite diario"),
+    "dailyLimitAppRuleMeaning": MessageLookupByLibrary.simpleMessage(
+      "El límite propio de una app puede pararla antes.",
+    ),
+    "dailyLimitAvailableMeaning": MessageLookupByLibrary.simpleMessage(
+      "Teléfono, Mensajes y las apps sin reglas de Safini siguen disponibles.",
+    ),
+    "dailyLimitSharedMeaning": MessageLookupByLibrary.simpleMessage(
+      "Un solo tiempo compartido cubre todas las apps gestionadas por Safini.",
+    ),
+    "dailyLimitValue": m23,
+    "dateToday": MessageLookupByLibrary.simpleMessage("Hoy"),
+    "dateTomorrow": MessageLookupByLibrary.simpleMessage("Mañana"),
+    "dateYesterday": MessageLookupByLibrary.simpleMessage("Ayer"),
+    "dayStreak": MessageLookupByLibrary.simpleMessage("Racha de días"),
+    "deleteAccount": MessageLookupByLibrary.simpleMessage("Eliminar cuenta"),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "¿Eliminar la cuenta?",
+    ),
+    "deleteAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "Tu sesión ya no es válida. Vuelve a iniciar sesión antes de eliminar tu cuenta.",
+    ),
+    "deleteAccountParentConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "Tu cuenta y tus datos personales se eliminarán para siempre. Si eres el único padre o madre, también se eliminarán la familia y toda la actividad de los hijos. No se puede deshacer.",
+    ),
+    "deleteAccountRetry": MessageLookupByLibrary.simpleMessage(
+      "Ahora no se puede eliminar la cuenta. Inténtalo de nuevo.",
+    ),
+    "deleteTaskBody": MessageLookupByLibrary.simpleMessage(
+      "No se puede deshacer.",
+    ),
+    "deleteTaskButton": MessageLookupByLibrary.simpleMessage("Eliminar"),
+    "deleteTaskTitle": MessageLookupByLibrary.simpleMessage(
+      "¿Eliminar la tarea?",
+    ),
+    "deletingAccount": MessageLookupByLibrary.simpleMessage(
+      "Eliminando tu cuenta…",
+    ),
+    "detailsFieldLabel": MessageLookupByLibrary.simpleMessage("Detalles"),
+    "detailsSection": MessageLookupByLibrary.simpleMessage("Detalles"),
+    "displayNameFallback": MessageLookupByLibrary.simpleMessage("Este adulto"),
+    "doHomework": MessageLookupByLibrary.simpleMessage("Hacer los deberes"),
+    "doThisNext": MessageLookupByLibrary.simpleMessage("Lo siguiente"),
+    "doneAction": MessageLookupByLibrary.simpleMessage("Listo"),
+    "doneTaskSheetTitle": MessageLookupByLibrary.simpleMessage("Tarea hecha"),
+    "doneToday": MessageLookupByLibrary.simpleMessage("Hecho hoy"),
+    "earnMoreCoins": MessageLookupByLibrary.simpleMessage("Gana más monedas"),
+    "earnedToday": MessageLookupByLibrary.simpleMessage("Ganado hoy"),
+    "edit": MessageLookupByLibrary.simpleMessage("Editar"),
+    "editChild": MessageLookupByLibrary.simpleMessage("Editar hijo"),
+    "editMyProfile": MessageLookupByLibrary.simpleMessage("Editar mi perfil"),
+    "editName": m24,
+    "editPrize": MessageLookupByLibrary.simpleMessage("Editar regalo"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("Editar perfil"),
+    "editProfileSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Actualiza los datos de tu hijo.",
+    ),
+    "editTaskSheetTitle": MessageLookupByLibrary.simpleMessage("Editar tarea"),
+    "educational": MessageLookupByLibrary.simpleMessage("Educativa"),
+    "emailHint": MessageLookupByLibrary.simpleMessage("tu@ejemplo.com"),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Correo"),
+    "emailRequired": MessageLookupByLibrary.simpleMessage(
+      "Escribe un correo válido",
+    ),
+    "emailSignInDescription": MessageLookupByLibrary.simpleMessage(
+      "Usa el correo y la contraseña de una cuenta de Safini existente.",
+    ),
+    "emailSignInTitle": MessageLookupByLibrary.simpleMessage(
+      "Entrar con correo",
+    ),
+    "emptyActiveBody": MessageLookupByLibrary.simpleMessage(
+      "Añade una con el botón de abajo.",
+    ),
+    "emptyDoneBody": MessageLookupByLibrary.simpleMessage(
+      "Las tareas aprobadas aparecen aquí.",
+    ),
+    "emptyNoActiveTasks": MessageLookupByLibrary.simpleMessage(
+      "No hay tareas activas",
+    ),
+    "emptyNothingPaidYet": MessageLookupByLibrary.simpleMessage(
+      "Aún no se ha pagado nada",
+    ),
+    "emptyNothingToReview": MessageLookupByLibrary.simpleMessage(
+      "Nada que revisar",
+    ),
+    "emptyReviewBody": MessageLookupByLibrary.simpleMessage(
+      "Los nuevos envíos llegan aquí.",
+    ),
+    "enforcementActive": MessageLookupByLibrary.simpleMessage(
+      "Los límites de apps están activos",
+    ),
+    "enforcementAttention": MessageLookupByLibrary.simpleMessage(
+      "Los límites de apps necesitan atención en el teléfono del niño.",
+    ),
+    "enforcementNotConfigured": MessageLookupByLibrary.simpleMessage(
+      "Configura los límites de apps en el teléfono de tu hijo.",
+    ),
+    "enforcementOffline": MessageLookupByLibrary.simpleMessage(
+      "El dispositivo del niño está sin conexión o dejó de informar. Revisa el teléfono.",
+    ),
+    "enforcementSignedOut": MessageLookupByLibrary.simpleMessage(
+      "Tu hijo cerró sesión en Safini en su teléfono. Los límites están desactivados hasta que vuelva a entrar.",
+    ),
+    "enforcementUnknown": MessageLookupByLibrary.simpleMessage(
+      "No se pudo comprobar la protección. Toca para reintentar.",
+    ),
+    "english": MessageLookupByLibrary.simpleMessage("Inglés"),
+    "equipped": MessageLookupByLibrary.simpleMessage("PUESTO"),
+    "everyAppSetUp": MessageLookupByLibrary.simpleMessage(
+      "Todas las apps ya están configuradas",
+    ),
+    "everythingIsWithParent": MessageLookupByLibrary.simpleMessage(
+      "Todo está con tu padre o madre",
+    ),
+    "everythingSent": MessageLookupByLibrary.simpleMessage("Todo enviado"),
+    "expiresLabel": m25,
+    "expiresTonight": MessageLookupByLibrary.simpleMessage(
+      "Úsalo hoy, caduca a medianoche.",
+    ),
+    "extraAccessory": MessageLookupByLibrary.simpleMessage("Accesorio"),
+    "extraBackpack": MessageLookupByLibrary.simpleMessage("Mochila"),
+    "extraHair": MessageLookupByLibrary.simpleMessage("Pelo"),
+    "extraHead": MessageLookupByLibrary.simpleMessage("Cabeza"),
+    "extraOutfit": MessageLookupByLibrary.simpleMessage("Ropa"),
+    "extraVehicle": MessageLookupByLibrary.simpleMessage("Vehículo"),
+    "extrasFootnote": MessageLookupByLibrary.simpleMessage(
+      "Los extras cuestan monedas una sola vez. No cambian tus tareas.",
+    ),
+    "extrasSection": MessageLookupByLibrary.simpleMessage("Extras"),
+    "faceSection": MessageLookupByLibrary.simpleMessage("Cara"),
+    "family": MessageLookupByLibrary.simpleMessage("Familia"),
+    "familyAdmin": MessageLookupByLibrary.simpleMessage("Admin. de la familia"),
+    "familyDecisionSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Crea el espacio de tu familia e invita a tus hijos a ganar tiempo de pantalla.",
+    ),
+    "familyLabel": MessageLookupByLibrary.simpleMessage("Familia"),
+    "finiActAlone": MessageLookupByLibrary.simpleMessage(
+      "Dejar que Fini actúe solo",
+    ),
+    "finiActAloneSub": MessageLookupByLibrary.simpleMessage(
+      "Desactivado: cada cambio te espera como tarjeta",
+    ),
+    "finiActivity": MessageLookupByLibrary.simpleMessage("Actividad"),
+    "finiActivityEmpty": MessageLookupByLibrary.simpleMessage(
+      "Nada todavía. Lo que haga Fini aparece aquí, con Deshacer.",
+    ),
+    "finiActivitySub": m26,
+    "finiAddGoal": MessageLookupByLibrary.simpleMessage("Añadir objetivo"),
+    "finiAddGoalFor": m27,
+    "finiAllSet": MessageLookupByLibrary.simpleMessage(
+      "¡Todo listo! Gran comienzo.",
+    ),
+    "finiAllowApp": m28,
+    "finiAlwaysAsks": MessageLookupByLibrary.simpleMessage(
+      "Siempre te pregunta",
+    ),
+    "finiAppCantSort": m29,
+    "finiAppCategoryEducation": MessageLookupByLibrary.simpleMessage(
+      "Aprendizaje",
+    ),
+    "finiAppCategoryGames": MessageLookupByLibrary.simpleMessage("Juegos"),
+    "finiAppCategoryOther": MessageLookupByLibrary.simpleMessage("Sin límite"),
+    "finiAppCategoryShortVideo": MessageLookupByLibrary.simpleMessage(
+      "Vídeos cortos",
+    ),
+    "finiAppCategorySocial": MessageLookupByLibrary.simpleMessage("Redes"),
+    "finiAppCategoryVideo": MessageLookupByLibrary.simpleMessage("Vídeo"),
+    "finiAppSortedBlocked": MessageLookupByLibrary.simpleMessage(
+      "Ese tiempo está bloqueado por ahora, así que la app también.",
+    ),
+    "finiAppSortedShares": m30,
+    "finiApprove": MessageLookupByLibrary.simpleMessage("Aprobar"),
+    "finiAskApprove": MessageLookupByLibrary.simpleMessage(
+      "¿Aprobar esta tarea?",
+    ),
+    "finiAskCoins": MessageLookupByLibrary.simpleMessage(
+      "Monedas por encima del premio de una tarea",
+    ),
+    "finiAskGeneric": MessageLookupByLibrary.simpleMessage(
+      "Fini tiene una sugerencia",
+    ),
+    "finiAskGrant": m31,
+    "finiAskLimit": m32,
+    "finiAskRaise": MessageLookupByLibrary.simpleMessage(
+      "Subir cualquier límite",
+    ),
+    "finiAskRaiseLimit": m33,
+    "finiAskReason": m34,
+    "finiAskReject": MessageLookupByLibrary.simpleMessage("Rechazar una tarea"),
+    "finiAskSortApp": m35,
+    "finiAskSortedApp": m36,
+    "finiAskUnblock": MessageLookupByLibrary.simpleMessage(
+      "Desbloquear una app",
+    ),
+    "finiDayEarlier": MessageLookupByLibrary.simpleMessage("Antes"),
+    "finiDayToday": MessageLookupByLibrary.simpleMessage("Hoy"),
+    "finiDidAllowApp": m37,
+    "finiDidApprove": MessageLookupByLibrary.simpleMessage("Aprobó una tarea"),
+    "finiDidBlock": m38,
+    "finiDidGoal": MessageLookupByLibrary.simpleMessage("Preparó un objetivo"),
+    "finiDidGrant": m39,
+    "finiDidLimit": m40,
+    "finiDidMessage": m41,
+    "finiDidMoveApp": m42,
+    "finiDidReject": MessageLookupByLibrary.simpleMessage("Devolvió una tarea"),
+    "finiDidSortApp": m43,
+    "finiDidTasks": MessageLookupByLibrary.simpleMessage(
+      "Sugirió tareas nuevas",
+    ),
+    "finiDidUnblock": m44,
+    "finiDone": MessageLookupByLibrary.simpleMessage("Listo"),
+    "finiGive": m45,
+    "finiGoalsHeader": MessageLookupByLibrary.simpleMessage("Objetivos"),
+    "finiIosNote": MessageLookupByLibrary.simpleMessage(
+      "Los límites funcionan; los planes paso a paso necesitan Android por ahora.",
+    ),
+    "finiIosSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Los planes semanales con Fini aún no están en iPhone. Mientras tanto, los límites diarios y las tareas ya funcionan.",
+    ),
+    "finiIosSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini llega pronto al modo niño de iPhone",
+    ),
+    "finiKeepWithPro": MessageLookupByLibrary.simpleMessage(
+      "Continuar con Fini Pro",
+    ),
+    "finiNeedsProBody": MessageLookupByLibrary.simpleMessage(
+      "Tus límites y tareas ya funcionan. Empieza la prueba gratis y Fini baja el plan cada lunes.",
+    ),
+    "finiNeedsProTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini lleva el plan con Safini Pro",
+    ),
+    "finiNeedsYou": MessageLookupByLibrary.simpleMessage("Te necesita"),
+    "finiNeverNames": MessageLookupByLibrary.simpleMessage(
+      "Nunca el nombre ni las fotos del niño",
+    ),
+    "finiNewApp": MessageLookupByLibrary.simpleMessage("App nueva"),
+    "finiNextAppLock": MessageLookupByLibrary.simpleMessage(
+      "Pon un PIN para que solo tú abras Safini.",
+    ),
+    "finiNextChild": MessageLookupByLibrary.simpleMessage(
+      "Primero añadamos a tu hijo.",
+    ),
+    "finiNextLimit": MessageLookupByLibrary.simpleMessage(
+      "¿Cuánto tiempo de pantalla al día es suficiente?",
+    ),
+    "finiNextPhone": m46,
+    "finiNextPrize": MessageLookupByLibrary.simpleMessage(
+      "Añade un regalo por el que valga la pena ahorrar.",
+    ),
+    "finiNextTask": MessageLookupByLibrary.simpleMessage(
+      "Añade una primera tarea. Las tareas dan monedas.",
+    ),
+    "finiNoChild": MessageLookupByLibrary.simpleMessage(
+      "Añade a tu hijo para conocer a Fini.",
+    ),
+    "finiNotAGame": MessageLookupByLibrary.simpleMessage("No es un juego"),
+    "finiNotConnected": m47,
+    "finiNotInCategory": m48,
+    "finiNotNow": MessageLookupByLibrary.simpleMessage("Ahora no"),
+    "finiNotToday": MessageLookupByLibrary.simpleMessage("Hoy no"),
+    "finiOnItsOwn": MessageLookupByLibrary.simpleMessage("Por su cuenta"),
+    "finiPauseFor": m49,
+    "finiPauseNote": MessageLookupByLibrary.simpleMessage(
+      "Pausar mantiene todas las reglas como están.",
+    ),
+    "finiPausedBody": MessageLookupByLibrary.simpleMessage(
+      "La prueba gratis terminó. Todos los límites siguen como están.",
+    ),
+    "finiPausedTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini está descansando. Tus reglas siguen funcionando.",
+    ),
+    "finiPickGoal": MessageLookupByLibrary.simpleMessage("Elige un objetivo"),
+    "finiPromise": MessageLookupByLibrary.simpleMessage(
+      "Nunca aflojo un límite sin preguntarte.",
+    ),
+    "finiReportOverline": MessageLookupByLibrary.simpleMessage(
+      "Informe del domingo",
+    ),
+    "finiReportTitle": m50,
+    "finiResultAccepted": MessageLookupByLibrary.simpleMessage(
+      "Dijiste que sí",
+    ),
+    "finiResultDismissed": MessageLookupByLibrary.simpleMessage(
+      "Dijiste que no",
+    ),
+    "finiResultRefused": MessageLookupByLibrary.simpleMessage(
+      "No permitido, no se ejecutó",
+    ),
+    "finiResultUndone": MessageLookupByLibrary.simpleMessage("Deshecho"),
+    "finiResumeFor": m51,
+    "finiRuleLower": MessageLookupByLibrary.simpleMessage(
+      "Bajar límites según el plan",
+    ),
+    "finiRuleLowerSub": MessageLookupByLibrary.simpleMessage(
+      "Nunca más rápido que el ritmo que elegiste",
+    ),
+    "finiRulePhoto": MessageLookupByLibrary.simpleMessage("Revisar la foto"),
+    "finiRulePhotoSub": MessageLookupByLibrary.simpleMessage(
+      "Solo aprueba una foto clara; si no, te pregunta",
+    ),
+    "finiRuleSort": MessageLookupByLibrary.simpleMessage(
+      "Clasificar apps nuevas",
+    ),
+    "finiRuleSortSub": MessageLookupByLibrary.simpleMessage(
+      "Un juego nuevo recibe un límite al momento",
+    ),
+    "finiRuleTime": MessageLookupByLibrary.simpleMessage("Dar tiempo extra"),
+    "finiRuleTimeSub": m52,
+    "finiRuleUsage": MessageLookupByLibrary.simpleMessage(
+      "Aprobar tareas con prueba de la app",
+    ),
+    "finiRuleUsageSub": MessageLookupByLibrary.simpleMessage(
+      "¿10 min de Duolingo? Pagado. Se puede deshacer 24 h",
+    ),
+    "finiStatusNoGoals": m53,
+    "finiStatusOnTrack": m54,
+    "finiStatusPaused": m55,
+    "finiStatusPending": m56,
+    "finiStatusSuggest": m57,
+    "finiSwitchesOn": m58,
+    "finiThingsToday": m59,
+    "finiTrialPill": m60,
+    "finiTryPro": MessageLookupByLibrary.simpleMessage(
+      "Prueba Safini Pro gratis",
+    ),
+    "finiUndo": MessageLookupByLibrary.simpleMessage("Deshacer"),
+    "finiUsageProof": m61,
+    "finiWhatItCanDo": MessageLookupByLibrary.simpleMessage(
+      "Qué puede hacer Fini",
+    ),
+    "finiWhatItLookedAt": MessageLookupByLibrary.simpleMessage("Qué revisó"),
+    "finiWhyAdmin": MessageLookupByLibrary.simpleMessage(
+      "Para que Safini siga activo. Tu padre o madre se entera si se desactiva.",
+    ),
+    "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
+      "Tu teléfono cierra apps solo. El inicio automático deja que Safini vuelva.",
+    ),
+    "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
+      "Tu teléfono duerme las apps. Sin esto, los límites dejan de funcionar.",
+    ),
+    "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
+      "Así puedo pausar una app cuando se acaba el tiempo.",
+    ),
+    "finiWhyUsage": MessageLookupByLibrary.simpleMessage(
+      "Así veo qué app está abierta y puedo contar el tiempo.",
+    ),
+    "footerText": MessageLookupByLibrary.simpleMessage(
+      "Tiempo de pantalla seguro para niños listos",
+    ),
+    "free": MessageLookupByLibrary.simpleMessage("GRATIS"),
+    "freeLimitApps": MessageLookupByLibrary.simpleMessage(
+      "El plan gratuito limita cinco apps por hijo. Con Safini Pro puedes limitar todas.",
+    ),
+    "freeLimitChildren": MessageLookupByLibrary.simpleMessage(
+      "El plan gratuito incluye un hijo. Con Safini Pro puedes añadir a todos tus hijos.",
+    ),
+    "freeLimitParents": MessageLookupByLibrary.simpleMessage(
+      "El plan gratuito incluye un adulto. Con Safini Pro otro adulto puede unirse a tu familia.",
+    ),
+    "freeLimitSeePro": MessageLookupByLibrary.simpleMessage("Ver Safini Pro"),
+    "freeLimitTasks": MessageLookupByLibrary.simpleMessage(
+      "El plan gratuito repite cinco tareas por hijo. Con Safini Pro todas pueden repetirse.",
+    ),
+    "freeLimitTitle": MessageLookupByLibrary.simpleMessage(
+      "Es el límite del plan gratuito",
+    ),
+    "freeLimitWeb": MessageLookupByLibrary.simpleMessage(
+      "Los planes se gestionan en tu cuenta de Safini.",
+    ),
+    "french": MessageLookupByLibrary.simpleMessage("Francés"),
+    "fri": MessageLookupByLibrary.simpleMessage("VIE"),
+    "friends": MessageLookupByLibrary.simpleMessage("Amigos"),
+    "friendsAdd": MessageLookupByLibrary.simpleMessage("Añadir amigo"),
+    "friendsAddHint": MessageLookupByLibrary.simpleMessage(
+      "Escribe su ID de Safini de 6 dígitos.",
+    ),
+    "friendsAddTitle": MessageLookupByLibrary.simpleMessage("Añadir amigo"),
+    "friendsAlready": MessageLookupByLibrary.simpleMessage("Ya sois amigos."),
+    "friendsCopied": MessageLookupByLibrary.simpleMessage("ID copiado"),
+    "friendsCopy": MessageLookupByLibrary.simpleMessage("Copiar"),
+    "friendsEmptyBody": MessageLookupByLibrary.simpleMessage(
+      "Pide a un amigo su ID de Safini y añádelo aquí.",
+    ),
+    "friendsEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Aún no tienes amigos",
+    ),
+    "friendsError": MessageLookupByLibrary.simpleMessage(
+      "No se pudieron cargar los amigos. Desliza para reintentar.",
+    ),
+    "friendsInvalid": MessageLookupByLibrary.simpleMessage(
+      "Escribe los 6 dígitos.",
+    ),
+    "friendsNotFound": MessageLookupByLibrary.simpleMessage(
+      "Nadie tiene ese ID.",
+    ),
+    "friendsPrizes": m62,
+    "friendsRemove": MessageLookupByLibrary.simpleMessage("Quitar"),
+    "friendsRemoveBody": MessageLookupByLibrary.simpleMessage(
+      "Puedes volver a añadirlo con su ID.",
+    ),
+    "friendsRemoveTitle": m63,
+    "friendsRowSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Mira cómo les va a tus amigos",
+    ),
+    "friendsSortLevel": MessageLookupByLibrary.simpleMessage("Por nivel"),
+    "friendsSortRecent": MessageLookupByLibrary.simpleMessage("Recientes"),
+    "friendsTasksToday": m64,
+    "friendsYourId": MessageLookupByLibrary.simpleMessage("Tu ID de Safini"),
+    "friendsYourIdHint": MessageLookupByLibrary.simpleMessage(
+      "Un amigo lo escribe para añadirte.",
+    ),
+    "friendsYourself": MessageLookupByLibrary.simpleMessage(
+      "Ese es tu propio ID.",
+    ),
+    "genderBoy": MessageLookupByLibrary.simpleMessage("Niño"),
+    "genderGirl": MessageLookupByLibrary.simpleMessage("Niña"),
+    "genderOptional": MessageLookupByLibrary.simpleMessage("Género (opcional)"),
+    "genericErrorRetry": MessageLookupByLibrary.simpleMessage(
+      "Algo salió mal. Inténtalo de nuevo.",
+    ),
+    "german": MessageLookupByLibrary.simpleMessage("Alemán"),
+    "gettingStartedCount": m65,
+    "gettingStartedHide": MessageLookupByLibrary.simpleMessage("Ocultar"),
+    "gettingStartedTitle": MessageLookupByLibrary.simpleMessage(
+      "Primeros pasos",
+    ),
+    "giftApplied": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro activado. ¡Disfrútalo!",
+    ),
+    "giftBody": m66,
+    "giftNoThanks": MessageLookupByLibrary.simpleMessage("No, gracias"),
+    "giftRemind": MessageLookupByLibrary.simpleMessage(
+      "Te avisamos 2 días antes de que termine",
+    ),
+    "giftRowAll": MessageLookupByLibrary.simpleMessage(
+      "Todos los hijos, todas las apps",
+    ),
+    "giftRowAllSub": MessageLookupByLibrary.simpleMessage(
+      "Sin límites del plan gratis mientras pruebas",
+    ),
+    "giftRowFree": MessageLookupByLibrary.simpleMessage("Nada que pagar"),
+    "giftRowFreeSub": MessageLookupByLibrary.simpleMessage(
+      "Sin tarjeta. Simplemente termina, no se renueva",
+    ),
+    "giftRowPlan": MessageLookupByLibrary.simpleMessage(
+      "Fini lleva el plan semanal",
+    ),
+    "giftRowPlanSub": MessageLookupByLibrary.simpleMessage(
+      "Tareas, premios y tiempo de pantalla, listos para ti",
+    ),
+    "giftTake": m67,
+    "giftTitle": MessageLookupByLibrary.simpleMessage(
+      "Espera, tenemos un regalo",
+    ),
+    "goToMyFamily": MessageLookupByLibrary.simpleMessage("Ir a mi familia"),
+    "goToTasks": MessageLookupByLibrary.simpleMessage("Ir a tareas"),
+    "goalADayTogether": MessageLookupByLibrary.simpleMessage(
+      "al día, todas juntas",
+    ),
+    "goalAdded": MessageLookupByLibrary.simpleMessage("Añadido"),
+    "goalBedtime": MessageLookupByLibrary.simpleMessage("Hora de dormir"),
+    "goalDinner": MessageLookupByLibrary.simpleMessage("Cena sin pantallas"),
+    "goalFrom": MessageLookupByLibrary.simpleMessage("Desde"),
+    "goalGames": MessageLookupByLibrary.simpleMessage("Menos juegos"),
+    "goalGamesSub": MessageLookupByLibrary.simpleMessage(
+      "Roblox, Minecraft, Brawl Stars…",
+    ),
+    "goalHomework": MessageLookupByLibrary.simpleMessage("Deberes primero"),
+    "goalHomeworkDetail": MessageLookupByLibrary.simpleMessage(
+      "Los juegos siguen cerrados hasta que se apruebe una tarea de estudio.",
+    ),
+    "goalHomeworkSub": MessageLookupByLibrary.simpleMessage(
+      "Los juegos se abren al terminarlos",
+    ),
+    "goalJumpNote": MessageLookupByLibrary.simpleMessage(
+      "Se salta el resto de pasos. Espera algo de resistencia los primeros días.",
+    ),
+    "goalJumpNow": m68,
+    "goalLearning": MessageLookupByLibrary.simpleMessage(
+      "Apps educativas libres",
+    ),
+    "goalLearningDetail": MessageLookupByLibrary.simpleMessage(
+      "Las apps educativas nunca cuentan para un límite.",
+    ),
+    "goalLearningSub": MessageLookupByLibrary.simpleMessage(
+      "Duolingo nunca cuenta",
+    ),
+    "goalMinutesADay": m69,
+    "goalNoMoreThan": MessageLookupByLibrary.simpleMessage("No más de"),
+    "goalPlanAtTarget": m70,
+    "goalPlanIphone": m71,
+    "goalPlanNow": m72,
+    "goalPlanStepping": m73,
+    "goalPlanText": m74,
+    "goalPlanWaitingPhone": m75,
+    "goalPlanWatching": MessageLookupByLibrary.simpleMessage(
+      "Primero observaré 3 días de uso y luego planearé los pasos.",
+    ),
+    "goalPlanWatchingDays": m76,
+    "goalPoolNote": MessageLookupByLibrary.simpleMessage(
+      "Fini añade apps a este objetivo a medida que las conoce.",
+    ),
+    "goalRemove": MessageLookupByLibrary.simpleMessage("Quitar objetivo"),
+    "goalRemoveNote": MessageLookupByLibrary.simpleMessage(
+      "Los límites que ya puso se quedan como están.",
+    ),
+    "goalSchool": MessageLookupByLibrary.simpleMessage("Horario escolar"),
+    "goalScreensOff": m77,
+    "goalScrolling": MessageLookupByLibrary.simpleMessage("Menos scroll"),
+    "goalScrollingSub": MessageLookupByLibrary.simpleMessage(
+      "TikTok, Shorts, Reels",
+    ),
+    "goalThePlan": MessageLookupByLibrary.simpleMessage("El plan"),
+    "goalUntil": MessageLookupByLibrary.simpleMessage("Hasta"),
+    "goalVideo": MessageLookupByLibrary.simpleMessage("Menos vídeo"),
+    "goalVideoSub": MessageLookupByLibrary.simpleMessage(
+      "YouTube, sin Shorts · pronto",
+    ),
+    "goalWeekN": m78,
+    "goalWeekNow": MessageLookupByLibrary.simpleMessage("ahora"),
+    "goalWeekendExtra": MessageLookupByLibrary.simpleMessage(
+      "Extra el fin de semana",
+    ),
+    "goalWeekendExtraSub": MessageLookupByLibrary.simpleMessage(
+      "+30 min sábado y domingo",
+    ),
+    "goalWindow": m79,
+    "goalWindowDays": MessageLookupByLibrary.simpleMessage("Días"),
+    "goodAfternoon": MessageLookupByLibrary.simpleMessage("Buenas tardes"),
+    "goodEvening": MessageLookupByLibrary.simpleMessage("Buenas tardes"),
+    "goodMorning": MessageLookupByLibrary.simpleMessage("Buenos días"),
+    "goodNight": MessageLookupByLibrary.simpleMessage("Buenas noches"),
+    "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
+      "Falta el Google Web Client ID. Define GOOGLE_WEB_CLIENT_ID (cliente web OAuth de Google Cloud).",
+    ),
+    "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
+      "Mantén pulsado para marcarla",
+    ),
+    "home": MessageLookupByLibrary.simpleMessage("Inicio"),
+    "howDailyLimitWorks": MessageLookupByLibrary.simpleMessage(
+      "Cómo funciona el límite diario",
+    ),
+    "iconSection": MessageLookupByLibrary.simpleMessage("Icono"),
+    "imAKid": MessageLookupByLibrary.simpleMessage("¡Soy niño o niña!"),
+    "imAParent": MessageLookupByLibrary.simpleMessage("Soy madre o padre"),
+    "inTheFamilySince": MessageLookupByLibrary.simpleMessage(
+      "En la familia desde",
+    ),
+    "indonesian": MessageLookupByLibrary.simpleMessage("Indonesio"),
+    "installedAppsAddBody": MessageLookupByLibrary.simpleMessage(
+      "Añádela a los límites de este teléfono. Luego puedes ajustar el límite diario.",
+    ),
+    "installedAppsAddTitle": m80,
+    "installedAppsAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
+      "Siempre permitida",
+    ),
+    "installedAppsAlwaysAllowedInfo": MessageLookupByLibrary.simpleMessage(
+      "Teléfono, Mensajes y Ajustes siempre están permitidos para que tu hijo pueda contactarte.",
+    ),
+    "installedAppsBlockCompletely": MessageLookupByLibrary.simpleMessage(
+      "Bloquear del todo",
+    ),
+    "installedAppsBlockedSnack": m81,
+    "installedAppsCount": m82,
+    "installedAppsEmptyBody": m83,
+    "installedAppsEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay apps sincronizadas",
+    ),
+    "installedAppsIosBody": m84,
+    "installedAppsIosTitle": MessageLookupByLibrary.simpleMessage(
+      "Las apps de iPhone no aparecen aquí",
+    ),
+    "installedAppsLastSynced": m85,
+    "installedAppsLimited": MessageLookupByLibrary.simpleMessage("Limitada"),
+    "installedAppsNoMatch": MessageLookupByLibrary.simpleMessage(
+      "Ninguna app coincide con tu búsqueda.",
+    ),
+    "installedAppsNotControllable": MessageLookupByLibrary.simpleMessage(
+      "Safini aún no puede limitar esta app.",
+    ),
+    "installedAppsSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Buscar apps instaladas",
+    ),
+    "installedAppsSetLimit": MessageLookupByLibrary.simpleMessage(
+      "Fijar límite diario",
+    ),
+    "installedAppsSubtitle": m86,
+    "installedAppsTapHint": MessageLookupByLibrary.simpleMessage(
+      "Toca una app que conozcas para ponerle límite o bloquearla.",
+    ),
+    "installedAppsTitle": MessageLookupByLibrary.simpleMessage(
+      "Apps instaladas",
+    ),
+    "interviewBadNumber": MessageLookupByLibrary.simpleMessage(
+      "Escribe tu número con el código de país, por ejemplo +34 612 345 678.",
+    ),
+    "interviewBodyFree": MessageLookupByLibrary.simpleMessage(
+      "Comparte tu experiencia con Safini en una llamada de 5 minutos. Deja tu WhatsApp y te contactaremos. Como agradecimiento, recibes 1 mes de Safini Pro gratis.",
+    ),
+    "interviewBodyPro": MessageLookupByLibrary.simpleMessage(
+      "Comparte tu experiencia con Safini en una llamada de 5 minutos. Deja tu WhatsApp y te contactaremos. Como agradecimiento, añadimos 1 mes a tu Safini Pro.",
+    ),
+    "interviewHi": m87,
+    "interviewHiNoName": MessageLookupByLibrary.simpleMessage("¡Hola!"),
+    "interviewNotNow": MessageLookupByLibrary.simpleMessage("Ahora no"),
+    "interviewSend": MessageLookupByLibrary.simpleMessage("Enviar"),
+    "interviewThanksBody": MessageLookupByLibrary.simpleMessage(
+      "Pronto te escribiremos por WhatsApp. Tu mes de Pro llega justo después de la llamada.",
+    ),
+    "interviewThanksTitle": MessageLookupByLibrary.simpleMessage("¡Gracias!"),
+    "introAge": MessageLookupByLibrary.simpleMessage("Edad"),
+    "introBadgeBold": MessageLookupByLibrary.simpleMessage("Firme"),
+    "introBadgeGentle": MessageLookupByLibrary.simpleMessage("Suave"),
+    "introBadgeRecommended": MessageLookupByLibrary.simpleMessage(
+      "Recomendado",
+    ),
+    "introBuildMyPlan": MessageLookupByLibrary.simpleMessage("Crear mi plan"),
+    "introBuildPlanFor": MessageLookupByLibrary.simpleMessage("Crear el plan"),
+    "introBuilding": MessageLookupByLibrary.simpleMessage(
+      "Fini está creando el plan",
+    ),
+    "introByDate": m88,
+    "introEarnHow": MessageLookupByLibrary.simpleMessage(
+      "Las tareas dan monedas y las monedas compran minutos.",
+    ),
+    "introEarnRule": MessageLookupByLibrary.simpleMessage(
+      "Hasta 30 minutos al día",
+    ),
+    "introEarnTitle": MessageLookupByLibrary.simpleMessage("Gana tiempo extra"),
+    "introFiniHello": MessageLookupByLibrary.simpleMessage(
+      "Hola, soy Fini. Tres preguntas rápidas y armo un plan a la medida de tu familia.",
+    ),
+    "introFourToSix": MessageLookupByLibrary.simpleMessage("De 4 a 6 horas"),
+    "introFromTomorrow": MessageLookupByLibrary.simpleMessage("desde mañana"),
+    "introFunAppsBy": m89,
+    "introFunAppsNow": MessageLookupByLibrary.simpleMessage(
+      "Apps de ocio desde mañana",
+    ),
+    "introGoalCount": m90,
+    "introGoalsSub": m91,
+    "introGoodNews": MessageLookupByLibrary.simpleMessage("LA BUENA NOTICIA"),
+    "introGoodNewsBody": m92,
+    "introGuessNote": m93,
+    "introHaveAccount": MessageLookupByLibrary.simpleMessage("Ya tengo cuenta"),
+    "introHonest": MessageLookupByLibrary.simpleMessage(
+      "Seamos sinceros un momento",
+    ),
+    "introHowDailyBody": m94,
+    "introHowDailyTitle": m95,
+    "introHowDailyWhen": MessageLookupByLibrary.simpleMessage("CADA DÍA"),
+    "introHowMondayBody": MessageLookupByLibrary.simpleMessage(
+      "Los límites bajan un poco cada semana. Recibes un breve informe cada domingo.",
+    ),
+    "introHowMondayTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini da un pasito",
+    ),
+    "introHowMondayWhen": MessageLookupByLibrary.simpleMessage("CADA LUNES"),
+    "introHowSub": MessageLookupByLibrary.simpleMessage(
+      "Lo configuras una vez. Después lleva un minuto al día.",
+    ),
+    "introHowTitle": MessageLookupByLibrary.simpleMessage(
+      "Cómo funciona el plan",
+    ),
+    "introHowTodayBody": m96,
+    "introHowTodayTitle": m97,
+    "introHowTodayWhen": MessageLookupByLibrary.simpleMessage(
+      "HOY · 2 MINUTOS",
+    ),
+    "introImAChild": MessageLookupByLibrary.simpleMessage("Soy niño o niña"),
+    "introInCharge": MessageLookupByLibrary.simpleMessage(
+      "Siempre mandas tú. Cambia un límite o da tiempo extra con un toque.",
+    ),
+    "introIphoneBetaBadge": MessageLookupByLibrary.simpleMessage("Beta"),
+    "introIphoneBetaBody": MessageLookupByLibrary.simpleMessage(
+      "Las tareas y los límites de apps ya funcionan en iPhone, así que puedes probar Safini ya. Puede que falten algunas funciones por ahora.",
+    ),
+    "introIphoneBetaPro": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro para iPhone llega pronto.",
+    ),
+    "introIphoneBetaStayTuned": MessageLookupByLibrary.simpleMessage(
+      "Atento: te avisaremos cuando esté listo.",
+    ),
+    "introIphoneBetaTitle": MessageLookupByLibrary.simpleMessage(
+      "El modo niño en iPhone está en beta",
+    ),
+    "introKidPhoneBody": MessageLookupByLibrary.simpleMessage(
+      "Configuraremos el modo niño para ese teléfono.",
+    ),
+    "introKidPhoneNotYours": MessageLookupByLibrary.simpleMessage(
+      "Elige el teléfono de tu hijo, no el tuyo",
+    ),
+    "introKidPhoneTitle": m98,
+    "introKidPhoneTitleNoName": MessageLookupByLibrary.simpleMessage(
+      "¿Qué teléfono usa tu hijo?",
+    ),
+    "introMakePlan": MessageLookupByLibrary.simpleMessage(
+      "Hacer un plan para mi hijo",
+    ),
+    "introNeverCount": MessageLookupByLibrary.simpleMessage(
+      "Llamadas, mensajes, mapas y apps educativas como Duolingo nunca cuentan.",
+    ),
+    "introNow": MessageLookupByLibrary.simpleMessage("Ahora"),
+    "introOverSix": MessageLookupByLibrary.simpleMessage("Más de 6 horas"),
+    "introPaceBody": m99,
+    "introPaceGentle": MessageLookupByLibrary.simpleMessage("Suave"),
+    "introPaceGentleSub": m100,
+    "introPaceNow": MessageLookupByLibrary.simpleMessage("Ya mismo"),
+    "introPaceNowSub": MessageLookupByLibrary.simpleMessage(
+      "Desde mañana. La primera semana puede ser movida",
+    ),
+    "introPaceSteady": MessageLookupByLibrary.simpleMessage("Constante"),
+    "introPaceSteadySub": m101,
+    "introPaceTitle": MessageLookupByLibrary.simpleMessage(
+      "¿A qué ritmo debe ir Fini?",
+    ),
+    "introPainSub": MessageLookupByLibrary.simpleMessage(
+      "Elige todo lo que aplique. Cada uno se convierte en un objetivo que lleva Fini.",
+    ),
+    "introPainTitle": MessageLookupByLibrary.simpleMessage(
+      "¿Qué es lo más difícil ahora?",
+    ),
+    "introPlanCardTitle": m102,
+    "introPlanHeadline": m103,
+    "introPlanHeadlineNow": m104,
+    "introPlanReady": MessageLookupByLibrary.simpleMessage(
+      "El plan está listo",
+    ),
+    "introPlanSub": MessageLookupByLibrary.simpleMessage(
+      "Un pasito cada lunes. Esto es lo que hace cada objetivo.",
+    ),
+    "introPlanSummary": m105,
+    "introPreviewCoins": MessageLookupByLibrary.simpleMessage("+15 monedas"),
+    "introPreviewHomework": MessageLookupByLibrary.simpleMessage(
+      "Deberes hechos ✓",
+    ),
+    "introPreviewToday": m106,
+    "introPreviewUsed": MessageLookupByLibrary.simpleMessage(
+      "1 h 15 min de 2 h usados",
+    ),
+    "introReaches": m107,
+    "introRowAge": m108,
+    "introRowAgeNote": MessageLookupByLibrary.simpleMessage("cargados"),
+    "introRowAnswers": MessageLookupByLibrary.simpleMessage(
+      "Leyendo tus respuestas",
+    ),
+    "introRowSort": MessageLookupByLibrary.simpleMessage(
+      "Clasificando apps por objetivo",
+    ),
+    "introRowSteps": m109,
+    "introSaveBody": MessageLookupByLibrary.simpleMessage(
+      "Creamos tu familia a partir de él, así no rellenas nada dos veces.",
+    ),
+    "introSavePlan": MessageLookupByLibrary.simpleMessage("Guardar el plan"),
+    "introSaveTitle": MessageLookupByLibrary.simpleMessage(
+      "Guarda el plan en tu cuenta",
+    ),
+    "introScreenTimeBody": m110,
+    "introScreenTimeTitle": m111,
+    "introSeePlan": MessageLookupByLibrary.simpleMessage("Ver el plan"),
+    "introSetGoals": m112,
+    "introSettingUp": MessageLookupByLibrary.simpleMessage(
+      "Configurando el plan…",
+    ),
+    "introSetupFailed": MessageLookupByLibrary.simpleMessage(
+      "El plan está guardado en este teléfono. Revisa la conexión e inténtalo de nuevo.",
+    ),
+    "introStepOf": m113,
+    "introTruthLead": m114,
+    "introTruthMath": m115,
+    "introTruthTail": MessageLookupByLibrary.simpleMessage(
+      "frente a pantallas, día y noche, antes de cumplir 18.",
+    ),
+    "introTwoToFour": MessageLookupByLibrary.simpleMessage("De 2 a 4 horas"),
+    "introUnderTwo": MessageLookupByLibrary.simpleMessage("Menos de 2 horas"),
+    "introWeekCount": m116,
+    "introWelcomeBody": MessageLookupByLibrary.simpleMessage(
+      "Los niños se ganan su tiempo de pantalla con tareas reales. Tú pones las reglas una vez y Fini las aplica cada día.",
+    ),
+    "introWelcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Tiempo de pantalla sin peleas.",
+    ),
+    "introWhoTitle": MessageLookupByLibrary.simpleMessage(
+      "¿Para quién es el plan?",
+    ),
+    "introWindowHow": MessageLookupByLibrary.simpleMessage(
+      "Las llamadas y mensajes con la familia siguen funcionando.",
+    ),
+    "introYears": m117,
+    "inviteAParent": MessageLookupByLibrary.simpleMessage(
+      "Invitar a un adulto",
+    ),
+    "inviteAParentBody": MessageLookupByLibrary.simpleMessage(
+      "Instala Safini, inicia sesión y escribe este código.",
+    ),
+    "inviteChildOrRefresh": MessageLookupByLibrary.simpleMessage(
+      "Invita a un hijo o actualiza tras vincular a un familiar.",
+    ),
+    "inviteCodeCopied": MessageLookupByLibrary.simpleMessage("Código copiado"),
+    "inviteCodeValid": MessageLookupByLibrary.simpleMessage(
+      "Código de invitación · válido 24 horas",
+    ),
+    "invited": MessageLookupByLibrary.simpleMessage("Invitado"),
+    "iosAppCatalogBody": m118,
+    "iosAppCatalogNoMatch": MessageLookupByLibrary.simpleMessage(
+      "Ninguna app coincide con tu búsqueda.",
+    ),
+    "iosAppCatalogSearchHint": MessageLookupByLibrary.simpleMessage(
+      "Buscar en el catálogo",
+    ),
+    "iosInventoryAllow": MessageLookupByLibrary.simpleMessage(
+      "Compartir apps instaladas",
+    ),
+    "iosInventoryCached": MessageLookupByLibrary.simpleMessage(
+      "Es la última lista sincronizada. Abre Safini en el iPhone del niño para actualizar el acceso.",
+    ),
+    "iosInventoryEmpty": MessageLookupByLibrary.simpleMessage(
+      "Este iPhone no informó de apps instaladas.",
+    ),
+    "iosInventoryNotInstalled": MessageLookupByLibrary.simpleMessage(
+      "No instalada en este iPhone",
+    ),
+    "iosInventoryPermission": MessageLookupByLibrary.simpleMessage(
+      "Permite el acceso a datos de apps para compartir la lista con tu padre o madre.",
+    ),
+    "iosInventoryPrivacy": MessageLookupByLibrary.simpleMessage(
+      "Con tu permiso, Safini comparte los nombres e identificadores de las apps con tu padre o madre. Los informes de uso se quedan en este iPhone.",
+    ),
+    "iosInventorySetup": MessageLookupByLibrary.simpleMessage(
+      "Configura el envío de apps instaladas en el iPhone del niño para ver la lista completa. El catálogo de abajo no indica qué apps están instaladas.",
+    ),
+    "iosInventoryTitle": MessageLookupByLibrary.simpleMessage(
+      "Apps instaladas",
+    ),
+    "iosInventoryUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Compartir apps instaladas requiere iOS 26.4 o posterior. Está disponible en la UE con una Cuenta de Apple de la región UE.",
+    ),
+    "iosScreenTimeAllow": MessageLookupByLibrary.simpleMessage(
+      "Permitir Tiempo de uso",
+    ),
+    "iosScreenTimeChoose": MessageLookupByLibrary.simpleMessage(
+      "Para cada regla, elige su app en el selector de Apple. Selecciona exactamente una app, no una categoría. Para cambiar un vínculo guardado, revoca el acceso de Safini a Tiempo de uso en Ajustes y vuelve a autorizar.",
+    ),
+    "iosScreenTimeDone": MessageLookupByLibrary.simpleMessage("Listo"),
+    "iosScreenTimeErrorCanceled": MessageLookupByLibrary.simpleMessage(
+      "Se canceló el acceso a Tiempo de uso.",
+    ),
+    "iosScreenTimeErrorGeneric": MessageLookupByLibrary.simpleMessage(
+      "No se pudo conceder el acceso a Tiempo de uso. Inténtalo de nuevo.",
+    ),
+    "iosScreenTimeErrorInvalidAccount": MessageLookupByLibrary.simpleMessage(
+      "Esta Cuenta de Apple no puede dar acceso a Tiempo de uso. Revisa la Cuenta de Apple y los ajustes de Tiempo de uso e inténtalo de nuevo.",
+    ),
+    "iosScreenTimeErrorNetwork": MessageLookupByLibrary.simpleMessage(
+      "No se pudo contactar con Apple para confirmar el acceso. Revisa la conexión e inténtalo de nuevo.",
+    ),
+    "iosScreenTimeErrorRestricted": MessageLookupByLibrary.simpleMessage(
+      "Tiempo de uso está restringido en este dispositivo. Un adulto o un perfil de gestión lo desactivó.",
+    ),
+    "iosScreenTimeErrorSelection": MessageLookupByLibrary.simpleMessage(
+      "Elige exactamente una app que no esté ya vinculada. No marques categorías ni sitios web.",
+    ),
+    "iosScreenTimeErrorUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Tiempo de uso no está disponible. Actívalo en Ajustes e inténtalo de nuevo.",
+    ),
+    "iosScreenTimeFamily": MessageLookupByLibrary.simpleMessage(
+      "Permite Tiempo de uso en este iPhone o iPad y confirma el aviso de autorización de Apple. No hace falta En familia. Quien usa el dispositivo puede revocar el acceso o eliminar Safini.",
+    ),
+    "iosScreenTimeLinked": MessageLookupByLibrary.simpleMessage(
+      "Vinculada en este dispositivo",
+    ),
+    "iosScreenTimeLocalUsage": MessageLookupByLibrary.simpleMessage(
+      "Consulta el uso real en Tiempo de uso, en el dispositivo del niño.",
+    ),
+    "iosScreenTimeLocalUsageShort": MessageLookupByLibrary.simpleMessage(
+      "Uso en el dispositivo del niño",
+    ),
+    "iosScreenTimeNoRules": MessageLookupByLibrary.simpleMessage(
+      "Tu padre o madre puede añadir reglas en Límites.",
+    ),
+    "iosScreenTimeNotSetUp": MessageLookupByLibrary.simpleMessage(
+      "Tiempo de uso no está configurado en el iPhone de tu hijo, así que los límites no funcionan. Abre Safini allí y permite Tiempo de uso.",
+    ),
+    "iosScreenTimeOff": MessageLookupByLibrary.simpleMessage(
+      "La configuración necesita atención",
+    ),
+    "iosScreenTimeOn": MessageLookupByLibrary.simpleMessage(
+      "Supervisión configurada",
+    ),
+    "iosScreenTimeParent": MessageLookupByLibrary.simpleMessage(
+      "Tiempo de uso de iOS · último estado",
+    ),
+    "iosScreenTimePrivacy": MessageLookupByLibrary.simpleMessage(
+      "Los informes de uso se quedan en este dispositivo. Safini sincroniza reglas y estado de protección, no tu historial de uso.",
+    ),
+    "iosScreenTimeReport": MessageLookupByLibrary.simpleMessage(
+      "Ver informe de actividad",
+    ),
+    "iosScreenTimeRetry": MessageLookupByLibrary.simpleMessage(
+      "No se pudo actualizar Tiempo de uso. Revisa la conexión y los permisos e inténtalo de nuevo. Los límites guardados siguen activos.",
+    ),
+    "iosScreenTimeSelect": MessageLookupByLibrary.simpleMessage(
+      "Elegir la app",
+    ),
+    "iosScreenTimeSetup": MessageLookupByLibrary.simpleMessage(
+      "Configurar Tiempo de uso",
+    ),
+    "iosScreenTimeSync": MessageLookupByLibrary.simpleMessage(
+      "Sincronizar reglas y estado",
+    ),
+    "iosScreenTimeSyncHint": MessageLookupByLibrary.simpleMessage(
+      "Abre Safini en este dispositivo para recibir reglas nuevas. Los límites guardados siguen activos con Safini cerrado. Los minutos ganados caducan a la medianoche de la familia; los límites aplican a este dispositivo.",
+    ),
+    "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 días"),
+    "iosSetAppLimits": MessageLookupByLibrary.simpleMessage(
+      "Poner límites de apps",
+    ),
+    "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
+      "Los límites diarios de apps ya funcionan en iPhone, así que puedes ponerlos ya.",
+    ),
+    "iosUsageSoonTitle": MessageLookupByLibrary.simpleMessage(
+      "Los informes de uso en iPhone llegan pronto",
+    ),
+    "joinFamilyAction": MessageLookupByLibrary.simpleMessage(
+      "Unirme con código",
+    ),
+    "joinFamilySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Usa un código de invitación del otro adulto",
+    ),
+    "kazakh": MessageLookupByLibrary.simpleMessage("Kazajo"),
+    "keepHolding": MessageLookupByLibrary.simpleMessage("Sigue pulsando…"),
+    "kidAppBlocked": MessageLookupByLibrary.simpleMessage("Bloqueada"),
+    "kidAppBlockedBody": MessageLookupByLibrary.simpleMessage(
+      "Tu padre o madre desactivó esta app",
+    ),
+    "kidAppTimesUp": MessageLookupByLibrary.simpleMessage("Se acabó el tiempo"),
+    "kidAskAppsUp": m119,
+    "kidAskButton": m120,
+    "kidAskDeclined": MessageLookupByLibrary.simpleMessage(
+      "Hoy no. Tu tiempo vuelve mañana.",
+    ),
+    "kidAskGrantedBy": m121,
+    "kidAskGrantedFini": m122,
+    "kidAskOnceADay": MessageLookupByLibrary.simpleMessage(
+      "Puedes pedirlo una vez al día.",
+    ),
+    "kidAskPending": MessageLookupByLibrary.simpleMessage(
+      "¡Pedido! Te responderán pronto.",
+    ),
+    "kidAskPlanGames": m123,
+    "kidAskPlanOther": m124,
+    "kidAskPlanScrolling": m125,
+    "kidAskTitleGames": MessageLookupByLibrary.simpleMessage(
+      "¿Quieres más tiempo de juego?",
+    ),
+    "kidAskTitleOther": MessageLookupByLibrary.simpleMessage(
+      "¿Quieres más tiempo?",
+    ),
+    "kidAskTitleScrolling": MessageLookupByLibrary.simpleMessage(
+      "¿Quieres más tiempo de scroll?",
+    ),
+    "kidBonusFromCoins": m126,
+    "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
+      "Compartido entre las apps que gestiona tu padre o madre",
+    ),
+    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage("Pronto en iOS"),
+    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
+      "El modo niño aún no está disponible en iPhone. Configura Safini en el teléfono Android de tu hijo. El modo padres funciona en iPhone.",
+    ),
+    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
+      "El modo niño llega a iPhone",
+    ),
+    "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
+      "Consigue más tiempo en la Tienda",
+    ),
+    "kidHasLeftToday": m127,
+    "kidHelloGo": MessageLookupByLibrary.simpleMessage("¡Vamos!"),
+    "kidHelloParent": MessageLookupByLibrary.simpleMessage(
+      "Tu padre o madre puede ver qué apps usas",
+    ),
+    "kidHelloSpend": MessageLookupByLibrary.simpleMessage(
+      "Gasta monedas en pantalla y regalos",
+    ),
+    "kidHelloTasks": MessageLookupByLibrary.simpleMessage(
+      "Haz tareas, gana monedas",
+    ),
+    "kidHelloTitle": MessageLookupByLibrary.simpleMessage("¡Hola! Soy Fini."),
+    "kidScreenTimeBackAt": m128,
+    "kidScreenTimeDaily": m129,
+    "kidScreenTimeLeft": m130,
+    "kidScreenTimeUp": MessageLookupByLibrary.simpleMessage(
+      "Hoy no queda tiempo libre",
+    ),
+    "kidSetupAlmost": MessageLookupByLibrary.simpleMessage("¡Casi listo!"),
+    "kidSetupAutostartDone": MessageLookupByLibrary.simpleMessage(
+      "Listo, está activado",
+    ),
+    "kidSetupBadge": MessageLookupByLibrary.simpleMessage("Teléfono del niño"),
+    "kidSetupBatteryLink": MessageLookupByLibrary.simpleMessage(
+      "¿Safini se cierra solo?",
+    ),
+    "kidSetupGo": MessageLookupByLibrary.simpleMessage("Llévame allí"),
+    "kidSetupHintAdmin": MessageLookupByLibrary.simpleMessage(
+      "Desliza hacia abajo y toca Activar.",
+    ),
+    "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
+      "Busca Safini, activa el inicio automático y vuelve aquí.",
+    ),
+    "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
+      "Toca Permitir.",
+    ),
+    "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
+      "Busca Safini en la lista y actívalo.",
+    ),
+    "kidSetupSkip": MessageLookupByLibrary.simpleMessage("Omitir por ahora"),
+    "kidSetupStepOf": m131,
+    "kidSubtitle": MessageLookupByLibrary.simpleMessage("Gana monedas y juega"),
+    "kidUsedToday": m132,
+    "kidWindowBedtime": m133,
+    "kidWindowDinner": m134,
+    "kidWindowSchool": m135,
+    "kidWindowSub": MessageLookupByLibrary.simpleMessage(
+      "Las apps descansan hasta entonces. El teléfono y los mensajes funcionan.",
+    ),
+    "kidsApps": m136,
+    "kidsEarnTimeCoins": MessageLookupByLibrary.simpleMessage(
+      "Los niños ganan Monedas de Tiempo para desbloquear minutos extra en estas apps.",
+    ),
+    "kyrgyz": MessageLookupByLibrary.simpleMessage("Kirguís"),
+    "laneActive": MessageLookupByLibrary.simpleMessage("Activas"),
+    "laneDone": MessageLookupByLibrary.simpleMessage("Hechas"),
+    "laneToReview": MessageLookupByLibrary.simpleMessage("Por revisar"),
+    "lastSevenDays": MessageLookupByLibrary.simpleMessage("Últimos 7 días"),
+    "lessons": MessageLookupByLibrary.simpleMessage("Lecciones"),
+    "lessonsChangeText": MessageLookupByLibrary.simpleMessage("+1 hoy"),
+    "levelHero": m137,
+    "levelShort": MessageLookupByLibrary.simpleMessage("Nivel"),
+    "levelValue": m138,
+    "limitThisApp": MessageLookupByLibrary.simpleMessage("Limitar esta app"),
+    "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
+      "Activa el inicio automático",
+    ),
+    "limitsBattery": MessageLookupByLibrary.simpleMessage("Ajustes de batería"),
+    "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
+      "En Samsung, permite batería sin restricciones. En Xiaomi, activa también el inicio automático. No pongas Safini en listas de apps en reposo.",
+    ),
+    "limitsBatteryStep": MessageLookupByLibrary.simpleMessage(
+      "Mantén Safini activo",
+    ),
+    "limitsDeviceAdmin": MessageLookupByLibrary.simpleMessage(
+      "Evitar desinstalación",
+    ),
+    "limitsDeviceAdminHint": MessageLookupByLibrary.simpleMessage(
+      "Evita que se borren los límites; se avisa al adulto si se desactiva.",
+    ),
+    "limitsFootnote": MessageLookupByLibrary.simpleMessage(
+      "Cuando se acaba el límite diario, la app deja de abrirse y aparece la pantalla de Safini.",
+    ),
+    "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
+      "El bloqueo empieza cuando Safini esté configurado en el teléfono de tu hijo.",
+    ),
+    "limitsOverlayAccess": MessageLookupByLibrary.simpleMessage(
+      "Mostrar sobre otras apps",
+    ),
+    "limitsPools": MessageLookupByLibrary.simpleMessage("Presupuestos de Fini"),
+    "limitsPoolsNote": MessageLookupByLibrary.simpleMessage(
+      "Un límite compartido para todas las apps del grupo. Un juego nuevo se une el día que Fini lo ve.",
+    ),
+    "limitsRetry": MessageLookupByLibrary.simpleMessage("Comprobar y conectar"),
+    "limitsSetupError": MessageLookupByLibrary.simpleMessage(
+      "No se pudieron conectar los límites. Revisa la conexión e inténtalo de nuevo.",
+    ),
+    "limitsSubtitle": m139,
+    "limitsUsageAccess": MessageLookupByLibrary.simpleMessage(
+      "Acceso a datos de uso",
+    ),
+    "lockedLabel": MessageLookupByLibrary.simpleMessage("Bloqueado"),
+    "loginBack": MessageLookupByLibrary.simpleMessage("Atrás"),
+    "loginSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Inicia sesión para continuar",
+    ),
+    "loginTitle": MessageLookupByLibrary.simpleMessage("Iniciar sesión"),
+    "loginWithApple": MessageLookupByLibrary.simpleMessage(
+      "Continuar con Apple",
+    ),
+    "loginWithEmail": MessageLookupByLibrary.simpleMessage("Entrar con correo"),
+    "loginWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Continuar con Google",
+    ),
+    "logout": MessageLookupByLibrary.simpleMessage("Cerrar sesión"),
+    "logoutConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "¿Seguro que quieres cerrar sesión?",
+    ),
+    "logoutConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "¿Cerrar sesión?",
+    ),
+    "lookCloser": MessageLookupByLibrary.simpleMessage("Ver de cerca"),
+    "manageAll": MessageLookupByLibrary.simpleMessage("Gestionar todo"),
+    "manualBlockHint": MessageLookupByLibrary.simpleMessage(
+      "Pausa esta app, incluido el tiempo comprado.",
+    ),
+    "markGiven": MessageLookupByLibrary.simpleMessage("Entregado"),
+    "markItDone": MessageLookupByLibrary.simpleMessage("Marcar como hecha"),
+    "micPermissionDenied": MessageLookupByLibrary.simpleMessage(
+      "El micrófono está desactivado. Actívalo en Ajustes para grabar una instrucción.",
+    ),
+    "minuteCount": m140,
+    "minutes": MessageLookupByLibrary.simpleMessage("Minutos"),
+    "minutesLeftShort": m141,
+    "minutesLeftToday": m142,
+    "minutesPerPurchase": MessageLookupByLibrary.simpleMessage(
+      "Minutos por compra",
+    ),
+    "minutesRemainingLong": m143,
+    "mon": MessageLookupByLibrary.simpleMessage("LUN"),
+    "monitor": MessageLookupByLibrary.simpleMessage("Supervisar"),
+    "moreCoinsNeeded": m144,
+    "mostOfItIn": m145,
+    "myAvatar": MessageLookupByLibrary.simpleMessage("Mi avatar"),
+    "myFamily": MessageLookupByLibrary.simpleMessage("Mi familia"),
+    "myProfile": MessageLookupByLibrary.simpleMessage("Mi perfil"),
+    "myQuests": MessageLookupByLibrary.simpleMessage("Mis misiones"),
+    "myUsageToday": MessageLookupByLibrary.simpleMessage("Mi uso de hoy"),
+    "nDayStreak": m146,
+    "name": MessageLookupByLibrary.simpleMessage("Nombre"),
+    "nameHintExample": MessageLookupByLibrary.simpleMessage("Mateo"),
+    "nameYourFamily": MessageLookupByLibrary.simpleMessage(
+      "Ponle un nombre que toda la familia reconozca. Podrás invitar a otros cuando exista.",
+    ),
+    "navBack": MessageLookupByLibrary.simpleMessage("Atrás"),
+    "needsPhotoProof": MessageLookupByLibrary.simpleMessage("Requiere foto"),
+    "needsYourReview": MessageLookupByLibrary.simpleMessage(
+      "Pendiente de revisar",
+    ),
+    "networkError": MessageLookupByLibrary.simpleMessage(
+      "Error de red. Revisa tu conexión.",
+    ),
+    "newBtn": MessageLookupByLibrary.simpleMessage("Nueva"),
+    "newCustomTask": MessageLookupByLibrary.simpleMessage("Nueva tarea propia"),
+    "newSubmissionsLandHere": MessageLookupByLibrary.simpleMessage(
+      "Los nuevos envíos llegan aquí.",
+    ),
+    "newTask": MessageLookupByLibrary.simpleMessage("Nueva tarea"),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("Apodo"),
+    "nicknameRequired": MessageLookupByLibrary.simpleMessage(
+      "El apodo es obligatorio.",
+    ),
+    "nicknameTooLong": MessageLookupByLibrary.simpleMessage(
+      "El apodo puede tener 80 caracteres como máximo.",
+    ),
+    "noChildYetBody": MessageLookupByLibrary.simpleMessage(
+      "Añade un hijo y su día aparecerá aquí.",
+    ),
+    "noChildrenFoundYet": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay hijos",
+    ),
+    "noChildrenYet": MessageLookupByLibrary.simpleMessage("Aún no hay hijos"),
+    "noChildrenYetBody": MessageLookupByLibrary.simpleMessage(
+      "Añade uno y recibirá un código de vinculación.",
+    ),
+    "noCodeAskParent": MessageLookupByLibrary.simpleMessage(
+      "¿Sin código? Pide a tu padre o madre que abra Safini y luego Mi familia.",
+    ),
+    "noCodeAskThem": MessageLookupByLibrary.simpleMessage(
+      "¿Sin código? Pídele que abra Safini y luego Mi familia.",
+    ),
+    "noCosmeticsYet": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay objetos",
+    ),
+    "noDailyLimit": MessageLookupByLibrary.simpleMessage("Sin límite diario"),
+    "noFamilySetupYet": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay familia",
+    ),
+    "noFreeTime": MessageLookupByLibrary.simpleMessage("Sin tiempo libre"),
+    "noLimitLabel": MessageLookupByLibrary.simpleMessage("Sin límite"),
+    "noLimitsSet": MessageLookupByLibrary.simpleMessage("Sin límites"),
+    "noOverallDailyBudget": MessageLookupByLibrary.simpleMessage("Desactivado"),
+    "noPrizesYet": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay regalos. Pide un deseo y tu padre o madre puede añadirlo.",
+    ),
+    "noQuestsInCategory": MessageLookupByLibrary.simpleMessage(
+      "No hay misiones en esta categoría",
+    ),
+    "noScreenTimeCap": MessageLookupByLibrary.simpleMessage("Sin tope general"),
+    "noTasksYet": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay tareas para este día.",
+    ),
+    "notEnoughCoins": MessageLookupByLibrary.simpleMessage(
+      "¡No tienes suficientes monedas!",
+    ),
+    "notPairedYet": MessageLookupByLibrary.simpleMessage("Aún no vinculado"),
+    "notRecorded": MessageLookupByLibrary.simpleMessage("Sin registrar"),
+    "notSet": MessageLookupByLibrary.simpleMessage("Sin definir"),
+    "notThisTime": MessageLookupByLibrary.simpleMessage("Esta vez no"),
+    "notUsedLastSevenDays": MessageLookupByLibrary.simpleMessage(
+      "Sin uso en los últimos 7 días",
+    ),
+    "notYet": MessageLookupByLibrary.simpleMessage("Todavía no"),
+    "noteForParent": MessageLookupByLibrary.simpleMessage("Nota"),
+    "noteFromParent": MessageLookupByLibrary.simpleMessage(
+      "Nota de tu padre o madre",
+    ),
+    "nothingForToday": MessageLookupByLibrary.simpleMessage("Nada para hoy"),
+    "nothingForTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay tareas. Disfruta el día.",
+    ),
+    "nothingHereYet": MessageLookupByLibrary.simpleMessage("Aún no hay nada"),
+    "nothingInStore": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay nada en la tienda.",
+    ),
+    "nothingLeft": MessageLookupByLibrary.simpleMessage("No queda nada"),
+    "nothingSentWithTask": MessageLookupByLibrary.simpleMessage(
+      "No se envió nada con esta tarea",
+    ),
+    "notificationsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay nada. Todo lo que Safini te envíe aparecerá aquí.",
+    ),
+    "notificationsOffBody": MessageLookupByLibrary.simpleMessage(
+      "Actívalas en los ajustes del teléfono para recibir estas alertas.",
+    ),
+    "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
+      "Las notificaciones de Safini están desactivadas",
+    ),
+    "notificationsReadAll": MessageLookupByLibrary.simpleMessage(
+      "Marcar todo como leído",
+    ),
+    "notificationsTitle": MessageLookupByLibrary.simpleMessage(
+      "Notificaciones",
+    ),
+    "obADayAtMost": MessageLookupByLibrary.simpleMessage("al día, como máximo"),
+    "obAge16Plus": MessageLookupByLibrary.simpleMessage("16+"),
+    "obAndroid": MessageLookupByLibrary.simpleMessage("Android"),
+    "obAnyStudyTask": MessageLookupByLibrary.simpleMessage(
+      "Cualquier tarea de estudio que apruebes",
+    ),
+    "obChangeLimits": MessageLookupByLibrary.simpleMessage(
+      "Cambiar los límites",
+    ),
+    "obChildName": MessageLookupByLibrary.simpleMessage("Nombre del niño"),
+    "obGoalsSub": MessageLookupByLibrary.simpleMessage(
+      "Elige todos los que quieras.",
+    ),
+    "obGoalsTitle": m147,
+    "obHiWho": MessageLookupByLibrary.simpleMessage(
+      "¡Hola, soy Fini! ¿A quién ayudamos?",
+    ),
+    "obHomeworkGate": MessageLookupByLibrary.simpleMessage(
+      "Los juegos se abren tras esta tarea",
+    ),
+    "obInCharge": MessageLookupByLibrary.simpleMessage(
+      "Tú mandas. Nunca aflojo un límite ni desbloqueo una app sin preguntarte.",
+    ),
+    "obIphone": MessageLookupByLibrary.simpleMessage("iPhone"),
+    "obPlanHomeworkBody": MessageLookupByLibrary.simpleMessage(
+      "Los juegos siguen cerrados hasta que apruebes una tarea de estudio.",
+    ),
+    "obPlanHomeworkTitle": MessageLookupByLibrary.simpleMessage(
+      "Cada día: deberes primero",
+    ),
+    "obPlanMondayBody": MessageLookupByLibrary.simpleMessage(
+      "Más o menos un cuarto menos cada semana, hasta que cada límite llegue a lo que pusiste.",
+    ),
+    "obPlanMondayTitle": MessageLookupByLibrary.simpleMessage(
+      "Cada lunes: un pasito",
+    ),
+    "obPlanNightBody": m148,
+    "obPlanNightTitle": MessageLookupByLibrary.simpleMessage(
+      "Cada noche: pantallas apagadas",
+    ),
+    "obPlanTitle": MessageLookupByLibrary.simpleMessage(
+      "Este es mi plan. Sin cortes bruscos, así hay menos peleas.",
+    ),
+    "obPlanWatchBody": m149,
+    "obPlanWatchTitle": MessageLookupByLibrary.simpleMessage(
+      "Primeros 3 días: observo",
+    ),
+    "obScreensOff": MessageLookupByLibrary.simpleMessage("Pantallas apagadas"),
+    "obSkip": MessageLookupByLibrary.simpleMessage("Saltar"),
+    "obSoundsGood": MessageLookupByLibrary.simpleMessage("Me parece bien"),
+    "obStartTrial": MessageLookupByLibrary.simpleMessage(
+      "Empezar 7 días gratis",
+    ),
+    "obSuggested": m150,
+    "obTheirPhone": MessageLookupByLibrary.simpleMessage("Su teléfono"),
+    "obTrialDay": m151,
+    "obTrialDay12Body": MessageLookupByLibrary.simpleMessage(
+      "Te avisamos antes de que acabe la prueba",
+    ),
+    "obTrialDay14Body": MessageLookupByLibrary.simpleMessage(
+      "Sigue con Safini Pro. Si no, Fini se pausa y tus reglas siguen como están.",
+    ),
+    "obTrialLead": MessageLookupByLibrary.simpleMessage("Te regalamos"),
+    "obTrialSub": MessageLookupByLibrary.simpleMessage(
+      "Sin tarjeta. Fini lleva el plan, tú solo echas un vistazo.",
+    ),
+    "obTrialTitle": MessageLookupByLibrary.simpleMessage(
+      "7 días de Fini gratis",
+    ),
+    "obTrialTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Todas las funciones de Fini, para cada hijo",
+    ),
+    "obTuneSub": m152,
+    "obTuneTitle": MessageLookupByLibrary.simpleMessage(
+      "Pon los límites que quieras",
+    ),
+    "ofTotal": m153,
+    "offMeansAlwaysAllowed": MessageLookupByLibrary.simpleMessage(
+      "Desactivado: siempre permitida",
+    ),
+    "ok": MessageLookupByLibrary.simpleMessage("OK"),
+    "on": MessageLookupByLibrary.simpleMessage("ACTIVO"),
+    "openOneFromList": MessageLookupByLibrary.simpleMessage(
+      "Abre una de la lista para cambiar su límite.",
+    ),
+    "outfitsAndItems": MessageLookupByLibrary.simpleMessage("Ropa y objetos"),
+    "overallDailyBudget": MessageLookupByLibrary.simpleMessage(
+      "Presupuesto diario total",
+    ),
+    "paceGentle": MessageLookupByLibrary.simpleMessage("Suave"),
+    "paceNow": MessageLookupByLibrary.simpleMessage("Ya mismo"),
+    "paceSteady": MessageLookupByLibrary.simpleMessage("Constante"),
+    "paidCoinsTo": m154,
+    "paidOutNice": MessageLookupByLibrary.simpleMessage("Pagada. ¡Bien hecho!"),
+    "pairStepAllow": MessageLookupByLibrary.simpleMessage(
+      "Permite el acceso al tiempo de pantalla cuando se pida",
+    ),
+    "pairStepInstall": m155,
+    "pairStepTap": MessageLookupByLibrary.simpleMessage(
+      "Toca \"Soy niño o niña\" y escribe el código",
+    ),
+    "paired": MessageLookupByLibrary.simpleMessage("Vinculado"),
+    "pairingCodeCaption": MessageLookupByLibrary.simpleMessage(
+      "Código de vinculación",
+    ),
+    "pairingShareText": m156,
+    "parentAccount": MessageLookupByLibrary.simpleMessage(
+      "CUENTA DE PADRE O MADRE",
+    ),
+    "parentHomeScreen": MessageLookupByLibrary.simpleMessage(
+      "Inicio para padres",
+    ),
+    "parentInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Código para padre o madre",
+    ),
+    "parentName": MessageLookupByLibrary.simpleMessage(
+      "Padre o madre en Safini",
+    ),
+    "parentReviewsNext": MessageLookupByLibrary.simpleMessage(
+      "Ahora las revisa tu padre o madre. Después llegan las monedas.",
+    ),
+    "parentSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Supervisa y premia",
+    ),
+    "parentVoiceInstruction": MessageLookupByLibrary.simpleMessage(
+      "Audio de tu padre o madre",
+    ),
+    "parents": MessageLookupByLibrary.simpleMessage("Padres"),
+    "parentsNote": MessageLookupByLibrary.simpleMessage("Nota del adulto"),
+    "passwordHint": MessageLookupByLibrary.simpleMessage(
+      "Escribe la contraseña",
+    ),
+    "passwordLabel": MessageLookupByLibrary.simpleMessage("Contraseña"),
+    "passwordRequired": MessageLookupByLibrary.simpleMessage(
+      "Escribe tu contraseña",
+    ),
+    "pauseVoice": MessageLookupByLibrary.simpleMessage("Pausar"),
+    "pendingApproval": MessageLookupByLibrary.simpleMessage(
+      "Pendiente de aprobar",
+    ),
+    "percentToNextLevel": m157,
+    "phoneConnectedBody": MessageLookupByLibrary.simpleMessage(
+      "Las tareas y los límites ya le llegan.",
+    ),
+    "phoneConnectedTitle": m158,
+    "photoProofAsked": MessageLookupByLibrary.simpleMessage(
+      "Se pidió una foto como prueba",
+    ),
+    "photoRequired": MessageLookupByLibrary.simpleMessage(
+      "Esta tarea necesita una foto.",
+    ),
+    "photoUploadFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo subir la foto. Inténtalo de nuevo.",
+    ),
+    "pickAtLeastOneDay": MessageLookupByLibrary.simpleMessage(
+      "Elige al menos un día.",
+    ),
+    "pillCheck": MessageLookupByLibrary.simpleMessage("Revisar"),
+    "pillPaid": MessageLookupByLibrary.simpleMessage("Pagada"),
+    "pillWaiting": MessageLookupByLibrary.simpleMessage("En espera"),
+    "planAccountTitle": MessageLookupByLibrary.simpleMessage("Plan y cuenta"),
+    "planLineAtTarget": m159,
+    "planLineEase": m160,
+    "planLineJump": m161,
+    "planLineJumped": m162,
+    "planLineStart": m163,
+    "planLineStep": m164,
+    "playVoice": MessageLookupByLibrary.simpleMessage("Reproducir"),
+    "poolUsedOf": m165,
+    "poolUsedUp": m166,
+    "portuguese": MessageLookupByLibrary.simpleMessage("Portugués"),
+    "priceLabel": MessageLookupByLibrary.simpleMessage("Precio"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "Política de privacidad",
+    ),
+    "privacyPolicyOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo abrir la Política de privacidad.",
+    ),
+    "privacyPolicySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Cómo trata Safini los datos de la familia",
+    ),
+    "prizeAskReviewBody": m167,
+    "prizeAskReviewTitle": m168,
+    "prizeAsked": MessageLookupByLibrary.simpleMessage(
+      "¡Pedido! Tu padre o madre lo verá.",
+    ),
+    "prizeBlurb": MessageLookupByLibrary.simpleMessage(
+      "Tu padre o madre te lo da. Mientras, tus monedas quedan reservadas.",
+    ),
+    "prizeHoldExplainer": m169,
+    "prizeIdeaBackpack": MessageLookupByLibrary.simpleMessage(
+      "Una mochila nueva",
+    ),
+    "prizeIdeaBike": MessageLookupByLibrary.simpleMessage("Una bici nueva"),
+    "prizeIdeaBook": MessageLookupByLibrary.simpleMessage("Un libro nuevo"),
+    "prizeIdeaCinema": MessageLookupByLibrary.simpleMessage("Ir al cine"),
+    "prizeIdeaIceCream": MessageLookupByLibrary.simpleMessage("Helado"),
+    "prizeIdeaLego": MessageLookupByLibrary.simpleMessage("Set de Lego"),
+    "prizeIdeaNewToy": MessageLookupByLibrary.simpleMessage("Un juguete nuevo"),
+    "prizeIdeaPet": MessageLookupByLibrary.simpleMessage("Una mascota"),
+    "prizeIdeaPizzaNight": MessageLookupByLibrary.simpleMessage(
+      "Noche de pizza",
+    ),
+    "prizeIdeaVideoGame": MessageLookupByLibrary.simpleMessage(
+      "Un videojuego nuevo",
+    ),
+    "prizeIdeasTitle": MessageLookupByLibrary.simpleMessage("Ideas"),
+    "prizeLabel": MessageLookupByLibrary.simpleMessage("Regalo"),
+    "prizeNameHint": MessageLookupByLibrary.simpleMessage("Helado"),
+    "prizeNameLabel": MessageLookupByLibrary.simpleMessage("Nombre"),
+    "prizeNoteHint": MessageLookupByLibrary.simpleMessage(
+      "Solo los fines de semana",
+    ),
+    "prizeNoteLabel": MessageLookupByLibrary.simpleMessage("Nota"),
+    "prizePriceLabel": MessageLookupByLibrary.simpleMessage("Precio"),
+    "prizeWaiting": MessageLookupByLibrary.simpleMessage("En espera"),
+    "prizeWaitingBody": MessageLookupByLibrary.simpleMessage(
+      "Tu padre o madre lo verá. Tus monedas quedan reservadas hasta que responda.",
+    ),
+    "prizeWaitingForYou": m170,
+    "prizesBody": m171,
+    "prizesFootnote": MessageLookupByLibrary.simpleMessage(
+      "Regalos de verdad de tu padre o madre. Ahorra, pídelo y te lo dan.",
+    ),
+    "prizesFor": m172,
+    "prizesTab": MessageLookupByLibrary.simpleMessage("Regalos"),
+    "proActivating": MessageLookupByLibrary.simpleMessage(
+      "Pago recibido. Pro se activa en un minuto.",
+    ),
+    "proActiveTitle": MessageLookupByLibrary.simpleMessage(
+      "Tu familia tiene Safini Pro",
+    ),
+    "proActiveUntil": m173,
+    "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Gestionar cuenta"),
+    "proFailed": MessageLookupByLibrary.simpleMessage(
+      "La compra no se completó. Inténtalo de nuevo.",
+    ),
+    "proFeatureApps": MessageLookupByLibrary.simpleMessage(
+      "Límites en todas las apps, no solo en cinco",
+    ),
+    "proFeatureChildren": MessageLookupByLibrary.simpleMessage(
+      "Todos los hijos, no solo uno",
+    ),
+    "proFeatureFini": MessageLookupByLibrary.simpleMessage(
+      "Fini lleva tu plan, paso a paso",
+    ),
+    "proFeatureParents": MessageLookupByLibrary.simpleMessage(
+      "Espacio para otro adulto",
+    ),
+    "proFeatureTasks": MessageLookupByLibrary.simpleMessage(
+      "Tareas repetidas ilimitadas",
+    ),
+    "proHeadline": MessageLookupByLibrary.simpleMessage(
+      "Un plan para toda la familia",
+    ),
+    "proLede": MessageLookupByLibrary.simpleMessage(
+      "Lo comparten ambos padres y todos los hijos. Cancela cuando quieras.",
+    ),
+    "proLegal": MessageLookupByLibrary.simpleMessage(
+      "El pago se carga a tu Apple ID. La suscripción se renueva automáticamente al mismo precio salvo que la canceles al menos 24 horas antes de que termine el periodo. Gestiónala o cancélala en los ajustes del App Store.",
+    ),
+    "proLegalTrial": MessageLookupByLibrary.simpleMessage(
+      "No se cobra nada durante la prueba gratis. Cancela al menos 24 horas antes de que termine y no pagas nada; si no, la suscripción empieza al acabar la prueba.",
+    ),
+    "proLegalWeb": MessageLookupByLibrary.simpleMessage(
+      "Pagas en safini.fun a través de Paddle, nuestro revendedor. La suscripción se renueva automáticamente al mismo precio hasta que la canceles. Gestiónala o cancélala en tu cuenta de Safini en safini.fun.",
+    ),
+    "proLockedBody": m174,
+    "proLockedTitle": m175,
+    "proManage": MessageLookupByLibrary.simpleMessage("Gestionar suscripción"),
+    "proManageOnWeb": MessageLookupByLibrary.simpleMessage(
+      "Gestionar en safini.fun",
+    ),
+    "proMonthly": MessageLookupByLibrary.simpleMessage("Mensual"),
+    "proNothingToRestore": MessageLookupByLibrary.simpleMessage(
+      "No hay suscripción a Safini Pro en este Apple ID.",
+    ),
+    "proPaidByOtherParent": MessageLookupByLibrary.simpleMessage(
+      "Otro adulto de tu familia paga Safini Pro. Solo esa persona puede cambiarlo o cancelarlo.",
+    ),
+    "proPaymentIssue": MessageLookupByLibrary.simpleMessage(
+      "Apple no pudo cobrar tu tarjeta. Actualízala para mantener Pro.",
+    ),
+    "proPending": MessageLookupByLibrary.simpleMessage(
+      "Esperando aprobación. Pro se activa en cuanto se apruebe.",
+    ),
+    "proPerMonth": m176,
+    "proPerYear": m177,
+    "proRenewsOn": m178,
+    "proRestore": MessageLookupByLibrary.simpleMessage("Restaurar compras"),
+    "proRestored": MessageLookupByLibrary.simpleMessage(
+      "Safini Pro restaurado.",
+    ),
+    "proSave": m179,
+    "proSettingsFree": MessageLookupByLibrary.simpleMessage("Plan gratuito"),
+    "proStartTrial": MessageLookupByLibrary.simpleMessage(
+      "Empezar prueba gratis",
+    ),
+    "proStoreUnavailable": MessageLookupByLibrary.simpleMessage(
+      "No se pudo conectar con el App Store.",
+    ),
+    "proSubscribe": MessageLookupByLibrary.simpleMessage("Suscribirse"),
+    "proTerms": MessageLookupByLibrary.simpleMessage("Condiciones de uso"),
+    "proTitle": MessageLookupByLibrary.simpleMessage("Safini Pro"),
+    "proTrialDays": m180,
+    "proTrialMonths": m181,
+    "proTrialThen": m182,
+    "proTrialUntil": m183,
+    "proTrialWeeks": m184,
+    "proTrialYears": m185,
+    "proWebFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo abrir safini.fun. Inténtalo de nuevo.",
+    ),
+    "proWebLede": MessageLookupByLibrary.simpleMessage(
+      "Tu plan y tus pagos se gestionan en tu cuenta de Safini. No se cerrará tu sesión. ¿Tienes un código promocional? Escríbelo abajo.",
+    ),
+    "proWelcome": MessageLookupByLibrary.simpleMessage(
+      "¡Bienvenido a Safini Pro!",
+    ),
+    "proYearly": MessageLookupByLibrary.simpleMessage("Anual"),
+    "profile": MessageLookupByLibrary.simpleMessage("Perfil"),
+    "profileUpdated": MessageLookupByLibrary.simpleMessage("Guardado"),
+    "promoAlreadyPro": MessageLookupByLibrary.simpleMessage(
+      "Tu familia ya tiene Safini Pro.",
+    ),
+    "promoAlreadyUsed": MessageLookupByLibrary.simpleMessage(
+      "Tu familia ya usó este código.",
+    ),
+    "promoApplied": MessageLookupByLibrary.simpleMessage(
+      "Código aplicado. Tu familia tiene Safini Pro.",
+    ),
+    "promoApply": MessageLookupByLibrary.simpleMessage("Aplicar"),
+    "promoDiscountApplied": MessageLookupByLibrary.simpleMessage(
+      "Descuento aplicado. El nuevo precio ya está en tus planes.",
+    ),
+    "promoFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo comprobar el código. Inténtalo de nuevo.",
+    ),
+    "promoHint": MessageLookupByLibrary.simpleMessage("Escribe el código"),
+    "promoInvalid": MessageLookupByLibrary.simpleMessage(
+      "Este código no es válido.",
+    ),
+    "promoRedeemAppStore": MessageLookupByLibrary.simpleMessage(
+      "Canjear un código de App Store",
+    ),
+    "promoTitle": MessageLookupByLibrary.simpleMessage("Código promocional"),
+    "promoTooMany": MessageLookupByLibrary.simpleMessage(
+      "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+    ),
+    "promoUsedUp": MessageLookupByLibrary.simpleMessage(
+      "Este código ya se agotó.",
+    ),
+    "proofPhotoFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo cargar la foto",
+    ),
+    "pwAll": MessageLookupByLibrary.simpleMessage("Todos"),
+    "pwChangesTitle": m186,
+    "pwChargeMonth": m187,
+    "pwChargeYear": m188,
+    "pwClose": MessageLookupByLibrary.simpleMessage("Cerrar"),
+    "pwCodeApplied": m189,
+    "pwCompareTitle": MessageLookupByLibrary.simpleMessage(
+      "Gratis vs Safini Pro",
+    ),
+    "pwDays": m190,
+    "pwEyebrowPlan": m191,
+    "pwFaqCancelA": MessageLookupByLibrary.simpleMessage(
+      "En Ajustes del iPhone, en tu nombre y Suscripciones, con dos toques. Si cancelas antes de que acabe la prueba, no se te cobra nada.",
+    ),
+    "pwFaqCancelQ": MessageLookupByLibrary.simpleMessage("¿Cómo cancelo?"),
+    "pwFaqCancelWebA": MessageLookupByLibrary.simpleMessage(
+      "En tu cuenta de Safini en safini.fun, con dos toques. Safini Pro sigue activo hasta el final del periodo pagado.",
+    ),
+    "pwFaqKnowA": MessageLookupByLibrary.simpleMessage(
+      "Sí. Ve el tiempo diario y gana tiempo extra con tareas, así se siente justo, no secreto.",
+    ),
+    "pwFaqKnowQ": MessageLookupByLibrary.simpleMessage(
+      "¿Mi hijo verá los límites?",
+    ),
+    "pwFaqPartnerA": MessageLookupByLibrary.simpleMessage(
+      "No. Ambos padres y todos los hijos comparten un solo Safini Pro.",
+    ),
+    "pwFaqPartnerQ": MessageLookupByLibrary.simpleMessage(
+      "¿El otro adulto también tiene que pagar?",
+    ),
+    "pwFaqStopA": MessageLookupByLibrary.simpleMessage(
+      "Safini vuelve al plan gratuito. Tus límites y tareas siguen funcionando; Fini deja de bajar el plan.",
+    ),
+    "pwFaqStopQ": MessageLookupByLibrary.simpleMessage("¿Y si dejo de pagar?"),
+    "pwFaqTitle": MessageLookupByLibrary.simpleMessage("Preguntas de padres"),
+    "pwFree": MessageLookupByLibrary.simpleMessage("Gratis"),
+    "pwFreeFlag": m192,
+    "pwIntroFor": m193,
+    "pwMonths": m194,
+    "pwNoTrial": MessageLookupByLibrary.simpleMessage("Sin prueba gratis"),
+    "pwNoTrialMonthly": MessageLookupByLibrary.simpleMessage(
+      "Sin prueba gratis, cobro mensual",
+    ),
+    "pwNowCard": MessageLookupByLibrary.simpleMessage(
+      "al día ahora, según tu estimación",
+    ),
+    "pwPerMonth": m195,
+    "pwPerWeek": m196,
+    "pwPerYear": m197,
+    "pwRemindBody": MessageLookupByLibrary.simpleMessage(
+      "Te avisamos antes de que acabe la prueba.",
+    ),
+    "pwRowApps": MessageLookupByLibrary.simpleMessage("Apps con límite"),
+    "pwRowChildren": MessageLookupByLibrary.simpleMessage("Hijos"),
+    "pwRowFini": MessageLookupByLibrary.simpleMessage("Plan semanal de Fini"),
+    "pwRowParent": MessageLookupByLibrary.simpleMessage("Segundo adulto"),
+    "pwRowReport": MessageLookupByLibrary.simpleMessage("Informe del domingo"),
+    "pwRowTasks": MessageLookupByLibrary.simpleMessage("Tareas que se repiten"),
+    "pwSecured": MessageLookupByLibrary.simpleMessage("Protegido por Apple"),
+    "pwSecuredWeb": MessageLookupByLibrary.simpleMessage(
+      "Pago seguro con Paddle",
+    ),
+    "pwShortTitle": m198,
+    "pwTargetCard": MessageLookupByLibrary.simpleMessage(
+      "al día, más tiempo extra ganado con tareas",
+    ),
+    "pwTitlePlanTrial": m199,
+    "pwTitleTrial": m200,
+    "pwToday": m201,
+    "pwTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Se desbloquean todas las funciones Pro. Fini empieza el plan.",
+    ),
+    "pwUnderIntroMonth": m202,
+    "pwUnderIntroYear": m203,
+    "pwUnderMonth": m204,
+    "pwUnderTrialYear": m205,
+    "pwUnderYear": m206,
+    "pwYears": m207,
+    "questsDone": MessageLookupByLibrary.simpleMessage("Misiones hechas"),
+    "questsText": MessageLookupByLibrary.simpleMessage("Misiones"),
+    "readFor20Mins": MessageLookupByLibrary.simpleMessage("Leer 20 minutos"),
+    "readyToSpend": MessageLookupByLibrary.simpleMessage(
+      "¿Listo para gastar tus monedas?",
+    ),
+    "readyWhenYouAre": MessageLookupByLibrary.simpleMessage(
+      "Listo cuando tú lo estés",
+    ),
+    "realWorldTasks": MessageLookupByLibrary.simpleMessage(
+      "Tareas de la vida real",
+    ),
+    "reconnectCodeValid": MessageLookupByLibrary.simpleMessage(
+      "Código para reconectar · válido 24 horas",
+    ),
+    "reconnectMovesProfile": m208,
+    "reconnectWithCode": MessageLookupByLibrary.simpleMessage(
+      "Reconectar con código",
+    ),
+    "recordVoiceInstruction": MessageLookupByLibrary.simpleMessage(
+      "Grabar una instrucción de voz",
+    ),
+    "recordingVoice": MessageLookupByLibrary.simpleMessage("Grabando"),
+    "redeemExplainer": m209,
+    "redoNoteHint": MessageLookupByLibrary.simpleMessage(
+      "¿Qué debe corregir? Opcional.",
+    ),
+    "reject": MessageLookupByLibrary.simpleMessage("Rechazar"),
+    "remaining": MessageLookupByLibrary.simpleMessage("Pendiente"),
+    "remainingTime": m210,
+    "removeChild": MessageLookupByLibrary.simpleMessage(
+      "Eliminar cuenta del hijo",
+    ),
+    "removeChildConfirmBody": m211,
+    "removeChildConfirmTitle": m212,
+    "removeChildDeletedSuccess": m213,
+    "removeChildError": MessageLookupByLibrary.simpleMessage(
+      "No se pudo eliminar esta cuenta. Inténtalo de nuevo.",
+    ),
+    "removeChildForbidden": MessageLookupByLibrary.simpleMessage(
+      "No tienes permiso para eliminar esta cuenta.",
+    ),
+    "removeChildInProgress": MessageLookupByLibrary.simpleMessage(
+      "Eliminando la cuenta…",
+    ),
+    "removeChildNetworkError": MessageLookupByLibrary.simpleMessage(
+      "No se pudo conectar. Revisa tu conexión a internet e inténtalo de nuevo.",
+    ),
+    "removeChildNotFound": MessageLookupByLibrary.simpleMessage(
+      "Este hijo ya no está en tu familia. La lista se actualizó.",
+    ),
+    "removeChildRefreshError": MessageLookupByLibrary.simpleMessage(
+      "La cuenta se eliminó, pero la lista no se pudo actualizar. Actualízala de nuevo.",
+    ),
+    "removeChildUnauthorized": MessageLookupByLibrary.simpleMessage(
+      "Tu sesión caducó. Vuelve a iniciar sesión para eliminar esta cuenta.",
+    ),
+    "removeFromFamily": MessageLookupByLibrary.simpleMessage(
+      "Quitar de la familia",
+    ),
+    "removeLimit": MessageLookupByLibrary.simpleMessage("Quitar límite"),
+    "removeParent": MessageLookupByLibrary.simpleMessage(
+      "Quitar de la familia",
+    ),
+    "removeParentConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "¿Seguro que quieres quitar a este padre o madre de la familia?",
+    ),
+    "removeParentConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "¿Quitar a este adulto?",
+    ),
+    "removePrize": MessageLookupByLibrary.simpleMessage("Quitar regalo"),
+    "removeVoice": MessageLookupByLibrary.simpleMessage("Quitar"),
+    "repeatDaily": MessageLookupByLibrary.simpleMessage("Cada día"),
+    "repeatDailyShort": MessageLookupByLibrary.simpleMessage("Diaria"),
+    "repeatLabel": MessageLookupByLibrary.simpleMessage("Repetir"),
+    "repeatOnce": MessageLookupByLibrary.simpleMessage("Una vez"),
+    "repeatWeekly": MessageLookupByLibrary.simpleMessage("Algunos días"),
+    "repeatWeeklyShort": MessageLookupByLibrary.simpleMessage("Semanal"),
+    "rerecordVoice": MessageLookupByLibrary.simpleMessage("Volver a grabar"),
+    "retakePhoto": MessageLookupByLibrary.simpleMessage("Repetir"),
+    "retry": MessageLookupByLibrary.simpleMessage("Reintentar"),
+    "reviewNoteHint": MessageLookupByLibrary.simpleMessage("Opcional"),
+    "reviewTaskSheetTitle": MessageLookupByLibrary.simpleMessage(
+      "Revisar tarea",
+    ),
+    "rewardBlurbAppTime": MessageLookupByLibrary.simpleMessage(
+      "Se añade al momento. Úsalo hoy, caduca a medianoche.",
+    ),
+    "rewardBlurbAvatar": MessageLookupByLibrary.simpleMessage(
+      "Póntelo en tu avatar. Es tuyo para siempre.",
+    ),
+    "rewardFieldLabel": MessageLookupByLibrary.simpleMessage("Premio"),
+    "rewardStore": MessageLookupByLibrary.simpleMessage("Tienda de premios"),
+    "rewardsForYou": MessageLookupByLibrary.simpleMessage("Premios para ti"),
+    "roleLabel": MessageLookupByLibrary.simpleMessage("Rol"),
+    "roleOwner": MessageLookupByLibrary.simpleMessage("Propietario"),
+    "roleParent": MessageLookupByLibrary.simpleMessage("Padre o madre"),
+    "roleSelectionSubtitle": MessageLookupByLibrary.simpleMessage(
+      "¿Cómo usarás Safini?",
+    ),
+    "russian": MessageLookupByLibrary.simpleMessage("Ruso"),
+    "sat": MessageLookupByLibrary.simpleMessage("SÁB"),
+    "save": MessageLookupByLibrary.simpleMessage("Guardar"),
+    "saveChanges": MessageLookupByLibrary.simpleMessage("Guardar cambios"),
+    "saveForName": m214,
+    "saveMyLook": MessageLookupByLibrary.simpleMessage("¡Guardar mi look!"),
+    "savedForName": m215,
+    "scopeEveryone": MessageLookupByLibrary.simpleMessage("Todos"),
+    "screenTime": MessageLookupByLibrary.simpleMessage("Tiempo de pantalla"),
+    "screenTimeCap": MessageLookupByLibrary.simpleMessage(
+      "Tiempo de pantalla diario",
+    ),
+    "screenTimeCapHint": MessageLookupByLibrary.simpleMessage(
+      "En todas las apps controladas. Desactivado: solo límites por app.",
+    ),
+    "sectionAccount": MessageLookupByLibrary.simpleMessage("Cuenta"),
+    "sectionAlerts": MessageLookupByLibrary.simpleMessage("Alertas"),
+    "sectionApp": MessageLookupByLibrary.simpleMessage("App"),
+    "seeAllApps": MessageLookupByLibrary.simpleMessage(
+      "Ver todas las apps del teléfono",
+    ),
+    "seeAllRewards": MessageLookupByLibrary.simpleMessage("Ver todo"),
+    "selectLanguage": MessageLookupByLibrary.simpleMessage("Elegir idioma"),
+    "sendCodeToPhone": m216,
+    "sendWish": MessageLookupByLibrary.simpleMessage("Enviar deseo"),
+    "sentForApproval": MessageLookupByLibrary.simpleMessage(
+      "Enviada para aprobar",
+    ),
+    "separateSpaceBody": MessageLookupByLibrary.simpleMessage(
+      "El teléfono de tu hijo tiene una carpeta segura, un espacio privado, un perfil de trabajo o apps clonadas. Safini no puede ver ni limitar las apps que hay ahí.",
+    ),
+    "separateSpaceTime": m217,
+    "separateSpaceTitle": MessageLookupByLibrary.simpleMessage(
+      "Las apps de un espacio aparte no tienen límites",
+    ),
+    "setUpANewProfile": MessageLookupByLibrary.simpleMessage(
+      "Crea un perfil nuevo",
+    ),
+    "settings": MessageLookupByLibrary.simpleMessage("Ajustes"),
+    "setupStepAppLock": MessageLookupByLibrary.simpleMessage(
+      "Pon un PIN de bloqueo",
+    ),
+    "setupStepChild": MessageLookupByLibrary.simpleMessage("Añade a tu hijo"),
+    "setupStepLimit": MessageLookupByLibrary.simpleMessage(
+      "Fija un límite diario",
+    ),
+    "setupStepPhone": MessageLookupByLibrary.simpleMessage(
+      "Conecta su teléfono",
+    ),
+    "setupStepPrize": MessageLookupByLibrary.simpleMessage("Añade un regalo"),
+    "setupStepTask": MessageLookupByLibrary.simpleMessage("Crea una tarea"),
+    "setupYourFamily": MessageLookupByLibrary.simpleMessage(
+      "Configura tu familia",
+    ),
+    "showAllAppsCount": m218,
+    "showFewerApps": MessageLookupByLibrary.simpleMessage("Ver menos"),
+    "signInAction": MessageLookupByLibrary.simpleMessage("Entrar"),
+    "signInError": MessageLookupByLibrary.simpleMessage(
+      "No se pudo iniciar sesión. Inténtalo de nuevo.",
+    ),
+    "signedInSuccess": MessageLookupByLibrary.simpleMessage("Sesión iniciada"),
+    "signingIn": MessageLookupByLibrary.simpleMessage("Entrando..."),
+    "signoutAllow": MessageLookupByLibrary.simpleMessage("Permitir"),
+    "signoutAskAgain": MessageLookupByLibrary.simpleMessage("Volver a pedir"),
+    "signoutAskBody": MessageLookupByLibrary.simpleMessage(
+      "Cerrar sesión desactiva tus límites, así que tu padre o madre tiene que decir que sí. Le enviamos una solicitud.",
+    ),
+    "signoutAskTitle": MessageLookupByLibrary.simpleMessage(
+      "Pide permiso para cerrar sesión",
+    ),
+    "signoutDenied": MessageLookupByLibrary.simpleMessage(
+      "Tu padre o madre dijo que no, así que sigues con la sesión iniciada.",
+    ),
+    "signoutEnded": MessageLookupByLibrary.simpleMessage(
+      "Esta solicitud terminó. Vuelve a pedirlo si aún necesitas cerrar sesión.",
+    ),
+    "signoutKeep": MessageLookupByLibrary.simpleMessage("Mantener sesión"),
+    "signoutReviewMeta": m219,
+    "signoutReviewTitle": m220,
+    "signoutTypeCode": MessageLookupByLibrary.simpleMessage(
+      "O escribe el código que te diga tu padre o madre",
+    ),
+    "signoutWaiting": MessageLookupByLibrary.simpleMessage(
+      "Esperando respuesta…",
+    ),
+    "signoutWrongCode": m221,
+    "spanish": MessageLookupByLibrary.simpleMessage("Español"),
+    "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
+      "Gasta tus Monedas de Tiempo",
+    ),
+    "statCoins": MessageLookupByLibrary.simpleMessage("Monedas"),
+    "statDayStreak": MessageLookupByLibrary.simpleMessage("Racha"),
+    "statTasksDone": MessageLookupByLibrary.simpleMessage("Tareas hechas"),
+    "statusActive": MessageLookupByLibrary.simpleMessage("ACTIVA"),
+    "statusDone": MessageLookupByLibrary.simpleMessage("HECHO"),
+    "statusPending": MessageLookupByLibrary.simpleMessage("PENDIENTE"),
+    "step1of2": MessageLookupByLibrary.simpleMessage(
+      "Paso 1 de 2 - puedes añadir más hijos después.",
+    ),
+    "step2of2": MessageLookupByLibrary.simpleMessage(
+      "Paso 2 de 2 - el código vale 24 horas.",
+    ),
+    "steps": MessageLookupByLibrary.simpleMessage("Pasos"),
+    "stepsChangeText": MessageLookupByLibrary.simpleMessage("+12 % vs. ayer"),
+    "stepsToday": MessageLookupByLibrary.simpleMessage("Pasos de hoy"),
+    "stopRecording": MessageLookupByLibrary.simpleMessage("Detener"),
+    "store": MessageLookupByLibrary.simpleMessage("Tienda"),
+    "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("Tiempo de apps"),
+    "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Avatar"),
+    "storeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Tus monedas, tú decides",
+    ),
+    "streakText": MessageLookupByLibrary.simpleMessage("Racha"),
+    "sun": MessageLookupByLibrary.simpleMessage("DOM"),
+    "supabaseConfigMissing": MessageLookupByLibrary.simpleMessage(
+      "Falta la URL o la anon key de Supabase. Define SUPABASE_URL y SUPABASE_ANON_KEY al ejecutar la app.",
+    ),
+    "surname": MessageLookupByLibrary.simpleMessage("Apellido"),
+    "switchToKidMode": MessageLookupByLibrary.simpleMessage(
+      "Cambiar a modo niño / Cerrar sesión",
+    ),
+    "tabFamily": MessageLookupByLibrary.simpleMessage("Familia"),
+    "tabFini": MessageLookupByLibrary.simpleMessage("Fini"),
+    "tabLimits": MessageLookupByLibrary.simpleMessage("Límites"),
+    "tabMe": MessageLookupByLibrary.simpleMessage("Yo"),
+    "tabStore": MessageLookupByLibrary.simpleMessage("Tienda"),
+    "tabTasks": MessageLookupByLibrary.simpleMessage("Tareas"),
+    "tabToday": MessageLookupByLibrary.simpleMessage("Hoy"),
+    "tagline": MessageLookupByLibrary.simpleMessage("Aprende. Gana. Juega."),
+    "takePhoto": MessageLookupByLibrary.simpleMessage("Tomar foto"),
+    "taskApprovedMessage": MessageLookupByLibrary.simpleMessage(
+      "¡Tarea aprobada!",
+    ),
+    "taskChessSub": MessageLookupByLibrary.simpleMessage("Domina el tablero"),
+    "taskChessTitle": MessageLookupByLibrary.simpleMessage("Clase de ajedrez"),
+    "taskCount": m222,
+    "taskCreatedMessage": MessageLookupByLibrary.simpleMessage(
+      "¡Tarea creada!",
+    ),
+    "taskDeletedMessage": MessageLookupByLibrary.simpleMessage(
+      "Tarea eliminada.",
+    ),
+    "taskDetailsHint": MessageLookupByLibrary.simpleMessage(
+      "¿Cuándo cuenta como hecha? Opcional.",
+    ),
+    "taskDuolingoSub": MessageLookupByLibrary.simpleMessage(
+      "¡Bono de racha diaria!",
+    ),
+    "taskDuolingoTitle": MessageLookupByLibrary.simpleMessage(
+      "Completa Duolingo",
+    ),
+    "taskFieldLabel": MessageLookupByLibrary.simpleMessage("Tarea"),
+    "taskFiniApproved": MessageLookupByLibrary.simpleMessage(
+      "Aprobada por Fini",
+    ),
+    "taskFiniCheck": MessageLookupByLibrary.simpleMessage("Que lo revise Fini"),
+    "taskFiniCheckSub": MessageLookupByLibrary.simpleMessage(
+      "Fini revisa la tarea con el tiempo de apps de hoy y la foto, si la hay, y solo aprueba cuando está claro. Puedes deshacerlo durante 24 h.",
+    ),
+    "taskFiniCheckingTask": MessageLookupByLibrary.simpleMessage(
+      "Fini está revisando",
+    ),
+    "taskFiniNoSignals": MessageLookupByLibrary.simpleMessage(
+      "Fini: hoy no hay tiempo de app ni foto que revisar",
+    ),
+    "taskFiniSawApp": m223,
+    "taskFiniSawPhoto": m224,
+    "taskFiniUndo": MessageLookupByLibrary.simpleMessage("Deshacer"),
+    "taskGroupSummary": m225,
+    "taskIdeaBrushTeethDetails": MessageLookupByLibrary.simpleMessage(
+      "Cepíllate dos minutos al despertar y envía una foto.",
+    ),
+    "taskIdeaBrushTeethTitle": MessageLookupByLibrary.simpleMessage(
+      "Cepillarte los dientes por la mañana",
+    ),
+    "taskIdeaDuolingoDetails": MessageLookupByLibrary.simpleMessage(
+      "Termina hoy al menos una lección en Duolingo.",
+    ),
+    "taskIdeaDuolingoTitle": MessageLookupByLibrary.simpleMessage(
+      "Hacer una lección de Duolingo",
+    ),
+    "taskIdeaExerciseDetails": MessageLookupByLibrary.simpleMessage(
+      "Muévete con energía al menos 20 minutos, dentro o fuera.",
+    ),
+    "taskIdeaExerciseTitle": MessageLookupByLibrary.simpleMessage(
+      "Hacer ejercicio 20 minutos",
+    ),
+    "taskIdeaFeedPetDetails": MessageLookupByLibrary.simpleMessage(
+      "Dale a la mascota su comida y agua fresca.",
+    ),
+    "taskIdeaFeedPetTitle": MessageLookupByLibrary.simpleMessage(
+      "Dar de comer a la mascota",
+    ),
+    "taskIdeaHomeworkDetails": MessageLookupByLibrary.simpleMessage(
+      "Haz los deberes para el próximo día de clase.",
+    ),
+    "taskIdeaHomeworkTitle": MessageLookupByLibrary.simpleMessage(
+      "Terminar los deberes",
+    ),
+    "taskIdeaMakeBedDetails": MessageLookupByLibrary.simpleMessage(
+      "Haz bien la cama al levantarte y envía una foto.",
+    ),
+    "taskIdeaMakeBedTitle": MessageLookupByLibrary.simpleMessage(
+      "Hacer la cama",
+    ),
+    "taskIdeaPackSchoolBagDetails": MessageLookupByLibrary.simpleMessage(
+      "Mete los libros y el material para el próximo día de clase.",
+    ),
+    "taskIdeaPackSchoolBagTitle": MessageLookupByLibrary.simpleMessage(
+      "Preparar la mochila",
+    ),
+    "taskIdeaPracticeInstrumentDetails": MessageLookupByLibrary.simpleMessage(
+      "Practica tu instrumento con atención al menos 20 minutos.",
+    ),
+    "taskIdeaPracticeInstrumentTitle": MessageLookupByLibrary.simpleMessage(
+      "Practicar un instrumento",
+    ),
+    "taskIdeaPutAwayLaundryDetails": MessageLookupByLibrary.simpleMessage(
+      "Dobla tu ropa limpia y guárdala en los cajones correctos.",
+    ),
+    "taskIdeaPutAwayLaundryTitle": MessageLookupByLibrary.simpleMessage(
+      "Guardar la ropa limpia",
+    ),
+    "taskIdeaPutAwayToysDetails": MessageLookupByLibrary.simpleMessage(
+      "Guarda cada juguete en su caja o en su estante.",
+    ),
+    "taskIdeaPutAwayToysTitle": MessageLookupByLibrary.simpleMessage(
+      "Guardar los juguetes",
+    ),
+    "taskIdeaRead20Details": MessageLookupByLibrary.simpleMessage(
+      "Lee un libro al menos 20 minutos sin usar otra app.",
+    ),
+    "taskIdeaRead20Title": MessageLookupByLibrary.simpleMessage(
+      "Leer 20 minutos",
+    ),
+    "taskIdeaSetTableDetails": MessageLookupByLibrary.simpleMessage(
+      "Pon los platos, vasos y cubiertos para la comida familiar.",
+    ),
+    "taskIdeaSetTableTitle": MessageLookupByLibrary.simpleMessage(
+      "Poner la mesa",
+    ),
+    "taskIdeaSolvePuzzleDetails": MessageLookupByLibrary.simpleMessage(
+      "Termina un rompecabezas, adivinanza o ejercicio de ajedrez para tu edad.",
+    ),
+    "taskIdeaSolvePuzzleTitle": MessageLookupByLibrary.simpleMessage(
+      "Resolver un acertijo",
+    ),
+    "taskIdeaTidyRoomDetails": MessageLookupByLibrary.simpleMessage(
+      "Pon cada cosa en su sitio y deja el suelo despejado.",
+    ),
+    "taskIdeaTidyRoomTitle": MessageLookupByLibrary.simpleMessage(
+      "Ordenar tu cuarto",
+    ),
+    "taskIdeaWaterPlantsDetails": MessageLookupByLibrary.simpleMessage(
+      "Revisa las plantas y riega las que lo necesiten.",
+    ),
+    "taskIdeaWaterPlantsTitle": MessageLookupByLibrary.simpleMessage(
+      "Regar las plantas",
+    ),
+    "taskIdeasEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay tareas",
+    ),
+    "taskIdeasHint": MessageLookupByLibrary.simpleMessage(
+      "Toca una idea para ver los detalles y añádela.",
+    ),
+    "taskIdeasMoreTitle": MessageLookupByLibrary.simpleMessage("Más ideas"),
+    "taskPuzzleSub": MessageLookupByLibrary.simpleMessage("Más poder mental"),
+    "taskPuzzleTitle": MessageLookupByLibrary.simpleMessage("Acertijo lógico"),
+    "taskReadingSub": MessageLookupByLibrary.simpleMessage("Abre tu mente"),
+    "taskReadingTitle": MessageLookupByLibrary.simpleMessage("Lee 20 minutos"),
+    "taskRejectedMessage": MessageLookupByLibrary.simpleMessage(
+      "Tarea rechazada.",
+    ),
+    "taskRoomSub": MessageLookupByLibrary.simpleMessage("Tarea diaria"),
+    "taskRoomTitle": MessageLookupByLibrary.simpleMessage("Ordena tu cuarto"),
+    "taskScopeLine": m226,
+    "taskStepsSub": MessageLookupByLibrary.simpleMessage("¡Sigue moviéndote!"),
+    "taskStepsTitle": MessageLookupByLibrary.simpleMessage("Camina 5000 pasos"),
+    "taskSubmittedForReview": MessageLookupByLibrary.simpleMessage(
+      "Enviado a tu padre o madre",
+    ),
+    "taskTemplatesTitle": MessageLookupByLibrary.simpleMessage("Plantillas"),
+    "taskTitleHint": MessageLookupByLibrary.simpleMessage("Regar las plantas"),
+    "taskUpdatedMessage": MessageLookupByLibrary.simpleMessage(
+      "¡Tarea actualizada!",
+    ),
+    "tasks": MessageLookupByLibrary.simpleMessage("Tareas"),
+    "tasksAndRewards": MessageLookupByLibrary.simpleMessage("Tareas y premios"),
+    "tasksLeftCoinsOnTable": m227,
+    "theirNote": MessageLookupByLibrary.simpleMessage("Su nota"),
+    "theyInstallSafini": MessageLookupByLibrary.simpleMessage(
+      "Instala Safini, inicia sesión y escribe este código.",
+    ),
+    "thisWeek": MessageLookupByLibrary.simpleMessage("Esta semana"),
+    "thu": MessageLookupByLibrary.simpleMessage("JUE"),
+    "timeCoins": MessageLookupByLibrary.simpleMessage("Monedas de Tiempo"),
+    "timeLeft": m228,
+    "timeUsed": m229,
+    "tip1": MessageLookupByLibrary.simpleMessage(
+      "Pon tareas con sentido que enseñen responsabilidad",
+    ),
+    "tip2": MessageLookupByLibrary.simpleMessage(
+      "Equilibra los premios de pantalla con actividades al aire libre",
+    ),
+    "tip3": MessageLookupByLibrary.simpleMessage(
+      "Celebra los logros con tu hijo",
+    ),
+    "tip4": MessageLookupByLibrary.simpleMessage(
+      "Ajusta las monedas según el esfuerzo",
+    ),
+    "tipsForParents": MessageLookupByLibrary.simpleMessage(
+      "Consejos para padres",
+    ),
+    "toGo": m230,
+    "todayOffline": MessageLookupByLibrary.simpleMessage("Sin conexión"),
+    "todayOfflineBody": MessageLookupByLibrary.simpleMessage(
+      "Tus tareas aparecerán cuando tengas internet. Desliza hacia abajo para reintentar.",
+    ),
+    "todaysQuests": MessageLookupByLibrary.simpleMessage("Misiones de hoy"),
+    "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
+      "Añade a un amigo con su ID de Safini de 6 dígitos y mira cómo le va.",
+    ),
+    "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage("Tus amigos"),
+    "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
+      "Haz tuyo tu avatar y mira tu progreso aquí.",
+    ),
+    "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Tu espacio"),
+    "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
+      "Usa monedas para tiempo extra de apps, objetos de avatar o regalos de verdad. Tu padre o madre gestiona los pedidos de regalos.",
+    ),
+    "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage(
+      "Gasta tus monedas",
+    ),
+    "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
+      "Termina una tarea y envíasela a tu padre o madre. Las monedas llegan cuando la aprueba.",
+    ),
+    "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage("Tus tareas"),
+    "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Mira tu tiempo, monedas, racha y lo siguiente que toca. Tu padre o madre también ve qué apps usas.",
+    ),
+    "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
+      "Tu página de hoy",
+    ),
+    "tourDone": MessageLookupByLibrary.simpleMessage("Entendido"),
+    "tourNext": MessageLookupByLibrary.simpleMessage("Siguiente"),
+    "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
+      "Añade hijos y conecta sus teléfonos aquí. Tu lista de configuración sigue en Hoy hasta que termines.",
+    ),
+    "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Familia"),
+    "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
+      "Añade regalos de verdad para que tu hijo ahorre. Cuando los pide, las monedas se reservan hasta que lo marques como entregado o lo rechaces.",
+    ),
+    "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Regalos"),
+    "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
+      "Fija un presupuesto diario de pantalla y reglas por app. Tú decides si las monedas compran tiempo extra.",
+    ),
+    "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Límites"),
+    "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
+      "Aquí llegan las tareas terminadas y los pedidos de regalos. Aprueba una tarea para pagar sus monedas o mírala antes.",
+    ),
+    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
+      "Pendiente de revisar",
+    ),
+    "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
+      "Crea tareas, elige cuántas monedas dan y revisa lo que envía tu hijo.",
+    ),
+    "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Tareas"),
+    "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
+      "Aquí ves el tiempo de pantalla, tareas, racha y monedas de cada hijo hoy.",
+    ),
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Tu panel"),
+    "tourSkip": MessageLookupByLibrary.simpleMessage("Saltar"),
+    "tourStep": m231,
+    "trialNoPayment": MessageLookupByLibrary.simpleMessage(
+      "Nada que pagar ahora",
+    ),
+    "trialRemindBody": m232,
+    "trialRemindEnds": MessageLookupByLibrary.simpleMessage(
+      "La prueba acaba pronto",
+    ),
+    "trialRemindEndsSub": m233,
+    "trialRemindReport": MessageLookupByLibrary.simpleMessage(
+      "Informe del domingo",
+    ),
+    "trialRemindReportSub": MessageLookupByLibrary.simpleMessage(
+      "La semana, objetivo a objetivo",
+    ),
+    "trialRemindTasks": m234,
+    "trialRemindTasksSub": MessageLookupByLibrary.simpleMessage(
+      "Aprueba tareas con un toque",
+    ),
+    "trialRemindTitle": MessageLookupByLibrary.simpleMessage(
+      "Te avisamos 2 días antes de que acabe la prueba",
+    ),
+    "trialThenAllow": MessageLookupByLibrary.simpleMessage(
+      "Luego toca Permitir",
+    ),
+    "trialTryBody": m235,
+    "trialTryTitle": MessageLookupByLibrary.simpleMessage(
+      "Queremos que pruebes Safini Pro gratis",
+    ),
+    "tryAgain": MessageLookupByLibrary.simpleMessage("Reintentar"),
+    "tue": MessageLookupByLibrary.simpleMessage("MAR"),
+    "turkish": MessageLookupByLibrary.simpleMessage("Turco"),
+    "typeCodeFromOtherParent": MessageLookupByLibrary.simpleMessage(
+      "Escribe el código del otro adulto",
+    ),
+    "typeCodeFromParent": MessageLookupByLibrary.simpleMessage(
+      "Escribe el código de tu padre o madre",
+    ),
+    "typeItOnPhone": m236,
+    "unitHour": MessageLookupByLibrary.simpleMessage("h"),
+    "unitMinute": MessageLookupByLibrary.simpleMessage("min"),
+    "unlockExtraTime": MessageLookupByLibrary.simpleMessage(
+      "Desbloquear tiempo extra",
+    ),
+    "unlockOnceKeepForever": MessageLookupByLibrary.simpleMessage(
+      "Desbloquéalo una vez, tuyo para siempre",
+    ),
+    "unlocked": MessageLookupByLibrary.simpleMessage("desbloqueado"),
+    "updateCta": MessageLookupByLibrary.simpleMessage("Actualizar"),
+    "updateDismiss": MessageLookupByLibrary.simpleMessage("Ahora no"),
+    "updateHardBody": MessageLookupByLibrary.simpleMessage(
+      "Esta versión ya no es compatible. Actualiza para continuar.",
+    ),
+    "updateHardTitle": MessageLookupByLibrary.simpleMessage(
+      "Actualización necesaria",
+    ),
+    "updateSoftBody": MessageLookupByLibrary.simpleMessage(
+      "Hay una versión nueva.",
+    ),
+    "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
+      "Actualización disponible",
+    ),
+    "usedLimit": m237,
+    "usedNoLimit": m238,
+    "usedOfLimit": m239,
+    "usedOfLimitOver": m240,
+    "usedTodayShort": m241,
+    "uzbek": MessageLookupByLibrary.simpleMessage("Uzbeko"),
+    "viewAsKid": MessageLookupByLibrary.simpleMessage("Ver como niño"),
+    "viewPhoto": MessageLookupByLibrary.simpleMessage("Ver foto"),
+    "voiceAttachFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo adjuntar la nota de voz. Inténtalo de nuevo.",
+    ),
+    "voiceInstructionLabel": MessageLookupByLibrary.simpleMessage(
+      "Instrucción de voz",
+    ),
+    "voicePlaybackFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo reproducir la nota de voz.",
+    ),
+    "voiceSecondsLeft": m242,
+    "waitingCount": m243,
+    "waitingForParentCheck": MessageLookupByLibrary.simpleMessage(
+      "Esperando la revisión de tu padre o madre",
+    ),
+    "waitingForPhone": m244,
+    "wearLabel": MessageLookupByLibrary.simpleMessage("Ponerse"),
+    "wed": MessageLookupByLibrary.simpleMessage("MIÉ"),
+    "weekdayFri": MessageLookupByLibrary.simpleMessage("Vie"),
+    "weekdayMon": MessageLookupByLibrary.simpleMessage("Lun"),
+    "weekdaySat": MessageLookupByLibrary.simpleMessage("Sáb"),
+    "weekdaySun": MessageLookupByLibrary.simpleMessage("Dom"),
+    "weekdayThu": MessageLookupByLibrary.simpleMessage("Jue"),
+    "weekdayTue": MessageLookupByLibrary.simpleMessage("Mar"),
+    "weekdayWed": MessageLookupByLibrary.simpleMessage("Mié"),
+    "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
+      "Tiempo de pantalla semanal",
+    ),
+    "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
+      "En qué se fue el tiempo",
+    ),
+    "whoAreWeSettingUp": MessageLookupByLibrary.simpleMessage(
+      "¿A quién configuramos?",
+    ),
+    "whoSection": MessageLookupByLibrary.simpleMessage("Quién"),
+    "wishForSomething": MessageLookupByLibrary.simpleMessage("Pide un deseo"),
+    "wishLabel": MessageLookupByLibrary.simpleMessage("Deseo"),
+    "wishNameHint": MessageLookupByLibrary.simpleMessage("Un balón"),
+    "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Vale"),
+    "wishReviewBody": m245,
+    "wishReviewTitle": m246,
+    "wishSent": MessageLookupByLibrary.simpleMessage(
+      "Deseo enviado. Tu padre o madre lo verá.",
+    ),
+    "wishSheetBody": MessageLookupByLibrary.simpleMessage(
+      "Di cuánto vale. Tu padre o madre puede añadirlo a tu tienda.",
+    ),
+    "wishSheetTitle": MessageLookupByLibrary.simpleMessage("¿Qué deseas?"),
+    "wornLabel": MessageLookupByLibrary.simpleMessage("Puesto"),
+    "worthCoins": m247,
+    "yearsOld": m248,
+    "youNeedMoreCoins": m249,
+    "youSuffix": m250,
+    "yourAccount": MessageLookupByLibrary.simpleMessage("Tu cuenta"),
+    "yourAvatar": MessageLookupByLibrary.simpleMessage("Tu avatar"),
+    "yourChildren": MessageLookupByLibrary.simpleMessage("TUS HIJOS"),
+    "yourName": MessageLookupByLibrary.simpleMessage("Tu nombre"),
+    "yourOwnPrize": MessageLookupByLibrary.simpleMessage("Tu propio regalo"),
+    "yoursLabel": MessageLookupByLibrary.simpleMessage("Tuyo"),
+  };
+}

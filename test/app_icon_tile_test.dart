@@ -125,7 +125,7 @@ void main() {
       await pumpTile(tester, const AppIconTile(emoji: '📺'));
 
       expect(find.byType(DsEmojiTile), findsOneWidget);
-      expect(find.byType(Image), findsNothing);
+      expect(_appIcons, findsNothing);
     });
 
     testWidgets('the parent sees the icon the child phone uploaded', (
@@ -227,7 +227,7 @@ void main() {
         AppIconTile(emoji: '🎮', iconUrl: '/icon?v=2', cache: shared),
       );
 
-      expect(find.byType(Image), findsNothing);
+      expect(_appIcons, findsNothing);
       expect(find.byType(DsEmojiTile), findsOneWidget);
       expect(askedApi, ['/icon?v=1', '/icon?v=2']);
     });
@@ -250,3 +250,9 @@ void main() {
     expect(withoutIcon.iconUrl, isNull);
   });
 }
+
+/// A real app icon (decoded bytes), as opposed to the Safini picture the
+/// fallback tile draws.
+final _appIcons = find.byWidgetPredicate(
+  (w) => w is Image && w.image is MemoryImage,
+);

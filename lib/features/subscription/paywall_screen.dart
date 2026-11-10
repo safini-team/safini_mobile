@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' show Offering;
 import 'package:safini/core/analytics/funnel_analytics.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -20,6 +21,7 @@ import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/paywall_v3.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
+import 'package:safini/features/subscription/pro_store.dart';
 import 'package:safini/features/subscription/revenuecat_paywall.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -36,11 +38,16 @@ const String appleManageSubscriptionsUrl =
 /// one child, three controlled apps and three recurring tasks (SAF-158).
 /// Opens safini.fun signed in as this parent. Never on iOS: the App Store
 /// forbids sending buyers to the website.
-Future<void> openProOnWeb(BuildContext context, {bool manage = false}) async {
+Future<void> openProOnWeb(
+  BuildContext context, {
+  bool manage = false,
+  ProPeriod? period,
+}) async {
   final lang = Localizations.localeOf(context).languageCode;
   final url = await context.read<ProCubit>().webLink(
     manage: manage,
     lang: lang,
+    period: period,
   );
   final opened =
       url != null &&
@@ -91,12 +98,15 @@ class _PaywallViewState extends State<_PaywallView>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     final pro = context.read<ProCubit>();
+    pro.paywallOpened();
     pro.refresh();
     pro.loadOffers(placement: widget.placement);
     trackFunnel(FunnelEvent.paywallView, step: widget.placement.name);
+    trackMetaEvent(MetaEvent.paywallViewed);
   }
 
   void _close() {
+    trackMetaEvent(MetaEvent.paywallClosed);
     trackFunnel(FunnelEvent.paywallDismiss, step: widget.placement.name);
     context.router.maybePop();
   }
@@ -143,6 +153,9 @@ class _PaywallViewState extends State<_PaywallView>
               !state.loadingOffers &&
               !state.offersFailed &&
               !state.isPro) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted && pro.isCurrentSession(session)) pro.paywallShown();
+            });
             return RevenueCatPaywall(
               offering: rcOffering,
               onPurchased: pro.purchasedOnPaywall,
@@ -271,6 +284,8 @@ class _Features extends StatelessWidget {
 
 /// A code the team shared gives the family Pro for a while (API
 /// `POST /v1/billing/promo-codes/redeem`). The only way to Pro on Android.
+/// On iPhone a code the API does not know can be a RevenueCat discount
+/// code instead, and Apple's own offer codes open from the link below.
 class ProPromoCode extends StatefulWidget {
   const ProPromoCode({super.key});
 
@@ -291,7 +306,9 @@ class _ProPromoCodeState extends State<ProPromoCode> {
   Future<void> _apply() async {
     FocusScope.of(context).unfocus();
     final error = await context.read<ProCubit>().redeemPromo(_code.text);
-    if (mounted) setState(() => _error = error);
+    if (!mounted) return;
+    if (error == null) _code.clear();
+    setState(() => _error = error);
   }
 
   String _message(S s, PromoError error) => switch (error) {
@@ -307,6 +324,7 @@ class _ProPromoCodeState extends State<ProPromoCode> {
   Widget build(BuildContext context) {
     final s = S.of(context);
     final busy = context.select((ProCubit pro) => pro.state.busy);
+    final canSell = context.read<ProCubit>().canSell;
     final error = _error;
 
     return Column(
@@ -348,15 +366,29 @@ class _ProPromoCodeState extends State<ProPromoCode> {
             style: AppText.footnote.copyWith(color: AppColors.danger),
           ),
         ],
+        if (canSell)
+          TextButton(
+            onPressed: busy
+                ? null
+                : () => context.read<ProCubit>().redeemOfferCode(),
+            child: Text(s.promoRedeemAppStore, style: AppText.link),
+          ),
       ],
     );
   }
 }
 
 class ProLegalLinks extends StatelessWidget {
-  const ProLegalLinks({super.key, required this.onRestore});
+  const ProLegalLinks({
+    super.key,
+    required this.onRestore,
+    this.restore = true,
+  });
 
   final VoidCallback? onRestore;
+
+  /// False on Android: there is no store purchase to restore.
+  final bool restore;
 
   Future<void> _open(BuildContext context, String url) => launchUrl(
     Uri.parse(
@@ -379,7 +411,7 @@ class ProLegalLinks extends StatelessWidget {
     return Wrap(
       alignment: WrapAlignment.center,
       children: [
-        link(s.proRestore, onRestore),
+        if (restore) link(s.proRestore, onRestore),
         link(s.proTerms, () => _open(context, AppConstants.termsOfUseUrl)),
         link(
           s.privacyPolicy,
@@ -409,6 +441,10 @@ void showProNotice(BuildContext context, ProNotice notice) {
       AppSnackBar.info(context, s.proActivating);
     case ProNotice.promoApplied:
       AppSnackBar.success(context, s.promoApplied);
+    case ProNotice.discountApplied:
+      AppSnackBar.success(context, s.promoDiscountApplied);
+    case ProNotice.giftApplied:
+      AppSnackBar.success(context, s.giftApplied);
     case ProNotice.none:
       break;
   }

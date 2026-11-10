@@ -13,7 +13,11 @@ enum FiniPose {
   cheer('assets/mascot/fini-cheer.png'),
   point('assets/mascot/fini-point.png'),
   oops('assets/mascot/fini-oops.png'),
-  wait('assets/mascot/fini-wait.png');
+  wait('assets/mascot/fini-wait.png'),
+  relax('assets/mascot/fini-relax.png'),
+  peek('assets/mascot/fini-peek.png'),
+  kidPhone('assets/mascot/fini-kid-phone.png'),
+  gift('assets/mascot/fini-gift.png');
 
   const FiniPose(this.asset);
 

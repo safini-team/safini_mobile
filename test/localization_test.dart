@@ -8,8 +8,22 @@ import 'package:safini/core/utils/widgets/language_sheet.dart';
 import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
     show formatHm, formatHmTight;
 
-/// PRD v4 §9.3: Uzbek (Latin), Russian, English, plus Kyrgyz and Kazakh.
-const List<String> _locales = ['en', 'ru', 'uz', 'ky', 'kk'];
+/// PRD v4 §9.3: Uzbek (Latin), Russian, English, plus Kyrgyz and Kazakh, then
+/// the global launch languages.
+const List<String> _locales = [
+  'en',
+  'ru',
+  'uz',
+  'ky',
+  'kk',
+  'tr',
+  'es',
+  'pt',
+  'de',
+  'fr',
+  'id',
+  'ar',
+];
 
 Map<String, dynamic> _arb(String locale) {
   final file = File('lib/core/translation/l10n/intl_$locale.arb');
@@ -91,9 +105,84 @@ const Set<String> _sameAsEnglishByDesign = {
   'introIphoneBetaBadge', // "Beta" is the same word in Uzbek
 };
 
+/// Per locale, keys whose translation is the same word as in English.
+const Map<String, Set<String>> _sameAsEnglishInLocale = {
+  'es': {
+    'apps',
+    'admin',
+    'createTaskCategoryHobby',
+    'sectionApp',
+    'appTimeItem',
+    'appTimeMinutes',
+    'extrasSection',
+    'unitHour',
+    'prizeIdeasTitle',
+  },
+  'pt': {
+    'apps',
+    'admin',
+    'createTaskCategoryHobby',
+    'sectionApp',
+    'appTimeItem',
+    'appTimeMinutes',
+    'extrasSection',
+    'unitHour',
+  },
+  'de': {
+    'apps',
+    'outfitsAndItems',
+    'admin',
+    'categoryFitness',
+    'createTaskCategoryHobby',
+    'reviewNoteHint',
+    'tabLimits',
+    'levelShort',
+    'levelValue',
+    'sectionApp',
+    'detailsSection',
+    'extrasSection',
+    'extraOutfit',
+    'detailsFieldLabel',
+    'catFitness',
+    'pauseVoice',
+    'prizeNameLabel',
+    'tourParentLimitsTitle',
+  },
+  'fr': {
+    'notificationsTitle',
+    'apps',
+    'kazakh',
+    'minutes',
+    'minuteCount',
+    'admin',
+    'statusActive',
+    'parents',
+    'roleParent',
+    'sectionApp',
+    'appTimeItem',
+    'appTimeMinutes',
+    'badges',
+    'extrasSection',
+    'unitHour',
+    'pauseVoice',
+    'prizeNoteLabel',
+    'pwRowParent',
+  },
+  'id': {
+    'uzbek',
+    'kazakh',
+    'admin',
+    'emailLabel',
+    'levelShort',
+    'levelValue',
+    'unitMinute',
+  },
+  'ar': {'emailHint'},
+};
+
 void main() {
   group('locale catalogue', () {
-    test('ships exactly en, ru, uz, ky and kk', () {
+    test('ships exactly the supported locales', () {
       final files = Directory('lib/core/translation/l10n')
           .listSync()
           .whereType<File>()
@@ -104,18 +193,12 @@ void main() {
 
       expect(
         files,
-        [
-          'intl_en.arb',
-          'intl_kk.arb',
-          'intl_ky.arb',
-          'intl_ru.arb',
-          'intl_uz.arb',
-        ],
-        reason: 'en/ru/uz/ky/kk ship',
+        [for (final l in [..._locales]..sort()) 'intl_$l.arb'],
+        reason: '${_locales.join("/")} ship',
       );
     });
 
-    test('S.delegate supports exactly those five', () {
+    test('S.delegate supports exactly those locales', () {
       final codes =
           S.delegate.supportedLocales.map((l) => l.languageCode).toList()
             ..sort();
@@ -125,8 +208,21 @@ void main() {
       expect(S.delegate.isSupported(const Locale('tg')), isFalse);
     });
 
-    test('every language picker lists RU, EN, KG, UZ, KZ', () {
-      expect(appLanguages.map((l) => l.code), ['ru', 'en', 'ky', 'uz', 'kk']);
+    test('every language picker lists RU, EN, KG, UZ, KZ, then the rest', () {
+      expect(appLanguages.map((l) => l.code), [
+        'ru',
+        'en',
+        'ky',
+        'uz',
+        'kk',
+        'tr',
+        'es',
+        'pt',
+        'de',
+        'fr',
+        'id',
+        'ar',
+      ]);
     });
 
     test('every locale has the same key set', () {
@@ -167,6 +263,9 @@ void main() {
           final english = en[key] as String;
           if (value != english) continue;
           if (_sameAsEnglishByDesign.contains(key)) continue;
+          if (_sameAsEnglishInLocale[locale]?.contains(key) ?? false) {
+            continue;
+          }
           final words = value
               .replaceAll(RegExp(r'\{[^}]*\}'), '')
               .replaceAll(RegExp(r'[^A-Za-z ]'), '')

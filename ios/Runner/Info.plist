@@ -13,6 +13,13 @@
 		<string>uz</string>
 		<string>ky</string>
 		<string>kk</string>
+		<string>tr</string>
+		<string>es</string>
+		<string>pt</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>id</string>
+		<string>ar</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Safini</string>
@@ -55,12 +62,35 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>GIDClientID</key>
 	<string>82130591868-33vccthbac202r7n1cthp64cj5kn9an8.apps.googleusercontent.com</string>
+	<key>FacebookAppID</key>
+	<string>1856800318808561</string>
+	<key>FacebookDisplayName</key>
+	<string>Safini</string>
+	<key>FacebookClientToken</key>
+	<string>$(META_FACEBOOK_CLIENT_TOKEN)</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<false/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<false/>
+	<key>FacebookSKAdNetworkReportEnabled</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Safini uses the camera so you can photograph a finished task for your parent to check.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Safini uses the microphone so a parent can record a short voice instruction on a task.</string>
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>v9wttpbfk9.skadnetwork</string>
+		</dict>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>n38lu8286q.skadnetwork</string>
+		</dict>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -174,6 +174,8 @@ class ParentTodayView extends StatelessWidget {
     required this.onOpenReview,
     required this.onApproveReview,
     required this.onOpenLimits,
+    this.onOpenNotifications,
+    this.unreadNotifications = 0,
     this.onAddKid,
     this.onOpenApp,
     this.onDeclineReview,
@@ -186,6 +188,11 @@ class ParentTodayView extends StatelessWidget {
   final ValueChanged<int> onSelectKid;
   final VoidCallback? onAddKid;
   final VoidCallback onOpenSettings;
+
+  /// The bell next to the gear: everything Safini sent, with an unread badge.
+  /// No bell without it.
+  final VoidCallback? onOpenNotifications;
+  final int unreadNotifications;
   final ValueChanged<TodayReview> onOpenReview;
   final ValueChanged<TodayReview> onApproveReview;
 
@@ -210,7 +217,12 @@ class ParentTodayView extends StatelessWidget {
       onRefresh: onRefresh,
       slivers: [
         SliverToBoxAdapter(
-          child: _Header(data: data, onTap: onOpenSettings),
+          child: _Header(
+            data: data,
+            onTap: onOpenSettings,
+            onOpenNotifications: onOpenNotifications,
+            unreadNotifications: unreadNotifications,
+          ),
         ),
         if (data.kids.isNotEmpty)
           SliverToBoxAdapter(
@@ -399,34 +411,72 @@ class _WeekCard extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.data, required this.onTap});
+  const _Header({
+    required this.data,
+    required this.onTap,
+    this.onOpenNotifications,
+    this.unreadNotifications = 0,
+  });
 
   final ParentTodayData data;
   final VoidCallback onTap;
+  final VoidCallback? onOpenNotifications;
+  final int unreadNotifications;
+
+  static Widget _circle(Widget icon) => Container(
+    width: 38,
+    height: 38,
+    alignment: Alignment.center,
+    decoration: const BoxDecoration(
+      color: AppColors.surface,
+      shape: BoxShape.circle,
+      boxShadow: AppShadows.hairline,
+    ),
+    child: icon,
+  );
 
   @override
   Widget build(BuildContext context) {
+    final settings = Semantics(
+      identifier: QaIds.openSettings,
+      container: true,
+      child: Pressable(
+        onTap: onTap,
+        scale: 0.94,
+        child: _circle(AppIcons.gear()),
+      ),
+    );
     return DsLargeTitle(
       title: S.of(context).tabToday,
-      trailing: Semantics(
-        identifier: QaIds.openSettings,
-        container: true,
-        child: Pressable(
-          onTap: onTap,
-          scale: 0.94,
-          child: Container(
-            width: 38,
-            height: 38,
-            alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: AppColors.surface,
-              shape: BoxShape.circle,
-              boxShadow: AppShadows.hairline,
+      trailing: onOpenNotifications == null
+          ? settings
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Semantics(
+                  identifier: QaIds.openNotifications,
+                  container: true,
+                  child: Pressable(
+                    onTap: onOpenNotifications,
+                    scale: 0.94,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        _circle(AppIcons.bell()),
+                        if (unreadNotifications > 0)
+                          Positioned(
+                            top: -3,
+                            right: -3,
+                            child: DsAttentionBadge(count: unreadNotifications),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                settings,
+              ],
             ),
-            child: AppIcons.gear(),
-          ),
-        ),
-      ),
     );
   }
 }

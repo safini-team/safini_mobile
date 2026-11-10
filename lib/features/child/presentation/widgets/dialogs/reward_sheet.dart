@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:safini/core/app_icons/app_icon_tile.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_shadows.dart';
@@ -39,10 +40,10 @@ Future<bool?> showRewardSheet(
                   packageName: packageName,
                   iconUrl: iconUrl,
                   size: 72,
-                  placeholder: Text(
+                  placeholder: SafiniArtImage.emoji(
                     emoji,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 52),
+                    size: 72,
+                    fallback: SafiniArt.gift,
                   ),
                 ),
           ),

@@ -4,9 +4,11 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
+import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
 import 'package:safini/features/models/domain/models/child_invite_code_model.dart';
 import 'package:safini/features/models/domain/controllers/family_controller.dart';
 import 'package:safini/features/models/domain/models/family_model.dart';
@@ -124,6 +126,7 @@ class ParentFamilyCubit extends Cubit<ParentFamilyState> {
   }
 
   Future<void> createFamily({String? name}) async {
+    final registrationUser = _unregisteredUser();
     final familyName = (name == null || name.trim().isEmpty)
         ? 'My Family'
         : name.trim();
@@ -156,12 +159,14 @@ class ParentFamilyCubit extends Cubit<ParentFamilyState> {
       },
       (family) async {
         await _saveFamily(family);
+        unawaited(_trackRegistration(registrationUser));
         await _refreshCurrentFamily(afterFlow: ParentFamilyStage.create);
       },
     );
   }
 
   Future<void> joinFamily(String inviteCode) async {
+    final registrationUser = _unregisteredUser();
     final code = inviteCode.trim().replaceAll(RegExp(r'\s+'), '').toUpperCase();
     if (code.isEmpty) {
       emit(
@@ -209,9 +214,41 @@ class ParentFamilyCubit extends Cubit<ParentFamilyState> {
       (failure) async => _handleFailure(failure, stage: ParentFamilyStage.join),
       (family) async {
         await _saveFamily(family);
+        unawaited(_trackRegistration(registrationUser));
         await _refreshCurrentFamily(afterFlow: ParentFamilyStage.join);
       },
     );
+  }
+
+  String? _unregisteredUser() {
+    if (!getIt.isRegistered<AuthSessionCubit>()) return null;
+    final auth = getIt<AuthSessionCubit>().state;
+    return auth.status == AuthSessionStatus.authenticated &&
+            auth.accountType == null
+        ? auth.userId
+        : null;
+  }
+
+  Future<void> _trackRegistration(String? userId) async {
+    if (userId == null || userId.isEmpty) return;
+    try {
+      if (!getIt.isRegistered<AuthSessionCubit>()) return;
+      final auth = getIt<AuthSessionCubit>().state;
+      if (auth.status != AuthSessionStatus.authenticated ||
+          auth.userId != userId ||
+          auth.accountType == 'child') {
+        return;
+      }
+      // Account ID is used only for a local deduplication key, never sent to Meta.
+      final key = 'meta_parent_registration_$userId';
+      if (_prefs.getBool(key) == true) return;
+      // The successful parent-only create/join completes app registration.
+      setMetaParentMode(true);
+      trackMetaEvent(MetaEvent.registrationCompleted);
+      await _prefs.setBool(key, true);
+    } catch (_) {
+      // Measurement must never block registration.
+    }
   }
 
   Future<ParentInviteCodeModel?> createParentInviteCode() async {
@@ -379,10 +416,8 @@ class ParentFamilyCubit extends Cubit<ParentFamilyState> {
 
     return result.fold(
       (failure) => (failure: failure, childAccountDeleted: false),
-      (payload) => (
-        failure: null,
-        childAccountDeleted: payload.childAccountDeleted,
-      ),
+      (payload) =>
+          (failure: null, childAccountDeleted: payload.childAccountDeleted),
     );
   }
 

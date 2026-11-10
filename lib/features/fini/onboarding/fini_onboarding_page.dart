@@ -467,9 +467,9 @@ class _TuneBoard extends StatelessWidget {
   final FiniOnboarding data;
 
   Future<FiniTime?> _pick(BuildContext context, FiniTime current) async {
-    final picked = await showTimePicker(
+    final picked = await showDsTimeWheel(
       context: context,
-      initialTime: TimeOfDay(hour: current.hour, minute: current.minute),
+      initial: TimeOfDay(hour: current.hour, minute: current.minute),
     );
     return picked == null ? null : FiniTime(picked.hour, picked.minute);
   }
@@ -804,7 +804,10 @@ class _TrialBoard extends StatelessWidget {
                     Container(
                       width: 10,
                       height: 10,
-                      margin: const EdgeInsets.only(top: 5, right: 14),
+                      margin: const EdgeInsetsDirectional.only(
+                        top: 5,
+                        end: 14,
+                      ),
                       decoration: BoxDecoration(
                         color: index == 0
                             ? AppColors.primary

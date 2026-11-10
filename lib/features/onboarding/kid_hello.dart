@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
@@ -65,9 +66,9 @@ Future<void> showKidHello(BuildContext context) {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 18),
-          _Line(emoji: '✅', text: s.kidHelloTasks),
-          _Line(emoji: '🎁', text: s.kidHelloSpend),
-          _Line(emoji: '👀', text: s.kidHelloParent),
+          _Line(art: SafiniArt.medal.asset, text: s.kidHelloTasks),
+          _Line(art: SafiniArt.gift.asset, text: s.kidHelloSpend),
+          _Line(art: FiniPose.peek.asset, text: s.kidHelloParent),
           const SizedBox(height: 20),
           DsPrimaryButton(
             key: const ValueKey('kid-hello-go'),
@@ -81,9 +82,10 @@ Future<void> showKidHello(BuildContext context) {
 }
 
 class _Line extends StatelessWidget {
-  const _Line({required this.emoji, required this.text});
+  const _Line({required this.art, required this.text});
 
-  final String emoji;
+  /// A Safini picture, never an emoji.
+  final String art;
   final String text;
 
   @override
@@ -100,7 +102,7 @@ class _Line extends StatelessWidget {
               color: AppColors.fillAlt,
               shape: BoxShape.circle,
             ),
-            child: Text(emoji, style: const TextStyle(fontSize: 18)),
+            child: Image.asset(art, width: 26, height: 26),
           ),
           const SizedBox(width: 12),
           Expanded(child: Text(text, style: AppText.body)),
