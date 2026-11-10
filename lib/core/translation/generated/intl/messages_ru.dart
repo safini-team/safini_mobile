@@ -2704,12 +2704,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не удалось открыть меню «Поделиться».",
     ),
     "shareAppMessage": MessageLookupByLibrary.simpleMessage(
-      "Посмотри Safini — дети зарабатывают экранное время, выполняя задания!",
+      "Посмотри Safini. Дети зарабатывают экранное время, выполняя задания!",
     ),
     "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
       "Пригласите друзей",
     ),
-    "showAllAppsCount": m204,
     "showAllAppsCount": m218,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Свернуть"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Войти"),

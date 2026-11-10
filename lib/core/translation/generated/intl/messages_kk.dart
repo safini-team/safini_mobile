@@ -2755,12 +2755,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Бөлісу мәзірін ашу мүмкін болмады.",
     ),
     "shareAppMessage": MessageLookupByLibrary.simpleMessage(
-      "Safini қолданбасын көріңіз — балалар тапсырмаларды орындап экран уақытын табады!",
+      "Safini қолданбасын көріңіз. Балалар тапсырмаларды орындап экран уақытын табады!",
     ),
     "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
       "Достарыңызды шақырыңыз",
     ),
-    "showAllAppsCount": m204,
     "showAllAppsCount": m218,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Жию"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Кіру"),

@@ -2669,12 +2669,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Could not open the share sheet.",
     ),
     "shareAppMessage": MessageLookupByLibrary.simpleMessage(
-      "Check out Safini — kids earn screen time by completing tasks!",
+      "Check out Safini. Kids earn screen time by completing tasks!",
     ),
     "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
       "Invite friends to join",
     ),
-    "showAllAppsCount": m204,
     "showAllAppsCount": m218,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Show fewer"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Sign in"),

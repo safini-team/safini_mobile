@@ -2733,6 +2733,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupStepPrize": MessageLookupByLibrary.simpleMessage("Hediye ekleyin"),
     "setupStepTask": MessageLookupByLibrary.simpleMessage("Görev oluşturun"),
     "setupYourFamily": MessageLookupByLibrary.simpleMessage("Aileni kur"),
+    "shareApp": MessageLookupByLibrary.simpleMessage("Safini\'yi paylaş"),
+    "shareAppFailed": MessageLookupByLibrary.simpleMessage(
+      "Paylaşım menüsü açılamadı.",
+    ),
+    "shareAppMessage": MessageLookupByLibrary.simpleMessage(
+      "Safini\'ye bak. Çocuklar görevleri tamamlayarak ekran süresi kazanır!",
+    ),
+    "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Arkadaşlarını davet et",
+    ),
     "showAllAppsCount": m218,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Daha az göster"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Giriş yap"),

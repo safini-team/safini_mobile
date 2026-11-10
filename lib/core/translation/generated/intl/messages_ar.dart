@@ -2610,6 +2610,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupStepPrize": MessageLookupByLibrary.simpleMessage("أضف هدية"),
     "setupStepTask": MessageLookupByLibrary.simpleMessage("أنشئ مهمة"),
     "setupYourFamily": MessageLookupByLibrary.simpleMessage("أعِدّ عائلتك"),
+    "shareApp": MessageLookupByLibrary.simpleMessage("مشاركة Safini"),
+    "shareAppFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذّر فتح قائمة المشاركة.",
+    ),
+    "shareAppMessage": MessageLookupByLibrary.simpleMessage(
+      "جرّب Safini. يكسب الأطفال وقت الشاشة عند إكمال المهام.",
+    ),
+    "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
+      "ادعُ أصدقاءك للانضمام",
+    ),
     "showAllAppsCount": m218,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("عرض أقل"),
     "signInAction": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),

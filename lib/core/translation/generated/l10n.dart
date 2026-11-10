@@ -1981,10 +1981,10 @@ class S {
     );
   }
 
-  /// `Check out Safini — kids earn screen time by completing tasks!`
+  /// `Check out Safini. Kids earn screen time by completing tasks!`
   String get shareAppMessage {
     return Intl.message(
-      'Check out Safini — kids earn screen time by completing tasks!',
+      'Check out Safini. Kids earn screen time by completing tasks!',
       name: 'shareAppMessage',
       desc: '',
       args: [],

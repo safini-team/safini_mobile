@@ -2773,12 +2773,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Бөлүшүү менюсун ачуу мүмкүн болгон жок.",
     ),
     "shareAppMessage": MessageLookupByLibrary.simpleMessage(
-      "Safini колдонмосун карап көрүңүз — балдар тапшырмаларды аткарып экран убактысын табышат!",
+      "Safini колдонмосун карап көрүңүз. Балдар тапшырмаларды аткарып экран убактысын табышат!",
     ),
     "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
       "Досторуңузду чакырыңыз",
     ),
-    "showAllAppsCount": m204,
     "showAllAppsCount": m218,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Жыйноо"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Кирүү"),
