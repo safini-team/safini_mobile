@@ -139,7 +139,7 @@ release-android:
 	@$(SB_GUARD) release-preflight --flutter-version $(SB_FLUTTER_VERSION) $(SB_RETRY_FLAG)
 	$(SB_BUMP)
 	@$(SB_GUARD) release-tag-free $(SB_RETRY_FLAG)
-	$(SHOREBIRD) release android --flutter-version=$(SB_FLUTTER_VERSION) --artifact apk
+	$(SHOREBIRD) release android --flutter-version=$(SB_FLUTTER_VERSION) --artifact aab
 	@$(SB_GUARD) release-tag
 
 release-ios:
@@ -153,7 +153,7 @@ release:
 	@$(SB_GUARD) release-preflight --flutter-version $(SB_FLUTTER_VERSION) $(SB_RETRY_FLAG)
 	$(SB_BUMP)
 	@$(SB_GUARD) release-tag-free $(SB_RETRY_FLAG)
-	$(SHOREBIRD) release android --flutter-version=$(SB_FLUTTER_VERSION) --artifact apk
+	$(SHOREBIRD) release android --flutter-version=$(SB_FLUTTER_VERSION) --artifact aab
 	$(SHOREBIRD) release ios --flutter-version=$(SB_FLUTTER_VERSION)
 	@$(SB_GUARD) release-tag
 
