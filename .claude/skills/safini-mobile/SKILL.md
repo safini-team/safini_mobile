@@ -34,7 +34,7 @@ one before touching a layer. Backend side: `safini-api` skill. Device recipes: `
 
 `make get`, `make generate` (intl + build_runner), `make openapi` (refresh `lib/api_reference/api.json` from prod),
 `make screenshots` (EN+RU on sim + emulator, `LANGS=`, `SCREENS=`, see `commands/screenshots.md`), `make icons`,
-`make version` / `version-check`, `make bump-build|bump-patch|bump-minor` (main only), `make build-ios|build-android`.
+`make version` / `version-check`, `make bump-build|bump-patch|bump-minor` (main only), `make build-ios|build-android` (Shorebird releases, same as `release-*`).
 
 Never run maestro by hand while `make screenshots` runs: the XCUITest driver drops.
 

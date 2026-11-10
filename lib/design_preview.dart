@@ -23,6 +23,11 @@ import 'package:safini/features/child/presentation/cubit/app_block_state.dart';
 import 'package:safini/features/child/presentation/screens/home/child_today_view.dart';
 import 'package:safini/features/fini/domain/fini_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/features/subscription/pro_locked_card.dart';
+import 'package:safini/features/interview/interview_offer.dart';
+import 'package:safini/features/interview/interview_offer_screen.dart';
+import 'package:safini/core/notifications/notification_inbox.dart';
+import 'package:safini/features/parent/presentation/screens/notifications/parent_notifications_screen.dart';
 import 'package:safini/features/fini/demo/fini_demo.dart';
 import 'package:safini/features/fini/demo/fini_demo_repository.dart';
 import 'package:safini/features/fini/kid/kid_ask_card.dart';
@@ -41,6 +46,7 @@ import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/features/child/presentation/screens/profile/child_me_view.dart';
 import 'package:safini/features/child/presentation/screens/store/child_store_view.dart';
 import 'package:safini/features/child/presentation/screens/tasks/child_tasks_view.dart';
+import 'package:safini/features/intro/trial_flow_page.dart';
 import 'package:safini/features/onboarding/fini.dart';
 import 'package:safini/features/onboarding/getting_started_card.dart';
 import 'package:safini/features/onboarding/getting_started_cubit.dart';
@@ -104,7 +110,20 @@ class _DesignPreviewAppState extends State<DesignPreviewApp> {
           : _Gallery(
         locale: _locale,
         onCycleLocale: () => setState(() {
-          const order = ['ru', 'en', 'ky', 'uz', 'kk'];
+          const order = [
+            'ru',
+            'en',
+            'ky',
+            'uz',
+            'kk',
+            'tr',
+            'es',
+            'pt',
+            'de',
+            'fr',
+            'id',
+            'ar',
+          ];
           final next =
               order[(order.indexOf(_locale.languageCode) + 1) % order.length];
           _locale = Locale(next);
@@ -287,6 +306,28 @@ class _GalleryState extends State<_Gallery> {
       (context) => PaywallScreen(cubit: _PreviewPro.android),
     ),
     _Entry(
+      'Onboarding paywall · Android',
+      AppColors.bgParent,
+      (context) => TrialFlowPage(
+        cubit: ProCubit(
+          api: _PreviewPlans(FamilyPlan.free),
+          currentUserId: () => _previewParent,
+        ),
+        today: DateTime(2026, 10, 27),
+      ),
+    ),
+    _Entry(
+      'Paywall gift · closed paywall',
+      AppColors.bgParent,
+      (context) => PaywallGift(
+        days: 14,
+        busy: false,
+        onTake: () {},
+        onBack: () {},
+        onSkip: () {},
+      ),
+    ),
+    _Entry(
       'Free limit · iPhone',
       AppColors.bgParent,
       (context) => const _FreeLimitPreview(canBuy: true),
@@ -303,9 +344,56 @@ class _GalleryState extends State<_Gallery> {
         data: SampleData.parentToday,
         onSelectKid: (_) {},
         onOpenSettings: () {},
+        onOpenNotifications: () {},
+        unreadNotifications: 2,
         onOpenReview: (_) {},
         onApproveReview: (_) {},
         onOpenLimits: () {},
+      ),
+    ),
+    _Entry(
+      'Parent Today · Pro locked',
+      AppColors.bgParent,
+      (context) => ParentTodayView(
+        data: SampleData.parentToday,
+        onSelectKid: (_) {},
+        onOpenSettings: () {},
+        onOpenReview: (_) {},
+        onApproveReview: (_) {},
+        onOpenLimits: () {},
+        banner: ProLockedCard(
+          childName: Localizations.localeOf(context).languageCode == 'ru'
+              ? 'Аня'
+              : 'Mark',
+        ),
+      ),
+    ),
+    _Entry(
+      'Parent notifications',
+      AppColors.bgParent,
+      (context) => BlocProvider(
+        create: (_) => NotificationInboxCubit(_PreviewInbox()),
+        child: ParentNotificationsScreen(now: _PreviewInbox.now),
+      ),
+    ),
+    _Entry(
+      'Interview offer',
+      AppColors.bgParent,
+      (context) => InterviewOfferScreen(
+        offer: InterviewOffer(
+          name: Localizations.localeOf(context).languageCode == 'ru'
+              ? 'Анна'
+              : 'Sarah',
+        ),
+        service: _PreviewInterview(),
+      ),
+    ),
+    _Entry(
+      'Interview offer · Pro',
+      AppColors.bgParent,
+      (context) => InterviewOfferScreen(
+        offer: const InterviewOffer(hasPro: true),
+        service: _PreviewInterview(),
       ),
     ),
     _Entry(
@@ -513,6 +601,8 @@ class _GalleryState extends State<_Gallery> {
         onRequest: (_) {},
         onCheck: () {},
         onBattery: () => showKidBatteryTips(context, onOpenSettings: () {}),
+        onAutostartDone: () {},
+        onSkipBattery: () {},
       ),
     ),
     _Entry(
@@ -527,6 +617,48 @@ class _GalleryState extends State<_Gallery> {
         onRequest: (_) {},
         onCheck: () {},
         onBattery: () {},
+        onAutostartDone: () {},
+        onSkipBattery: () {},
+      ),
+    ),
+    _Entry(
+      'Kid setup · battery',
+      AppColors.bgChild,
+      (context) => KidSetup(
+        state: const AppBlockState(
+          status: AppBlockStatus.needsPermissions,
+          asksBattery: true,
+          batteryAsked: true,
+          hasUsageAccess: true,
+          hasOverlayPermission: true,
+          hasDeviceAdmin: true,
+          needsAutostart: true,
+        ),
+        onRequest: (_) {},
+        onCheck: () {},
+        onBattery: () {},
+        onAutostartDone: () {},
+        onSkipBattery: () {},
+      ),
+    ),
+    _Entry(
+      'Kid setup · autostart',
+      AppColors.bgChild,
+      (context) => KidSetup(
+        state: const AppBlockState(
+          status: AppBlockStatus.needsPermissions,
+          asksBattery: true,
+          hasUsageAccess: true,
+          hasOverlayPermission: true,
+          hasDeviceAdmin: true,
+          hasBatteryExemption: true,
+          needsAutostart: true,
+        ),
+        onRequest: (_) {},
+        onCheck: () {},
+        onBattery: () {},
+        onAutostartDone: () {},
+        onSkipBattery: () {},
       ),
     ),
     _Entry(
@@ -744,15 +876,38 @@ class _Switcher extends StatelessWidget {
 
 /// The SAF-294 prices, without the App Store.
 class _PreviewStore implements ProStore {
+  String _code = '';
+
   @override
   Future<void> start() async {}
 
   @override
   Future<void> useAccount(String userId) async {}
 
+  /// BLOGGER20 stands in for a RevenueCat targeting rule on `promo_code`.
   @override
   Future<ProOffering> offering(ProPlacement placement) async =>
-      const ProOffering(offers: _previewOffers);
+      _code == 'BLOGGER20'
+      ? ProOffering(
+          offers: _previewDiscountOffers,
+          config: PaywallConfig.fromMetadata(const {'promo': 'BLOGGER20'}),
+        )
+      : const ProOffering(offers: _previewOffers);
+
+  @override
+  Future<void> useCode(String code) async => _code = code;
+
+  @override
+  Future<void> refreshOfferings() async {}
+
+  @override
+  Future<void> attributeCode(String code) async {}
+
+  @override
+  Future<void> redeemOfferCode() async {}
+
+  @override
+  Future<void> paywallShown(ProOffering offering) async {}
 
   @override
   Future<PurchaseOutcome> buy(ProOffer offer) async => PurchaseOutcome.canceled;
@@ -782,6 +937,36 @@ const _previewOffers = [
   ),
 ];
 
+/// The 20% promo offering: the same plans, a discounted first period.
+const _previewDiscountOffers = [
+  ProOffer(
+    productId: 'pro.yearly.promo20',
+    period: ProPeriod.year,
+    price: r'$59.99',
+    rawPrice: 59.99,
+    currencyCode: 'USD',
+    intro: ProIntroPrice(
+      price: r'$47.99',
+      rawPrice: 47.99,
+      length: ProTrial(1, ProTrialUnit.year),
+      perPeriod: false,
+    ),
+  ),
+  ProOffer(
+    productId: 'pro.monthly.promo20',
+    period: ProPeriod.month,
+    price: r'$9.99',
+    rawPrice: 9.99,
+    currencyCode: 'USD',
+    intro: ProIntroPrice(
+      price: r'$7.99',
+      rawPrice: 7.99,
+      length: ProTrial(3, ProTrialUnit.month),
+      perPeriod: true,
+    ),
+  ),
+];
+
 class _PreviewPlans extends PlanApi {
   _PreviewPlans(this.plan) : super(Dio());
 
@@ -789,6 +974,16 @@ class _PreviewPlans extends PlanApi {
 
   @override
   Future<FamilyPlan> current() async => plan;
+
+  /// No team codes in the preview, so every code goes on to RevenueCat.
+  @override
+  Future<FamilyPlan> redeemPromo(String code) async {
+    final request = RequestOptions(path: '/v1/billing/promo-codes/redeem');
+    throw DioException(
+      requestOptions: request,
+      response: Response(requestOptions: request, statusCode: 404),
+    );
+  }
 }
 
 const _previewParent = '00000000-0000-4000-8000-000000000000';
@@ -908,4 +1103,69 @@ class _FiniGoalPreviewState extends State<_FiniGoalPreview> {
     value: _cubit,
     child: const FiniGoalScreen(goalId: 'amir-bedtime', childName: 'Amir'),
   );
+}
+
+
+/// The bell's list with the API's own copy, in English or Russian.
+class _PreviewInbox extends NotificationInboxService {
+  _PreviewInbox() : super(Dio());
+
+  static final now = DateTime(2026, 10, 27, 20, 30);
+
+  static const _copy = {
+    'en': [
+      ('Mark sent a task for review', '“Read for 20 minutes” is waiting for your approval. Reward: 15 coins.'),
+      ('Mark is out of YouTube time', "Today's time for YouTube is used up: 1 h."),
+      ("Mark's week in Safini", 'Tasks done: 5. Coins earned: 75. Screen time: 6 h 20 min.'),
+      ('Mark is now on Safini', 'Mark signed in on their own phone.'),
+    ],
+    'ru': [
+      ('Аня: задание на проверке', '«Почитать 20 минут» ждёт вашего одобрения. Награда: 15 монет.'),
+      ('Аня: время в YouTube закончилось', 'На сегодня всё время в YouTube использовано: 1 ч.'),
+      ('Аня: итоги недели', 'Выполнено заданий: 5. Заработано монет: 75. Экранное время: 6 ч 20 мин.'),
+      ('Аня теперь в Safini', 'Вход выполнен на телефоне ребёнка.'),
+    ],
+  };
+
+  @override
+  Future<(List<InboxItem>, int)> list(String locale) async {
+    final copy = _copy[locale] ?? _copy['en']!;
+    const types = ['task_submitted', 'app_limit_reached', 'weekly_digest', 'child_connected'];
+    final ages = [
+      const Duration(minutes: 12),
+      const Duration(hours: 3),
+      const Duration(days: 2),
+      const Duration(days: 6),
+    ];
+    final items = [
+      for (var i = 0; i < copy.length; i++)
+        InboxItem(
+          id: 'preview-$i',
+          title: copy[i].$1,
+          body: copy[i].$2,
+          createdAt: now.subtract(ages[i]),
+          read: i >= 2,
+          data: {'type': types[i]},
+        ),
+    ];
+    return (items, 2);
+  }
+
+  @override
+  Future<int> unreadCount() async => 2;
+
+  @override
+  Future<int> markRead([List<String>? ids]) async => 0;
+}
+
+
+/// The interview form without a server: every number is taken.
+class _PreviewInterview extends InterviewOfferService {
+  _PreviewInterview() : super(Dio());
+
+  @override
+  Future<InterviewSendError?> submit(String whatsapp) async => null;
+
+  @override
+  Future<void> dismiss() async {}
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 
 /// The two Safini Pro products in App Store Connect (SAF-212). A price test
@@ -26,6 +27,29 @@ class ProTrial {
   final ProTrialUnit unit;
 }
 
+/// A first-period discount Apple will give this Apple ID on a plan, like a
+/// promo offering's 20% off the first year. Like a trial, one per
+/// subscription group, so a plan has a trial or a discount, never both.
+class ProIntroPrice {
+  const ProIntroPrice({
+    required this.price,
+    required this.rawPrice,
+    required this.length,
+    required this.perPeriod,
+  });
+
+  /// Localized by the App Store: `$47.99`.
+  final String price;
+  final double rawPrice;
+
+  /// How long the discount lasts in all.
+  final ProTrial length;
+
+  /// [price] is charged every period of [length] (pay as you go), rather
+  /// than once for all of it (pay up front).
+  final bool perPeriod;
+}
+
 /// One plan as the App Store prices it for this Apple ID's storefront.
 class ProOffer {
   const ProOffer({
@@ -35,6 +59,7 @@ class ProOffer {
     required this.rawPrice,
     required this.currencyCode,
     this.trial,
+    this.intro,
     this.handle,
   });
 
@@ -49,6 +74,10 @@ class ProOffer {
   /// Null when the plan has no free trial or this Apple ID already used one.
   final ProTrial? trial;
 
+  /// Null when the plan has no discounted first period, or this Apple ID
+  /// already had one.
+  final ProIntroPrice? intro;
+
   /// The store's own object for this plan, needed to buy it.
   final Object? handle;
 }
@@ -61,6 +90,7 @@ class ProOffering {
     this.offers = const [],
     this.config = PaywallConfig.defaults,
     this.handle,
+    this.placement,
   });
 
   final List<ProOffer> offers;
@@ -68,6 +98,7 @@ class ProOffering {
 
   /// The store's own offering, needed to show a RevenueCat-built paywall.
   final Object? handle;
+  final String? placement;
 }
 
 /// What the paywall needs from the App Store. iOS only: the Android parent
@@ -94,6 +125,27 @@ abstract class ProStore {
   /// app. Unlike the App Store link, it shows sandbox subscriptions too
   /// (SAF-309).
   Future<void> manage();
+
+  /// Files [code] as this customer's `promo_code` attribute, so a
+  /// RevenueCat targeting rule on it can serve that code's offering from the
+  /// next [offering] on. An empty code removes it.
+  Future<void> useCode(String code);
+
+  /// Fetches offerings again, past the cache. RevenueCat's targeting takes
+  /// a second or two to see a new code, so the first offerings after
+  /// [useCode] can still be the old ones.
+  Future<void> refreshOfferings();
+
+  /// [code] gave a discount: it becomes the customer's campaign, so
+  /// RevenueCat's charts and events credit it with what the parent buys.
+  Future<void> attributeCode(String code);
+
+  /// Opens Apple's sheet for offer codes made in App Store Connect.
+  Future<void> redeemOfferCode();
+
+  /// Our own paywall is on screen with [offering], so RevenueCat's
+  /// experiments count the view.
+  Future<void> paywallShown(ProOffering offering);
 }
 
 /// Buys through RevenueCat (SAF-295), so plans, prices and trials change from
@@ -132,11 +184,18 @@ class RevenueCatProStore implements ProStore {
       return;
     }
     if (_apiKey.isEmpty) throw StateError('REVENUECAT_IOS_KEY is not set');
-    await Purchases.configure(
-      PurchasesConfiguration(_apiKey)
-        ..storeKitVersion = StoreKitVersion.storeKit2,
-    );
+    await _configure(PurchasesConfiguration(_apiKey));
   });
+
+  /// Also sends Apple's AdServices token, so the Apple Search Ads
+  /// integration can name the campaign behind an install. It needs no
+  /// tracking permission.
+  static Future<void> _configure(PurchasesConfiguration configuration) async {
+    await Purchases.configure(
+      configuration..storeKitVersion = StoreKitVersion.storeKit2,
+    );
+    await Purchases.enableAdServicesAttributionTokenCollection();
+  }
 
   @override
   Future<void> useAccount(String userId) => _identify(() async {
@@ -145,11 +204,7 @@ class RevenueCatProStore implements ProStore {
     if (await Purchases.isConfigured) {
       await Purchases.logIn(userId);
     } else {
-      await Purchases.configure(
-        PurchasesConfiguration(_apiKey)
-          ..appUserID = userId
-          ..storeKitVersion = StoreKitVersion.storeKit2,
-      );
+      await _configure(PurchasesConfiguration(_apiKey)..appUserID = userId);
     }
     _userId = userId;
   });
@@ -188,6 +243,10 @@ class RevenueCatProStore implements ProStore {
             package.storeProduct,
             eligibility[package.storeProduct.identifier]?.status,
           ),
+          intro: _intro(
+            package.storeProduct,
+            eligibility[package.storeProduct.identifier]?.status,
+          ),
           handle: package,
         ),
     ];
@@ -205,6 +264,31 @@ class RevenueCatProStore implements ProStore {
         status != IntroEligibilityStatus.introEligibilityStatusEligible) {
       return null;
     }
+    return _length(intro);
+  }
+
+  /// A paid first period, under the same eligibility rule as a trial.
+  static ProIntroPrice? _intro(
+    StoreProduct product,
+    IntroEligibilityStatus? status,
+  ) {
+    final intro = product.introductoryPrice;
+    if (intro == null ||
+        intro.price <= 0 ||
+        status != IntroEligibilityStatus.introEligibilityStatusEligible) {
+      return null;
+    }
+    final length = _length(intro);
+    if (length == null) return null;
+    return ProIntroPrice(
+      price: intro.priceString,
+      rawPrice: intro.price,
+      length: length,
+      perPeriod: intro.cycles > 1,
+    );
+  }
+
+  static ProTrial? _length(IntroductoryPrice intro) {
     final unit = switch (intro.periodUnit) {
       PeriodUnit.day => ProTrialUnit.day,
       PeriodUnit.week => ProTrialUnit.week,
@@ -222,16 +306,38 @@ class RevenueCatProStore implements ProStore {
     if (package is! Package) {
       throw StateError('Unknown plan ${offer.productId}');
     }
+    final measurementSession = MetaAppEvents.shared?.sessionGeneration;
     try {
-      await Purchases.purchase(PurchaseParams.package(package));
+      trackMetaEvent(
+        MetaEvent.checkoutStarted,
+        productId: package.storeProduct.identifier,
+      );
+      final result = await Purchases.purchase(PurchaseParams.package(package));
+      trackMetaTransaction(
+        productId: result.storeTransaction.productIdentifier,
+        transactionId: result.storeTransaction.transactionIdentifier,
+        expectedSession: measurementSession,
+      );
       return PurchaseOutcome.purchased;
     } on PlatformException catch (error) {
       switch (PurchasesErrorHelper.getErrorCode(error)) {
         case PurchasesErrorCode.purchaseCancelledError:
+          trackMetaEvent(
+            MetaEvent.checkoutCancelled,
+            expectedSession: measurementSession,
+          );
           return PurchaseOutcome.canceled;
         case PurchasesErrorCode.paymentPendingError:
+          trackMetaEvent(
+            MetaEvent.checkoutPending,
+            expectedSession: measurementSession,
+          );
           return PurchaseOutcome.pending;
         default:
+          trackMetaEvent(
+            MetaEvent.checkoutFailed,
+            expectedSession: measurementSession,
+          );
           rethrow;
       }
     }
@@ -249,6 +355,51 @@ class RevenueCatProStore implements ProStore {
   @override
   Future<void> manage() =>
       _storeChannel.invokeMethod<void>('showManageSubscriptions');
+
+  /// A custom attribute, not `$campaign`: RevenueCat keeps the first
+  /// campaign a customer gets for good, so a typo filed there could never
+  /// be taken back and a second code never applied. The attribute only
+  /// reaches RevenueCat on the next sync, so it syncs now; [offering] then
+  /// reads offerings picked with the code. RevenueCat allows five of these
+  /// syncs a minute and serves the cache after that.
+  @override
+  Future<void> useCode(String code) => _identify(() async {
+    await Purchases.setAttributes({'promo_code': code});
+    await Purchases.syncAttributesAndOfferingsIfNeeded();
+  });
+
+  /// RevenueCat keeps only the first campaign, so the code that brought
+  /// the parent in stays theirs.
+  @override
+  Future<void> attributeCode(String code) => Purchases.setCampaign(code);
+
+  @override
+  Future<void> refreshOfferings() => _identify(() async {
+    await Purchases.syncAttributesAndOfferingsIfNeeded();
+  });
+
+  @override
+  Future<void> redeemOfferCode() => Purchases.presentCodeRedemptionSheet();
+
+  @override
+  Future<void> paywallShown(ProOffering offering) async {
+    final handle = offering.handle;
+    if (handle is! Offering) return;
+    MetaAppEvents.shared?.paywallExposure(
+      offering: handle.identifier,
+      placement: offering.placement ?? '',
+      layout: offering.config.layout.name,
+      renderer: offering.config.renderer.name,
+    );
+    // RevenueCat-built paywalls record their own impressions.
+    if (offering.config.renderer == PaywallRenderer.revenueCat) return;
+    await Purchases.trackCustomPaywallImpression(
+      params: CustomPaywallImpressionParams(
+        paywallId: 'safini_${offering.config.layout.name}',
+        offering: handle,
+      ),
+    );
+  }
 
   /// AppDelegate.swift: StoreKit's `showManageSubscriptions(in:)`. RevenueCat's
   /// Flutter SDK has no call for it.

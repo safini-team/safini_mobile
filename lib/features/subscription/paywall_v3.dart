@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_shadows.dart';
@@ -55,6 +56,14 @@ String trialLength(S s, ProTrial trial) => switch (trial.unit) {
   ProTrialUnit.year => s.pwMonths(trial.count * 12),
 };
 
+/// "1 year", "3 months": how long a first-period discount lasts.
+String introLength(S s, ProTrial length) => switch (length.unit) {
+  ProTrialUnit.day => s.pwDays(length.count),
+  ProTrialUnit.week => s.pwDays(length.count * 7),
+  ProTrialUnit.month => s.pwMonths(length.count),
+  ProTrialUnit.year => s.pwYears(length.count),
+};
+
 /// [amount] in the same format as [template], a store price string: its
 /// currency sign, decimal mark and number of decimals.
 String priceLike(String template, double amount) {
@@ -93,6 +102,7 @@ class ProPaywallV3 extends StatefulWidget {
     this.closeDelay = Duration.zero,
     this.footer,
     this.today,
+    this.buyOnWeb,
   });
 
   final PaywallLayout layout;
@@ -109,6 +119,10 @@ class ProPaywallV3 extends StatefulWidget {
 
   /// Fixed by tests and screenshots so dates do not move.
   final DateTime? today;
+
+  /// Android: the plans are sold on safini.fun, so Continue opens the
+  /// website for the picked plan and the small print says so.
+  final void Function(ProPeriod period)? buyOnWeb;
 
   @override
   State<ProPaywallV3> createState() => _ProPaywallV3State();
@@ -136,6 +150,11 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
     super.dispose();
   }
 
+  void _selectPlan(ProOffer offer) {
+    trackMetaEvent(MetaEvent.planSelected, productId: offer.productId);
+    setState(() => _picked = offer.period);
+  }
+
   String _date(BuildContext context, DateTime date, {bool weekday = false}) =>
       DateFormat(
         weekday ? 'EEE, d MMM' : 'd MMM',
@@ -152,6 +171,12 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
   Widget build(BuildContext context) {
     return BlocBuilder<ProCubit, ProState>(
       builder: (context, state) {
+        if (state.offers.isNotEmpty && widget.buyOnWeb == null) {
+          final pro = context.read<ProCubit>();
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) pro.paywallShown();
+          });
+        }
         final preferred = _picked ?? state.config.defaultPeriod;
         final period = state.offer(preferred) != null || state.offers.isEmpty
             ? preferred
@@ -206,12 +231,26 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
         key: const ValueKey('paywall.continue'),
         label: s.continueAction,
         busy: state.busy,
-        enabled: state.offer(period) != null && !state.busy &&
-            !state.awaitingConfirmation && !state.loadingOffers &&
+        enabled:
+            state.offer(period) != null &&
+            !state.busy &&
+            !state.awaitingConfirmation &&
+            !state.loadingOffers &&
             !state.offersFailed,
-        onTap: () => context.read<ProCubit>().buy(period),
+        onTap: () => widget.buyOnWeb != null
+            ? widget.buyOnWeb!(period)
+            : context.read<ProCubit>().buy(period),
       ),
     );
+  }
+
+  /// What the discount costs: once for all of it, or each period.
+  String _introPrice(ProOffer offer, ProIntroPrice intro) {
+    final s = S.of(context);
+    if (!intro.perPeriod) return intro.price;
+    return offer.period == ProPeriod.year
+        ? s.pwPerYear(intro.price)
+        : s.pwPerMonth(intro.price);
   }
 
   String _under(ProState state, ProPeriod period) {
@@ -219,6 +258,14 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
     final offer = state.offer(period);
     if (offer == null) return '';
     final trial = offer.trial;
+    final intro = offer.intro;
+    if (intro != null) {
+      final first = _introPrice(offer, intro);
+      final length = introLength(s, intro.length);
+      return period == ProPeriod.year
+          ? s.pwUnderIntroYear(first, length, offer.price)
+          : s.pwUnderIntroMonth(first, length, offer.price);
+    }
     if (period == ProPeriod.month) return s.pwUnderMonth(offer.price);
     if (trial != null) {
       return s.pwUnderTrialYear(trialLength(s, trial), offer.price);
@@ -236,8 +283,43 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
           color: AppColors.success,
         ),
         const SizedBox(width: 6),
-        Text(S.of(context).pwSecured, style: AppText.metaSm),
+        Text(
+          widget.buyOnWeb != null
+              ? S.of(context).pwSecuredWeb
+              : S.of(context).pwSecured,
+          style: AppText.metaSm,
+        ),
       ],
+    );
+  }
+
+  /// A code from the promo box made RevenueCat serve its discount.
+  Widget _codeApplied(String code) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.successBg,
+        borderRadius: BorderRadius.circular(AppRadius.control),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.local_offer_rounded,
+            size: 16,
+            color: AppColors.successDeep,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              S.of(context).pwCodeApplied(code),
+              style: AppText.rowTitleStrong.copyWith(
+                color: AppColors.successDeep,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -377,7 +459,10 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
 
     final waiting = _waiting(state);
     final faq = [
-      (s.pwFaqCancelQ, s.pwFaqCancelA),
+      (
+        s.pwFaqCancelQ,
+        widget.buyOnWeb != null ? s.pwFaqCancelWebA : s.pwFaqCancelA,
+      ),
       (s.pwFaqPartnerQ, s.pwFaqPartnerA),
       (s.pwFaqStopQ, s.pwFaqStopA),
       (s.pwFaqKnowQ, s.pwFaqKnowA),
@@ -468,23 +553,34 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                 ),
                 const SizedBox(height: 18),
               ],
+              if (waiting == null && state.config.promo != null)
+                _codeApplied(state.config.promo!),
               ?waiting,
               if (waiting == null) ...[
                 if (year != null)
                   _PlanRow(
                     key: const ValueKey('paywall.plan.year'),
                     selected: period == ProPeriod.year,
-                    onTap: () => setState(() => _picked = ProPeriod.year),
+                    onTap: () => _selectPlan(year),
                     flag: year.trial == null
                         ? null
                         : s.pwFreeFlag(trialLength(s, year.trial!)),
                     name: s.proYearly,
-                    sub: s.pwPerWeek(_money(context, year, year.rawPrice / 52)),
-                    price: year.price,
-                    was: month == null
+                    sub: year.intro != null
+                        ? s.pwIntroFor(introLength(s, year.intro!.length))
+                        : s.pwPerWeek(
+                            _money(context, year, year.rawPrice / 52),
+                          ),
+                    price: year.intro?.price ?? year.price,
+                    was: year.intro != null
+                        ? year.price
+                        : month == null
                         ? null
                         : _money(context, year, month.rawPrice * 12),
-                    badge: state.yearlySavingPercent == null
+                    // The saving compares full prices; next to a discount
+                    // it would say less than the plan gives.
+                    badge:
+                        year.intro != null || state.yearlySavingPercent == null
                         ? null
                         : s.proSave('${state.yearlySavingPercent}'),
                   ),
@@ -493,12 +589,15 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                   _PlanRow(
                     key: const ValueKey('paywall.plan.month'),
                     selected: period == ProPeriod.month,
-                    onTap: () => setState(() => _picked = ProPeriod.month),
+                    onTap: () => _selectPlan(month),
                     name: s.proMonthly,
-                    sub: month.trial == null
+                    sub: month.intro != null
+                        ? s.pwIntroFor(introLength(s, month.intro!.length))
+                        : month.trial == null
                         ? s.pwNoTrialMonthly
                         : s.pwFreeFlag(trialLength(s, month.trial!)),
-                    price: month.price,
+                    price: month.intro?.price ?? month.price,
+                    was: month.intro != null ? month.price : null,
                   ),
                 const SizedBox(height: 14),
                 _continue(state, period),
@@ -612,7 +711,7 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                 const SizedBox(height: 6),
               ],
               Text(
-                s.proLegal,
+                widget.buyOnWeb != null ? s.proLegalWeb : s.proLegal,
                 textAlign: TextAlign.center,
                 style: AppText.footnote,
               ),
@@ -673,6 +772,8 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
             children: [
               _compare([rows[0], rows[1], rows[2], rows[5]]),
               const SizedBox(height: 18),
+              if (waiting == null && state.config.promo != null)
+                _codeApplied(state.config.promo!),
               ?waiting,
               if (waiting == null) ...[
                 IntrinsicHeight(
@@ -684,22 +785,28 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                           child: _PlanCard(
                             key: const ValueKey('paywall.plan.year'),
                             selected: period == ProPeriod.year,
-                            onTap: () =>
-                                setState(() => _picked = ProPeriod.year),
+                            onTap: () => _selectPlan(year),
                             flag: state.yearlySavingPercent == null
                                 ? null
                                 : s
                                       .proSave('${state.yearlySavingPercent}')
                                       .toUpperCase(),
                             name: s.proYearly,
-                            price: year.price,
-                            sub: s.pwPerMonth(
-                              _money(context, year, year.rawPrice / 12),
-                            ),
-                            chip: year.trial == null
-                                ? s.pwNoTrial
-                                : s.pwFreeFlag(trialLength(s, year.trial!)),
-                            chipOn: year.trial != null,
+                            price: year.intro?.price ?? year.price,
+                            was: year.intro != null ? year.price : null,
+                            sub: year.intro != null
+                                ? s.pwIntroFor(
+                                    introLength(s, year.intro!.length),
+                                  )
+                                : s.pwPerMonth(
+                                    _money(context, year, year.rawPrice / 12),
+                                  ),
+                            chip: year.trial != null
+                                ? s.pwFreeFlag(trialLength(s, year.trial!))
+                                : year.intro != null
+                                ? state.config.promo ?? s.pwNoTrial
+                                : s.pwNoTrial,
+                            chipOn: year.trial != null || year.intro != null,
                           ),
                         ),
                       const SizedBox(width: 10),
@@ -708,15 +815,21 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
                           child: _PlanCard(
                             key: const ValueKey('paywall.plan.month'),
                             selected: period == ProPeriod.month,
-                            onTap: () =>
-                                setState(() => _picked = ProPeriod.month),
+                            onTap: () => _selectPlan(month),
                             name: s.proMonthly,
-                            price: month.price,
-                            sub: s.pwPerMonth(month.price),
-                            chip: month.trial == null
-                                ? s.pwNoTrial
-                                : s.pwFreeFlag(trialLength(s, month.trial!)),
-                            chipOn: month.trial != null,
+                            price: month.intro?.price ?? month.price,
+                            was: month.intro != null ? month.price : null,
+                            sub: month.intro != null
+                                ? s.pwIntroFor(
+                                    introLength(s, month.intro!.length),
+                                  )
+                                : s.pwPerMonth(month.price),
+                            chip: month.trial != null
+                                ? s.pwFreeFlag(trialLength(s, month.trial!))
+                                : month.intro != null
+                                ? state.config.promo ?? s.pwNoTrial
+                                : s.pwNoTrial,
+                            chipOn: month.trial != null || month.intro != null,
                           ),
                         ),
                     ],
@@ -735,7 +848,7 @@ class _ProPaywallV3State extends State<ProPaywallV3> {
               ],
               const SizedBox(height: 12),
               Text(
-                s.proLegal,
+                widget.buyOnWeb != null ? s.proLegalWeb : s.proLegal,
                 textAlign: TextAlign.center,
                 style: AppText.footnote,
               ),
@@ -934,6 +1047,7 @@ class _PlanCard extends StatelessWidget {
     required this.chip,
     required this.chipOn,
     this.flag,
+    this.was,
   });
 
   final bool selected;
@@ -944,6 +1058,9 @@ class _PlanCard extends StatelessWidget {
   final String chip;
   final bool chipOn;
   final String? flag;
+
+  /// The full price, struck through next to a discounted [price].
+  final String? was;
 
   @override
   Widget build(BuildContext context) {
@@ -972,6 +1089,13 @@ class _PlanCard extends StatelessWidget {
                 children: [
                   Text(name, style: AppText.rowTitleStrong),
                   Text(price, style: AppText.title2),
+                  if (was != null)
+                    Text(
+                      was!,
+                      style: AppText.metaSm.copyWith(
+                        decoration: TextDecoration.lineThrough,
+                      ),
+                    ),
                   Text(sub, style: AppText.meta),
                   const SizedBox(height: 10),
                   _Chip(label: chip, on: chipOn),

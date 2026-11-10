@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/features/fini/onboarding/fini_onboarding.dart';
+import 'package:safini/features/intro/intro_option.dart';
 import 'package:safini/features/intro/kid_phone_page.dart';
 import 'package:safini/features/subscription/paywall_v3.dart';
 
@@ -21,7 +22,6 @@ void main() {
 
   Future<void> open(
     WidgetTester tester, {
-    required bool sells,
     Locale locale = const Locale('en'),
   }) async {
     tester.view.physicalSize = const Size(1170, 2532);
@@ -36,7 +36,6 @@ void main() {
             enabled: false,
             child: KidPhonePage(
               plan: _plan,
-              sells: sells,
               send: (phone) async => sent.add(phone),
             ),
           ),
@@ -70,6 +69,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await tester.pump(KidPhonePage.questionFirst);
+    await tester.pumpAndSettle();
   }
 
   Future<void> next(WidgetTester tester) async {
@@ -78,15 +79,73 @@ void main() {
   }
 
   testWidgets('nothing happens until a phone is picked', (tester) async {
-    await open(tester, sells: true);
+    await open(tester);
     expect(find.text('Which phone does Mark use?'), findsOneWidget);
     await next(tester);
     expect(find.text('Parent home'), findsNothing);
     expect(sent, isEmpty);
   });
 
+  testWidgets('the question is read before the choices can be tapped', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final router = RootStackRouter.build(
+      routes: [
+        NamedRouteDef(
+          name: 'kidPhone',
+          path: '/',
+          builder: (_, _) => TickerMode(
+            enabled: false,
+            child: KidPhonePage(
+              plan: _plan,
+              send: (phone) async => sent.add(phone),
+            ),
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      MaterialApp.router(
+        routerConfig: router.config(),
+        localizationsDelegates: const [
+          S.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: S.delegate.supportedLocales,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Which phone does Mark use?'), findsOneWidget);
+    expect(find.text("Pick your kid's phone, not yours"), findsOneWidget);
+    await tester.tap(
+      find.byKey(const ValueKey('kidPhone.iphone')),
+      warnIfMissed: false,
+    );
+    await tester.pumpAndSettle();
+    final iphone = tester.widget<IntroOption>(
+      find.byKey(const ValueKey('kidPhone.iphone')),
+    );
+    expect(iphone.selected, isFalse);
+    await tester.pump(KidPhonePage.questionFirst);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<IntroOption>(find.byKey(const ValueKey('kidPhone.iphone')))
+          .selected,
+      isTrue,
+    );
+  });
+
   testWidgets('Android is offered first', (tester) async {
-    await open(tester, sells: true);
+    await open(tester);
     final android = tester.getTopLeft(
       find.byKey(const ValueKey('kidPhone.android')),
     );
@@ -99,7 +158,7 @@ void main() {
   testWidgets('the beta note comes after Continue, then home, no paywall', (
     tester,
   ) async {
-    await open(tester, sells: true);
+    await open(tester);
     await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
     await tester.pumpAndSettle();
     // Picking alone says nothing yet.
@@ -115,26 +174,16 @@ void main() {
     expect(find.textContaining('Trial'), findsNothing);
   });
 
-  testWidgets('an Android kid goes on to the paywall where the app sells', (
+  testWidgets('an Android kid goes on to the plans on either phone', (
     tester,
   ) async {
-    await open(tester, sells: true);
+    await open(tester);
     await tester.tap(find.byKey(const ValueKey('kidPhone.android')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('kidPhone.beta')), findsNothing);
     await next(tester);
     expect(find.text('Trial for Mark'), findsOneWidget);
     expect(sent, [ChildPhone.android]);
-  });
-
-  testWidgets('without in-app sales every answer opens the home', (
-    tester,
-  ) async {
-    await open(tester, sells: false);
-    await tester.tap(find.byKey(const ValueKey('kidPhone.android')));
-    await tester.pumpAndSettle();
-    await next(tester);
-    expect(find.text('Parent home'), findsOneWidget);
   });
 
   testWidgets('a failed send still lets the parent in', (tester) async {
@@ -148,10 +197,7 @@ void main() {
           path: '/',
           builder: (_, _) => TickerMode(
             enabled: false,
-            child: KidPhonePage(
-              sells: true,
-              send: (_) async => throw StateError('offline'),
-            ),
+            child: KidPhonePage(send: (_) async => throw StateError('offline')),
           ),
         ),
         NamedRouteDef(
@@ -175,6 +221,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await tester.pump(KidPhonePage.questionFirst);
+    await tester.pumpAndSettle();
     expect(find.text('Which phone does your kid use?'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
     await tester.pumpAndSettle();
@@ -185,7 +233,7 @@ void main() {
 
   for (final lang in ['ru', 'uz', 'ky', 'kk']) {
     testWidgets('the beta step fits in $lang', (tester) async {
-      await open(tester, sells: true, locale: Locale(lang));
+      await open(tester, locale: Locale(lang));
       await tester.tap(find.byKey(const ValueKey('kidPhone.iphone')));
       await tester.pumpAndSettle();
       await next(tester);

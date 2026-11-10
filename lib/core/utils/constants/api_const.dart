@@ -25,12 +25,30 @@ class ApiConst {
   /// GET/PATCH - the Alerts switches on parent Settings.
   static const String notificationPreferences =
       '/v1/me/notification-preferences';
+
+  /// GET - the bell on parent Today: everything this account was sent.
+  static const String notifications = '/v1/me/notifications';
+
+  /// GET - the bell's badge.
+  static const String notificationsUnread = '/v1/me/notifications/unread-count';
+
+  /// POST - mark `ids` read, or everything with no body.
+  static const String notificationsRead = '/v1/me/notifications/read';
+
+  /// GET on every parent launch, POST `/dismiss` when closed: the day-3
+  /// interview offer (a month of Pro for a call).
+  static const String interviewOffer = '/v1/me/interview-offer';
+  static const String interviewOfferDismiss = '/v1/me/interview-offer/dismiss';
+
+  /// POST `{whatsapp}` - the parent's number for the interview call.
+  static const String interviewLead = '/v1/me/interview-lead';
   static const String currentFamily = '/v1/families/current';
 
   /// GET - the family's Safini Pro plan, whoever paid and however (SAF-208).
   static const String familySubscription = '/v1/families/current/subscription';
 
   static const String promoRedeem = '/v1/billing/promo-codes/redeem';
+  static const String proGift = '/v1/billing/pro-gift';
   static const String webLink = '/v1/billing/web-link';
   static const String children = '/v1/families/current/children';
 

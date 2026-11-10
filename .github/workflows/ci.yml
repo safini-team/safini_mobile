@@ -1,8 +1,9 @@
 name: CI
 
+# Pull requests and manual runs only. The PR already checked the merged diff,
+# and every job shares the one self-hosted runner, so a second run on main
+# only queues ahead of the next PR.
 on:
-  push:
-    branches: [main]
   pull_request:
   # Release preflight: run all checks regardless of the changed paths.
   workflow_dispatch:
@@ -17,8 +18,12 @@ concurrency:
 jobs:
   checks:
     name: PR checks
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Every job runs on this Mac, registered as a repo runner (GitHub-hosted
+    # minutes ran out 2026-10-26). ANDROID_HOME comes from the runner's .env.
+    runs-on: [self-hosted, macOS]
+    # The full-history fetch is incremental once the runner's workspace has
+    # the repo; a fresh runner needs longer for the first clone.
+    timeout-minutes: 15
     outputs:
       flutter: ${{ steps.plan.outputs.flutter }}
       android: ${{ steps.plan.outputs.android }}
@@ -42,12 +47,12 @@ jobs:
       - name: Vendored OpenAPI matches production
         if: steps.plan.outputs.openapi == 'true'
         run: |
-          if ! curl -fsS --max-time 30 https://api.safini.fun/openapi.json -o /tmp/live.json; then
+          if ! curl -fsS --max-time 30 https://api.safini.fun/openapi.json -o "$RUNNER_TEMP/live.json"; then
             echo "::warning::Could not reach api.safini.fun; skipping the drift check."
             exit 0
           fi
           python3 - <<'PY'
-          import json, sys
+          import json, os, sys
           def routes(path):
               with open(path, encoding="utf-8") as handle:
                   spec = json.load(handle)
@@ -56,7 +61,7 @@ jobs:
                   for route, methods in spec["paths"].items()
                   for method in methods
               }
-          live_version, live = routes("/tmp/live.json")
+          live_version, live = routes(os.path.join(os.environ["RUNNER_TEMP"], "live.json"))
           vendored_version, vendored = routes("lib/api_reference/api.json")
           stale, missing = sorted(vendored - live), sorted(live - vendored)
           for route in stale:
@@ -73,16 +78,12 @@ jobs:
     name: Flutter analysis and tests
     needs: checks
     if: needs.checks.outputs.flutter == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: [self-hosted, macOS]
+    # One runner runs the jobs in turn; the first run also downloads Flutter.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-      # Pin the SDK: changing text metrics must be a deliberate upgrade.
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.47.1
-          channel: stable
-          cache: true
+      - uses: ./.github/actions/flutter
       - run: flutter pub get
       - name: Verify generated localisations are in sync
         if: needs.checks.outputs.localization == 'true'
@@ -115,22 +116,14 @@ jobs:
     name: Android build and policy tests
     needs: checks
     if: needs.checks.outputs.android == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: [self-hosted, macOS]
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
-        with:
-          cache-read-only: ${{ github.event_name == 'pull_request' }}
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.47.1
-          channel: stable
-          cache: true
+      # JDK 17 is JAVA_HOME in the runner's .env, and ~/.gradle persists on
+      # this Mac, so no setup-java or setup-gradle (their downloads from
+      # GitHub time out on this network).
+      - uses: ./.github/actions/flutter
       - run: flutter pub get
       # One ABI is enough for a compile smoke check; store builds remain multi-ABI.
       # Flutter also creates the ignored wrapper and local SDK configuration.
@@ -144,19 +137,15 @@ jobs:
     name: iOS build and policy tests
     needs: checks
     if: needs.checks.outputs.ios == 'true' || needs.checks.outputs.swift == 'true'
-    runs-on: macos-latest
+    runs-on: [self-hosted, macOS]
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - name: Swift policy tests
         if: needs.checks.outputs.swift == 'true'
         run: swift test
-      - uses: subosito/flutter-action@v2
+      - uses: ./.github/actions/flutter
         if: needs.checks.outputs.ios == 'true'
-        with:
-          flutter-version: 3.47.1
-          channel: stable
-          cache: true
       - run: flutter pub get
         if: needs.checks.outputs.ios == 'true'
       - name: Compile app and Screen Time extensions without distribution signing
@@ -167,7 +156,7 @@ jobs:
     name: CI
     if: always()
     needs: [checks, analyze-and-test, android, native]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS]
     timeout-minutes: 2
     steps:
       - uses: actions/checkout@v5

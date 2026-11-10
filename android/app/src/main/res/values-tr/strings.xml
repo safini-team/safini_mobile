@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="protection_channel_name">Koruma uyarıları</string>
+    <string name="notification_channel_tasks">Görevler</string>
+    <string name="notification_channel_screen_time">Ekran süresi</string>
+    <string name="notification_channel_family">Aile</string>
+    <string name="notification_channel_reminders">Hatırlatmalar ve özetler</string>
+    <string name="block_resting_title">%1$s dinleniyor</string>
+    <string name="block_resting_body">Bugünkü süren bitti. Yarın yeniden uyanır.</string>
+    <string name="block_coins_only_body">Bugün bunun için ücretsiz süre yok. Jetonlarınla biraz aç.</string>
+    <string name="block_unavailable_body">Bugün açık değil.</string>
+    <string name="block_today">Bugün</string>
+    <string name="block_minutes_of">%1$d / %2$d dk</string>
+    <string name="block_back_in">%1$s sonra geri gelir</string>
+    <string name="block_hours_minutes">%1$d sa %2$d dk</string>
+    <string name="block_hours">%1$d sa</string>
+    <string name="block_minutes">%1$d dk</string>
+    <string name="block_unlock">%1$d dk aç</string>
+    <string name="block_earn_title">Ya da daha fazla jeton kazan</string>
+    <string name="block_earn_subtitle">Safini\'de bir görev bitir</string>
+    <string name="block_open_safini">Safini\'yi aç</string>
+    <string name="block_close_app">%1$s uygulamasını kapat</string>
+    <plurals name="block_confirm_title">
+        <item quantity="one">%d jeton harcansın mı?</item>
+        <item quantity="other">%d jeton harcansın mı?</item>
+    </plurals>
+    <plurals name="block_confirm_body">
+        <item quantity="one">Bu, %2$s için %1$d dakika daha demek. Bugün kullan, gece yarısı biter.</item>
+        <item quantity="other">Bu, %2$s için %1$d dakika daha demek. Bugün kullan, gece yarısı biter.</item>
+    </plurals>
+    <string name="block_now">Şimdi</string>
+    <string name="block_after">Sonra</string>
+    <string name="block_confirm_yes">Evet, aç</string>
+    <string name="block_confirm_no">Henüz değil</string>
+    <string name="block_unlocking">Açılıyor…</string>
+    <plurals name="block_need_title">
+        <item quantity="one">%d jeton daha</item>
+        <item quantity="other">%d jeton daha</item>
+    </plurals>
+    <string name="block_need_body">Kazanmak için Safini\'de bir görev bitir.</string>
+    <string name="block_towards">%1$d dk için</string>
+    <string name="block_earn_coins">Safini\'de jeton kazan</string>
+    <string name="block_paused_title">%1$s duraklatıldı</string>
+    <string name="block_paused_body">Bir ebeveyn bu uygulamayı duraklattı, jetonlarla açılmaz. Yeniden açmasını iste.</string>
+    <string name="block_day_title">Bugünlük bu kadar</string>
+    <string name="block_day_body">Tüm ekran süreni kullandın. Yarın her şey yeniden uyanır.</string>
+    <string name="block_pool_games_title">Bugünlük oyunlar bitti</string>
+    <string name="block_pool_games_body">Bugünkü oyun süreni kullandın. Diğer uygulamalar çalışıyor, oyunlar yarın uyanır.</string>
+    <string name="block_pool_scrolling_title">Bugünlük kaydırma bitti</string>
+    <string name="block_pool_scrolling_body">Bugünkü kaydırma süreni kullandın. Diğer uygulamalar çalışıyor, akışlar yarın uyanır.</string>
+    <string name="block_pool_title">%1$s yarına kadar dinleniyor</string>
+    <string name="block_pool_body">Bu tür uygulamaların bugünkü süresi bitti. Diğer uygulamalar çalışıyor.</string>
+    <string name="block_pool_new_apps_title">Yeni uygulama %1$s dinleniyor</string>
+    <string name="block_pool_new_apps_body">Yeni uygulamalar, ebeveynin onları sınıflandırana kadar her gün biraz süre paylaşır. Bugünkü bitti. Diğer uygulamalar çalışıyor.</string>
+    <string name="block_window_bedtime_title">Ekranlar %1$s saatine kadar dinleniyor</string>
+    <string name="block_window_bedtime_body">Uyku vakti. Telefon ve mesajlar çalışıyor.</string>
+    <string name="block_window_school_title">%1$s saatine kadar okul vakti</string>
+    <string name="block_window_school_body">Okul saatlerinde uygulamalar dinlenir. Telefon ve mesajlar çalışıyor.</string>
+    <string name="block_window_dinner_title">%1$s saatine kadar yemek vakti</string>
+    <string name="block_window_dinner_body">Aile yemekteyken ekranlar dinlenir. Telefon ve mesajlar çalışıyor.</string>
+    <string name="block_window_title">Ekranlar %1$s saatine kadar dinleniyor</string>
+    <string name="block_window_body">Telefon ve mesajlar çalışıyor.</string>
+    <plurals name="block_unlocked_title">
+        <item quantity="one">%d dakika açıldı</item>
+        <item quantity="other">%d dakika açıldı</item>
+    </plurals>
+    <plurals name="block_unlocked_body">
+        <item quantity="one">%d jeton harcandı. İyi eğlenceler!</item>
+        <item quantity="other">%d jeton harcandı. İyi eğlenceler!</item>
+    </plurals>
+    <string name="block_left">kaldı</string>
+    <string name="block_back_to_app">%1$s uygulamasına dön</string>
+    <string name="block_offline_title">Safini\'ye ulaşılamadı</string>
+    <string name="block_offline_body">Jetonların güvende. İnternete bağlanıp tekrar dene.</string>
+    <string name="block_failed_title">%1$s açılamadı</string>
+    <string name="block_failed_body">Hiçbir şey harcanmadı. Jetonlarını ve limitlerini görmek için Safini\'yi aç.</string>
+    <plurals name="block_still_coins">
+        <item quantity="one">Hâlâ %d jeton</item>
+        <item quantity="other">Hâlâ %d jeton</item>
+    </plurals>
+    <string name="block_try_again">Tekrar dene</string>
+    <string name="block_failed_hint">Bağlantıyı, bakiyeni ve ebeveyninin limitlerini kontrol et.</string>
+    <string name="block_task_instead">Ya da kazanarak aç</string>
+    <string name="block_task_meanwhile">Bu arada jeton kazan</string>
+    <string name="block_tasks_today">Bugünün görevleri</string>
+    <plurals name="block_task_count">
+        <item quantity="one">%d görev</item>
+        <item quantity="other">%d görev</item>
+    </plurals>
+    <plurals name="block_coins">
+        <item quantity="one">%d jeton</item>
+        <item quantity="other">%d jeton</item>
+    </plurals>
+    <string name="device_admin_label">Safini uygulama limitleri</string>
+    <string name="device_admin_description">Safini uygulama limitlerinin kaldırılmasını engeller. Bu açıkken Safini önce bu kapatılmadan silinemez ve kapatılırsa ebeveyne haber verilir.</string>
+    <string name="device_admin_explanation">Uygulama limitleri ebeveynin haberi olmadan kaldırılamasın diye bunu açın. Safini telefonu asla kilitlemez, silmez veya kontrolünü almaz.</string>
+    <string name="device_admin_disable_warning">Uygulama limitleri bu telefonu korumayı bırakır ve ebeveyne haber verilir.</string>
+</resources>

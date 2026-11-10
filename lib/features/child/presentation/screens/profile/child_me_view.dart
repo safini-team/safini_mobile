@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:intl/intl.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -158,11 +159,7 @@ class _ProfileCard extends StatelessWidget {
                     characterId: data.characterId!,
                     size: 88,
                   )
-                : ChildAvatar(
-                    faceEmoji: data.faceEmoji,
-                    color: data.avatarColor,
-                    accessoryEmoji: data.accessoryEmoji,
-                  ),
+                : ChildAvatar(color: data.avatarColor),
           ),
           const SizedBox(height: 14),
           Pressable(
@@ -306,7 +303,11 @@ class _BadgeTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
         child: Column(
           children: [
-            Text(badge.emoji, style: const TextStyle(fontSize: 26)),
+            // Coins are the coin token itself; the others are Safini art.
+            if (badge.emoji == '🪙')
+              const DsCoinToken(size: 34)
+            else
+              SafiniArtImage.emoji(badge.emoji, size: 38),
             const SizedBox(height: 8),
             Text(
               badge.label,

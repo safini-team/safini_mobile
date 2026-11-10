@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/analytics/funnel_analytics.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/app/locale_cubit.dart';
 import 'package:safini/core/config/platform_support.dart';
 import 'package:safini/core/theme/app_colors.dart';
@@ -75,6 +76,7 @@ class RoleSelectionPage extends StatelessWidget {
                     subtitle: s.parentSubtitle,
                     onTap: () {
                       trackFunnel(FunnelEvent.roleChosen, step: 'parent');
+                      setMetaParentMode(true);
                       context.router.push(const NamedRoute('familyDecision'));
                     },
                   ),
@@ -86,6 +88,7 @@ class RoleSelectionPage extends StatelessWidget {
                     onTap: available
                         ? () {
                             trackFunnel(FunnelEvent.roleChosen, step: 'child');
+                            setMetaParentMode(false);
                             context.router.push(
                               const NamedRoute('enterInviteCode'),
                             );

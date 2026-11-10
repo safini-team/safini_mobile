@@ -8,9 +8,9 @@ import 'package:shorebird_code_push/shorebird_code_push.dart';
 /// the base release: no patch installed yet, a `flutter run` / debug build, or
 /// a plain `flutter build` that Shorebird never saw.
 ///
-/// Only reads. Downloading and applying patches is left to Shorebird's
-/// built-in updater (`auto_update: true` in shorebird.yaml): it checks on
-/// launch and the patch runs from the next cold start.
+/// Applying patches is left to Shorebird's built-in updater (`auto_update:
+/// true` in shorebird.yaml): it checks on launch and the patch runs from the
+/// next cold start. [downloadIfNewer] adds the same check on resume.
 class CodePushInfo {
   CodePushInfo({Future<int?> Function()? readPatchNumber})
     : _read = readPatchNumber ?? _readFromEngine;
@@ -28,6 +28,23 @@ class CodePushInfo {
     } catch (error) {
       debugPrint('Shorebird patch read failed: $error');
       return null;
+    }
+  }
+
+  /// Downloads a newer patch when one is out, for the next cold start.
+  ///
+  /// The engine already checks on launch; calling this when the app comes
+  /// back from the background means a parent who only ever resumes the app
+  /// still picks up the patch. Never throws.
+  static Future<void> downloadIfNewer() async {
+    try {
+      final updater = ShorebirdUpdater();
+      if (!updater.isAvailable) return;
+      if (await updater.checkForUpdate() == UpdateStatus.outdated) {
+        await updater.update();
+      }
+    } catch (error) {
+      debugPrint('Shorebird update check failed: $error');
     }
   }
 

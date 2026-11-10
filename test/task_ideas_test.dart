@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/theme/app_theme.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
@@ -382,7 +383,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.text('🧹'));
+      await tester.tap(_art(SafiniArt.broom));
       await tester.pump();
       await tester.tap(find.text('Save Changes'));
       await tester.pump();
@@ -491,3 +492,8 @@ class _SilentPlayback implements TaskVoicePlayback {
   @override
   Future<void> dispose() async {}
 }
+
+/// The picker shows Safini pictures keyed by emoji, never the emoji itself.
+Finder _art(SafiniArt art) => find.byWidgetPredicate(
+  (w) => w is SafiniArtImage && w.art == art,
+);

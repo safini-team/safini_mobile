@@ -81,6 +81,26 @@ none it links to Safini's task list. The parent's name and the bedtime frame nee
 snapshot does not carry. iOS shields are SAF-155. `testConfigureLocalFixture` takes
 `-e language ru|uz|ky|kk` to review a translation.
 
+## Separate spaces
+
+Secure Folder, Private space, a work profile, Dual Messenger and cloned apps run as another
+Android user, which UsageStats and the block screen of the child's user never see. This
+build only detects these spaces, measures the time spent in them and tells the parent;
+nothing in them is limited or blocked.
+
+- `Spaces` reads the child's profile group from `UserManager.getUserProfiles()`, which lists
+  hidden profiles too. From Android 15 `LauncherApps` hides Private space from anything but
+  the home app, which is how it is told apart. A space is open when unlocked and not paused.
+  Profile broadcasts trigger a re-read and an early sync.
+- `SpaceGap` counts the time after the child's front activity pauses and nothing of theirs
+  resumes, while the screen is on and unlocked and a space is open. A stretch counts once it
+  lasts 15 seconds, so a slow app start is not time in a space. An app of the child's own
+  resuming, the screen going off, the lock screen, boot, a clock change or lost Usage Access
+  end it. Android 8.1 and older report no screen events, so nothing is measured there.
+- `/sync` carries `spaces`; servers that predate it ignore it. The parent's banner reads
+  `spaces` from `GET /status` and stays hidden until the API returns it
+  ([BACKEND_TODO #6](../BACKEND_TODO.md)).
+
 ## Verification
 
 - September 8 audit: 290 Flutter tests and analyzer pass (one existing skipped test).

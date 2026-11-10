@@ -7,6 +7,7 @@ import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/parent/presentation/screens/family/parent_family_view.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// What the caller should do after the sheet closes.
 enum FamilySheetAction { none, editProfile, editChild, removeParent, removeChild }
@@ -162,11 +163,17 @@ class _ParentSheetState extends State<_ParentSheet> {
 /// for a child who is already connected) showed up as nothing happening.
 typedef InviteCodeResult = ({String? code, String? error});
 
+/// Where the kid's phone gets Safini: the right store for whatever phone
+/// opens it.
+const kidInstallLink = 'https://safini.fun/get';
+
+/// [freshCode] asks for a code as the sheet opens, for a setup reminder tap.
 Future<FamilySheetAction?> showChildSheet(
   BuildContext context, {
   required FamilyChildCard child,
   required Future<InviteCodeResult> Function() onCreateCode,
   bool canRemove = true,
+  bool freshCode = false,
 }) {
   return showDsSheet<FamilySheetAction>(
     context: context,
@@ -174,6 +181,7 @@ Future<FamilySheetAction?> showChildSheet(
       child: child,
       onCreateCode: onCreateCode,
       canRemove: canRemove,
+      freshCode: freshCode,
     ),
   );
 }
@@ -183,11 +191,13 @@ class _ChildSheet extends StatefulWidget {
     required this.child,
     required this.onCreateCode,
     required this.canRemove,
+    this.freshCode = false,
   });
 
   final FamilyChildCard child;
   final Future<InviteCodeResult> Function() onCreateCode;
   final bool canRemove;
+  final bool freshCode;
 
   @override
   State<_ChildSheet> createState() => _ChildSheetState();
@@ -197,6 +207,27 @@ class _ChildSheetState extends State<_ChildSheet> {
   String? _code;
   String? _error;
   bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.freshCode) _makeCode();
+  }
+
+  /// The parent rarely has the kid's phone in hand: send the link and the
+  /// code to it instead, through whatever messenger they use.
+  Future<void> _send(BuildContext button) async {
+    final box = button.findRenderObject() as RenderBox?;
+    final text = S.of(context).pairingShareText(kidInstallLink, _code!);
+    await SharePlus.instance.share(
+      ShareParams(
+        text: text,
+        sharePositionOrigin: box == null
+            ? null
+            : box.localToGlobal(Offset.zero) & box.size,
+      ),
+    );
+  }
 
   Future<void> _makeCode() async {
     if (_code != null) {
@@ -290,11 +321,21 @@ class _ChildSheetState extends State<_ChildSheet> {
           DsFootnote(_error!, top: 0),
         ],
         const SizedBox(height: 14),
-        DsPrimaryButton(
-          label: _code != null ? s.doneAction : s.reconnectWithCode,
-          busy: _busy,
-          onTap: _makeCode,
-        ),
+        if (_code != null && !child.paired) ...[
+          Builder(
+            builder: (button) => DsPrimaryButton(
+              label: s.sendCodeToPhone(child.name),
+              onTap: () => _send(button),
+            ),
+          ),
+          const SizedBox(height: 9),
+          DsPrimaryButton.secondary(label: s.doneAction, onTap: _makeCode),
+        ] else
+          DsPrimaryButton(
+            label: _code != null ? s.doneAction : s.reconnectWithCode,
+            busy: _busy,
+            onTap: _makeCode,
+          ),
         const SizedBox(height: 9),
         DsPrimaryButton.secondary(
           label: s.editName(child.name),

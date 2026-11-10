@@ -1,0 +1,27 @@
+name: Flutter 3.47.1
+description: >-
+  Flutter from Google's release bucket into the runner's tool cache, once.
+  Replaces subosito/flutter-action, which pulls actions/cache from
+  codeload.github.com; that download times out from the self-hosted Mac.
+runs:
+  using: composite
+  steps:
+    # Pin the SDK: changing text metrics must be a deliberate upgrade.
+    - shell: bash
+      env:
+        VERSION: 3.47.1
+        SHA256: 38c9ffe0af4a71e4600f4fda310f0e895757550926128e28aa57782ea97538fa
+      run: |
+        set -euo pipefail
+        root="$RUNNER_TOOL_CACHE/flutter/stable-$VERSION-arm64"
+        if [ ! -x "$root/flutter/bin/flutter" ]; then
+          zip="$RUNNER_TEMP/flutter.zip"
+          curl -fsSL -o "$zip" "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_$VERSION-stable.zip"
+          echo "$SHA256  $zip" | shasum -a 256 -c
+          rm -rf "$root.tmp" && mkdir -p "$root.tmp" && unzip -q "$zip" -d "$root.tmp"
+          rm -rf "$root" && mv "$root.tmp" "$root" && rm -f "$zip"
+        fi
+        echo "$root/flutter/bin" >> "$GITHUB_PATH"
+        # sed reads all of the output; head -1 closed the pipe early and flutter
+        # died on the next write (Broken pipe) under pipefail.
+        "$root/flutter/bin/flutter" --version --suppress-analytics | sed -n 1p

@@ -17,7 +17,11 @@ FamilyChildCard _card({required bool paired}) => FamilyChildCard(
   paired: paired,
 );
 
-Future<void> _openSheet(WidgetTester tester, FamilyChildCard card) async {
+Future<void> _openSheet(
+  WidgetTester tester,
+  FamilyChildCard card, {
+  bool freshCode = false,
+}) async {
   await tester.pumpWidget(
     MaterialApp(
       localizationsDelegates: const [S.delegate],
@@ -30,6 +34,7 @@ Future<void> _openSheet(WidgetTester tester, FamilyChildCard card) async {
               context,
               child: card,
               onCreateCode: () async => (code: 'K7PQ', error: null),
+              freshCode: freshCode,
             ),
             child: const Text('open'),
           ),
@@ -39,6 +44,7 @@ Future<void> _openSheet(WidgetTester tester, FamilyChildCard card) async {
   );
   await tester.tap(find.text('open'));
   await tester.pumpAndSettle();
+  if (freshCode) return;
   await tester.tap(find.text('Re-connect with a code'));
   await tester.pumpAndSettle();
 }
@@ -61,5 +67,27 @@ void main() {
     await _openSheet(tester, _card(paired: false));
     expect(find.textContaining('Coins, tasks and history move'), findsNothing);
     expect(find.textContaining("Type it on Aziz's phone"), findsOneWidget);
+  });
+
+  testWidgets('a code for a kid not paired yet can be sent to their phone', (
+    tester,
+  ) async {
+    await _openSheet(tester, _card(paired: false));
+    expect(find.text("Send to Aziz's phone"), findsOneWidget);
+  });
+
+  testWidgets('a paired child\'s code is not offered for sending', (
+    tester,
+  ) async {
+    await _openSheet(tester, _card(paired: true));
+    expect(find.text("Send to Aziz's phone"), findsNothing);
+  });
+
+  testWidgets('a setup reminder tap opens with a fresh code already shown', (
+    tester,
+  ) async {
+    await _openSheet(tester, _card(paired: false), freshCode: true);
+    expect(find.text('K7PQ'), findsOneWidget);
+    expect(find.text('Re-connect with a code'), findsNothing);
   });
 }

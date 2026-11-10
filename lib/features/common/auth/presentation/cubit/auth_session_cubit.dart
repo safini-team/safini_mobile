@@ -2,6 +2,7 @@ import 'package:safini/features/child/presentation/cubit/ios_screen_time_cubit.d
 import 'package:safini/features/child/data/services/app_block_service.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -145,6 +146,7 @@ class AuthSessionCubit extends Cubit<AuthSessionState> {
   }
 
   void _emitSigningIn(AuthMethod method) {
+    trackMetaEvent(MetaEvent.authStarted, method: method.name);
     emit(
       state.copyWith(
         status: AuthSessionStatus.signingIn,
@@ -160,17 +162,24 @@ class AuthSessionCubit extends Cubit<AuthSessionState> {
     AuthResponse response, {
     required String missingSessionMessage,
   }) async {
+    final method = state.pendingMethod?.name;
     final accessToken = response.session?.accessToken;
     if (accessToken == null || accessToken.isEmpty) {
       _emitSignInError(missingSessionMessage);
       return;
     }
     await _fetchProfile();
+    if (state.status == AuthSessionStatus.authenticated &&
+        state.accountType != 'child') {
+      if (state.accountType == 'parent') setMetaParentMode(true);
+      trackMetaEvent(MetaEvent.authCompleted, method: method);
+    }
   }
 
   /// Closing the Google or Apple prompt is a choice, not a failure: back to
   /// the buttons, no toast.
   void _emitSignInCancelled() {
+    trackMetaEvent(MetaEvent.authCancelled, method: state.pendingMethod?.name);
     emit(
       state.copyWith(
         status: AuthSessionStatus.unauthenticated,
@@ -182,6 +191,7 @@ class AuthSessionCubit extends Cubit<AuthSessionState> {
   }
 
   void _emitSignInError(String message) {
+    trackMetaEvent(MetaEvent.authFailed, method: state.pendingMethod?.name);
     emit(
       state.copyWith(
         status: AuthSessionStatus.signInError,

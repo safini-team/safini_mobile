@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/art/safini_art.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_shadows.dart';
@@ -12,6 +13,7 @@ import 'package:safini/features/child/presentation/widgets/kid_usage_section.dar
 import 'package:safini/features/fini/kid/kid_ask_card.dart';
 import 'package:safini/features/fini/kid/kid_window_card.dart';
 import 'package:safini/features/fini/kid/kid_fini.dart';
+import 'package:safini/features/onboarding/fini.dart';
 import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
     show formatHm;
 
@@ -63,6 +65,7 @@ class TodayGift {
     required this.coins,
     this.isAvatarItem = false,
     this.isWaiting = false,
+    this.characterId,
   });
 
   final String id;
@@ -70,6 +73,9 @@ class TodayGift {
   final String emoji;
   final int cost;
   final int coins;
+
+  /// A penguin from the Store: drawn as the penguin, like on the Store tab.
+  final String? characterId;
 
   /// Which Store tab it lives on: Avatar, or Gifts.
   final bool isAvatarItem;
@@ -270,10 +276,8 @@ class ChildTodayView extends StatelessWidget {
                               size: 54,
                             )
                           : ChildAvatar(
-                              faceEmoji: data.faceEmoji!,
                               color:
                                   data.avatarColor ?? AppColors.avatarPalette[1],
-                              accessoryEmoji: data.accessoryEmoji,
                               level: data.level,
                               size: 54,
                             ),
@@ -641,11 +645,19 @@ class _Rest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final (emoji, title, body) = switch (rest) {
-      TodayRest.withParent => ('🎈', s.everythingSent, s.parentReviewsNext),
-      TodayRest.allDone => ('🎉', s.allDoneToday, s.allDoneTodayBody),
-      TodayRest.empty => ('🌤️', s.nothingForToday, s.nothingForTodayBody),
-      TodayRest.offline => ('📡', s.todayOffline, s.todayOfflineBody),
+    final (pose, title, body) = switch (rest) {
+      TodayRest.withParent => (
+        FiniPose.wait,
+        s.everythingSent,
+        s.parentReviewsNext,
+      ),
+      TodayRest.allDone => (FiniPose.cheer, s.allDoneToday, s.allDoneTodayBody),
+      TodayRest.empty => (
+        FiniPose.relax,
+        s.nothingForToday,
+        s.nothingForTodayBody,
+      ),
+      TodayRest.offline => (FiniPose.oops, s.todayOffline, s.todayOfflineBody),
     };
 
     return DsCard(
@@ -654,7 +666,7 @@ class _Rest extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 26),
       child: Column(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 30)),
+          Image.asset(pose.asset, height: 80),
           const SizedBox(height: 10),
           Text(title, style: AppText.cardTitle.copyWith(fontSize: 18)),
           const SizedBox(height: 5),
@@ -778,7 +790,14 @@ class _GiftCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(gift.emoji, style: const TextStyle(fontSize: 30)),
+            if (gift.characterId case final id?)
+              SafiniAvatar(characterId: id, size: 38)
+            else
+              SafiniArtImage.emoji(
+                gift.emoji,
+                size: 38,
+                fallback: SafiniArt.gift,
+              ),
             const SizedBox(height: 8),
             // Same rule as the Store tile: a long name shrinks to fit rather
             // than ending in "..." or a half-cut second line.

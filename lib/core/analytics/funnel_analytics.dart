@@ -19,9 +19,11 @@ enum FunnelEvent {
   final String wire;
 }
 
-/// Anonymous funnel steps, sent to our own API and nowhere else.
+/// Funnel steps, sent to our own API and nowhere else.
 ///
-/// Keyed by a random install id made on first open, never by the account.
+/// Keyed by a random install id made on first open. Once someone is signed
+/// in the batch also carries their token, so the server ties the install to
+/// the account and counts a parent once across reinstalls and phones.
 /// Steps are ids such as `pain` or `play`, never text the parent typed, and a
 /// call never throws or waits: losing an event is fine, slowing a screen is
 /// not. The server stores nothing until collection is switched on there.
@@ -130,24 +132,44 @@ class FunnelAnalytics {
         '${hex.substring(12, 16)}-${hex.substring(16, 20)}-${hex.substring(20)}';
   }
 
-  /// The app's instance: a plain Dio with no bearer token, so these events
-  /// cannot be tied to the signed-in account by the request itself.
+  /// The app's instance: a plain Dio, outside the app's 401 refresh and
+  /// retry. [accessToken] is the signed-in session's token or null; a missing
+  /// or stale one only makes the batch anonymous.
   static FunnelAnalytics forApi({
     required String baseUrl,
     required String platform,
     required Future<SharedPreferences?> Function() preferences,
+    Future<String?> Function()? accessToken,
+    Dio? dio,
   }) {
-    final dio = Dio(
-      BaseOptions(
-        baseUrl: baseUrl,
-        connectTimeout: const Duration(seconds: 5),
-        receiveTimeout: const Duration(seconds: 5),
-      ),
-    );
+    final client =
+        dio ??
+        Dio(
+          BaseOptions(
+            baseUrl: baseUrl,
+            connectTimeout: const Duration(seconds: 5),
+            receiveTimeout: const Duration(seconds: 5),
+          ),
+        );
     return FunnelAnalytics(
       preferences: preferences,
       platform: platform,
-      send: (body) => dio.post<void>('/v1/analytics/events', data: body),
+      send: (body) async {
+        String? token;
+        try {
+          token = await accessToken?.call();
+        } catch (_) {}
+        await client.post<void>(
+          '/v1/analytics/events',
+          data: body,
+          options: Options(
+            headers: {
+              if (token != null && token.isNotEmpty)
+                'Authorization': 'Bearer $token',
+            },
+          ),
+        );
+      },
     );
   }
 }

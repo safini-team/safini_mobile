@@ -10,6 +10,9 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
   final ChildAppRulesService _rulesService;
   final ProfileController _profileController;
   bool _busy = false;
+  // A refresh asked for while one runs (Done tapped right after coming back
+  // from Settings) runs once more afterwards instead of being dropped.
+  bool _again = false;
   ChildAppBlockCubit(
     this._blockService,
     this._rulesService,
@@ -23,10 +26,31 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
   Future<void> requestBatterySettings() =>
       _blockService.requestBatterySettings();
   Future<void> requestDeviceAdmin() => _blockService.requestDeviceAdmin();
+  Future<void> requestBatteryExemption() async {
+    await _blockService.requestBatteryExemption();
+    if (!isClosed) emit(state.copyWith(batteryAsked: true));
+  }
+
+  Future<void> skipBatteryStep() async {
+    await _blockService.skipBatteryStep();
+    await refreshPermissions();
+  }
+
+  Future<void> openAutostart() => _blockService.openAutostart();
+
+  Future<void> confirmAutostart() async {
+    await _blockService.confirmAutostart();
+    await refreshPermissions();
+  }
+
   Future<void> syncNow() => _blockService.syncNow();
 
   Future<void> refreshPermissions() async {
-    if (_busy || isClosed) return;
+    if (isClosed) return;
+    if (_busy) {
+      _again = true;
+      return;
+    }
     if (!_blockService.isSupported) {
       emit(state.copyWith(status: AppBlockStatus.unsupported));
       return;
@@ -34,15 +58,23 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
     _busy = true;
     emit(state.copyWith(isChecking: true));
     try {
-      final usage = await _blockService.hasUsageAccess();
-      final overlay = await _blockService.hasOverlayPermission();
-      final admin = await _blockService.hasDeviceAdmin();
+      final (usage, overlay, admin, asksBattery, battery, autostart) = await (
+        _blockService.hasUsageAccess(),
+        _blockService.hasOverlayPermission(),
+        _blockService.hasDeviceAdmin(),
+        _blockService.batteryStepNeeded(),
+        _blockService.hasBatteryExemption(),
+        _blockService.needsAutostart(),
+      ).wait;
       if (isClosed) return;
       emit(
         state.copyWith(
           hasUsageAccess: usage,
           hasOverlayPermission: overlay,
           hasDeviceAdmin: admin,
+          asksBattery: asksBattery,
+          hasBatteryExemption: battery,
+          needsAutostart: autostart,
         ),
       );
       // All three are part of a complete setup: the two permissions enforcement
@@ -75,8 +107,17 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
         });
       }
       await _blockService.startService();
+      // The service runs either way, but until the phone stops killing it the
+      // limits only hold while Safini is open, so setup asks for the rest.
       if (!isClosed) {
-        emit(state.copyWith(status: AppBlockStatus.active, isChecking: false));
+        emit(
+          state.copyWith(
+            status: state.keepsRunning
+                ? AppBlockStatus.active
+                : AppBlockStatus.needsPermissions,
+            isChecking: false,
+          ),
+        );
       }
       // Native owns the background path. A failed native PUT (older API that
       // still wants a bearer on this route) falls back while the UI is open.
@@ -108,6 +149,10 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
       }
     } finally {
       _busy = false;
+      if (_again && !isClosed) {
+        _again = false;
+        await refreshPermissions();
+      }
     }
   }
 }

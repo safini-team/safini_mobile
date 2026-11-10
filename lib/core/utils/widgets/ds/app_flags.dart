@@ -8,7 +8,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 /// English is the Union flag, Russian the tricolour, Uzbek the national flag
 /// with its crescent and twelve stars. Kyrgyz and Kazakh are simplified to
 /// read at 21px: the sun and tunduk, and the sun, eagle and hoist ornament.
-/// All share a 3:2 box.
+/// Portuguese is Brazil's flag and Arabic the UAE's, the markets we launch
+/// in; Spain's and Brazil's drop their arms and motto at this size. All share
+/// a 3:2 box.
 class AppFlag extends StatelessWidget {
   const AppFlag(this.languageCode, {super.key, this.width = 24});
 
@@ -117,11 +119,67 @@ class AppFlag extends StatelessWidget {
       'M2.25 10.2l0.4 0.9-0.4 0.9-0.4-0.9ZM2.25 14l0.4 0.9-0.4 0.9-0.4-0.9Z"/>'
       '</svg>';
 
+  static const String _tr =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">'
+      '<rect width="30" height="20" fill="#E30A17"/>'
+      '<circle cx="11" cy="10" r="5" fill="#fff"/>'
+      '<circle cx="12.25" cy="10" r="4" fill="#E30A17"/>'
+      '<path fill="#fff" d="M13.90 10.00L15.59 9.41L15.63 7.62L16.71 9.05L18.42 8.53L17.40 10.00L18.42 11.47L16.71 10.95L15.63 12.38L15.59 10.59Z"/>'
+      '</svg>';
+
+  static const String _es =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">'
+      '<rect width="30" height="20" fill="#AA151B"/>'
+      '<rect y="5" width="30" height="10" fill="#F1BF00"/>'
+      '</svg>';
+
+  static const String _br =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">'
+      '<rect width="30" height="20" fill="#009C3B"/>'
+      '<path d="M3 10L15 2.5L27 10L15 17.5Z" fill="#FFDF00"/>'
+      '<circle cx="15" cy="10" r="5" fill="#002776"/>'
+      '</svg>';
+
+  static const String _de =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">'
+      '<rect width="30" height="20" fill="#FFCE00"/>'
+      '<rect width="30" height="6.67" fill="#000"/>'
+      '<rect y="6.67" width="30" height="6.67" fill="#DD0000"/>'
+      '</svg>';
+
+  static const String _fr =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">'
+      '<rect width="30" height="20" fill="#fff"/>'
+      '<rect width="10" height="20" fill="#002395"/>'
+      '<rect x="20" width="10" height="20" fill="#ED2939"/>'
+      '</svg>';
+
+  static const String _id =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">'
+      '<rect width="30" height="20" fill="#fff"/>'
+      '<rect width="30" height="10" fill="#CE1126"/>'
+      '</svg>';
+
+  static const String _ae =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">'
+      '<rect width="30" height="20" fill="#fff"/>'
+      '<rect width="30" height="6.67" fill="#00732F"/>'
+      '<rect y="13.33" width="30" height="6.67" fill="#000"/>'
+      '<rect width="7.5" height="20" fill="#FF0000"/>'
+      '</svg>';
+
   static String svgFor(String languageCode) => switch (languageCode) {
     'uz' => _uz,
     'ky' => _kg,
     'kk' => _kz,
     'ru' => _ru,
+    'tr' => _tr,
+    'es' => _es,
+    'pt' => _br,
+    'de' => _de,
+    'fr' => _fr,
+    'id' => _id,
+    'ar' => _ae,
     _ => _gb,
   };
 

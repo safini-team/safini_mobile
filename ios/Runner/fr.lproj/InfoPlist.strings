@@ -1,0 +1,5 @@
+/* Shown on the Home Screen and in permission prompts. */
+"CFBundleDisplayName" = "Safini";
+"CFBundleName" = "Safini";
+"NSCameraUsageDescription" = "Safini utilise l’appareil photo pour que tu photographies une tâche terminée que ton parent vérifiera.";
+"NSMicrophoneUsageDescription" = "Safini utilise le micro pour qu’un parent puisse enregistrer une courte consigne vocale sur une tâche.";

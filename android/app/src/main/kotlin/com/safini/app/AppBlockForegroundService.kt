@@ -37,6 +37,18 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             handler.postDelayed(uploadSoon, 2_000)
         }
     }
+    private val gap = SpaceGap()
+    private var spaces: List<Space> = emptyList()
+    /** The spaces were just read for a profile broadcast; the next sync sends that read. */
+    private var spacesFresh = false
+    private val spacesSoon = Runnable { if (refreshSpaces()) { spacesFresh = true; syncNow() } }
+    private val profileChanges = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            // A new space sends several of these at once; one read covers them.
+            handler.removeCallbacks(spacesSoon)
+            handler.postDelayed(spacesSoon, 2_000)
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -53,9 +65,25 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             addAction(Intent.ACTION_PACKAGE_REPLACED)
             addDataScheme("package")
         }
-        if (Build.VERSION.SDK_INT >= 33) registerReceiver(packageChanges, filter, Context.RECEIVER_NOT_EXPORTED)
-        else registerReceiver(packageChanges, filter)
+        listen(packageChanges, filter)
+        refreshSpaces()
+        // Spaces are added, removed, locked and unlocked; each Android version names a few more of these.
+        listen(profileChanges, IntentFilter().apply {
+            addAction(Intent.ACTION_MANAGED_PROFILE_ADDED)
+            addAction(Intent.ACTION_MANAGED_PROFILE_REMOVED)
+            addAction(Intent.ACTION_MANAGED_PROFILE_AVAILABLE)
+            addAction(Intent.ACTION_MANAGED_PROFILE_UNAVAILABLE)
+            addAction(Intent.ACTION_MANAGED_PROFILE_UNLOCKED)
+            if (Build.VERSION.SDK_INT >= 31) { addAction(Intent.ACTION_PROFILE_ACCESSIBLE); addAction(Intent.ACTION_PROFILE_INACCESSIBLE) }
+            if (Build.VERSION.SDK_INT >= 34) { addAction(Intent.ACTION_PROFILE_ADDED); addAction(Intent.ACTION_PROFILE_REMOVED) }
+            if (Build.VERSION.SDK_INT >= 35) { addAction(Intent.ACTION_PROFILE_AVAILABLE); addAction(Intent.ACTION_PROFILE_UNAVAILABLE) }
+        })
         handler.post(tick)
+        Watchdog.schedule(this)
+    }
+    private fun listen(receiver: BroadcastReceiver, filter: IntentFilter) {
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        else registerReceiver(receiver, filter)
     }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         store.enabled = true
@@ -63,11 +91,17 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         return START_STICKY
     }
     override fun onBind(intent: Intent?): IBinder? = null
+    /** A recents swipe on Xiaomi/HONOR takes the process with it; ask to come back in seconds. */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        if (!stopped) Watchdog.schedule(this, 3_000)
+        super.onTaskRemoved(rootIntent)
+    }
     fun shutdown() {
         stopped = true
         if (instance === this) instance = null
         store.enabled = false
         store.clear()
+        Watchdog.cancel(this)
         stopSelf()
     }
 
@@ -76,7 +110,9 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         stopped = true
         handler.removeCallbacks(tick)
         handler.removeCallbacks(uploadSoon)
+        handler.removeCallbacks(spacesSoon)
         runCatching { unregisterReceiver(packageChanges) }
+        runCatching { unregisterReceiver(profileChanges) }
         removeOverlay()
         threads.shutdownNow()
         waiters.toList().forEach { it(IllegalStateException("App limits stopped.")) }
@@ -92,7 +128,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             try {
                 if (getSystemService(UserManager::class.java).isUserUnlocked) {
                     if (usageAccess(this@AppBlockForegroundService)) account(now)
-                    else { store.foreground = null; store.cursor = now }
+                    else { store.foreground = null; store.cursor = now; gap.reset() }
                     evaluateOverlay(now)
                     if (SystemClock.elapsedRealtime() >= nextSync && !syncing) syncNow()
                 }
@@ -105,11 +141,12 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
     }
 
     private fun account(now: Long) {
-        if (now < store.cursor) { store.cursor = now; return }
+        if (now < store.cursor) { store.cursor = now; gap.reset(); return }
         val events = getSystemService(UsageStatsManager::class.java).queryEvents(store.cursor, now) ?: return
         val event = UsageEvents.Event()
         var from = store.cursor
         val overlays = Settings.canDrawOverlays(this)
+        val spaceOpen = spaces.any { it.open }
         fun accrue(until: Long) {
             val pkg = store.foreground
             if (pkg != null && !store.covered) {
@@ -134,6 +171,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
                     else if (end > from && countsAsApp(other)) store.recordDevice(other, from, end)
                 }
             }
+            gap.take(until, spaceOpen)?.let { (start, end) -> store.recordSpace(start, end) }
             from = until
         }
         while (events.hasNextEvent()) {
@@ -144,13 +182,23 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
                 // MOVE_TO_FOREGROUND == ACTIVITY_RESUMED.
                 UsageEvents.Event.MOVE_TO_FOREGROUND -> {
                     tracker.resumed(event.packageName, event.className)
+                    gap.resumed()
                     store.covered = store.remaining(event.packageName, event.timeStamp) == 0L
                 }
                 // MOVE_TO_BACKGROUND == ACTIVITY_PAUSED.
-                UsageEvents.Event.MOVE_TO_BACKGROUND -> tracker.paused(event.packageName, event.className)
-                UsageEvents.Event.SCREEN_NON_INTERACTIVE,
-                UsageEvents.Event.KEYGUARD_SHOWN,
-                UsageEvents.Event.DEVICE_SHUTDOWN -> tracker.screenOff()
+                UsageEvents.Event.MOVE_TO_BACKGROUND -> {
+                    tracker.paused(event.packageName, event.className)
+                    // A pause is proof this user's front activity left, even when its resume came before
+                    // counting started (pairing, a service restart): the home screen opening a space is
+                    // the usual way in. SpaceGap ignores the pause of a phone going to sleep. Before
+                    // API 28 no event says the screen went off, so a pause cannot start a stretch there.
+                    if (store.foreground == null && Build.VERSION.SDK_INT >= 28) gap.left(event.timeStamp)
+                }
+                UsageEvents.Event.SCREEN_NON_INTERACTIVE -> { tracker.screenOff(); gap.screenOff() }
+                UsageEvents.Event.KEYGUARD_SHOWN -> { tracker.screenOff(); gap.keyguardShown() }
+                UsageEvents.Event.DEVICE_SHUTDOWN -> { tracker.screenOff(); gap.reset() }
+                UsageEvents.Event.SCREEN_INTERACTIVE -> gap.screenOn(event.timeStamp)
+                UsageEvents.Event.KEYGUARD_HIDDEN -> gap.keyguardHidden(event.timeStamp)
                 // API 29+. The activity is gone from the screen, PiP window closed.
                 else -> if (Build.VERSION.SDK_INT >= 29 && event.eventType == UsageEvents.Event.ACTIVITY_STOPPED) {
                     tracker.stopped(event.packageName, event.className)
@@ -224,6 +272,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         done?.let { waiters.add(it) }
         if (syncing || stopped) return
         if (!getSystemService(UserManager::class.java).isUserUnlocked) return
+        if (spacesFresh) spacesFresh = false else refreshSpaces()
         // Heartbeats must still run when Usage Access has been revoked.
         if (usageAccess(this)) runCatching { account(System.currentTimeMillis()) }
         syncing = true
@@ -235,6 +284,8 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             .put("usage_access", usageAccess(this)).put("overlay_permission", Settings.canDrawOverlays(this))
             .put("service_running", true).put("manufacturer", Build.MANUFACTURER.take(80))
             .put("device_admin_active", deviceAdminFlag())
+            .put("battery_unrestricted", if (batteryMatters()) batteryUnrestricted(this) else JSONObject.NULL)
+            .put("spaces", Spaces.report(spaces, store.spaceReports()))
         threads.network.execute {
             val response = runCatching { client.request("/sync", body) }
             handler.post {
@@ -251,6 +302,14 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
                 uploadInstalledApps()
             }
         }
+    }
+
+    /** True when the spaces changed since the last read. */
+    private fun refreshSpaces(): Boolean {
+        val read = runCatching { Spaces.read(this) }.getOrDefault(spaces)
+        val changed = read != spaces
+        spaces = read
+        return changed
     }
 
     /** Cheap when unchanged; renders icons only when a PUT is due. */
@@ -352,6 +411,30 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         else startForeground(4711, notification)
     }
 }
+
+/**
+ * Android 15+ is where the watchdog needs the battery exemption: a background
+ * start there wants a visible overlay or the exemption. Up to Android 14 the
+ * overlay permission kid setup already grants is enough (below 12 nothing is
+ * needed), so the step and the heartbeat flag stay off on those phones.
+ */
+fun batteryMatters(sdk: Int = Build.VERSION.SDK_INT): Boolean = sdk >= 35
+
+/**
+ * Whether kid setup lists the battery step (granted shows as done). A skip
+ * drops it: the way out on OEM builds that never grant the exemption. The
+ * heartbeat still reports the real flag, so the parent hears the cause.
+ */
+fun batteryStepNeeded(context: Context): Boolean =
+    batteryMatters() && (batteryUnrestricted(context) || !setupPrefs(context).getBoolean("battery_skipped", false))
+
+fun skipBatteryStep(context: Context) { setupPrefs(context).edit().putBoolean("battery_skipped", true).apply() }
+
+fun setupPrefs(context: Context): SharedPreferences = context.getSharedPreferences("safini_setup", Context.MODE_PRIVATE)
+
+/** Exempt from battery optimisation: the OS lets the watchdog restart us from the background. */
+fun batteryUnrestricted(context: Context): Boolean =
+    context.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(context.packageName) == true
 
 fun usageAccess(context: Context): Boolean {
     val ops = context.getSystemService(AppOpsManager::class.java)

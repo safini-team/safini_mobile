@@ -19,5 +19,7 @@ class BootReceiver : BroadcastReceiver() {
         }
         // The service waits for credential unlock before querying UsageStats or networking.
         runCatching { context.startForegroundService(Intent(context, AppBlockForegroundService::class.java)) }
+        // Alarms do not survive a reboot or an app update.
+        Watchdog.schedule(context)
     }
 }

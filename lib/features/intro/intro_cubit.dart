@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/analytics/funnel_analytics.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/features/fini/domain/fini_models.dart';
 import 'package:safini/features/fini/onboarding/fini_onboarding.dart';
 import 'package:safini/features/intro/intro_answers.dart';
@@ -51,6 +52,10 @@ class IntroCubit extends Cubit<IntroState> {
     super.onChange(change);
     if (change.nextState.step != change.currentState.step) {
       trackFunnel(FunnelEvent.onboardingStep, step: change.nextState.step.name);
+      trackMetaEvent(
+        MetaEvent.onboardingStep,
+        step: change.nextState.step.name,
+      );
     }
   }
 
@@ -95,6 +100,10 @@ class IntroCubit extends Cubit<IntroState> {
 
   void next() {
     if (!state.canContinue) return;
+    if (state.step == IntroStep.welcome) {
+      setMetaParentMode(true);
+      trackMetaEvent(MetaEvent.onboardingStep, step: 'welcome');
+    }
     final next = _after(state.step);
     if (next != null) emit(state.copyWith(step: next));
   }
@@ -103,6 +112,7 @@ class IntroCubit extends Cubit<IntroState> {
   bool back() {
     final previous = _before(state.step);
     if (previous == null) return false;
+    trackMetaEvent(MetaEvent.onboardingBack, step: state.step.name);
     emit(state.copyWith(step: previous));
     return true;
   }

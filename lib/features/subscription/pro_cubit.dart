@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/paywall_config.dart';
 import 'package:safini/features/subscription/pro_store.dart';
+import 'package:safini/features/subscription/web_offers.dart';
 
 /// True where the app sells Pro itself (iPhone). There the App Store's free
 /// trial is the one trial, so Fini's no-card trial is not offered (SAF-301).
@@ -23,7 +25,13 @@ enum ProNotice {
   failed,
   activating,
   promoApplied,
+  discountApplied,
+  giftApplied,
 }
+
+/// How taking the paywall gift went. [alreadyTried] is the API's 409: the
+/// family had Pro before, so the paywall just closes.
+enum GiftResult { taken, alreadyTried, failed }
 
 /// Why a promo code did not work, from the API's 404, 409 or 429.
 enum PromoError { invalid, usedUp, alreadyUsed, alreadyPro, tooMany, failed }
@@ -129,6 +137,7 @@ class ProCubit extends Cubit<ProState> {
     required this.currentUserId,
     ProStore? store,
     this.preparationTimeout = const Duration(seconds: 30),
+    this.discountWaits = const [Duration(seconds: 2), Duration(seconds: 3)],
     this.confirmWaits = const [
       Duration.zero,
       Duration(seconds: 1),
@@ -156,6 +165,11 @@ class ProCubit extends Cubit<ProState> {
   /// Pauses before each check that the server has seen a purchase.
   final List<Duration> confirmWaits;
 
+  /// Pauses before asking RevenueCat again for a code's offering. Its
+  /// targeting sees a new campaign 1-2 s after it is filed (measured
+  /// 2026-10-23), and the first answer comes back sooner than that.
+  final List<Duration> discountWaits;
+
   /// Store identity and catalog calls must release the paywall for retry.
   /// The native purchase/restore sheet can wait for the parent's response.
   final Duration preparationTimeout;
@@ -174,6 +188,8 @@ class ProCubit extends Cubit<ProState> {
     _offerRequest++;
     _planRequest++;
     _accountId = currentUserId();
+    _discountCode = null;
+    _shownOffering = null;
     if (!isClosed) emit(const ProState());
   }
 
@@ -219,10 +235,12 @@ class ProCubit extends Cubit<ProState> {
       final plan = await _api.current();
       if (_isCurrent(session) && request == _planRequest) {
         if (plan.isPro) _confirmationTimer?.cancel();
-        emit(state.copyWith(
-          plan: plan,
-          awaitingConfirmation: state.awaitingConfirmation && !plan.isPro,
-        ));
+        emit(
+          state.copyWith(
+            plan: plan,
+            awaitingConfirmation: state.awaitingConfirmation && !plan.isPro,
+          ),
+        );
       }
     } catch (_) {
       // The plan stays as it was; the next open tries again.
@@ -259,7 +277,9 @@ class ProCubit extends Cubit<ProState> {
         await store.useAccount(userId).timeout(preparationTimeout);
       }
       if (!_isCurrent(session) || request != _offerRequest) return;
-      final offering = await store.offering(placement).timeout(preparationTimeout);
+      final offering = await store
+          .offering(placement)
+          .timeout(preparationTimeout);
       if (!_isCurrent(session) || request != _offerRequest) return;
       emit(
         state.copyWith(
@@ -279,8 +299,13 @@ class ProCubit extends Cubit<ProState> {
     final session = _sessionNow();
     final store = _store;
     final offer = state.offer(period);
-    if (store == null || offer == null || state.busy || state.isPro ||
-        state.awaitingConfirmation || state.loadingOffers || state.offersFailed) {
+    if (store == null ||
+        offer == null ||
+        state.busy ||
+        state.isPro ||
+        state.awaitingConfirmation ||
+        state.loadingOffers ||
+        state.offersFailed) {
       return;
     }
     emit(state.copyWith(busy: true));
@@ -312,16 +337,20 @@ class ProCubit extends Cubit<ProState> {
     final session = _sessionNow();
     final store = _store;
     if (store == null || state.busy) return;
+    trackMetaEvent(MetaEvent.restoreStarted);
     emit(state.copyWith(busy: true));
     try {
       await _useAccount(store);
       if (!_isCurrent(session)) return;
       if (await store.restore()) {
+        if (_isCurrent(session)) trackMetaEvent(MetaEvent.restoreCompleted);
         if (_isCurrent(session)) await _confirm(ProNotice.restored, session);
       } else if (_isCurrent(session)) {
+        trackMetaEvent(MetaEvent.restoreEmpty);
         emit(state.withNotice(ProNotice.nothingToRestore));
       }
     } catch (_) {
+      if (_isCurrent(session)) trackMetaEvent(MetaEvent.restoreFailed);
       if (_isCurrent(session)) emit(state.withNotice(ProNotice.failed));
     }
   }
@@ -355,15 +384,41 @@ class ProCubit extends Cubit<ProState> {
     }
   }
 
-  /// Android buys and manages Pro on safini.fun (SAF-216). Null when the
-  /// link could not be made.
-  Future<String?> webLink({required bool manage, required String lang}) async {
+  /// Android's onboarding paywall: the plans as safini.fun prices them for
+  /// [lang], so it reads like the iPhone one. Buying opens the website.
+  void showWebOffers(String lang) {
+    if (canSell) return;
+    emit(
+      state.copyWith(
+        placement: ProPlacement.onboarding,
+        offering: ProOffering(offers: webOffers(lang)),
+        loadingOffers: false,
+        offersFailed: false,
+      ),
+    );
+  }
+
+  /// Android buys and manages Pro on safini.fun (SAF-216). With [period]
+  /// the page opens checkout for that plan right after sign-in. Null when
+  /// the link could not be made.
+  Future<String?> webLink({
+    required bool manage,
+    required String lang,
+    ProPeriod? period,
+  }) async {
     final session = _sessionNow();
     if (state.busy) return null;
     emit(state.copyWith(busy: true));
     try {
       final url = await _api.webLink(manage: manage, lang: lang);
-      return _isCurrent(session) ? url : null;
+      if (!_isCurrent(session)) return null;
+      if (period == null) return url;
+      final uri = Uri.parse(url);
+      return uri
+          .replace(
+            queryParameters: {...uri.queryParameters, 'plan': webPlan(period)},
+          )
+          .toString();
     } catch (_) {
       return null;
     } finally {
@@ -372,24 +427,160 @@ class ProCubit extends Cubit<ProState> {
   }
 
   /// Works on every platform: the code gives the family Pro on the server,
-  /// so nothing goes through a store. Null means it worked.
+  /// so nothing goes through a store. On iPhone a code the server does not
+  /// know may still be a RevenueCat discount code. Null means it worked.
   Future<PromoError?> redeemPromo(String code) async {
     final session = _sessionNow();
     if (state.busy) return PromoError.failed;
-    if (code.trim().isEmpty) return PromoError.invalid;
+    final trimmed = code.trim();
+    if (trimmed.isEmpty) return PromoError.invalid;
     emit(state.copyWith(busy: true));
+    PromoError error;
     try {
-      final plan = await _api.redeemPromo(code.trim());
+      final plan = await _api.redeemPromo(trimmed);
       if (!_isCurrent(session)) return PromoError.failed;
       emit(state.withNotice(ProNotice.promoApplied, plan: plan));
       return null;
-    } on DioException catch (error) {
+    } on DioException catch (failure) {
+      error = _promoError(failure);
+    } catch (_) {
+      error = PromoError.failed;
+    }
+    if (error == PromoError.invalid && _isCurrent(session)) {
+      return _discount(trimmed.toUpperCase(), session);
+    }
+    if (_isCurrent(session)) emit(state.copyWith(busy: false));
+    return error;
+  }
+
+  /// [days] of free Pro from the onboarding paywall's gift. The server
+  /// decides whether this family may have it.
+  Future<GiftResult> takeGift(int days) async {
+    final session = _sessionNow();
+    if (state.busy) return GiftResult.failed;
+    emit(state.copyWith(busy: true));
+    try {
+      final plan = await _api.takeGift(days);
+      if (!_isCurrent(session)) return GiftResult.failed;
+      emit(state.withNotice(ProNotice.giftApplied, plan: plan));
+      return GiftResult.taken;
+    } on DioException catch (failure) {
       if (_isCurrent(session)) emit(state.copyWith(busy: false));
-      return _promoError(error);
+      return failure.response?.statusCode == 409
+          ? GiftResult.alreadyTried
+          : GiftResult.failed;
+    } catch (_) {
+      if (_isCurrent(session)) emit(state.copyWith(busy: false));
+      return GiftResult.failed;
+    }
+  }
+
+  /// The last code RevenueCat served a discount for in this session, put
+  /// back when a later code turns out unknown. Before one, the discount the
+  /// paywall already shows (from an earlier session) counts.
+  String? _discountCode;
+
+  /// Files [code] as the parent's `promo_code` and reloads the plans. A
+  /// targeting rule on it in RevenueCat decides which codes exist and what
+  /// they give, so new codes need no app release (only App Store products
+  /// for each discount).
+  Future<PromoError?> _discount(String code, int session) async {
+    final store = _store;
+    final placement = state.placement ?? ProPlacement.settings;
+    final earlier = _discountCode ?? state.config.promo;
+    if (store == null) {
+      emit(state.copyWith(busy: false));
+      return PromoError.invalid;
+    }
+    try {
+      await _useAccount(store);
+      await store.useCode(code).timeout(preparationTimeout);
+      if (!_isCurrent(session)) return PromoError.failed;
+      bool served(ProOffering offering) =>
+          offering.config.promo != null && offering.offers.isNotEmpty;
+      var offering = await store
+          .offering(placement)
+          .timeout(preparationTimeout);
+      for (final wait in discountWaits) {
+        if (!_isCurrent(session)) return PromoError.failed;
+        if (served(offering)) break;
+        await Future<void>.delayed(wait);
+        await store.refreshOfferings().timeout(preparationTimeout);
+        offering = await store.offering(placement).timeout(preparationTimeout);
+      }
+      if (!_isCurrent(session)) return PromoError.failed;
+      if (served(offering)) {
+        _discountCode = code;
+        _offerRequest++;
+        unawaited(store.attributeCode(code).catchError((Object _) {}));
+        emit(
+          state
+              .copyWith(
+                offering: offering,
+                loadingOffers: false,
+                offersFailed: false,
+              )
+              .withNotice(ProNotice.discountApplied),
+        );
+        return null;
+      }
+      // Unknown here too: no code stays filed under a typo, and an earlier
+      // code's discount comes back.
+      await store.useCode(earlier ?? '').timeout(preparationTimeout);
+      if (_isCurrent(session)) emit(state.copyWith(busy: false));
+      return PromoError.invalid;
     } catch (_) {
       if (_isCurrent(session)) emit(state.copyWith(busy: false));
       return PromoError.failed;
     }
+  }
+
+  /// Apple's offer code sheet. A redeemed code is a purchase like any
+  /// other: Apple tells the server, and the plan is read again after.
+  Future<void> redeemOfferCode() async {
+    final session = _sessionNow();
+    final store = _store;
+    if (store == null || state.busy) return;
+    try {
+      await _useAccount(store);
+      if (!_isCurrent(session)) return;
+      await store.redeemOfferCode();
+    } catch (_) {
+      if (_isCurrent(session)) emit(state.withNotice(ProNotice.failed));
+    } finally {
+      if (_isCurrent(session)) unawaited(_refreshSoon(session));
+    }
+  }
+
+  Object? _shownOffering;
+
+  void paywallOpened() {
+    _shownOffering = null;
+    MetaAppEvents.shared?.clearPaywallContext();
+  }
+
+  /// Our own paywall shows the loaded plans: RevenueCat counts one view per
+  /// loaded offering, so reopening the paywall or a code's discount is a
+  /// new view and a rebuild is not.
+  void paywallShown() {
+    final store = _store;
+    final handle = state.offering;
+    if (store == null || handle == null || identical(handle, _shownOffering)) {
+      return;
+    }
+    _shownOffering = handle;
+    unawaited(
+      store
+          .paywallShown(
+            ProOffering(
+              offers: state.offers,
+              config: state.config,
+              placement: state.placement?.id,
+              handle: handle,
+            ),
+          )
+          .catchError((Object _) {}),
+    );
   }
 
   static PromoError _promoError(DioException error) {
@@ -466,7 +657,9 @@ class ProCubit extends Cubit<ProState> {
       // Keep reconciling after the parent leaves the paywall. A slow webhook
       // must not leave an already-paid family showing Free until relaunch.
       _confirmationTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
-        if (!_isCurrent(session) || !state.awaitingConfirmation || timer.tick >= 24) {
+        if (!_isCurrent(session) ||
+            !state.awaitingConfirmation ||
+            timer.tick >= 24) {
           timer.cancel();
           return;
         }

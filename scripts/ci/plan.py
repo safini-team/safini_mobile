@@ -15,6 +15,7 @@ BRIDGES = (
     'lib/features/child/data/services/',
 )
 NATIVE_INPUTS = {'.metadata', '.fvmrc', 'lib/main.dart',
+                 'lib/core/analytics/meta_app_events.dart',
                  'lib/features/subscription/pro_store.dart'}
 
 
@@ -28,14 +29,15 @@ def select(paths, *, dependencies=False, full=False):
     return {
         'flutter': full or dependencies or any(
             p.startswith(('lib/', 'assets/', 'integration_test/', 'test_driver/'))
-            or (p.startswith('test/') and not p.startswith('test/native/'))
+            or (p.startswith('test/') and not p.startswith(('test/native/', 'test/meta_native/')))
             or p in {'analysis_options.yaml', 'build.yaml', 'l10n.yaml'}
             for p in paths),
         'android': full or dependencies or bridge or any(
             p.startswith('android/') for p in paths),
         'ios': full or dependencies or bridge or any(
             p.startswith('ios/') for p in paths),
-        'swift': full or any(p.startswith(('ios/ScreenTimeShared/', 'test/native/'))
+        'swift': full or any(p.startswith(('ios/ScreenTimeShared/', 'ios/MetaMeasurement/',
+                                          'test/native/', 'test/meta_native/'))
                             or p in {'Package.swift', 'Package.resolved'} for p in paths),
         'localization': full or dependencies or any(
             p.startswith('lib/core/translation/') for p in paths),
