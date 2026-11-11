@@ -1,8 +1,8 @@
 # Invite links: add a child or a co-parent by sharing a link
 
 Status: phase 1 built in the app and the API on 2026-11-11 (see [What is built](#what-is-built)).
-The landing page and the two domain files are still to do, and without them a shared link opens a
-browser instead of the app.
+The landing page is built in safini-team/landing#57. Until it is merged a shared link is a 404, and
+until the domain files and the iOS capability are in place the link opens that page instead of the app.
 
 ## Problem
 
@@ -136,8 +136,9 @@ In every case the manual code screen is one tap away and the code is in the mess
 
 | # | What | Owner | Blocks |
 | --- | --- | --- | --- |
-| W1 | `https://safini.fun/join/<kind>/<code>` page: the code shown large, a store button, an "Open Safini" button pointing at `safini://join/<kind>/<code>`, and "after installing, tap the link again" | landing repo | Everyone without the app, and everyone until W2 is live |
-| W2 | `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` on `safini.fun`, served as JSON without redirects | landing repo | The link opening the app directly |
+| W1 | `https://safini.fun/join/<kind>/<code>` page | landing repo, built in safini-team/landing#57, not merged | Everyone without the app, and everyone until W2 and A1 are live |
+| W2a | `/.well-known/apple-app-site-association` | landing repo, in the same PR | The link opening the app directly on iPhone, together with A1 |
+| W2b | `/.well-known/assetlinks.json`. Needs the SHA-256 fingerprints of the app signing key and the upload key from Play Console (App integrity) | Play Console access, then landing repo | The link opening the app directly on the other platform. Until then the page's "Open Safini" button does it |
 | A1 | Associated Domains capability on the App ID, then `applinks:safini.fun` in both entitlements files | Apple developer account, then app | The link opening the app directly on iPhone. Not added in this branch: an entitlement without the capability breaks signing for everyone |
 | W3 | Store button passes the invite as the install referrer; the app reads it on first launch | landing repo, app | Carrying the invite through an install (phase 2) |
 | B3 | Invite preview endpoint: validity, the child's nickname or family name, the inviter's first name. Rate-limited by IP | API | Showing whose family it is before the user commits |
@@ -145,8 +146,8 @@ In every case the manual code screen is one tap away and the code is in the mess
 | B6 | Limit claim and join attempts by IP as well as by user | API | Same as B4 |
 | M1 | Invite events (below) | app, API | Measuring whether links help |
 
-Until W1 and W2 are live, a shared link lands on a page that does not exist yet. Ship them before the
-app release that shows the share buttons, or hold the buttons behind a feature flag.
+Merge the landing PR before the app release that shows the share buttons. A shared link is a 404
+until then.
 
 ## Analytics
 
