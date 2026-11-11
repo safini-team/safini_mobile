@@ -19,6 +19,8 @@ import 'package:safini/core/notifications/push_shell.dart';
 import 'package:safini/core/code_push/code_push_info.dart';
 import 'package:safini/features/interview/interview_offer.dart';
 import 'package:safini/features/interview/interview_offer_screen.dart';
+import 'package:safini/features/location/parent_map_screen.dart';
+import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
 import 'package:safini/core/notifications/push_service.dart';
 import 'package:safini/core/notifications/notification_inbox.dart';
 import 'package:dio/dio.dart';
@@ -51,6 +53,8 @@ class ParentMainScreen extends StatefulWidget {
     PushDestination.parentAddChild => ParentTab.family,
     // The form opens over Today; see _startInterview.
     PushDestination.parentInterview => 0,
+    // The child's map opens over Today; see _startMapTaps.
+    PushDestination.parentMap => 0,
     _ => null,
   };
 
@@ -73,6 +77,8 @@ class _ParentMainScreenState extends State<ParentMainScreen>
   StreamSubscription<PushEvent>? _pushEvents;
   StreamSubscription<PushTarget>? _interviewTaps;
   bool _interviewOpen = false;
+  StreamSubscription<PushTarget>? _mapTaps;
+  bool _mapOpen = false;
   late final ParentHomeCubit _home = ParentHomeCubit(
     initialIndex: _push.initialTab(0),
     initialChildId: getIt<PushDeepLinks>().pending?.childId,
@@ -85,6 +91,7 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     _push.attach();
     unawaited(_inbox.refreshCount());
     _startInterview();
+    _startMapTaps();
     if (getIt.isRegistered<PushService>()) {
       _pushEvents = getIt<PushService>().events.listen(
         (_) => _inbox.refreshCount(),
@@ -123,6 +130,36 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     _interviewOpen = true;
     await openInterviewOffer(context, offer: offer);
     _interviewOpen = false;
+  }
+
+  /// "Ali arrived: School" (SAF-362): a tap opens that child's map over Today.
+  void _startMapTaps() {
+    final links = getIt<PushDeepLinks>();
+    _mapTaps = links.stream
+        .where((target) => target.destination == PushDestination.parentMap)
+        .listen((_) => _openMap(links.take(PushDestination.parentMap)));
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _openMap(links.take(PushDestination.parentMap)),
+    );
+  }
+
+  Future<void> _openMap(PushTarget? target) async {
+    final childId = target?.childId;
+    if (childId == null || _mapOpen || !mounted) return;
+    final family = getIt.isRegistered<ParentFamilyCubit>()
+        ? getIt<ParentFamilyCubit>().state.family
+        : null;
+    final children = family?.children ?? const [];
+    final child = children.where((c) => c.id == childId).firstOrNull;
+    _mapOpen = true;
+    _home.selectChild(childId);
+    await openParentMap(
+      context,
+      childId: childId,
+      childName: child?.nickname ?? '',
+      timezone: family?.timezone,
+    );
+    _mapOpen = false;
   }
 
   StreamSubscription<FreeLimit>? _freeLimits;
@@ -166,6 +203,7 @@ class _ParentMainScreenState extends State<ParentMainScreen>
     _push.dispose();
     _pushEvents?.cancel();
     _interviewTaps?.cancel();
+    _mapTaps?.cancel();
     _inbox.close();
     _home.close();
     super.dispose();

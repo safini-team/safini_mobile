@@ -12350,6 +12350,196 @@ class S {
       args: [],
     );
   }
+
+  /// `Map`
+  String get mapTitle {
+    return Intl.message('Map', name: 'mapTitle', desc: '', args: []);
+  }
+
+  /// `Location sharing`
+  String get mapSharing {
+    return Intl.message(
+      'Location sharing',
+      name: 'mapSharing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on location sharing to see where {child}'s phone is. {child} will be asked to allow it and will always see that it's on.`
+  String mapSharingOff(Object child) {
+    return Intl.message(
+      'Turn on location sharing to see where $child\'s phone is. $child will be asked to allow it and will always see that it\'s on.',
+      name: 'mapSharingOff',
+      desc: '',
+      args: [child],
+    );
+  }
+
+  /// `Waiting for {child} to allow location on their phone.`
+  String mapWaiting(Object child) {
+    return Intl.message(
+      'Waiting for $child to allow location on their phone.',
+      name: 'mapWaiting',
+      desc: '',
+      args: [child],
+    );
+  }
+
+  /// `Location is off on {child}'s phone.`
+  String mapTurnedOff(Object child) {
+    return Intl.message(
+      'Location is off on $child\'s phone.',
+      name: 'mapTurnedOff',
+      desc: '',
+      args: [child],
+    );
+  }
+
+  /// `Connect {child}'s phone to Safini first.`
+  String mapNoPhone(Object child) {
+    return Intl.message(
+      'Connect $child\'s phone to Safini first.',
+      name: 'mapNoPhone',
+      desc: '',
+      args: [child],
+    );
+  }
+
+  /// `Here since {time}`
+  String mapHereSince(Object time) {
+    return Intl.message(
+      'Here since $time',
+      name: 'mapHereSince',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `No connection since {time}`
+  String mapOffline(Object time) {
+    return Intl.message(
+      'No connection since $time',
+      name: 'mapOffline',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `No places for this day yet.`
+  String get mapNoPoints {
+    return Intl.message(
+      'No places for this day yet.',
+      name: 'mapNoPoints',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today`
+  String get mapToday {
+    return Intl.message('Today', name: 'mapToday', desc: '', args: []);
+  }
+
+  /// `Safe zones`
+  String get mapZones {
+    return Intl.message('Safe zones', name: 'mapZones', desc: '', args: []);
+  }
+
+  /// `Long-press the map to add a place. You'll get a notification when {child} arrives or leaves.`
+  String mapZonesHint(Object child) {
+    return Intl.message(
+      'Long-press the map to add a place. You\'ll get a notification when $child arrives or leaves.',
+      name: 'mapZonesHint',
+      desc: '',
+      args: [child],
+    );
+  }
+
+  /// `Name`
+  String get mapZoneName {
+    return Intl.message('Name', name: 'mapZoneName', desc: '', args: []);
+  }
+
+  /// `Home, School…`
+  String get mapZoneNameHint {
+    return Intl.message(
+      'Home, School…',
+      name: 'mapZoneNameHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Radius: {meters} m`
+  String mapZoneRadius(Object meters) {
+    return Intl.message(
+      'Radius: $meters m',
+      name: 'mapZoneRadius',
+      desc: '',
+      args: [meters],
+    );
+  }
+
+  /// `Delete place`
+  String get mapZoneDelete {
+    return Intl.message(
+      'Delete place',
+      name: 'mapZoneDelete',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You can add up to 10 places.`
+  String get mapZonesFull {
+    return Intl.message(
+      'You can add up to 10 places.',
+      name: 'mapZonesFull',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The map isn't available in this version of Safini.`
+  String get mapUnavailable {
+    return Intl.message(
+      'The map isn\'t available in this version of Safini.',
+      name: 'mapUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't save. Check the connection and try again.`
+  String get mapSaveFailed {
+    return Intl.message(
+      'Couldn\'t save. Check the connection and try again.',
+      name: 'mapSaveFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load the map. Check the connection.`
+  String get mapLoadFailed {
+    return Intl.message(
+      'Couldn\'t load the map. Check the connection.',
+      name: 'mapLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New place`
+  String get mapAddZoneTitle {
+    return Intl.message(
+      'New place',
+      name: 'mapAddZoneTitle',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

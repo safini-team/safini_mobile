@@ -137,6 +137,7 @@ sb-doctor:
 
 release-android:
 	@$(SB_GUARD) release-preflight --flutter-version $(SB_FLUTTER_VERSION) $(SB_RETRY_FLAG)
+	@$(SB_GUARD) maps-key
 	$(SB_BUMP)
 	@$(SB_GUARD) release-tag-free $(SB_RETRY_FLAG)
 	$(SHOREBIRD) release android --flutter-version=$(SB_FLUTTER_VERSION) --artifact apk
@@ -151,6 +152,7 @@ release-ios:
 
 release:
 	@$(SB_GUARD) release-preflight --flutter-version $(SB_FLUTTER_VERSION) $(SB_RETRY_FLAG)
+	@$(SB_GUARD) maps-key
 	$(SB_BUMP)
 	@$(SB_GUARD) release-tag-free $(SB_RETRY_FLAG)
 	$(SHOREBIRD) release android --flutter-version=$(SB_FLUTTER_VERSION) --artifact apk

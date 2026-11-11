@@ -450,13 +450,14 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         val line = notificationLine()
         locationLine = line
         // The child always sees that location is shared: never secret tracking (SAF-362).
+        // Location comes first: a collapsed notification cuts the end of the line.
         val content = when (line) {
             1 -> text(
-                "Keeping your app limits · Location on",
-                "Контроль времени приложений · Геолокация включена",
-                "Ilova vaqtini nazorat qilish · Joylashuv yoqilgan",
-                "Колдонмо убактысын көзөмөлдөө · Жайгашкан жер күйүк",
-                "Қолданба уақытын бақылау · Геолокация қосулы",
+                "Location on · Keeping your app limits",
+                "Геолокация включена · Контроль времени приложений",
+                "Joylashuv yoqilgan · Ilova vaqtini nazorat qilish",
+                "Жайгашкан жер күйүк · Колдонмо убактысын көзөмөлдөө",
+                "Геолокация қосулы · Қолданба уақытын бақылау",
             )
             2 -> text(
                 "Open Safini to turn on location",

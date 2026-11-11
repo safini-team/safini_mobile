@@ -16,6 +16,7 @@ The Makefile calls this; you normally don't run it by hand.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -275,6 +276,27 @@ def cmd_patch_preflight(args: argparse.Namespace) -> None:
         info("WARNING: publishing straight to stable. Every user gets this on next launch.")
 
 
+def cmd_maps_key(_: argparse.Namespace) -> None:
+    """The parent's map (SAF-362) needs a Google Maps key in the Android build.
+    Without one the release still builds and every parent gets "map not
+    available", so a store build must not go out without it."""
+    if os.environ.get("MAPS_API_KEY", "").strip():
+        info("Google Maps key: from the MAPS_API_KEY environment variable.")
+        return
+    local = ROOT / "android" / "local.properties"
+    if local.exists():
+        for line in local.read_text(encoding="utf-8").splitlines():
+            name, _, value = line.partition("=")
+            if name.strip() == "MAPS_API_KEY" and value.strip():
+                info("Google Maps key: from android/local.properties.")
+                return
+    fail(
+        "No Google Maps key for the Android build: the parent's map would not load.\n"
+        "  Add a line MAPS_API_KEY=... to android/local.properties (not in git),\n"
+        "  or set the MAPS_API_KEY environment variable. Ask the team for the key."
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -285,6 +307,7 @@ def main() -> None:
     free = sub.add_parser("release-tag-free")
     free.add_argument("--retry", action="store_true")
     sub.add_parser("release-tag")
+    sub.add_parser("maps-key")
 
     hot = sub.add_parser("hotfix-start")
     hot.add_argument("--release", required=True)
@@ -299,6 +322,7 @@ def main() -> None:
         "release-preflight": cmd_release_preflight,
         "release-tag-free": cmd_release_tag_free,
         "release-tag": cmd_release_tag,
+        "maps-key": cmd_maps_key,
         "hotfix-start": cmd_hotfix_start,
         "patch-preflight": cmd_patch_preflight,
     }[args.cmd](args)
