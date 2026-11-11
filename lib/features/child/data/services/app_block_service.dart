@@ -15,6 +15,7 @@ class AppBlockService {
   final bool? _supported;
 
   static const channel = MethodChannel('com.safini.app/app_block');
+  static const mapsChannel = MethodChannel('com.safini.app/maps');
   bool get isSupported => _supported ?? (!kIsWeb && Platform.isAndroid);
   Future<bool> _bool(String method, [Map<String, dynamic>? args]) async =>
       !isSupported || (await channel.invokeMethod<bool>(method, args) ?? false);
@@ -79,8 +80,13 @@ class AppBlockService {
   }
 
   /// The build carries a Google Maps key, so the parent's map can draw.
-  /// False off Android: the iPhone map needs its own key first.
-  Future<bool> hasMapsKey() => _todo('hasMapsKey');
+  /// Android and iPhone each carry their own key and answer for themselves.
+  Future<bool> hasMapsKey() async {
+    if (!kIsWeb && Platform.isIOS) {
+      return await mapsChannel.invokeMethod<bool>('hasMapsKey') ?? false;
+    }
+    return _todo('hasMapsKey');
+  }
   Future<bool> isConfigured(String childId) =>
       _bool('isConfigured', {'childId': childId});
   Future<bool> isRunning() => _bool('isRunning');

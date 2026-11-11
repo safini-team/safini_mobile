@@ -1,6 +1,7 @@
 import FamilyControls
 import FacebookCore
 import Flutter
+import GoogleMaps
 import StoreKit
 import UIKit
 
@@ -9,6 +10,7 @@ import UIKit
   private static let screenTimeChannelName = "com.safini.app/screen_time"
   private static let storeChannelName = "com.safini.app/store"
   private static let metaChannelName = "com.safini.app/meta_app_events"
+  private static let mapsChannelName = "com.safini.app/maps"
   private static let installAttributionKey = "skan_install_attribution_sent"
   private var metaParentMode = false
   private var metaInitialized = false
@@ -19,7 +21,18 @@ import UIKit
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     Self.reportInstallAttribution()
+    if let key = Self.mapsKey { GMSServices.provideAPIKey(key) }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  /// The Google Maps key from `Secrets.xcconfig` (SAF-362). Nil when the build
+  /// has none: the value is empty or still the unexpanded `$(MAPS_IOS_API_KEY)`.
+  private static var mapsKey: String? {
+    guard let key = Bundle.main.object(forInfoDictionaryKey: "GMSApiKey") as? String,
+      !key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+      !key.hasPrefix("$(")
+    else { return nil }
+    return key
   }
 
   /// Lets Apple send Meta an anonymous install postback for App promotion
@@ -45,6 +58,22 @@ import UIKit
     }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SafiniMetaAppEvents") {
       setUpMetaChannel(messenger: registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SafiniMaps") {
+      setUpMapsChannel(messenger: registrar.messenger())
+    }
+  }
+
+  /// Tells Dart whether the parent's map can draw; without a key it shows
+  /// "Map unavailable" instead of a grey GoogleMap.
+  private func setUpMapsChannel(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: Self.mapsChannelName, binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "hasMapsKey" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      result(Self.mapsKey != nil)
     }
   }
 
