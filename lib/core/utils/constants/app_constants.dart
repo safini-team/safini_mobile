@@ -4,6 +4,11 @@ class AppConstants {
   static const String accessToken = 'access_token';
   static const String privacyPolicyUrl = 'https://safini.fun/privacy-policy';
   static const String termsOfUseUrl = 'https://safini.fun/terms-of-service';
+  static const String websiteUrl = 'https://safini.fun';
+
+  /// Platform-agnostic share link: redirects to the App Store on iOS and
+  /// Google Play on Android (landing repo's `get.html`, UA-sniffed).
+  static const String shareUrl = 'https://safini.fun/get';
   static const Set<String> _legalPageLanguages = {'ru', 'uz', 'ky', 'kk'};
 
   /// [url] on safini.fun in the app's language; English lives at the root.

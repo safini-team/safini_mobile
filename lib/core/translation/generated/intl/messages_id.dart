@@ -2821,6 +2821,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupYourFamily": MessageLookupByLibrary.simpleMessage(
       "Siapkan keluarga Anda",
     ),
+    "shareApp": MessageLookupByLibrary.simpleMessage("Bagikan Safini"),
+    "shareAppFailed": MessageLookupByLibrary.simpleMessage(
+      "Tidak bisa membuka menu berbagi.",
+    ),
+    "shareAppMessage": MessageLookupByLibrary.simpleMessage(
+      "Lihat Safini. Anak-anak mendapat waktu layar dengan menyelesaikan tugas.",
+    ),
+    "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Undang teman untuk bergabung",
+    ),
     "showAllAppsCount": m226,
     "showFewerApps": MessageLookupByLibrary.simpleMessage(
       "Tampilkan lebih sedikit",

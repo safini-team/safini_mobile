@@ -2837,6 +2837,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupYourFamily": MessageLookupByLibrary.simpleMessage(
       "Familie einrichten",
     ),
+    "shareApp": MessageLookupByLibrary.simpleMessage("Safini teilen"),
+    "shareAppFailed": MessageLookupByLibrary.simpleMessage(
+      "Das Teilen-Menü konnte nicht geöffnet werden.",
+    ),
+    "shareAppMessage": MessageLookupByLibrary.simpleMessage(
+      "Schau dir Safini an. Kinder verdienen Bildschirmzeit, indem sie Aufgaben erledigen!",
+    ),
+    "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Freunde einladen",
+    ),
     "showAllAppsCount": m226,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Weniger zeigen"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Anmelden"),

@@ -2856,6 +2856,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupYourFamily": MessageLookupByLibrary.simpleMessage(
       "Үй-бүлөңүздү түзүңүз",
     ),
+    "shareApp": MessageLookupByLibrary.simpleMessage("Safini бөлүшүү"),
+    "shareAppFailed": MessageLookupByLibrary.simpleMessage(
+      "Бөлүшүү менюсун ачуу мүмкүн болгон жок.",
+    ),
+    "shareAppMessage": MessageLookupByLibrary.simpleMessage(
+      "Safini колдонмосун карап көрүңүз. Балдар тапшырмаларды аткарып экран убактысын табышат!",
+    ),
+    "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Досторуңузду чакырыңыз",
+    ),
     "showAllAppsCount": m226,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Жыйноо"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Кирүү"),
