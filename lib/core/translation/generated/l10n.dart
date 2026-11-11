@@ -12260,6 +12260,96 @@ class S {
       args: [],
     );
   }
+
+  /// `Share location`
+  String get limitsLocationStep {
+    return Intl.message(
+      'Share location',
+      name: 'limitsLocationStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location all the time`
+  String get limitsBackgroundLocationStep {
+    return Intl.message(
+      'Location all the time',
+      name: 'limitsBackgroundLocationStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on location`
+  String get limitsLocationOnStep {
+    return Intl.message(
+      'Turn on location',
+      name: 'limitsLocationOnStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap Allow when the phone asks.`
+  String get kidSetupHintLocation {
+    return Intl.message(
+      'Tap Allow when the phone asks.',
+      name: 'kidSetupHintLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Location and pick “Allow all the time”.`
+  String get kidSetupHintBackgroundLocation {
+    return Intl.message(
+      'Open Location and pick “Allow all the time”.',
+      name: 'kidSetupHintBackgroundLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Switch Location on in Settings.`
+  String get kidSetupHintLocationOn {
+    return Intl.message(
+      'Switch Location on in Settings.',
+      name: 'kidSetupHintLocationOn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your parent turned on location so they can see where your phone is.`
+  String get finiWhyLocation {
+    return Intl.message(
+      'Your parent turned on location so they can see where your phone is.',
+      name: 'finiWhyLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `So your parent sees where you are even when Safini is closed.`
+  String get finiWhyBackgroundLocation {
+    return Intl.message(
+      'So your parent sees where you are even when Safini is closed.',
+      name: 'finiWhyBackgroundLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location is off on this phone, so your parent can't see where you are.`
+  String get finiWhyLocationOn {
+    return Intl.message(
+      'Location is off on this phone, so your parent can\'t see where you are.',
+      name: 'finiWhyLocationOn',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

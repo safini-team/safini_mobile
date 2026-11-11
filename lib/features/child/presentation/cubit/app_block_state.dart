@@ -39,6 +39,17 @@ class AppBlockState {
   /// The battery dialog was shown this session, so "Skip for now" can show:
   /// the way out on OEM builds that never grant the exemption.
   final bool batteryAsked;
+
+  /// A parent turned location sharing on for this child (SAF-362), as of the
+  /// phone's last sync. Off: the location steps never show.
+  final bool locationSharing;
+  final bool hasLocationPermission;
+
+  /// "Allow all the time": the map keeps updating with Safini closed.
+  final bool hasBackgroundLocation;
+
+  /// The phone's own location switch.
+  final bool locationEnabled;
   final bool isChecking;
   final String? errorMessage;
 
@@ -51,6 +62,10 @@ class AppBlockState {
     this.hasBatteryExemption = false,
     this.needsAutostart = false,
     this.batteryAsked = false,
+    this.locationSharing = false,
+    this.hasLocationPermission = false,
+    this.hasBackgroundLocation = false,
+    this.locationEnabled = false,
     this.isChecking = false,
     this.errorMessage,
   });
@@ -66,6 +81,11 @@ class AppBlockState {
   /// What keeps enforcement alive after the OS kills it.
   bool get keepsRunning =>
       (!asksBattery || hasBatteryExemption) && !needsAutostart;
+
+  /// Nothing to ask about location: sharing is off, or all of it is allowed.
+  bool get locationReady =>
+      !locationSharing ||
+      (hasLocationPermission && hasBackgroundLocation && locationEnabled);
 
   /// The permissions checklist is only for a confirmed gap or activation
   /// failure. [AppBlockStatus.initial] is the in-flight check, including the
@@ -84,6 +104,10 @@ class AppBlockState {
     bool? hasBatteryExemption,
     bool? needsAutostart,
     bool? batteryAsked,
+    bool? locationSharing,
+    bool? hasLocationPermission,
+    bool? hasBackgroundLocation,
+    bool? locationEnabled,
     bool? isChecking,
     String? errorMessage,
   }) {
@@ -96,6 +120,12 @@ class AppBlockState {
       hasBatteryExemption: hasBatteryExemption ?? this.hasBatteryExemption,
       needsAutostart: needsAutostart ?? this.needsAutostart,
       batteryAsked: batteryAsked ?? this.batteryAsked,
+      locationSharing: locationSharing ?? this.locationSharing,
+      hasLocationPermission:
+          hasLocationPermission ?? this.hasLocationPermission,
+      hasBackgroundLocation:
+          hasBackgroundLocation ?? this.hasBackgroundLocation,
+      locationEnabled: locationEnabled ?? this.locationEnabled,
       isChecking: isChecking ?? this.isChecking,
       errorMessage: errorMessage,
     );

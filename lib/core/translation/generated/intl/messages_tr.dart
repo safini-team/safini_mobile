@@ -1265,8 +1265,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
       "Telefonun uygulamaları kendiliğinden kapatıyor. Otomatik başlatma Safini\'nin geri gelmesini sağlar.",
     ),
+    "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Safini kapalıyken bile velin nerede olduğunu görsün diye.",
+    ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Telefonun uygulamaları uyutuyor. Bu olmadan limitler çalışmaz.",
+    ),
+    "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
+      "Velin telefonunun nerede olduğunu görmek için konumu açtı.",
+    ),
+    "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Bu telefonda konum kapalı, velin nerede olduğunu göremiyor.",
     ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Böylece süre bitince uygulamayı duraklatabilirim.",
@@ -1931,11 +1940,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
       "Safini\'yi bul, otomatik başlatmayı aç, sonra buraya dön.",
     ),
+    "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Konum\'u açın ve “Her zaman izin ver”i seçin.",
+    ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "İzin ver\'e dokun.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Listede Safini\'yi bul ve aç.",
+    ),
+    "kidSetupHintLocation": MessageLookupByLibrary.simpleMessage(
+      "Telefon sorduğunda İzin ver\'e dokunun.",
+    ),
+    "kidSetupHintLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Ayarlar\'dan Konum\'u açın.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage("Şimdilik geç"),
     "kidSetupStepOf": m131,
@@ -1967,6 +1985,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Otomatik başlatmayı aç",
     ),
+    "limitsBackgroundLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Konum her zaman",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Pil ayarları"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Samsung\'da sınırsız pil kullanımına izin verin. Xiaomi\'de otomatik başlatmayı da açın. Safini\'yi uyku listelerine eklemeyin.",
@@ -1983,6 +2004,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsFootnote": MessageLookupByLibrary.simpleMessage(
       "Günlük limit dolunca uygulama açılmaz, onun yerine Safini ekranı görünür.",
     ),
+    "limitsLocationOnStep": MessageLookupByLibrary.simpleMessage("Konumu açın"),
+    "limitsLocationStep": MessageLookupByLibrary.simpleMessage("Konumu paylaş"),
     "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
       "Uygulama engelleme, Safini çocuğunuzun telefonunda kurulunca başlar.",
     ),

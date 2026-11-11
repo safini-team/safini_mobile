@@ -1374,5 +1374,14 @@
   "giftTake": "{length} тегін алу",
   "giftNoThanks": "Жоқ, рақмет",
   "giftRemind": "Аяқталуына 2 күн қалғанда ескертеміз",
-  "giftApplied": "Safini Pro қосылды. Пайдаланыңыз!"
+  "giftApplied": "Safini Pro қосылды. Пайдаланыңыз!",
+  "limitsLocationStep": "Геолокация",
+  "limitsBackgroundLocationStep": "Геолокация әрдайым",
+  "limitsLocationOnStep": "Геолокацияны қосыңыз",
+  "kidSetupHintLocation": "Телефон сұрағанда «Рұқсат беру» түймесін басыңыз.",
+  "kidSetupHintBackgroundLocation": "«Геолокацияны» ашып, «Әрдайым рұқсат беру» таңдаңыз.",
+  "kidSetupHintLocationOn": "Баптаулардан «Геолокацияны» қосыңыз.",
+  "finiWhyLocation": "Ата-анаң телефоның қайда екенін көру үшін геолокацияны қосты.",
+  "finiWhyBackgroundLocation": "Safini жабық болса да, ата-анаң қайда екеніңді көреді.",
+  "finiWhyLocationOn": "Телефонда геолокация өшірулі, ата-анаң қайда екеніңді көрмейді."
 }

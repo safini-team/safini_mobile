@@ -49,6 +49,18 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             handler.postDelayed(spacesSoon, 2_000)
         }
     }
+    private lateinit var location: LocationTracker
+    /** What the notification last said about location, so it is redrawn only on a change. */
+    private var locationLine: Int? = null
+    private val locationSoon = Runnable { applyLocation(); syncNow() }
+    private val locationChanges = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            // The location switch, from Settings or the quick panel: the parent hears
+            // within about a minute instead of at the next heartbeat (SAF-362).
+            handler.removeCallbacks(locationSoon)
+            handler.postDelayed(locationSoon, 1_000)
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -57,7 +69,12 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         client = EnforcementClient(this)
         overlay = BlockOverlay(this, this)
         tracker = ForegroundTracker(store)
+        location = LocationTracker(this)
         notification()
+        // Geofences do not survive a reboot or a killed Play services; add them back.
+        LocationSharing.forgetZones(this)
+        applyLocation()
+        listen(locationChanges, IntentFilter(android.location.LocationManager.PROVIDERS_CHANGED_ACTION))
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_PACKAGE_ADDED)
             addAction(Intent.ACTION_PACKAGE_REMOVED)
@@ -101,6 +118,10 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         if (instance === this) instance = null
         store.enabled = false
         store.clear()
+        location.stop()
+        LocationSharing.clear(this)
+        // The cleared snapshot has no zones, so this removes the geofences.
+        LocationSharing.watchZones(this, store)
         Watchdog.cancel(this)
         stopSelf()
     }
@@ -111,8 +132,11 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         handler.removeCallbacks(tick)
         handler.removeCallbacks(uploadSoon)
         handler.removeCallbacks(spacesSoon)
+        handler.removeCallbacks(locationSoon)
+        location.stop()
         runCatching { unregisterReceiver(packageChanges) }
         runCatching { unregisterReceiver(profileChanges) }
+        runCatching { unregisterReceiver(locationChanges) }
         removeOverlay()
         threads.shutdownNow()
         waiters.toList().forEach { it(IllegalStateException("App limits stopped.")) }
@@ -280,18 +304,24 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         // Installs and a changed home app are picked up once a minute.
         launchable.clear()
         val backfill = store.backfill
+        val (locationOn, locationAllowed, backgroundAllowed) = LocationSharing.flags(this, store)
         val body = JSONObject().put("usage", store.reports()).put("device_usage", store.deviceReports())
             .put("usage_access", usageAccess(this)).put("overlay_permission", Settings.canDrawOverlays(this))
             .put("service_running", true).put("manufacturer", Build.MANUFACTURER.take(80))
             .put("device_admin_active", deviceAdminFlag())
             .put("battery_unrestricted", if (batteryMatters()) batteryUnrestricted(this) else JSONObject.NULL)
             .put("spaces", Spaces.report(spaces, store.spaceReports()))
+            .put("location_enabled", locationOn).put("location_permission", locationAllowed)
+            .put("background_location_permission", backgroundAllowed)
         threads.network.execute {
             val response = runCatching { client.request("/sync", body) }
+            // The points and crossings ride along with the heartbeat.
+            if (response.isSuccess) LocationSharing.flush(this, client)
             handler.post {
                 if (stopped) return@post
                 response.onSuccess {
                     store.applySnapshot(it); if (!purchase) refreshOverlay()
+                    applyLocation()
                     if (backfill == BACKFILL_READ && store.backfill == BACKFILL_READ) store.backfill = BACKFILL_SENT
                     // After the first snapshot, so the days are cut at the family's midnight.
                     if (store.backfill == BACKFILL_NONE) backfill()
@@ -302,6 +332,20 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
                 uploadInstalledApps()
             }
         }
+    }
+
+    /** Starts or stops location and geofencing to match the parent's switch and the phone's permissions. */
+    private fun applyLocation() {
+        if (stopped) return
+        location.update(store)
+        LocationSharing.watchZones(this, store)
+        if (locationLine != notificationLine()) notification()
+    }
+
+    /** A safe zone crossing just queued; send it without waiting for the heartbeat. */
+    fun flushLocation() {
+        if (stopped) return
+        threads.network.execute { LocationSharing.flush(this, client) }
     }
 
     /** True when the spaces changed since the last read. */
@@ -392,23 +436,58 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
     override fun buy(facts: BlockFacts, done: (Throwable?) -> Unit) = purchaseTime(facts.slug, facts.cost, facts.minutes) { _, error -> done(error) }
     override fun dismiss() = removeOverlay()
 
+    /** 0: sharing is off. 1: the child shares location. 2: a parent turned it on, the phone does not allow it yet. */
+    private fun notificationLine(): Int = when {
+        !LocationSharing.sharing(store) -> 0
+        location.running -> 1
+        else -> 2
+    }
+
     private fun notification() {
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel("safini_limits", "Safini", NotificationManager.IMPORTANCE_LOW))
         val pending = PendingIntent.getActivity(this, 0, packageManager.getLaunchIntentForPackage(packageName), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        val notification = Notification.Builder(this, "safini_limits").setContentTitle("Safini")
-            .setContentText(
-                text(
-                    "Keeping your app limits",
-                    "Контроль времени приложений",
-                    "Ilova vaqtini nazorat qilish",
-                    "Колдонмо убактысын көзөмөлдөө",
-                    "Қолданба уақытын бақылау",
-                ),
+        val line = notificationLine()
+        locationLine = line
+        // The child always sees that location is shared: never secret tracking (SAF-362).
+        val content = when (line) {
+            1 -> text(
+                "Keeping your app limits · Location on",
+                "Контроль времени приложений · Геолокация включена",
+                "Ilova vaqtini nazorat qilish · Joylashuv yoqilgan",
+                "Колдонмо убактысын көзөмөлдөө · Жайгашкан жер күйүк",
+                "Қолданба уақытын бақылау · Геолокация қосулы",
             )
+            2 -> text(
+                "Open Safini to turn on location",
+                "Открой Safini и включи геолокацию",
+                "Safini’ni och va joylashuvni yoq",
+                "Safini’ни ачып, жайгашкан жерди күйгүз",
+                "Safini-ді ашып, геолокацияны қос",
+            )
+            else -> text(
+                "Keeping your app limits",
+                "Контроль времени приложений",
+                "Ilova vaqtini nazorat qilish",
+                "Колдонмо убактысын көзөмөлдөө",
+                "Қолданба уақытын бақылау",
+            )
+        }
+        val notification = Notification.Builder(this, "safini_limits").setContentTitle("Safini")
+            .setContentText(content)
             .setSmallIcon(R.drawable.ic_stat_safini).setColor(getColor(R.color.safini_pine)).setOngoing(true).setContentIntent(pending).build()
-        if (Build.VERSION.SDK_INT >= 34) startForeground(4711, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-        else startForeground(4711, notification)
+        if (Build.VERSION.SDK_INT >= 34) {
+            // Location keeps full-rate fixes while the service runs. A start the OS
+            // will not allow it for (no permission, a background start without
+            // "all the time") falls back to the app-limits type alone.
+            val special = ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            val withLocation = special or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+            val started = LocationSharing.sharing(store) && LocationSharing.hasPermission(this) &&
+                runCatching { startForeground(4711, notification, withLocation) }.isSuccess
+            if (!started) startForeground(4711, notification, special)
+        } else if (Build.VERSION.SDK_INT >= 29 && LocationSharing.sharing(store) && LocationSharing.hasPermission(this)) {
+            startForeground(4711, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+        } else startForeground(4711, notification)
     }
 }
 

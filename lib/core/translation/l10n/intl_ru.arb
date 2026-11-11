@@ -1512,5 +1512,14 @@
   "giftTake": "Взять {length} бесплатно",
   "giftNoThanks": "Нет, спасибо",
   "giftRemind": "Напомним за 2 дня до конца",
-  "giftApplied": "Safini Pro включён. Пользуйтесь!"
+  "giftApplied": "Safini Pro включён. Пользуйтесь!",
+  "limitsLocationStep": "Геолокация",
+  "limitsBackgroundLocationStep": "Геолокация всегда",
+  "limitsLocationOnStep": "Включите геолокацию",
+  "kidSetupHintLocation": "Нажмите «Разрешить», когда телефон спросит.",
+  "kidSetupHintBackgroundLocation": "Откройте «Геолокация» и выберите «Разрешить всегда».",
+  "kidSetupHintLocationOn": "Включите «Геолокация» в настройках.",
+  "finiWhyLocation": "Родитель включил геолокацию, чтобы видеть, где твой телефон.",
+  "finiWhyBackgroundLocation": "Чтобы родитель видел, где ты, даже когда Safini закрыт.",
+  "finiWhyLocationOn": "На телефоне выключена геолокация, и родитель не видит, где ты."
 }

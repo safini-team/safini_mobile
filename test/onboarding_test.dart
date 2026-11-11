@@ -469,6 +469,52 @@ void main() {
       expect(confirmed, 1);
     });
 
+    testWidgets('location steps show only once a parent turned sharing on', (
+      tester,
+    ) async {
+      const done = AppBlockState(
+        status: AppBlockStatus.needsPermissions,
+        hasUsageAccess: true,
+        hasOverlayPermission: true,
+        hasDeviceAdmin: true,
+      );
+      await pump(tester, done);
+      expect(find.text('Share location'), findsNothing);
+
+      var asked = await pump(tester, done.copyWith(locationSharing: true));
+      expect(find.text('4 of 6'), findsOneWidget);
+      expect(find.text('Share location'), findsOneWidget);
+      expect(
+        find.text(
+          'Your parent turned on location so they can see where your phone is.',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Take me there'));
+      expect(asked, [KidPermission.location]);
+
+      asked = await pump(
+        tester,
+        done.copyWith(locationSharing: true, hasLocationPermission: true),
+      );
+      expect(find.text('Location all the time'), findsOneWidget);
+      await tester.tap(find.text('Take me there'));
+      expect(asked, [KidPermission.backgroundLocation]);
+
+      asked = await pump(
+        tester,
+        done.copyWith(
+          locationSharing: true,
+          hasLocationPermission: true,
+          hasBackgroundLocation: true,
+        ),
+      );
+      expect(find.text('6 of 6'), findsOneWidget);
+      expect(find.text('Turn on location'), findsOneWidget);
+      await tester.tap(find.text('Take me there'));
+      expect(asked, [KidPermission.locationOn]);
+    });
+
     testWidgets('battery offers a skip only after one try', (tester) async {
       const state = AppBlockState(
         status: AppBlockStatus.needsPermissions,

@@ -7,14 +7,24 @@ import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/child/presentation/cubit/app_block_state.dart';
 import 'package:safini/features/onboarding/fini.dart';
 
-enum KidPermission { usage, overlay, admin, battery, autostart }
+enum KidPermission {
+  usage,
+  overlay,
+  admin,
+  battery,
+  autostart,
+  location,
+  backgroundLocation,
+  locationOn,
+}
 
 /// The Android permissions a kid's phone needs, one per screen with Fini
 /// saying why. Coming back from Settings re-checks (the gate calls
 /// `onResumed`), so a granted step just moves on. Battery and autostart keep
 /// the phone from killing Safini. Battery only shows on Android 15+, autostart
 /// only on brands that have the switch, and the child confirms autostart
-/// because Android cannot read it.
+/// because Android cannot read it. The three location steps show only once a
+/// parent has turned location sharing on for the child (SAF-362).
 class KidSetup extends StatelessWidget {
   const KidSetup({
     super.key,
@@ -39,6 +49,9 @@ class KidSetup extends StatelessWidget {
     KidPermission.admin => state.hasDeviceAdmin,
     KidPermission.battery => state.hasBatteryExemption,
     KidPermission.autostart => !state.needsAutostart,
+    KidPermission.location => state.hasLocationPermission,
+    KidPermission.backgroundLocation => state.hasBackgroundLocation,
+    KidPermission.locationOn => state.locationEnabled,
   };
 
   @override
@@ -49,6 +62,9 @@ class KidSetup extends StatelessWidget {
           (p) => switch (p) {
             KidPermission.battery => state.asksBattery,
             KidPermission.autostart => state.needsAutostart,
+            KidPermission.location ||
+            KidPermission.backgroundLocation ||
+            KidPermission.locationOn => state.locationSharing,
             _ => true,
           },
         )
@@ -186,12 +202,18 @@ class KidSetup extends StatelessWidget {
     KidPermission.admin => s.limitsDeviceAdmin,
     KidPermission.battery => s.limitsBatteryStep,
     KidPermission.autostart => s.limitsAutostartStep,
+    KidPermission.location => s.limitsLocationStep,
+    KidPermission.backgroundLocation => s.limitsBackgroundLocationStep,
+    KidPermission.locationOn => s.limitsLocationOnStep,
   };
 
   static String _hint(S s, KidPermission p) => switch (p) {
     KidPermission.admin => s.kidSetupHintAdmin,
     KidPermission.battery => s.kidSetupHintBattery,
     KidPermission.autostart => s.kidSetupHintAutostart,
+    KidPermission.location => s.kidSetupHintLocation,
+    KidPermission.backgroundLocation => s.kidSetupHintBackgroundLocation,
+    KidPermission.locationOn => s.kidSetupHintLocationOn,
     _ => s.kidSetupHintList,
   };
 
@@ -201,6 +223,9 @@ class KidSetup extends StatelessWidget {
     KidPermission.admin => s.finiWhyAdmin,
     KidPermission.battery => s.finiWhyBattery,
     KidPermission.autostart => s.finiWhyAutostart,
+    KidPermission.location => s.finiWhyLocation,
+    KidPermission.backgroundLocation => s.finiWhyBackgroundLocation,
+    KidPermission.locationOn => s.finiWhyLocationOn,
   };
 }
 

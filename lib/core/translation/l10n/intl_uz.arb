@@ -1412,5 +1412,14 @@
   "giftTake": "{length} bepul olish",
   "giftNoThanks": "Yo‘q, rahmat",
   "giftRemind": "Tugashidan 2 kun oldin eslatamiz",
-  "giftApplied": "Safini Pro yoqildi. Marhamat!"
+  "giftApplied": "Safini Pro yoqildi. Marhamat!",
+  "limitsLocationStep": "Joylashuv",
+  "limitsBackgroundLocationStep": "Joylashuv har doim",
+  "limitsLocationOnStep": "Joylashuvni yoqing",
+  "kidSetupHintLocation": "Telefon soʻraganda «Ruxsat berish»ni bosing.",
+  "kidSetupHintBackgroundLocation": "«Joylashuv»ni oching va «Har doim ruxsat berish»ni tanlang.",
+  "kidSetupHintLocationOn": "Sozlamalarda «Joylashuv»ni yoqing.",
+  "finiWhyLocation": "Ota-onang telefoning qayerdaligini koʻrish uchun joylashuvni yoqdi.",
+  "finiWhyBackgroundLocation": "Safini yopiq boʻlsa ham, ota-onang qayerdaligingni koʻradi.",
+  "finiWhyLocationOn": "Telefonda joylashuv oʻchiq, ota-onang qayerdaligingni koʻrmaydi."
 }

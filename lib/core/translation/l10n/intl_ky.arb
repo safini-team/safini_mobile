@@ -1374,5 +1374,14 @@
   "giftTake": "{length} акысыз алуу",
   "giftNoThanks": "Жок, рахмат",
   "giftRemind": "Бүтөөрдөн 2 күн мурун эскертебиз",
-  "giftApplied": "Safini Pro күйгүзүлдү. Колдонуңуз!"
+  "giftApplied": "Safini Pro күйгүзүлдү. Колдонуңуз!",
+  "limitsLocationStep": "Жайгашкан жер",
+  "limitsBackgroundLocationStep": "Жайгашкан жер ар дайым",
+  "limitsLocationOnStep": "Жайгашкан жерди күйгүзүңүз",
+  "kidSetupHintLocation": "Телефон сураганда «Уруксат берүү» баскычын басыңыз.",
+  "kidSetupHintBackgroundLocation": "«Жайгашкан жерди» ачып, «Ар дайым уруксат берүү» тандаңыз.",
+  "kidSetupHintLocationOn": "Жөндөөлөрдөн «Жайгашкан жерди» күйгүзүңүз.",
+  "finiWhyLocation": "Ата-энең телефонуң кайда экенин көрүү үчүн жайгашкан жерди күйгүздү.",
+  "finiWhyBackgroundLocation": "Safini жабык болсо да, ата-энең кайда экениңди көрөт.",
+  "finiWhyLocationOn": "Телефондо жайгашкан жер өчүк, ата-энең кайда экениңди көрбөйт."
 }

@@ -88,6 +88,8 @@ flutter {
 }
 
 dependencies {
+    // Fused location and geofencing for the parent's map (SAF-362).
+    implementation("com.google.android.gms:play-services-location:21.3.0")
     testImplementation("junit:junit:4.13.2")
     // Legacy instrumentation APIs belong only to the synthetic test APK.
     androidTestCompileOnly(files(

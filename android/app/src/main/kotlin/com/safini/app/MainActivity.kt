@@ -68,6 +68,29 @@ class MainActivity : FlutterActivity() {
                             if (!asked) startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
                             result.success(null)
                         }
+                        // Location sharing (SAF-362): asked only once a parent turned it on.
+                        "locationSharing" -> result.success(LocationSharing.sharing(EnforcementStore(this)))
+                        "hasLocationPermission" -> result.success(LocationSharing.hasPermission(this))
+                        "requestLocationPermission" -> {
+                            requestPermissions(arrayOf(
+                                android.Manifest.permission.ACCESS_FINE_LOCATION,
+                                android.Manifest.permission.ACCESS_COARSE_LOCATION,
+                            ), 4713)
+                            result.success(null)
+                        }
+                        "hasBackgroundLocation" -> result.success(LocationSharing.hasBackground(this))
+                        "requestBackgroundLocation" -> {
+                            // Android 11+ shows no dialog for this: the request opens the
+                            // app's location page, where the child picks "Allow all the time".
+                            if (Build.VERSION.SDK_INT >= 29) {
+                                requestPermissions(arrayOf(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION), 4714)
+                            }
+                            result.success(null)
+                        }
+                        "isLocationEnabled" -> result.success(LocationSharing.enabled(this))
+                        "openLocationSettings" -> {
+                            startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)); result.success(null)
+                        }
                         "needsAutostart" -> result.success(!Autostart.confirmed(this))
                         "openAutostart" -> { Autostart.open(this); result.success(null) }
                         "confirmAutostart" -> { Autostart.confirm(this); result.success(null) }
@@ -86,6 +109,7 @@ class MainActivity : FlutterActivity() {
                             if (client.childId() != childId) {
                                 AppBlockForegroundService.instance?.shutdown()
                                 EnforcementStore(this).clear()
+                                LocationSharing.clear(this)
                             }
                             client.configure(call.argument<String>("baseUrl")!!, childId,
                                 call.argument<String>("token")!!, call.argument<String>("expiresAt")!!)
@@ -118,6 +142,7 @@ class MainActivity : FlutterActivity() {
                         "stopService" -> {
                             AppBlockForegroundService.instance?.shutdown()
                             EnforcementStore(this).clear()
+                            LocationSharing.clear(this)
                             // Sign-out is the sanctioned way off: drop admin so the
                             // app uninstalls normally again.
                             SafiniDeviceAdminReceiver.deactivate(this)

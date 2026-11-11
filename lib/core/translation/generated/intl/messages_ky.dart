@@ -1288,8 +1288,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
       "Телефон колдонмолорду өзү жаап салат. Автоматтык ишке киргизүү Safini’ге кайра иштөөгө жол берет.",
     ),
+    "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Safini жабык болсо да, ата-энең кайда экениңди көрөт.",
+    ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Телефон колдонмолорду уктатып салат. Мунсуз лимиттер иштебей калат.",
+    ),
+    "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
+      "Ата-энең телефонуң кайда экенин көрүү үчүн жайгашкан жерди күйгүздү.",
+    ),
+    "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Телефондо жайгашкан жер өчүк, ата-энең кайда экениңди көрбөйт.",
     ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Ушундай кылып убакыт бүткөндө колдонмону тындыра алам.",
@@ -1962,11 +1971,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
       "Safini’ни таап, автоматтык ишке киргизүүнү күйгүзүп, бул жерге кайтыңыз.",
     ),
+    "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "«Жайгашкан жерди» ачып, «Ар дайым уруксат берүү» тандаңыз.",
+    ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "«Уруксат берүү» баскычын басыңыз.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Тизмеден Safini\'ни таап, күйгүзүңүз.",
+    ),
+    "kidSetupHintLocation": MessageLookupByLibrary.simpleMessage(
+      "Телефон сураганда «Уруксат берүү» баскычын басыңыз.",
+    ),
+    "kidSetupHintLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Жөндөөлөрдөн «Жайгашкан жерди» күйгүзүңүз.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage(
       "Азырынча өткөрүп жиберүү",
@@ -1998,6 +2016,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Автоматтык ишке киргизүүнү күйгүзүңүз",
     ),
+    "limitsBackgroundLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Жайгашкан жер ар дайым",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Батарея жөндөөлөрү"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Samsung\'да батареяны чектөөсүз колдонууга уруксат бериңиз. Xiaomi\'де автоматтык ишке киргизүүнү да күйгүзүңүз. Safini\'ни уктап жаткан колдонмолор тизмесинен алып салыңыз.",
@@ -2014,6 +2035,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsFootnote": MessageLookupByLibrary.simpleMessage(
       "Күнүмдүк лимит бүткөндө колдонмо ачылбай калат жана анын ордуна Safini экраны чыгат.",
     ),
+    "limitsLocationOnStep": MessageLookupByLibrary.simpleMessage(
+      "Жайгашкан жерди күйгүзүңүз",
+    ),
+    "limitsLocationStep": MessageLookupByLibrary.simpleMessage("Жайгашкан жер"),
     "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
       "Бөгөттөө Safini балаңыздын телефонуна орнотулгандан кийин иштей баштайт.",
     ),
