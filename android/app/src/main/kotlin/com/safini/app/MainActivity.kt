@@ -88,6 +88,8 @@ class MainActivity : FlutterActivity() {
                             result.success(null)
                         }
                         "isLocationEnabled" -> result.success(LocationSharing.enabled(this))
+                        // A build without MAPS_API_KEY shows the map's "not available" state instead of a grey map.
+                        "hasMapsKey" -> result.success(BuildConfig.HAS_MAPS_KEY)
                         "openLocationSettings" -> {
                             startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)); result.success(null)
                         }

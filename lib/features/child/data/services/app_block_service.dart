@@ -68,6 +68,10 @@ class AppBlockService {
       _call('requestBackgroundLocation');
   Future<bool> isLocationEnabled() => _bool('isLocationEnabled');
   Future<void> openLocationSettings() => _call('openLocationSettings');
+
+  /// The build carries a Google Maps key, so the parent's map can draw.
+  /// False off Android: the iPhone map needs its own key first.
+  Future<bool> hasMapsKey() => _todo('hasMapsKey');
   Future<bool> isConfigured(String childId) =>
       _bool('isConfigured', {'childId': childId});
   Future<bool> isRunning() => _bool('isRunning');
