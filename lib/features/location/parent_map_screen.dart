@@ -30,11 +30,40 @@ class ParentMapCallbacks {
   final void Function(double lat, double lng) onLongPress;
 }
 
+/// Where the camera starts before the child's first point: the family's
+/// city, from its timezone. Older families store a fixed offset
+/// ("UTC+06:00", SAF-127), so those map too. Bishkek when unknown.
+LatLng mapCenterFor(String? timezone) {
+  const bishkek = LatLng(42.8746, 74.5698);
+  const tashkent = LatLng(41.3111, 69.2797);
+  const almaty = LatLng(43.2380, 76.9450);
+  const astana = LatLng(51.1694, 71.4491);
+  final tz = (timezone ?? '').trim();
+  switch (tz) {
+    case 'Asia/Bishkek':
+    case 'Asia/Frunze':
+      return bishkek;
+    case 'Asia/Tashkent':
+    case 'Asia/Samarkand':
+      return tashkent;
+    case 'Asia/Almaty':
+    case 'Asia/Qyzylorda':
+      return almaty;
+    case 'Asia/Astana':
+    case 'Asia/Qostanay':
+      return astana;
+  }
+  final offset = RegExp(r'^(?:UTC|GMT)\+0?5(?::?00)?$', caseSensitive: false);
+  if (offset.hasMatch(tz)) return tashkent;
+  return bishkek;
+}
+
 /// Opens the parent's map for one child (SAF-362), over the current screen.
 Future<void> openParentMap(
   BuildContext context, {
   required String childId,
   required String childName,
+  String? timezone,
 }) async {
   final mapsAvailable = await const AppBlockService().hasMapsKey();
   if (!context.mounted) return;
@@ -45,6 +74,7 @@ Future<void> openParentMap(
             ParentMapCubit(LocationService(getIt<Dio>()), childId)..start(),
         child: ParentMapScreen(
           childName: childName,
+          fallbackCenter: mapCenterFor(timezone),
           mapBuilder: mapsAvailable ? null : unavailableMap,
         ),
       ),
@@ -75,13 +105,18 @@ Widget unavailableMap(
 );
 
 class ParentMapScreen extends StatelessWidget {
-  const ParentMapScreen({super.key, required this.childName, this.mapBuilder});
+  const ParentMapScreen({
+    super.key,
+    required this.childName,
+    this.mapBuilder,
+    this.fallbackCenter = const LatLng(42.8746, 74.5698),
+  });
 
   final String childName;
   final ParentMapBuilder? mapBuilder;
 
-  /// Where the camera starts before the first point: Tashkent.
-  static const fallbackCenter = LatLng(41.3111, 69.2797);
+  /// Where the camera starts before the first point; see [mapCenterFor].
+  final LatLng fallbackCenter;
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +134,13 @@ class ParentMapScreen extends StatelessWidget {
         builder: (context, state) => Stack(
           children: [
             Positioned.fill(
-              child: (mapBuilder ?? _GoogleMapView.build)(context, state, on),
+              child:
+                  mapBuilder?.call(context, state, on) ??
+                  _GoogleMapView(
+                    state: state,
+                    on: on,
+                    fallbackCenter: fallbackCenter,
+                  ),
             ),
             SafeArea(
               child: Padding(
@@ -160,16 +201,15 @@ class ParentMapScreen extends StatelessWidget {
 
 /// The Google map: the child's last point, the day's trail and the zones.
 class _GoogleMapView extends StatefulWidget {
-  const _GoogleMapView({required this.state, required this.on});
+  const _GoogleMapView({
+    required this.state,
+    required this.on,
+    required this.fallbackCenter,
+  });
 
   final ParentMapState state;
   final ParentMapCallbacks on;
-
-  static Widget build(
-    BuildContext context,
-    ParentMapState state,
-    ParentMapCallbacks on,
-  ) => _GoogleMapView(state: state, on: on);
+  final LatLng fallbackCenter;
 
   @override
   State<_GoogleMapView> createState() => _GoogleMapViewState();
@@ -200,7 +240,7 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
     return GoogleMap(
       initialCameraPosition: CameraPosition(
         target: latest == null
-            ? ParentMapScreen.fallbackCenter
+            ? widget.fallbackCenter
             : LatLng(latest.lat, latest.lng),
         zoom: latest == null ? 11 : 15,
       ),

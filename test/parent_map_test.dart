@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:safini/core/notifications/push_event.dart';
 import 'package:safini/core/theme/app_theme.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
@@ -385,6 +386,19 @@ void main() {
       await tester.pump();
       expect(find.byKey(const ValueKey('today-open-map')), findsNothing);
     });
+  });
+
+  test('the map starts on the family city before the first point', () {
+    const bishkek = LatLng(42.8746, 74.5698);
+    const tashkent = LatLng(41.3111, 69.2797);
+    expect(mapCenterFor('Asia/Bishkek'), bishkek);
+    expect(mapCenterFor('Asia/Tashkent'), tashkent);
+    expect(mapCenterFor('Asia/Almaty').latitude, closeTo(43.24, 0.01));
+    // Fixed offsets are what older families stored (SAF-127).
+    expect(mapCenterFor('UTC+06:00'), bishkek);
+    expect(mapCenterFor('UTC+05:00'), tashkent);
+    expect(mapCenterFor(null), bishkek);
+    expect(mapCenterFor('Europe/Berlin'), bishkek);
   });
 
   test('arriving and leaving pushes open the child\'s map over Today', () {

@@ -146,9 +146,10 @@ class _ParentMainScreenState extends State<ParentMainScreen>
   Future<void> _openMap(PushTarget? target) async {
     final childId = target?.childId;
     if (childId == null || _mapOpen || !mounted) return;
-    final children = getIt.isRegistered<ParentFamilyCubit>()
-        ? getIt<ParentFamilyCubit>().state.family?.children ?? const []
-        : const [];
+    final family = getIt.isRegistered<ParentFamilyCubit>()
+        ? getIt<ParentFamilyCubit>().state.family
+        : null;
+    final children = family?.children ?? const [];
     final child = children.where((c) => c.id == childId).firstOrNull;
     _mapOpen = true;
     _home.selectChild(childId);
@@ -156,6 +157,7 @@ class _ParentMainScreenState extends State<ParentMainScreen>
       context,
       childId: childId,
       childName: child?.nickname ?? '',
+      timezone: family?.timezone,
     );
     _mapOpen = false;
   }

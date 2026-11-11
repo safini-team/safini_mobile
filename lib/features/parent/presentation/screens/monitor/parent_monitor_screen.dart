@@ -226,6 +226,11 @@ class _ParentMonitorView extends StatelessWidget {
                       context,
                       childId: state.selectedChild!.id,
                       childName: state.selectedChild!.nickname,
+                      timezone: context
+                          .read<ParentFamilyCubit>()
+                          .state
+                          .family
+                          ?.timezone,
                     )
                   : null,
               unreadNotifications: context
