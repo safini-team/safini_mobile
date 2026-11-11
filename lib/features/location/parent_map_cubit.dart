@@ -100,12 +100,15 @@ class ParentMapCubit extends Cubit<ParentMapState> {
         _service.phone(childId),
       ).wait;
       if (isClosed) return;
+      final sharing = latest.$1;
+      // While the parent has sharing off, the stored trail stays hidden; it
+      // comes back if they turn sharing on again within the 30 days.
       emit(
         ParentMapState(
           loading: false,
-          sharing: latest.$1,
-          latest: latest.$2,
-          trail: trail,
+          sharing: sharing,
+          latest: sharing ? latest.$2 : null,
+          trail: sharing ? trail : const [],
           zones: zones,
           phone: phone,
           day: state.day,
@@ -135,7 +138,20 @@ class ParentMapCubit extends Cubit<ParentMapState> {
   /// Returns false when the server did not take it; the switch stays put.
   Future<bool> setSharing(bool enabled) => _save(() async {
     await _service.setSharing(childId, enabled);
-    if (!isClosed) emit(state.copyWith(sharing: enabled));
+    if (!isClosed) {
+      // Off: the pin and the trail leave the map at once.
+      emit(
+        enabled
+            ? state.copyWith(sharing: true)
+            : ParentMapState(
+                loading: false,
+                sharing: false,
+                zones: state.zones,
+                phone: state.phone,
+                day: state.day,
+              ),
+      );
+    }
     await load(quiet: true);
   });
 

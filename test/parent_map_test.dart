@@ -205,6 +205,39 @@ void main() {
       await cubit.close();
     });
 
+    test(
+      'with sharing off the stored trail is hidden, and back when on',
+      () async {
+        final point = ChildLocation(
+          lat: 42.87,
+          lng: 74.6,
+          recordedAt: DateTime(2026, 11, 11, 9),
+        );
+        final service = FakeLocationService()
+          ..sharing = true
+          ..last = point
+          ..points = [point, point];
+        final cubit = cubitFor(service);
+        await cubit.load();
+        expect(cubit.state.latest, isNotNull);
+        expect(cubit.state.trail, hasLength(2));
+
+        await cubit.setSharing(false);
+        expect(cubit.state.sharing, isFalse);
+        expect(cubit.state.latest, isNull);
+        expect(cubit.state.trail, isEmpty);
+        // A refresh while off keeps it hidden, though the server still has it.
+        await cubit.load(quiet: true);
+        expect(cubit.state.latest, isNull);
+        expect(cubit.state.trail, isEmpty);
+
+        await cubit.setSharing(true);
+        expect(cubit.state.latest, isNotNull);
+        expect(cubit.state.trail, hasLength(2));
+        await cubit.close();
+      },
+    );
+
     test('zones are added, changed and removed in place', () async {
       final service = FakeLocationService()..sharing = true;
       final cubit = cubitFor(service);

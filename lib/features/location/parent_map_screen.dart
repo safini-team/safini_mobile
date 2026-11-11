@@ -272,15 +272,17 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
           ),
       },
       circles: {
-        for (final zone in state.zones)
-          Circle(
-            circleId: CircleId(zone.id),
-            center: LatLng(zone.lat, zone.lng),
-            radius: zone.radiusM.toDouble(),
-            strokeWidth: 2,
-            strokeColor: AppColors.primary,
-            fillColor: AppColors.primary.withValues(alpha: 0.12),
-          ),
+        // Zones belong to sharing too: nothing of it is drawn while it is off.
+        if (state.sharing)
+          for (final zone in state.zones)
+            Circle(
+              circleId: CircleId(zone.id),
+              center: LatLng(zone.lat, zone.lng),
+              radius: zone.radiusM.toDouble(),
+              strokeWidth: 2,
+              strokeColor: AppColors.primary,
+              fillColor: AppColors.primary.withValues(alpha: 0.12),
+            ),
         if (latest?.accuracyM != null)
           Circle(
             circleId: const CircleId('accuracy'),
