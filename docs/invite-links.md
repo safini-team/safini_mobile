@@ -116,6 +116,8 @@ In every case the manual code screen is one tap away and the code is in the mess
 - **Refusal reasons** read from the `X-Safini-Error` header and shown in the user's language. Against
   an API without the header the screen falls back to "expired or already used".
 - **Link intent filter** for `https://safini.fun/join/` in the manifest, with verification on.
+- **`applinks:safini.fun`** in both entitlements files. The Associated Domains capability is on for
+  `com.safini.app`; signing is automatic, so Xcode refreshes the profiles on the next build.
 
 ### API (`codex/invite-links`)
 
@@ -138,8 +140,7 @@ In every case the manual code screen is one tap away and the code is in the mess
 | --- | --- | --- | --- |
 | W1 | `https://safini.fun/join/<kind>/<code>` page | landing repo, built in safini-team/landing#57, not merged | Everyone without the app, and everyone until W2 and A1 are live |
 | W2a | `/.well-known/apple-app-site-association` | landing repo, in the same PR | The link opening the app directly on iPhone, together with A1 |
-| W2b | `/.well-known/assetlinks.json`. Needs the SHA-256 fingerprints of the app signing key and the upload key from Play Console (App integrity) | Play Console access, then landing repo | The link opening the app directly on the other platform. Until then the page's "Open Safini" button does it |
-| A1 | Associated Domains capability on the App ID, then `applinks:safini.fun` in both entitlements files | Apple developer account, then app | The link opening the app directly on iPhone. Not added in this branch: an entitlement without the capability breaks signing for everyone |
+| W2b | `/.well-known/assetlinks.json` with the Play app signing key | landing repo, in safini-team/landing#58, not merged | The link opening the app directly on the other platform. Until then the page's "Open Safini" button does it |
 | W3 | Store button passes the invite as the install referrer; the app reads it on first launch | landing repo, app | Carrying the invite through an install (phase 2) |
 | B3 | Invite preview endpoint: validity, the child's nickname or family name, the inviter's first name. Rate-limited by IP | API | Showing whose family it is before the user commits |
 | B4 | Longer random token for links, alongside the 4-character code | API | A code sitting in chat history for 24 hours is guessable by someone using many accounts |
