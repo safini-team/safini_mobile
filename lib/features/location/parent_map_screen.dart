@@ -1,0 +1,759 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:intl/intl.dart';
+import 'package:safini/core/di/injection.dart';
+import 'package:safini/core/theme/app_colors.dart';
+import 'package:safini/core/theme/app_radius.dart';
+import 'package:safini/core/theme/app_shadows.dart';
+import 'package:safini/core/theme/app_typography.dart';
+import 'package:safini/core/translation/generated/l10n.dart';
+import 'package:safini/core/utils/widgets/ds/ds.dart';
+import 'package:safini/features/child/data/services/app_block_service.dart';
+import 'package:safini/features/location/location_service.dart';
+import 'package:safini/features/location/parent_map_cubit.dart';
+
+/// Builds the map itself. Tests and previews pass a stand-in, since the
+/// Google map is a platform view.
+typedef ParentMapBuilder =
+    Widget Function(
+      BuildContext context,
+      ParentMapState state,
+      ParentMapCallbacks on,
+    );
+
+class ParentMapCallbacks {
+  const ParentMapCallbacks({required this.onLongPress});
+
+  /// Long-press on the map: add a safe zone there.
+  final void Function(double lat, double lng) onLongPress;
+}
+
+/// Where the camera starts before the child's first point: the family's
+/// city, from its timezone. Older families store a fixed offset
+/// ("UTC+06:00", SAF-127), so those map too. Bishkek when unknown.
+LatLng mapCenterFor(String? timezone) {
+  const bishkek = LatLng(42.8746, 74.5698);
+  const tashkent = LatLng(41.3111, 69.2797);
+  const almaty = LatLng(43.2380, 76.9450);
+  const astana = LatLng(51.1694, 71.4491);
+  final tz = (timezone ?? '').trim();
+  switch (tz) {
+    case 'Asia/Bishkek':
+    case 'Asia/Frunze':
+      return bishkek;
+    case 'Asia/Tashkent':
+    case 'Asia/Samarkand':
+      return tashkent;
+    case 'Asia/Almaty':
+    case 'Asia/Qyzylorda':
+      return almaty;
+    case 'Asia/Astana':
+    case 'Asia/Qostanay':
+      return astana;
+  }
+  final offset = RegExp(r'^(?:UTC|GMT)\+0?5(?::?00)?$', caseSensitive: false);
+  if (offset.hasMatch(tz)) return tashkent;
+  return bishkek;
+}
+
+/// Opens the parent's map for one child (SAF-362), over the current screen.
+Future<void> openParentMap(
+  BuildContext context, {
+  required String childId,
+  required String childName,
+  String? timezone,
+}) async {
+  final mapsAvailable = await const AppBlockService().hasMapsKey();
+  if (!context.mounted) return;
+  await Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => BlocProvider(
+        create: (_) =>
+            ParentMapCubit(LocationService(getIt<Dio>()), childId)..start(),
+        child: ParentMapScreen(
+          childName: childName,
+          fallbackCenter: mapCenterFor(timezone),
+          mapBuilder: mapsAvailable ? null : unavailableMap,
+        ),
+      ),
+    ),
+  );
+}
+
+/// What a build without a Maps key shows instead of a grey map.
+Widget unavailableMap(
+  BuildContext context,
+  ParentMapState state,
+  ParentMapCallbacks on,
+) => ColoredBox(
+  color: AppColors.fill,
+  child: SafeArea(
+    child: Align(
+      alignment: const Alignment(0, -0.5),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 40),
+        child: Text(
+          S.of(context).mapUnavailable,
+          textAlign: TextAlign.center,
+          style: AppText.bodyRegular.copyWith(color: AppColors.textSecondary),
+        ),
+      ),
+    ),
+  ),
+);
+
+enum MyLocation { found, denied, off, unknown }
+
+/// Finds this phone, for the parent's "my location" button.
+typedef MyLocator = Future<(MyLocation, LatLng?)> Function();
+
+/// Asks for location the first time, then takes one fix. The parent's place
+/// is shown on this phone only and never sent anywhere.
+Future<(MyLocation, LatLng?)> locateThisPhone() async {
+  const phone = AppBlockService();
+  if (!await phone.hasLocationPermission()) {
+    await phone.requestLocationPermission();
+    // The system dialog answers asynchronously; wait for it.
+    for (var i = 0; i < 40; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      if (await phone.hasLocationPermission()) break;
+    }
+    if (!await phone.hasLocationPermission()) return (MyLocation.denied, null);
+  }
+  if (!await phone.isLocationEnabled()) return (MyLocation.off, null);
+  try {
+    final here = await phone.currentLocation();
+    if (here == null) return (MyLocation.unknown, null);
+    return (MyLocation.found, LatLng(here.lat, here.lng));
+  } catch (_) {
+    return (MyLocation.unknown, null);
+  }
+}
+
+class ParentMapScreen extends StatefulWidget {
+  const ParentMapScreen({
+    super.key,
+    required this.childName,
+    this.mapBuilder,
+    this.fallbackCenter = const LatLng(42.8746, 74.5698),
+    this.locate = locateThisPhone,
+  });
+
+  final String childName;
+  final ParentMapBuilder? mapBuilder;
+
+  /// Where the camera starts before the first point; see [mapCenterFor].
+  final LatLng fallbackCenter;
+  final MyLocator locate;
+
+  @override
+  State<ParentMapScreen> createState() => _ParentMapScreenState();
+
+  static Widget _circle(Widget icon) => Container(
+    width: 38,
+    height: 38,
+    alignment: Alignment.center,
+    decoration: const BoxDecoration(
+      color: AppColors.surface,
+      shape: BoxShape.circle,
+      boxShadow: AppShadows.hairline,
+    ),
+    child: icon,
+  );
+}
+
+class _ParentMapScreenState extends State<ParentMapScreen> {
+  /// The parent's own place, once they asked for it; the map flies there.
+  final ValueNotifier<LatLng?> _me = ValueNotifier(null);
+  bool _locating = false;
+
+  @override
+  void dispose() {
+    _me.dispose();
+    super.dispose();
+  }
+
+  Future<void> _findMe() async {
+    if (_locating) return;
+    setState(() => _locating = true);
+    final (result, here) = await widget.locate();
+    if (!mounted) return;
+    setState(() => _locating = false);
+    final s = S.of(context);
+    switch (result) {
+      case MyLocation.found:
+        // Same point twice in a row still moves the camera back to it.
+        _me.value = null;
+        _me.value = here;
+      case MyLocation.denied:
+        DsToast.show(context, s.mapMyLocationDenied, success: false);
+      case MyLocation.off:
+        DsToast.show(context, s.mapMyLocationOff, success: false);
+      case MyLocation.unknown:
+        DsToast.show(context, s.mapMyLocationUnknown, success: false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final childName = widget.childName;
+    final mapBuilder = widget.mapBuilder;
+    final cubit = context.read<ParentMapCubit>();
+    final on = ParentMapCallbacks(
+      onLongPress: (lat, lng) {
+        final state = cubit.state;
+        if (!state.sharing || !state.canAddZone || state.saving) return;
+        _editZone(context, cubit, childName, lat: lat, lng: lng);
+      },
+    );
+    return Scaffold(
+      backgroundColor: AppColors.bgParent,
+      body: BlocBuilder<ParentMapCubit, ParentMapState>(
+        builder: (context, state) => Stack(
+          children: [
+            Positioned.fill(
+              child:
+                  mapBuilder?.call(context, state, on) ??
+                  _GoogleMapView(
+                    state: state,
+                    on: on,
+                    fallbackCenter: widget.fallbackCenter,
+                    me: _me,
+                  ),
+            ),
+            // Above the panel's resting height, on the right.
+            Positioned(
+              right: 16,
+              bottom: MediaQuery.sizeOf(context).height * 0.38 + 12,
+              child: Semantics(
+                button: true,
+                label: S.of(context).mapMyLocation,
+                child: Pressable(
+                  key: const ValueKey('map-my-location'),
+                  onTap: _findMe,
+                  scale: 0.94,
+                  child: ParentMapScreen._circle(
+                    _locating
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.primary,
+                            ),
+                          )
+                        : const Icon(
+                            Icons.my_location_rounded,
+                            size: 20,
+                            color: AppColors.primary,
+                          ),
+                  ),
+                ),
+              ),
+            ),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Row(
+                  children: [
+                    Pressable(
+                      key: const ValueKey('map-back'),
+                      onTap: () => Navigator.of(context).maybePop(),
+                      scale: 0.94,
+                      child: ParentMapScreen._circle(
+                        const Icon(
+                          Icons.arrow_back_rounded,
+                          size: 20,
+                          color: AppColors.ink,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 9,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                        boxShadow: AppShadows.hairline,
+                      ),
+                      child: Text(
+                        S.of(context).mapTitle,
+                        style: AppText.rowTitleStrong,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            _Panel(childName: childName, state: state),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The Google map: the child's last point, the day's trail and the zones.
+class _GoogleMapView extends StatefulWidget {
+  const _GoogleMapView({
+    required this.state,
+    required this.on,
+    required this.fallbackCenter,
+    required this.me,
+  });
+
+  final ParentMapState state;
+  final ParentMapCallbacks on;
+  final LatLng fallbackCenter;
+
+  /// The parent's own place after "my location"; the camera flies there.
+  final ValueNotifier<LatLng?> me;
+
+  @override
+  State<_GoogleMapView> createState() => _GoogleMapViewState();
+}
+
+class _GoogleMapViewState extends State<_GoogleMapView> {
+  GoogleMapController? _controller;
+  bool _centred = false;
+
+  /// Turned on the first time the parent finds themselves; the system then
+  /// draws its blue dot. The permission is granted by then.
+  bool _showMe = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.me.addListener(_flyToMe);
+  }
+
+  @override
+  void dispose() {
+    widget.me.removeListener(_flyToMe);
+    super.dispose();
+  }
+
+  void _flyToMe() {
+    final here = widget.me.value;
+    if (here == null) return;
+    // The parent took over the camera: the child's first point must not
+    // pull it back.
+    _centred = true;
+    if (!_showMe) setState(() => _showMe = true);
+    _controller?.animateCamera(CameraUpdate.newLatLngZoom(here, 16));
+  }
+
+  @override
+  void didUpdateWidget(covariant _GoogleMapView old) {
+    super.didUpdateWidget(old);
+    // Once, when the first point arrives; after that the parent pans freely.
+    final latest = widget.state.latest;
+    if (!_centred && latest != null && _controller != null) {
+      _centred = true;
+      _controller!.animateCamera(
+        CameraUpdate.newLatLngZoom(LatLng(latest.lat, latest.lng), 15),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = widget.state;
+    final latest = state.latest;
+    final height = MediaQuery.sizeOf(context).height;
+    return GoogleMap(
+      initialCameraPosition: CameraPosition(
+        target: latest == null
+            ? widget.fallbackCenter
+            : LatLng(latest.lat, latest.lng),
+        zoom: latest == null ? 11 : 15,
+      ),
+      onMapCreated: (controller) {
+        _controller = controller;
+        // The point may have arrived while the map was still being created:
+        // read it now, not from the build that started the map.
+        final now = widget.state.latest;
+        if (!_centred && now != null) {
+          _centred = true;
+          controller.moveCamera(
+            CameraUpdate.newLatLngZoom(LatLng(now.lat, now.lng), 15),
+          );
+        }
+      },
+      // The panel covers the bottom of the map; keep the pin above it.
+      padding: EdgeInsets.only(bottom: height * 0.34, top: 56),
+      // Our own round button finds the parent; the system one stays hidden.
+      myLocationEnabled: _showMe,
+      myLocationButtonEnabled: false,
+      zoomControlsEnabled: false,
+      mapToolbarEnabled: false,
+      compassEnabled: false,
+      onLongPress: (point) =>
+          widget.on.onLongPress(point.latitude, point.longitude),
+      markers: {
+        if (latest != null)
+          Marker(
+            markerId: const MarkerId('child'),
+            position: LatLng(latest.lat, latest.lng),
+          ),
+      },
+      circles: {
+        // Zones belong to sharing too: nothing of it is drawn while it is off.
+        if (state.sharing)
+          for (final zone in state.zones)
+            Circle(
+              circleId: CircleId(zone.id),
+              center: LatLng(zone.lat, zone.lng),
+              radius: zone.radiusM.toDouble(),
+              strokeWidth: 2,
+              strokeColor: AppColors.primary,
+              fillColor: AppColors.primary.withValues(alpha: 0.12),
+            ),
+        if (latest?.accuracyM != null)
+          Circle(
+            circleId: const CircleId('accuracy'),
+            center: LatLng(latest!.lat, latest.lng),
+            radius: latest.accuracyM!,
+            strokeWidth: 0,
+            fillColor: AppColors.info.withValues(alpha: 0.12),
+          ),
+      },
+      polylines: {
+        if (state.trail.length > 1)
+          Polyline(
+            polylineId: const PolylineId('trail'),
+            points: [for (final p in state.trail) LatLng(p.lat, p.lng)],
+            width: 4,
+            color: AppColors.primary,
+          ),
+      },
+    );
+  }
+}
+
+class _Panel extends StatelessWidget {
+  const _Panel({required this.childName, required this.state});
+
+  final String childName;
+  final ParentMapState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final cubit = context.read<ParentMapCubit>();
+    return DraggableScrollableSheet(
+      initialChildSize: 0.38,
+      minChildSize: 0.2,
+      maxChildSize: 0.85,
+      builder: (context, scroll) => Container(
+        decoration: const BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          boxShadow: AppShadows.hairline,
+        ),
+        child: ListView(
+          controller: scroll,
+          padding: EdgeInsets.fromLTRB(
+            20,
+            10,
+            20,
+            20 + MediaQuery.viewPaddingOf(context).bottom,
+          ),
+          children: [
+            Center(
+              child: Container(
+                width: 36,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: AppColors.track,
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(childName, style: AppText.title3),
+            if (_status(context) case final status?) ...[
+              const SizedBox(height: 4),
+              Text(
+                status.$1,
+                key: const ValueKey('map-status'),
+                style: AppText.meta.copyWith(
+                  color: status.$2 ? AppColors.danger : AppColors.textSecondary,
+                ),
+              ),
+            ],
+            if (state.failed) ...[
+              const SizedBox(height: 14),
+              Text(s.mapLoadFailed, style: AppText.bodyRegular),
+              const SizedBox(height: 10),
+              DsPrimaryButton.secondary(
+                label: s.retry,
+                onTap: () => cubit.load(),
+              ),
+            ],
+            const SizedBox(height: 6),
+            DsRow(
+              title: s.mapSharing,
+              trailing: DsSwitch(
+                key: const ValueKey('map-sharing'),
+                value: state.sharing,
+                onChanged: state.loading || state.saving
+                    ? null
+                    : (on) async {
+                        if (!await cubit.setSharing(on) && context.mounted) {
+                          DsToast.show(
+                            context,
+                            s.mapSaveFailed,
+                            success: false,
+                          );
+                        }
+                      },
+              ),
+            ),
+            if (!state.sharing && !state.loading)
+              Text(
+                s.mapSharingOff(childName),
+                style: AppText.bodyRegular.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            if (state.sharing) ...[
+              const SizedBox(height: 6),
+              _Days(state: state),
+              if (!state.loading && state.trail.isEmpty) ...[
+                const SizedBox(height: 10),
+                Text(
+                  s.mapNoPoints,
+                  style: AppText.meta.copyWith(color: AppColors.textSecondary),
+                ),
+              ],
+              const SizedBox(height: 22),
+              Text(s.mapZones, style: AppText.rowTitleStrong),
+              const SizedBox(height: 4),
+              Text(
+                s.mapZonesHint(childName),
+                style: AppText.meta.copyWith(color: AppColors.textSecondary),
+              ),
+              for (final zone in state.zones)
+                DsRow(
+                  key: ValueKey('map-zone-${zone.id}'),
+                  title: zone.name,
+                  subtitle: s.mapZoneRadius(zone.radiusM),
+                  trailing: AppIcons.chevronRight(),
+                  onTap: () => _editZone(context, cubit, childName, zone: zone),
+                ),
+              if (!state.canAddZone) ...[
+                const SizedBox(height: 8),
+                Text(
+                  s.mapZonesFull,
+                  style: AppText.meta.copyWith(color: AppColors.textSecondary),
+                ),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// One line under the child's name, and whether it is a problem.
+  (String, bool)? _status(BuildContext context) {
+    final s = S.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final phone = state.phone;
+    if (state.loading && state.latest == null) return null;
+    if (!phone.paired) return (s.mapNoPhone(childName), true);
+    if (!state.sharing) return null;
+    if (phone.turnedOff) return (s.mapTurnedOff(childName), true);
+    final seen = phone.lastSeenAt;
+    if (seen != null &&
+        DateTime.now().difference(seen) > const Duration(minutes: 15)) {
+      return (s.mapOffline(_when(seen, locale)), true);
+    }
+    final latest = state.latest;
+    if (latest == null) return (s.mapWaiting(childName), false);
+    return (s.mapHereSince(_when(latest.recordedAt, locale)), false);
+  }
+
+  /// "14:05" today, "12 Nov 14:05" before that.
+  static String _when(DateTime at, String locale) {
+    final now = DateTime.now();
+    final today =
+        at.year == now.year && at.month == now.month && at.day == now.day;
+    return today
+        ? DateFormat.Hm(locale).format(at)
+        : DateFormat.MMMd(locale).add_Hm().format(at);
+  }
+}
+
+/// Today and the six days before it. History goes back 30 days.
+class _Days extends StatelessWidget {
+  const _Days({required this.state});
+
+  final ParentMapState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<ParentMapCubit>();
+    final locale = Localizations.localeOf(context).toString();
+    final today = cubit.today;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (var i = 0; i < 7; i++) ...[
+            if (i > 0) const SizedBox(width: 8),
+            Builder(
+              builder: (context) {
+                final day = DateTime(today.year, today.month, today.day - i);
+                return DsCategoryChip(
+                  key: ValueKey('map-day-$i'),
+                  label: i == 0
+                      ? S.of(context).mapToday
+                      : DateFormat.MMMd(locale).format(day),
+                  selected: state.day == day,
+                  onTap: () => cubit.selectDay(day),
+                );
+              },
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Adds a zone at [lat]/[lng], or edits [zone].
+Future<void> _editZone(
+  BuildContext context,
+  ParentMapCubit cubit,
+  String childName, {
+  SafeZone? zone,
+  double? lat,
+  double? lng,
+}) {
+  return showDsSheet<void>(
+    context: context,
+    builder: (sheetContext) => BlocProvider.value(
+      value: cubit,
+      child: _ZoneForm(zone: zone, lat: lat, lng: lng),
+    ),
+  );
+}
+
+class _ZoneForm extends StatefulWidget {
+  const _ZoneForm({this.zone, this.lat, this.lng});
+
+  final SafeZone? zone;
+  final double? lat;
+  final double? lng;
+
+  @override
+  State<_ZoneForm> createState() => _ZoneFormState();
+}
+
+class _ZoneFormState extends State<_ZoneForm> {
+  late final TextEditingController _name = TextEditingController(
+    text: widget.zone?.name ?? '',
+  );
+  late double _radius = (widget.zone?.radiusM ?? 200).toDouble();
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final cubit = context.read<ParentMapCubit>();
+    final s = S.of(context);
+    final name = _name.text.trim();
+    if (name.isEmpty) return;
+    final zone = widget.zone;
+    final ok = zone == null
+        ? await cubit.addZone(
+            name: name,
+            lat: widget.lat!,
+            lng: widget.lng!,
+            radiusM: _radius.round(),
+          )
+        : await cubit.updateZone(zone, name: name, radiusM: _radius.round());
+    if (!mounted) return;
+    if (ok) {
+      Navigator.of(context).pop();
+    } else {
+      DsToast.show(context, s.mapSaveFailed, success: false);
+    }
+  }
+
+  Future<void> _delete() async {
+    final s = S.of(context);
+    final ok = await context.read<ParentMapCubit>().deleteZone(widget.zone!);
+    if (!mounted) return;
+    if (ok) {
+      Navigator.of(context).pop();
+    } else {
+      DsToast.show(context, s.mapSaveFailed, success: false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final saving = context.select((ParentMapCubit c) => c.state.saving);
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(widget.zone?.name ?? s.mapAddZoneTitle, style: AppText.title3),
+          const SizedBox(height: 16),
+          TextField(
+            key: const ValueKey('map-zone-name'),
+            controller: _name,
+            maxLength: 40,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: s.mapZoneName,
+              hintText: s.mapZoneNameHint,
+              counterText: '',
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 16),
+          Text(s.mapZoneRadius(_radius.round()), style: AppText.rowTitle),
+          Slider(
+            key: const ValueKey('map-zone-radius'),
+            value: _radius,
+            min: SafeZone.minRadius.toDouble(),
+            max: SafeZone.maxRadius.toDouble(),
+            divisions: (SafeZone.maxRadius - SafeZone.minRadius) ~/ 50,
+            activeColor: AppColors.primary,
+            onChanged: (value) => setState(() => _radius = value),
+          ),
+          const SizedBox(height: 12),
+          DsPrimaryButton(
+            key: const ValueKey('map-zone-save'),
+            label: s.save,
+            busy: saving,
+            onTap: _name.text.trim().isEmpty ? null : _save,
+          ),
+          if (widget.zone != null) ...[
+            const SizedBox(height: 9),
+            DsPrimaryButton.secondary(
+              key: const ValueKey('map-zone-delete'),
+              label: s.mapZoneDelete,
+              onTap: saving ? null : _delete,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

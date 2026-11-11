@@ -26,6 +26,17 @@ val hasSigningConfig = requiredSigningKeys.all {
     !keyLocalProperties.getProperty(it).isNullOrBlank()
 }
 
+// Google Maps key for the parent's map (SAF-362). Kept out of git: each
+// machine that builds a release adds MAPS_API_KEY to android/local.properties,
+// CI sets the MAPS_API_KEY environment variable. Without it the app still
+// builds and the map shows its "not available" state.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val mapsApiKey = localProperties.getProperty("MAPS_API_KEY")?.trim().takeUnless { it.isNullOrEmpty() }
+    ?: System.getenv("MAPS_API_KEY").orEmpty()
+
 android {
     namespace = "com.safini.app"
     compileSdk = flutter.compileSdkVersion
@@ -53,6 +64,12 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["mapsApiKey"] = mapsApiKey
+        buildConfigField("boolean", "HAS_MAPS_KEY", if (mapsApiKey.isEmpty()) "false" else "true")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     signingConfigs {

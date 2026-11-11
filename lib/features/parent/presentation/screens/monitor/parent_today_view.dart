@@ -176,6 +176,7 @@ class ParentTodayView extends StatelessWidget {
     required this.onOpenLimits,
     this.onOpenNotifications,
     this.unreadNotifications = 0,
+    this.onOpenMap,
     this.onAddKid,
     this.onOpenApp,
     this.onDeclineReview,
@@ -188,6 +189,10 @@ class ParentTodayView extends StatelessWidget {
   final ValueChanged<int> onSelectKid;
   final VoidCallback? onAddKid;
   final VoidCallback onOpenSettings;
+
+  /// The map button, left of the bell: where the selected child's phone is
+  /// (SAF-362). No button without it.
+  final VoidCallback? onOpenMap;
 
   /// The bell next to the gear: everything Safini sent, with an unread badge.
   /// No bell without it.
@@ -222,6 +227,7 @@ class ParentTodayView extends StatelessWidget {
             onTap: onOpenSettings,
             onOpenNotifications: onOpenNotifications,
             unreadNotifications: unreadNotifications,
+            onOpenMap: onOpenMap,
           ),
         ),
         if (data.kids.isNotEmpty)
@@ -416,12 +422,14 @@ class _Header extends StatelessWidget {
     required this.onTap,
     this.onOpenNotifications,
     this.unreadNotifications = 0,
+    this.onOpenMap,
   });
 
   final ParentTodayData data;
   final VoidCallback onTap;
   final VoidCallback? onOpenNotifications;
   final int unreadNotifications;
+  final VoidCallback? onOpenMap;
 
   static Widget _circle(Widget icon) => Container(
     width: 38,
@@ -446,34 +454,47 @@ class _Header extends StatelessWidget {
         child: _circle(AppIcons.gear()),
       ),
     );
+    final map = onOpenMap == null
+        ? null
+        : Pressable(
+            key: const ValueKey('today-open-map'),
+            onTap: onOpenMap,
+            scale: 0.94,
+            child: _circle(AppIcons.map()),
+          );
     return DsLargeTitle(
       title: S.of(context).tabToday,
-      trailing: onOpenNotifications == null
+      trailing: onOpenNotifications == null && map == null
           ? settings
           : Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Semantics(
-                  identifier: QaIds.openNotifications,
-                  container: true,
-                  child: Pressable(
-                    onTap: onOpenNotifications,
-                    scale: 0.94,
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        _circle(AppIcons.bell()),
-                        if (unreadNotifications > 0)
-                          Positioned(
-                            top: -3,
-                            right: -3,
-                            child: DsAttentionBadge(count: unreadNotifications),
-                          ),
-                      ],
+                if (map != null) ...[map, const SizedBox(width: 10)],
+                if (onOpenNotifications != null) ...[
+                  Semantics(
+                    identifier: QaIds.openNotifications,
+                    container: true,
+                    child: Pressable(
+                      onTap: onOpenNotifications,
+                      scale: 0.94,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          _circle(AppIcons.bell()),
+                          if (unreadNotifications > 0)
+                            Positioned(
+                              top: -3,
+                              right: -3,
+                              child: DsAttentionBadge(
+                                count: unreadNotifications,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 10),
+                  const SizedBox(width: 10),
+                ],
                 settings,
               ],
             ),
