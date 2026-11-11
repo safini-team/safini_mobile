@@ -170,6 +170,46 @@ void main() {
     handle.dispose();
   });
 
+  for (final scale in [1.0, 1.3, 2.0]) {
+    testWidgets('the row holds its label at text scale $scale', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(320, 568)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(
+              size: const Size(320, 568),
+              textScaler: TextScaler.linear(scale),
+            ),
+            child: Scaffold(
+              body: DsKidStories(
+                kids: const [
+                  DsStoryKid(
+                    id: 'a',
+                    name: 'Абдурахмонжон 🐧',
+                    color: Color(0xFF1A5C4A),
+                  ),
+                  ..._kids,
+                ],
+                selectedId: 'a',
+                everyoneLabel: 'Everyone',
+                addLabel: 'Add',
+                onSelect: (_) {},
+                onAdd: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   test('children are ordered oldest first, ties keep the family order', () {
     ChildSummaryModel kid(String id, int age) => ChildSummaryModel(
       id: id,
