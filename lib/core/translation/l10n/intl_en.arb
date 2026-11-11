@@ -1562,5 +1562,14 @@
   "giftTake": "Take {length} free",
   "giftNoThanks": "No thanks",
   "giftRemind": "We'll remind you 2 days before it ends",
-  "giftApplied": "Safini Pro is on. Enjoy!"
+  "giftApplied": "Safini Pro is on. Enjoy!",
+  "limitsLocationStep": "Share location",
+  "limitsBackgroundLocationStep": "Location all the time",
+  "limitsLocationOnStep": "Turn on location",
+  "kidSetupHintLocation": "Tap Allow when the phone asks.",
+  "kidSetupHintBackgroundLocation": "Open Location and pick “Allow all the time”.",
+  "kidSetupHintLocationOn": "Switch Location on in Settings.",
+  "finiWhyLocation": "Your parent turned on location so they can see where your phone is.",
+  "finiWhyBackgroundLocation": "So your parent sees where you are even when Safini is closed.",
+  "finiWhyLocationOn": "Location is off on this phone, so your parent can't see where you are."
 }

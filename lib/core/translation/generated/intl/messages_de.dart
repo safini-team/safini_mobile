@@ -1284,8 +1284,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
       "Dein Handy schließt Apps von selbst. Mit Autostart kommt Safini zurück.",
     ),
+    "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Damit deine Eltern sehen, wo du bist, auch wenn Safini zu ist.",
+    ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Dein Handy schickt Apps schlafen. Ohne das funktionieren die Limits nicht.",
+    ),
+    "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
+      "Deine Eltern haben den Standort eingeschaltet, um zu sehen, wo dein Handy ist.",
+    ),
+    "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Der Standort ist auf diesem Handy aus, deine Eltern sehen nicht, wo du bist.",
     ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "So kann ich eine App pausieren, wenn die Zeit um ist.",
@@ -1952,11 +1961,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
       "Such Safini, schalte Autostart ein und komm dann hierher zurück.",
     ),
+    "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Öffne Standort und wähle „Immer zulassen“.",
+    ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "Tippe auf Zulassen.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Such Safini in der Liste und schalte es ein.",
+    ),
+    "kidSetupHintLocation": MessageLookupByLibrary.simpleMessage(
+      "Tippe auf Zulassen, wenn das Handy fragt.",
+    ),
+    "kidSetupHintLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Schalte Standort in den Einstellungen ein.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage(
       "Erst mal überspringen",
@@ -1990,6 +2008,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Autostart einschalten",
     ),
+    "limitsBackgroundLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Standort immer",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Akku-Einstellungen"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Bei Samsung uneingeschränkte Akkunutzung erlauben. Bei Xiaomi zusätzlich Autostart aktivieren. Safini nicht in Schlaf-Listen aufnehmen.",
@@ -2005,6 +2026,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "limitsFootnote": MessageLookupByLibrary.simpleMessage(
       "Ist das Tageslimit aufgebraucht, öffnet sich die App nicht mehr und Safini erscheint.",
+    ),
+    "limitsLocationOnStep": MessageLookupByLibrary.simpleMessage(
+      "Standort einschalten",
+    ),
+    "limitsLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Standort teilen",
     ),
     "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
       "Das Sperren beginnt, sobald Safini auf dem Handy deines Kindes eingerichtet ist.",

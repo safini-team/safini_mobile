@@ -54,6 +54,20 @@ class AppBlockService {
   /// alerts the parent the instant it is removed (it cannot prevent removal).
   Future<bool> hasDeviceAdmin() => _bool('hasDeviceAdmin');
   Future<void> requestDeviceAdmin() => _call('requestDeviceAdmin');
+
+  /// Location sharing for the parent's map (SAF-362). A parent turns it on
+  /// per child; the phone learns that from its last sync, and only then asks.
+  Future<bool> locationSharing() => _todo('locationSharing');
+  Future<bool> hasLocationPermission() => _bool('hasLocationPermission');
+  Future<void> requestLocationPermission() =>
+      _call('requestLocationPermission');
+
+  /// "Allow all the time". Android 11+ opens the app's location page for it.
+  Future<bool> hasBackgroundLocation() => _bool('hasBackgroundLocation');
+  Future<void> requestBackgroundLocation() =>
+      _call('requestBackgroundLocation');
+  Future<bool> isLocationEnabled() => _bool('isLocationEnabled');
+  Future<void> openLocationSettings() => _call('openLocationSettings');
   Future<bool> isConfigured(String childId) =>
       _bool('isConfigured', {'childId': childId});
   Future<bool> isRunning() => _bool('isRunning');

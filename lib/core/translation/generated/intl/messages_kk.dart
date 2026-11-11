@@ -1286,8 +1286,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
       "Телефон қолданбаларды өзі жабады. Автоіске қосу Safini-ге қайта оралуға мүмкіндік береді.",
     ),
+    "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Safini жабық болса да, ата-анаң қайда екеніңді көреді.",
+    ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Телефон қолданбаларды ұйықтатып қояды. Онсыз лимиттер жұмыс істемей қалады.",
+    ),
+    "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
+      "Ата-анаң телефоның қайда екенін көру үшін геолокацияны қосты.",
+    ),
+    "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Телефонда геолокация өшірулі, ата-анаң қайда екеніңді көрмейді.",
     ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Осылай уақыт біткенде қолданбаны кідірте аламын.",
@@ -1956,11 +1965,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
       "Safini-ді тауып, автоіске қосуды қосыңыз да, осында оралыңыз.",
     ),
+    "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "«Геолокацияны» ашып, «Әрдайым рұқсат беру» таңдаңыз.",
+    ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "«Рұқсат беру» түймесін басыңыз.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Тізімнен Safini-ді тауып, қосыңыз.",
+    ),
+    "kidSetupHintLocation": MessageLookupByLibrary.simpleMessage(
+      "Телефон сұрағанда «Рұқсат беру» түймесін басыңыз.",
+    ),
+    "kidSetupHintLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Баптаулардан «Геолокацияны» қосыңыз.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage(
       "Әзірге өткізіп жіберу",
@@ -1992,6 +2010,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Автоіске қосуды қосыңыз",
     ),
+    "limitsBackgroundLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Геолокация әрдайым",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Батарея баптаулары"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Samsung-та батареяны шектеусіз пайдалануға рұқсат беріңіз. Xiaomi-де автоіске қосуды да қосыңыз. Safini-ді ұйықтайтын қолданбалар тізімінен алып тастаңыз.",
@@ -2006,6 +2027,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsFootnote": MessageLookupByLibrary.simpleMessage(
       "Күнделікті лимит біткенде қолданба ашылмай қалады және оның орнына Safini экраны шығады.",
     ),
+    "limitsLocationOnStep": MessageLookupByLibrary.simpleMessage(
+      "Геолокацияны қосыңыз",
+    ),
+    "limitsLocationStep": MessageLookupByLibrary.simpleMessage("Геолокация"),
     "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
       "Бұғаттау Safini балаңыздың телефонында бапталғаннан кейін іске қосылады.",
     ),

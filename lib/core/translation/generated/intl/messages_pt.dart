@@ -1283,8 +1283,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
       "Seu celular fecha apps sozinho. A inicialização automática deixa o Safini voltar.",
     ),
+    "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Assim ele vê onde você está mesmo com o Safini fechado.",
+    ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Seu celular coloca apps para dormir. Sem isso, os limites param de funcionar.",
+    ),
+    "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
+      "Seu responsável ativou a localização para ver onde está seu celular.",
+    ),
+    "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
+      "A localização está desligada neste celular e ele não vê onde você está.",
     ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Assim posso pausar um app quando o tempo acaba.",
@@ -1961,11 +1970,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
       "Encontre o Safini, ative a inicialização automática e volte aqui.",
     ),
+    "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Abra Localização e escolha “Permitir o tempo todo”.",
+    ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "Toque em Permitir.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Encontre o Safini na lista e ative.",
+    ),
+    "kidSetupHintLocation": MessageLookupByLibrary.simpleMessage(
+      "Toque em Permitir quando o celular pedir.",
+    ),
+    "kidSetupHintLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Ative Localização nas Configurações.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage("Pular por agora"),
     "kidSetupStepOf": m131,
@@ -1995,6 +2013,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Ative a inicialização automática",
     ),
+    "limitsBackgroundLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Localização o tempo todo",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage(
       "Configurações de bateria",
     ),
@@ -2012,6 +2033,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "limitsFootnote": MessageLookupByLibrary.simpleMessage(
       "Quando o limite diário acaba, o app para de abrir e mostra a tela do Safini.",
+    ),
+    "limitsLocationOnStep": MessageLookupByLibrary.simpleMessage(
+      "Ative a localização",
+    ),
+    "limitsLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Compartilhar localização",
     ),
     "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
       "O bloqueio começa quando o Safini estiver configurado no celular da criança.",

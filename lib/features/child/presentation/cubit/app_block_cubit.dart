@@ -38,6 +38,12 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
 
   Future<void> openAutostart() => _blockService.openAutostart();
 
+  Future<void> requestLocationPermission() =>
+      _blockService.requestLocationPermission();
+  Future<void> requestBackgroundLocation() =>
+      _blockService.requestBackgroundLocation();
+  Future<void> openLocationSettings() => _blockService.openLocationSettings();
+
   Future<void> confirmAutostart() async {
     await _blockService.confirmAutostart();
     await refreshPermissions();
@@ -107,12 +113,30 @@ class ChildAppBlockCubit extends Cubit<AppBlockState> {
         });
       }
       await _blockService.startService();
+      // Whether a parent turned location on comes with the sync startService
+      // just waited for, so location is read after it (SAF-362).
+      final (sharing, location, background, locationOn) = await (
+        _blockService.locationSharing(),
+        _blockService.hasLocationPermission(),
+        _blockService.hasBackgroundLocation(),
+        _blockService.isLocationEnabled(),
+      ).wait;
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          locationSharing: sharing,
+          hasLocationPermission: location,
+          hasBackgroundLocation: background,
+          locationEnabled: locationOn,
+        ),
+      );
       // The service runs either way, but until the phone stops killing it the
       // limits only hold while Safini is open, so setup asks for the rest.
+      // Location is asked the same way once a parent has turned it on.
       if (!isClosed) {
         emit(
           state.copyWith(
-            status: state.keepsRunning
+            status: state.keepsRunning && state.locationReady
                 ? AppBlockStatus.active
                 : AppBlockStatus.needsPermissions,
             isChecking: false,

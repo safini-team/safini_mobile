@@ -1316,8 +1316,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
       "Ton téléphone ferme les applis tout seul. Le démarrage auto permet à Safini de revenir.",
     ),
+    "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Pour qu\'il voie où tu es, même quand Safini est fermé.",
+    ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Ton téléphone met les applis en veille. Sans ça, les limites ne marchent plus.",
+    ),
+    "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
+      "Ton parent a activé la position pour voir où est ton téléphone.",
+    ),
+    "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
+      "La position est coupée sur ce téléphone, ton parent ne voit pas où tu es.",
     ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Comme ça je peux mettre une app en pause quand le temps est fini.",
@@ -1994,11 +2003,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
       "Trouve Safini, active le démarrage auto, puis reviens ici.",
     ),
+    "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Ouvrez Position et choisissez « Toujours autoriser ».",
+    ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "Appuie sur Autoriser.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Trouve Safini dans la liste et active-le.",
+    ),
+    "kidSetupHintLocation": MessageLookupByLibrary.simpleMessage(
+      "Touchez Autoriser quand le téléphone le demande.",
+    ),
+    "kidSetupHintLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Activez Position dans les Paramètres.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage(
       "Passer pour l’instant",
@@ -2034,6 +2052,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Activer le démarrage auto",
     ),
+    "limitsBackgroundLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Position tout le temps",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Réglages batterie"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Sur Samsung, autorisez la batterie sans restriction. Sur Xiaomi, activez aussi le démarrage auto. Ne mettez pas Safini en veille.",
@@ -2049,6 +2070,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "limitsFootnote": MessageLookupByLibrary.simpleMessage(
       "Quand la limite du jour est atteinte, l\'app ne s\'ouvre plus et l\'écran Safini s\'affiche.",
+    ),
+    "limitsLocationOnStep": MessageLookupByLibrary.simpleMessage(
+      "Activez la position",
+    ),
+    "limitsLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Partager la position",
     ),
     "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
       "Le blocage démarre une fois Safini installé sur le téléphone de votre enfant.",

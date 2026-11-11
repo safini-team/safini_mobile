@@ -1270,8 +1270,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
       "Ponselmu menutup aplikasi sendiri. Mulai otomatis membuat Safini bisa kembali.",
     ),
+    "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Agar orang tuamu tahu di mana kamu, meski Safini tertutup.",
+    ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Ponselmu menidurkan aplikasi. Tanpa ini, batas waktu berhenti bekerja.",
+    ),
+    "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
+      "Orang tuamu menyalakan lokasi agar bisa melihat di mana ponselmu.",
+    ),
+    "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Lokasi mati di ponsel ini, orang tuamu tidak bisa melihat di mana kamu.",
     ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Supaya aku bisa menjeda aplikasi saat waktunya habis.",
@@ -1942,11 +1951,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
       "Cari Safini, nyalakan mulai otomatis, lalu kembali ke sini.",
     ),
+    "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Buka Lokasi dan pilih “Izinkan sepanjang waktu”.",
+    ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "Ketuk Izinkan.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Cari Safini di daftar lalu nyalakan.",
+    ),
+    "kidSetupHintLocation": MessageLookupByLibrary.simpleMessage(
+      "Ketuk Izinkan saat ponsel bertanya.",
+    ),
+    "kidSetupHintLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Nyalakan Lokasi di Setelan.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage("Lewati dulu"),
     "kidSetupStepOf": m131,
@@ -1978,6 +1996,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Nyalakan mulai otomatis",
     ),
+    "limitsBackgroundLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Lokasi sepanjang waktu",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Pengaturan baterai"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "Di Samsung, izinkan baterai tanpa batasan. Di Xiaomi, aktifkan juga mulai otomatis. Jangan masukkan Safini ke daftar aplikasi tidur.",
@@ -1991,6 +2012,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "limitsFootnote": MessageLookupByLibrary.simpleMessage(
       "Saat batas harian habis, aplikasi tidak bisa dibuka dan layar Safini muncul.",
+    ),
+    "limitsLocationOnStep": MessageLookupByLibrary.simpleMessage(
+      "Nyalakan lokasi",
+    ),
+    "limitsLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Bagikan lokasi",
     ),
     "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
       "Pemblokiran dimulai setelah Safini disiapkan di ponsel anak Anda.",

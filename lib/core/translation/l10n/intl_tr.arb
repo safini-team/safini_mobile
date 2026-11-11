@@ -1378,5 +1378,14 @@
   "giftTake": "{length} ücretsiz al",
   "giftNoThanks": "Hayır, teşekkürler",
   "giftRemind": "Bitmeden 2 gün önce hatırlatırız",
-  "giftApplied": "Safini Pro açık. Keyfini çıkarın!"
+  "giftApplied": "Safini Pro açık. Keyfini çıkarın!",
+  "limitsLocationStep": "Konumu paylaş",
+  "limitsBackgroundLocationStep": "Konum her zaman",
+  "limitsLocationOnStep": "Konumu açın",
+  "kidSetupHintLocation": "Telefon sorduğunda İzin ver'e dokunun.",
+  "kidSetupHintBackgroundLocation": "Konum'u açın ve “Her zaman izin ver”i seçin.",
+  "kidSetupHintLocationOn": "Ayarlar'dan Konum'u açın.",
+  "finiWhyLocation": "Velin telefonunun nerede olduğunu görmek için konumu açtı.",
+  "finiWhyBackgroundLocation": "Safini kapalıyken bile velin nerede olduğunu görsün diye.",
+  "finiWhyLocationOn": "Bu telefonda konum kapalı, velin nerede olduğunu göremiyor."
 }

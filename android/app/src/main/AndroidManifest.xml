@@ -11,6 +11,13 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Location sharing for the parent's map (SAF-362). Asked only after a
+         parent turns it on for the child; the child sees it in the
+         enforcement notification. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Kid setup asks for the battery exemption with the system dialog on Android 15+:
@@ -80,11 +87,16 @@
             android:name=".AppBlockForegroundService"
             android:directBootAware="true"
             android:exported="false"
-            android:foregroundServiceType="specialUse">
+            android:foregroundServiceType="specialUse|location">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="parental_control_app_time_enforcement" />
         </service>
+
+        <!-- Safe zone crossings from the geofencing API (SAF-362). -->
+        <receiver
+            android:name=".SafeZoneReceiver"
+            android:exported="false" />
 
         <!-- Device admin: blocks the adb/programmatic uninstall paths and greys
              out Force stop, and gates a hands-on uninstall behind a "Deactivate &

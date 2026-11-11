@@ -1378,5 +1378,14 @@
   "giftTake": "Ambil {length} gratis",
   "giftNoThanks": "Tidak, terima kasih",
   "giftRemind": "Kami ingatkan 2 hari sebelum berakhir",
-  "giftApplied": "Safini Pro aktif. Selamat menikmati!"
+  "giftApplied": "Safini Pro aktif. Selamat menikmati!",
+  "limitsLocationStep": "Bagikan lokasi",
+  "limitsBackgroundLocationStep": "Lokasi sepanjang waktu",
+  "limitsLocationOnStep": "Nyalakan lokasi",
+  "kidSetupHintLocation": "Ketuk Izinkan saat ponsel bertanya.",
+  "kidSetupHintBackgroundLocation": "Buka Lokasi dan pilih “Izinkan sepanjang waktu”.",
+  "kidSetupHintLocationOn": "Nyalakan Lokasi di Setelan.",
+  "finiWhyLocation": "Orang tuamu menyalakan lokasi agar bisa melihat di mana ponselmu.",
+  "finiWhyBackgroundLocation": "Agar orang tuamu tahu di mana kamu, meski Safini tertutup.",
+  "finiWhyLocationOn": "Lokasi mati di ponsel ini, orang tuamu tidak bisa melihat di mana kamu."
 }

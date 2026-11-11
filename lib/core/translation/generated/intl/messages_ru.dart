@@ -1259,8 +1259,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
       "Телефон сам закрывает приложения. Автозапуск даёт Safini вернуться.",
     ),
+    "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Чтобы родитель видел, где ты, даже когда Safini закрыт.",
+    ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Телефон усыпляет приложения. Без этого лимиты перестанут работать.",
+    ),
+    "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
+      "Родитель включил геолокацию, чтобы видеть, где твой телефон.",
+    ),
+    "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
+      "На телефоне выключена геолокация, и родитель не видит, где ты.",
     ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Так я смогу поставить приложение на паузу, когда время выйдет.",
@@ -1913,11 +1922,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
       "Найдите Safini, включите автозапуск и вернитесь сюда.",
     ),
+    "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Откройте «Геолокация» и выберите «Разрешить всегда».",
+    ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "Нажмите «Разрешить».",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Найдите Safini в списке и включите.",
+    ),
+    "kidSetupHintLocation": MessageLookupByLibrary.simpleMessage(
+      "Нажмите «Разрешить», когда телефон спросит.",
+    ),
+    "kidSetupHintLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Включите «Геолокация» в настройках.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage("Пропустить пока"),
     "kidSetupStepOf": m131,
@@ -1951,6 +1969,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Включить автозапуск",
     ),
+    "limitsBackgroundLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Геолокация всегда",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Настройки батареи"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "На Samsung разрешите работу без ограничений батареи. На Xiaomi также включите автозапуск. Исключите Safini из спящих приложений.",
@@ -1967,6 +1988,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsFootnote": MessageLookupByLibrary.simpleMessage(
       "Когда дневной лимит закончится, приложение перестанет открываться и покажет экран Safini.",
     ),
+    "limitsLocationOnStep": MessageLookupByLibrary.simpleMessage(
+      "Включите геолокацию",
+    ),
+    "limitsLocationStep": MessageLookupByLibrary.simpleMessage("Геолокация"),
     "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
       "Блокировка начнёт работать после настройки Safini на телефоне ребёнка.",
     ),

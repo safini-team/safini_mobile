@@ -1300,8 +1300,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
       "Telefon ilovalarni oʻzi yopadi. Avtoishga tushirish Safini qaytishiga imkon beradi.",
     ),
+    "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Safini yopiq boʻlsa ham, ota-onang qayerdaligingni koʻradi.",
+    ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Telefon ilovalarni uxlatib qoʻyadi. Busiz limitlar ishlamay qoladi.",
+    ),
+    "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
+      "Ota-onang telefoning qayerdaligini koʻrish uchun joylashuvni yoqdi.",
+    ),
+    "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Telefonda joylashuv oʻchiq, ota-onang qayerdaligingni koʻrmaydi.",
     ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Shunda vaqt tugaganda ilovani pauza qila olaman.",
@@ -1976,11 +1985,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
       "Safini’ni toping, avtoishga tushirishni yoqing va bu yerga qayting.",
     ),
+    "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "«Joylashuv»ni oching va «Har doim ruxsat berish»ni tanlang.",
+    ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "«Ruxsat berish»ni bosing.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Roʻyxatdan Safini ni toping va yoqing.",
+    ),
+    "kidSetupHintLocation": MessageLookupByLibrary.simpleMessage(
+      "Telefon soʻraganda «Ruxsat berish»ni bosing.",
+    ),
+    "kidSetupHintLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Sozlamalarda «Joylashuv»ni yoqing.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage(
       "Hozircha oʻtkazib yuborish",
@@ -2014,6 +2032,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Avtoishga tushirishni yoqing",
     ),
+    "limitsBackgroundLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Joylashuv har doim",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage(
       "Batareya sozlamalari",
     ),
@@ -2032,6 +2053,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsFootnote": MessageLookupByLibrary.simpleMessage(
       "Kunlik limit tugagach, ilova ochilmay qoladi va Safini ekranini koʻrsatadi.",
     ),
+    "limitsLocationOnStep": MessageLookupByLibrary.simpleMessage(
+      "Joylashuvni yoqing",
+    ),
+    "limitsLocationStep": MessageLookupByLibrary.simpleMessage("Joylashuv"),
     "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
       "Bloklash bolaning telefonida Safini sozlangandan keyin ishlaydi.",
     ),

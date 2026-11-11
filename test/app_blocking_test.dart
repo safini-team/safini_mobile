@@ -37,14 +37,27 @@ class NativeFake extends AppBlockService {
   int starts = 0;
   int installedSyncs = 0;
   bool installedSyncOk = true;
+  bool sharing = false;
+  bool location = false;
+  bool backgroundLocation = false;
+  bool locationOn = false;
   List<InstalledApp> apps = const [];
   @override
   bool get isSupported => true;
+  @override
+  Future<bool> locationSharing() async => sharing;
+  @override
+  Future<bool> hasLocationPermission() async => location;
+  @override
+  Future<bool> hasBackgroundLocation() async => backgroundLocation;
+  @override
+  Future<bool> isLocationEnabled() async => locationOn;
   @override
   Future<bool> hasUsageAccess() async {
     refreshes++;
     return usage;
   }
+
   @override
   Future<bool> hasOverlayPermission() async => overlay;
   @override
@@ -66,6 +79,7 @@ class NativeFake extends AppBlockService {
     autostartConfirms++;
     autostart = false;
   }
+
   @override
   Future<bool> isConfigured(String id) async => true;
   @override
@@ -218,27 +232,30 @@ void main() {
       await coins.close();
     },
   );
-  test('Android shop buys through native enforcement and applies authoritative balance', () async {
-    final native = PurchaseNativeFake();
-    getIt.registerSingleton<AppBlockService>(native);
-    addTearDown(() => getIt.unregister<AppBlockService>());
-    final methods = <String>[];
-    final coins = CoinsCubit();
-    final cubit = RewardStoreCubit(
-      coins,
-      storeDio(blocked: false, methods: methods),
-      ProfileFake(),
-    );
-    await cubit.stream.firstWhere((state) => !state.isLoading);
-    await cubit.purchaseAppTimeItem('roblox');
-    expect(native.accepted, ['roblox', 100, 5]);
-    expect(coins.state, 900);
-    expect(cubit.state.appTimeItems.single.remainingMinutes, 5);
-    // The store and its prizes are read; the purchase itself went native.
-    expect(methods, ['GET', 'GET']);
-    await cubit.close();
-    await coins.close();
-  });
+  test(
+    'Android shop buys through native enforcement and applies authoritative balance',
+    () async {
+      final native = PurchaseNativeFake();
+      getIt.registerSingleton<AppBlockService>(native);
+      addTearDown(() => getIt.unregister<AppBlockService>());
+      final methods = <String>[];
+      final coins = CoinsCubit();
+      final cubit = RewardStoreCubit(
+        coins,
+        storeDio(blocked: false, methods: methods),
+        ProfileFake(),
+      );
+      await cubit.stream.firstWhere((state) => !state.isLoading);
+      await cubit.purchaseAppTimeItem('roblox');
+      expect(native.accepted, ['roblox', 100, 5]);
+      expect(coins.state, 900);
+      expect(cubit.state.appTimeItems.single.remainingMinutes, 5);
+      // The store and its prizes are read; the purchase itself went native.
+      expect(methods, ['GET', 'GET']);
+      await cubit.close();
+      await coins.close();
+    },
+  );
   test(
     'manual block, unlimited and redemption flags round trip independently',
     () {
@@ -330,38 +347,79 @@ void main() {
     expect(cubit.state.status, AppBlockStatus.active);
     await cubit.close();
   });
-  test('battery and autostart are asked for, but limits start meanwhile', () async {
-    // SAF-331: an OEM-killed service never came back. The service still runs
-    // while setup asks, so a phone that has not finished is never less
-    // protected than before.
-    final native = NativeFake()
-      ..battery = false
-      ..autostart = true;
+  test(
+    'battery and autostart are asked for, but limits start meanwhile',
+    () async {
+      // SAF-331: an OEM-killed service never came back. The service still runs
+      // while setup asks, so a phone that has not finished is never less
+      // protected than before.
+      final native = NativeFake()
+        ..battery = false
+        ..autostart = true;
+      final cubit = ChildAppBlockCubit(native, RulesFake(), ProfileFake());
+      await cubit.start();
+      expect(native.starts, 1);
+      expect(cubit.state.status, AppBlockStatus.needsPermissions);
+      expect(cubit.state.showsSetup, isTrue);
+      native.battery = true;
+      await cubit.onResumed();
+      expect(cubit.state.status, AppBlockStatus.needsPermissions);
+      await cubit.confirmAutostart();
+      expect(native.autostartConfirms, 1);
+      expect(cubit.state.status, AppBlockStatus.active);
+      await cubit.close();
+    },
+  );
+  test('location is never asked while the parent has sharing off', () async {
+    // SAF-362: off by default, so an update asks no child for location.
+    final native = NativeFake();
     final cubit = ChildAppBlockCubit(native, RulesFake(), ProfileFake());
     await cubit.start();
-    expect(native.starts, 1);
-    expect(cubit.state.status, AppBlockStatus.needsPermissions);
-    expect(cubit.state.showsSetup, isTrue);
-    native.battery = true;
-    await cubit.onResumed();
-    expect(cubit.state.status, AppBlockStatus.needsPermissions);
-    await cubit.confirmAutostart();
-    expect(native.autostartConfirms, 1);
+    expect(cubit.state.locationSharing, isFalse);
+    expect(cubit.state.locationReady, isTrue);
     expect(cubit.state.status, AppBlockStatus.active);
     await cubit.close();
   });
-  test('a phone that never grants the exemption can skip, not lock the kid out', () async {
-    final native = NativeFake()..battery = false;
-    final cubit = ChildAppBlockCubit(native, RulesFake(), ProfileFake());
-    await cubit.start();
-    expect(cubit.state.status, AppBlockStatus.needsPermissions);
-    await cubit.requestBatteryExemption();
-    expect(cubit.state.batteryAsked, isTrue);
-    await cubit.skipBatteryStep();
-    expect(cubit.state.asksBattery, isFalse);
-    expect(cubit.state.status, AppBlockStatus.active);
-    await cubit.close();
-  });
+  test(
+    'once a parent turns sharing on, setup asks for each location step',
+    () async {
+      final native = NativeFake()..sharing = true;
+      final cubit = ChildAppBlockCubit(native, RulesFake(), ProfileFake());
+      await cubit.start();
+      // Limits run meanwhile: location is asked like battery, not before pairing.
+      expect(native.starts, 1);
+      expect(cubit.state.status, AppBlockStatus.needsPermissions);
+      native.location = true;
+      await cubit.onResumed();
+      expect(cubit.state.status, AppBlockStatus.needsPermissions);
+      native.backgroundLocation = true;
+      await cubit.onResumed();
+      expect(cubit.state.status, AppBlockStatus.needsPermissions);
+      native.locationOn = true;
+      await cubit.onResumed();
+      expect(cubit.state.status, AppBlockStatus.active);
+      // Switching location off again brings the step back on the next resume.
+      native.locationOn = false;
+      await cubit.onResumed();
+      expect(cubit.state.status, AppBlockStatus.needsPermissions);
+      await cubit.close();
+    },
+  );
+  test(
+    'a phone that never grants the exemption can skip, not lock the kid out',
+    () async {
+      final native = NativeFake()..battery = false;
+      final cubit = ChildAppBlockCubit(native, RulesFake(), ProfileFake());
+      await cubit.start();
+      expect(cubit.state.status, AppBlockStatus.needsPermissions);
+      await cubit.requestBatteryExemption();
+      expect(cubit.state.batteryAsked, isTrue);
+      await cubit.skipBatteryStep();
+      expect(cubit.state.asksBattery, isFalse);
+      expect(cubit.state.status, AppBlockStatus.active);
+      await cubit.close();
+    },
+  );
   test('Done tapped while a resume check runs is not dropped', () async {
     final native = NativeFake()..autostart = true;
     final cubit = ChildAppBlockCubit(native, RulesFake(), ProfileFake());

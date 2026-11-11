@@ -1277,8 +1277,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiWhyAutostart": MessageLookupByLibrary.simpleMessage(
       "Tu teléfono cierra apps solo. El inicio automático deja que Safini vuelva.",
     ),
+    "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Así ven dónde estás aunque Safini esté cerrado.",
+    ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Tu teléfono duerme las apps. Sin esto, los límites dejan de funcionar.",
+    ),
+    "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
+      "Tu madre o padre activó la ubicación para ver dónde está tu teléfono.",
+    ),
+    "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
+      "La ubicación está desactivada en este teléfono y no pueden ver dónde estás.",
     ),
     "finiWhyOverlay": MessageLookupByLibrary.simpleMessage(
       "Así puedo pausar una app cuando se acaba el tiempo.",
@@ -1947,11 +1956,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidSetupHintAutostart": MessageLookupByLibrary.simpleMessage(
       "Busca Safini, activa el inicio automático y vuelve aquí.",
     ),
+    "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
+      "Abre Ubicación y elige “Permitir todo el tiempo”.",
+    ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "Toca Permitir.",
     ),
     "kidSetupHintList": MessageLookupByLibrary.simpleMessage(
       "Busca Safini en la lista y actívalo.",
+    ),
+    "kidSetupHintLocation": MessageLookupByLibrary.simpleMessage(
+      "Toca Permitir cuando el teléfono lo pida.",
+    ),
+    "kidSetupHintLocationOn": MessageLookupByLibrary.simpleMessage(
+      "Activa Ubicación en Ajustes.",
     ),
     "kidSetupSkip": MessageLookupByLibrary.simpleMessage("Omitir por ahora"),
     "kidSetupStepOf": m131,
@@ -1981,6 +1999,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "limitsAutostartStep": MessageLookupByLibrary.simpleMessage(
       "Activa el inicio automático",
     ),
+    "limitsBackgroundLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Ubicación siempre",
+    ),
     "limitsBattery": MessageLookupByLibrary.simpleMessage("Ajustes de batería"),
     "limitsBatteryHint": MessageLookupByLibrary.simpleMessage(
       "En Samsung, permite batería sin restricciones. En Xiaomi, activa también el inicio automático. No pongas Safini en listas de apps en reposo.",
@@ -1996,6 +2017,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "limitsFootnote": MessageLookupByLibrary.simpleMessage(
       "Cuando se acaba el límite diario, la app deja de abrirse y aparece la pantalla de Safini.",
+    ),
+    "limitsLocationOnStep": MessageLookupByLibrary.simpleMessage(
+      "Activa la ubicación",
+    ),
+    "limitsLocationStep": MessageLookupByLibrary.simpleMessage(
+      "Compartir ubicación",
     ),
     "limitsNotYetEnforced": MessageLookupByLibrary.simpleMessage(
       "El bloqueo empieza cuando Safini esté configurado en el teléfono de tu hijo.",

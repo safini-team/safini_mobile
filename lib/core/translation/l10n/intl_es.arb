@@ -1378,5 +1378,14 @@
   "giftTake": "Llévate {length} gratis",
   "giftNoThanks": "No, gracias",
   "giftRemind": "Te avisamos 2 días antes de que termine",
-  "giftApplied": "Safini Pro activado. ¡Disfrútalo!"
+  "giftApplied": "Safini Pro activado. ¡Disfrútalo!",
+  "limitsLocationStep": "Compartir ubicación",
+  "limitsBackgroundLocationStep": "Ubicación siempre",
+  "limitsLocationOnStep": "Activa la ubicación",
+  "kidSetupHintLocation": "Toca Permitir cuando el teléfono lo pida.",
+  "kidSetupHintBackgroundLocation": "Abre Ubicación y elige “Permitir todo el tiempo”.",
+  "kidSetupHintLocationOn": "Activa Ubicación en Ajustes.",
+  "finiWhyLocation": "Tu madre o padre activó la ubicación para ver dónde está tu teléfono.",
+  "finiWhyBackgroundLocation": "Así ven dónde estás aunque Safini esté cerrado.",
+  "finiWhyLocationOn": "La ubicación está desactivada en este teléfono y no pueden ver dónde estás."
 }
