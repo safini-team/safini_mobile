@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/notifications/foreground_notifications.dart';
 import 'package:safini/core/notifications/notification_preferences.dart';
+import 'package:safini/core/share/app_share.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_shadows.dart';
@@ -128,6 +129,13 @@ class ParentSettingsScreen extends StatelessWidget {
                           onTap: () => openPrivacyPolicy(context),
                           title: s.privacyPolicy,
                           subtitle: s.privacyPolicySubtitle,
+                          verticalPadding: 15,
+                          trailing: AppIcons.chevronRight(),
+                        ),
+                        DsRow(
+                          onTap: () => shareApp(context),
+                          title: s.shareApp,
+                          subtitle: s.shareAppSubtitle,
                           verticalPadding: 15,
                           trailing: AppIcons.chevronRight(),
                         ),

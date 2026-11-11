@@ -2794,6 +2794,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "setupYourFamily": MessageLookupByLibrary.simpleMessage(
       "Oilangizni sozlang",
     ),
+    "shareApp": MessageLookupByLibrary.simpleMessage("Safini’ni ulashish"),
+    "shareAppFailed": MessageLookupByLibrary.simpleMessage(
+      "Ulashish oynasini ochib boʻlmadi.",
+    ),
+    "shareAppMessage": MessageLookupByLibrary.simpleMessage(
+      "Safini’ni koʻring. Bolalar topshiriqlarni bajarib ekran vaqtini qoʻlga kiritadi!",
+    ),
+    "shareAppSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Doʻstlaringizni taklif qiling",
+    ),
     "showAllAppsCount": m218,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Yigʻish"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Kirish"),
