@@ -21,6 +21,7 @@ Future<void> _openSheet(
   WidgetTester tester,
   FamilyChildCard card, {
   bool freshCode = false,
+  bool showCode = true,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -44,7 +45,7 @@ Future<void> _openSheet(
   );
   await tester.tap(find.text('open'));
   await tester.pumpAndSettle();
-  if (freshCode) return;
+  if (freshCode || !showCode) return;
   await tester.tap(find.text('Re-connect with a code'));
   await tester.pumpAndSettle();
 }
@@ -74,6 +75,22 @@ void main() {
   ) async {
     await _openSheet(tester, _card(paired: false));
     expect(find.text("Send to Aziz's phone"), findsOneWidget);
+  });
+
+  testWidgets('a kid not connected yet can be sent the link straight away', (
+    tester,
+  ) async {
+    await _openSheet(tester, _card(paired: false), showCode: false);
+    // Offered before any code is on screen.
+    expect(find.text('K7PQ'), findsNothing);
+    expect(find.text("Send to Aziz's phone"), findsOneWidget);
+
+    // One tap makes the code and goes on to share it.
+    await tester.tap(find.text("Send to Aziz's phone"));
+    await tester.pumpAndSettle();
+    expect(find.text('K7PQ'), findsOneWidget);
+    expect(find.text("Send to Aziz's phone"), findsOneWidget);
+    expect(find.text('Done'), findsOneWidget);
   });
 
   testWidgets('a paired child\'s code is not offered for sending', (

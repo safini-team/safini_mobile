@@ -223,10 +223,27 @@ class _ChildSheetState extends State<_ChildSheet> {
     if (widget.freshCode) _makeCode();
   }
 
+  /// Keeps hold of the send button while the sheet grows a code panel above
+  /// it, so the share sheet can still be anchored to it afterwards.
+  final _sendButton = GlobalKey();
+  bool _sending = false;
+
   /// The parent rarely has the kid's phone in hand: send the invite link to
-  /// it instead, through whatever messenger they use.
-  Future<void> _send(BuildContext button) =>
-      shareInvite(button, InviteLink(InviteKind.child, _code!));
+  /// it instead, through whatever messenger they use. A child who has no
+  /// code yet gets one first, so sending is a single tap.
+  Future<void> _send() async {
+    if (_sending || _busy) return;
+    if (_code == null) {
+      setState(() => _sending = true);
+      await _makeCode();
+      if (!mounted) return;
+      setState(() => _sending = false);
+      if (_code == null) return;
+    }
+    final button = _sendButton.currentContext ?? context;
+    if (!button.mounted) return;
+    await shareInvite(button, InviteLink(InviteKind.child, _code!));
+  }
 
   Future<void> _makeCode() async {
     if (_code != null) {
@@ -320,15 +337,22 @@ class _ChildSheetState extends State<_ChildSheet> {
           DsFootnote(_error!, top: 0),
         ],
         const SizedBox(height: 14),
-        if (_code != null && !child.paired) ...[
-          Builder(
-            builder: (button) => DsPrimaryButton(
-              label: s.sendCodeToPhone(child.name),
-              onTap: () => _send(button),
-            ),
+        // A child whose phone is not connected yet: sending the link is the
+        // first thing offered, before any code is on screen.
+        if (!child.paired) ...[
+          DsPrimaryButton(
+            key: _sendButton,
+            label: s.sendCodeToPhone(child.name),
+            busy: _sending,
+            onTap: _send,
           ),
           const SizedBox(height: 9),
-          DsPrimaryButton.secondary(label: s.doneAction, onTap: _makeCode),
+          DsPrimaryButton.secondary(
+            label: _code != null ? s.doneAction : s.reconnectWithCode,
+            busy: _busy && !_sending,
+            enabled: !_sending,
+            onTap: _makeCode,
+          ),
         ] else
           DsPrimaryButton(
             label: _code != null ? s.doneAction : s.reconnectWithCode,
