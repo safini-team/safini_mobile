@@ -3,7 +3,9 @@ import 'package:safini/features/parent/presentation/cubit/home/home_state.dart';
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:safini/features/location/parent_map_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/notifications/on_push.dart';
@@ -215,6 +217,22 @@ class _ParentMonitorView extends StatelessWidget {
               onOpenSettings: () =>
                   context.router.push(const NamedRoute('parentSettings')),
               onOpenNotifications: () => openParentNotifications(context),
+              // The map needs a Maps key per platform; the iPhone one comes
+              // later (SAF-362), so only Android parents get the button.
+              onOpenMap:
+                  defaultTargetPlatform == TargetPlatform.android &&
+                      state.selectedChild != null
+                  ? () => openParentMap(
+                      context,
+                      childId: state.selectedChild!.id,
+                      childName: state.selectedChild!.nickname,
+                      timezone: context
+                          .read<ParentFamilyCubit>()
+                          .state
+                          .family
+                          ?.timezone,
+                    )
+                  : null,
               unreadNotifications: context
                   .watch<NotificationInboxCubit>()
                   .state

@@ -147,6 +147,8 @@ const Map<String, Set<String>> _sameAsEnglishInLocale = {
     'pauseVoice',
     'prizeNameLabel',
     'tourParentLimitsTitle',
+    'mapZoneName',
+    'mapZoneRadius',
   },
   'fr': {
     'notificationsTitle',
@@ -172,6 +174,7 @@ const Map<String, Set<String>> _sameAsEnglishInLocale = {
     'uzbek',
     'kazakh',
     'admin',
+    'mapZoneRadius',
     'emailLabel',
     'levelShort',
     'levelValue',

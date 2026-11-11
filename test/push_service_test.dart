@@ -293,6 +293,15 @@ void main() {
         ),
         'friend_added': const PushTarget(PushDestination.childFriends),
         'interview_invite': const PushTarget(PushDestination.parentInterview),
+        // Safe zones (SAF-362): the child's map over Today.
+        'zone_arrived': const PushTarget(
+          PushDestination.parentMap,
+          childId: _child,
+        ),
+        'zone_left': const PushTarget(
+          PushDestination.parentMap,
+          childId: _child,
+        ),
       };
       // The set of types is the API's KINDS plus protection alerts.
       expect(PushType.values.map((t) => t.wire).toSet(), {

@@ -73,6 +73,20 @@ class ApiConst {
   static String childDashboard(String childId) =>
       '/v1/children/$childId/dashboard';
   static String childAvatar(String childId) => '/v1/children/$childId/avatar';
+
+  // The parent's map (SAF-362).
+  static String childLocation(String childId) =>
+      '/v1/children/$childId/location';
+  static String childLocations(String childId) =>
+      '/v1/children/$childId/locations';
+  static String childLocationSharing(String childId) =>
+      '/v1/children/$childId/location-sharing';
+  static String childSafeZones(String childId) =>
+      '/v1/children/$childId/safe-zones';
+  static String childSafeZone(String childId, String zoneId) =>
+      '/v1/children/$childId/safe-zones/$zoneId';
+  static String childEnforcementStatus(String childId) =>
+      '/v1/children/$childId/enforcement/status';
   static String childStore(String childId) => '/v1/children/$childId/store';
   static String redeemAppTime(String childId) =>
       '/v1/children/$childId/redemptions/app-time';

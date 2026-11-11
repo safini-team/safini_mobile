@@ -44,7 +44,9 @@ enum PushType {
   signoutDenied('signout_denied'),
   dailyTasks('daily_tasks'),
   friendAdded('friend_added'),
-  interviewInvite('interview_invite');
+  interviewInvite('interview_invite'),
+  zoneArrived('zone_arrived'),
+  zoneLeft('zone_left');
 
   const PushType(this.wire);
 
@@ -69,6 +71,8 @@ enum PushDestination {
   parentPairChild,
   // On Family: the add-child form.
   parentAddChild,
+  // Not a tab: the child's map opens over Today (SAF-362).
+  parentMap,
   // Not a tab: the parent shell opens the interview form over Today.
   parentInterview,
   childToday,
@@ -194,6 +198,10 @@ class PushEvent {
     PushType.friendAdded => const PushTarget(PushDestination.childFriends),
     PushType.interviewInvite => const PushTarget(
       PushDestination.parentInterview,
+    ),
+    PushType.zoneArrived || PushType.zoneLeft => PushTarget(
+      PushDestination.parentMap,
+      childId: childId,
     ),
   };
 }

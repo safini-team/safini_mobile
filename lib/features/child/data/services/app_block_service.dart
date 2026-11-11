@@ -68,6 +68,19 @@ class AppBlockService {
       _call('requestBackgroundLocation');
   Future<bool> isLocationEnabled() => _bool('isLocationEnabled');
   Future<void> openLocationSettings() => _call('openLocationSettings');
+
+  /// Where this phone is now, for the parent's "my location" button. Shown on
+  /// this phone only. Null off Android or when the phone has no fix.
+  Future<({double lat, double lng})?> currentLocation() async {
+    if (!isSupported) return null;
+    final raw = await channel.invokeMapMethod<String, double>('currentLocation');
+    if (raw == null || raw['lat'] == null || raw['lng'] == null) return null;
+    return (lat: raw['lat']!, lng: raw['lng']!);
+  }
+
+  /// The build carries a Google Maps key, so the parent's map can draw.
+  /// False off Android: the iPhone map needs its own key first.
+  Future<bool> hasMapsKey() => _todo('hasMapsKey');
   Future<bool> isConfigured(String childId) =>
       _bool('isConfigured', {'childId': childId});
   Future<bool> isRunning() => _bool('isRunning');
