@@ -206,7 +206,15 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
       ),
       onMapCreated: (controller) {
         _controller = controller;
-        _centred = latest != null;
+        // The point may have arrived while the map was still being created:
+        // read it now, not from the build that started the map.
+        final now = widget.state.latest;
+        if (!_centred && now != null) {
+          _centred = true;
+          controller.moveCamera(
+            CameraUpdate.newLatLngZoom(LatLng(now.lat, now.lng), 15),
+          );
+        }
       },
       // The panel covers the bottom of the map; keep the pin above it.
       padding: EdgeInsets.only(bottom: height * 0.34, top: 56),

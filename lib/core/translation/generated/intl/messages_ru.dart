@@ -1942,7 +1942,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Найдите Safini, включите автозапуск и вернитесь сюда.",
     ),
     "kidSetupHintBackgroundLocation": MessageLookupByLibrary.simpleMessage(
-      "Откройте «Геолокация» и выберите «Разрешить всегда».",
+      "Откройте «Геолокация» и выберите «Разрешить всегда» или «В любом режиме».",
     ),
     "kidSetupHintBattery": MessageLookupByLibrary.simpleMessage(
       "Нажмите «Разрешить».",

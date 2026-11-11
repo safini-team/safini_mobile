@@ -1517,7 +1517,7 @@
   "limitsBackgroundLocationStep": "Геолокация всегда",
   "limitsLocationOnStep": "Включите геолокацию",
   "kidSetupHintLocation": "Нажмите «Разрешить», когда телефон спросит.",
-  "kidSetupHintBackgroundLocation": "Откройте «Геолокация» и выберите «Разрешить всегда».",
+  "kidSetupHintBackgroundLocation": "Откройте «Геолокация» и выберите «Разрешить всегда» или «В любом режиме».",
   "kidSetupHintLocationOn": "Включите «Геолокация» в настройках.",
   "finiWhyLocation": "Родитель включил геолокацию, чтобы видеть, где твой телефон.",
   "finiWhyBackgroundLocation": "Чтобы родитель видел, где ты, даже когда Safini закрыт.",
