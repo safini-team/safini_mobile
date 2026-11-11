@@ -1995,6 +1995,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "mapLoadFailed": MessageLookupByLibrary.simpleMessage(
       "تعذّر تحميل الخريطة. تحقق من الاتصال.",
     ),
+    "mapMyLocation": MessageLookupByLibrary.simpleMessage("موقعي"),
+    "mapMyLocationDenied": MessageLookupByLibrary.simpleMessage(
+      "اسمح لـ Safini بالوصول إلى الموقع لترى أين أنت.",
+    ),
+    "mapMyLocationOff": MessageLookupByLibrary.simpleMessage(
+      "شغّل الموقع في هاتفك لترى أين أنت.",
+    ),
+    "mapMyLocationUnknown": MessageLookupByLibrary.simpleMessage(
+      "تعذّر تحديد مكانك. حاول مجددًا بعد دقيقة.",
+    ),
     "mapNoPhone": m141,
     "mapNoPoints": MessageLookupByLibrary.simpleMessage(
       "لا توجد أماكن لهذا اليوم بعد.",

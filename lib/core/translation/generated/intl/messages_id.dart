@@ -2088,6 +2088,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "mapLoadFailed": MessageLookupByLibrary.simpleMessage(
       "Gagal memuat peta. Periksa koneksi.",
     ),
+    "mapMyLocation": MessageLookupByLibrary.simpleMessage("Lokasi saya"),
+    "mapMyLocationDenied": MessageLookupByLibrary.simpleMessage(
+      "Izinkan lokasi untuk Safini agar bisa melihat di mana Anda.",
+    ),
+    "mapMyLocationOff": MessageLookupByLibrary.simpleMessage(
+      "Nyalakan lokasi di ponsel untuk melihat di mana Anda.",
+    ),
+    "mapMyLocationUnknown": MessageLookupByLibrary.simpleMessage(
+      "Lokasi Anda tidak ditemukan. Coba lagi sebentar lagi.",
+    ),
     "mapNoPhone": m141,
     "mapNoPoints": MessageLookupByLibrary.simpleMessage(
       "Belum ada tempat untuk hari ini.",

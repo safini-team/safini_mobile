@@ -1442,5 +1442,9 @@
   "mapUnavailable": "Bu Safini versiyasida xarita mavjud emas.",
   "mapSaveFailed": "Saqlab boʻlmadi. Internetni tekshirib, qayta urinib koʻring.",
   "mapLoadFailed": "Xaritani yuklab boʻlmadi. Internetni tekshiring.",
-  "mapAddZoneTitle": "Yangi joy"
+  "mapAddZoneTitle": "Yangi joy",
+  "mapMyLocation": "Mening joylashuvim",
+  "mapMyLocationDenied": "Qayerdaligingizni koʻrish uchun Safini’ga joylashuvga ruxsat bering.",
+  "mapMyLocationOff": "Qayerdaligingizni koʻrish uchun telefonda joylashuvni yoqing.",
+  "mapMyLocationUnknown": "Qayerdaligingizni aniqlab boʻlmadi. Bir daqiqadan soʻng urinib koʻring."
 }

@@ -1404,5 +1404,9 @@
   "mapUnavailable": "El mapa no está disponible en esta versión de Safini.",
   "mapSaveFailed": "No se pudo guardar. Revisa la conexión e inténtalo de nuevo.",
   "mapLoadFailed": "No se pudo cargar el mapa. Revisa la conexión.",
-  "mapAddZoneTitle": "Nuevo lugar"
+  "mapAddZoneTitle": "Nuevo lugar",
+  "mapMyLocation": "Mi ubicación",
+  "mapMyLocationDenied": "Permite la ubicación a Safini para ver dónde estás.",
+  "mapMyLocationOff": "Activa la ubicación del teléfono para ver dónde estás.",
+  "mapMyLocationUnknown": "No se pudo encontrar dónde estás. Inténtalo en un minuto."
 }

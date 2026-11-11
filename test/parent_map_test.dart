@@ -139,6 +139,7 @@ Future<ParentMapCubit> pumpMap(
   WidgetTester tester,
   FakeLocationService service, {
   String lang = 'en',
+  MyLocator? locate,
 }) async {
   tester.view
     ..physicalSize = const Size(402, 874) * 3
@@ -151,7 +152,11 @@ Future<ParentMapCubit> pumpMap(
     host(
       BlocProvider.value(
         value: cubit,
-        child: const ParentMapScreen(childName: 'Ali', mapBuilder: standIn),
+        child: ParentMapScreen(
+          childName: 'Ali',
+          mapBuilder: standIn,
+          locate: locate ?? () async => (MyLocation.unknown, null),
+        ),
       ),
       lang: lang,
     ),
@@ -340,6 +345,48 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('School'), findsOneWidget);
       expect(find.text('Radius: 200 m'), findsOneWidget);
+    });
+
+    testWidgets('my location asks the phone, and says why when it cannot', (
+      tester,
+    ) async {
+      var asked = 0;
+      var answer = (MyLocation.denied, null as LatLng?);
+      await pumpMap(
+        tester,
+        FakeLocationService()..sharing = true,
+        locate: () async {
+          asked++;
+          return answer;
+        },
+      );
+      final button = find.byKey(const ValueKey('map-my-location'));
+      expect(button, findsOneWidget);
+
+      await tester.tap(button);
+      await tester.pump();
+      expect(asked, 1);
+      expect(
+        find.text('Allow location for Safini to see where you are.'),
+        findsOneWidget,
+      );
+      await tester.pump(const Duration(seconds: 5));
+
+      answer = (MyLocation.off, null);
+      await tester.tap(button);
+      await tester.pump();
+      expect(
+        find.text('Turn on location on your phone to see where you are.'),
+        findsOneWidget,
+      );
+      await tester.pump(const Duration(seconds: 5));
+
+      answer = (MyLocation.found, const LatLng(42.87, 74.6));
+      await tester.tap(button);
+      await tester.pump();
+      expect(asked, 3);
+      expect(find.textContaining('see where you are'), findsNothing);
+      await tester.pumpAndSettle();
     });
 
     testWidgets('no zone is added while sharing is off', (tester) async {

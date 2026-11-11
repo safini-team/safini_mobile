@@ -2096,6 +2096,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "mapLoadFailed": MessageLookupByLibrary.simpleMessage(
       "Карта жүктелмеді. Интернетті тексеріңіз.",
     ),
+    "mapMyLocation": MessageLookupByLibrary.simpleMessage("Менің орным"),
+    "mapMyLocationDenied": MessageLookupByLibrary.simpleMessage(
+      "Қайда екеніңізді көру үшін Safini-ге геолокацияға рұқсат беріңіз.",
+    ),
+    "mapMyLocationOff": MessageLookupByLibrary.simpleMessage(
+      "Қайда екеніңізді көру үшін телефонда геолокацияны қосыңыз.",
+    ),
+    "mapMyLocationUnknown": MessageLookupByLibrary.simpleMessage(
+      "Қайда екеніңіз анықталмады. Бір минуттан кейін қайталап көріңіз.",
+    ),
     "mapNoPhone": m141,
     "mapNoPoints": MessageLookupByLibrary.simpleMessage(
       "Бұл күні әзірге орындар жоқ.",

@@ -1404,5 +1404,9 @@
   "mapUnavailable": "Harita Safini'nin bu sürümünde yok.",
   "mapSaveFailed": "Kaydedilemedi. Bağlantıyı kontrol edip yeniden deneyin.",
   "mapLoadFailed": "Harita yüklenemedi. Bağlantıyı kontrol edin.",
-  "mapAddZoneTitle": "Yeni yer"
+  "mapAddZoneTitle": "Yeni yer",
+  "mapMyLocation": "Konumum",
+  "mapMyLocationDenied": "Nerede olduğunuzu görmek için Safini'ye konum izni verin.",
+  "mapMyLocationOff": "Nerede olduğunuzu görmek için telefonunuzda konumu açın.",
+  "mapMyLocationUnknown": "Nerede olduğunuz bulunamadı. Bir dakika sonra tekrar deneyin."
 }

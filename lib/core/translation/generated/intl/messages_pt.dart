@@ -2105,6 +2105,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "mapLoadFailed": MessageLookupByLibrary.simpleMessage(
       "Não foi possível carregar o mapa. Verifique a conexão.",
     ),
+    "mapMyLocation": MessageLookupByLibrary.simpleMessage("Minha localização"),
+    "mapMyLocationDenied": MessageLookupByLibrary.simpleMessage(
+      "Permita a localização ao Safini para ver onde você está.",
+    ),
+    "mapMyLocationOff": MessageLookupByLibrary.simpleMessage(
+      "Ative a localização no celular para ver onde você está.",
+    ),
+    "mapMyLocationUnknown": MessageLookupByLibrary.simpleMessage(
+      "Não foi possível encontrar onde você está. Tente de novo em um minuto.",
+    ),
     "mapNoPhone": m141,
     "mapNoPoints": MessageLookupByLibrary.simpleMessage(
       "Ainda não há lugares neste dia.",

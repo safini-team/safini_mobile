@@ -104,12 +104,41 @@ Widget unavailableMap(
   ),
 );
 
-class ParentMapScreen extends StatelessWidget {
+enum MyLocation { found, denied, off, unknown }
+
+/// Finds this phone, for the parent's "my location" button.
+typedef MyLocator = Future<(MyLocation, LatLng?)> Function();
+
+/// Asks for location the first time, then takes one fix. The parent's place
+/// is shown on this phone only and never sent anywhere.
+Future<(MyLocation, LatLng?)> locateThisPhone() async {
+  const phone = AppBlockService();
+  if (!await phone.hasLocationPermission()) {
+    await phone.requestLocationPermission();
+    // The system dialog answers asynchronously; wait for it.
+    for (var i = 0; i < 40; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      if (await phone.hasLocationPermission()) break;
+    }
+    if (!await phone.hasLocationPermission()) return (MyLocation.denied, null);
+  }
+  if (!await phone.isLocationEnabled()) return (MyLocation.off, null);
+  try {
+    final here = await phone.currentLocation();
+    if (here == null) return (MyLocation.unknown, null);
+    return (MyLocation.found, LatLng(here.lat, here.lng));
+  } catch (_) {
+    return (MyLocation.unknown, null);
+  }
+}
+
+class ParentMapScreen extends StatefulWidget {
   const ParentMapScreen({
     super.key,
     required this.childName,
     this.mapBuilder,
     this.fallbackCenter = const LatLng(42.8746, 74.5698),
+    this.locate = locateThisPhone,
   });
 
   final String childName;
@@ -117,9 +146,60 @@ class ParentMapScreen extends StatelessWidget {
 
   /// Where the camera starts before the first point; see [mapCenterFor].
   final LatLng fallbackCenter;
+  final MyLocator locate;
+
+  @override
+  State<ParentMapScreen> createState() => _ParentMapScreenState();
+
+  static Widget _circle(Widget icon) => Container(
+    width: 38,
+    height: 38,
+    alignment: Alignment.center,
+    decoration: const BoxDecoration(
+      color: AppColors.surface,
+      shape: BoxShape.circle,
+      boxShadow: AppShadows.hairline,
+    ),
+    child: icon,
+  );
+}
+
+class _ParentMapScreenState extends State<ParentMapScreen> {
+  /// The parent's own place, once they asked for it; the map flies there.
+  final ValueNotifier<LatLng?> _me = ValueNotifier(null);
+  bool _locating = false;
+
+  @override
+  void dispose() {
+    _me.dispose();
+    super.dispose();
+  }
+
+  Future<void> _findMe() async {
+    if (_locating) return;
+    setState(() => _locating = true);
+    final (result, here) = await widget.locate();
+    if (!mounted) return;
+    setState(() => _locating = false);
+    final s = S.of(context);
+    switch (result) {
+      case MyLocation.found:
+        // Same point twice in a row still moves the camera back to it.
+        _me.value = null;
+        _me.value = here;
+      case MyLocation.denied:
+        DsToast.show(context, s.mapMyLocationDenied, success: false);
+      case MyLocation.off:
+        DsToast.show(context, s.mapMyLocationOff, success: false);
+      case MyLocation.unknown:
+        DsToast.show(context, s.mapMyLocationUnknown, success: false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final childName = widget.childName;
+    final mapBuilder = widget.mapBuilder;
     final cubit = context.read<ParentMapCubit>();
     final on = ParentMapCallbacks(
       onLongPress: (lat, lng) {
@@ -139,8 +219,39 @@ class ParentMapScreen extends StatelessWidget {
                   _GoogleMapView(
                     state: state,
                     on: on,
-                    fallbackCenter: fallbackCenter,
+                    fallbackCenter: widget.fallbackCenter,
+                    me: _me,
                   ),
+            ),
+            // Above the panel's resting height, on the right.
+            Positioned(
+              right: 16,
+              bottom: MediaQuery.sizeOf(context).height * 0.38 + 12,
+              child: Semantics(
+                button: true,
+                label: S.of(context).mapMyLocation,
+                child: Pressable(
+                  key: const ValueKey('map-my-location'),
+                  onTap: _findMe,
+                  scale: 0.94,
+                  child: ParentMapScreen._circle(
+                    _locating
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.primary,
+                            ),
+                          )
+                        : const Icon(
+                            Icons.my_location_rounded,
+                            size: 20,
+                            color: AppColors.primary,
+                          ),
+                  ),
+                ),
+              ),
             ),
             SafeArea(
               child: Padding(
@@ -151,7 +262,7 @@ class ParentMapScreen extends StatelessWidget {
                       key: const ValueKey('map-back'),
                       onTap: () => Navigator.of(context).maybePop(),
                       scale: 0.94,
-                      child: _circle(
+                      child: ParentMapScreen._circle(
                         const Icon(
                           Icons.arrow_back_rounded,
                           size: 20,
@@ -185,18 +296,6 @@ class ParentMapScreen extends StatelessWidget {
       ),
     );
   }
-
-  static Widget _circle(Widget icon) => Container(
-    width: 38,
-    height: 38,
-    alignment: Alignment.center,
-    decoration: const BoxDecoration(
-      color: AppColors.surface,
-      shape: BoxShape.circle,
-      boxShadow: AppShadows.hairline,
-    ),
-    child: icon,
-  );
 }
 
 /// The Google map: the child's last point, the day's trail and the zones.
@@ -205,11 +304,15 @@ class _GoogleMapView extends StatefulWidget {
     required this.state,
     required this.on,
     required this.fallbackCenter,
+    required this.me,
   });
 
   final ParentMapState state;
   final ParentMapCallbacks on;
   final LatLng fallbackCenter;
+
+  /// The parent's own place after "my location"; the camera flies there.
+  final ValueNotifier<LatLng?> me;
 
   @override
   State<_GoogleMapView> createState() => _GoogleMapViewState();
@@ -218,6 +321,32 @@ class _GoogleMapView extends StatefulWidget {
 class _GoogleMapViewState extends State<_GoogleMapView> {
   GoogleMapController? _controller;
   bool _centred = false;
+
+  /// Turned on the first time the parent finds themselves; the system then
+  /// draws its blue dot. The permission is granted by then.
+  bool _showMe = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.me.addListener(_flyToMe);
+  }
+
+  @override
+  void dispose() {
+    widget.me.removeListener(_flyToMe);
+    super.dispose();
+  }
+
+  void _flyToMe() {
+    final here = widget.me.value;
+    if (here == null) return;
+    // The parent took over the camera: the child's first point must not
+    // pull it back.
+    _centred = true;
+    if (!_showMe) setState(() => _showMe = true);
+    _controller?.animateCamera(CameraUpdate.newLatLngZoom(here, 16));
+  }
 
   @override
   void didUpdateWidget(covariant _GoogleMapView old) {
@@ -258,6 +387,8 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
       },
       // The panel covers the bottom of the map; keep the pin above it.
       padding: EdgeInsets.only(bottom: height * 0.34, top: 56),
+      // Our own round button finds the parent; the system one stays hidden.
+      myLocationEnabled: _showMe,
       myLocationButtonEnabled: false,
       zoomControlsEnabled: false,
       mapToolbarEnabled: false,

@@ -88,6 +88,23 @@ class MainActivity : FlutterActivity() {
                             result.success(null)
                         }
                         "isLocationEnabled" -> result.success(LocationSharing.enabled(this))
+                        // The parent's "my location" button on the map: one fix, shown on
+                        // this phone only, never sent anywhere (SAF-362).
+                        "currentLocation" -> {
+                            if (!LocationSharing.hasPermission(this)) {
+                                result.error("permission", "Location is not allowed.", null)
+                            } else {
+                                @Suppress("MissingPermission")
+                                com.google.android.gms.location.LocationServices.getFusedLocationProviderClient(this)
+                                    .getCurrentLocation(com.google.android.gms.location.Priority.PRIORITY_HIGH_ACCURACY, null)
+                                    .addOnSuccessListener { location ->
+                                        result.success(location?.let {
+                                            mapOf("lat" to it.latitude, "lng" to it.longitude)
+                                        })
+                                    }
+                                    .addOnFailureListener { result.error("location", it.message, null) }
+                            }
+                        }
                         // A build without MAPS_API_KEY shows the map's "not available" state instead of a grey map.
                         "hasMapsKey" -> result.success(BuildConfig.HAS_MAPS_KEY)
                         "openLocationSettings" -> {

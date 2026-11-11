@@ -12540,6 +12540,46 @@ class S {
       args: [],
     );
   }
+
+  /// `My location`
+  String get mapMyLocation {
+    return Intl.message(
+      'My location',
+      name: 'mapMyLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow location for Safini to see where you are.`
+  String get mapMyLocationDenied {
+    return Intl.message(
+      'Allow location for Safini to see where you are.',
+      name: 'mapMyLocationDenied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on location on your phone to see where you are.`
+  String get mapMyLocationOff {
+    return Intl.message(
+      'Turn on location on your phone to see where you are.',
+      name: 'mapMyLocationOff',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't find where you are. Try again in a minute.`
+  String get mapMyLocationUnknown {
+    return Intl.message(
+      'Couldn\'t find where you are. Try again in a minute.',
+      name: 'mapMyLocationUnknown',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

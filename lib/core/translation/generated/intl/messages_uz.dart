@@ -2126,6 +2126,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "mapLoadFailed": MessageLookupByLibrary.simpleMessage(
       "Xaritani yuklab boʻlmadi. Internetni tekshiring.",
     ),
+    "mapMyLocation": MessageLookupByLibrary.simpleMessage("Mening joylashuvim"),
+    "mapMyLocationDenied": MessageLookupByLibrary.simpleMessage(
+      "Qayerdaligingizni koʻrish uchun Safini’ga joylashuvga ruxsat bering.",
+    ),
+    "mapMyLocationOff": MessageLookupByLibrary.simpleMessage(
+      "Qayerdaligingizni koʻrish uchun telefonda joylashuvni yoqing.",
+    ),
+    "mapMyLocationUnknown": MessageLookupByLibrary.simpleMessage(
+      "Qayerdaligingizni aniqlab boʻlmadi. Bir daqiqadan soʻng urinib koʻring.",
+    ),
     "mapNoPhone": m141,
     "mapNoPoints": MessageLookupByLibrary.simpleMessage(
       "Bu kun uchun hali joylar yoʻq.",

@@ -1404,5 +1404,9 @@
   "mapUnavailable": "Peta tidak tersedia di versi Safini ini.",
   "mapSaveFailed": "Gagal menyimpan. Periksa koneksi dan coba lagi.",
   "mapLoadFailed": "Gagal memuat peta. Periksa koneksi.",
-  "mapAddZoneTitle": "Tempat baru"
+  "mapAddZoneTitle": "Tempat baru",
+  "mapMyLocation": "Lokasi saya",
+  "mapMyLocationDenied": "Izinkan lokasi untuk Safini agar bisa melihat di mana Anda.",
+  "mapMyLocationOff": "Nyalakan lokasi di ponsel untuk melihat di mana Anda.",
+  "mapMyLocationUnknown": "Lokasi Anda tidak ditemukan. Coba lagi sebentar lagi."
 }

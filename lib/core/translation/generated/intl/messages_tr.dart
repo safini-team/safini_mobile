@@ -2075,6 +2075,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "mapLoadFailed": MessageLookupByLibrary.simpleMessage(
       "Harita yüklenemedi. Bağlantıyı kontrol edin.",
     ),
+    "mapMyLocation": MessageLookupByLibrary.simpleMessage("Konumum"),
+    "mapMyLocationDenied": MessageLookupByLibrary.simpleMessage(
+      "Nerede olduğunuzu görmek için Safini\'ye konum izni verin.",
+    ),
+    "mapMyLocationOff": MessageLookupByLibrary.simpleMessage(
+      "Nerede olduğunuzu görmek için telefonunuzda konumu açın.",
+    ),
+    "mapMyLocationUnknown": MessageLookupByLibrary.simpleMessage(
+      "Nerede olduğunuz bulunamadı. Bir dakika sonra tekrar deneyin.",
+    ),
     "mapNoPhone": m141,
     "mapNoPoints": MessageLookupByLibrary.simpleMessage(
       "Bu gün için henüz yer yok.",
