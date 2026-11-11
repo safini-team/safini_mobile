@@ -182,6 +182,8 @@ class DsLargeTitle extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 2),
             child: Text(
               eyebrow!,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -191,7 +193,7 @@ class DsLargeTitle extends StatelessWidget {
               ),
             ),
           ),
-        Text(title, style: AppText.largeTitle),
+        _FitTitle(title),
         if (subtitle != null)
           Padding(
             padding: const EdgeInsets.only(top: 4),
@@ -209,14 +211,84 @@ class DsLargeTitle extends StatelessWidget {
       ),
       child: trailing == null && leading == null
           ? block
-          : Row(
-              crossAxisAlignment: crossAxisAlignment,
-              children: [
-                if (leading != null) ...[leading!, const SizedBox(width: 12)],
-                Expanded(child: block),
-                if (trailing != null) ...[const SizedBox(width: 12), trailing!],
-              ],
+          : LayoutBuilder(
+              builder: (context, constraints) => Row(
+                crossAxisAlignment: crossAxisAlignment,
+                children: [
+                  if (leading != null) ...[leading!, const SizedBox(width: 12)],
+                  Expanded(child: block),
+                  if (trailing != null) ...[
+                    const SizedBox(width: 12),
+                    // A wide trailing (a big coin balance, a trial pill)
+                    // shrinks on a narrow phone and leaves the title room.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: constraints.maxWidth * 0.42,
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: trailing!,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
+    );
+  }
+}
+
+/// The large title on one line: it steps down from 34px until it fits the
+/// width it has, so a long name on a small phone neither wraps mid-word nor
+/// pushes the row out. Below [_minSize] it wraps to two lines and ellipsizes.
+class _FitTitle extends StatelessWidget {
+  const _FitTitle(this.text);
+
+  final String text;
+
+  static const double _minSize = 22;
+
+  @override
+  Widget build(BuildContext context) {
+    // Measured in the inherited font, the one Text paints with.
+    final base = DefaultTextStyle.of(context).style.merge(AppText.largeTitle);
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        var style = base;
+        var fits = false;
+        if (constraints.maxWidth.isFinite) {
+          for (var size = base.fontSize!; size >= _minSize; size -= 1) {
+            style = base.copyWith(
+              fontSize: size,
+              letterSpacing: base.letterSpacing! * size / base.fontSize!,
+            );
+            final painter = TextPainter(
+              text: TextSpan(text: text, style: style),
+              textDirection: direction,
+              textScaler: scaler,
+              maxLines: 1,
+            )..layout();
+            final width = painter.width;
+            painter.dispose();
+            if (width <= constraints.maxWidth) {
+              fits = true;
+              break;
+            }
+          }
+        } else {
+          fits = true;
+        }
+        return Text(
+          text,
+          maxLines: fits ? 1 : 2,
+          overflow: TextOverflow.ellipsis,
+          style: style,
+        );
+      },
     );
   }
 }

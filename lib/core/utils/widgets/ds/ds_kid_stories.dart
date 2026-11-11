@@ -74,8 +74,19 @@ class DsKidStories extends StatelessWidget {
     final selected = kids.any((kid) => kid.id == selectedId)
         ? selectedId
         : (showEveryone ? null : kids.firstOrNull?.id);
+    // The ring, the gap and one label line. The label follows the system
+    // text size, so the row grows with it instead of overflowing.
+    final labelHeight = MediaQuery.textScalerOf(context).scale(
+          _Story.labelSize,
+        ) *
+        _Story.labelLineHeight;
     return SizedBox(
-      height: circle + 8 + 6 + 18,
+      height:
+          circle +
+          2 * (_Story._ringGap + _Story._ringWidth) +
+          _Story.labelGap +
+          labelHeight.ceilToDouble() +
+          1,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: padding,
@@ -147,6 +158,9 @@ class _Story extends StatelessWidget {
 
   static const double _ringGap = 3;
   static const double _ringWidth = 2.5;
+  static const double labelGap = 4;
+  static const double labelSize = 13;
+  static const double labelLineHeight = 1.3;
 
   @override
   Widget build(BuildContext context) {
@@ -220,15 +234,22 @@ class _Story extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: labelGap),
                 Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
+                  // A name in a fallback font (Cyrillic, Arabic, emoji) has
+                  // taller metrics. The strut keeps the line at one height.
+                  strutStyle: const StrutStyle(
+                    fontSize: labelSize,
+                    height: labelLineHeight,
+                    forceStrutHeight: true,
+                  ),
                   style: TextStyle(
-                    fontSize: 13,
-                    height: 1.3,
+                    fontSize: labelSize,
+                    height: labelLineHeight,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                     letterSpacing: -0.08,
                     color: labelColor,
