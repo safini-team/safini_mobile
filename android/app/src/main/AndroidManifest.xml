@@ -64,6 +64,22 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="safini" android:host="children"/>
             </intent-filter>
+            <!-- An invite link a parent shared: https://safini.fun/join/<kind>/<code>.
+                 Verified against safini.fun/.well-known/assetlinks.json; until
+                 that file is served the link opens the browser, whose page
+                 hands over through safini://join/... instead. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="safini.fun" android:pathPrefix="/join/"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="safini" android:host="join"/>
+            </intent-filter>
         </activity>
 
         <!-- Every push names its channel; MainActivity creates them all

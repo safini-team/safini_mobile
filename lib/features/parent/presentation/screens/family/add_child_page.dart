@@ -9,6 +9,8 @@ import 'package:safini/core/theme/app_shadows.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/di/injection.dart';
+import 'package:safini/core/invites/invite_link.dart';
+import 'package:safini/core/invites/invite_share.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/fini/data/fini_repository.dart';
@@ -164,12 +166,30 @@ class _AddChildPageState extends State<AddChildPage> {
             text: s.waitingForPhone(name),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
-          child: DsPrimaryButton(
-            label: s.goToMyFamily,
-            onTap: () => context.router.maybePop(true),
+        // The kid's phone is rarely in the parent's hand: send it the link.
+        if (code != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
+            child: Builder(
+              builder: (button) => DsPrimaryButton(
+                key: const ValueKey('share-child-invite'),
+                label: s.sendCodeToPhone(name),
+                onTap: () =>
+                    shareInvite(button, InviteLink(InviteKind.child, code)),
+              ),
+            ),
           ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(18, code != null ? 9 : 16, 18, 0),
+          child: code != null
+              ? DsPrimaryButton.secondary(
+                  label: s.goToMyFamily,
+                  onTap: () => context.router.maybePop(true),
+                )
+              : DsPrimaryButton(
+                  label: s.goToMyFamily,
+                  onTap: () => context.router.maybePop(true),
+                ),
         ),
       ],
     );

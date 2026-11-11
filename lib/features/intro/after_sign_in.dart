@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/core/di/injection.dart';
+import 'package:safini/core/invites/pending_invite.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
 import 'package:safini/features/intro/intro_store.dart';
@@ -17,6 +18,14 @@ Future<void> routeSignedIn(BuildContext context, String? accountType) async {
   final router = context.router;
   final store = getIt.isRegistered<IntroStore>() ? getIt<IntroStore>() : null;
   await store?.markSignedIn();
+
+  // A tapped invite link comes first, whoever is signed in: its screen
+  // either asks them to accept or says why this account cannot.
+  if (hasPendingInvite()) {
+    router.replaceAll([const NamedRoute('invite')]);
+    return;
+  }
+
   final pending = store?.pending;
   final wantsChild = store?.wantsChild ?? false;
   if (wantsChild) await store?.setWantsChild(false);
@@ -64,6 +73,9 @@ Future<void> routeSignedIn(BuildContext context, String? accountType) async {
       }
   }
 }
+
+bool hasPendingInvite() =>
+    getIt.isRegistered<PendingInvite>() && getIt<PendingInvite>().hasPending;
 
 /// A hard paywall was left open (SAF-302): it comes back unless the family
 /// got Pro since, from this phone or another parent.

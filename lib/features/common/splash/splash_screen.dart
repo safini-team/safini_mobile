@@ -86,7 +86,11 @@ class _SplashScreenState extends State<SplashScreen>
       case AuthSessionStatus.signInError:
         // Signed out always opens the onboarding, even on a phone someone
         // signed in on before (SAF-306); its welcome links to sign-in.
-        context.router.replace(const NamedRoute('intro'));
+        // Except with an invite link in hand: that screen says what the
+        // link is for before asking anyone to sign in.
+        context.router.replace(
+          NamedRoute(hasPendingInvite() ? 'invite' : 'intro'),
+        );
         break;
 
       case AuthSessionStatus.authenticated:
