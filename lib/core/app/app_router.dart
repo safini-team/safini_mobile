@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/core/config/platform_support.dart';
 import 'package:safini/core/di/injection.dart';
+import 'package:safini/core/invites/invite_link.dart';
+import 'package:safini/core/invites/pending_invite.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
 import 'package:safini/core/notifications/push_event.dart';
 import 'package:safini/features/common/auth/presentation/pages/child_coming_soon_page.dart';
@@ -16,6 +18,7 @@ import 'package:safini/features/common/profile/presentation/pages/edit_profile_p
 import 'package:safini/features/common/splash/splash_screen.dart';
 import 'package:safini/features/child/presentation/screens/main/child_main_screen.dart';
 import 'package:safini/features/intro/intro_page.dart';
+import 'package:safini/features/invites/invite_page.dart';
 import 'package:safini/features/intro/intro_setup_page.dart';
 import 'package:safini/features/intro/kid_phone_page.dart';
 import 'package:safini/features/intro/trial_flow_page.dart';
@@ -89,6 +92,11 @@ class AppRouter {
         builder: (context, data) => const EnterInviteCodePage(),
       ),
       NamedRouteDef(
+        name: 'invite',
+        path: '/invite',
+        builder: (context, data) => const InvitePage(),
+      ),
+      NamedRouteDef(
         name: 'editProfile',
         path: '/edit-profile',
         builder: (context, data) => const EditProfilePage(),
@@ -148,8 +156,23 @@ class AppRouter {
   }
 
   DeepLink _deepLink(PlatformDeepLink deepLink) {
-    final path = protectionRouteFor(deepLink.uri);
+    final path =
+        protectionRouteFor(deepLink.uri) ?? inviteRouteFor(deepLink.uri);
     return path == null ? deepLink : DeepLink.path(path);
+  }
+
+  /// An invite link (`https://safini.fun/join/<kind>/<code>`) is parked and
+  /// enters through the splash screen like a tapped alert: only the splash
+  /// knows whether this phone is signed in. The confirm screen takes it from
+  /// there; the link itself never joins anyone.
+  ///
+  /// Returns null for every other link.
+  @visibleForTesting
+  static String? inviteRouteFor(Uri uri) {
+    final invite = InviteLink.parse(uri);
+    if (invite == null) return null;
+    getIt<PendingInvite>().park(invite);
+    return '/';
   }
 
   /// `safini://children/<id>/protection` always enters through the splash

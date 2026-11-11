@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:safini/core/invites/invite_link.dart';
+import 'package:safini/core/invites/invite_share.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_shadows.dart';
@@ -7,7 +9,6 @@ import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/parent/presentation/screens/family/parent_family_view.dart';
-import 'package:share_plus/share_plus.dart';
 
 /// What the caller should do after the sheet closes.
 enum FamilySheetAction { none, editProfile, editChild, removeParent, removeChild }
@@ -129,11 +130,23 @@ class _ParentSheetState extends State<_ParentSheet> {
           ),
         ],
         const SizedBox(height: 14),
-        DsPrimaryButton(
-          label: _code != null ? s.doneAction : s.createAnInviteCode,
-          busy: _busy,
-          onTap: _makeCode,
-        ),
+        if (_code != null) ...[
+          Builder(
+            builder: (button) => DsPrimaryButton(
+              key: const ValueKey('share-parent-invite'),
+              label: s.shareInviteLink,
+              onTap: () =>
+                  shareInvite(button, InviteLink(InviteKind.parent, _code!)),
+            ),
+          ),
+          const SizedBox(height: 9),
+          DsPrimaryButton.secondary(label: s.doneAction, onTap: _makeCode),
+        ] else
+          DsPrimaryButton(
+            label: s.createAnInviteCode,
+            busy: _busy,
+            onTap: _makeCode,
+          ),
         if (widget.parent.isYou) ...[
           const SizedBox(height: 9),
           DsPrimaryButton.secondary(
@@ -162,10 +175,6 @@ class _ParentSheetState extends State<_ParentSheet> {
 /// `String?` lost the reason, so a refusal (the backend will not issue a code
 /// for a child who is already connected) showed up as nothing happening.
 typedef InviteCodeResult = ({String? code, String? error});
-
-/// Where the kid's phone gets Safini: the right store for whatever phone
-/// opens it.
-const kidInstallLink = 'https://safini.fun/get';
 
 /// [freshCode] asks for a code as the sheet opens, for a setup reminder tap.
 Future<FamilySheetAction?> showChildSheet(
@@ -214,19 +223,26 @@ class _ChildSheetState extends State<_ChildSheet> {
     if (widget.freshCode) _makeCode();
   }
 
-  /// The parent rarely has the kid's phone in hand: send the link and the
-  /// code to it instead, through whatever messenger they use.
-  Future<void> _send(BuildContext button) async {
-    final box = button.findRenderObject() as RenderBox?;
-    final text = S.of(context).pairingShareText(kidInstallLink, _code!);
-    await SharePlus.instance.share(
-      ShareParams(
-        text: text,
-        sharePositionOrigin: box == null
-            ? null
-            : box.localToGlobal(Offset.zero) & box.size,
-      ),
-    );
+  /// Keeps hold of the send button while the sheet grows a code panel above
+  /// it, so the share sheet can still be anchored to it afterwards.
+  final _sendButton = GlobalKey();
+  bool _sending = false;
+
+  /// The parent rarely has the kid's phone in hand: send the invite link to
+  /// it instead, through whatever messenger they use. A child who has no
+  /// code yet gets one first, so sending is a single tap.
+  Future<void> _send() async {
+    if (_sending || _busy) return;
+    if (_code == null) {
+      setState(() => _sending = true);
+      await _makeCode();
+      if (!mounted) return;
+      setState(() => _sending = false);
+      if (_code == null) return;
+    }
+    final button = _sendButton.currentContext ?? context;
+    if (!button.mounted) return;
+    await shareInvite(button, InviteLink(InviteKind.child, _code!));
   }
 
   Future<void> _makeCode() async {
@@ -321,15 +337,22 @@ class _ChildSheetState extends State<_ChildSheet> {
           DsFootnote(_error!, top: 0),
         ],
         const SizedBox(height: 14),
-        if (_code != null && !child.paired) ...[
-          Builder(
-            builder: (button) => DsPrimaryButton(
-              label: s.sendCodeToPhone(child.name),
-              onTap: () => _send(button),
-            ),
+        // A child whose phone is not connected yet: sending the link is the
+        // first thing offered, before any code is on screen.
+        if (!child.paired) ...[
+          DsPrimaryButton(
+            key: _sendButton,
+            label: s.sendCodeToPhone(child.name),
+            busy: _sending,
+            onTap: _send,
           ),
           const SizedBox(height: 9),
-          DsPrimaryButton.secondary(label: s.doneAction, onTap: _makeCode),
+          DsPrimaryButton.secondary(
+            label: _code != null ? s.doneAction : s.reconnectWithCode,
+            busy: _busy && !_sending,
+            enabled: !_sending,
+            onTap: _makeCode,
+          ),
         ] else
           DsPrimaryButton(
             label: _code != null ? s.doneAction : s.reconnectWithCode,

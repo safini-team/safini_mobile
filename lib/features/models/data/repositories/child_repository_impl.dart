@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:injectable/injectable.dart';
 import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
+import 'package:safini/core/invites/invite_failure.dart';
 import 'package:safini/core/config/supabase_config.dart';
 import 'package:safini/core/network/authenticated_http_client.dart';
 import 'package:safini/core/utils/constants/app_constants.dart';
@@ -87,6 +88,10 @@ class ChildRepositoryImpl implements IChildRepository {
     };
 
     final message = _extractErrorMessage(response.body, fallback);
+    final invite = InviteError.fromHeader(
+      response.headers[InviteError.header],
+    );
+    if (invite != null) return Left(InviteFailure(invite, message));
     if (response.statusCode == 409 || response.statusCode == 422) {
       return Left(ValidationFailure(message));
     }

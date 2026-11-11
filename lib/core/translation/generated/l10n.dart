@@ -3420,10 +3420,10 @@ class S {
     );
   }
 
-  /// `Install Safini: {link}\nOpen it, choose "I'm a kid" and enter the code {code}.`
+  /// `Open this link on your phone to connect it to Safini: {link}\nIf it asks for a code, choose "I'm a kid" and enter {code}.`
   String pairingShareText(Object link, Object code) {
     return Intl.message(
-      'Install Safini: $link\nOpen it, choose "I\'m a kid" and enter the code $code.',
+      'Open this link on your phone to connect it to Safini: $link\nIf it asks for a code, choose "I\'m a kid" and enter $code.',
       name: 'pairingShareText',
       desc: '',
       args: [link, code],
@@ -12611,6 +12611,171 @@ class S {
     return Intl.message(
       'Couldn\'t find where you are. Try again in a minute.',
       name: 'mapMyLocationUnknown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Join our family on Safini: {link}\nIf it asks for a code, enter {code}. The invite is valid for 24 hours.`
+  String parentInviteShareText(Object link, Object code) {
+    return Intl.message(
+      'Join our family on Safini: $link\nIf it asks for a code, enter $code. The invite is valid for 24 hours.',
+      name: 'parentInviteShareText',
+      desc: '',
+      args: [link, code],
+    );
+  }
+
+  /// `Share invite link`
+  String get shareInviteLink {
+    return Intl.message(
+      'Share invite link',
+      name: 'shareInviteLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connect this phone to your family?`
+  String get inviteChildTitle {
+    return Intl.message(
+      'Connect this phone to your family?',
+      name: 'inviteChildTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This becomes a child's phone. A parent will set screen time limits and tasks for it.`
+  String get inviteChildBody {
+    return Intl.message(
+      'This becomes a child\'s phone. A parent will set screen time limits and tasks for it.',
+      name: 'inviteChildBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Join this family as a parent?`
+  String get inviteParentTitle {
+    return Intl.message(
+      'Join this family as a parent?',
+      name: 'inviteParentTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You will see the children, their tasks and screen time, and can change the rules.`
+  String get inviteParentBody {
+    return Intl.message(
+      'You will see the children, their tasks and screen time, and can change the rules.',
+      name: 'inviteParentBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invite code`
+  String get inviteCodeCaption {
+    return Intl.message(
+      'Invite code',
+      name: 'inviteCodeCaption',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connect this phone`
+  String get inviteConnectAction {
+    return Intl.message(
+      'Connect this phone',
+      name: 'inviteConnectAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Join the family`
+  String get inviteJoinAction {
+    return Intl.message(
+      'Join the family',
+      name: 'inviteJoinAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in to continue`
+  String get inviteSignInAction {
+    return Intl.message(
+      'Sign in to continue',
+      name: 'inviteSignInAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not now`
+  String get inviteNotNow {
+    return Intl.message('Not now', name: 'inviteNotNow', desc: '', args: []);
+  }
+
+  /// `This account is already in a family, so it can't join another one.`
+  String get inviteAlreadyParent {
+    return Intl.message(
+      'This account is already in a family, so it can\'t join another one.',
+      name: 'inviteAlreadyParent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This account is a parent. Open the link on the child's phone instead.`
+  String get inviteParentOnChildLink {
+    return Intl.message(
+      'This account is a parent. Open the link on the child\'s phone instead.',
+      name: 'inviteParentOnChildLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This phone is already connected as a child's phone.`
+  String get inviteAlreadyChild {
+    return Intl.message(
+      'This phone is already connected as a child\'s phone.',
+      name: 'inviteAlreadyChild',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This invite has expired or was already used. Ask for a new one.`
+  String get inviteExpired {
+    return Intl.message(
+      'This invite has expired or was already used. Ask for a new one.',
+      name: 'inviteExpired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't use this invite right now. Try again in a moment.`
+  String get inviteFailed {
+    return Intl.message(
+      'Couldn\'t use this invite right now. Try again in a moment.',
+      name: 'inviteFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This family needs Safini Pro to add another parent. Ask the parent who invited you.`
+  String get inviteFamilyFull {
+    return Intl.message(
+      'This family needs Safini Pro to add another parent. Ask the parent who invited you.',
+      name: 'inviteFamilyFull',
       desc: '',
       args: [],
     );

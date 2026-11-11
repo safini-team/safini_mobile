@@ -10,6 +10,7 @@ import 'package:safini/core/app_icons/app_icon_cache.dart';
 import 'package:safini/core/code_push/code_push_info.dart';
 import 'package:safini/core/config/supabase_config.dart';
 import 'package:safini/core/feature_flags/feature_flags_client.dart';
+import 'package:safini/core/invites/pending_invite.dart';
 import 'package:safini/core/feature_flags/feature_flags_service.dart';
 import 'package:safini/core/network/dio_network.dart';
 import 'package:safini/core/notifications/push_service.dart';
@@ -99,6 +100,17 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
 
   if (!getIt.isRegistered<PushDeepLinks>()) {
     getIt.registerLazySingleton<PushDeepLinks>(PushDeepLinks.new);
+  }
+
+  // The invite from a tapped link, until it is accepted or declined.
+  if (!getIt.isRegistered<PendingInvite>()) {
+    getIt.registerLazySingleton<PendingInvite>(
+      () => PendingInvite(
+        getIt.isRegistered<SharedPreferences>()
+            ? getIt<SharedPreferences>()
+            : null,
+      ),
+    );
   }
 
   // Both shells: the parent prices prizes, the child asks for them.

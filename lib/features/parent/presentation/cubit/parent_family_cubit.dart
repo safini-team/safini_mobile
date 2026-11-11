@@ -165,7 +165,8 @@ class ParentFamilyCubit extends Cubit<ParentFamilyState> {
     );
   }
 
-  Future<void> joinFamily(String inviteCode) async {
+  /// Returns why the code was refused, or null once the family is joined.
+  Future<Failure?> joinFamily(String inviteCode) async {
     final registrationUser = _unregisteredUser();
     final code = inviteCode.trim().replaceAll(RegExp(r'\s+'), '').toUpperCase();
     if (code.isEmpty) {
@@ -179,7 +180,7 @@ class ParentFamilyCubit extends Cubit<ParentFamilyState> {
           keepFamily: true,
         ),
       );
-      return;
+      return const ValidationFailure('Invite code is required.');
     }
     if (code.length != 4) {
       emit(
@@ -192,7 +193,9 @@ class ParentFamilyCubit extends Cubit<ParentFamilyState> {
           keepFamily: true,
         ),
       );
-      return;
+      return const ValidationFailure(
+        'Invite code must be exactly 4 characters.',
+      );
     }
 
     await _persistStage(ParentFamilyStage.join);
@@ -210,14 +213,19 @@ class ParentFamilyCubit extends Cubit<ParentFamilyState> {
 
     final joinResult = await _controller.joinFamily(code);
 
+    Failure? refused;
     await joinResult.fold(
-      (failure) async => _handleFailure(failure, stage: ParentFamilyStage.join),
+      (failure) async {
+        refused = failure;
+        await _handleFailure(failure, stage: ParentFamilyStage.join);
+      },
       (family) async {
         await _saveFamily(family);
         unawaited(_trackRegistration(registrationUser));
         await _refreshCurrentFamily(afterFlow: ParentFamilyStage.join);
       },
     );
+    return refused;
   }
 
   String? _unregisteredUser() {

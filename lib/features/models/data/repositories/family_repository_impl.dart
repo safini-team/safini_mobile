@@ -5,6 +5,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:injectable/injectable.dart';
+import 'package:safini/core/invites/invite_failure.dart';
 import 'package:safini/core/config/supabase_config.dart';
 import 'package:safini/core/network/authenticated_http_client.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
@@ -309,6 +310,10 @@ class FamilyRepositoryImpl implements IFamilyRepository {
         response.headers[FreeLimit.header],
       );
       if (limit != null) return Left(FreeLimitFailure(limit, message));
+      final invite = InviteError.fromHeader(
+        response.headers[InviteError.header],
+      );
+      if (invite != null) return Left(InviteFailure(invite, message));
       if (response.statusCode == 400 ||
           response.statusCode == 404 ||
           response.statusCode == 409 ||

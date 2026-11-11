@@ -4,6 +4,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:safini/core/invites/invite_link.dart';
+import 'package:safini/core/invites/invite_share.dart';
 import 'package:safini/core/app/locale_cubit.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/notifications/on_push.dart';
@@ -360,7 +362,19 @@ class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
             const SizedBox(height: 18),
             DsCodePanel(caption: s.inviteCodeValid, code: invite.inviteCode),
             const SizedBox(height: 18),
-            DsPrimaryButton(
+            // The other parent is rarely in the room: send them the link.
+            Builder(
+              builder: (button) => DsPrimaryButton(
+                key: const ValueKey('share-parent-invite'),
+                label: s.shareInviteLink,
+                onTap: () => shareInvite(
+                  button,
+                  InviteLink(InviteKind.parent, invite.inviteCode),
+                ),
+              ),
+            ),
+            const SizedBox(height: 9),
+            DsPrimaryButton.secondary(
               label: s.doneAction,
               onTap: () => Navigator.of(context).pop(),
             ),
