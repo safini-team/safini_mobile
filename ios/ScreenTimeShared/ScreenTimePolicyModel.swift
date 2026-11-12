@@ -14,6 +14,63 @@ struct ScreenTimePolicy: Codable, Equatable {
   let global_limit_minutes: Int?
   let bonus_expires_at: String
   let apps: [Rule]
+  /// Bedtime, school hours, dinner (SAF-277). Absent from older API builds.
+  var windows: [Window]? = nil
+
+  struct Window: Codable, Equatable {
+    let intent: String?
+    let start: String
+    let end: String
+    /// Mon=1, Tue=2, Wed=4 ... Sun=64.
+    var days: Int? = nil
+
+    static func minutes(_ time: String) -> Int? {
+      let parts = time.split(separator: ":").prefix(2).compactMap { Int($0) }
+      guard parts.count == 2, (0..<24).contains(parts[0]), (0..<60).contains(parts[1]) else { return nil }
+      return parts[0] * 60 + parts[1]
+    }
+  }
+
+  /// One repeating daily wake-up per distinct start/end pair. The weekday is
+  /// decided by `activeWindow`, so a five-day window costs one of the 20
+  /// activities Apple allows, and Apple rejects intervals under 15 minutes.
+  struct WindowSchedule: Equatable {
+    let start: Int
+    let end: Int
+    var name: String { "safini.window.\(start)-\(end)" }
+  }
+  var windowSchedules: [WindowSchedule] {
+    var seen = Set<String>()
+    return (windows ?? []).compactMap { window -> WindowSchedule? in
+      guard let start = Window.minutes(window.start), let end = Window.minutes(window.end) else { return nil }
+      let schedule = WindowSchedule(start: start, end: end)
+      guard (end - start + 1440) % 1440 >= 15, seen.insert(schedule.name).inserted else { return nil }
+      return schedule
+    }.sorted { ($0.start, $0.end) < ($1.start, $1.end) }.prefix(19).map { $0 }
+  }
+
+  /// Same rules as the API's `fini/windows.py` and Android's `TimeWindows`:
+  /// the start minute is in, the end minute out; an overnight window belongs
+  /// to the day it starts; when two overlap, the later end wins.
+  func activeWindow(at now: Date) -> (window: Window, end: Date)? {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = timeZone
+    let today = calendar.startOfDay(for: now)
+    var found: (window: Window, end: Date)?
+    for window in windows ?? [] {
+      guard let start = Window.minutes(window.start), let end = Window.minutes(window.end) else { continue }
+      for offset in [-1, 0] {
+        guard let day = calendar.date(byAdding: .day, value: offset, to: today),
+              (window.days ?? 127) & (1 << ((calendar.component(.weekday, from: day) + 5) % 7)) != 0,
+              let endDay = calendar.date(byAdding: .day, value: end > start ? 0 : 1, to: day),
+              let from = calendar.date(bySettingHour: start / 60, minute: start % 60, second: 0, of: day),
+              let to = calendar.date(bySettingHour: end / 60, minute: end % 60, second: 0, of: endDay),
+              now >= from, now < to, found.map({ to > $0.end }) ?? true else { continue }
+        found = (window, to)
+      }
+    }
+    return found
+  }
 
   // Retained price/rule metadata can be inactive. Only apps whose access can
   // currently be restricted need a token; an aggregate cap covers every rule.

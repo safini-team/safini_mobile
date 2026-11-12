@@ -76,7 +76,8 @@ class RunnerTests: XCTestCase {
         XCTAssertNotNil(UIImage(contentsOfFile: bundle.bundlePath + "/shield-mascot.png"))
         for language in ["en", "ru", "uz", "ky", "kk"] {
           let locale = try XCTUnwrap(Bundle(path: bundle.bundlePath + "/\(language).lproj"))
-          for key in ["shield.title", "shield.body", "shield.close", "shield.open", "shield.app", "shield.website"] {
+          for key in ["shield.title", "shield.body", "shield.close", "shield.open", "shield.app", "shield.website",
+            "shield.window.title", "shield.window.body"] {
             XCTAssertNotEqual(locale.localizedString(forKey: key, value: nil, table: nil), key)
           }
         }

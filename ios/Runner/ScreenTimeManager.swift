@@ -137,6 +137,7 @@ final class ScreenTimeManager {
       mappings[slug] = selection
     }
     shared.inventorySelections = mappings
+    shared.alwaysAllowed = Set(alwaysAllowed.compactMap { inventoryTokens[$0] })
     shared.inventoryChildId = childId
     shared.inventoryAvailable = true
     inventoryTokens = [:]
@@ -271,6 +272,7 @@ extension ScreenTimeManager {
           Set(incoming.apps.map(\.app_slug)).count == incoming.apps.count,
           incoming.apps.allSatisfy({ !$0.app_slug.isEmpty && $0.daily_limit_minutes >= 0 && $0.bonus_minutes >= 0 }),
           incoming.global_limit_minutes.map({ $0 >= 0 && $0 <= 1440 }) ?? true,
+          (incoming.windows?.count ?? 0) <= 50,
           TimeZone(identifier: incoming.family_timezone) != nil else {
       throw NSError(domain: "Safini", code: 1, userInfo: [NSLocalizedDescriptionKey: "Invalid Screen Time policy."])
     }
@@ -296,10 +298,11 @@ extension ScreenTimeManager {
     shared.selections = mapped
     shared.policy = incoming
     guard authorized else { return }
+    shared.installWindowMonitoring()
     if shared.allApplications.isEmpty {
       // Retained selections still need cleanup when their rules are disabled.
       shared.clearMonitoringForSavedSelections()
-      shared.defaults.set(false, forKey: "shieldActive")
+      shared.refreshShields()
       return
     }
     if previous != incoming || mappingsChanged || !DeviceActivityCenter().activities.contains(ScreenTimeStore.activity) {

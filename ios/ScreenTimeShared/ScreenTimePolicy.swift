@@ -10,6 +10,12 @@ final class ScreenTimeStore {
   static let group = "group.com.safini.app"
   static let activity = DeviceActivityName("safini.daily")
   static let managed = ManagedSettingsStore(named: .init("safini.rules"))
+  /// Time windows rest every app from their own store, so a window that ends
+  /// never lifts a parent's per-app shield and the reverse.
+  static let windowStore = ManagedSettingsStore(named: .init("safini.windows"))
+  static func isWindow(_ activity: DeviceActivityName) -> Bool {
+    activity.rawValue.hasPrefix("safini.window.")
+  }
   let defaults: UserDefaults
   init() { defaults = UserDefaults(suiteName: Self.group)! }
 
@@ -32,6 +38,15 @@ final class ScreenTimeStore {
   var inventoryAvailable: Bool {
     get { defaults.bool(forKey: "inventoryAvailable") && inventoryChildId == policy?.child_id }
     set { defaults.set(newValue, forKey: "inventoryAvailable") }
+  }
+  /// Phone, Messages and Settings, known only after an app inventory.
+  var alwaysAllowed: Set<ApplicationToken> {
+    get { defaults.data(forKey: "alwaysAllowed").flatMap { try? JSONDecoder().decode(FamilyActivitySelection.self, from: $0) }?.applicationTokens ?? [] }
+    set {
+      var selection = FamilyActivitySelection()
+      selection.applicationTokens = newValue
+      defaults.set(try? JSONEncoder().encode(selection), forKey: "alwaysAllowed")
+    }
   }
   var requiredAppSlugs: Set<String> {
     policy?.requiredAppSlugs(installedSlugs: inventoryAvailable ? Set(inventorySelections.keys) : nil) ?? []
@@ -75,7 +90,31 @@ final class ScreenTimeStore {
     }
     Self.managed.shield.applications = blocked.isEmpty ? nil : blocked
     Self.managed.shield.applicationCategories = nil
-    defaults.set(!blocked.isEmpty, forKey: "shieldActive")
+    let resting = policy.activeWindow(at: now) != nil
+    Self.windowStore.shield.applicationCategories = resting ? .all(except: alwaysAllowed) : nil
+    defaults.set(!blocked.isEmpty || resting, forKey: "shieldActive")
+  }
+  /// The schedules only wake the monitor; `refreshShields` decides from the
+  /// policy whether a window is on, so overlaps and weekdays need no state.
+  /// Nothing is sent to the system agent while no window was ever registered.
+  func installWindowMonitoring() {
+    let schedules = policy?.windowSchedules ?? []
+    let zone = policy?.timeZone ?? .gmt
+    let wanted = schedules.isEmpty ? [] : schedules.map(\.name) + [zone.identifier]
+    let registered = defaults.stringArray(forKey: "windowActivities") ?? []
+    guard wanted != registered else { return }
+    let center = DeviceActivityCenter()
+    center.stopMonitoring(registered.dropLast().map { DeviceActivityName($0) })
+    for schedule in schedules {
+      var start = DateComponents(hour: schedule.start / 60, minute: schedule.start % 60, second: 0)
+      var end = DateComponents(hour: schedule.end / 60, minute: schedule.end % 60, second: 0)
+      start.timeZone = zone
+      end.timeZone = zone
+      // A window Apple refuses to schedule still rests apps whenever Safini refreshes.
+      try? center.startMonitoring(DeviceActivityName(schedule.name),
+        during: DeviceActivitySchedule(intervalStart: start, intervalEnd: end, repeats: true))
+    }
+    defaults.set(wanted, forKey: "windowActivities")
   }
   func installMonitoring() throws {
     guard let policy else { return }
@@ -114,6 +153,10 @@ final class ScreenTimeStore {
   }
   func resetAfterRevocation() {
     clearMonitoringForSavedSelections()
+    if let registered = defaults.stringArray(forKey: "windowActivities"), !registered.isEmpty {
+      DeviceActivityCenter().stopMonitoring(registered.dropLast().map { DeviceActivityName($0) })
+      Self.windowStore.clearAllSettings()
+    }
     defaults.removePersistentDomain(forName: Self.group)
   }
 }

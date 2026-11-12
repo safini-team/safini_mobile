@@ -4,3 +4,5 @@
 "shield.open" = "Safini’ni ochish";
 "shield.app" = "Bu ilova";
 "shield.website" = "Bu sayt";
+"shield.window.title" = "Ekranlar dam olyapti";
+"shield.window.body" = "Ekransiz vaqt tugagach, ilovalar qaytadi. Qachonligini bilish uchun Safini’ni och.";
