@@ -180,9 +180,10 @@ class ParentTasksView extends StatelessWidget {
             child: DsKidStories(
               everyoneLabel: s.scopeEveryone,
               addLabel: s.addShort,
-              selectedId: data.chips.any(
-                (chip) => chip.hasAvatar && chip.key == data.selectedScope,
-              )
+              selectedId:
+                  data.chips.any(
+                    (chip) => chip.hasAvatar && chip.key == data.selectedScope,
+                  )
                   ? data.selectedScope
                   : null,
               kids: [
@@ -320,10 +321,7 @@ class _Day extends StatelessWidget {
                 day.summary,
                 maxLines: 1,
                 style: AppText.caption
-                    .copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textTertiary,
-                    )
+                    .copyWith(color: AppColors.textTertiary)
                     .nums,
               ),
             ],
@@ -396,10 +394,7 @@ class _Group extends StatelessWidget {
                       softWrap: false,
                       textAlign: TextAlign.right,
                       style: AppText.caption
-                          .copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textTertiary,
-                          )
+                          .copyWith(color: AppColors.textTertiary)
                           .nums,
                     ),
                   ),
@@ -468,7 +463,6 @@ class _TaskRow extends StatelessWidget {
                             key: ValueKey('task-fini-${row.id}'),
                             style: AppText.metaSm.copyWith(
                               color: AppColors.primary,
-                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),

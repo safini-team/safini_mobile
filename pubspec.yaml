@@ -74,6 +74,24 @@ flutter:
     # Illustrated avatar characters (SAF-201): assets/avatar/characters/char_NN.webp
     - assets/avatar/characters/
 
+  # Inter (SIL OFL 1.1, assets/fonts/inter/OFL.txt) stands in for SF Pro on
+  # Android, where the system Roboto reads wider and heavier than the
+  # artboards. iOS keeps the native SF Pro. Subset to Latin, Latin Extended
+  # and Cyrillic (EN / UZ / RU) - see AppText.androidFamily.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/inter/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/inter/Inter-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/inter/Inter-ExtraBold.ttf
+          weight: 800
+
 flutter_launcher_icons:
   android: true
   ios: true

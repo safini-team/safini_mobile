@@ -710,7 +710,7 @@ class _TruthBoard extends StatelessWidget {
         Text(
           s.introHonest,
           textAlign: TextAlign.center,
-          style: AppText.subtitle.copyWith(fontWeight: FontWeight.w600),
+          style: AppText.subtitle,
         ),
         const SizedBox(height: 18),
         DsCard(
