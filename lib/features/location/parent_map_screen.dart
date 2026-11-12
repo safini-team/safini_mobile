@@ -1,4 +1,7 @@
+import 'dart:io' show Platform;
+
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -113,6 +116,7 @@ typedef MyLocator = Future<(MyLocation, LatLng?)> Function();
 /// is shown on this phone only and never sent anywhere.
 Future<(MyLocation, LatLng?)> locateThisPhone() async {
   const phone = AppBlockService();
+  if (!kIsWeb && Platform.isIOS) return locateThisIPhone(phone);
   if (!await phone.hasLocationPermission()) {
     await phone.requestLocationPermission();
     // The system dialog answers asynchronously; wait for it.
@@ -125,6 +129,26 @@ Future<(MyLocation, LatLng?)> locateThisPhone() async {
   if (!await phone.isLocationEnabled()) return (MyLocation.off, null);
   try {
     final here = await phone.currentLocation();
+    if (here == null) return (MyLocation.unknown, null);
+    return (MyLocation.found, LatLng(here.lat, here.lng));
+  } catch (_) {
+    return (MyLocation.unknown, null);
+  }
+}
+
+/// The iPhone path: the system prompt answers through the channel, so there
+/// is nothing to poll.
+@visibleForTesting
+Future<(MyLocation, LatLng?)> locateThisIPhone(AppBlockService phone) async {
+  try {
+    var status = await phone.iosLocationStatus();
+    if (status == 'notDetermined') {
+      await phone.iosRequestLocation();
+      status = await phone.iosLocationStatus();
+    }
+    if (status == 'off') return (MyLocation.off, null);
+    if (status != 'granted') return (MyLocation.denied, null);
+    final here = await phone.iosCurrentLocation();
     if (here == null) return (MyLocation.unknown, null);
     return (MyLocation.found, LatLng(here.lat, here.lng));
   } catch (_) {

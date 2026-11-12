@@ -2,4 +2,5 @@
 "CFBundleDisplayName" = "Safini";
 "CFBundleName" = "Safini";
 "NSCameraUsageDescription" = "Safini, tamamlanan görevin fotoğrafını çekip ebeveynine kontrol ettirebilmen için kamerayı kullanır.";
+"NSLocationWhenInUseUsageDescription" = "Safini, haritada nerede olduğunuzu çocuğunuzun yanında gösterir. Konumunuz bu telefonda kalır.";
 "NSMicrophoneUsageDescription" = "Safini, ebeveynin bir göreve kısa bir sesli talimat kaydedebilmesi için mikrofonu kullanır.";

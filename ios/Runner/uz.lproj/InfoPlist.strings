@@ -2,4 +2,5 @@
 "CFBundleDisplayName" = "Safini";
 "CFBundleName" = "Safini";
 "NSCameraUsageDescription" = "Safini kameradan foydalanadi, shunda bajarilgan vazifani ota-onang tekshirishi uchun suratga olishing mumkin.";
+"NSLocationWhenInUseUsageDescription" = "Safini xaritada qayerdaligingizni farzandingiz yonida koʻrsatadi. Joylashuvingiz shu telefonda qoladi.";
 "NSMicrophoneUsageDescription" = "Safini mikrofondan foydalanadi, shunda ota-ona vazifaga qisqa ovozli koʻrsatma yozib qoʻyishi mumkin.";
