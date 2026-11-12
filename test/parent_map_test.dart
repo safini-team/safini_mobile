@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +9,7 @@ import 'package:safini/core/notifications/push_event.dart';
 import 'package:safini/core/theme/app_theme.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/design_preview_data.dart';
+import 'package:safini/features/child/data/services/app_block_service.dart';
 import 'package:safini/features/location/location_service.dart';
 import 'package:safini/features/location/parent_map_cubit.dart';
 import 'package:safini/features/location/parent_map_screen.dart';
@@ -465,6 +467,88 @@ void main() {
       );
       await tester.pump();
       expect(find.byKey(const ValueKey('today-open-map')), findsNothing);
+    });
+  });
+
+  group('my location on iPhone', () {
+    final calls = <String>[];
+
+    /// Answers the maps channel like AppDelegate: [statuses] one per
+    /// locationStatus call, [fix] for currentLocation.
+    void answer(List<String> statuses, {Object? fix}) {
+      calls.clear();
+      var asked = 0;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(AppBlockService.mapsChannel, (call) async {
+            calls.add(call.method);
+            switch (call.method) {
+              case 'locationStatus':
+                return statuses[asked++];
+              case 'currentLocation':
+                if (fix is PlatformException) throw fix;
+                return fix;
+            }
+            return null;
+          });
+    }
+
+    setUp(TestWidgetsFlutterBinding.ensureInitialized);
+    tearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(AppBlockService.mapsChannel, null),
+    );
+
+    test('asks once, then takes the fix', () async {
+      answer(['notDetermined', 'granted'], fix: {'lat': 42.87, 'lng': 74.6});
+      expect(await locateThisIPhone(const AppBlockService()), (
+        MyLocation.found,
+        const LatLng(42.87, 74.6),
+      ));
+      expect(calls, [
+        'locationStatus',
+        'requestLocationPermission',
+        'locationStatus',
+        'currentLocation',
+      ]);
+    });
+
+    test('a refusal is denied and takes no fix', () async {
+      answer(['notDetermined', 'denied']);
+      expect(
+        (await locateThisIPhone(const AppBlockService())).$1,
+        MyLocation.denied,
+      );
+      expect(calls, isNot(contains('currentLocation')));
+
+      answer(['denied']);
+      expect(
+        (await locateThisIPhone(const AppBlockService())).$1,
+        MyLocation.denied,
+      );
+      expect(calls, ['locationStatus']);
+    });
+
+    test('Location Services off never asks', () async {
+      answer(['off']);
+      expect(
+        (await locateThisIPhone(const AppBlockService())).$1,
+        MyLocation.off,
+      );
+      expect(calls, ['locationStatus']);
+    });
+
+    test('no fix or a native error is unknown', () async {
+      answer(['granted']);
+      expect(
+        (await locateThisIPhone(const AppBlockService())).$1,
+        MyLocation.unknown,
+      );
+
+      answer(['granted'], fix: PlatformException(code: 'permission'));
+      expect(
+        (await locateThisIPhone(const AppBlockService())).$1,
+        MyLocation.unknown,
+      );
     });
   });
 

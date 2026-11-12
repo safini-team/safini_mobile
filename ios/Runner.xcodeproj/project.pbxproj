@@ -35,6 +35,7 @@
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		B7A1C0DE1A2B3C4D5E6F0001 /* ScreenTimeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A1C0DE1A2B3C4D5E6F0002 /* ScreenTimeManager.swift */; };
+		B7A1C0DE1A2B3C4D5E6F00A1 /* ParentLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A1C0DE1A2B3C4D5E6F00A2 /* ParentLocator.swift */; };
 		C77590DCFCFBF8E61534C060 /* ScreenTimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 597EE795E7E9A73E2433D67C /* ScreenTimePolicy.swift */; };
 		C9C1CC725661E03E3A412579 /* ShieldConfigurationExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F57DAC5A45F3803C48A796C /* ShieldConfigurationExtension.swift */; };
 		CF56E12FA2F29E58BA8119FE /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5D5BCC3AB77E80F244F015BF /* Pods_RunnerTests.framework */; };
@@ -159,6 +160,7 @@
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9A6EF445BD00A86567E0A228 /* uz */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = uz; path = uz.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B7A1C0DE1A2B3C4D5E6F0002 /* ScreenTimeManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScreenTimeManager.swift; sourceTree = "<group>"; };
+		B7A1C0DE1A2B3C4D5E6F00A2 /* ParentLocator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ParentLocator.swift; sourceTree = "<group>"; };
 		B7A1C0DE1A2B3C4D5E6F0003 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		B855E6B06730984DE31204DD /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B8B32AB28F9B9646D87B3175 /* ShieldAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -342,6 +344,7 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				A9A49121B1EE4A158F2C8A22 /* MetaPurchaseMeasurement.swift */,
 				B7A1C0DE1A2B3C4D5E6F0002 /* ScreenTimeManager.swift */,
+				B7A1C0DE1A2B3C4D5E6F00A2 /* ParentLocator.swift */,
 				B7A1C0DE1A2B3C4D5E6F0003 /* Runner.entitlements */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				E3825DCBD285905568F1C440 /* GoogleService-Info.plist */,
@@ -786,6 +789,7 @@
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				A9A49121B1EE4A158F2C8A21 /* MetaPurchaseMeasurement.swift in Sources */,
 				B7A1C0DE1A2B3C4D5E6F0001 /* ScreenTimeManager.swift in Sources */,
+				B7A1C0DE1A2B3C4D5E6F00A1 /* ParentLocator.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				6A04C90F06C105DF8CB696E8 /* ScreenTimePolicy.swift in Sources */,
 				052ABF19137D71CCA80D9D6A /* ScreenTimeReportHost.swift in Sources */,

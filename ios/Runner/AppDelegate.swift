@@ -15,6 +15,9 @@ import UIKit
   private var metaParentMode = false
   private var metaInitialized = false
   private var metaSessionGeneration = 0
+  /// Made on the first "my location" tap, so a phone that never opens the
+  /// parent's map never creates a location manager.
+  private lazy var parentLocator = ParentLocator()
 
   override func application(
     _ application: UIApplication,
@@ -68,12 +71,20 @@ import UIKit
   /// "Map unavailable" instead of a grey GoogleMap.
   private func setUpMapsChannel(messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(name: Self.mapsChannelName, binaryMessenger: messenger)
-    channel.setMethodCallHandler { call, result in
-      guard call.method == "hasMapsKey" else {
+    channel.setMethodCallHandler { [weak self] call, result in
+      switch call.method {
+      case "hasMapsKey":
+        result(Self.mapsKey != nil)
+      case "locationStatus", "requestLocationPermission", "currentLocation":
+        guard let locator = self?.parentLocator else { result(nil); return }
+        switch call.method {
+        case "locationStatus": locator.status(result: result)
+        case "requestLocationPermission": locator.requestPermission(result: result)
+        default: locator.currentLocation(result: result)
+        }
+      default:
         result(FlutterMethodNotImplemented)
-        return
       }
-      result(Self.mapsKey != nil)
     }
   }
 

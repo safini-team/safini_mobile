@@ -2,4 +2,5 @@
 "CFBundleDisplayName" = "Safini";
 "CFBundleName" = "Safini";
 "NSCameraUsageDescription" = "Safini utilise l’appareil photo pour que tu photographies une tâche terminée que ton parent vérifiera.";
+"NSLocationWhenInUseUsageDescription" = "Safini affiche sur la carte où vous êtes, à côté de votre enfant. Votre position reste sur ce téléphone.";
 "NSMicrophoneUsageDescription" = "Safini utilise le micro pour qu’un parent puisse enregistrer une courte consigne vocale sur une tâche.";

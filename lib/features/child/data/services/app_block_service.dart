@@ -87,6 +87,27 @@ class AppBlockService {
     }
     return _todo('hasMapsKey');
   }
+
+  /// The iPhone parent's own location for the map's "my location" button.
+  /// A separate path on [mapsChannel]: the shared location methods above stay
+  /// Android-only, the child's setup relies on what they answer on iPhone.
+  /// 'granted' | 'denied' | 'notDetermined' | 'off'.
+  Future<String> iosLocationStatus() async =>
+      await mapsChannel.invokeMethod<String>('locationStatus') ?? 'denied';
+
+  /// "While using the app" only. Completes once the parent has answered.
+  Future<void> iosRequestLocation() =>
+      mapsChannel.invokeMethod<void>('requestLocationPermission');
+
+  /// One fix, shown on this phone only. Null when the phone has none.
+  Future<({double lat, double lng})?> iosCurrentLocation() async {
+    final raw = await mapsChannel.invokeMapMethod<String, double>(
+      'currentLocation',
+    );
+    if (raw == null || raw['lat'] == null || raw['lng'] == null) return null;
+    return (lat: raw['lat']!, lng: raw['lng']!);
+  }
+
   Future<bool> isConfigured(String childId) =>
       _bool('isConfigured', {'childId': childId});
   Future<bool> isRunning() => _bool('isRunning');

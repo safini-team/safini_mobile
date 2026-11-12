@@ -78,6 +78,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Safini uses the camera so you can photograph a finished task for your parent to check.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Safini shows where you are on the map, next to your child. Your location stays on this phone.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Safini uses the microphone so a parent can record a short voice instruction on a task.</string>
 	<key>SKAdNetworkItems</key>
