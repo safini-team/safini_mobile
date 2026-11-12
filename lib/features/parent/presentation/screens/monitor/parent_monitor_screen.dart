@@ -217,10 +217,11 @@ class _ParentMonitorView extends StatelessWidget {
               onOpenSettings: () =>
                   context.router.push(const NamedRoute('parentSettings')),
               onOpenNotifications: () => openParentNotifications(context),
-              // The map needs a Maps key per platform; the iPhone one comes
-              // later (SAF-362), so only Android parents get the button.
+              // The map needs a Maps key per platform (SAF-362); a build
+              // without one opens "Map unavailable".
               onOpenMap:
-                  defaultTargetPlatform == TargetPlatform.android &&
+                  (defaultTargetPlatform == TargetPlatform.android ||
+                          defaultTargetPlatform == TargetPlatform.iOS) &&
                       state.selectedChild != null
                   ? () => openParentMap(
                       context,
