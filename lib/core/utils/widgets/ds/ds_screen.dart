@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_motion.dart';
+import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
@@ -413,23 +414,41 @@ class DsNavBar extends StatelessWidget {
                   style: AppText.rowTitleStrong,
                 ),
               ),
-              SizedBox(
-                width: sideWidth,
+              // The action is a filled pill sized to its label. It used to sit
+              // in a fixed 66pt box, which broke "Сохранить" over three lines.
+              // The min width keeps the title roughly centred.
+              ConstrainedBox(
+                constraints: BoxConstraints(minWidth: sideWidth),
                 child: actionLabel == null
                     ? const SizedBox.shrink()
-                    : Pressable(
-                        onTap: onAction,
-                        scale: 0.96,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 6,
-                          ),
-                          child: Text(
-                            actionLabel!,
-                            textAlign: TextAlign.right,
-                            style: AppText.button.copyWith(
-                              color: AppColors.primary,
+                    : Align(
+                        alignment: Alignment.centerRight,
+                        widthFactor: 1,
+                        child: Pressable(
+                          onTap: onAction,
+                          scale: 0.96,
+                          child: Opacity(
+                            opacity: onAction == null ? 0.4 : 1,
+                            child: Container(
+                              key: const ValueKey('ds-nav-action'),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 7,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.primary,
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.pill,
+                                ),
+                              ),
+                              child: Text(
+                                actionLabel!,
+                                maxLines: 1,
+                                softWrap: false,
+                                style: AppText.chip.copyWith(
+                                  color: AppColors.textOnPrimary,
+                                ),
+                              ),
                             ),
                           ),
                         ),
