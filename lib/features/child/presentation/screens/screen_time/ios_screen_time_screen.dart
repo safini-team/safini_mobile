@@ -104,10 +104,29 @@ class _IosScreenTimeGateState extends State<IosScreenTimeGate>
     }
     return BlocBuilder<IosScreenTimeCubit, IosScreenTimeState>(
       bloc: cubit,
-      builder: (context, state) => state.ready
+      // Unfinished Screen Time setup never locks the child out of the app:
+      // it is offered as a banner and stays reachable from the profile.
+      builder: (context, state) => state.ready || state.checked
           ? Column(
               children: [
-                if (state.syncFailed)
+                if (!state.ready)
+                  Material(
+                    child: SafeArea(
+                      bottom: false,
+                      child: ListTile(
+                        key: const ValueKey('ios-screen-time-setup-banner'),
+                        leading: const Icon(Icons.shield_outlined),
+                        title: Text(S.of(context).iosScreenTimeSetup),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const IosScreenTimeScreen(),
+                          ),
+                        ),
+                      ),
+                    ),
+                  )
+                else if (state.syncFailed)
                   Material(
                     child: SafeArea(
                       bottom: false,
@@ -123,10 +142,8 @@ class _IosScreenTimeGateState extends State<IosScreenTimeGate>
                 Expanded(child: widget.child),
               ],
             )
-          : state.checked
-          ? const IosScreenTimeScreen(setup: true)
           // Opening: the phone has not answered yet. A blank page for a
-          // moment instead of flashing setup at a child who is set up.
+          // moment instead of flashing the banner at a child who is set up.
           : const Scaffold(),
     );
   }
@@ -149,8 +166,7 @@ String _screenTimeError(S s, String? code) => switch (code) {
 };
 
 class IosScreenTimeScreen extends StatelessWidget {
-  final bool setup;
-  const IosScreenTimeScreen({super.key, this.setup = false});
+  const IosScreenTimeScreen({super.key});
   @override
   Widget build(BuildContext context) {
     final cubit = getIt<IosScreenTimeCubit>();
@@ -159,18 +175,7 @@ class IosScreenTimeScreen extends StatelessWidget {
       bloc: cubit,
       builder: (context, state) {
         return Scaffold(
-          appBar: AppBar(
-            title: Text(s.screenTime),
-            actions: [
-              if (setup)
-                TextButton(
-                  onPressed: state.busy
-                      ? null
-                      : () => context.read<AuthSessionCubit>().signOut(),
-                  child: Text(s.logout),
-                ),
-            ],
-          ),
+          appBar: AppBar(title: Text(s.screenTime)),
           body: SafeArea(
             child: ListView(
               padding: const EdgeInsets.all(24),
