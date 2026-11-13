@@ -4,3 +4,5 @@
 "shield.open" = "Safini қолданбасын ашу";
 "shield.app" = "Бұл қолданба";
 "shield.website" = "Бұл сайт";
+"shield.window.title" = "Экрандар демалуда";
+"shield.window.body" = "Экрансыз уақыт біткенде қолданбалар қайта ашылады. Қашан екенін білу үшін Safini-ді аш.";

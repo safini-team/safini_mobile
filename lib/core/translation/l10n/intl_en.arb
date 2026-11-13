@@ -775,6 +775,8 @@
   "iosScreenTimeDone": "Done",
   "iosScreenTimeReport": "View activity report",
   "iosScreenTimeSyncHint": "Open Safini on this device to receive new parent rules. Saved limits continue while Safini is closed. Earned minutes expire at the family’s midnight; limits apply to this device.",
+  "iosUsageSharingTitle": "Share app time with my parents",
+  "iosUsageSharingBody": "Your parents see about how long you use the apps that have limits. Turn it off any time and what was shared is deleted.",
   "iosScreenTimeRetry": "Could not update Screen Time. Check your connection and permissions, then retry. Saved limits remain in effect.",
   "iosScreenTimeSync": "Sync rules and status",
   "iosScreenTimeParent": "iOS Screen Time · last reported status",

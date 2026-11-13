@@ -4,3 +4,5 @@
 "shield.open" = "افتح Safini";
 "shield.app" = "هذا التطبيق";
 "shield.website" = "هذا الموقع";
+"shield.window.title" = "الشاشات تستريح";
+"shield.window.body" = "تعود التطبيقات عند انتهاء وقت الراحة من الشاشات. افتح Safini لمعرفة الموعد.";

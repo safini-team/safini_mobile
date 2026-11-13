@@ -32,6 +32,14 @@ class Native extends ScreenTimeService {
     return status;
   }
 
+  Map<String, dynamic>? estimate;
+  final List<bool?> trackingCalls = [];
+  @override
+  Future<Map<String, dynamic>?> usageTracking({bool? enabled}) async {
+    trackingCalls.add(enabled);
+    return enabled == true ? estimate : null;
+  }
+
   /// When set, authorization throws a `ScreenTimeException` with this
   /// code when the device user cannot complete standalone authorization.
   String? authFailure;
@@ -115,6 +123,64 @@ void main() {
     cubit = IosScreenTimeCubit(native, dio);
   });
   tearDown(() => cubit.close());
+  test('app time is uploaded only after the child agreed to share it', () async {
+    native.estimate = {
+      'child_id': 'child',
+      'usage_date': '2026-11-13',
+      'family_timezone': 'Asia/Bishkek',
+      'total_minutes': 45,
+      'apps': [
+        {'app_slug': 'roblox', 'used_minutes': 30, 'private_token': 'x'},
+      ],
+    };
+    var consent = false;
+    dio.interceptors.clear();
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (request, handler) {
+          requests.add(request);
+          final sharing = request.path.endsWith('ios-usage-sharing');
+          if (sharing && request.method == 'PUT') {
+            consent = (request.data as Map)['enabled'] as bool;
+          }
+          handler.resolve(
+            Response(
+              requestOptions: request,
+              data: sharing
+                  ? {'enabled': consent, 'consent_id': consent ? 'grant' : null}
+                  : {
+                      'child_id': 'child',
+                      'apps': [
+                        {'app_slug': 'roblox', 'is_limited': true},
+                      ],
+                    },
+            ),
+          );
+        },
+      ),
+    );
+    await cubit.start('child');
+    expect(cubit.usageSharing, isFalse);
+    expect(native.trackingCalls, [false]);
+    expect(requests.where((r) => r.path.endsWith('ios-usage')), isEmpty);
+
+    await cubit.setUsageSharing(true);
+    expect(cubit.usageSharing, isTrue);
+    expect(native.trackingCalls.last, isTrue);
+    final upload = requests.singleWhere((r) => r.path.endsWith('ios-usage'));
+    final body = Map<String, dynamic>.from(upload.data as Map)
+      ..remove('source_updated_at');
+    expect(body, {
+      'consent_id': 'grant',
+      'usage_date': '2026-11-13',
+      'family_timezone': 'Asia/Bishkek',
+      'source': 'threshold_estimate',
+      'total_seconds': 2700,
+      'apps': [
+        {'app_slug': 'roblox', 'used_seconds': 1800},
+      ],
+    });
+  });
   test(
     'every authorized installed app reaches the separate endpoint and binds locally',
     () async {

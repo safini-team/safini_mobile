@@ -4,3 +4,5 @@
 "shield.open" = "Safini öffnen";
 "shield.app" = "Diese App";
 "shield.website" = "Diese Website";
+"shield.window.title" = "Bildschirme ruhen";
+"shield.window.body" = "Die Apps sind zurück, wenn die bildschirmfreie Zeit endet. Öffne Safini, um zu sehen, wann.";

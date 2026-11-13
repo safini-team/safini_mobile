@@ -643,6 +643,8 @@
   "iosScreenTimeDone": "Tayyor",
   "iosScreenTimeReport": "Faollik hisobotini ko‘rish",
   "iosScreenTimeSyncHint": "Yangi ota-ona qoidalarini olish uchun shu qurilmada Safini’ni oching. Saqlangan cheklovlar ilova yopilganda ham ishlaydi. Olingan daqiqalar oila vaqti bilan yarim tunda tugaydi; cheklovlar shu qurilmaga tegishli.",
+  "iosUsageSharingTitle": "Ilovalardagi vaqtni ota-onamga ko‘rsatish",
+  "iosUsageSharingBody": "Ota-onang limit qo‘yilgan ilovalardan taxminan qancha foydalanganingni ko‘radi. Istalgan payt o‘chirishing mumkin, ulashilgan ma’lumot o‘chiriladi.",
   "iosScreenTimeRetry": "Ekran vaqtini yangilab bo‘lmadi. Internet va ruxsatlarni tekshirib, qayta urining. Saqlangan cheklovlar amal qilishda davom etadi.",
   "iosScreenTimeSync": "Qoidalar va holatni sinxronlash",
   "iosScreenTimeParent": "iOS ekran vaqti · oxirgi holat",
