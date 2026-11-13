@@ -1994,13 +1994,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Dividido entre os apps que seu responsável gerencia",
     ),
-    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage("Em breve no iOS"),
-    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
-      "O modo criança ainda não está disponível no iPhone. Configure o Safini no celular Android da criança. O modo responsável funciona no iPhone.",
-    ),
-    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
-      "O modo criança está chegando ao iPhone",
-    ),
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Pegue mais tempo na Loja",
     ),

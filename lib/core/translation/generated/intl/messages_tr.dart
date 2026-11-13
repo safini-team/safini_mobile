@@ -1958,13 +1958,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Ebeveyninin yönettiği uygulamalar paylaşır",
     ),
-    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage("iOS\'ta yakında"),
-    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
-      "Çocuk modu henüz iPhone\'da yok. Safini\'yi çocuğunuzun Android telefonuna kurun. Ebeveyn modu iPhone\'da çalışır.",
-    ),
-    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
-      "Çocuk modu iPhone\'a geliyor",
-    ),
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Mağazadan daha fazla süre al",
     ),

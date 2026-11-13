@@ -2001,15 +2001,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Ota-onang boshqaradigan ilovalar uchun umumiy",
     ),
-    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage(
-      "iOS uchun tez orada",
-    ),
-    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
-      "Bola rejimi iPhone’da hozircha mavjud emas. Safini’ni bolaning Android telefoniga oʻrnating. Ota-ona rejimi iPhone’da ishlaydi.",
-    ),
-    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
-      "Bola rejimi tez orada iPhone’da ham boʻladi",
-    ),
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Qoʻshimcha vaqtni Doʻkondan ol",
     ),

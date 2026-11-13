@@ -1944,13 +1944,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Общее для приложений, которые настроил родитель",
     ),
-    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage("Скоро на iOS"),
-    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
-      "Детский режим пока недоступен на iPhone. Установите Safini на Android-телефон ребёнка. Режим родителя работает на iPhone.",
-    ),
-    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
-      "Детский режим скоро появится на iPhone",
-    ),
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Ещё время можно купить в Магазине",
     ),

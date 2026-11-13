@@ -134,15 +134,8 @@ void main() {
     const child = InviteLink(InviteKind.child, 'K7PQ');
     const parent = InviteLink(InviteKind.parent, 'PRNT');
 
-    InviteBlock? block(
-      InviteLink invite, {
-      String? accountType,
-      bool childMode = true,
-    }) => inviteBlockFor(
-      invite,
-      accountType: accountType,
-      childModeAvailable: childMode,
-    );
+    InviteBlock? block(InviteLink invite, {String? accountType}) =>
+        inviteBlockFor(invite, accountType: accountType);
 
     test('a new or signed-out account is offered either invite', () {
       expect(block(child), isNull);
@@ -160,12 +153,6 @@ void main() {
     test('a paired child phone is not re-paired by a link', () {
       expect(block(child, accountType: 'child'), InviteBlock.alreadyChild);
       expect(block(parent, accountType: 'child'), InviteBlock.alreadyChild);
-    });
-
-    test('a child invite says so where child mode is off', () {
-      expect(block(child, childMode: false), InviteBlock.childModeOff);
-      // A parent invite does not need child mode.
-      expect(block(parent, childMode: false), isNull);
     });
   });
 

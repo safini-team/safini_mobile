@@ -1981,13 +1981,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Ата-анаң баптаған қолданбаларға ортақ",
     ),
-    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage("Жақында iOS-та"),
-    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
-      "Бала режимі әзірге iPhone-да қолжетімсіз. Safini-ді балаңыздың Android телефонына орнатыңыз. Ата-ана режимі iPhone-да жұмыс істейді.",
-    ),
-    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
-      "Бала режимі жақында iPhone-да",
-    ),
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Қосымша уақытты Дүкеннен сатып ал",
     ),

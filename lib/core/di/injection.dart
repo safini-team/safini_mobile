@@ -9,9 +9,7 @@ import 'package:safini/core/app/app_router.dart';
 import 'package:safini/core/app_icons/app_icon_cache.dart';
 import 'package:safini/core/code_push/code_push_info.dart';
 import 'package:safini/core/config/supabase_config.dart';
-import 'package:safini/core/feature_flags/feature_flags_client.dart';
 import 'package:safini/core/invites/pending_invite.dart';
-import 'package:safini/core/feature_flags/feature_flags_service.dart';
 import 'package:safini/core/network/dio_network.dart';
 import 'package:safini/core/notifications/push_service.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
@@ -60,12 +58,6 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
       'SharedPreferences plugin missing ($e). Continuing without it — '
       'Supabase will use in-memory auth storage until you do a full native '
       'rebuild (flutter clean; on iOS: cd ios && pod install).\n$st',
-    );
-  }
-
-  if (!getIt.isRegistered<FeatureFlagsService>()) {
-    getIt.registerLazySingleton<FeatureFlagsService>(
-      () => FeatureFlagsService(FeatureFlagsClient.public()),
     );
   }
 

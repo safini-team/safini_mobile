@@ -5237,36 +5237,6 @@ class S {
     );
   }
 
-  /// `Coming soon on iOS`
-  String get kidComingSoonIos {
-    return Intl.message(
-      'Coming soon on iOS',
-      name: 'kidComingSoonIos',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Kid mode is coming to iPhone`
-  String get kidComingSoonIosTitle {
-    return Intl.message(
-      'Kid mode is coming to iPhone',
-      name: 'kidComingSoonIosTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Kid mode isn't available on iPhone yet. Set up Safini on your child's Android phone. Parent mode works on iPhone.`
-  String get kidComingSoonIosBody {
-    return Intl.message(
-      'Kid mode isn\'t available on iPhone yet. Set up Safini on your child\'s Android phone. Parent mode works on iPhone.',
-      name: 'kidComingSoonIosBody',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Set up Screen Time`
   String get iosScreenTimeSetup {
     return Intl.message(
