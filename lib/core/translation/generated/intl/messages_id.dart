@@ -1971,13 +1971,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Dibagi untuk aplikasi yang dikelola orang tuamu",
     ),
-    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage("Segera di iOS"),
-    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
-      "Mode anak belum tersedia di iPhone. Siapkan Safini di ponsel Android anak Anda. Mode orang tua berfungsi di iPhone.",
-    ),
-    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
-      "Mode anak segera hadir di iPhone",
-    ),
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Dapatkan waktu tambahan di Toko",
     ),

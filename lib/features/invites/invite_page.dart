@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:safini/core/config/platform_support.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/invites/invite_failure.dart';
 import 'package:safini/core/invites/invite_link.dart';
@@ -14,7 +13,6 @@ import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
 import 'package:safini/features/common/auth/presentation/cubit/child_claim_cubit.dart';
-import 'package:safini/features/common/auth/presentation/pages/child_coming_soon_page.dart';
 import 'package:safini/features/intro/after_sign_in.dart';
 import 'package:safini/features/intro/intro_store.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
@@ -23,28 +21,16 @@ import 'package:safini/features/subscription/free_limit.dart';
 
 /// Why this phone or account cannot take the invite at all, known before
 /// asking the server.
-enum InviteBlock {
-  childModeOff,
-  alreadyParent,
-  parentOnChildLink,
-  alreadyChild,
-}
+enum InviteBlock { alreadyParent, parentOnChildLink, alreadyChild }
 
 /// What the confirm screen shows for [invite], given who is signed in.
 /// Null means the invite can be offered.
-InviteBlock? inviteBlockFor(
-  InviteLink invite, {
-  required String? accountType,
-  required bool childModeAvailable,
-}) {
+InviteBlock? inviteBlockFor(InviteLink invite, {required String? accountType}) {
   if (accountType == 'child') return InviteBlock.alreadyChild;
   if (accountType == 'parent') {
     return invite.kind == InviteKind.parent
         ? InviteBlock.alreadyParent
         : InviteBlock.parentOnChildLink;
-  }
-  if (invite.kind == InviteKind.child && !childModeAvailable) {
-    return InviteBlock.childModeOff;
   }
   return null;
 }
@@ -85,24 +71,21 @@ class _InvitePageState extends State<InvitePage> {
       return const Scaffold(backgroundColor: AppColors.bgParent);
     }
     return BlocBuilder<AuthSessionCubit, AuthSessionState>(
-      builder: (context, auth) => ChildModeAvailability(
-        builder: (context, childModeAvailable) => Scaffold(
-          backgroundColor: AppColors.bgParent,
-          body: DsScreenEntrance(
-            child: SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(22, 28, 22, 40),
-                child: _content(
-                  context,
+      builder: (context, auth) => Scaffold(
+        backgroundColor: AppColors.bgParent,
+        body: DsScreenEntrance(
+          child: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(22, 28, 22, 40),
+              child: _content(
+                context,
+                invite,
+                signedIn: auth.status == AuthSessionStatus.authenticated,
+                block: inviteBlockFor(
                   invite,
-                  signedIn: auth.status == AuthSessionStatus.authenticated,
-                  block: inviteBlockFor(
-                    invite,
-                    accountType: auth.status == AuthSessionStatus.authenticated
-                        ? auth.accountType
-                        : null,
-                    childModeAvailable: childModeAvailable,
-                  ),
+                  accountType: auth.status == AuthSessionStatus.authenticated
+                      ? auth.accountType
+                      : null,
                 ),
               ),
             ),
@@ -123,14 +106,11 @@ class _InvitePageState extends State<InvitePage> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (block == InviteBlock.childModeOff)
-            ChildComingSoonMessage(s: s, compact: true)
-          else
-            Text(switch (block) {
-              InviteBlock.alreadyParent => s.inviteAlreadyParent,
-              InviteBlock.parentOnChildLink => s.inviteParentOnChildLink,
-              _ => s.inviteAlreadyChild,
-            }, style: AppText.title3),
+          Text(switch (block) {
+            InviteBlock.alreadyParent => s.inviteAlreadyParent,
+            InviteBlock.parentOnChildLink => s.inviteParentOnChildLink,
+            InviteBlock.alreadyChild => s.inviteAlreadyChild,
+          }, style: AppText.title3),
           const SizedBox(height: 26),
           DsPrimaryButton(
             key: const ValueKey('invite-dismiss'),

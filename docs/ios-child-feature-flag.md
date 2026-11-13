@@ -1,5 +1,10 @@
 # Backend-controlled iPhone child mode
 
+> **Removed.** The app no longer reads `ios_child_mode_enabled`: child mode is
+> open on iPhone in every build from the release that follows this change, and
+> the backend flag has no effect on it. Older builds still follow the flag.
+> Everything below is historical.
+
 > Current implementation, release status and continuation checklist: [iPhone child handoff](ios-child-handoff.md).
 > Earlier dated audit conclusions below are historical evidence.
 

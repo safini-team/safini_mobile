@@ -4,13 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/analytics/funnel_analytics.dart';
 import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/app/locale_cubit.dart';
-import 'package:safini/core/config/platform_support.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
-import 'package:safini/features/common/auth/presentation/pages/child_coming_soon_page.dart';
 
 /// The Welcome artboard: two doors, no account wall on the kid side.
 ///
@@ -20,18 +18,16 @@ class RoleSelectionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChildModeAvailability(
-      builder: (context, available) => BlocBuilder<LocaleCubit, Locale?>(
-        builder: (context, locale) => Localizations.override(
-          context: context,
-          locale: locale,
-          child: Builder(builder: (context) => _build(context, available)),
-        ),
+    return BlocBuilder<LocaleCubit, Locale?>(
+      builder: (context, locale) => Localizations.override(
+        context: context,
+        locale: locale,
+        child: Builder(builder: _build),
       ),
     );
   }
 
-  Widget _build(BuildContext context, bool available) {
+  Widget _build(BuildContext context) {
     final s = S.of(context);
 
     return PopScope(
@@ -84,16 +80,12 @@ class RoleSelectionPage extends StatelessWidget {
                   DsChoiceCard(
                     key: const ValueKey('role-kid'),
                     title: s.imAKid,
-                    subtitle: available ? s.kidSubtitle : s.kidComingSoonIos,
-                    onTap: available
-                        ? () {
-                            trackFunnel(FunnelEvent.roleChosen, step: 'child');
-                            setMetaParentMode(false);
-                            context.router.push(
-                              const NamedRoute('enterInviteCode'),
-                            );
-                          }
-                        : () => _showKidComingSoon(context, s),
+                    subtitle: s.kidSubtitle,
+                    onTap: () {
+                      trackFunnel(FunnelEvent.roleChosen, step: 'child');
+                      setMetaParentMode(false);
+                      context.router.push(const NamedRoute('enterInviteCode'));
+                    },
                   ),
                   const SizedBox(height: 10),
                   DsPrimaryButton.secondary(
@@ -113,24 +105,5 @@ class RoleSelectionPage extends StatelessWidget {
     final router = context.router;
     await context.read<AuthSessionCubit>().signOut();
     router.replaceAll([const NamedRoute('login')]);
-  }
-
-  /// Fallback explanation for builds where child mode is disabled.
-  Future<void> _showKidComingSoon(BuildContext context, S s) {
-    return showDsSheet<void>(
-      context: context,
-      builder: (sheetContext) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ChildComingSoonMessage(s: s, compact: true),
-          const SizedBox(height: 22),
-          DsPrimaryButton(
-            label: s.ok,
-            onTap: () => Navigator.of(sheetContext).pop(),
-          ),
-        ],
-      ),
-    );
   }
 }

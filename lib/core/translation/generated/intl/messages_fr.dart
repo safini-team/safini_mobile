@@ -2023,13 +2023,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "Partagé entre les apps gérées par ton parent",
     ),
-    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage("Bientôt sur iOS"),
-    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
-      "Le mode enfant n\'est pas encore disponible sur iPhone. Installez Safini sur le téléphone Android de votre enfant. Le mode parent fonctionne sur iPhone.",
-    ),
-    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
-      "Le mode enfant arrive sur iPhone",
-    ),
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "Obtiens plus de temps dans la Boutique",
     ),

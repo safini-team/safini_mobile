@@ -16,7 +16,6 @@ class ApiConst {
 
   /// Public availability flags. Missing endpoint or a failed read stays off.
   /// Vendor into api.json only once production serves the new route.
-  static const String featureFlags = '/v1/system/feature-flags';
 
   /// PUT/DELETE/GET - this handset's push token, parent or child, so
   /// notifications reach whoever is signed in while the app is closed.

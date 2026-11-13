@@ -1888,13 +1888,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "kidBudgetShared": MessageLookupByLibrary.simpleMessage(
       "مشترك بين التطبيقات التي يديرها والداك",
     ),
-    "kidComingSoonIos": MessageLookupByLibrary.simpleMessage("قريبًا على iOS"),
-    "kidComingSoonIosBody": MessageLookupByLibrary.simpleMessage(
-      "وضع الطفل غير متاح على iPhone بعد. أعِدّ Safini على هاتف Android الخاص بطفلك. وضع وليّ الأمر يعمل على iPhone.",
-    ),
-    "kidComingSoonIosTitle": MessageLookupByLibrary.simpleMessage(
-      "وضع الطفل قادم إلى iPhone",
-    ),
     "kidGetMoreInStore": MessageLookupByLibrary.simpleMessage(
       "احصل على وقت إضافي من المتجر",
     ),
