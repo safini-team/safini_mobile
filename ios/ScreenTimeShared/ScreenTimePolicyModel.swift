@@ -103,6 +103,24 @@ struct ScreenTimePolicy: Codable, Equatable {
       .filter { $0 > 0 && $0 < 1440 }
   }
 
+  /// Usage sharing (SAF-363): a ladder of extra thresholds per app. The
+  /// highest one reached today is the time used, rounded down to the step.
+  /// The step widens with the number of apps to keep one activity's events
+  /// within a budget; both numbers are first guesses to tune on a real iPhone.
+  static let usageHorizon = 240
+  static let usageEventBudget = 120
+  func usageStep(tracked: Int) -> Int {
+    [15, 30, 60].first { (tracked + 1) * (Self.usageHorizon / $0) <= Self.usageEventBudget } ?? 60
+  }
+  /// `rule` nil is the total across every linked app. Nothing past the
+  /// allowance: a shielded app cannot be used further.
+  func usageLadder(_ rule: Rule?, step: Int, at now: Date) -> [Int] {
+    guard rule?.is_blocked != true, step > 0 else { return [] }
+    let cap = rule.flatMap { allowance($0, at: now) } ?? global_limit_minutes ?? Self.usageHorizon
+    let top = min(cap, Self.usageHorizon, 1439)
+    return top < step ? [] : Array(stride(from: step, through: top, by: step))
+  }
+
   func globalBlocked(reached: (String, Int) -> Bool) -> Bool {
     global_limit_minutes.map { $0 == 0 || reached("@global", $0) } ?? false
   }
@@ -135,15 +153,19 @@ struct ScreenTimeThresholdState {
   }
 
   func reached(_ scope: String, minutes: Int, at date: Date) -> Bool {
+    highest(scope, at: date) >= minutes
+  }
+
+  /// The highest threshold recorded today, 0 when none.
+  func highest(_ scope: String, at date: Date) -> Int {
     let key = prefix(scope, at: date)
     // Retain today's thresholds when updating from the earlier dictionary format.
-    let legacy = defaults.dictionary(forKey: key) ?? [:]
-    if legacy.keys.compactMap(Int.init).contains(where: { $0 >= minutes }) { return true }
+    let legacy = (defaults.dictionary(forKey: key) ?? [:]).keys.compactMap(Int.init)
     let eventPrefix = key + "."
-    return defaults.dictionaryRepresentation().contains { name, value in
-      guard name.hasPrefix(eventPrefix), value as? Bool == true,
-            let recorded = Int(name.dropFirst(eventPrefix.count)) else { return false }
-      return recorded >= minutes
+    let recorded = defaults.dictionaryRepresentation().compactMap { name, value -> Int? in
+      guard name.hasPrefix(eventPrefix), value as? Bool == true else { return nil }
+      return Int(name.dropFirst(eventPrefix.count))
     }
+    return (legacy + recorded).max() ?? 0
   }
 }

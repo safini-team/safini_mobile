@@ -1942,6 +1942,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 күн"),
     "iosSetAppLimits": MessageLookupByLibrary.simpleMessage("Лимиттерди коюу"),
+    "iosUsageSharingBody": MessageLookupByLibrary.simpleMessage(
+      "Ата-энең лимити бар колдонмолорду болжол менен канча колдонгонуңду көрөт. Каалаган убакта өчүрсөң болот, бөлүшүлгөн маалымат өчүрүлөт.",
+    ),
+    "iosUsageSharingTitle": MessageLookupByLibrary.simpleMessage(
+      "Колдонмолордогу убакытты ата-энеме көрсөтүү",
+    ),
     "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
       "Колдонмолор үчүн күнүмдүк лимиттер iPhone\'до иштейт, аларды азыр эле коё аласыз.",
     ),

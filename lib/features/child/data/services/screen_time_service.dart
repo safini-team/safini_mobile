@@ -158,6 +158,22 @@ class ScreenTimeService {
     'child_id': childId,
     'apps': inventory.bindings,
   });
+  /// Turns the native usage ladder on or off ([enabled] null leaves it as it
+  /// is) and returns today's estimate: minutes per linked rule slug and in
+  /// total, worked out from Screen Time thresholds. Null while it is off.
+  Future<Map<String, dynamic>?> usageTracking({bool? enabled}) async {
+    if (!isSupported) return null;
+    try {
+      return await _channel.invokeMapMethod<String, dynamic>('usageTracking', {
+        'enabled': enabled,
+      });
+    } on MissingPluginException {
+      return null;
+    } on PlatformException catch (e) {
+      throw ScreenTimeException(e.code, e.message ?? 'Usage is unavailable.');
+    }
+  }
+
   Future<void> showReport(Map<String, String> labels) async {
     try {
       await _channel.invokeMethod<void>('showReport', labels);

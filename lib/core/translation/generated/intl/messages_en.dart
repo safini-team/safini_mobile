@@ -1873,6 +1873,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "iosScreenTimeWeek": MessageLookupByLibrary.simpleMessage("7 days"),
     "iosSetAppLimits": MessageLookupByLibrary.simpleMessage("Set app limits"),
+    "iosUsageSharingBody": MessageLookupByLibrary.simpleMessage(
+      "Your parents see about how long you use the apps that have limits. Turn it off any time and what was shared is deleted.",
+    ),
+    "iosUsageSharingTitle": MessageLookupByLibrary.simpleMessage(
+      "Share app time with my parents",
+    ),
     "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
       "Daily limits for apps already work on iPhone, so you can set them now.",
     ),

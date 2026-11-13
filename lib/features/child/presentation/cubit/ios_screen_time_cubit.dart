@@ -56,6 +56,10 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
   int _generation = 0;
   bool _acting = false;
   Future<void>? _refreshing;
+
+  /// The child agreed to share app time with their parents (SAF-363). Read
+  /// from the server on every sync; off until then.
+  bool usageSharing = false;
   IosScreenTimeCubit(this.native, this.dio) : super(const IosScreenTimeState());
 
   Future<void> start(String childId) async {
@@ -63,6 +67,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       _generation++;
       _childId = childId;
       _refreshing = null;
+      usageSharing = false;
       emit(const IosScreenTimeState());
     }
     await refresh();
@@ -72,6 +77,7 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
     _generation++;
     _childId = null;
     _refreshing = null;
+    usageSharing = false;
     emit(const IosScreenTimeState());
     // Signing out must not lift parental restrictions. Revocation is managed
     // by the parent in Apple's Screen Time settings.
@@ -195,6 +201,11 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
     }
     if (generation != _generation) return;
     if (observedNativeStatus && status.isNotEmpty) {
+      final sharing = await _shareUsage(childId);
+      if (generation != _generation) return;
+      usageSharing = sharing;
+    }
+    if (observedNativeStatus && status.isNotEmpty) {
       try {
         // Explicit allowlist: never forward mapped slugs, Apple tokens or report data.
         await dio.put(
@@ -229,6 +240,52 @@ class IosScreenTimeCubit extends Cubit<IosScreenTimeState> {
       ),
     );
   }
+
+  /// Uploads today's estimated app time when the child has agreed to share
+  /// it. Usage is a read model for parents: a failure here never fails a sync
+  /// or changes what the phone enforces.
+  Future<bool> _shareUsage(String childId) async {
+    try {
+      final consent = (await dio.get<Map<String, dynamic>>(
+        '/v1/children/$childId/ios-usage-sharing',
+      )).data;
+      final enabled = consent?['enabled'] == true;
+      final estimate = await native.usageTracking(enabled: enabled);
+      if (!enabled || estimate == null || estimate['child_id'] != childId) {
+        return enabled;
+      }
+      // Rule slugs and minutes only: no Apple tokens or report data exist here.
+      await dio.put<dynamic>(
+        '/v1/children/$childId/ios-usage',
+        data: {
+          'consent_id': consent!['consent_id'],
+          'usage_date': estimate['usage_date'],
+          'family_timezone': estimate['family_timezone'],
+          'source_updated_at': DateTime.now().toUtc().toIso8601String(),
+          'source': 'threshold_estimate',
+          'total_seconds': ((estimate['total_minutes'] as num?) ?? 0) * 60,
+          'apps': [
+            for (final app in (estimate['apps'] as List? ?? []))
+              {
+                'app_slug': (app as Map)['app_slug'],
+                'used_seconds': ((app['used_minutes'] as num?) ?? 0) * 60,
+              },
+          ],
+        },
+      );
+      return true;
+    } catch (_) {
+      return usageSharing;
+    }
+  }
+
+  /// The child's own switch. Turning it off also deletes what was shared.
+  Future<void> setUsageSharing(bool enabled) => _action(() async {
+    await dio.put<dynamic>(
+      '/v1/children/$_childId/ios-usage-sharing',
+      data: {'enabled': enabled},
+    );
+  });
 
   Future<void> authorize() async {
     await _action(() async {

@@ -639,6 +639,8 @@
   "iosScreenTimeDone": "Bitti",
   "iosScreenTimeReport": "Etkinlik raporunu gör",
   "iosScreenTimeSyncHint": "Yeni ebeveyn kurallarını almak için bu cihazda Safini'yi açın. Kayıtlı limitler Safini kapalıyken de geçerli. Kazanılan dakikalar ailenin gece yarısında biter; limitler bu cihaz için geçerlidir.",
+  "iosUsageSharingTitle": "Uygulama süremi ailemle paylaş",
+  "iosUsageSharingBody": "Ailen, limitli uygulamaları yaklaşık ne kadar kullandığını görür. İstediğin zaman kapatabilirsin; paylaşılanlar silinir.",
   "iosScreenTimeRetry": "Ekran Süresi güncellenemedi. Bağlantıyı ve izinleri kontrol edip tekrar deneyin. Kayıtlı limitler geçerliliğini korur.",
   "iosScreenTimeSync": "Kuralları ve durumu eşitle",
   "iosScreenTimeParent": "iOS Ekran Süresi · son bildirilen durum",
