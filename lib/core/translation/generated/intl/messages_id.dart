@@ -1293,13 +1293,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ponselmu menutup aplikasi sendiri. Mulai otomatis membuat Safini bisa kembali.",
     ),
     "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
-      "Agar orang tuamu tahu di mana kamu, meski Safini tertutup.",
+      "Safini memakai lokasi di latar belakang, meski tertutup atau tidak dipakai, agar orang tuamu selalu tahu di mana kamu.",
     ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Ponselmu menidurkan aplikasi. Tanpa ini, batas waktu berhenti bekerja.",
     ),
     "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
-      "Orang tuamu menyalakan lokasi agar bisa melihat di mana ponselmu.",
+      "Safini mengumpulkan lokasi ponsel ini dan membagikannya ke orang tuamu. Jadi orang tuamu tahu di mana kamu, meski Safini tertutup atau tidak dipakai.",
     ),
     "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
       "Lokasi mati di ponsel ini, orang tuamu tidak bisa melihat di mana kamu.",

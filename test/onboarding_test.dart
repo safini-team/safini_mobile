@@ -486,7 +486,9 @@ void main() {
       expect(find.text('Share location'), findsOneWidget);
       expect(
         find.text(
-          'Your parent turned on location so they can see where your phone is.',
+          "Safini collects this phone's location and shares it with your "
+          'parent, so they can see where you are, even when Safini is closed '
+          'or not in use.',
         ),
         findsOneWidget,
       );

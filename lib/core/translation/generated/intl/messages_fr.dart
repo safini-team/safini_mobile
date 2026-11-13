@@ -1341,13 +1341,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ton téléphone ferme les applis tout seul. Le démarrage auto permet à Safini de revenir.",
     ),
     "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
-      "Pour qu\'il voie où tu es, même quand Safini est fermé.",
+      "Safini utilise la position en arrière-plan, même fermé ou pas utilisé, pour que ton parent voie toujours où tu es.",
     ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Ton téléphone met les applis en veille. Sans ça, les limites ne marchent plus.",
     ),
     "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
-      "Ton parent a activé la position pour voir où est ton téléphone.",
+      "Safini collecte la position de ce téléphone et la partage avec ton parent. Ainsi, il voit où tu es, même quand Safini est fermé ou pas utilisé.",
     ),
     "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
       "La position est coupée sur ce téléphone, ton parent ne voit pas où tu es.",

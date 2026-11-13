@@ -1323,13 +1323,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Telefon ilovalarni oʻzi yopadi. Avtoishga tushirish Safini qaytishiga imkon beradi.",
     ),
     "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
-      "Safini yopiq boʻlsa ham, ota-onang qayerdaligingni koʻradi.",
+      "Safini yopiq yoki ishlatilmayotgan boʻlsa ham, joylashuvni fonda oladi, shunda ota-onang doim qayerdaligingni koʻradi.",
     ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Telefon ilovalarni uxlatib qoʻyadi. Busiz limitlar ishlamay qoladi.",
     ),
     "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
-      "Ota-onang telefoning qayerdaligini koʻrish uchun joylashuvni yoqdi.",
+      "Safini bu telefonning joylashuvini yigʻadi va ota-onangga yuboradi. Shunda Safini yopiq yoki ishlatilmayotgan boʻlsa ham, ota-onang qayerdaligingni koʻradi.",
     ),
     "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
       "Telefonda joylashuv oʻchiq, ota-onang qayerdaligingni koʻrmaydi.",

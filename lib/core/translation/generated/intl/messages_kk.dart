@@ -1309,13 +1309,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Телефон қолданбаларды өзі жабады. Автоіске қосу Safini-ге қайта оралуға мүмкіндік береді.",
     ),
     "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
-      "Safini жабық болса да, ата-анаң қайда екеніңді көреді.",
+      "Safini жабық немесе қолданылмай тұрса да, геолокацияны фонда алады. Сонда ата-анаң қайда екеніңді әрдайым көреді.",
     ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Телефон қолданбаларды ұйықтатып қояды. Онсыз лимиттер жұмыс істемей қалады.",
     ),
     "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
-      "Ата-анаң телефоның қайда екенін көру үшін геолокацияны қосты.",
+      "Safini осы телефонның геолокациясын жинап, ата-анаңа жібереді. Сонда Safini жабық немесе қолданылмай тұрса да, ата-анаң қайда екеніңді көреді.",
     ),
     "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
       "Телефонда геолокация өшірулі, ата-анаң қайда екеніңді көрмейді.",

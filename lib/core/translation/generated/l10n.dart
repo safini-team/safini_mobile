@@ -12326,20 +12326,20 @@ class S {
     );
   }
 
-  /// `Your parent turned on location so they can see where your phone is.`
+  /// `Safini collects this phone's location and shares it with your parent, so they can see where you are, even when Safini is closed or not in use.`
   String get finiWhyLocation {
     return Intl.message(
-      'Your parent turned on location so they can see where your phone is.',
+      'Safini collects this phone\'s location and shares it with your parent, so they can see where you are, even when Safini is closed or not in use.',
       name: 'finiWhyLocation',
       desc: '',
       args: [],
     );
   }
 
-  /// `So your parent sees where you are even when Safini is closed.`
+  /// `Safini uses location in the background, even when it's closed or not in use, so your parent always sees where you are.`
   String get finiWhyBackgroundLocation {
     return Intl.message(
-      'So your parent sees where you are even when Safini is closed.',
+      'Safini uses location in the background, even when it\'s closed or not in use, so your parent always sees where you are.',
       name: 'finiWhyBackgroundLocation',
       desc: '',
       args: [],
