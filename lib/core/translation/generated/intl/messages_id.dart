@@ -1923,6 +1923,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosSetAppLimits": MessageLookupByLibrary.simpleMessage(
       "Atur batas aplikasi",
     ),
+    "iosUsageSharingBody": MessageLookupByLibrary.simpleMessage(
+      "Orang tuamu melihat kira-kira berapa lama kamu memakai aplikasi yang dibatasi. Bisa dimatikan kapan saja dan data yang dibagikan dihapus.",
+    ),
+    "iosUsageSharingTitle": MessageLookupByLibrary.simpleMessage(
+      "Bagikan waktu aplikasi ke orang tua",
+    ),
     "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
       "Batas harian aplikasi sudah berfungsi di iPhone, jadi Anda bisa mengaturnya sekarang.",
     ),

@@ -639,6 +639,8 @@
   "iosScreenTimeDone": "Listo",
   "iosScreenTimeReport": "Ver informe de actividad",
   "iosScreenTimeSyncHint": "Abre Safini en este dispositivo para recibir reglas nuevas. Los límites guardados siguen activos con Safini cerrado. Los minutos ganados caducan a la medianoche de la familia; los límites aplican a este dispositivo.",
+  "iosUsageSharingTitle": "Compartir mi tiempo en apps con mis padres",
+  "iosUsageSharingBody": "Tus padres ven aproximadamente cuánto usas las apps con límite. Puedes desactivarlo cuando quieras y lo compartido se borra.",
   "iosScreenTimeRetry": "No se pudo actualizar Tiempo de uso. Revisa la conexión y los permisos e inténtalo de nuevo. Los límites guardados siguen activos.",
   "iosScreenTimeSync": "Sincronizar reglas y estado",
   "iosScreenTimeParent": "Tiempo de uso de iOS · último estado",

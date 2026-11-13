@@ -5382,6 +5382,26 @@ class S {
     );
   }
 
+  /// `Share app time with my parents`
+  String get iosUsageSharingTitle {
+    return Intl.message(
+      'Share app time with my parents',
+      name: 'iosUsageSharingTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your parents see about how long you use the apps that have limits. Turn it off any time and what was shared is deleted.`
+  String get iosUsageSharingBody {
+    return Intl.message(
+      'Your parents see about how long you use the apps that have limits. Turn it off any time and what was shared is deleted.',
+      name: 'iosUsageSharingBody',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Could not update Screen Time. Check your connection and permissions, then retry. Saved limits remain in effect.`
   String get iosScreenTimeRetry {
     return Intl.message(

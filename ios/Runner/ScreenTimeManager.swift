@@ -373,6 +373,19 @@ extension ScreenTimeManager {
     ]
   }
 
+  /// Turns the usage ladder on or off and returns today's estimate, nil when off.
+  func usageTracking(_ enabled: Bool?) throws -> [String: Any]? {
+    let shared = ScreenTimeStore()
+    if let enabled, enabled != shared.usageTracking {
+      shared.usageTracking = enabled
+      if authorizationStatus() == "approved", !shared.allApplications.isEmpty {
+        do { try shared.installMonitoring() }
+        catch { shared.usageTracking = !enabled; throw error }
+      }
+    }
+    return shared.usageEstimate()
+  }
+
   func selectRule(_ slug: String, completion: @escaping (Result<Void, Error>) -> Void) {
     let shared = ScreenTimeStore()
     guard authorizationStatus() == "approved", shared.policy?.apps.contains(where: { $0.app_slug == slug }) == true,

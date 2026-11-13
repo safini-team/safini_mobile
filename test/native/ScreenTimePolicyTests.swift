@@ -175,4 +175,34 @@ final class ScreenTimePolicyTests: XCTestCase {
       """.utf8))
     XCTAssertEqual(p.windowSchedules.map(\.name), ["safini.window.480-840", "safini.window.1320-420"])
   }
+
+  func testUsageLadderStopsAtTheAllowanceAndWidensWithMoreApps() {
+    let p = policy(base: 40, bonus: 0)
+    let now = Date(timeIntervalSince1970: 0)
+    XCTAssertEqual(p.usageStep(tracked: 6), 15)
+    XCTAssertEqual(p.usageStep(tracked: 7), 30)
+    XCTAssertEqual(p.usageStep(tracked: 40), 60)
+    XCTAssertEqual(p.usageLadder(p.apps[0], step: 15, at: now), [15, 30])
+    XCTAssertEqual(p.usageLadder(nil, step: 30, at: now), [30, 60, 90])
+    XCTAssertEqual(policy(base: 10, bonus: 0).usageLadder(policy(base: 10, bonus: 0).apps[0], step: 15, at: now), [])
+    let open = ScreenTimePolicy(child_id: "c", family_timezone: "UTC", global_limit_minutes: nil,
+      bonus_expires_at: "invalid", apps: [
+        .init(app_slug: "blocked", display_name: "B", is_blocked: true, is_limited: false,
+              daily_limit_minutes: 0, bonus_minutes: 0)])
+    XCTAssertEqual(open.usageLadder(open.apps[0], step: 60, at: now), [])
+    XCTAssertEqual(open.usageLadder(nil, step: 60, at: now), [60, 120, 180, 240])
+  }
+
+  func testHighestRecordedThresholdIsTodaysUsage() {
+    let suite = "safini.native-test.\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: suite)!
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let now = ISO8601DateFormatter().date(from: "2026-09-14T10:00:00Z")!
+    let state = ScreenTimeThresholdState(defaults: defaults, timeZone: .gmt)
+    XCTAssertEqual(state.highest("roblox", at: now), 0)
+    state.record("roblox", minutes: 30, at: now)
+    state.record("roblox", minutes: 15, at: now)
+    XCTAssertEqual(state.highest("roblox", at: now), 30)
+    XCTAssertEqual(state.highest("roblox", at: now.addingTimeInterval(86400)), 0)
+  }
 }

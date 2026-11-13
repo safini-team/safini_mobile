@@ -639,6 +639,8 @@
   "iosScreenTimeDone": "Selesai",
   "iosScreenTimeReport": "Lihat laporan aktivitas",
   "iosScreenTimeSyncHint": "Buka Safini di perangkat ini untuk menerima aturan baru. Batas tersimpan tetap berlaku saat Safini ditutup. Menit yang didapat hangus tengah malam waktu keluarga; batas berlaku untuk perangkat ini.",
+  "iosUsageSharingTitle": "Bagikan waktu aplikasi ke orang tua",
+  "iosUsageSharingBody": "Orang tuamu melihat kira-kira berapa lama kamu memakai aplikasi yang dibatasi. Bisa dimatikan kapan saja dan data yang dibagikan dihapus.",
   "iosScreenTimeRetry": "Durasi Layar gagal diperbarui. Periksa koneksi dan izin, lalu coba lagi. Batas tersimpan tetap berlaku.",
   "iosScreenTimeSync": "Sinkronkan aturan dan status",
   "iosScreenTimeParent": "Durasi Layar iOS · status terakhir",

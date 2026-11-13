@@ -61,6 +61,29 @@ final class ScreenTimeStore {
   private var thresholds: ScreenTimeThresholdState {
     ScreenTimeThresholdState(defaults: defaults, timeZone: policy?.timeZone ?? .gmt)
   }
+  /// Off until the child agrees to share app time with a parent (SAF-363).
+  var usageTracking: Bool {
+    get { defaults.bool(forKey: "usageTracking") }
+    set { defaults.set(newValue, forKey: "usageTracking") }
+  }
+  /// Minutes used today per linked app and in total, from the thresholds the
+  /// monitor recorded. Slugs only: no Apple tokens or report data.
+  func usageEstimate(at now: Date = Date()) -> [String: Any]? {
+    guard usageTracking, let policy else { return nil }
+    let mapped = selections
+    let linked = policy.apps.filter { mapped[$0.app_slug]?.applicationTokens.isEmpty == false }
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = policy.timeZone
+    let day = calendar.dateComponents([.year, .month, .day], from: now)
+    return [
+      "child_id": policy.child_id,
+      "usage_date": String(format: "%04d-%02d-%02d", day.year!, day.month!, day.day!),
+      "family_timezone": policy.family_timezone,
+      "step_minutes": policy.usageStep(tracked: linked.count),
+      "total_minutes": thresholds.highest("@global", at: now),
+      "apps": linked.map { ["app_slug": $0.app_slug, "used_minutes": thresholds.highest($0.app_slug, at: now)] },
+    ]
+  }
   func reached(_ scope: String, minutes: Int, at date: Date = Date()) -> Bool {
     thresholds.reached(scope, minutes: minutes, at: date)
   }
@@ -135,6 +158,16 @@ final class ScreenTimeStore {
       for minutes in policy.thresholds(rule, at: Date()) { add(rule.app_slug, minutes, tokens) }
     }
     if let limit = policy.global_limit_minutes { add("@global", limit, allApplications) }
+    if usageTracking {
+      let linked = policy.apps.filter { mapped[$0.app_slug]?.applicationTokens.isEmpty == false }
+      let step = policy.usageStep(tracked: linked.count)
+      for rule in linked {
+        for minutes in policy.usageLadder(rule, step: step, at: Date()) {
+          add(rule.app_slug, minutes, mapped[rule.app_slug]?.applicationTokens ?? [])
+        }
+      }
+      for minutes in policy.usageLadder(nil, step: step, at: Date()) { add("@global", minutes, allApplications) }
+    }
     var start = DateComponents(hour: 0, minute: 0, second: 0)
     var end = DateComponents(hour: 23, minute: 59, second: 59)
     start.timeZone = policy.timeZone

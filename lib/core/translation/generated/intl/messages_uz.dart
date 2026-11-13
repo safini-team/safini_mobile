@@ -1953,6 +1953,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosSetAppLimits": MessageLookupByLibrary.simpleMessage(
       "Limitlarni sozlash",
     ),
+    "iosUsageSharingBody": MessageLookupByLibrary.simpleMessage(
+      "Ota-onang limit qo‘yilgan ilovalardan taxminan qancha foydalanganingni ko‘radi. Istalgan payt o‘chirishing mumkin, ulashilgan ma’lumot o‘chiriladi.",
+    ),
+    "iosUsageSharingTitle": MessageLookupByLibrary.simpleMessage(
+      "Ilovalardagi vaqtni ota-onamga ko‘rsatish",
+    ),
     "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
       "Ilovalar uchun kunlik limitlar iPhone’da allaqachon ishlaydi, ularni hozir sozlashingiz mumkin.",
     ),
