@@ -1244,13 +1244,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "هاتفك يغلق التطبيقات من تلقاء نفسه. التشغيل التلقائي يتيح لـ Safini العودة.",
     ),
     "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
-      "ليرى والداك مكانك حتى عندما يكون Safini مغلقًا.",
+      "يستخدم Safini الموقع في الخلفية، حتى عندما يكون مغلقًا أو غير مستخدم، ليرى والداك مكانك دائمًا.",
     ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "هاتفك يُنيم التطبيقات. بدون هذا تتوقف الحدود عن العمل.",
     ),
     "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
-      "شغّل والداك الموقع ليريا أين هاتفك.",
+      "يجمع Safini موقع هذا الهاتف ويشاركه مع والديك، ليريا أين أنت حتى عندما يكون Safini مغلقًا أو غير مستخدم.",
     ),
     "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
       "الموقع متوقف على هذا الهاتف، فلا يرى والداك مكانك.",

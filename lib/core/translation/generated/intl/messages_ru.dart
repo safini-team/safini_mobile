@@ -1282,13 +1282,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Телефон сам закрывает приложения. Автозапуск даёт Safini вернуться.",
     ),
     "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
-      "Чтобы родитель видел, где ты, даже когда Safini закрыт.",
+      "Safini получает геолокацию в фоне, даже когда закрыт или не используется, чтобы родитель всегда видел, где ты.",
     ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Телефон усыпляет приложения. Без этого лимиты перестанут работать.",
     ),
     "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
-      "Родитель включил геолокацию, чтобы видеть, где твой телефон.",
+      "Safini собирает геолокацию этого телефона и передаёт её родителю. Так родитель видит, где ты, даже когда Safini закрыт или не используется.",
     ),
     "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
       "На телефоне выключена геолокация, и родитель не видит, где ты.",

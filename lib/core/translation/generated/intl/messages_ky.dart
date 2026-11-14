@@ -1312,13 +1312,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Телефон колдонмолорду өзү жаап салат. Автоматтык ишке киргизүү Safini’ге кайра иштөөгө жол берет.",
     ),
     "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
-      "Safini жабык болсо да, ата-энең кайда экениңди көрөт.",
+      "Safini жабык же колдонулбай турса да, жайгашкан жерди фондо алат. Ошондо ата-энең кайда экениңди дайыма көрөт.",
     ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Телефон колдонмолорду уктатып салат. Мунсуз лимиттер иштебей калат.",
     ),
     "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
-      "Ата-энең телефонуң кайда экенин көрүү үчүн жайгашкан жерди күйгүздү.",
+      "Safini бул телефондун жайгашкан жерин чогултуп, ата-энеңе жөнөтөт. Ошондо Safini жабык же колдонулбай турса да, ата-энең кайда экениңди көрөт.",
     ),
     "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
       "Телефондо жайгашкан жер өчүк, ата-энең кайда экениңди көрбөйт.",

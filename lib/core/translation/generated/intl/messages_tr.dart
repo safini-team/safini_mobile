@@ -1288,13 +1288,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Telefonun uygulamaları kendiliğinden kapatıyor. Otomatik başlatma Safini\'nin geri gelmesini sağlar.",
     ),
     "finiWhyBackgroundLocation": MessageLookupByLibrary.simpleMessage(
-      "Safini kapalıyken bile velin nerede olduğunu görsün diye.",
+      "Safini kapalıyken veya kullanılmıyorken bile konumu arka planda kullanır, böylece velin nerede olduğunu her zaman görür.",
     ),
     "finiWhyBattery": MessageLookupByLibrary.simpleMessage(
       "Telefonun uygulamaları uyutuyor. Bu olmadan limitler çalışmaz.",
     ),
     "finiWhyLocation": MessageLookupByLibrary.simpleMessage(
-      "Velin telefonunun nerede olduğunu görmek için konumu açtı.",
+      "Safini bu telefonun konumunu toplar ve velinle paylaşır. Böylece Safini kapalıyken veya kullanılmıyorken bile velin nerede olduğunu görür.",
     ),
     "finiWhyLocationOn": MessageLookupByLibrary.simpleMessage(
       "Bu telefonda konum kapalı, velin nerede olduğunu göremiyor.",
