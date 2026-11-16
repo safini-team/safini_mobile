@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:safini/core/share/app_share.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/features/share_win/win.dart';
 import 'package:safini/features/share_win/win_share_sheet.dart';
@@ -101,7 +102,7 @@ void main() {
       _app(const Locale('en'), (png, {required String text}) async {
         sent = png;
         sentText = text;
-        return true;
+        return ShareOutcome.shared;
       }),
     );
     await _open(tester);
@@ -133,7 +134,10 @@ void main() {
       ..devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      _app(const Locale('ru'), (png, {required String text}) async => true),
+      _app(
+        const Locale('ru'),
+        (png, {required String text}) async => ShareOutcome.shared,
+      ),
     );
     await _open(tester);
     expect(find.text('Показывать имя'), findsOneWidget);
@@ -152,7 +156,7 @@ void main() {
     await tester.pumpWidget(
       _app(const Locale('en'), (png, {required String text}) async {
         calls++;
-        return false;
+        return ShareOutcome.failed;
       }),
     );
     await _open(tester);
@@ -170,6 +174,34 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 5));
   });
 
+  testWidgets('a cancelled share keeps the sheet open, quietly', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(402, 874) * 3
+      ..devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    var calls = 0;
+    await tester.pumpWidget(
+      _app(const Locale('en'), (png, {required String text}) async {
+        calls++;
+        return ShareOutcome.dismissed;
+      }),
+    );
+    await _open(tester);
+    await tester.runAsync(() async {
+      await tester.tap(find.byKey(const ValueKey('win-share')));
+      for (var i = 0; i < 50 && calls == 0; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        await tester.pump();
+      }
+    });
+    await tester.pumpAndSettle();
+    expect(calls, 1);
+    expect(find.text('Share the win'), findsOneWidget);
+    expect(find.text('Could not open the share sheet.'), findsNothing);
+  });
+
   testWidgets('writes the sheet preview', (tester) async {
     await tester.runAsync(_loadFonts);
     for (final lang in ['en', 'ru']) {
@@ -180,7 +212,7 @@ void main() {
         RepaintBoundary(
           child: _app(
             Locale(lang),
-            (png, {required String text}) async => true,
+            (png, {required String text}) async => ShareOutcome.shared,
             realFont: true,
           ),
         ),

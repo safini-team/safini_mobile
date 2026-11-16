@@ -22,8 +22,9 @@ class WinApi {
 /// The one win Today offers for the selected child, or null.
 ///
 /// The wallet is read at most once per child every [refresh], so switching
-/// children and tabs costs nothing. A failed read shows no card: a missed
-/// nudge is better than an error on Today.
+/// children and tabs costs nothing, and again at once when the coin balance
+/// moved (an approval just paid a task). A failed read shows no card: a
+/// missed nudge is better than an error on Today.
 class WinCubit extends Cubit<Win?> {
   WinCubit(
     this._api,
@@ -40,6 +41,7 @@ class WinCubit extends Cubit<Win?> {
 
   final _ledgers = <String, List<LedgerEntry>>{};
   final _readAt = <String, DateTime>{};
+  final _coinsAt = <String, int?>{};
   String? _childId;
 
   /// After one card is closed or shared, no other one this session: two in
@@ -50,12 +52,15 @@ class WinCubit extends Cubit<Win?> {
     required String childId,
     required String childName,
     required int streakDays,
+    int? coins,
   }) async {
     _childId = childId;
     final now = _now();
     final readAt = _readAt[childId];
-    if (readAt == null || now.difference(readAt) >= refresh) {
+    final paid = _coinsAt.containsKey(childId) && _coinsAt[childId] != coins;
+    if (readAt == null || paid || now.difference(readAt) >= refresh) {
       _readAt[childId] = now;
+      _coinsAt[childId] = coins;
       try {
         _ledgers[childId] = await _api.ledger(childId);
       } catch (_) {

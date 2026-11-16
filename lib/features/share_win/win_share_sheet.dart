@@ -15,15 +15,16 @@ import 'package:safini/features/share_win/win_card.dart';
 
 /// Sends the card picture and a line of text to the OS share sheet.
 typedef WinSharer =
-    Future<bool> Function(Uint8List png, {required String text});
+    Future<ShareOutcome> Function(Uint8List png, {required String text});
 
-Future<bool> _shareToOs(Uint8List png, {required String text}) =>
+Future<ShareOutcome> _shareToOs(Uint8List png, {required String text}) =>
     sharePng(png, fileName: 'safini-win.png', text: text);
 
 /// The parent's look at the card before it leaves the phone: the picture as
 /// it will be sent, a switch for the child's name, and Share.
 ///
-/// Returns true once the share sheet opened.
+/// Returns true once the parent shared. Closing the OS sheet without a
+/// target leaves this sheet open, so they can try again or switch the name.
 Future<bool> openWinShare(
   BuildContext context,
   Win win, {
@@ -55,24 +56,27 @@ class _WinShareSheetState extends State<WinShareSheet> {
     if (_busy) return;
     setState(() => _busy = true);
     final s = S.of(context);
-    var ok = false;
+    var outcome = ShareOutcome.failed;
     try {
       final png = await _capture();
       if (png != null) {
-        ok = await widget.share(
+        outcome = await widget.share(
           png,
           text: '${s.shareAppMessage} ${AppConstants.shareUrl}',
         );
       }
     } catch (_) {
-      ok = false;
+      outcome = ShareOutcome.failed;
     }
     if (!mounted) return;
     setState(() => _busy = false);
-    if (ok) {
-      Navigator.of(context).pop(true);
-    } else {
-      AppSnackBar.error(context, s.shareAppFailed);
+    switch (outcome) {
+      case ShareOutcome.shared:
+        Navigator.of(context).pop(true);
+      case ShareOutcome.dismissed:
+        break;
+      case ShareOutcome.failed:
+        AppSnackBar.error(context, s.shareAppFailed);
     }
   }
 

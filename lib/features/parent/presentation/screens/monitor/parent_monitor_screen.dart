@@ -294,6 +294,7 @@ class _ParentMonitorView extends StatelessWidget {
                           childId: state.selectedChild?.id,
                           childName: state.selectedChild?.nickname ?? '',
                           streakDays: state.selectedChild?.currentStreakDays,
+                          coins: state.selectedChild?.coinsBalance,
                         ),
                       ],
                     ),

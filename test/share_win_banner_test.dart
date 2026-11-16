@@ -67,6 +67,35 @@ void main() {
       expect(api.calls, 2);
     });
 
+    test('reads the wallet again at once when the balance moved', () async {
+      final api = _Api();
+      final cubit = WinCubit(api, await _store(), now: () => _monday);
+      await cubit.observe(
+        childId: 'c1',
+        childName: 'Ali',
+        streakDays: 0,
+        coins: 0,
+      );
+      expect(cubit.state, isNull);
+
+      // The parent approves the first task: 10 coins land.
+      api.rows = [
+        LedgerEntry(
+          type: 'task_reward',
+          amount: 10,
+          createdAt: _monday.toUtc(),
+        ),
+      ];
+      await cubit.observe(
+        childId: 'c1',
+        childName: 'Ali',
+        streakDays: 1,
+        coins: 10,
+      );
+      expect(api.calls, 2);
+      expect(cubit.state?.kind, WinKind.firstTask);
+    });
+
     test('a wallet that fails to load still allows a streak card', () async {
       final api = _Api()..fail = true;
       final cubit = WinCubit(api, await _store(), now: () => _monday);

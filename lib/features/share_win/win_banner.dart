@@ -22,12 +22,16 @@ class WinBannerHost extends StatefulWidget {
     required this.childId,
     required this.childName,
     required this.streakDays,
+    this.coins,
     this.share = openWinShare,
   });
 
   final String? childId;
   final String childName;
   final int? streakDays;
+
+  /// The child's balance: when it moves, the wallet is read again.
+  final int? coins;
 
   /// Opens the preview sheet; true once the parent shared.
   final Future<bool> Function(BuildContext context, Win win) share;
@@ -48,7 +52,8 @@ class _WinBannerHostState extends State<WinBannerHost> {
     super.didUpdateWidget(old);
     if (old.childId != widget.childId ||
         old.childName != widget.childName ||
-        old.streakDays != widget.streakDays) {
+        old.streakDays != widget.streakDays ||
+        old.coins != widget.coins) {
       _observeAfterFrame();
     }
   }
@@ -65,6 +70,7 @@ class _WinBannerHostState extends State<WinBannerHost> {
           childId: childId,
           childName: widget.childName,
           streakDays: streak,
+          coins: widget.coins,
         ),
       );
     });

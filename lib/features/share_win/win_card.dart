@@ -186,7 +186,7 @@ class _Note extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     text,
-    maxLines: 2,
+    maxLines: 3,
     overflow: TextOverflow.ellipsis,
     textAlign: align,
     style: _style(15, FontWeight.w500, AppColors.primaryPale, h: 1.25),

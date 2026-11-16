@@ -21,9 +21,20 @@ Future<void> shareApp(BuildContext context) async {
   }
 }
 
+/// What became of a share sheet.
+enum ShareOutcome {
+  /// The person picked a target, or the platform cannot tell either way.
+  shared,
+
+  /// The sheet opened and was closed without picking anything.
+  dismissed,
+
+  /// The sheet did not open.
+  failed,
+}
+
 /// The OS share sheet with a PNG picture and a line of [text] under it.
-/// Returns false if the sheet could not be opened.
-Future<bool> sharePng(
+Future<ShareOutcome> sharePng(
   Uint8List png, {
   required String fileName,
   required String text,
@@ -36,9 +47,11 @@ Future<bool> sharePng(
         fileNameOverrides: [fileName],
       ),
     );
-    return result.status != ShareResultStatus.unavailable;
+    return result.status == ShareResultStatus.dismissed
+        ? ShareOutcome.dismissed
+        : ShareOutcome.shared;
   } catch (_) {
-    return false;
+    return ShareOutcome.failed;
   }
 }
 
