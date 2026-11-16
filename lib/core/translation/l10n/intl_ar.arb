@@ -1432,5 +1432,9 @@
   "winFirstUnit": "مهمة منجزة",
   "winFirstNote": "الأولى! هكذا تبدأ كل عادة 💪",
   "winWeekUnit": "{count, plural, =1{مهمة هذا الأسبوع} =2{مهمتان هذا الأسبوع} few{مهام هذا الأسبوع} other{مهمة هذا الأسبوع}}",
-  "winWeekNote": "{coins, plural, =1{ربح عملة واحدة ✨} =2{ربح عملتين ✨} few{ربح {coins} عملات ✨} other{ربح {coins} عملة ✨}}"
+  "winWeekNote": "{coins, plural, =1{ربح عملة واحدة ✨} =2{ربح عملتين ✨} few{ربح {coins} عملات ✨} other{ربح {coins} عملة ✨}}",
+  "winShareTitle": "شارك الإنجاز",
+  "winShareShowName": "إظهار الاسم",
+  "winShareShowNameHint": "الاسم الأول فقط. بلا صورة ولا مكان.",
+  "winShareButton": "مشاركة"
 }

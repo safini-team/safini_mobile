@@ -3407,6 +3407,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "La toute première ! Ainsi naît une habitude 💪",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("tâche faite"),
+    "winShareButton": MessageLookupByLibrary.simpleMessage("Partager"),
+    "winShareShowName": MessageLookupByLibrary.simpleMessage(
+      "Afficher le prénom",
+    ),
+    "winShareShowNameHint": MessageLookupByLibrary.simpleMessage(
+      "Seulement le prénom. Ni photo, ni lieu.",
+    ),
+    "winShareTitle": MessageLookupByLibrary.simpleMessage(
+      "Partager la réussite",
+    ),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
       "Une tâche faite chaque jour 🎉",
     ),

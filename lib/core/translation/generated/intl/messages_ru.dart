@@ -3276,6 +3276,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Самое первое! С этого начинается привычка 💪",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("задание выполнено"),
+    "winShareButton": MessageLookupByLibrary.simpleMessage("Поделиться"),
+    "winShareShowName": MessageLookupByLibrary.simpleMessage("Показывать имя"),
+    "winShareShowNameHint": MessageLookupByLibrary.simpleMessage(
+      "Только имя. Без фото и без места.",
+    ),
+    "winShareTitle": MessageLookupByLibrary.simpleMessage("Поделиться успехом"),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
       "Задание выполнено каждый день 🎉",
     ),

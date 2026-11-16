@@ -1432,5 +1432,9 @@
   "winFirstUnit": "görev tamamlandı",
   "winFirstNote": "İlki! Alışkanlık böyle başlar 💪",
   "winWeekUnit": "{count, plural, =1{görev bu hafta} other{görev bu hafta}}",
-  "winWeekNote": "{coins, plural, =1{{coins} jeton kazanıldı ✨} other{{coins} jeton kazanıldı ✨}}"
+  "winWeekNote": "{coins, plural, =1{{coins} jeton kazanıldı ✨} other{{coins} jeton kazanıldı ✨}}",
+  "winShareTitle": "Başarıyı paylaş",
+  "winShareShowName": "Adı göster",
+  "winShareShowNameHint": "Yalnızca ad. Fotoğraf ve konum yok.",
+  "winShareButton": "Paylaş"
 }

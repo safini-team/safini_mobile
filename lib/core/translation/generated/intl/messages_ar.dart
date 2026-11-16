@@ -3140,6 +3140,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "الأولى! هكذا تبدأ كل عادة 💪",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("مهمة منجزة"),
+    "winShareButton": MessageLookupByLibrary.simpleMessage("مشاركة"),
+    "winShareShowName": MessageLookupByLibrary.simpleMessage("إظهار الاسم"),
+    "winShareShowNameHint": MessageLookupByLibrary.simpleMessage(
+      "الاسم الأول فقط. بلا صورة ولا مكان.",
+    ),
+    "winShareTitle": MessageLookupByLibrary.simpleMessage("شارك الإنجاز"),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
       "مهمة منجزة كل يوم 🎉",
     ),

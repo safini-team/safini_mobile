@@ -12816,6 +12816,41 @@ class S {
       args: [coins],
     );
   }
+
+  /// `Share the win`
+  String get winShareTitle {
+    return Intl.message(
+      'Share the win',
+      name: 'winShareTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show the name`
+  String get winShareShowName {
+    return Intl.message(
+      'Show the name',
+      name: 'winShareShowName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Only the first name. No photo, no place.`
+  String get winShareShowNameHint {
+    return Intl.message(
+      'Only the first name. No photo, no place.',
+      name: 'winShareShowNameHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share`
+  String get winShareButton {
+    return Intl.message('Share', name: 'winShareButton', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

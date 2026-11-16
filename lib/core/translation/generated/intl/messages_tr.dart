@@ -3294,6 +3294,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "İlki! Alışkanlık böyle başlar 💪",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("görev tamamlandı"),
+    "winShareButton": MessageLookupByLibrary.simpleMessage("Paylaş"),
+    "winShareShowName": MessageLookupByLibrary.simpleMessage("Adı göster"),
+    "winShareShowNameHint": MessageLookupByLibrary.simpleMessage(
+      "Yalnızca ad. Fotoğraf ve konum yok.",
+    ),
+    "winShareTitle": MessageLookupByLibrary.simpleMessage("Başarıyı paylaş"),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
       "Her gün bir görev tamamlandı 🎉",
     ),

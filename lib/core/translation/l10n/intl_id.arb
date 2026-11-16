@@ -1432,5 +1432,9 @@
   "winFirstUnit": "tugas selesai",
   "winFirstNote": "Yang pertama! Begitulah kebiasaan dimulai 💪",
   "winWeekUnit": "{count, plural, =1{tugas minggu ini} other{tugas minggu ini}}",
-  "winWeekNote": "{coins, plural, =1{{coins} koin didapat ✨} other{{coins} koin didapat ✨}}"
+  "winWeekNote": "{coins, plural, =1{{coins} koin didapat ✨} other{{coins} koin didapat ✨}}",
+  "winShareTitle": "Bagikan pencapaian",
+  "winShareShowName": "Tampilkan nama",
+  "winShareShowNameHint": "Hanya nama depan. Tanpa foto dan lokasi.",
+  "winShareButton": "Bagikan"
 }

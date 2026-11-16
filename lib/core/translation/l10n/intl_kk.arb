@@ -1432,5 +1432,9 @@
   "winFirstUnit": "тапсырма орындалды",
   "winFirstNote": "Ең біріншісі! Әдет осылай басталады 💪",
   "winWeekUnit": "{count, plural, =1{тапсырма осы аптада} other{тапсырма осы аптада}}",
-  "winWeekNote": "{coins, plural, =1{{coins} монета табылды ✨} other{{coins} монета табылды ✨}}"
+  "winWeekNote": "{coins, plural, =1{{coins} монета табылды ✨} other{{coins} монета табылды ✨}}",
+  "winShareTitle": "Жетістікпен бөлісу",
+  "winShareShowName": "Атын көрсету",
+  "winShareShowNameHint": "Тек аты. Фото мен орын жоқ.",
+  "winShareButton": "Бөлісу"
 }

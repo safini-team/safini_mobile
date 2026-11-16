@@ -1432,5 +1432,9 @@
   "winFirstUnit": "tâche faite",
   "winFirstNote": "La toute première ! Ainsi naît une habitude 💪",
   "winWeekUnit": "{count, plural, =1{tâche cette semaine} other{tâches cette semaine}}",
-  "winWeekNote": "{coins, plural, =1{{coins} pièce gagnée ✨} other{{coins} pièces gagnées ✨}}"
+  "winWeekNote": "{coins, plural, =1{{coins} pièce gagnée ✨} other{{coins} pièces gagnées ✨}}",
+  "winShareTitle": "Partager la réussite",
+  "winShareShowName": "Afficher le prénom",
+  "winShareShowNameHint": "Seulement le prénom. Ni photo, ni lieu.",
+  "winShareButton": "Partager"
 }

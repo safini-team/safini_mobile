@@ -1470,5 +1470,9 @@
   "winFirstUnit": "vazifa bajarildi",
   "winFirstNote": "Eng birinchisi! Odat shunday boshlanadi 💪",
   "winWeekUnit": "{count, plural, =1{ta vazifa shu haftada} other{ta vazifa shu haftada}}",
-  "winWeekNote": "{coins, plural, =1{{coins} tanga ishlandi ✨} other{{coins} tanga ishlandi ✨}}"
+  "winWeekNote": "{coins, plural, =1{{coins} tanga ishlandi ✨} other{{coins} tanga ishlandi ✨}}",
+  "winShareTitle": "Yutuq bilan bo‘lishish",
+  "winShareShowName": "Ismni ko‘rsatish",
+  "winShareShowNameHint": "Faqat ism. Rasm va joy yo‘q.",
+  "winShareButton": "Ulashish"
 }

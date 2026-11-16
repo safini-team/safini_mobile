@@ -3305,6 +3305,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Yang pertama! Begitulah kebiasaan dimulai 💪",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("tugas selesai"),
+    "winShareButton": MessageLookupByLibrary.simpleMessage("Bagikan"),
+    "winShareShowName": MessageLookupByLibrary.simpleMessage("Tampilkan nama"),
+    "winShareShowNameHint": MessageLookupByLibrary.simpleMessage(
+      "Hanya nama depan. Tanpa foto dan lokasi.",
+    ),
+    "winShareTitle": MessageLookupByLibrary.simpleMessage("Bagikan pencapaian"),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
       "Tugas selesai setiap hari 🎉",
     ),

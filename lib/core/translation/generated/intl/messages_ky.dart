@@ -3352,6 +3352,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Эң биринчиси! Адат ушундай башталат 💪",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("тапшырма аткарылды"),
+    "winShareButton": MessageLookupByLibrary.simpleMessage("Бөлүшүү"),
+    "winShareShowName": MessageLookupByLibrary.simpleMessage("Атын көрсөтүү"),
+    "winShareShowNameHint": MessageLookupByLibrary.simpleMessage(
+      "Аты гана. Сүрөт жана жер жок.",
+    ),
+    "winShareTitle": MessageLookupByLibrary.simpleMessage(
+      "Ийгилик менен бөлүшүү",
+    ),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
       "Ар күнү тапшырма аткарылды 🎉",
     ),

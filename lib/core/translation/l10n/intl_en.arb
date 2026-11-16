@@ -1620,5 +1620,9 @@
   "winWeekUnit": "{count, plural, =1{task this week} other{tasks this week}}",
   "@winWeekUnit": {"description": "Under the big number of tasks on the Sunday share card."},
   "winWeekNote": "{coins, plural, =1{{coins} coin earned ✨} other{{coins} coins earned ✨}}",
-  "@winWeekNote": {"description": "Small line on the Sunday share card with the coins of the week."}
+  "@winWeekNote": {"description": "Small line on the Sunday share card with the coins of the week."},
+  "winShareTitle": "Share the win",
+  "winShareShowName": "Show the name",
+  "winShareShowNameHint": "Only the first name. No photo, no place.",
+  "winShareButton": "Share"
 }

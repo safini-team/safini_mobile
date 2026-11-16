@@ -3379,6 +3379,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Eng birinchisi! Odat shunday boshlanadi 💪",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("vazifa bajarildi"),
+    "winShareButton": MessageLookupByLibrary.simpleMessage("Ulashish"),
+    "winShareShowName": MessageLookupByLibrary.simpleMessage(
+      "Ismni ko‘rsatish",
+    ),
+    "winShareShowNameHint": MessageLookupByLibrary.simpleMessage(
+      "Faqat ism. Rasm va joy yo‘q.",
+    ),
+    "winShareTitle": MessageLookupByLibrary.simpleMessage(
+      "Yutuq bilan bo‘lishish",
+    ),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
       "Har kuni vazifa bajarildi 🎉",
     ),

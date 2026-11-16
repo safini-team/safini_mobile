@@ -1570,5 +1570,9 @@
   "winFirstUnit": "задание выполнено",
   "winFirstNote": "Самое первое! С этого начинается привычка 💪",
   "winWeekUnit": "{count, plural, one{задание за неделю} few{задания за неделю} many{заданий за неделю} other{задания за неделю}}",
-  "winWeekNote": "{coins, plural, one{Заработана {coins} монета ✨} few{Заработано {coins} монеты ✨} many{Заработано {coins} монет ✨} other{Заработано {coins} монеты ✨}}"
+  "winWeekNote": "{coins, plural, one{Заработана {coins} монета ✨} few{Заработано {coins} монеты ✨} many{Заработано {coins} монет ✨} other{Заработано {coins} монеты ✨}}",
+  "winShareTitle": "Поделиться успехом",
+  "winShareShowName": "Показывать имя",
+  "winShareShowNameHint": "Только имя. Без фото и без места.",
+  "winShareButton": "Поделиться"
 }

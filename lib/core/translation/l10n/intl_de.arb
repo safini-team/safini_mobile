@@ -1432,5 +1432,9 @@
   "winFirstUnit": "Aufgabe erledigt",
   "winFirstNote": "Die allererste! So fängt eine Gewohnheit an 💪",
   "winWeekUnit": "{count, plural, =1{Aufgabe diese Woche} other{Aufgaben diese Woche}}",
-  "winWeekNote": "{coins, plural, =1{{coins} Münze verdient ✨} other{{coins} Münzen verdient ✨}}"
+  "winWeekNote": "{coins, plural, =1{{coins} Münze verdient ✨} other{{coins} Münzen verdient ✨}}",
+  "winShareTitle": "Erfolg teilen",
+  "winShareShowName": "Namen zeigen",
+  "winShareShowNameHint": "Nur der Vorname. Kein Foto, kein Ort.",
+  "winShareButton": "Teilen"
 }

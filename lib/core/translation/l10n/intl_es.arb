@@ -1432,5 +1432,9 @@
   "winFirstUnit": "tarea hecha",
   "winFirstNote": "¡La primera! Así empieza un hábito 💪",
   "winWeekUnit": "{count, plural, =1{tarea esta semana} other{tareas esta semana}}",
-  "winWeekNote": "{coins, plural, =1{{coins} moneda ganada ✨} other{{coins} monedas ganadas ✨}}"
+  "winWeekNote": "{coins, plural, =1{{coins} moneda ganada ✨} other{{coins} monedas ganadas ✨}}",
+  "winShareTitle": "Compartir el logro",
+  "winShareShowName": "Mostrar el nombre",
+  "winShareShowNameHint": "Solo el nombre. Sin foto ni lugar.",
+  "winShareButton": "Compartir"
 }
