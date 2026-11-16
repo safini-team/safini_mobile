@@ -1426,5 +1426,11 @@
   "inviteAlreadyChild": "Ce téléphone est déjà connecté comme téléphone d'enfant.",
   "inviteExpired": "Cette invitation a expiré ou a déjà été utilisée. Demandes-en une nouvelle.",
   "inviteFailed": "Impossible d'utiliser l'invitation pour le moment. Réessaie dans un instant.",
-  "inviteFamilyFull": "Cette famille a besoin de Safini Pro pour ajouter un autre parent. Préviens le parent qui t'a invité."
+  "inviteFamilyFull": "Cette famille a besoin de Safini Pro pour ajouter un autre parent. Préviens le parent qui t'a invité.",
+  "winStreakUnit": "{count, plural, =1{jour d’affilée} other{jours d’affilée}}",
+  "winStreakNote": "Une tâche faite chaque jour 🎉",
+  "winFirstUnit": "tâche faite",
+  "winFirstNote": "La toute première ! Ainsi naît une habitude 💪",
+  "winWeekUnit": "{count, plural, =1{tâche cette semaine} other{tâches cette semaine}}",
+  "winWeekNote": "{coins, plural, =1{{coins} pièce gagnée ✨} other{{coins} pièces gagnées ✨}}"
 }

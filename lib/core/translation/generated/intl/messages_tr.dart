@@ -612,19 +612,28 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m253(name) => "${name} telefonu bekleniyor…";
 
-  static String m254(name) => "Bir fiyat koyun, ${name} mağazasına eklensin.";
+  static String m254(count) =>
+      "${Intl.plural(count, one: 'gün üst üste', other: 'gün üst üste')}";
 
-  static String m255(name, prize) => "${name} ${prize} istiyor";
+  static String m255(coins) =>
+      "${Intl.plural(coins, one: '${coins} jeton kazanıldı ✨', other: '${coins} jeton kazanıldı ✨')}";
 
-  static String m256(name, coins) => "${name} · değeri ${coins}";
+  static String m256(count) =>
+      "${Intl.plural(count, one: 'görev bu hafta', other: 'görev bu hafta')}";
 
-  static String m257(age) =>
+  static String m257(name) => "Bir fiyat koyun, ${name} mağazasına eklensin.";
+
+  static String m258(name, prize) => "${name} ${prize} istiyor";
+
+  static String m259(name, coins) => "${name} · değeri ${coins}";
+
+  static String m260(age) =>
       "${Intl.plural(age, one: '1 yaşında', other: '${age} yaşında')}";
 
-  static String m258(count) =>
+  static String m261(count) =>
       "${Intl.plural(count, one: '1 jeton daha lazım.', other: '${count} jeton daha lazım.')}";
 
-  static String m259(name) => "${name} (siz)";
+  static String m262(name) => "${name} (siz)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -3281,12 +3290,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "Kimi kuruyoruz?",
     ),
     "whoSection": MessageLookupByLibrary.simpleMessage("Kim"),
+    "winFirstNote": MessageLookupByLibrary.simpleMessage(
+      "İlki! Alışkanlık böyle başlar 💪",
+    ),
+    "winFirstUnit": MessageLookupByLibrary.simpleMessage("görev tamamlandı"),
+    "winStreakNote": MessageLookupByLibrary.simpleMessage(
+      "Her gün bir görev tamamlandı 🎉",
+    ),
+    "winStreakUnit": m254,
+    "winWeekNote": m255,
+    "winWeekUnit": m256,
     "wishForSomething": MessageLookupByLibrary.simpleMessage("Bir dilek tut"),
     "wishLabel": MessageLookupByLibrary.simpleMessage("Dilek"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Bir futbol topu"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Değeri"),
-    "wishReviewBody": m254,
-    "wishReviewTitle": m255,
+    "wishReviewBody": m257,
+    "wishReviewTitle": m258,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Dilek gönderildi. Ebeveynin görecek.",
     ),
@@ -3295,10 +3314,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "wishSheetTitle": MessageLookupByLibrary.simpleMessage("Ne istersin?"),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Giyili"),
-    "worthCoins": m256,
-    "yearsOld": m257,
-    "youNeedMoreCoins": m258,
-    "youSuffix": m259,
+    "worthCoins": m259,
+    "yearsOld": m260,
+    "youNeedMoreCoins": m261,
+    "youSuffix": m262,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Hesabınız"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Avatarın"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("ÇOCUKLARINIZ"),

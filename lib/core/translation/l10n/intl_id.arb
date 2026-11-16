@@ -1426,5 +1426,11 @@
   "inviteAlreadyChild": "Ponsel ini sudah terhubung sebagai ponsel anak.",
   "inviteExpired": "Undangan ini sudah kedaluwarsa atau sudah dipakai. Minta yang baru.",
   "inviteFailed": "Undangan belum bisa dipakai sekarang. Coba lagi sebentar lagi.",
-  "inviteFamilyFull": "Keluarga ini perlu Safini Pro untuk menambah orang tua lain. Beri tahu orang tua yang mengundangmu."
+  "inviteFamilyFull": "Keluarga ini perlu Safini Pro untuk menambah orang tua lain. Beri tahu orang tua yang mengundangmu.",
+  "winStreakUnit": "{count, plural, =1{hari berturut-turut} other{hari berturut-turut}}",
+  "winStreakNote": "Tugas selesai setiap hari 🎉",
+  "winFirstUnit": "tugas selesai",
+  "winFirstNote": "Yang pertama! Begitulah kebiasaan dimulai 💪",
+  "winWeekUnit": "{count, plural, =1{tugas minggu ini} other{tugas minggu ini}}",
+  "winWeekNote": "{coins, plural, =1{{coins} koin didapat ✨} other{{coins} koin didapat ✨}}"
 }

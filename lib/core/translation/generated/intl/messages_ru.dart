@@ -611,20 +611,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m253(name) => "Ждём телефон ${name}…";
 
-  static String m254(name) =>
+  static String m254(count) =>
+      "${Intl.plural(count, one: 'день подряд', few: 'дня подряд', many: 'дней подряд', other: 'дня подряд')}";
+
+  static String m255(coins) =>
+      "${Intl.plural(coins, one: 'Заработана ${coins} монета ✨', few: 'Заработано ${coins} монеты ✨', many: 'Заработано ${coins} монет ✨', other: 'Заработано ${coins} монеты ✨')}";
+
+  static String m256(count) =>
+      "${Intl.plural(count, one: 'задание за неделю', few: 'задания за неделю', many: 'заданий за неделю', other: 'задания за неделю')}";
+
+  static String m257(name) =>
       "Назначьте цену, и это появится в магазине: ${name}.";
 
-  static String m255(name, prize) => "${name} мечтает: ${prize}";
+  static String m258(name, prize) => "${name} мечтает: ${prize}";
 
-  static String m256(name, coins) => "${name} · ${coins}";
+  static String m259(name, coins) => "${name} · ${coins}";
 
-  static String m257(age) =>
+  static String m260(age) =>
       "${Intl.plural(age, one: '${age} год', few: '${age} года', many: '${age} лет', other: '${age} лет')}";
 
-  static String m258(count) =>
+  static String m261(count) =>
       "${Intl.plural(count, one: 'Нужна ещё ${count} монета.', few: 'Нужно ещё ${count} монеты.', many: 'Нужно ещё ${count} монет.', other: 'Нужно ещё ${count} монет.')}";
 
-  static String m259(name) => "${name} (вы)";
+  static String m262(name) => "${name} (вы)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -3263,14 +3272,24 @@ class MessageLookup extends MessageLookupByLibrary {
       "Кого настраиваем?",
     ),
     "whoSection": MessageLookupByLibrary.simpleMessage("Кому"),
+    "winFirstNote": MessageLookupByLibrary.simpleMessage(
+      "Самое первое! С этого начинается привычка 💪",
+    ),
+    "winFirstUnit": MessageLookupByLibrary.simpleMessage("задание выполнено"),
+    "winStreakNote": MessageLookupByLibrary.simpleMessage(
+      "Задание выполнено каждый день 🎉",
+    ),
+    "winStreakUnit": m254,
+    "winWeekNote": m255,
+    "winWeekUnit": m256,
     "wishForSomething": MessageLookupByLibrary.simpleMessage(
       "Загадать желание",
     ),
     "wishLabel": MessageLookupByLibrary.simpleMessage("Желание"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Футбольный мяч"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Цена"),
-    "wishReviewBody": m254,
-    "wishReviewTitle": m255,
+    "wishReviewBody": m257,
+    "wishReviewTitle": m258,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Желание отправлено. Родитель увидит его.",
     ),
@@ -3281,10 +3300,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "О чём ты мечтаешь?",
     ),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Надето"),
-    "worthCoins": m256,
-    "yearsOld": m257,
-    "youNeedMoreCoins": m258,
-    "youSuffix": m259,
+    "worthCoins": m259,
+    "yearsOld": m260,
+    "youNeedMoreCoins": m261,
+    "youSuffix": m262,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Ваш аккаунт"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Твой аватар"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("ВАШИ ДЕТИ"),

@@ -1426,5 +1426,11 @@
   "inviteAlreadyChild": "Bu telefon zaten çocuk telefonu olarak bağlı.",
   "inviteExpired": "Bu davetin süresi dolmuş ya da daha önce kullanılmış. Yenisini iste.",
   "inviteFailed": "Davet şu anda kullanılamadı. Biraz sonra tekrar dene.",
-  "inviteFamilyFull": "Bu ailenin bir ebeveyn daha eklemesi için Safini Pro gerekiyor. Seni davet eden ebeveyne söyle."
+  "inviteFamilyFull": "Bu ailenin bir ebeveyn daha eklemesi için Safini Pro gerekiyor. Seni davet eden ebeveyne söyle.",
+  "winStreakUnit": "{count, plural, =1{gün üst üste} other{gün üst üste}}",
+  "winStreakNote": "Her gün bir görev tamamlandı 🎉",
+  "winFirstUnit": "görev tamamlandı",
+  "winFirstNote": "İlki! Alışkanlık böyle başlar 💪",
+  "winWeekUnit": "{count, plural, =1{görev bu hafta} other{görev bu hafta}}",
+  "winWeekNote": "{coins, plural, =1{{coins} jeton kazanıldı ✨} other{{coins} jeton kazanıldı ✨}}"
 }

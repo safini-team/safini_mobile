@@ -1610,5 +1610,15 @@
   "inviteAlreadyChild": "This phone is already connected as a child's phone.",
   "inviteExpired": "This invite has expired or was already used. Ask for a new one.",
   "inviteFailed": "Couldn't use this invite right now. Try again in a moment.",
-  "inviteFamilyFull": "This family needs Safini Pro to add another parent. Ask the parent who invited you."
+  "inviteFamilyFull": "This family needs Safini Pro to add another parent. Ask the parent who invited you.",
+  "winStreakUnit": "{count, plural, =1{day in a row} other{days in a row}}",
+  "@winStreakUnit": {"description": "Under the big streak number on a share card: 7 | days in a row."},
+  "winStreakNote": "A task done every day 🎉",
+  "winFirstUnit": "task done",
+  "@winFirstUnit": {"description": "Under a big 1 on a share card: 1 | task done."},
+  "winFirstNote": "The very first! Habits start like this 💪",
+  "winWeekUnit": "{count, plural, =1{task this week} other{tasks this week}}",
+  "@winWeekUnit": {"description": "Under the big number of tasks on the Sunday share card."},
+  "winWeekNote": "{coins, plural, =1{{coins} coin earned ✨} other{{coins} coins earned ✨}}",
+  "@winWeekNote": {"description": "Small line on the Sunday share card with the coins of the week."}
 }

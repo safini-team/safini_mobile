@@ -12750,6 +12750,72 @@ class S {
       args: [],
     );
   }
+
+  /// `{count, plural, =1{day in a row} other{days in a row}}`
+  String winStreakUnit(num count) {
+    return Intl.plural(
+      count,
+      one: 'day in a row',
+      other: 'days in a row',
+      name: 'winStreakUnit',
+      desc: 'Under the big streak number on a share card: 7 | days in a row.',
+      args: [count],
+    );
+  }
+
+  /// `A task done every day 🎉`
+  String get winStreakNote {
+    return Intl.message(
+      'A task done every day 🎉',
+      name: 'winStreakNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `task done`
+  String get winFirstUnit {
+    return Intl.message(
+      'task done',
+      name: 'winFirstUnit',
+      desc: 'Under a big 1 on a share card: 1 | task done.',
+      args: [],
+    );
+  }
+
+  /// `The very first! Habits start like this 💪`
+  String get winFirstNote {
+    return Intl.message(
+      'The very first! Habits start like this 💪',
+      name: 'winFirstNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =1{task this week} other{tasks this week}}`
+  String winWeekUnit(num count) {
+    return Intl.plural(
+      count,
+      one: 'task this week',
+      other: 'tasks this week',
+      name: 'winWeekUnit',
+      desc: 'Under the big number of tasks on the Sunday share card.',
+      args: [count],
+    );
+  }
+
+  /// `{coins, plural, =1{{coins} coin earned ✨} other{{coins} coins earned ✨}}`
+  String winWeekNote(num coins) {
+    return Intl.plural(
+      coins,
+      one: '$coins coin earned ✨',
+      other: '$coins coins earned ✨',
+      name: 'winWeekNote',
+      desc: 'Small line on the Sunday share card with the coins of the week.',
+      args: [coins],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

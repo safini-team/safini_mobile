@@ -1426,5 +1426,11 @@
   "inviteAlreadyChild": "Dieses Handy ist bereits als Kinderhandy verbunden.",
   "inviteExpired": "Diese Einladung ist abgelaufen oder wurde schon benutzt. Bitte um eine neue.",
   "inviteFailed": "Die Einladung konnte gerade nicht verwendet werden. Versuch es gleich noch einmal.",
-  "inviteFamilyFull": "Diese Familie braucht Safini Pro, um ein weiteres Elternteil hinzuzufügen. Sag dem Elternteil Bescheid, das dich eingeladen hat."
+  "inviteFamilyFull": "Diese Familie braucht Safini Pro, um ein weiteres Elternteil hinzuzufügen. Sag dem Elternteil Bescheid, das dich eingeladen hat.",
+  "winStreakUnit": "{count, plural, =1{Tag in Folge} other{Tage in Folge}}",
+  "winStreakNote": "Jeden Tag eine Aufgabe erledigt 🎉",
+  "winFirstUnit": "Aufgabe erledigt",
+  "winFirstNote": "Die allererste! So fängt eine Gewohnheit an 💪",
+  "winWeekUnit": "{count, plural, =1{Aufgabe diese Woche} other{Aufgaben diese Woche}}",
+  "winWeekNote": "{coins, plural, =1{{coins} Münze verdient ✨} other{{coins} Münzen verdient ✨}}"
 }

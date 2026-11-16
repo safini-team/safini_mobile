@@ -602,19 +602,28 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m253(name) => "بانتظار هاتف ${name}…";
 
-  static String m254(name) => "حدّد سعرًا لتُضاف إلى متجر ${name}.";
+  static String m254(count) =>
+      "${Intl.plural(count, one: 'يوم متتالٍ', two: 'يومان متتاليان', few: 'أيام متتالية', other: 'يومًا متتاليًا')}";
 
-  static String m255(name, prize) => "يتمنى ${name}: ${prize}";
+  static String m255(coins) =>
+      "${Intl.plural(coins, one: 'ربح عملة واحدة ✨', two: 'ربح عملتين ✨', few: 'ربح ${coins} عملات ✨', other: 'ربح ${coins} عملة ✨')}";
 
-  static String m256(name, coins) => "${name} · قيمتها ${coins}";
+  static String m256(count) =>
+      "${Intl.plural(count, one: 'مهمة هذا الأسبوع', two: 'مهمتان هذا الأسبوع', few: 'مهام هذا الأسبوع', other: 'مهمة هذا الأسبوع')}";
 
-  static String m257(age) =>
+  static String m257(name) => "حدّد سعرًا لتُضاف إلى متجر ${name}.";
+
+  static String m258(name, prize) => "يتمنى ${name}: ${prize}";
+
+  static String m259(name, coins) => "${name} · قيمتها ${coins}";
+
+  static String m260(age) =>
       "${Intl.plural(age, one: 'سنة واحدة', two: 'سنتان', few: '${age} سنوات', other: '${age} سنة')}";
 
-  static String m258(count) =>
+  static String m261(count) =>
       "${Intl.plural(count, one: 'تحتاج إلى عملة واحدة أخرى.', two: 'تحتاج إلى عملتين أخريين.', few: 'تحتاج إلى ${count} عملات أخرى.', other: 'تحتاج إلى ${count} عملة أخرى.')}";
 
-  static String m259(name) => "${name} (أنت)";
+  static String m262(name) => "${name} (أنت)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -3127,12 +3136,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage("أين ذهب الوقت"),
     "whoAreWeSettingUp": MessageLookupByLibrary.simpleMessage("من سنُعِدّ؟"),
     "whoSection": MessageLookupByLibrary.simpleMessage("لمن"),
+    "winFirstNote": MessageLookupByLibrary.simpleMessage(
+      "الأولى! هكذا تبدأ كل عادة 💪",
+    ),
+    "winFirstUnit": MessageLookupByLibrary.simpleMessage("مهمة منجزة"),
+    "winStreakNote": MessageLookupByLibrary.simpleMessage(
+      "مهمة منجزة كل يوم 🎉",
+    ),
+    "winStreakUnit": m254,
+    "winWeekNote": m255,
+    "winWeekUnit": m256,
     "wishForSomething": MessageLookupByLibrary.simpleMessage("تمنَّ شيئًا"),
     "wishLabel": MessageLookupByLibrary.simpleMessage("أمنية"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("كرة قدم"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("القيمة"),
-    "wishReviewBody": m254,
-    "wishReviewTitle": m255,
+    "wishReviewBody": m257,
+    "wishReviewTitle": m258,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "أُرسلت الأمنية. سيراها والداك.",
     ),
@@ -3141,10 +3160,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "wishSheetTitle": MessageLookupByLibrary.simpleMessage("ماذا تتمنى؟"),
     "wornLabel": MessageLookupByLibrary.simpleMessage("مُرتدى"),
-    "worthCoins": m256,
-    "yearsOld": m257,
-    "youNeedMoreCoins": m258,
-    "youSuffix": m259,
+    "worthCoins": m259,
+    "yearsOld": m260,
+    "youNeedMoreCoins": m261,
+    "youSuffix": m262,
     "yourAccount": MessageLookupByLibrary.simpleMessage("حسابك"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("الأفاتار الخاص بك"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("أطفالك"),

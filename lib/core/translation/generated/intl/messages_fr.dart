@@ -628,20 +628,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m253(name) => "En attente du téléphone de ${name}…";
 
-  static String m254(name) =>
+  static String m254(count) =>
+      "${Intl.plural(count, one: 'jour d’affilée', other: 'jours d’affilée')}";
+
+  static String m255(coins) =>
+      "${Intl.plural(coins, one: '${coins} pièce gagnée ✨', other: '${coins} pièces gagnées ✨')}";
+
+  static String m256(count) =>
+      "${Intl.plural(count, one: 'tâche cette semaine', other: 'tâches cette semaine')}";
+
+  static String m257(name) =>
       "Fixez un prix et il arrive dans la boutique de ${name}.";
 
-  static String m255(name, prize) => "${name} rêve de ${prize}";
+  static String m258(name, prize) => "${name} rêve de ${prize}";
 
-  static String m256(name, coins) => "${name} · vaut ${coins}";
+  static String m259(name, coins) => "${name} · vaut ${coins}";
 
-  static String m257(age) =>
+  static String m260(age) =>
       "${Intl.plural(age, one: '1 an', other: '${age} ans')}";
 
-  static String m258(count) =>
+  static String m261(count) =>
       "${Intl.plural(count, one: 'Il te manque 1 pièce.', other: 'Il te manque ${count} pièces.')}";
 
-  static String m259(name) => "${name} (vous)";
+  static String m262(name) => "${name} (vous)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -3394,12 +3403,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "Qui configure-t-on ?",
     ),
     "whoSection": MessageLookupByLibrary.simpleMessage("Qui"),
+    "winFirstNote": MessageLookupByLibrary.simpleMessage(
+      "La toute première ! Ainsi naît une habitude 💪",
+    ),
+    "winFirstUnit": MessageLookupByLibrary.simpleMessage("tâche faite"),
+    "winStreakNote": MessageLookupByLibrary.simpleMessage(
+      "Une tâche faite chaque jour 🎉",
+    ),
+    "winStreakUnit": m254,
+    "winWeekNote": m255,
+    "winWeekUnit": m256,
     "wishForSomething": MessageLookupByLibrary.simpleMessage("Faire un vœu"),
     "wishLabel": MessageLookupByLibrary.simpleMessage("Vœu"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Un ballon de foot"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Valeur"),
-    "wishReviewBody": m254,
-    "wishReviewTitle": m255,
+    "wishReviewBody": m257,
+    "wishReviewTitle": m258,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Vœu envoyé. Ton parent va le voir.",
     ),
@@ -3410,10 +3429,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Qu\'est-ce qui te ferait plaisir ?",
     ),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Porté"),
-    "worthCoins": m256,
-    "yearsOld": m257,
-    "youNeedMoreCoins": m258,
-    "youSuffix": m259,
+    "worthCoins": m259,
+    "yearsOld": m260,
+    "youNeedMoreCoins": m261,
+    "youSuffix": m262,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Votre compte"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Ton avatar"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("VOS ENFANTS"),
