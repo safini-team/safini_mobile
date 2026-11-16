@@ -609,19 +609,28 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m253(name) => "${name} telefoni kutilmoqda…";
 
-  static String m254(name) =>
+  static String m254(count) =>
+      "${Intl.plural(count, one: 'kun ketma-ket', other: 'kun ketma-ket')}";
+
+  static String m255(coins) =>
+      "${Intl.plural(coins, one: '${coins} tanga ishlandi ✨', other: '${coins} tanga ishlandi ✨')}";
+
+  static String m256(count) =>
+      "${Intl.plural(count, one: 'ta vazifa shu haftada', other: 'ta vazifa shu haftada')}";
+
+  static String m257(name) =>
       "Narx belgilang va u ${name}ning doʻkoniga qoʻshiladi.";
 
-  static String m255(name, prize) => "${name} orzusi: ${prize}";
+  static String m258(name, prize) => "${name} orzusi: ${prize}";
 
-  static String m256(name, coins) => "${name} · ${coins}";
+  static String m259(name, coins) => "${name} · ${coins}";
 
-  static String m257(age) => "${Intl.plural(age, other: '${age} yosh')}";
+  static String m260(age) => "${Intl.plural(age, other: '${age} yosh')}";
 
-  static String m258(count) =>
+  static String m261(count) =>
       "${Intl.plural(count, other: 'Sizga yana ${count} tanga kerak.')}";
 
-  static String m259(name) => "${name} (siz)";
+  static String m262(name) => "${name} (siz)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -3366,12 +3375,35 @@ class MessageLookup extends MessageLookupByLibrary {
       "Kimni sozlaymiz?",
     ),
     "whoSection": MessageLookupByLibrary.simpleMessage("Kimga"),
+    "winBannerHint": MessageLookupByLibrary.simpleMessage(
+      "Yaqinlaringiz bilan bo‘lishing",
+    ),
+    "winFirstNote": MessageLookupByLibrary.simpleMessage(
+      "Eng birinchisi! Odat shunday boshlanadi 💪",
+    ),
+    "winFirstUnit": MessageLookupByLibrary.simpleMessage("vazifa bajarildi"),
+    "winShareButton": MessageLookupByLibrary.simpleMessage("Ulashish"),
+    "winShareShowName": MessageLookupByLibrary.simpleMessage(
+      "Ismni ko‘rsatish",
+    ),
+    "winShareShowNameHint": MessageLookupByLibrary.simpleMessage(
+      "Faqat ism. Rasm va joy yo‘q.",
+    ),
+    "winShareTitle": MessageLookupByLibrary.simpleMessage(
+      "Yutuq bilan bo‘lishish",
+    ),
+    "winStreakNote": MessageLookupByLibrary.simpleMessage(
+      "Har kuni vazifa bajarildi 🎉",
+    ),
+    "winStreakUnit": m254,
+    "winWeekNote": m255,
+    "winWeekUnit": m256,
     "wishForSomething": MessageLookupByLibrary.simpleMessage("Orzu qilish"),
     "wishLabel": MessageLookupByLibrary.simpleMessage("Orzu"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Futbol toʻpi"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Narxi"),
-    "wishReviewBody": m254,
-    "wishReviewTitle": m255,
+    "wishReviewBody": m257,
+    "wishReviewTitle": m258,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Orzu yuborildi. Ota-onang koʻradi.",
     ),
@@ -3382,10 +3414,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nimani orzu qilasan?",
     ),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Kiyilgan"),
-    "worthCoins": m256,
-    "yearsOld": m257,
-    "youNeedMoreCoins": m258,
-    "youSuffix": m259,
+    "worthCoins": m259,
+    "yearsOld": m260,
+    "youNeedMoreCoins": m261,
+    "youSuffix": m262,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Hisobingiz"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Avataring"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("FARZANDLARINGIZ"),

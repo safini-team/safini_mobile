@@ -1426,5 +1426,16 @@
   "inviteAlreadyChild": "هذا الهاتف مرتبط بالفعل كهاتف طفل.",
   "inviteExpired": "انتهت صلاحية هذه الدعوة أو استُخدمت من قبل. اطلب دعوة جديدة.",
   "inviteFailed": "تعذّر استخدام الدعوة الآن. حاول مرة أخرى بعد قليل.",
-  "inviteFamilyFull": "تحتاج هذه العائلة إلى Safini Pro لإضافة أحد الوالدين. أخبر من دعاك."
+  "inviteFamilyFull": "تحتاج هذه العائلة إلى Safini Pro لإضافة أحد الوالدين. أخبر من دعاك.",
+  "winStreakUnit": "{count, plural, =1{يوم متتالٍ} =2{يومان متتاليان} few{أيام متتالية} other{يومًا متتاليًا}}",
+  "winStreakNote": "مهمة منجزة كل يوم 🎉",
+  "winFirstUnit": "مهمة منجزة",
+  "winFirstNote": "الأولى! هكذا تبدأ كل عادة 💪",
+  "winWeekUnit": "{count, plural, =1{مهمة هذا الأسبوع} =2{مهمتان هذا الأسبوع} few{مهام هذا الأسبوع} other{مهمة هذا الأسبوع}}",
+  "winWeekNote": "{coins, plural, =1{ربح عملة واحدة ✨} =2{ربح عملتين ✨} few{ربح {coins} عملات ✨} other{ربح {coins} عملة ✨}}",
+  "winShareTitle": "شارك الإنجاز",
+  "winShareShowName": "إظهار الاسم",
+  "winShareShowNameHint": "الاسم الأول فقط. بلا صورة ولا مكان.",
+  "winShareButton": "مشاركة",
+  "winBannerHint": "شاركه مع العائلة والأصدقاء"
 }

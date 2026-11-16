@@ -1426,5 +1426,16 @@
   "inviteAlreadyChild": "Este teléfono ya está conectado como teléfono de un niño.",
   "inviteExpired": "Esta invitación caducó o ya se usó. Pide una nueva.",
   "inviteFailed": "No se pudo usar la invitación ahora. Inténtalo de nuevo en un momento.",
-  "inviteFamilyFull": "Esta familia necesita Safini Pro para añadir otro padre o madre. Avisa a quien te invitó."
+  "inviteFamilyFull": "Esta familia necesita Safini Pro para añadir otro padre o madre. Avisa a quien te invitó.",
+  "winStreakUnit": "{count, plural, =1{día seguido} other{días seguidos}}",
+  "winStreakNote": "Una tarea hecha cada día 🎉",
+  "winFirstUnit": "tarea hecha",
+  "winFirstNote": "¡La primera! Así empieza un hábito 💪",
+  "winWeekUnit": "{count, plural, =1{tarea esta semana} other{tareas esta semana}}",
+  "winWeekNote": "{coins, plural, =1{{coins} moneda ganada ✨} other{{coins} monedas ganadas ✨}}",
+  "winShareTitle": "Compartir el logro",
+  "winShareShowName": "Mostrar el nombre",
+  "winShareShowNameHint": "Solo el nombre. Sin foto ni lugar.",
+  "winShareButton": "Compartir",
+  "winBannerHint": "Compártelo con familia y amigos"
 }

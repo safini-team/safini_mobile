@@ -31,6 +31,8 @@ import 'package:safini/features/subscription/family_plan.dart';
 import 'package:safini/features/subscription/pro_cubit.dart';
 import 'package:safini/features/subscription/pro_store.dart';
 import 'package:safini/features/intro/intro_store.dart';
+import 'package:safini/features/share_win/win_cubit.dart';
+import 'package:safini/features/share_win/win_store.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -112,6 +114,18 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
   }
   if (!getIt.isRegistered<FriendsApi>()) {
     getIt.registerLazySingleton<FriendsApi>(() => FriendsApi(getIt<Dio>()));
+  }
+
+  // Share-a-win cards on the parent's Today.
+  if (!getIt.isRegistered<WinApi>()) {
+    getIt.registerLazySingleton<WinApi>(() => WinApi(getIt<Dio>()));
+    getIt.registerLazySingleton<WinStore>(
+      () => WinStore(
+        getIt.isRegistered<SharedPreferences>()
+            ? getIt<SharedPreferences>()
+            : null,
+      ),
+    );
   }
 
   // Shorebird: which OTA patch is running (docs/shorebird.md).

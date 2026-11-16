@@ -40,6 +40,9 @@ import 'package:safini/features/prizes/prize_asks_cubit.dart';
 import 'package:safini/features/prizes/widgets/prize_sheets.dart';
 import 'package:safini/features/signout/signout_asks_cubit.dart';
 import 'package:safini/features/signout/signout_request.dart';
+import 'package:safini/features/share_win/win_banner.dart';
+import 'package:safini/features/share_win/win_cubit.dart';
+import 'package:safini/features/share_win/win_store.dart';
 import 'package:safini/features/subscription/pro_locked_card.dart';
 import 'package:safini/core/notifications/notification_inbox.dart';
 import 'package:safini/features/parent/presentation/screens/notifications/parent_notifications_screen.dart';
@@ -112,6 +115,9 @@ class ParentMonitorScreen extends StatelessWidget {
         BlocProvider(
           create: (_) =>
               GettingStartedCubit(getIt<OnboardingStore>(), getIt<PrizeApi>()),
+        ),
+        BlocProvider(
+          create: (_) => WinCubit(getIt<WinApi>(), getIt<WinStore>()),
         ),
         // The tasks cubit comes from the shell: a second instance here meant
         // an approval on the Tasks tab never reached this card, and the tab
@@ -268,15 +274,30 @@ class _ParentMonitorView extends StatelessWidget {
                   ? ProLockedCard(
                       childName: state.selectedChild?.nickname ?? '',
                     )
-                  : GettingStartedHost(
-                familyId: context.watch<ParentFamilyCubit>().state.family?.id,
-                children: state.children,
-                selectedChildId: state.selectedChild?.id,
-                hasTask: _loadedOf(tasksState)?.tasks.isNotEmpty ?? false,
-                hasLimit:
-                    state.appLimits.isNotEmpty ||
-                    (state.screenTime.limitMinutes ?? 0) > 0,
-              ),
+                  : Column(
+                      children: [
+                        GettingStartedHost(
+                          familyId: context
+                              .watch<ParentFamilyCubit>()
+                              .state
+                              .family
+                              ?.id,
+                          children: state.children,
+                          selectedChildId: state.selectedChild?.id,
+                          hasTask:
+                              _loadedOf(tasksState)?.tasks.isNotEmpty ?? false,
+                          hasLimit:
+                              state.appLimits.isNotEmpty ||
+                              (state.screenTime.limitMinutes ?? 0) > 0,
+                        ),
+                        WinBannerHost(
+                          childId: state.selectedChild?.id,
+                          childName: state.selectedChild?.nickname ?? '',
+                          streakDays: state.selectedChild?.currentStreakDays,
+                          coins: state.selectedChild?.coinsBalance,
+                        ),
+                      ],
+                    ),
               onRefresh: () => refreshParentToday(
                 monitor: context.read<ParentMonitorCubit>(),
                 asks: context.read<PrizeAsksCubit>(),

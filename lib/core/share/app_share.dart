@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
@@ -17,6 +18,40 @@ Future<void> shareApp(BuildContext context) async {
   );
   if (!ok && context.mounted) {
     AppSnackBar.error(context, s.shareAppFailed);
+  }
+}
+
+/// What became of a share sheet.
+enum ShareOutcome {
+  /// The person picked a target, or the platform cannot tell either way.
+  shared,
+
+  /// The sheet opened and was closed without picking anything.
+  dismissed,
+
+  /// The sheet did not open.
+  failed,
+}
+
+/// The OS share sheet with a PNG picture and a line of [text] under it.
+Future<ShareOutcome> sharePng(
+  Uint8List png, {
+  required String fileName,
+  required String text,
+}) async {
+  try {
+    final result = await SharePlus.instance.share(
+      ShareParams(
+        text: text,
+        files: [XFile.fromData(png, mimeType: 'image/png', name: fileName)],
+        fileNameOverrides: [fileName],
+      ),
+    );
+    return result.status == ShareResultStatus.dismissed
+        ? ShareOutcome.dismissed
+        : ShareOutcome.shared;
+  } catch (_) {
+    return ShareOutcome.failed;
   }
 }
 

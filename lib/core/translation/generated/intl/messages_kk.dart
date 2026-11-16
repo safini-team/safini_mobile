@@ -613,19 +613,28 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m253(name) => "${name} телефонын күтудеміз…";
 
-  static String m254(name) => "Бағасын қойыңыз, ол дүкенге түседі: ${name}.";
+  static String m254(count) =>
+      "${Intl.plural(count, one: 'күн қатарынан', other: 'күн қатарынан')}";
 
-  static String m255(name, prize) => "${name} армандайды: ${prize}";
+  static String m255(coins) =>
+      "${Intl.plural(coins, one: '${coins} монета табылды ✨', other: '${coins} монета табылды ✨')}";
 
-  static String m256(name, coins) => "${name} · ${coins}";
+  static String m256(count) =>
+      "${Intl.plural(count, one: 'тапсырма осы аптада', other: 'тапсырма осы аптада')}";
 
-  static String m257(age) =>
+  static String m257(name) => "Бағасын қойыңыз, ол дүкенге түседі: ${name}.";
+
+  static String m258(name, prize) => "${name} армандайды: ${prize}";
+
+  static String m259(name, coins) => "${name} · ${coins}";
+
+  static String m260(age) =>
       "${Intl.plural(age, one: '1 жаста', other: '${age} жаста')}";
 
-  static String m258(count) =>
+  static String m261(count) =>
       "${Intl.plural(count, one: 'Тағы 1 монета керек.', other: 'Тағы ${count} монета керек.')}";
 
-  static String m259(name) => "${name} (сіз)";
+  static String m262(name) => "${name} (сіз)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -3304,12 +3313,31 @@ class MessageLookup extends MessageLookupByLibrary {
       "Кімді баптаймыз?",
     ),
     "whoSection": MessageLookupByLibrary.simpleMessage("Кімге"),
+    "winBannerHint": MessageLookupByLibrary.simpleMessage(
+      "Жақындарыңызбен бөлісіңіз",
+    ),
+    "winFirstNote": MessageLookupByLibrary.simpleMessage(
+      "Ең біріншісі! Әдет осылай басталады 💪",
+    ),
+    "winFirstUnit": MessageLookupByLibrary.simpleMessage("тапсырма орындалды"),
+    "winShareButton": MessageLookupByLibrary.simpleMessage("Бөлісу"),
+    "winShareShowName": MessageLookupByLibrary.simpleMessage("Атын көрсету"),
+    "winShareShowNameHint": MessageLookupByLibrary.simpleMessage(
+      "Тек аты. Фото мен орын жоқ.",
+    ),
+    "winShareTitle": MessageLookupByLibrary.simpleMessage("Жетістікпен бөлісу"),
+    "winStreakNote": MessageLookupByLibrary.simpleMessage(
+      "Күн сайын тапсырма орындалды 🎉",
+    ),
+    "winStreakUnit": m254,
+    "winWeekNote": m255,
+    "winWeekUnit": m256,
     "wishForSomething": MessageLookupByLibrary.simpleMessage("Тілек айту"),
     "wishLabel": MessageLookupByLibrary.simpleMessage("Тілек"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Футбол добы"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Бағасы"),
-    "wishReviewBody": m254,
-    "wishReviewTitle": m255,
+    "wishReviewBody": m257,
+    "wishReviewTitle": m258,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Тілек жіберілді. Ата-анаң оны көреді.",
     ),
@@ -3318,10 +3346,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "wishSheetTitle": MessageLookupByLibrary.simpleMessage("Не армандайсың?"),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Киілген"),
-    "worthCoins": m256,
-    "yearsOld": m257,
-    "youNeedMoreCoins": m258,
-    "youSuffix": m259,
+    "worthCoins": m259,
+    "yearsOld": m260,
+    "youNeedMoreCoins": m261,
+    "youSuffix": m262,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Сіздің аккаунтыңыз"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Сенің аватарың"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("СІЗДІҢ БАЛАЛАРЫҢЫЗ"),

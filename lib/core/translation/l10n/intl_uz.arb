@@ -1464,5 +1464,16 @@
   "inviteAlreadyChild": "Bu telefon allaqachon bola telefoni sifatida ulangan.",
   "inviteExpired": "Taklif muddati tugagan yoki allaqachon ishlatilgan. Yangisini soʻrang.",
   "inviteFailed": "Taklifdan hozir foydalanib boʻlmadi. Birozdan soʻng urinib koʻring.",
-  "inviteFamilyFull": "Yana bir ota-ona qoʻshish uchun bu oilaga Safini Pro kerak. Sizni taklif qilgan ota-onaga ayting."
+  "inviteFamilyFull": "Yana bir ota-ona qoʻshish uchun bu oilaga Safini Pro kerak. Sizni taklif qilgan ota-onaga ayting.",
+  "winStreakUnit": "{count, plural, =1{kun ketma-ket} other{kun ketma-ket}}",
+  "winStreakNote": "Har kuni vazifa bajarildi 🎉",
+  "winFirstUnit": "vazifa bajarildi",
+  "winFirstNote": "Eng birinchisi! Odat shunday boshlanadi 💪",
+  "winWeekUnit": "{count, plural, =1{ta vazifa shu haftada} other{ta vazifa shu haftada}}",
+  "winWeekNote": "{coins, plural, =1{{coins} tanga ishlandi ✨} other{{coins} tanga ishlandi ✨}}",
+  "winShareTitle": "Yutuq bilan bo‘lishish",
+  "winShareShowName": "Ismni ko‘rsatish",
+  "winShareShowNameHint": "Faqat ism. Rasm va joy yo‘q.",
+  "winShareButton": "Ulashish",
+  "winBannerHint": "Yaqinlaringiz bilan bo‘lishing"
 }

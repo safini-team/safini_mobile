@@ -618,19 +618,28 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m253(name) => "Aguardando o celular de ${name}…";
 
-  static String m254(name) => "Defina um preço e ele entra na loja de ${name}.";
+  static String m254(count) =>
+      "${Intl.plural(count, one: 'dia seguido', other: 'dias seguidos')}";
 
-  static String m255(name, prize) => "${name} deseja ${prize}";
+  static String m255(coins) =>
+      "${Intl.plural(coins, one: '${coins} moeda ganha ✨', other: '${coins} moedas ganhas ✨')}";
 
-  static String m256(name, coins) => "${name} · vale ${coins}";
+  static String m256(count) =>
+      "${Intl.plural(count, one: 'tarefa nesta semana', other: 'tarefas nesta semana')}";
 
-  static String m257(age) =>
+  static String m257(name) => "Defina um preço e ele entra na loja de ${name}.";
+
+  static String m258(name, prize) => "${name} deseja ${prize}";
+
+  static String m259(name, coins) => "${name} · vale ${coins}";
+
+  static String m260(age) =>
       "${Intl.plural(age, one: '1 ano', other: '${age} anos')}";
 
-  static String m258(count) =>
+  static String m261(count) =>
       "${Intl.plural(count, one: 'Falta 1 moeda.', other: 'Faltam ${count} moedas.')}";
 
-  static String m259(name) => "${name} (você)";
+  static String m262(name) => "${name} (você)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -3339,12 +3348,33 @@ class MessageLookup extends MessageLookupByLibrary {
       "Quem vamos configurar?",
     ),
     "whoSection": MessageLookupByLibrary.simpleMessage("Quem"),
+    "winBannerHint": MessageLookupByLibrary.simpleMessage(
+      "Compartilhe com a família e os amigos",
+    ),
+    "winFirstNote": MessageLookupByLibrary.simpleMessage(
+      "A primeira! É assim que nasce um hábito 💪",
+    ),
+    "winFirstUnit": MessageLookupByLibrary.simpleMessage("tarefa feita"),
+    "winShareButton": MessageLookupByLibrary.simpleMessage("Compartilhar"),
+    "winShareShowName": MessageLookupByLibrary.simpleMessage("Mostrar o nome"),
+    "winShareShowNameHint": MessageLookupByLibrary.simpleMessage(
+      "Só o primeiro nome. Sem foto, sem local.",
+    ),
+    "winShareTitle": MessageLookupByLibrary.simpleMessage(
+      "Compartilhar a conquista",
+    ),
+    "winStreakNote": MessageLookupByLibrary.simpleMessage(
+      "Uma tarefa feita todo dia 🎉",
+    ),
+    "winStreakUnit": m254,
+    "winWeekNote": m255,
+    "winWeekUnit": m256,
     "wishForSomething": MessageLookupByLibrary.simpleMessage("Faça um pedido"),
     "wishLabel": MessageLookupByLibrary.simpleMessage("Desejo"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Uma bola de futebol"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Vale"),
-    "wishReviewBody": m254,
-    "wishReviewTitle": m255,
+    "wishReviewBody": m257,
+    "wishReviewTitle": m258,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Pedido enviado. Seu responsável vai ver.",
     ),
@@ -3355,10 +3385,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "O que você deseja?",
     ),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Em uso"),
-    "worthCoins": m256,
-    "yearsOld": m257,
-    "youNeedMoreCoins": m258,
-    "youSuffix": m259,
+    "worthCoins": m259,
+    "yearsOld": m260,
+    "youNeedMoreCoins": m261,
+    "youSuffix": m262,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Sua conta"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Seu avatar"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("SEUS FILHOS"),
