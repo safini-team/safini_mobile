@@ -3290,6 +3290,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Kimi kuruyoruz?",
     ),
     "whoSection": MessageLookupByLibrary.simpleMessage("Kim"),
+    "winBannerHint": MessageLookupByLibrary.simpleMessage(
+      "Ailen ve arkadaşlarınla paylaş",
+    ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
       "İlki! Alışkanlık böyle başlar 💪",
     ),

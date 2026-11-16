@@ -3313,6 +3313,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Кімді баптаймыз?",
     ),
     "whoSection": MessageLookupByLibrary.simpleMessage("Кімге"),
+    "winBannerHint": MessageLookupByLibrary.simpleMessage(
+      "Жақындарыңызбен бөлісіңіз",
+    ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
       "Ең біріншісі! Әдет осылай басталады 💪",
     ),

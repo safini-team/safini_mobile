@@ -3136,6 +3136,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage("أين ذهب الوقت"),
     "whoAreWeSettingUp": MessageLookupByLibrary.simpleMessage("من سنُعِدّ؟"),
     "whoSection": MessageLookupByLibrary.simpleMessage("لمن"),
+    "winBannerHint": MessageLookupByLibrary.simpleMessage(
+      "شاركه مع العائلة والأصدقاء",
+    ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
       "الأولى! هكذا تبدأ كل عادة 💪",
     ),

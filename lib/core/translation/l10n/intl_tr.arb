@@ -1436,5 +1436,6 @@
   "winShareTitle": "Başarıyı paylaş",
   "winShareShowName": "Adı göster",
   "winShareShowNameHint": "Yalnızca ad. Fotoğraf ve konum yok.",
-  "winShareButton": "Paylaş"
+  "winShareButton": "Paylaş",
+  "winBannerHint": "Ailen ve arkadaşlarınla paylaş"
 }

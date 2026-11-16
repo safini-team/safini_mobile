@@ -3375,6 +3375,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Kimni sozlaymiz?",
     ),
     "whoSection": MessageLookupByLibrary.simpleMessage("Kimga"),
+    "winBannerHint": MessageLookupByLibrary.simpleMessage(
+      "Yaqinlaringiz bilan bo‘lishing",
+    ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
       "Eng birinchisi! Odat shunday boshlanadi 💪",
     ),

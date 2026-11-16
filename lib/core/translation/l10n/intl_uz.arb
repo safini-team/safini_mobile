@@ -1474,5 +1474,6 @@
   "winShareTitle": "Yutuq bilan bo‘lishish",
   "winShareShowName": "Ismni ko‘rsatish",
   "winShareShowNameHint": "Faqat ism. Rasm va joy yo‘q.",
-  "winShareButton": "Ulashish"
+  "winShareButton": "Ulashish",
+  "winBannerHint": "Yaqinlaringiz bilan bo‘lishing"
 }

@@ -56,6 +56,9 @@ class ApiConst {
   static String task(String taskId) => '/v1/tasks/$taskId';
   static String childHome(String childId) => '/v1/children/$childId/home';
 
+  /// The coin balance and the last 50 ledger rows, newest first.
+  static String childWallet(String childId) => '/v1/children/$childId/wallet';
+
   /// GET/POST the child's friends. DELETE one friend at [childFriend].
   /// SAF-202. The list has no rank and no wallet.
   static String childFriends(String childId) => '/v1/children/$childId/friends';

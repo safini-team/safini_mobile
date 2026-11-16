@@ -12851,6 +12851,16 @@ class S {
   String get winShareButton {
     return Intl.message('Share', name: 'winShareButton', desc: '', args: []);
   }
+
+  /// `Share it with family and friends`
+  String get winBannerHint {
+    return Intl.message(
+      'Share it with family and friends',
+      name: 'winBannerHint',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

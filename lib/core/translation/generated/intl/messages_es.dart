@@ -3328,6 +3328,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "¿A quién configuramos?",
     ),
     "whoSection": MessageLookupByLibrary.simpleMessage("Quién"),
+    "winBannerHint": MessageLookupByLibrary.simpleMessage(
+      "Compártelo con familia y amigos",
+    ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
       "¡La primera! Así empieza un hábito 💪",
     ),

@@ -1624,5 +1624,6 @@
   "winShareTitle": "Share the win",
   "winShareShowName": "Show the name",
   "winShareShowNameHint": "Only the first name. No photo, no place.",
-  "winShareButton": "Share"
+  "winShareButton": "Share",
+  "winBannerHint": "Share it with family and friends"
 }

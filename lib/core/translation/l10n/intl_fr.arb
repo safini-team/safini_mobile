@@ -1436,5 +1436,6 @@
   "winShareTitle": "Partager la réussite",
   "winShareShowName": "Afficher le prénom",
   "winShareShowNameHint": "Seulement le prénom. Ni photo, ni lieu.",
-  "winShareButton": "Partager"
+  "winShareButton": "Partager",
+  "winBannerHint": "Partagez-le avec vos proches"
 }

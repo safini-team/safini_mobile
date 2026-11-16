@@ -1574,5 +1574,6 @@
   "winShareTitle": "Поделиться успехом",
   "winShareShowName": "Показывать имя",
   "winShareShowNameHint": "Только имя. Без фото и без места.",
-  "winShareButton": "Поделиться"
+  "winShareButton": "Поделиться",
+  "winBannerHint": "Поделитесь с близкими"
 }

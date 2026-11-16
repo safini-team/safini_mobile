@@ -1436,5 +1436,6 @@
   "winShareTitle": "Erfolg teilen",
   "winShareShowName": "Namen zeigen",
   "winShareShowNameHint": "Nur der Vorname. Kein Foto, kein Ort.",
-  "winShareButton": "Teilen"
+  "winShareButton": "Teilen",
+  "winBannerHint": "Teile es mit Familie und Freunden"
 }

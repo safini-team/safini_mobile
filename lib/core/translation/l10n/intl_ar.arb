@@ -1436,5 +1436,6 @@
   "winShareTitle": "شارك الإنجاز",
   "winShareShowName": "إظهار الاسم",
   "winShareShowNameHint": "الاسم الأول فقط. بلا صورة ولا مكان.",
-  "winShareButton": "مشاركة"
+  "winShareButton": "مشاركة",
+  "winBannerHint": "شاركه مع العائلة والأصدقاء"
 }
