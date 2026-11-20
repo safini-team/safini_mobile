@@ -31,6 +31,7 @@ class MainActivity : FlutterActivity() {
                                 call.argument<String>("body") ?: "",
                                 call.argument<String>("channelId"),
                                 call.argument<String>("tag"),
+                                call.argument<String>("imageUrl"),
                             )
                             result.success(null)
                         }
