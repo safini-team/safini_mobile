@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/core/home_widgets/home_widget_sync.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/child/domain/controllers/child_controller.dart';
@@ -211,6 +214,13 @@ class ProfileCubit extends Cubit<ProfileState> {
       '| coins=${child.coinsBalance}',
     );
     _coinsCubit.set(child.coinsBalance);
+    unawaited(HomeWidgetSync.saveChildName(child.nickname));
+    unawaited(
+      HomeWidgetSync.saveChildProgress(
+        streak: child.currentStreakDays,
+        coins: child.coinsBalance,
+      ),
+    );
     final avatarJson = _asMapDynamic(child.avatarState);
     final charId = avatarJson['character_id']?.toString().trim();
     emit(

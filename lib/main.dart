@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show PlatformDispatcher;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -10,6 +11,7 @@ import 'package:safini/core/analytics/meta_app_events.dart';
 import 'package:safini/core/app/app.dart';
 import 'package:safini/core/config/supabase_bootstrap.dart';
 import 'package:safini/core/di/injection.dart';
+import 'package:safini/core/home_widgets/home_widget_sync.dart';
 import 'package:safini/core/network/auth_token_provider.dart';
 import 'package:safini/core/network/app_client_headers.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
@@ -30,6 +32,12 @@ Future<void> main() async {
     firebaseReady = true;
   } catch (error) {
     debugPrint('Firebase unavailable, push alerts are off: $error');
+  }
+
+  // A push that arrives while Safini is closed still updates the parent's
+  // home-screen widget (Android). Display is untouched: FCM still draws it.
+  if (firebaseReady) {
+    FirebaseMessaging.onBackgroundMessage(onBackgroundPush);
   }
 
   await configureDependencies(firebaseReady: firebaseReady);
@@ -68,4 +76,14 @@ void startFunnel() {
     } catch (_) {}
     await funnel.installId();
   }());
+}
+
+
+/// Runs in a background isolate for pushes that arrive while the app is not
+/// in the foreground. Only touches the home-screen widget.
+@pragma('vm:entry-point')
+Future<void> onBackgroundPush(RemoteMessage message) async {
+  if (message.data['type'] == 'task_submitted') {
+    await HomeWidgetSync.bumpParentPending(message.data['child_id']);
+  }
 }

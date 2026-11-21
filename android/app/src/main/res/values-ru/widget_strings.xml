@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets (HomeWidgets.kt). Generated alongside the other locales. -->
+<resources>
+    <string name="widget_child_name">Safini: мой день</string>
+    <string name="widget_child_description">Задания, монеты и экранное время с Fini</string>
+    <string name="widget_parent_name">Safini: проверка</string>
+    <string name="widget_parent_description">Задания на проверку и экранное время ребёнка</string>
+    <string name="w_empty_title">Откройте Safini</string>
+    <string name="w_empty_note">Здесь Fini покажет твой день</string>
+    <string name="w_morning_title">Доброе утро, %1$s!</string>
+    <string name="w_morning_title_plain">Доброе утро!</string>
+    <string name="w_morning_note">Заданий сегодня: %1$d. Начнём?</string>
+    <string name="w_progress_title">Осталось заданий: %1$d</string>
+    <string name="w_progress_note">Сделай одно, и серия продолжится</string>
+    <string name="w_low_title">Время почти вышло</string>
+    <string name="w_low_note">Осталось %1$s. Сохрани игру</string>
+    <string name="w_done_title">Всё сделано! 🎉</string>
+    <string name="w_done_note">Монеты ждут в магазине</string>
+    <string name="w_none_title">Заданий пока нет</string>
+    <string name="w_none_note">Попроси родителя добавить задание</string>
+    <string name="w_night_title">Спокойной ночи 🌙</string>
+    <string name="w_night_note">Завтра новые задания</string>
+    <string name="w_tasks_progress">Задания %1$d/%2$d</string>
+    <string name="w_small_left">Заданий: %1$d</string>
+    <string name="w_small_done">Всё сделано!</string>
+    <string name="w_streak">🔥 %1$d дн.</string>
+    <string name="w_minutes">%1$d мин</string>
+    <string name="w_hours">%1$d ч %2$d м</string>
+    <string name="p_pending_title">%1$s ждёт проверки</string>
+    <string name="p_pending_note">Заданий на проверке: %1$d</string>
+    <string name="p_calm_title">%1$s: всё проверено</string>
+    <string name="p_calm_note">Новые задания появятся здесь</string>
+    <string name="p_night_note">На сегодня всё проверено</string>
+    <string name="p_small_pending">На проверке: %1$d</string>
+    <string name="p_small_calm">Всё проверено</string>
+    <string name="p_check">Проверить</string>
+</resources>

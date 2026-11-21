@@ -117,6 +117,12 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
         return cap.optLong("global_limit_minutes")*60000-localTotal-other
     }
 
+    /** Whole minutes of the daily cap left now, for the home-screen widget; null without a cap. */
+    fun screenMinutesLeft(now: Long): Int? {
+        val date = day(now)
+        return globalRemaining(date, snapshot.optString("usage_date") == date)?.let { (it.coerceAtLeast(0) / 60_000).toInt() }
+    }
+
     fun pools(): List<JSONObject> = snapshot.optJSONArray("pools")?.let { list ->
         (0 until list.length()).map { list.getJSONObject(it) }
     } ?: emptyList()

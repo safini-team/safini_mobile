@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:safini/core/home_widgets/home_widget_sync.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,7 +37,17 @@ class TasksCubit extends Cubit<TasksState> {
     if (isClosed) return;
     result.fold(
       (_) => emit(state.copyWith(tasks: const [], isLoading: false)),
-      (response) => emit(
+      (response) {
+        // The home-screen widget counts the day as the parent's Today does.
+        unawaited(
+          HomeWidgetSync.saveChildProgress(
+            tasksDone: response.tasks
+                .where((task) => task.status.toLowerCase() == 'approved')
+                .length,
+            tasksTotal: response.tasks.length,
+          ),
+        );
+        emit(
         state.copyWith(
           tasks: _sortTasks(
             response.tasks
@@ -44,7 +57,8 @@ class TasksCubit extends Cubit<TasksState> {
           ),
           isLoading: false,
         ),
-      ),
+      );
+      },
     );
   }
 

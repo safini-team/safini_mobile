@@ -1,3 +1,4 @@
+import 'package:safini/core/home_widgets/home_widget_sync.dart';
 import 'package:safini/features/child/presentation/screens/screen_time/ios_screen_time_screen.dart';
 import 'package:safini/features/child/data/services/screen_time_service.dart';
 import 'package:flutter/material.dart';
@@ -35,6 +36,7 @@ class _ChildAppBlockGateState extends State<ChildAppBlockGate>
     getIt<AppBlockService>().setLanguage(
       Localizations.localeOf(context).languageCode,
     );
+    HomeWidgetSync.saveLanguage(Localizations.localeOf(context).languageCode);
   }
 
   @override

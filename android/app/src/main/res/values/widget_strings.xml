@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets (HomeWidgets.kt). Generated alongside the other locales. -->
+<resources>
+    <string name="widget_child_name">Safini: my day</string>
+    <string name="widget_child_description">Tasks, coins and screen time, with Fini</string>
+    <string name="widget_parent_name">Safini: reviews</string>
+    <string name="widget_parent_description">Tasks to check and your child\'s screen time</string>
+    <string name="w_empty_title">Open Safini</string>
+    <string name="w_empty_note">Fini will show your day here</string>
+    <string name="w_morning_title">Good morning, %1$s!</string>
+    <string name="w_morning_title_plain">Good morning!</string>
+    <string name="w_morning_note">Tasks today: %1$d. Shall we start?</string>
+    <string name="w_progress_title">Tasks left: %1$d</string>
+    <string name="w_progress_note">Do one and the streak goes on</string>
+    <string name="w_low_title">Time\'s almost up</string>
+    <string name="w_low_note">%1$s left. Save your game</string>
+    <string name="w_done_title">All done! 🎉</string>
+    <string name="w_done_note">Coins are waiting in the store</string>
+    <string name="w_none_title">No tasks yet</string>
+    <string name="w_none_note">Ask a parent to add one</string>
+    <string name="w_night_title">Good night 🌙</string>
+    <string name="w_night_note">New tasks tomorrow</string>
+    <string name="w_tasks_progress">Tasks %1$d/%2$d</string>
+    <string name="w_small_left">Tasks: %1$d</string>
+    <string name="w_small_done">All done!</string>
+    <string name="w_streak">🔥 %1$d d</string>
+    <string name="w_minutes">%1$d min</string>
+    <string name="w_hours">%1$d h %2$d m</string>
+    <string name="p_pending_title">%1$s is waiting for a check</string>
+    <string name="p_pending_note">Tasks to check: %1$d</string>
+    <string name="p_calm_title">%1$s: all checked</string>
+    <string name="p_calm_note">New tasks will show up here</string>
+    <string name="p_night_note">All checked for today</string>
+    <string name="p_small_pending">To check: %1$d</string>
+    <string name="p_small_calm">All checked</string>
+    <string name="p_check">Check</string>
+</resources>

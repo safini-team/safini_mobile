@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets (HomeWidgets.kt). Generated alongside the other locales. -->
+<resources>
+    <string name="widget_child_name">Safini: mi día</string>
+    <string name="widget_child_description">Tareas, monedas y tiempo de pantalla, con Fini</string>
+    <string name="widget_parent_name">Safini: revisiones</string>
+    <string name="widget_parent_description">Tareas por revisar y tiempo de pantalla de tu hijo</string>
+    <string name="w_empty_title">Abre Safini</string>
+    <string name="w_empty_note">Fini te mostrará tu día aquí</string>
+    <string name="w_morning_title">¡Buenos días, %1$s!</string>
+    <string name="w_morning_title_plain">¡Buenos días!</string>
+    <string name="w_morning_note">Tareas de hoy: %1$d. ¿Empezamos?</string>
+    <string name="w_progress_title">Tareas pendientes: %1$d</string>
+    <string name="w_progress_note">Haz una y la racha sigue</string>
+    <string name="w_low_title">Casi se acaba el tiempo</string>
+    <string name="w_low_note">Quedan %1$s. Guarda la partida</string>
+    <string name="w_done_title">¡Todo hecho! 🎉</string>
+    <string name="w_done_note">Las monedas esperan en la tienda</string>
+    <string name="w_none_title">Aún no hay tareas</string>
+    <string name="w_none_note">Pide a un padre que añada una</string>
+    <string name="w_night_title">Buenas noches 🌙</string>
+    <string name="w_night_note">Mañana, nuevas tareas</string>
+    <string name="w_tasks_progress">Tareas %1$d/%2$d</string>
+    <string name="w_small_left">Tareas: %1$d</string>
+    <string name="w_small_done">¡Todo hecho!</string>
+    <string name="w_streak">🔥 %1$d d</string>
+    <string name="w_minutes">%1$d min</string>
+    <string name="w_hours">%1$d h %2$d min</string>
+    <string name="p_pending_title">%1$s espera tu revisión</string>
+    <string name="p_pending_note">Tareas por revisar: %1$d</string>
+    <string name="p_calm_title">%1$s: todo revisado</string>
+    <string name="p_calm_note">Las nuevas tareas aparecerán aquí</string>
+    <string name="p_night_note">Hoy está todo revisado</string>
+    <string name="p_small_pending">Por revisar: %1$d</string>
+    <string name="p_small_calm">Todo revisado</string>
+    <string name="p_check">Revisar</string>
+</resources>

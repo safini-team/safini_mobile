@@ -161,6 +161,29 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Home-screen widgets with Fini (HomeWidgets.kt). -->
+        <receiver
+            android:name=".ChildWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_child_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_child_info" />
+        </receiver>
+        <receiver
+            android:name=".ParentWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_parent_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_parent_info" />
+        </receiver>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

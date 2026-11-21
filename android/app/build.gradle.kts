@@ -108,6 +108,8 @@ dependencies {
     // Fused location and geofencing for the parent's map (SAF-362).
     implementation("com.google.android.gms:play-services-location:21.3.0")
     testImplementation("junit:junit:4.13.2")
+    // The real org.json: android.jar only has stubs, and the widget day is JSON.
+    testImplementation("org.json:json:20240303")
     // Legacy instrumentation APIs belong only to the synthetic test APK.
     androidTestCompileOnly(files(
         "${android.sdkDirectory}/platforms/android-${android.compileSdk}/optional/android.test.runner.jar",

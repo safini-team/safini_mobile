@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets (HomeWidgets.kt). Generated alongside the other locales. -->
+<resources>
+    <string name="widget_child_name">Safini: günüm</string>
+    <string name="widget_child_description">Fini ile görevler, jetonlar ve ekran süresi</string>
+    <string name="widget_parent_name">Safini: onaylar</string>
+    <string name="widget_parent_description">Onaylanacak görevler ve çocuğunuzun ekran süresi</string>
+    <string name="w_empty_title">Safini’yi açın</string>
+    <string name="w_empty_note">Fini gününü burada gösterecek</string>
+    <string name="w_morning_title">Günaydın, %1$s!</string>
+    <string name="w_morning_title_plain">Günaydın!</string>
+    <string name="w_morning_note">Bugünkü görevler: %1$d. Başlayalım mı?</string>
+    <string name="w_progress_title">Kalan görevler: %1$d</string>
+    <string name="w_progress_note">Birini yap, seri devam etsin</string>
+    <string name="w_low_title">Süre neredeyse doldu</string>
+    <string name="w_low_note">%1$s kaldı. Oyununu kaydet</string>
+    <string name="w_done_title">Hepsi tamam! 🎉</string>
+    <string name="w_done_note">Jetonlar mağazada bekliyor</string>
+    <string name="w_none_title">Henüz görev yok</string>
+    <string name="w_none_note">Ebeveyninden görev eklemesini iste</string>
+    <string name="w_night_title">İyi geceler 🌙</string>
+    <string name="w_night_note">Yarın yeni görevler</string>
+    <string name="w_tasks_progress">Görevler %1$d/%2$d</string>
+    <string name="w_small_left">Görevler: %1$d</string>
+    <string name="w_small_done">Hepsi tamam!</string>
+    <string name="w_streak">🔥 %1$d gün</string>
+    <string name="w_minutes">%1$d dk</string>
+    <string name="w_hours">%1$d sa %2$d dk</string>
+    <string name="p_pending_title">%1$s onay bekliyor</string>
+    <string name="p_pending_note">Onaylanacak görevler: %1$d</string>
+    <string name="p_calm_title">%1$s: hepsi onaylandı</string>
+    <string name="p_calm_note">Yeni görevler burada görünecek</string>
+    <string name="p_night_note">Bugün hepsi onaylandı</string>
+    <string name="p_small_pending">Onayda: %1$d</string>
+    <string name="p_small_calm">Hepsi onaylandı</string>
+    <string name="p_check">Onayla</string>
+</resources>
