@@ -28,6 +28,7 @@ Shared prompt, with POSE replaced:
 | fini-peek.png | curious and friendly, peeking from behind a large pine-green rounded card, only the head, cap, glasses and two flippers visible over its top edge, eyes looking to the side with a gentle smile. | kid hello "your parent sees" |
 | fini-kid-phone.png | scene, not a pose: Fini points at a smaller kid penguin (rosy cheeks, mint scarf, no cap) who holds its own glowing phone. References: fini-point.png + avatar char_01. | kid phone question |
 | fini-gift.png | scene: Fini beaming, holding out an open pine-green gift box with gold ribbon, a checklist, hourglass, star and heart rising out of it, confetti and sparkles. References: fini-cheer.png + fini-point.png. | "try Pro for free" |
+| fini-sleep.png | sleeping peacefully, curled up and lying on a small soft cream pillow, eyes gently closed in calm downward arcs, a tiny content smile, the round yellow glasses pushed up onto the forehead, wearing a soft pine-green nightcap with a small gold pom-pom instead of the baseball cap, a small gold crescent moon and three tiny gold stars floating above. | home-screen widget at night |
 
 # Object art (no emoji)
 
