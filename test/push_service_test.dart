@@ -613,8 +613,30 @@ void main() {
         'body': 'Body',
         'channelId': 'safini_tasks',
         'tag': 'task:1',
+        'imageUrl': null,
       });
       expect(await notifications.enabled(), isFalse);
+    });
+
+    test("passes Fini's picture on, for Android to draw", () async {
+      const notifications = ForegroundNotifications(channel, true);
+      await notifications.show(
+        const RemoteMessage(
+          messageId: 'msg-2',
+          notification: RemoteNotification(
+            title: 'Title',
+            body: 'Body',
+            android: AndroidNotification(
+              channelId: 'safini_tasks',
+              imageUrl: 'https://api.safini.fun/static/fini/gift.png',
+            ),
+          ),
+        ),
+      );
+      expect(
+        (calls.single.arguments as Map)['imageUrl'],
+        'https://api.safini.fun/static/fini/gift.png',
+      );
     });
 
     test('does nothing on iOS or for a data-only message', () async {

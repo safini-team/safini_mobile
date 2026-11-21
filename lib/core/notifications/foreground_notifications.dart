@@ -34,6 +34,8 @@ class ForegroundNotifications {
         'body': notification.body ?? '',
         'channelId': notification.android?.channelId,
         'tag': notification.android?.tag,
+        // Fini's pose; Android draws it from the app's own art.
+        'imageUrl': notification.android?.imageUrl,
       });
     } catch (error) {
       debugPrint('Foreground notification failed (${error.runtimeType}).');
