@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The big number on the home-screen widgets (WidgetArt.kt). -->
+<resources>
+    <plurals name="w_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <plurals name="w_tasks">
+        <item quantity="one">%1$d tâche</item>
+        <item quantity="many">%1$d tâches</item>
+        <item quantity="other">%1$d tâches</item>
+    </plurals>
+</resources>

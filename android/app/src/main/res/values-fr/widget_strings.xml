@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets (HomeWidgets.kt). Generated alongside the other locales. -->
+<resources>
+    <string name="widget_child_name">Safini : ma journée</string>
+    <string name="widget_child_description">Tâches, pièces et temps d’écran, avec Fini</string>
+    <string name="widget_parent_name">Safini : vérifications</string>
+    <string name="widget_parent_description">Tâches à vérifier et temps d’écran de votre enfant</string>
+    <string name="w_empty_note">Fini te montrera ta journée ici</string>
+    <string name="w_morning_title">Bonjour, %1$s !</string>
+    <string name="w_morning_title_plain">Bonjour !</string>
+    <string name="w_progress_title">Tâches restantes : %1$d</string>
+    <string name="w_low_note">Encore %1$s. Sauvegarde ta partie</string>
+    <string name="w_done_title">Tout est fait ! 🎉</string>
+    <string name="w_none_title">Pas encore de tâches</string>
+    <string name="w_night_title">Bonne nuit 🌙</string>
+    <string name="w_minutes">%1$d min</string>
+    <string name="w_hours">%1$d h %2$d min</string>
+    <string name="p_pending_title">%1$s attend votre vérification</string>
+    <string name="p_calm_title">%1$s : tout est vérifié</string>
+    <string name="p_night_note">Tout est vérifié pour aujourd’hui</string>
+</resources>

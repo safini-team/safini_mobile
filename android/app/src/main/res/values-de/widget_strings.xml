@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets (HomeWidgets.kt). Generated alongside the other locales. -->
+<resources>
+    <string name="widget_child_name">Safini: mein Tag</string>
+    <string name="widget_child_description">Aufgaben, Münzen und Bildschirmzeit, mit Fini</string>
+    <string name="widget_parent_name">Safini: Prüfen</string>
+    <string name="widget_parent_description">Aufgaben zum Prüfen und die Bildschirmzeit deines Kindes</string>
+    <string name="w_empty_note">Fini zeigt dir hier deinen Tag</string>
+    <string name="w_morning_title">Guten Morgen, %1$s!</string>
+    <string name="w_morning_title_plain">Guten Morgen!</string>
+    <string name="w_progress_title">Offene Aufgaben: %1$d</string>
+    <string name="w_low_note">Noch %1$s. Speichere dein Spiel</string>
+    <string name="w_done_title">Alles erledigt! 🎉</string>
+    <string name="w_none_title">Noch keine Aufgaben</string>
+    <string name="w_night_title">Gute Nacht 🌙</string>
+    <string name="w_minutes">%1$d Min.</string>
+    <string name="w_hours">%1$d Std. %2$d Min.</string>
+    <string name="p_pending_title">%1$s wartet auf Prüfung</string>
+    <string name="p_calm_title">%1$s: alles geprüft</string>
+    <string name="p_night_note">Heute ist alles geprüft</string>
+</resources>

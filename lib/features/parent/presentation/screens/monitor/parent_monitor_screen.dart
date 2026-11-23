@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:safini/features/location/parent_map_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/di/injection.dart';
+import 'package:safini/core/home_widgets/home_widget_sync.dart';
+import 'package:safini/core/home_widgets/parent_widget_refresh.dart';
 import 'package:safini/core/notifications/on_push.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
 import 'package:safini/core/notifications/push_event.dart';
@@ -213,9 +215,12 @@ class _ParentMonitorView extends StatelessWidget {
           final asks = context.watch<PrizeAsksCubit>().state;
           final signouts = context.watch<SignoutAsksCubit>().state;
           return BlocBuilder<ParentTasksCubit, ParentTasksState>(
-            builder: (context, tasksState) => ParentTodayView(
+            builder: (context, tasksState) {
+              final data = _buildData(context, state, tasksState, asks, signouts);
+              _feedHomeWidget(context, state, data);
+              return ParentTodayView(
               reviewKey: reviewKey,
-              data: _buildData(context, state, tasksState, asks, signouts),
+              data: data,
               onSelectKid: (index) => context
                   .read<ParentHomeCubit>()
                   .selectChild(state.children[index].id),
@@ -304,11 +309,44 @@ class _ParentMonitorView extends StatelessWidget {
                 tasks: context.read<ParentTasksCubit>(),
                 signouts: context.read<SignoutAsksCubit>(),
               ),
-            ),
+            );
+            },
           );
         },
       ),
     );
+  }
+
+  /// The parent's home-screen widget shows the child on Today. Deduplicated
+  /// inside, so a rebuild with the same numbers writes nothing.
+  void _feedHomeWidget(
+    BuildContext context,
+    ParentMonitorLoaded state,
+    ParentTodayData data,
+  ) {
+    final child = state.selectedChild;
+    if (child == null || data.kids.isEmpty) return;
+    final kid = data.kids[data.selectedIndex.clamp(0, data.kids.length - 1)];
+    unawaited(
+      HomeWidgetSync.saveLanguage(Localizations.localeOf(context).languageCode),
+    );
+    unawaited(
+      HomeWidgetSync.saveParentDay(
+        childId: child.id,
+        name: child.nickname,
+        pending: kid.pendingReviewCount,
+        usedMinutes: HomeWidgetSync.widgetMinutes(
+          limitMinutes: data.limitMinutes,
+          budgetUsed: data.usedMinutes,
+          deviceTotal: state.deviceUsage?.totalMinutes,
+        ),
+        limitMinutes: data.limitMinutes,
+        streak: data.streakDays ?? 0,
+        todayDone: data.tasksDone > 0,
+      ),
+    );
+    // Keeps the widget current while the app is closed.
+    unawaited(ParentWidgetRefresh.schedule());
   }
 
   /// The same sheet the Limits tab opens, over Today. An app with a limit opens

@@ -322,6 +322,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
                 response.onSuccess {
                     store.applySnapshot(it); if (!purchase) refreshOverlay()
                     applyLocation()
+                    runCatching { HomeWidgets.onSync(this, it, store.screenMinutesLeft(System.currentTimeMillis())) }
                     if (backfill == BACKFILL_READ && store.backfill == BACKFILL_READ) store.backfill = BACKFILL_SENT
                     // After the first snapshot, so the days are cut at the family's midnight.
                     if (store.backfill == BACKFILL_NONE) backfill()

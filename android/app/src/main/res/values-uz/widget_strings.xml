@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets (HomeWidgets.kt). Generated alongside the other locales. -->
+<resources>
+    <string name="widget_child_name">Safini: kunim</string>
+    <string name="widget_child_description">Fini bilan vazifalar, tangalar va ekran vaqti</string>
+    <string name="widget_parent_name">Safini: tekshiruv</string>
+    <string name="widget_parent_description">Tekshiriladigan vazifalar va farzandingiz ekran vaqti</string>
+    <string name="w_empty_note">Fini kuningni shu yerda ko‘rsatadi</string>
+    <string name="w_morning_title">Xayrli tong, %1$s!</string>
+    <string name="w_morning_title_plain">Xayrli tong!</string>
+    <string name="w_progress_title">Qolgan vazifalar: %1$d</string>
+    <string name="w_low_note">%1$s qoldi. O‘yinni saqla</string>
+    <string name="w_done_title">Hammasi bajarildi! 🎉</string>
+    <string name="w_none_title">Hozircha vazifa yo‘q</string>
+    <string name="w_night_title">Xayrli tun 🌙</string>
+    <string name="w_minutes">%1$d daq</string>
+    <string name="w_hours">%1$d s %2$d d</string>
+    <string name="p_pending_title">%1$s: tekshiruv kutilmoqda</string>
+    <string name="p_calm_title">%1$s: hammasi tekshirildi</string>
+    <string name="p_night_note">Bugun hammasi tekshirildi</string>
+</resources>

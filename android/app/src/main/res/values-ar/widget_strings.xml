@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets (HomeWidgets.kt). Generated alongside the other locales. -->
+<resources>
+    <string name="widget_child_name">Safini: يومي</string>
+    <string name="widget_child_description">المهام والعملات ووقت الشاشة مع Fini</string>
+    <string name="widget_parent_name">Safini: المراجعة</string>
+    <string name="widget_parent_description">مهام للمراجعة ووقت شاشة طفلك</string>
+    <string name="w_empty_note">سيعرض Fini يومك هنا</string>
+    <string name="w_morning_title">صباح الخير يا %1$s!</string>
+    <string name="w_morning_title_plain">صباح الخير!</string>
+    <string name="w_progress_title">المهام المتبقية: %1$d</string>
+    <string name="w_low_note">تبقّى %1$s. احفظ لعبتك</string>
+    <string name="w_done_title">أنجزت كل شيء! 🎉</string>
+    <string name="w_none_title">لا مهام بعد</string>
+    <string name="w_night_title">تصبح على خير 🌙</string>
+    <string name="w_minutes">%1$d د</string>
+    <string name="w_hours">%1$d س %2$d د</string>
+    <string name="p_pending_title">%1$s بانتظار المراجعة</string>
+    <string name="p_calm_title">%1$s: تمت مراجعة كل شيء</string>
+    <string name="p_night_note">تمت مراجعة كل شيء اليوم</string>
+</resources>

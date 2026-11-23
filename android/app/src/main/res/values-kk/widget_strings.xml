@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widgets (HomeWidgets.kt). Generated alongside the other locales. -->
+<resources>
+    <string name="widget_child_name">Safini: менің күнім</string>
+    <string name="widget_child_description">Fini-мен тапсырмалар, монеталар және экран уақыты</string>
+    <string name="widget_parent_name">Safini: тексеру</string>
+    <string name="widget_parent_description">Тексерілетін тапсырмалар және баланың экран уақыты</string>
+    <string name="w_empty_note">Мұнда Fini күніңді көрсетеді</string>
+    <string name="w_morning_title">Қайырлы таң, %1$s!</string>
+    <string name="w_morning_title_plain">Қайырлы таң!</string>
+    <string name="w_progress_title">Қалған тапсырмалар: %1$d</string>
+    <string name="w_low_note">%1$s қалды. Ойынды сақта</string>
+    <string name="w_done_title">Бәрі орындалды! 🎉</string>
+    <string name="w_none_title">Әзірге тапсырма жоқ</string>
+    <string name="w_night_title">Қайырлы түн 🌙</string>
+    <string name="w_minutes">%1$d мин</string>
+    <string name="w_hours">%1$d сағ %2$d мин</string>
+    <string name="p_pending_title">%1$s: тексеруді күтуде</string>
+    <string name="p_calm_title">%1$s: бәрі тексерілді</string>
+    <string name="p_night_note">Бүгін бәрі тексерілді</string>
+</resources>
