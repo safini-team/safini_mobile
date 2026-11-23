@@ -57,7 +57,7 @@ class HomeWidgetDayTest {
     fun daysSurviveTheirJson() {
         assertEquals(day, ChildDay.fromJson(day.toJson()))
         assertEquals(day.copy(minutesLeft = null), ChildDay.fromJson(day.copy(minutesLeft = null).toJson()))
-        val parent = ParentDay("Umar", 2, 80, 120, 5)
+        val parent = ParentDay("Umar", 2, 80, 120, 5, todayDone = true)
         assertEquals(parent, ParentDay.fromJson(parent.toJson()))
         assertEquals(parent.copy(limitMinutes = null), ParentDay.fromJson(parent.copy(limitMinutes = null).toJson()))
         assertNull(ChildDay.fromJson(null))
@@ -89,5 +89,13 @@ class HomeWidgetDayTest {
         assertEquals(0 to 45, HomeWidgetMood.hoursAndMinutes(45))
         assertEquals(2 to 10, HomeWidgetMood.hoursAndMinutes(130))
         assertEquals(0 to 0, HomeWidgetMood.hoursAndMinutes(-3))
+    }
+
+    @Test
+    fun theWeekTicksTheStreakEndingToday() {
+        assertEquals(listOf(false, false, true, true, false), HomeWidgetMood.week(2, todayDone = false))
+        assertEquals(listOf(false, false, false, true, true), HomeWidgetMood.week(2, todayDone = true))
+        assertEquals(listOf(true, true, true, true, true), HomeWidgetMood.week(30, todayDone = true))
+        assertEquals(listOf(false, false, false, false, false), HomeWidgetMood.week(0, todayDone = false))
     }
 }

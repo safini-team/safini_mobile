@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/home_widgets/home_widget_sync.dart';
+import 'package:safini/core/home_widgets/parent_widget_refresh.dart';
 
 void main() {
   String day({String childId = 'c1', int pending = 1}) =>
@@ -22,6 +23,7 @@ void main() {
       'used_minutes': 80,
       'limit_minutes': 120,
       'streak': 5,
+      'today_done': false,
     });
     final noCap = HomeWidgetSync.parentDayJson(
       childId: 'c1',
@@ -47,5 +49,39 @@ void main() {
     await HomeWidgetSync.saveChildName('Ali');
     await HomeWidgetSync.bumpParentPending('c1');
     expect(await HomeWidgetSync.canPin(), isFalse);
+  });
+
+  test('the background refresh follows the child the widget shows', () {
+    expect(ParentWidgetRefresh.childIdOf(day(childId: 'c7')), 'c7');
+    expect(ParentWidgetRefresh.childIdOf(null), isNull);
+    expect(ParentWidgetRefresh.childIdOf('{"child_id": ""}'), isNull);
+    expect(ParentWidgetRefresh.childIdOf('not json'), isNull);
+  });
+
+  test('with no cap the widget counts every app, with one the cap', () {
+    expect(
+      HomeWidgetSync.widgetMinutes(
+        limitMinutes: null,
+        budgetUsed: 0,
+        deviceTotal: 21,
+      ),
+      21,
+    );
+    expect(
+      HomeWidgetSync.widgetMinutes(
+        limitMinutes: 60,
+        budgetUsed: 15,
+        deviceTotal: 40,
+      ),
+      15,
+    );
+    expect(
+      HomeWidgetSync.widgetMinutes(
+        limitMinutes: null,
+        budgetUsed: 5,
+        deviceTotal: null,
+      ),
+      5,
+    );
   });
 }

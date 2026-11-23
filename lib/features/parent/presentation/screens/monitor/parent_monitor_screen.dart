@@ -9,6 +9,7 @@ import 'package:safini/features/location/parent_map_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/home_widgets/home_widget_sync.dart';
+import 'package:safini/core/home_widgets/parent_widget_refresh.dart';
 import 'package:safini/core/notifications/on_push.dart';
 import 'package:safini/core/notifications/push_deep_links.dart';
 import 'package:safini/core/notifications/push_event.dart';
@@ -334,11 +335,18 @@ class _ParentMonitorView extends StatelessWidget {
         childId: child.id,
         name: child.nickname,
         pending: kid.pendingReviewCount,
-        usedMinutes: data.usedMinutes,
+        usedMinutes: HomeWidgetSync.widgetMinutes(
+          limitMinutes: data.limitMinutes,
+          budgetUsed: data.usedMinutes,
+          deviceTotal: state.deviceUsage?.totalMinutes,
+        ),
         limitMinutes: data.limitMinutes,
         streak: data.streakDays ?? 0,
+        todayDone: data.tasksDone > 0,
       ),
     );
+    // Keeps the widget current while the app is closed.
+    unawaited(ParentWidgetRefresh.schedule());
   }
 
   /// The same sheet the Limits tab opens, over Today. An app with a limit opens

@@ -9,14 +9,15 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
 import android.util.SizeF
-import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONObject
+import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.format.TextStyle
 import java.util.Locale
 
 /**
- * The child's widget: Fini, today's tasks, the streak, coins and time left.
+ * The child's widget: Fini, the streak, today's tasks, coins and time left.
  * Fed by the child phone's sync every minute (see [HomeWidgets.onSync]).
  */
 class ChildWidgetProvider : AppWidgetProvider() {
@@ -27,7 +28,7 @@ class ChildWidgetProvider : AppWidgetProvider() {
         HomeWidgets.drawChild(context, manager, id)
 }
 
-/** The parent's widget: tasks waiting to be checked, the child's screen time. Fed by the app. */
+/** The parent's widget: tasks waiting to be checked, the streak, the child's screen time. Fed by the app. */
 class ParentWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) =
         ids.forEach { HomeWidgets.drawParent(context, manager, it) }
@@ -44,9 +45,6 @@ class ParentWidgetProvider : AppWidgetProvider() {
  */
 object HomeWidgets {
     private const val PREFS = "HomeWidgetPreferences"
-
-    /** Below this width (dp) the small layout is used. */
-    private const val MEDIUM_MIN_WIDTH = 220
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -78,27 +76,39 @@ object HomeWidgets {
         // Before the first sync, the app's own view of the day is enough to draw.
         val day = (synced ?: progress?.let { ChildDay(name = prefs.getString("child_name", "") ?: "") })
             ?.withAppProgress(progress)
-        manager.updateAppWidget(id, views(context, manager, id) { layout, small -> child(context, layout, small, day) })
+        show(context, manager, id, child(localized(context), day))
     }
 
     fun drawParent(context: Context, manager: AppWidgetManager, id: Int) {
         val day = runCatching { ParentDay.fromJson(prefs(context).getString("parent_day", null)?.let(::JSONObject)) }.getOrNull()
-        manager.updateAppWidget(id, views(context, manager, id) { layout, small -> parent(context, layout, small, day) })
+        show(context, manager, id, parent(localized(context), day))
     }
 
-    /** Both layouts on Android 12+, where the launcher picks by size; one before that, by the widget's width. */
-    private fun views(context: Context, manager: AppWidgetManager, id: Int, build: (Int, Boolean) -> RemoteViews): RemoteViews {
+    /** Paints the card at the widget's size and puts it on the home screen. */
+    private fun show(context: Context, manager: AppWidgetManager, id: Int, art: WidgetArt) {
+        val (width, height) = size(manager, id)
+        val views = RemoteViews(context.packageName, R.layout.widget_art)
+        views.setOnClickPendingIntent(R.id.widget_root, openApp(context))
+        runCatching { art.render(context, width, height) }.onSuccess { views.setImageViewBitmap(R.id.widget_art, it) }
+        views.setContentDescription(R.id.widget_art, "${art.headline}. ${art.line}")
+        manager.updateAppWidget(id, views)
+    }
+
+    /**
+     * The widget's size in dp. On Android 12+ the launcher's first reported
+     * size is the one on screen (HyperOS also lists a taller one it never
+     * uses); before that, portrait min width by max height.
+     */
+    private fun size(manager: AppWidgetManager, id: Int): Pair<Float, Float> {
+        val options = manager.getAppWidgetOptions(id)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            return RemoteViews(
-                mapOf(
-                    SizeF(100f, 100f) to build(R.layout.widget_small, true),
-                    SizeF(MEDIUM_MIN_WIDTH.toFloat(), 100f) to build(R.layout.widget_medium, false),
-                )
-            )
+            @Suppress("DEPRECATION")
+            val sizes = options.getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES)
+            sizes?.firstOrNull()?.let { if (it.width > 0 && it.height > 0) return it.width to it.height }
         }
-        val width = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
-        val small = width in 1 until MEDIUM_MIN_WIDTH
-        return build(if (small) R.layout.widget_small else R.layout.widget_medium, small)
+        val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
+        val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
+        return (if (width > 0) width.toFloat() else 320f) to (if (height > 0) height.toFloat() else 170f)
     }
 
     /** Strings in the language the person reads Safini in, not the phone's. */
@@ -115,135 +125,76 @@ object HomeWidgets {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private fun drawable(pose: Pose): Int = when (pose) {
-        Pose.WAVE -> R.drawable.widget_fini_wave
-        Pose.WAIT -> R.drawable.widget_fini_wait
-        Pose.POINT -> R.drawable.widget_fini_point
-        Pose.CHEER -> R.drawable.widget_fini_cheer
-        Pose.SLEEP -> R.drawable.widget_fini_sleep
-        Pose.SLEEP_ZZZ -> R.drawable.widget_fini_sleep_zzz
-        Pose.RELAX -> R.drawable.widget_fini_relax
-        Pose.GIFT -> R.drawable.widget_fini_gift
-    }
-
     private fun minutes(res: Context, minutes: Int): String {
         val (h, m) = HomeWidgetMood.hoursAndMinutes(minutes)
         return if (h == 0) res.getString(R.string.w_minutes, m) else res.getString(R.string.w_hours, h, m)
     }
 
-    private fun shell(context: Context, layout: Int, pose: Pose, night: Boolean): RemoteViews {
-        val views = RemoteViews(context.packageName, layout)
-        views.setOnClickPendingIntent(R.id.widget_root, openApp(context))
-        views.setImageViewResource(R.id.widget_fini, drawable(pose))
-        if (night) {
-            views.setInt(R.id.widget_root, "setBackgroundResource", R.drawable.widget_bg_night)
-            views.setTextColor(R.id.widget_title, 0xFFFFFFFF.toInt())
-            views.setTextColor(R.id.widget_note, 0xFFA8C9BB.toInt())
-            if (layout == R.layout.widget_medium) views.setTextColor(R.id.widget_progress_label, 0xFFFFFFFF.toInt())
-            else views.setTextColor(R.id.widget_chip1, 0xFFFFFFFF.toInt())
+    private fun days(res: Context, n: Int) = res.resources.getQuantityString(R.plurals.w_days, n, n)
+
+    /** The last five days with short names in the reader's language, today last. */
+    private fun week(res: Context, streak: Int, todayDone: Boolean): List<Pair<String, Boolean>> {
+        val locale = res.resources.configuration.locales[0]
+        val today = LocalDate.now()
+        return HomeWidgetMood.week(streak, todayDone).mapIndexed { i, done ->
+            val name = today.minusDays((4 - i).toLong()).dayOfWeek
+                .getDisplayName(TextStyle.SHORT_STANDALONE, locale)
+                .trimEnd('.')
+                .replaceFirstChar { it.titlecase(locale) }
+            name to done
         }
-        return views
     }
 
-    private fun child(context: Context, layout: Int, small: Boolean, day: ChildDay?): RemoteViews {
-        val res = localized(context)
+    private fun child(res: Context, day: ChildDay?): WidgetArt {
         val now = LocalDateTime.now()
         if (day == null) {
-            return shell(context, layout, Pose.WAVE, false).apply {
-                setTextViewText(R.id.widget_title, res.getString(R.string.w_empty_title))
-                setTextViewText(R.id.widget_note, res.getString(R.string.w_empty_note))
-                hideDetails(this, layout)
-            }
+            return WidgetArt(WidgetArt.PINE.first, WidgetArt.PINE.second, "👋", "Safini",
+                res.getString(R.string.w_empty_note), Pose.WAVE)
         }
         val mood = HomeWidgetMood.child(day, now.hour)
         val pose = if (mood == ChildMood.NIGHT) HomeWidgetMood.nightPose(now.dayOfYear) else mood.pose
-        val views = shell(context, layout, pose, mood.night)
         val left = day.tasksTotal - day.tasksDone
         val time = day.minutesLeft?.let { minutes(res, it) }
-        val (title, note) = when (mood) {
-            ChildMood.MORNING -> (if (day.name.isBlank()) res.getString(R.string.w_morning_title_plain)
-                else res.getString(R.string.w_morning_title, day.name)) to res.getString(R.string.w_morning_note, day.tasksTotal)
-            ChildMood.PROGRESS -> res.getString(R.string.w_progress_title, left) to res.getString(R.string.w_progress_note)
-            ChildMood.LOW_TIME -> res.getString(R.string.w_low_title) to res.getString(R.string.w_low_note, time ?: "")
-            ChildMood.DONE -> res.getString(R.string.w_done_title) to res.getString(R.string.w_done_note)
-            ChildMood.NO_TASKS -> res.getString(R.string.w_none_title) to res.getString(R.string.w_none_note)
-            ChildMood.NIGHT -> res.getString(R.string.w_night_title) to res.getString(R.string.w_night_note)
+        val line = when (mood) {
+            ChildMood.MORNING -> if (day.name.isBlank()) res.getString(R.string.w_morning_title_plain)
+                else res.getString(R.string.w_morning_title, day.name)
+            ChildMood.PROGRESS -> res.getString(R.string.w_progress_title, left)
+            ChildMood.LOW_TIME -> res.getString(R.string.w_low_note, time ?: "")
+            ChildMood.DONE -> res.getString(R.string.w_done_title)
+            ChildMood.NO_TASKS -> res.getString(R.string.w_none_title)
+            ChildMood.NIGHT -> res.getString(R.string.w_night_title)
         }
-        if (small) {
-            views.setTextViewText(R.id.widget_title,
-                if (left > 0) res.getString(R.string.w_small_left, left) else res.getString(R.string.w_small_done))
-            views.setTextViewText(R.id.widget_note, time?.let { "⏳ $it" } ?: res.getString(R.string.w_night_note).takeIf { mood.night } ?: "")
-            views.setTextViewText(R.id.widget_chip1, "🔥 ${day.streak}")
-            views.setTextViewText(R.id.widget_chip2, "💰 ${day.coins}")
-            if (mood.alert) views.setTextColor(R.id.widget_note, 0xFFC2452D.toInt())
-            return views
+        val colors = when {
+            mood.alert -> WidgetArt.ALERT
+            mood.night -> WidgetArt.NIGHT
+            else -> WidgetArt.PINE
         }
-        views.setTextViewText(R.id.widget_title, title)
-        views.setTextViewText(R.id.widget_note, note)
-        views.setTextViewText(R.id.widget_progress_label, res.getString(R.string.w_tasks_progress, day.tasksDone, day.tasksTotal))
-        views.setProgressBar(R.id.widget_progress, 100, if (day.tasksTotal == 0) 0 else day.tasksDone * 100 / day.tasksTotal, false)
-        views.setTextViewText(R.id.widget_chip1, res.getString(R.string.w_streak, day.streak))
-        views.setTextViewText(R.id.widget_chip2, "💰 ${day.coins}")
-        if (time == null) views.setViewVisibility(R.id.widget_chip3, View.GONE)
-        else {
-            views.setTextViewText(R.id.widget_chip3, "⏳ $time")
-            if (mood.alert) {
-                views.setInt(R.id.widget_chip3, "setBackgroundResource", R.drawable.widget_chip_alert)
-                views.setTextColor(R.id.widget_chip3, 0xFFC2452D.toInt())
-            }
-        }
-        return views
+        val (icon, headline) = if (mood.alert && time != null) "⏳" to time else "🔥" to days(res, day.streak)
+        val chip = listOfNotNull("💰 ${day.coins}", time?.takeUnless { mood.alert }?.let { "⏳ $it" })
+            .joinToString("   ")
+        return WidgetArt(colors.first, colors.second, icon, headline, line, pose,
+            week(res, day.streak, day.tasksDone > 0), chip)
     }
 
-    private fun parent(context: Context, layout: Int, small: Boolean, day: ParentDay?): RemoteViews {
-        val res = localized(context)
+    private fun parent(res: Context, day: ParentDay?): WidgetArt {
         val now = LocalDateTime.now()
         if (day == null) {
-            return shell(context, layout, Pose.GIFT, false).apply {
-                setTextViewText(R.id.widget_title, res.getString(R.string.w_empty_title))
-                setTextViewText(R.id.widget_note, res.getString(R.string.widget_parent_description))
-                hideDetails(this, layout)
-            }
+            return WidgetArt(WidgetArt.PINE.first, WidgetArt.PINE.second, "👋", "Safini",
+                res.getString(R.string.widget_parent_description), Pose.GIFT)
         }
         val mood = HomeWidgetMood.parent(day, now.hour)
         val pose = if (mood == ParentMood.NIGHT) HomeWidgetMood.nightPose(now.dayOfYear) else mood.pose
-        val views = shell(context, layout, pose, mood.night)
         val screen = day.limitMinutes?.let { "📱 ${minutes(res, day.usedMinutes)} / ${minutes(res, it)}" }
             ?: "📱 ${minutes(res, day.usedMinutes)}"
-        if (small) {
-            views.setTextViewText(R.id.widget_chip1, day.name)
-            views.setViewVisibility(R.id.widget_chip2, View.GONE)
-            views.setTextViewText(R.id.widget_title,
-                if (day.pending > 0) res.getString(R.string.p_small_pending, day.pending) else res.getString(R.string.p_small_calm))
-            views.setTextViewText(R.id.widget_note, screen)
-            return views
+        val week = week(res, day.streak, day.todayDone)
+        return when (mood) {
+            ParentMood.PENDING -> WidgetArt(WidgetArt.GOLD.first, WidgetArt.GOLD.second, "🎁",
+                res.resources.getQuantityString(R.plurals.w_tasks, day.pending, day.pending),
+                res.getString(R.string.p_pending_title, day.name), pose, week, screen)
+            ParentMood.CALM -> WidgetArt(WidgetArt.PINE.first, WidgetArt.PINE.second, "🔥",
+                days(res, day.streak), res.getString(R.string.p_calm_title, day.name), pose, week, screen)
+            ParentMood.NIGHT -> WidgetArt(WidgetArt.NIGHT.first, WidgetArt.NIGHT.second, "🔥",
+                days(res, day.streak), res.getString(R.string.p_night_note), pose, week, screen)
         }
-        val (title, note) = when (mood) {
-            ParentMood.PENDING -> res.getString(R.string.p_pending_title, day.name) to res.getString(R.string.p_pending_note, day.pending)
-            ParentMood.CALM -> res.getString(R.string.p_calm_title, day.name) to res.getString(R.string.p_calm_note)
-            ParentMood.NIGHT -> res.getString(R.string.w_night_title) to res.getString(R.string.p_night_note)
-        }
-        views.setTextViewText(R.id.widget_title, title)
-        views.setTextViewText(R.id.widget_note, note)
-        views.setTextViewText(R.id.widget_progress_label, screen)
-        if (day.limitMinutes == null || day.limitMinutes == 0) views.setViewVisibility(R.id.widget_progress, View.GONE)
-        else views.setProgressBar(R.id.widget_progress, 100, (day.usedMinutes * 100 / day.limitMinutes).coerceIn(0, 100), false)
-        views.setTextViewText(R.id.widget_chip1, res.getString(R.string.w_streak, day.streak))
-        views.setViewVisibility(R.id.widget_chip2, View.GONE)
-        if (day.pending > 0) {
-            views.setTextViewText(R.id.widget_chip3, res.getString(R.string.p_check))
-            views.setInt(R.id.widget_chip3, "setBackgroundResource", R.drawable.widget_chip_button)
-            views.setTextColor(R.id.widget_chip3, 0xFFFFFFFF.toInt())
-        } else views.setViewVisibility(R.id.widget_chip3, View.GONE)
-        return views
-    }
-
-    private fun hideDetails(views: RemoteViews, layout: Int) {
-        if (layout == R.layout.widget_medium) {
-            views.setViewVisibility(R.id.widget_progress_row, View.GONE)
-            views.setViewVisibility(R.id.widget_chip3, View.GONE)
-        }
-        views.setViewVisibility(R.id.widget_chip1, View.GONE)
-        views.setViewVisibility(R.id.widget_chip2, View.GONE)
     }
 }

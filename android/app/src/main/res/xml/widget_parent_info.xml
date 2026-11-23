@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Resizes from 2x2 (small layout) to 4x2 and wider (medium layout).
+<!-- Resizes from 2x2 to 4x2 and wider; WidgetArt.kt paints to the size.
      updatePeriodMillis lets Fini's mood follow the clock (morning, night). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_parent_description"
-    android:initialLayout="@layout/widget_medium"
+    android:initialLayout="@layout/widget_art"
     android:minWidth="110dp"
     android:minHeight="110dp"
     android:minResizeWidth="110dp"

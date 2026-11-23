@@ -79,10 +79,13 @@ data class ParentDay(
     /** The child's daily cap in minutes; null when there is none. */
     val limitMinutes: Int? = null,
     val streak: Int = 0,
+    /** Whether a task of the child's was approved today, so today counts toward the streak. */
+    val todayDone: Boolean = false,
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("name", name).put("pending", pending).put("used_minutes", usedMinutes)
         .put("limit_minutes", limitMinutes ?: JSONObject.NULL).put("streak", streak)
+        .put("today_done", todayDone)
 
     companion object {
         fun fromJson(json: JSONObject?): ParentDay? = json?.let {
@@ -92,12 +95,17 @@ data class ParentDay(
                 usedMinutes = it.optInt("used_minutes"),
                 limitMinutes = if (it.isNull("limit_minutes")) null else it.optInt("limit_minutes"),
                 streak = it.optInt("streak"),
+                todayDone = it.optBoolean("today_done"),
             )
         }
     }
 }
 
-enum class Pose { WAVE, WAIT, POINT, CHEER, SLEEP, SLEEP_ZZZ, RELAX, GIFT }
+/** Fini's poses; [asset] names `assets/mascot/fini-<asset>.png`. */
+enum class Pose(val asset: String) {
+    WAVE("wave"), WAIT("wait"), POINT("point"), CHEER("cheer"),
+    SLEEP("sleep"), SLEEP_ZZZ("sleep-zzz"), RELAX("relax"), GIFT("gift"),
+}
 
 enum class ChildMood(val pose: Pose, val night: Boolean = false, val alert: Boolean = false) {
     MORNING(Pose.WAVE),
@@ -138,6 +146,16 @@ object HomeWidgetMood {
         day.pending > 0 -> ParentMood.PENDING
         isNight(hour) -> ParentMood.NIGHT
         else -> ParentMood.CALM
+    }
+
+    /**
+     * The week row: [days] circles ending today, oldest first. A day counts when
+     * a task was approved on it (the server's streak), so with a streak of 3 and
+     * nothing yet today, the three days before today are ticked.
+     */
+    fun week(streak: Int, todayDone: Boolean, days: Int = 5): List<Boolean> {
+        val past = (streak - if (todayDone) 1 else 0).coerceAtLeast(0)
+        return (days - 1 downTo 0).map { ago -> if (ago == 0) todayDone else ago <= past }
     }
 
     /** "45", or hours and minutes as the caller's units read: (2, 10). */

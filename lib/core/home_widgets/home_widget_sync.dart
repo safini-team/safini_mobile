@@ -21,6 +21,9 @@ class HomeWidgetSync {
   static bool enabled =
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
+  /// Whether this platform has the widgets at all.
+  static bool get isOn => enabled;
+
   static String? _lastParent;
   static String? _lastName;
   static String? _lastLanguage;
@@ -87,6 +90,7 @@ class HomeWidgetSync {
     required int usedMinutes,
     required int? limitMinutes,
     required int streak,
+    bool todayDone = false,
   }) async {
     if (!enabled) return;
     final json = parentDayJson(
@@ -96,6 +100,7 @@ class HomeWidgetSync {
       usedMinutes: usedMinutes,
       limitMinutes: limitMinutes,
       streak: streak,
+      todayDone: todayDone,
     );
     if (json == _lastParent) return;
     _lastParent = json;
@@ -105,6 +110,15 @@ class HomeWidgetSync {
     });
   }
 
+  /// Minutes the parent's widget shows. With a daily cap, what counts
+  /// against it; without one, everything the child used today ("Where the
+  /// time went"), since the cap's count leaves out apps without a rule.
+  static int widgetMinutes({
+    required int? limitMinutes,
+    required int budgetUsed,
+    required int? deviceTotal,
+  }) => limitMinutes == null ? (deviceTotal ?? budgetUsed) : budgetUsed;
+
   @visibleForTesting
   static String parentDayJson({
     required String childId,
@@ -113,6 +127,7 @@ class HomeWidgetSync {
     required int usedMinutes,
     required int? limitMinutes,
     required int streak,
+    bool todayDone = false,
   }) => jsonEncode({
     'child_id': childId,
     'name': name,
@@ -120,6 +135,7 @@ class HomeWidgetSync {
     'used_minutes': usedMinutes,
     'limit_minutes': limitMinutes,
     'streak': streak,
+    'today_done': todayDone,
   });
 
   /// A child sent a task while the app was closed: one more to check, if it
