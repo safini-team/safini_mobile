@@ -129,6 +129,20 @@ object HomeWidgetMood {
     /** Night is from 21:00 to 6:00 on the phone's clock. */
     fun isNight(hour: Int): Boolean = hour >= 21 || hour < 6
 
+    /**
+     * Which picture the clock calls for: the date (the week row ends today)
+     * and night, morning or day. The widget is redrawn when this changes even
+     * if the day's numbers did not.
+     */
+    fun scene(now: java.time.LocalDateTime): String {
+        val part = when {
+            isNight(now.hour) -> "night"
+            now.hour < 12 -> "morning"
+            else -> "day"
+        }
+        return "${now.toLocalDate()}-$part"
+    }
+
     /** Fini sleeps two ways, one night each: in a nightcap, or in his cap with "Zzz". */
     fun nightPose(dayOfYear: Int): Pose = if (dayOfYear % 2 == 0) Pose.SLEEP else Pose.SLEEP_ZZZ
 

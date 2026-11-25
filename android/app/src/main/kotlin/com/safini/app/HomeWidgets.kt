@@ -48,13 +48,18 @@ object HomeWidgets {
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** After each sync on the child's phone: the day as the server sees it, and the time left here. */
+    /**
+     * After each sync on the child's phone: the day as the server sees it, and
+     * the time left here. Redraws when either changes, or the clock moves the
+     * widget into night, morning or a new date.
+     */
     fun onSync(context: Context, snapshot: JSONObject, minutesLeft: Int?) {
         val prefs = prefs(context)
         val day = ChildDay.fromSnapshot(snapshot, prefs.getString("child_name", "") ?: "", minutesLeft)
         val json = day.toJson().toString()
-        if (prefs.getString("child_day", null) == json) return
-        prefs.edit().putString("child_day", json).apply()
+        val scene = HomeWidgetMood.scene(LocalDateTime.now())
+        if (prefs.getString("child_day", null) == json && prefs.getString("child_scene", null) == scene) return
+        prefs.edit().putString("child_day", json).putString("child_scene", scene).apply()
         refresh(context, ChildWidgetProvider::class.java)
     }
 
