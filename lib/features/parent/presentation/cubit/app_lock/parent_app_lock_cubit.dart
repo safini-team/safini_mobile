@@ -28,6 +28,25 @@ class ParentAppLockCubit extends Cubit<ParentAppLockState> {
 
   static const installedFlag = 'parent_app_lock_installed_v1';
 
+  /// Wrong PINs since the last right one, the lockouts they caused and when
+  /// the current lockout ends. Kept on the phone, so closing and reopening
+  /// the app does not hand a child a fresh set of guesses (OWASP A07).
+  static const failsKey = 'parent_app_lock_fails_v1';
+  static const strikesKey = 'parent_app_lock_strikes_v1';
+  static const untilKey = 'parent_app_lock_until_v1';
+
+  /// After the first lockout ([lockoutDuration]) each next one waits longer,
+  /// up to an hour: a 4-digit PIN then takes weeks to guess, not an evening.
+  static const longerLockouts = [
+    Duration(minutes: 1),
+    Duration(minutes: 5),
+    Duration(minutes: 15),
+    Duration(hours: 1),
+  ];
+
+  /// Lockouts since the last right PIN.
+  int _strikes = 0;
+
   final ParentAppLockStore _store;
   final ParentPinHasher _hasher;
   final SharedPreferences? _prefs;
@@ -43,11 +62,20 @@ class ParentAppLockCubit extends Cubit<ParentAppLockState> {
       // Host remounts when MaterialApp rebuilds (locale). That is not a
       // cold start: keep an already-unlocked session open.
       final stayUnlocked = state.ready && !state.locked;
+      final prefs = _prefs;
+      _strikes = prefs?.getInt(strikesKey) ?? 0;
+      final untilMs = prefs?.getInt(untilKey);
+      final until = untilMs == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(untilMs, isUtc: true);
+      final lockedOut = until != null && _now().isBefore(until);
       _safeEmit(
         ParentAppLockState(
           ready: true,
           enabled: enabled,
           locked: enabled && !stayUnlocked,
+          failedAttempts: prefs?.getInt(failsKey) ?? 0,
+          lockoutUntil: lockedOut ? until : null,
         ),
       );
     } catch (e) {
@@ -104,6 +132,7 @@ class ParentAppLockCubit extends Cubit<ParentAppLockState> {
             clearError: true,
           ),
         );
+        _clearAttempts();
         return true;
       }
       if (!_hasher.matches(pin, record)) {
@@ -119,6 +148,7 @@ class ParentAppLockCubit extends Cubit<ParentAppLockState> {
           clearError: true,
         ),
       );
+      _clearAttempts();
       return true;
     } catch (e) {
       debugPrint('Parent app lock unlock failed: $e');
@@ -149,6 +179,7 @@ class ParentAppLockCubit extends Cubit<ParentAppLockState> {
           clearError: true,
         ),
       );
+      _clearAttempts();
       return true;
     } catch (e) {
       debugPrint('Parent app lock verify failed: $e');
@@ -182,6 +213,7 @@ class ParentAppLockCubit extends Cubit<ParentAppLockState> {
           notice: ParentAppLockNotice.enabled,
         ),
       );
+      _clearAttempts();
       return true;
     } catch (e) {
       debugPrint('Parent app lock enable failed: $e');
@@ -219,6 +251,7 @@ class ParentAppLockCubit extends Cubit<ParentAppLockState> {
           notice: ParentAppLockNotice.changed,
         ),
       );
+      _clearAttempts();
       return true;
     } catch (e) {
       debugPrint('Parent app lock change failed: $e');
@@ -252,6 +285,7 @@ class ParentAppLockCubit extends Cubit<ParentAppLockState> {
           notice: ParentAppLockNotice.disabled,
         ),
       );
+      _clearAttempts();
       return true;
     } catch (e) {
       debugPrint('Parent app lock disable failed: $e');
@@ -280,6 +314,7 @@ class ParentAppLockCubit extends Cubit<ParentAppLockState> {
         clearNotice: true,
       ),
     );
+    _clearAttempts();
   }
 
   void onUnauthenticated() {
@@ -302,26 +337,62 @@ class ParentAppLockCubit extends Cubit<ParentAppLockState> {
       _safeEmit(state.copyWith(error: ParentAppLockError.lockedOut));
       return false;
     }
+    // The lockout ran out: new guesses, but the strike count stays, so the
+    // next lockout is longer. Only a right PIN resets it.
     _safeEmit(
       state.copyWith(failedAttempts: 0, clearLockout: true, clearError: true),
     );
+    _persistAttempts(0, null);
     return true;
+  }
+
+  /// How long the [strike]th lockout since the last right PIN lasts.
+  @visibleForTesting
+  Duration lockoutFor(int strike) {
+    if (strike <= 1) return lockoutDuration;
+    final i = (strike - 2).clamp(0, longerLockouts.length - 1);
+    return longerLockouts[i];
   }
 
   void _registerFailure() {
     final fails = state.failedAttempts + 1;
     final lockedOut = fails >= maxFails;
+    if (lockedOut) _strikes++;
+    final until = lockedOut ? _now().add(lockoutFor(_strikes)) : null;
     _safeEmit(
       state.copyWith(
         busy: false,
         failedAttempts: lockedOut ? 0 : fails,
-        lockoutUntil: lockedOut ? _now().add(lockoutDuration) : null,
+        lockoutUntil: until,
         clearLockout: !lockedOut,
         error: lockedOut
             ? ParentAppLockError.lockedOut
             : ParentAppLockError.wrongPin,
       ),
     );
+    _persistAttempts(lockedOut ? 0 : fails, until);
+  }
+
+  void _persistAttempts(int fails, DateTime? until) {
+    final prefs = _prefs;
+    if (prefs == null) return;
+    prefs.setInt(failsKey, fails);
+    prefs.setInt(strikesKey, _strikes);
+    if (until == null) {
+      prefs.remove(untilKey);
+    } else {
+      prefs.setInt(untilKey, until.toUtc().millisecondsSinceEpoch);
+    }
+  }
+
+  /// A right PIN (or a new or removed one) starts the count over.
+  void _clearAttempts() {
+    _strikes = 0;
+    final prefs = _prefs;
+    if (prefs == null) return;
+    prefs.remove(failsKey);
+    prefs.remove(strikesKey);
+    prefs.remove(untilKey);
   }
 
   void _safeEmit(ParentAppLockState next) {
