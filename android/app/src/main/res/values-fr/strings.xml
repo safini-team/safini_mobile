@@ -95,4 +95,24 @@
     <string name="device_admin_description">Empêche de retirer les limites d’apps Safini. Tant que c’est activé, Safini ne peut pas être désinstallé sans désactiver ceci, et un parent est prévenu.</string>
     <string name="device_admin_explanation">Activez-le pour que les limites ne puissent pas être retirées à l’insu d’un parent. Safini ne verrouille, n’efface ni ne prend jamais le contrôle du téléphone.</string>
     <string name="device_admin_disable_warning">Les limites d’apps ne protégeront plus ce téléphone et un parent sera prévenu.</string>
+
+    <!-- Closed app mode (SAF-369): the app is closed until a parent opens it. -->
+    <string name="block_ask_title">%1$s est fermée pour l’instant</string>
+    <string name="block_ask_body">Demande à tes parents. Ils répondent dans Safini.</string>
+    <string name="block_ask_button">Demander à mes parents</string>
+    <string name="block_ask_sending">Envoi…</string>
+    <string name="block_asked_title">En attente de réponse</string>
+    <string name="block_asked_body">Tes parents ont reçu ta demande. %1$s s’ouvrira dès qu’ils diront oui.</string>
+    <string name="block_ask_coins_body">Tes parents n’ont pas encore répondu. Tu peux ouvrir %1$s un moment avec des pièces.</string>
+    <string name="block_ask_limit">Attends d’abord la réponse à tes autres demandes.</string>
+    <plurals name="block_ask_wait">
+        <item quantity="one">Ouvrable avec des pièces dans %d min</item>
+        <item quantity="many">Ouvrable avec des pièces dans %d min</item>
+        <item quantity="other">Ouvrable avec des pièces dans %d min</item>
+    </plurals>
+    <plurals name="block_ask_unlock">
+        <item quantity="one">Ouvrir %2$d min · %1$d pièce</item>
+        <item quantity="many">Ouvrir %2$d min · %1$d pièces</item>
+        <item quantity="other">Ouvrir %2$d min · %1$d pièces</item>
+    </plurals>
 </resources>

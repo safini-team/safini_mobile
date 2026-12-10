@@ -64,9 +64,12 @@ data class BlockFacts(
     val pool: String? = null,
     /** While a time window is on (`pool` is `window_bedtime`...): when screens come back, HH:mm. */
     val until: String? = null,
+    /** Closed app mode (SAF-369): the app is closed until a parent opens it; the child may ask. */
+    val ask: AskFacts? = null,
 ) {
     val screen: BlockScreen get() = when {
         paused -> BlockScreen.PAUSED
+        ask != null -> BlockScreen.ASK
         dayCap -> BlockScreen.DAY_CAP
         pool != null -> BlockScreen.POOL_CAP
         canUnlock && balance < cost -> BlockScreen.NEED_COINS
@@ -87,7 +90,7 @@ data class BlockFacts(
 data class BlockTask(val title: String, val category: String, val coins: Int)
 
 /** The base takeovers. Confirming, unlocking and a failed purchase are steps on top of OUT_OF_TIME. */
-enum class BlockScreen { PAUSED, DAY_CAP, POOL_CAP, OUT_OF_TIME, NEED_COINS }
+enum class BlockScreen { PAUSED, DAY_CAP, POOL_CAP, OUT_OF_TIME, NEED_COINS, ASK }
 
 // Pine & Sand, mirrored from lib/core/theme/app_colors.dart. Change a colour there first.
 private val PINE_DEEP = 0xFF103B2F.toInt()
@@ -142,6 +145,10 @@ class BlockOverlay(private val context: Context, private val host: Host) {
         val language: String
         fun facts(pkg: String): BlockFacts?
         fun buy(facts: BlockFacts, done: (Throwable?) -> Unit)
+        /** Closed app mode: tell the parents the child asks for this app. */
+        fun ask(ask: AskFacts, appName: String, done: (Throwable?) -> Unit)
+        /** Closed app mode: open an asked-for app with coins after the wait. */
+        fun unlockClosed(ask: AskFacts, done: (Throwable?) -> Unit)
         /** Take the takeover down now, e.g. the child left the success screen. */
         fun dismiss()
     }
@@ -170,6 +177,8 @@ class BlockOverlay(private val context: Context, private val host: Host) {
     private var facts: BlockFacts? = null
     private var step: Step = Step.Base
     private var busy = false
+    /** Closed app mode: why an ask did not go out, shown under the explanation until the next ask. */
+    private var askNotice: String? = null
     // System bar insets. Not `top`/`bottom`: inside View extensions those names resolve to the view's own edges.
     private var statusBar = 0
     private var navBar = 0
@@ -241,7 +250,7 @@ class BlockOverlay(private val context: Context, private val host: Host) {
         this.root = null
         page = null; confirm = null; backIn = null; busyLabel = null; meterFill = null
         padTop.clear(); padBottom.clear()
-        pkg = null; facts = null; step = Step.Base; busy = false
+        pkg = null; facts = null; step = Step.Base; busy = false; askNotice = null
     }
 
     private fun layoutParams() = WindowManager.LayoutParams(
@@ -366,6 +375,7 @@ class BlockOverlay(private val context: Context, private val host: Host) {
             BlockScreen.DAY_CAP, BlockScreen.POOL_CAP -> R.drawable.mascot_relaxed
             BlockScreen.NEED_COINS -> R.drawable.mascot_encouraging
             BlockScreen.OUT_OF_TIME -> R.drawable.mascot_firm
+            BlockScreen.ASK -> R.drawable.mascot_encouraging
         }
     }
 
@@ -417,6 +427,11 @@ class BlockOverlay(private val context: Context, private val host: Host) {
                 if (f.allowanceMinutes > 0) parts += backInPill(f, night) to 20
             }
             f.screen == BlockScreen.DAY_CAP || f.screen == BlockScreen.POOL_CAP -> parts += backInPill(f, night) to 22
+            f.screen == BlockScreen.ASK -> {
+                val wait = f.ask?.minutesToFallback
+                if (wait != null) parts += pill(res.getQuantityString(R.plurals.block_ask_wait, wait, wait), COIN, white(.10f), Color.WHITE) to 22
+                askNotice?.let { parts += pill(it, COIN, DANGER_TINT, Color.WHITE) to 16 }
+            }
         }
         return parts
     }
@@ -442,6 +457,14 @@ class BlockOverlay(private val context: Context, private val host: Host) {
             }
             BlockScreen.NEED_COINS -> (f.cost-f.balance).let { res.getQuantityString(R.plurals.block_need_title, it, it) } to
                 res.getString(R.string.block_need_body)
+            BlockScreen.ASK -> {
+                val a = f.ask
+                when {
+                    a == null || !a.asked -> res.getString(R.string.block_ask_title, f.appName) to res.getString(R.string.block_ask_body)
+                    a.fallbackReady -> res.getString(R.string.block_asked_title) to res.getString(R.string.block_ask_coins_body, f.appName)
+                    else -> res.getString(R.string.block_asked_title) to res.getString(R.string.block_asked_body, f.appName)
+                }
+            }
             BlockScreen.OUT_OF_TIME -> res.getString(R.string.block_resting_title, f.appName) to res.getString(when {
                 f.allowanceMinutes > 0 -> R.string.block_resting_body
                 f.canUnlock -> R.string.block_coins_only_body
@@ -458,10 +481,11 @@ class BlockOverlay(private val context: Context, private val host: Host) {
                 primary(res.getString(R.string.block_back_to_app, f.appName)) { backToApp() } to 0,
                 textButton(res.getString(R.string.block_open_safini), TEXT_TERTIARY) { leave(safini()) } to 10)
             s is Step.Failed -> sheet(
-                primary(res.getString(R.string.block_try_again), busyTarget = true) { buy() } to 0,
+                primary(res.getString(R.string.block_try_again), busyTarget = true) { retry() } to 0,
                 secondary(res.getString(R.string.block_open_safini)) { leave(safini()) } to 10,
                 label(res.getString(R.string.block_failed_hint), 13f, TEXT_TERTIARY).leading(1.45f) to 12)
             f.screen == BlockScreen.DAY_CAP || f.screen == BlockScreen.POOL_CAP -> nightFooter(f)
+            f.screen == BlockScreen.ASK -> askFooter(f, close)
             f.screen == BlockScreen.OUT_OF_TIME && f.canUnlock -> sheet(
                 unlockButton(f) to 0,
                 (f.tasks.firstOrNull()?.let { taskRow(it, res.getString(R.string.block_task_instead)) } ?: earnRow()) to 10,
@@ -490,6 +514,32 @@ class BlockOverlay(private val context: Context, private val host: Host) {
                 primary(res.getString(R.string.block_open_safini)) { leave(safini()) } to 14,
                 close() to 10)
             else -> sheet(primary(res.getString(R.string.block_open_safini)) { leave(safini()) } to 0, close() to 10)
+        }
+    }
+
+    /** Closed app mode: ask once; while waiting, Safini or close; after the wait, coins if the parent allows. */
+    private fun askFooter(f: BlockFacts, close: () -> View): View {
+        val a = f.ask ?: return sheet(primary(res.getString(R.string.block_open_safini)) { leave(safini()) } to 0, close() to 10)
+        val safiniRow = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(textButton(res.getString(R.string.block_open_safini), PINE) { leave(safini()) }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(close(), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { marginStart = px(10) })
+        }
+        return when {
+            !a.asked -> sheet(
+                primary(res.getString(R.string.block_ask_button), busyTarget = true) { ask() } to 0,
+                (f.tasks.firstOrNull()?.let { taskRow(it, res.getString(R.string.block_task_meanwhile)) } ?: earnRow()) to 10,
+                safiniRow to 16)
+            a.fallbackReady && f.balance >= a.fallbackCost -> sheet(
+                primary(res.getQuantityString(R.plurals.block_ask_unlock, a.fallbackCost, a.fallbackCost, a.fallbackMinutes),
+                    busyTarget = true) { unlockClosed() } to 0,
+                safiniRow to 16)
+            a.fallbackReady -> sheet(
+                primary(res.getString(R.string.block_earn_coins)) { leave(safini()) } to 0,
+                close() to 10)
+            else -> sheet(
+                (f.tasks.firstOrNull()?.let { taskRow(it, res.getString(R.string.block_task_meanwhile)) } ?: earnRow()) to 0,
+                safiniRow to 16)
         }
     }
 
@@ -588,6 +638,60 @@ class BlockOverlay(private val context: Context, private val host: Host) {
             if (error == null) root.performHapticFeedback(
                 if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY)
             render(entrance = step != Step.Confirm, celebrate = error == null)
+        }
+    }
+
+    /** Try again does what failed: an ask, a coin unlock, or a purchase. */
+    private fun retry() {
+        val a = facts?.ask
+        when {
+            a == null -> buy()
+            a.asked && a.fallbackReady -> unlockClosed()
+            else -> ask()
+        }
+    }
+
+    private fun ask() {
+        val root = root ?: return
+        val pkg = pkg ?: return
+        val f = facts ?: return
+        val a = f.ask ?: return
+        if (busy) return
+        busy = true
+        busyLabel?.apply { text = res.getString(R.string.block_ask_sending); alpha = .72f }
+        host.ask(a, f.appName) { error ->
+            if (this.root !== root) return@ask
+            busy = false
+            facts = host.facts(pkg) ?: f
+            // Three asks already wait: say so here. Offline: the failed screen, with try again.
+            askNotice = if (error != null && error !is IOException) res.getString(R.string.block_ask_limit) else null
+            step = if (error is IOException) Step.Failed(offline = true) else Step.Base
+            if (error == null) root.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            render(entrance = false)
+        }
+    }
+
+    private fun unlockClosed() {
+        val root = root ?: return
+        val pkg = pkg ?: return
+        val f = facts ?: return
+        val a = f.ask ?: return
+        if (busy) return
+        busy = true
+        busyLabel?.apply { text = res.getString(R.string.block_unlocking); alpha = .72f }
+        host.unlockClosed(a) { error ->
+            if (this.root !== root) return@unlockClosed
+            busy = false
+            facts = host.facts(pkg) ?: f
+            step = when {
+                error == null -> Step.Unlocked(a.fallbackMinutes, a.fallbackCost)
+                error is IOException -> Step.Failed(offline = true)
+                // The parent answered, changed the price or turned coins off meanwhile: show the fresh state.
+                else -> Step.Base
+            }
+            if (error == null) root.performHapticFeedback(
+                if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY)
+            render(entrance = step != Step.Base, celebrate = error == null)
         }
     }
 

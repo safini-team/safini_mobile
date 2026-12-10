@@ -66,6 +66,9 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         super.onCreate()
         instance = this
         store = EnforcementStore(this)
+        // Closed app mode (SAF-369) closes only what the child opens from an icon: never the home
+        // screen, the keyboard, system services, Safini, Phone, Messages or Settings.
+        store.launchable = { countsAsApp(it) }
         client = EnforcementClient(this)
         overlay = BlockOverlay(this, this)
         tracker = ForegroundTracker(store)
@@ -436,6 +439,51 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
     override fun facts(pkg: String) = store.blockFacts(pkg, System.currentTimeMillis())
     override fun buy(facts: BlockFacts, done: (Throwable?) -> Unit) = purchaseTime(facts.slug, facts.cost, facts.minutes) { _, error -> done(error) }
     override fun dismiss() = removeOverlay()
+
+    /** Closed app mode: the child asks for [ask]'s app. The answer comes back with the fresh snapshot. */
+    override fun ask(ask: AskFacts, appName: String, done: (Throwable?) -> Unit) {
+        if (stopped) { done(IllegalStateException("App limits stopped.")); return }
+        threads.network.execute {
+            val result = runCatching {
+                client.request("/app-requests", JSONObject().put("package_name", ask.packageName).put("app_name", appName))
+            }
+            handler.post {
+                if (stopped) { done(IllegalStateException("App limits stopped.")); return@post }
+                result.onSuccess { it.optJSONObject("snapshot")?.let(store::applySnapshot); done(null) }
+                    .onFailure { done(it) }
+            }
+        }
+    }
+
+    /**
+     * Closed app mode: open an asked-for app with coins after the wait. The purchase key is kept until the
+     * server answers, so a retry after a timeout replays the first charge instead of making a second one.
+     */
+    override fun unlockClosed(ask: AskFacts, done: (Throwable?) -> Unit) {
+        if (purchase) { done(IllegalStateException("Please wait for the current operation.")); return }
+        if (stopped) { done(IllegalStateException("App limits stopped.")); return }
+        purchase = true
+        val key = "closed:${ask.packageName}"
+        threads.network.execute {
+            val result = runCatching {
+                client.request("/app-unlock", JSONObject().put("package_name", ask.packageName)
+                    .put("request_id", client.purchaseId(key)).put("expected_coin_cost", ask.fallbackCost)
+                    .put("expected_minutes", ask.fallbackMinutes))
+            }
+            handler.post {
+                purchase = false
+                if (stopped) { done(IllegalStateException("App limits stopped.")); return@post }
+                result.onSuccess { client.purchased(); store.applySnapshot(it); done(null); syncNow() }
+                    .onFailure { error ->
+                        val refused = error is EnforcementHttpException && error.status in 400..499 &&
+                            error.status != 408 && error.status != 429
+                        // Refused: the parent answered, the price moved or coins are short. Fetch the rules
+                        // first, so the block screen shows what is true now.
+                        if (refused) { client.purchased(); syncNow { done(error) } } else done(error)
+                    }
+            }
+        }
+    }
 
     /** 0: sharing is off. 1: the child shares location. 2: a parent turned it on, the phone does not allow it yet. */
     private fun notificationLine(): Int = when {
