@@ -1,3 +1,4 @@
+import 'package:safini/features/closed_mode/closed_mode_limits_card.dart';
 import 'package:safini/features/parent/presentation/widgets/family/oldest_first.dart';
 import 'package:safini/features/parent/presentation/widgets/family/open_add_child.dart';
 import 'dart:async';
@@ -220,6 +221,12 @@ class _ParentLimitsViewState extends State<_ParentLimitsView> {
               EnforcementStatusCard(
                 key: ValueKey(selectedId),
                 childId: selectedId,
+              ),
+            if (selectedId != null && !_showingPrizes)
+              ClosedModeLimitsCard(
+                key: ValueKey('closed-mode-$selectedId'),
+                childId: selectedId,
+                childName: childName,
               ),
             Expanded(
               child: ParentLimitsView(

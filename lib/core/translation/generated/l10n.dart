@@ -12861,6 +12861,504 @@ class S {
       args: [],
     );
   }
+
+  /// `How will {name}'s phone work?`
+  String closedModeChoiceTitle(String name) {
+    return Intl.message(
+      'How will $name\'s phone work?',
+      name: 'closedModeChoiceTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `You can change this any time in Limits.`
+  String get closedModeChangeLater {
+    return Intl.message(
+      'You can change this any time in Limits.',
+      name: 'closedModeChangeLater',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Recommended under 12`
+  String get closedModeRecommended {
+    return Intl.message(
+      'Recommended under 12',
+      name: 'closedModeRecommended',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Close everything but the essentials`
+  String get closedModeClosedTitle {
+    return Intl.message(
+      'Close everything but the essentials',
+      name: 'closedModeClosedTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Calls, messengers and school apps stay open. Everything else only with your permission: {name} will ask.`
+  String closedModeClosedBody(String name) {
+    return Intl.message(
+      'Calls, messengers and school apps stay open. Everything else only with your permission: $name will ask.',
+      name: 'closedModeClosedBody',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Everything open, Fini sets limits`
+  String get closedModeOpenTitle {
+    return Intl.message(
+      'Everything open, Fini sets limits',
+      name: 'closedModeOpenTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Apps work, and games and social media get a daily limit.`
+  String get closedModeOpenBody {
+    return Intl.message(
+      'Apps work, and games and social media get a daily limit.',
+      name: 'closedModeOpenBody',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Next`
+  String get closedModeNext {
+    return Intl.message(
+      'Next',
+      name: 'closedModeNext',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `What stays open?`
+  String get closedModeEssentialsTitle {
+    return Intl.message(
+      'What stays open?',
+      name: 'closedModeEssentialsTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Calls, messages and settings are always open.`
+  String get closedModeEssentialsNote {
+    return Intl.message(
+      'Calls, messages and settings are always open.',
+      name: 'closedModeEssentialsNote',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Usually needed`
+  String get closedModeUsuallyNeeded {
+    return Intl.message(
+      'Usually needed',
+      name: 'closedModeUsuallyNeeded',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Other apps`
+  String get closedModeOtherApps {
+    return Intl.message(
+      'Other apps',
+      name: 'closedModeOtherApps',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `What {name} used this week`
+  String closedModeWeekTitle(String name) {
+    return Intl.message(
+      'What $name used this week',
+      name: 'closedModeWeekTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Nothing used yet. You can sort apps later in Limits.`
+  String get closedModeWeekEmpty {
+    return Intl.message(
+      'Nothing used yet. You can sort apps later in Limits.',
+      name: 'closedModeWeekEmpty',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `{time} this week`
+  String closedModeWeekTime(String time) {
+    return Intl.message(
+      '$time this week',
+      name: 'closedModeWeekTime',
+      desc: 'Closed app mode (SAF-369).',
+      args: [time],
+    );
+  }
+
+  /// `Allowed`
+  String get closedModeAllow {
+    return Intl.message(
+      'Allowed',
+      name: 'closedModeAllow',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `{time} a day`
+  String closedModePerDay(String time) {
+    return Intl.message(
+      '$time a day',
+      name: 'closedModePerDay',
+      desc: 'Closed app mode (SAF-369).',
+      args: [time],
+    );
+  }
+
+  /// `Closed`
+  String get closedModeBlock {
+    return Intl.message(
+      'Closed',
+      name: 'closedModeBlock',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Fini suggests`
+  String get closedModeFiniSuggests {
+    return Intl.message(
+      'Fini suggests',
+      name: 'closedModeFiniSuggests',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Games: 1 h a day for all of them`
+  String get closedModeFiniGames {
+    return Intl.message(
+      'Games: 1 h a day for all of them',
+      name: 'closedModeFiniGames',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Accept`
+  String get closedModeAccept {
+    return Intl.message(
+      'Accept',
+      name: 'closedModeAccept',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Done`
+  String get closedModeDone {
+    return Intl.message(
+      'Done',
+      name: 'closedModeDone',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Starting tomorrow`
+  String get closedModeStartsTitle {
+    return Intl.message(
+      'Starting tomorrow',
+      name: 'closedModeStartsTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Today everything on {name}'s phone works as before. Tell {name} about the new rules, for example:`
+  String closedModeStartsBody(String name) {
+    return Intl.message(
+      'Today everything on $name\'s phone works as before. Tell $name about the new rules, for example:',
+      name: 'closedModeStartsBody',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `“From tomorrow, games and apps are by agreement with us. If you need one, tap Ask on the screen.”`
+  String get closedModeChildMessage {
+    return Intl.message(
+      '“From tomorrow, games and apps are by agreement with us. If you need one, tap Ask on the screen.”',
+      name: 'closedModeChildMessage',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Got it`
+  String get closedModeGotIt {
+    return Intl.message(
+      'Got it',
+      name: 'closedModeGotIt',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Update Safini on {name}'s phone to turn this on.`
+  String closedModeUpdateChild(String name) {
+    return Intl.message(
+      'Update Safini on $name\'s phone to turn this on.',
+      name: 'closedModeUpdateChild',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Could not save. Check the internet and try again.`
+  String get closedModeSaveFailed {
+    return Intl.message(
+      'Could not save. Check the internet and try again.',
+      name: 'closedModeSaveFailed',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Waiting for an answer`
+  String get closedModeAsksTitle {
+    return Intl.message(
+      'Waiting for an answer',
+      name: 'closedModeAsksTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `{name} asks for {app}`
+  String closedModeAsksFor(String app, String name) {
+    return Intl.message(
+      '$name asks for $app',
+      name: 'closedModeAsksFor',
+      desc: 'Closed app mode (SAF-369).',
+      args: [app, name],
+    );
+  }
+
+  /// `For today`
+  String get closedModeForToday {
+    return Intl.message(
+      'For today',
+      name: 'closedModeForToday',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Always {time} a day`
+  String closedModeAlways(String time) {
+    return Intl.message(
+      'Always $time a day',
+      name: 'closedModeAlways',
+      desc: 'Closed app mode (SAF-369).',
+      args: [time],
+    );
+  }
+
+  /// `No`
+  String get closedModeNo {
+    return Intl.message(
+      'No',
+      name: 'closedModeNo',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `No answer in {wait} min, and {name} can open it for {minutes} min for {coins}.`
+  String closedModeFallbackNote(
+    String coins,
+    int minutes,
+    String name,
+    int wait,
+  ) {
+    return Intl.message(
+      'No answer in $wait min, and $name can open it for $minutes min for $coins.',
+      name: 'closedModeFallbackNote',
+      desc: 'Closed app mode (SAF-369).',
+      args: [coins, minutes, name, wait],
+    );
+  }
+
+  /// `On since {date}`
+  String closedModeOnSince(String date) {
+    return Intl.message(
+      'On since $date',
+      name: 'closedModeOnSince',
+      desc: 'Closed app mode (SAF-369).',
+      args: [date],
+    );
+  }
+
+  /// `Off`
+  String get closedModeOff {
+    return Intl.message(
+      'Off',
+      name: 'closedModeOff',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Always open`
+  String get closedModeAlwaysOpen {
+    return Intl.message(
+      'Always open',
+      name: 'closedModeAlwaysOpen',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Allowed apps`
+  String get closedModeAnswers {
+    return Intl.message(
+      'Allowed apps',
+      name: 'closedModeAnswers',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0{None yet} =1{1 app} other{{count} apps}}`
+  String closedModeAppCount(int count) {
+    return Intl.plural(
+      count,
+      zero: 'None yet',
+      one: '1 app',
+      other: '$count apps',
+      name: 'closedModeAppCount',
+      desc: 'Closed app mode (SAF-369).',
+      args: [count],
+    );
+  }
+
+  /// `No answer in {wait} minutes`
+  String closedModeFallbackTitle(int wait) {
+    return Intl.message(
+      'No answer in $wait minutes',
+      name: 'closedModeFallbackTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [wait],
+    );
+  }
+
+  /// `Can open it for {minutes} min for {coins}`
+  String closedModeFallbackOn(String coins, int minutes) {
+    return Intl.message(
+      'Can open it for $minutes min for $coins',
+      name: 'closedModeFallbackOn',
+      desc: 'Closed app mode (SAF-369).',
+      args: [coins, minutes],
+    );
+  }
+
+  /// `Waits for your answer`
+  String get closedModeFallbackOff {
+    return Intl.message(
+      'Waits for your answer',
+      name: 'closedModeFallbackOff',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `New`
+  String get closedModeNewBadge {
+    return Intl.message(
+      'New',
+      name: 'closedModeNewBadge',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `New games and apps on {name}'s phone stay closed until you allow them. {name} asks, you answer with one tap.`
+  String closedModeNewBody(String name) {
+    return Intl.message(
+      'New games and apps on $name\'s phone stay closed until you allow them. $name asks, you answer with one tap.',
+      name: 'closedModeNewBody',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `✅ Calls and messengers always open\n✅ Sort the apps in 2 minutes\n✅ Turn it off any time`
+  String get closedModeNewPoints {
+    return Intl.message(
+      '✅ Calls and messengers always open\n✅ Sort the apps in 2 minutes\n✅ Turn it off any time',
+      name: 'closedModeNewPoints',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Try it`
+  String get closedModeTry {
+    return Intl.message(
+      'Try it',
+      name: 'closedModeTry',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Not now`
+  String get closedModeNotNow {
+    return Intl.message(
+      'Not now',
+      name: 'closedModeNotNow',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Open all apps on {name}'s phone now? Turning it back on starts the next day.`
+  String closedModeTurnOffAsk(String name) {
+    return Intl.message(
+      'Open all apps on $name\'s phone now? Turning it back on starts the next day.',
+      name: 'closedModeTurnOffAsk',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Turn off`
+  String get closedModeTurnOff {
+    return Intl.message(
+      'Turn off',
+      name: 'closedModeTurnOff',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

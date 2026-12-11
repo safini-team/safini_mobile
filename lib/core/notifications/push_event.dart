@@ -24,6 +24,7 @@ enum PushType {
   prizeGiven('prize_given'),
   prizeDeclined('prize_declined'),
   signoutRequested('signout_requested'),
+  appRequests('app_requests'),
   setupReminder('setup_reminder'),
   addChildReminder('add_child_reminder'),
   comeback('comeback'),
@@ -159,6 +160,7 @@ class PushEvent {
     PushType.prizeRequested ||
     PushType.wishRequested ||
     PushType.comeback ||
+    PushType.appRequests ||
     PushType.signoutRequested => PushTarget(
       PushDestination.parentToday,
       childId: childId,
