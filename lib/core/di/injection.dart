@@ -5,6 +5,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:safini/features/closed_mode/closed_mode.dart';
 import 'package:safini/core/app/app_router.dart';
 import 'package:safini/core/app_icons/app_icon_cache.dart';
 import 'package:safini/core/code_push/code_push_info.dart';
@@ -111,6 +112,12 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
   if (!getIt.isRegistered<PrizeApi>()) {
     getIt.registerLazySingleton<PrizeApi>(() => PrizeApi(getIt<Dio>()));
     getIt.registerLazySingleton<SignoutApi>(() => SignoutApi(getIt<Dio>()));
+  }
+  // Parent: closed app mode (SAF-369).
+  if (!getIt.isRegistered<ClosedModeApi>()) {
+    getIt.registerLazySingleton<ClosedModeApi>(
+      () => ClosedModeApi(getIt<Dio>()),
+    );
   }
   if (!getIt.isRegistered<FriendsApi>()) {
     getIt.registerLazySingleton<FriendsApi>(() => FriendsApi(getIt<Dio>()));
