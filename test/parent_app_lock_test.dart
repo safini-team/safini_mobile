@@ -182,6 +182,68 @@ void main() {
       expect(prefs.getBool(ParentAppLockCubit.installedFlag), isTrue);
     });
 
+    test('closing the app does not reset the guesses or the lockout', () async {
+      SharedPreferences.setMockInitialValues({
+        ParentAppLockCubit.installedFlag: true,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      await store.write(const ParentPinHasher().hash('2580'));
+      ParentAppLockCubit open() => ParentAppLockCubit(
+        store: store,
+        hasher: const ParentPinHasher(),
+        prefs: prefs,
+        now: () => now,
+        maxFails: 3,
+        lockoutDuration: const Duration(seconds: 20),
+      );
+
+      var app = open();
+      await app.load();
+      expect(await app.unlock('0000'), isFalse);
+      expect(await app.unlock('0001'), isFalse);
+      await app.close();
+
+      // Reopened: one guess left before the lockout, not three.
+      app = open();
+      await app.load();
+      expect(app.state.failedAttempts, 2);
+      expect(await app.unlock('0002'), isFalse);
+      expect(app.state.error, ParentAppLockError.lockedOut);
+      await app.close();
+
+      // Reopened during the lockout: even the right PIN waits.
+      app = open();
+      await app.load();
+      expect(await app.unlock('2580'), isFalse);
+      expect(app.state.error, ParentAppLockError.lockedOut);
+      await app.close();
+
+      // The second lockout is longer than the first.
+      now = now.add(const Duration(seconds: 21));
+      app = open();
+      await app.load();
+      for (final pin in ['0003', '0004', '0005']) {
+        expect(await app.unlock(pin), isFalse);
+      }
+      expect(app.state.lockoutUntil, now.add(const Duration(minutes: 1)));
+
+      // A right PIN after it starts the count over.
+      now = now.add(const Duration(minutes: 2));
+      expect(await app.unlock('2580'), isTrue);
+      expect(prefs.getInt(ParentAppLockCubit.strikesKey), isNull);
+      expect(prefs.getInt(ParentAppLockCubit.untilKey), isNull);
+      await app.close();
+    });
+
+    test('lockouts grow to an hour and stay there', () {
+      expect(cubit.lockoutFor(1), const Duration(seconds: 20));
+      expect(cubit.lockoutFor(2), const Duration(minutes: 1));
+      expect(cubit.lockoutFor(3), const Duration(minutes: 5));
+      expect(cubit.lockoutFor(4), const Duration(minutes: 15));
+      expect(cubit.lockoutFor(5), const Duration(hours: 1));
+      expect(cubit.lockoutFor(40), const Duration(hours: 1));
+    });
+
     test('sign-out wipe keeps the overlay until unauthenticated', () async {
       await cubit.load();
       await cubit.enable('2580', '2580');

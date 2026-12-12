@@ -67,6 +67,10 @@ class EnforcementClient(private val context: Context) {
         timeoutMs: Int = 10_000,
     ): JSONObject {
         val connection = URL(url).openConnection() as HttpURLConnection
+        // A response read to its end leaves the TLS connection in the platform's pool, so the
+        // next request (a purchase right after a sync) skips the handshake. Only a request that
+        // failed half-way is disconnected: that connection is not safe to reuse.
+        var reusable = false
         try {
             connection.requestMethod = method
             connection.connectTimeout = timeoutMs
@@ -83,13 +87,16 @@ class EnforcementClient(private val context: Context) {
             }
             val status = connection.responseCode
             if (status !in 200..299) {
-                // Do not log headers, credentials or child data.
+                // Drained so the connection stays reusable; never logged: no headers, credentials or child data.
+                runCatching { connection.errorStream?.use { it.readBytes() } }
+                reusable = true
                 if (status == 401 && revokeOn401) prefs.edit().remove("expiresAt").commit()
                 throw EnforcementHttpException(status, if (status == 409) "Purchase unavailable. Check your balance and parent limits in Safini." else "Unable to connect ($status). Open Safini or try again.")
             }
             val text = connection.inputStream.bufferedReader().use { it.readText() }
+            reusable = true
             return if (text.isBlank()) JSONObject() else JSONObject(text)
-        } finally { connection.disconnect() }
+        } finally { if (!reusable) connection.disconnect() }
     }
     fun purchaseId(slug: String): String {
         val pendingSlug = prefs.getString("purchaseSlug", null)

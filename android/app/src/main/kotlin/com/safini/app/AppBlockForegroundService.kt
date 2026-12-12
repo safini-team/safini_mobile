@@ -318,8 +318,9 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
             .put("background_location_permission", backgroundAllowed)
         threads.network.execute {
             val response = runCatching { client.request("/sync", body) }
-            // The points and crossings ride along with the heartbeat.
-            if (response.isSuccess) LocationSharing.flush(this, client)
+            // The points and crossings ride along with the heartbeat, behind anything already
+            // queued (a purchase), and after the sync's own result is applied.
+            if (response.isSuccess) runCatching { threads.network.execute { LocationSharing.flush(this, client) } }
             handler.post {
                 if (stopped) return@post
                 response.onSuccess {
@@ -391,28 +392,37 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         }
     }
 
+    /**
+     * Buys [minutes] of [slug] for [cost] coins: one request, straight away. The server checks
+     * the price, a pause and the day's cap itself and answers 409 when the rules moved, so the
+     * child does not wait for a sync first. Only a refusal syncs, so the block screen can say why;
+     * a success syncs afterwards, in the background, to send the minutes the server has not seen.
+     * The network thread is one queue: a sync already running finishes before this request, and
+     * its older snapshot is applied before the purchase's.
+     */
     fun purchaseTime(slug: String, cost: Int, minutes: Int, done: (JSONObject?, Throwable?) -> Unit) {
-        // A sync already in flight is joined below, so only a second purchase has to wait.
         if (purchase) { done(null, IllegalStateException("Please wait for the current operation.")); return }
+        if (stopped) { done(null, IllegalStateException("App limits stopped.")); return }
         purchase = true
-        syncNow { syncError ->
-            if (syncError != null) { purchase = false; done(null, syncError) }
-            else threads.network.execute {
-                val result = runCatching {
-                    client.request("/redeem", JSONObject().put("app_slug", slug)
-                        .put("request_id", client.purchaseId(slug)).put("expected_coin_cost", cost)
-                        .put("expected_reward_minutes", minutes))
-                }
-                handler.post {
-                    purchase = false
-                    if (stopped) { done(null, IllegalStateException("App limits stopped.")); return@post }
-                    // The block screen switches to its success state itself; the tick drops it once the child leaves.
-                    result.onSuccess { client.purchased(); store.applySnapshot(it); done(it, null) }
-                        .onFailure { error ->
-                            if (error is EnforcementHttpException && error.status in 400..499 && error.status != 408 && error.status != 429) client.purchased()
-                            done(null, error)
-                        }
-                }
+        threads.network.execute {
+            val result = runCatching {
+                client.request("/redeem", JSONObject().put("app_slug", slug)
+                    .put("request_id", client.purchaseId(slug)).put("expected_coin_cost", cost)
+                    .put("expected_reward_minutes", minutes))
+            }
+            handler.post {
+                purchase = false
+                if (stopped) { done(null, IllegalStateException("App limits stopped.")); return@post }
+                // The block screen switches to its success state itself; the tick drops it once the child leaves.
+                result.onSuccess { client.purchased(); store.applySnapshot(it); done(it, null); syncNow() }
+                    .onFailure { error ->
+                        val refused = error is EnforcementHttpException && error.status in 400..499 &&
+                            error.status != 408 && error.status != 429
+                        if (refused) {
+                            client.purchased()
+                            syncNow { done(null, error) }
+                        } else done(null, error)
+                    }
             }
         }
     }

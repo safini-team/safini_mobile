@@ -98,4 +98,13 @@ class HomeWidgetDayTest {
         assertEquals(listOf(true, true, true, true, true), HomeWidgetMood.week(30, todayDone = true))
         assertEquals(listOf(false, false, false, false, false), HomeWidgetMood.week(0, todayDone = false))
     }
+
+    @Test
+    fun theSceneChangesWithTheClockAndTheDate() {
+        val at = { d: Int, h: Int -> java.time.LocalDateTime.of(2026, 11, d, h, 30) }
+        assertEquals("2026-11-24-night", HomeWidgetMood.scene(at(24, 22)))
+        assertEquals("2026-11-25-night", HomeWidgetMood.scene(at(25, 3)))
+        assertEquals("2026-11-25-morning", HomeWidgetMood.scene(at(25, 9)))
+        assertEquals("2026-11-25-day", HomeWidgetMood.scene(at(25, 15)))
+    }
 }
