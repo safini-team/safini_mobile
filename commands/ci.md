@@ -36,10 +36,11 @@ or preparing a release:
 gh workflow run ci.yml --ref main
 ```
 
-The workflow remains pinned to Flutter 3.47.1. Every job runs on one self-hosted
-runner on the Mac, with its own `~/.gradle` and Flutter cache. CI runs on pull
-requests and manual runs only, not again on a merge to `main`. Superseded runs
-cancel all jobs, including macOS builds.
+The workflow remains pinned to Flutter 3.47.1. Jobs run on GitHub-hosted runners:
+Ubuntu for the checks, Flutter and Android, `macos-latest` for the iOS build. The
+repo is public, so these minutes are free. CI runs on pull requests and manual
+runs only, not again on a merge to `main`. Superseded runs cancel all jobs,
+including macOS builds.
 
 ## Local checks
 

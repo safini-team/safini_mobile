@@ -113,8 +113,8 @@ build-android-plain:
 SHOREBIRD ?= shorebird
 SB_GUARD := $(PYTHON) scripts/shorebird_guard.py
 
-# Must equal VERSION in .github/actions/flutter/action.yml, the Flutter CI
-# tests with (the guard checks).
+# Must equal flutter-version in .github/workflows/ci.yml, the Flutter CI tests
+# with (the guard checks).
 # Patches reuse the release's Flutter version automatically.
 SB_FLUTTER_VERSION ?= 3.47.1
 

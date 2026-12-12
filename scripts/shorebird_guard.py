@@ -27,8 +27,9 @@ from typing import NoReturn
 ROOT = Path(__file__).resolve().parents[1]
 PUBSPEC = ROOT / "pubspec.yaml"
 SHOREBIRD_YAML = ROOT / "shorebird.yaml"
-# CI installs Flutter through this local action (VERSION: x.y.z) since the move
-# to the self-hosted Mac; before that ci.yml pinned it as flutter-version.
+# ci.yml pins Flutter as flutter-version. From 2026-10-26 to 2026-12-12 CI ran on
+# a self-hosted Mac with a local action that pinned it as VERSION; that file is
+# still read first in case it comes back.
 CI_FLUTTER_ACTION = ROOT / ".github" / "actions" / "flutter" / "action.yml"
 CI_YML = ROOT / ".github" / "workflows" / "ci.yml"
 
