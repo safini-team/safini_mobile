@@ -82,7 +82,9 @@ class HomeWidgetSync {
     });
   }
 
-  /// What the parent's widget shows for the child on Today.
+  /// What the parent's widget shows for the child on Today. [redraw] paints
+  /// it even when the numbers did not change, so night and the date follow
+  /// the clock.
   static Future<void> saveParentDay({
     required String childId,
     required String name,
@@ -91,6 +93,7 @@ class HomeWidgetSync {
     required int? limitMinutes,
     required int streak,
     bool todayDone = false,
+    bool redraw = false,
   }) async {
     if (!enabled) return;
     final json = parentDayJson(
@@ -102,7 +105,7 @@ class HomeWidgetSync {
       streak: streak,
       todayDone: todayDone,
     );
-    if (json == _lastParent) return;
+    if (json == _lastParent && !redraw) return;
     _lastParent = json;
     await _quietly(() async {
       await HomeWidget.saveWidgetData<String>('parent_day', json);

@@ -115,6 +115,7 @@ class ParentWidgetRefresh {
             : (day['limit_minutes'] as num?)?.toInt(),
         streak: (day['streak'] as num?)?.toInt() ?? 0,
         todayDone: day['today_done'] == true,
+        redraw: true,
       );
       return true;
     } catch (error) {
