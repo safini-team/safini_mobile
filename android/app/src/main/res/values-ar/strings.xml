@@ -119,4 +119,30 @@
     <string name="device_admin_description">يمنع إزالة حدود تطبيقات Safini. ما دام مفعّلًا، لا يمكن إلغاء تثبيت Safini دون إيقافه أولًا، ويُبلَّغ وليّ الأمر بذلك.</string>
     <string name="device_admin_explanation">فعّله كي لا تُزال حدود التطبيقات دون علم وليّ الأمر. Safini لا يقفل الهاتف ولا يمسحه ولا يتحكم به أبدًا.</string>
     <string name="device_admin_disable_warning">ستتوقف حدود التطبيقات عن حماية هذا الهاتف وسيُبلَّغ وليّ الأمر.</string>
+
+    <!-- Closed app mode (SAF-369): the app is closed until a parent opens it. -->
+    <string name="block_ask_title">%1$s مغلق حاليًا</string>
+    <string name="block_ask_body">اطلب من والديك. سيردّان مباشرة في Safini.</string>
+    <string name="block_ask_button">اطلب من والديّ</string>
+    <string name="block_ask_sending">جارٍ الإرسال…</string>
+    <string name="block_asked_title">بانتظار الرد</string>
+    <string name="block_asked_body">وصل طلبك إلى والديك. سيفتح %1$s بمجرد موافقتهما.</string>
+    <string name="block_ask_coins_body">لم يرد والداك بعد. يمكنك فتح %1$s لبعض الوقت بالعملات.</string>
+    <string name="block_ask_limit">انتظر أولًا الرد على طلباتك الأخرى.</string>
+    <plurals name="block_ask_wait">
+        <item quantity="zero">يمكن فتحه بالعملات بعد %d دقيقة</item>
+        <item quantity="one">يمكن فتحه بالعملات بعد دقيقة</item>
+        <item quantity="two">يمكن فتحه بالعملات بعد دقيقتين</item>
+        <item quantity="few">يمكن فتحه بالعملات بعد %d دقائق</item>
+        <item quantity="many">يمكن فتحه بالعملات بعد %d دقيقة</item>
+        <item quantity="other">يمكن فتحه بالعملات بعد %d دقيقة</item>
+    </plurals>
+    <plurals name="block_ask_unlock">
+        <item quantity="zero">افتح %2$d دقيقة · %1$d عملة</item>
+        <item quantity="one">افتح %2$d دقيقة · عملة واحدة</item>
+        <item quantity="two">افتح %2$d دقيقة · عملتان</item>
+        <item quantity="few">افتح %2$d دقيقة · %1$d عملات</item>
+        <item quantity="many">افتح %2$d دقيقة · %1$d عملة</item>
+        <item quantity="other">افتح %2$d دقيقة · %1$d عملة</item>
+    </plurals>
 </resources>

@@ -16,6 +16,15 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
         .getSharedPreferences("safini_enforcement_v2", Context.MODE_PRIVATE)
     var snapshot: JSONObject = JSONObject(prefs.getString("snapshot", "{}")!!)
         private set
+    /** Closed app mode from the snapshot (SAF-369), or null for an open child: then nothing changes. */
+    var closedMode: ClosedMode? = ClosedMode.parse(snapshot)
+        private set
+    /**
+     * Which packages closed app mode may close: apps with a launcher icon that are not the home screen,
+     * Safini, Phone, Messages or Settings. Set by the enforcement service, which can tell. Null (the
+     * default) means none, so nothing is ever closed by a store that does not know.
+     */
+    var launchable: ((String) -> Boolean)? = null
     private val usage = JSONObject(prefs.getString("usage", "{}")!!)
     /** Every app the child opened, uncapped, for "where the time went". Nothing is spent from it. */
     private val device = JSONObject(prefs.getString("device_usage", "{}")!!)
@@ -188,13 +197,28 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
         val date = day(now)
         val sameDay = date == snapshot.optString("usage_date")
         val pool = tightestPool(pkg, date, sameDay)?.second
-        val app = app(pkg) ?: return pool?.coerceAtLeast(0)
+        val app = app(pkg) ?: return pool?.coerceAtLeast(0) ?: closedRemaining(pkg, now)
         val shared = listOfNotNull(globalRemaining(date, sameDay), pool).minOrNull()
         return BlockingPolicy.remaining(rule(app), used(pkg, date), sameDay, shared)
     }
 
-    /** Whether [pkg] is limited at all: its own rule or a pool. */
-    fun limited(pkg: String): Boolean = app(pkg) != null || poolsOf(pkg).isNotEmpty()
+    /** Whether [pkg] is limited at all: its own rule, a pool, or closed app mode. */
+    fun limited(pkg: String): Boolean = app(pkg) != null || poolsOf(pkg).isNotEmpty() ||
+        closedRemaining(pkg, System.currentTimeMillis()) != null
+
+    /** Closed app mode only applies to a launchable app that no rule, pool or Phone/Messages/Settings covers. */
+    private fun closes(pkg: String): Boolean {
+        if (closedMode == null) return false
+        if (launchable?.invoke(pkg) != true || AlwaysAllowed.contains(appContext, pkg)) return false
+        return app(pkg) == null && poolsOf(pkg).isEmpty()
+    }
+
+    /** Time left for [pkg] under closed app mode in ms, or null when the mode leaves it open. */
+    private fun closedRemaining(pkg: String, now: Long): Long? {
+        val mode = closedMode ?: return null
+        if (!closes(pkg)) return null
+        return mode.remaining(pkg, java.time.LocalDate.parse(day(now)), deviceUsed(pkg, day(now)))
+    }
 
     /** What the block screen tells the child about [pkg]: why it is closed and what coins can still do. */
     fun blockFacts(pkg: String, now: Long): BlockFacts? {
@@ -203,7 +227,7 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
         val sameDay = date == snapshot.optString("usage_date")
         val tightest = tightestPool(pkg, date, sameDay)
         val pool = tightest?.takeIf { it.second <= 0 }?.first
-        val app = app(pkg) ?: return pool?.let { poolFacts(pkg, it, now) }
+        val app = app(pkg) ?: return pool?.let { poolFacts(pkg, it, now) } ?: closedFacts(pkg, now)
         val rule = rule(app)
         val global = globalRemaining(date, sameDay)
         // The server refuses purchases once the overall cap is spent, so that reason wins over the app's own.
@@ -235,6 +259,31 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
         )
     }
 
+    /** The block screen for an app closed by closed app mode: ask a parent, or wait, or coins after the wait. */
+    private fun closedFacts(pkg: String, now: Long): BlockFacts? {
+        val mode = closedMode ?: return null
+        if (closedRemaining(pkg, now) != 0L) return null
+        val reset = Instant.ofEpochMilli(now).atZone(zone()).toLocalDate().plusDays(1).atStartOfDay(zone()).toInstant().toEpochMilli()
+        val blocked = mode.blocked(pkg)
+        return BlockFacts(
+            slug = "",
+            appName = label(pkg),
+            paused = blocked,
+            dayCap = false,
+            canUnlock = false,
+            cost = 0,
+            minutes = 0,
+            balance = snapshot.optInt("balance"),
+            allowanceMinutes = 0,
+            resetInMinutes = (reset-now+59_999)/60_000,
+            remainingSeconds = 0,
+            tasks = snapshot.optJSONArray("tasks")?.let { list -> (0 until list.length()).map { list.getJSONObject(it) } }.orEmpty()
+                .map { BlockTask(it.optString("title"), it.optString("category"), it.optInt("coin_reward")) }
+                .filter { it.title.isNotBlank() }.sortedByDescending { it.coins },
+            ask = if (blocked) null else mode.ask(pkg, now),
+        )
+    }
+
     /** The block screen for an app whose pool is spent: no coins, back tomorrow. */
     private fun poolFacts(pkg: String, pool: JSONObject, now: Long): BlockFacts {
         val reset = Instant.ofEpochMilli(now).atZone(zone()).toLocalDate().plusDays(1).atStartOfDay(zone()).toInstant().toEpochMilli()
@@ -260,6 +309,7 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
     fun applySnapshot(data: JSONObject) {
         val date = data.getString("usage_date")
         snapshot = data
+        closedMode = ClosedMode.parse(data)
         val values = usage.optJSONObject(date) ?: JSONObject().also { usage.put(date, it) }
         for (app in apps()) {
             val pkg = app.optString("package_name")
@@ -322,6 +372,7 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
         prefs.getString("language", null)?.let { editor.putString("language", it) }
         editor.commit()
         snapshot = JSONObject()
+        closedMode = null
         usage.keys().asSequence().toList().forEach { usage.remove(it) }
         device.keys().asSequence().toList().forEach { device.remove(it) }
         spaceUsage.keys().asSequence().toList().forEach { spaceUsage.remove(it) }

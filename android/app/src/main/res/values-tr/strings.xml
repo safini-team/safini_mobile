@@ -95,4 +95,22 @@
     <string name="device_admin_description">Safini uygulama limitlerinin kaldırılmasını engeller. Bu açıkken Safini önce bu kapatılmadan silinemez ve kapatılırsa ebeveyne haber verilir.</string>
     <string name="device_admin_explanation">Uygulama limitleri ebeveynin haberi olmadan kaldırılamasın diye bunu açın. Safini telefonu asla kilitlemez, silmez veya kontrolünü almaz.</string>
     <string name="device_admin_disable_warning">Uygulama limitleri bu telefonu korumayı bırakır ve ebeveyne haber verilir.</string>
+
+    <!-- Closed app mode (SAF-369): the app is closed until a parent opens it. -->
+    <string name="block_ask_title">%1$s şimdilik kapalı</string>
+    <string name="block_ask_body">Ailenden iste. Safini\'den hemen yanıt verirler.</string>
+    <string name="block_ask_button">Ailemden iste</string>
+    <string name="block_ask_sending">Gönderiliyor…</string>
+    <string name="block_asked_title">Yanıt bekleniyor</string>
+    <string name="block_asked_body">Ailen isteğini aldı. İzin verdikleri anda %1$s açılır.</string>
+    <string name="block_ask_coins_body">Ailen henüz yanıt vermedi. %1$s uygulamasını jetonla bir süre açabilirsin.</string>
+    <string name="block_ask_limit">Önce diğer isteklerinin yanıtını bekle.</string>
+    <plurals name="block_ask_wait">
+        <item quantity="one">%d dk sonra jetonla açılabilir</item>
+        <item quantity="other">%d dk sonra jetonla açılabilir</item>
+    </plurals>
+    <plurals name="block_ask_unlock">
+        <item quantity="one">%2$d dk aç · %1$d jeton</item>
+        <item quantity="other">%2$d dk aç · %1$d jeton</item>
+    </plurals>
 </resources>

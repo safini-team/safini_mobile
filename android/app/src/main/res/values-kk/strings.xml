@@ -97,4 +97,22 @@
     <string name="device_admin_description">Safini қолданба лимиттерін жоюға жол бермейді. Бұл қосулы тұрғанда Safini-ді алдымен мұны өшірмей жою мүмкін емес, ал өшірілсе ата-анаға хабарланады.</string>
     <string name="device_admin_explanation">Қолданба лимиттерін ата-анасыз өшіре алмау үшін мұны қосыңыз. Safini телефонды ешқашан құлыптамайды, тазаламайды және басқарып алмайды.</string>
     <string name="device_admin_disable_warning">Қолданба лимиттері бұл телефонды қорғамай қалады және ата-анаға хабарланады.</string>
+
+    <!-- Closed app mode (SAF-369): the app is closed until a parent opens it. -->
+    <string name="block_ask_title">%1$s әзірге жабық</string>
+    <string name="block_ask_body">Ата-анаңнан сұра. Олар Safini-де жауап береді.</string>
+    <string name="block_ask_button">Ата-анамнан сұрау</string>
+    <string name="block_ask_sending">Жіберілуде…</string>
+    <string name="block_asked_title">Жауап күтілуде</string>
+    <string name="block_asked_body">Ата-анаң өтінішіңді алды. Рұқсат берген бойда %1$s ашылады.</string>
+    <string name="block_ask_coins_body">Ата-анаң әлі жауап берген жоқ. %1$s тиындармен уақытша ашуға болады.</string>
+    <string name="block_ask_limit">Алдымен басқа өтініштеріңе жауап күт.</string>
+    <plurals name="block_ask_wait">
+        <item quantity="one">%d минуттан кейін тиындармен ашуға болады</item>
+        <item quantity="other">%d минуттан кейін тиындармен ашуға болады</item>
+    </plurals>
+    <plurals name="block_ask_unlock">
+        <item quantity="one">%2$d минутқа ашу · %1$d тиын</item>
+        <item quantity="other">%2$d минутқа ашу · %1$d тиын</item>
+    </plurals>
 </resources>

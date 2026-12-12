@@ -95,4 +95,24 @@
     <string name="device_admin_description">Evita que se quiten los límites de apps de Safini. Mientras esté activo, Safini no se puede desinstalar sin desactivarlo antes, y se avisa a un adulto si se hace.</string>
     <string name="device_admin_explanation">Actívalo para que los límites no se puedan quitar sin que un adulto lo sepa. Safini nunca bloquea, borra ni controla el teléfono.</string>
     <string name="device_admin_disable_warning">Los límites de apps dejarán de proteger este teléfono y se avisará a un adulto.</string>
+
+    <!-- Closed app mode (SAF-369): the app is closed until a parent opens it. -->
+    <string name="block_ask_title">%1$s está cerrada por ahora</string>
+    <string name="block_ask_body">Pídeselo a tus padres. Te responden en Safini.</string>
+    <string name="block_ask_button">Pedir a mis padres</string>
+    <string name="block_ask_sending">Enviando…</string>
+    <string name="block_asked_title">Esperando respuesta</string>
+    <string name="block_asked_body">Tus padres recibieron tu petición. %1$s se abrirá en cuanto digan que sí.</string>
+    <string name="block_ask_coins_body">Tus padres aún no responden. Puedes abrir %1$s un rato con monedas.</string>
+    <string name="block_ask_limit">Primero espera la respuesta a tus otras peticiones.</string>
+    <plurals name="block_ask_wait">
+        <item quantity="one">Con monedas se abre en %d min</item>
+        <item quantity="many">Con monedas se abre en %d min</item>
+        <item quantity="other">Con monedas se abre en %d min</item>
+    </plurals>
+    <plurals name="block_ask_unlock">
+        <item quantity="one">Abrir %2$d min · %1$d moneda</item>
+        <item quantity="many">Abrir %2$d min · %1$d monedas</item>
+        <item quantity="other">Abrir %2$d min · %1$d monedas</item>
+    </plurals>
 </resources>

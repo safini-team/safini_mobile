@@ -95,4 +95,20 @@
     <string name="device_admin_description">Mencegah batas aplikasi Safini dihapus. Selama aktif, Safini tidak bisa diuninstal tanpa mematikan ini dulu, dan orang tua diberi tahu.</string>
     <string name="device_admin_explanation">Nyalakan agar batas aplikasi tidak bisa dihapus tanpa sepengetahuan orang tua. Safini tidak pernah mengunci, menghapus, atau mengambil alih ponsel.</string>
     <string name="device_admin_disable_warning">Batas aplikasi berhenti melindungi ponsel ini dan orang tua akan diberi tahu.</string>
+
+    <!-- Closed app mode (SAF-369): the app is closed until a parent opens it. -->
+    <string name="block_ask_title">%1$s ditutup untuk sementara</string>
+    <string name="block_ask_body">Minta ke orang tuamu. Mereka menjawab langsung di Safini.</string>
+    <string name="block_ask_button">Minta ke orang tua</string>
+    <string name="block_ask_sending">Mengirim…</string>
+    <string name="block_asked_title">Menunggu jawaban</string>
+    <string name="block_asked_body">Orang tuamu sudah menerima permintaanmu. %1$s terbuka begitu mereka mengizinkan.</string>
+    <string name="block_ask_coins_body">Orang tuamu belum menjawab. Kamu bisa membuka %1$s sebentar dengan koin.</string>
+    <string name="block_ask_limit">Tunggu dulu jawaban untuk permintaanmu yang lain.</string>
+    <plurals name="block_ask_wait">
+        <item quantity="other">Bisa dibuka dengan koin dalam %d mnt</item>
+    </plurals>
+    <plurals name="block_ask_unlock">
+        <item quantity="other">Buka %2$d mnt · %1$d koin</item>
+    </plurals>
 </resources>

@@ -95,4 +95,22 @@
     <string name="device_admin_description">Verhindert, dass die App-Limits von Safini entfernt werden. Solange das an ist, lässt sich Safini nur nach dem Ausschalten deinstallieren, und die Eltern werden informiert.</string>
     <string name="device_admin_explanation">Schalte das ein, damit App-Limits nicht ohne Wissen der Eltern entfernt werden können. Safini sperrt, löscht oder übernimmt das Handy nie.</string>
     <string name="device_admin_disable_warning">App-Limits schützen dieses Handy dann nicht mehr und die Eltern werden informiert.</string>
+
+    <!-- Closed app mode (SAF-369): the app is closed until a parent opens it. -->
+    <string name="block_ask_title">%1$s ist gerade geschlossen</string>
+    <string name="block_ask_body">Frag deine Eltern. Sie antworten direkt in Safini.</string>
+    <string name="block_ask_button">Meine Eltern fragen</string>
+    <string name="block_ask_sending">Wird gesendet…</string>
+    <string name="block_asked_title">Warten auf Antwort</string>
+    <string name="block_asked_body">Deine Eltern haben deine Frage bekommen. %1$s öffnet sich, sobald sie Ja sagen.</string>
+    <string name="block_ask_coins_body">Deine Eltern haben noch nicht geantwortet. Du kannst %1$s mit Münzen eine Weile öffnen.</string>
+    <string name="block_ask_limit">Warte zuerst auf die Antwort zu deinen anderen Fragen.</string>
+    <plurals name="block_ask_wait">
+        <item quantity="one">In %d Min. mit Münzen zu öffnen</item>
+        <item quantity="other">In %d Min. mit Münzen zu öffnen</item>
+    </plurals>
+    <plurals name="block_ask_unlock">
+        <item quantity="one">%2$d Min. öffnen · %1$d Münze</item>
+        <item quantity="other">%2$d Min. öffnen · %1$d Münzen</item>
+    </plurals>
 </resources>

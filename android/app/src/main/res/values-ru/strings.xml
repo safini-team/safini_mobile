@@ -113,4 +113,26 @@
     <string name="device_admin_description">Не даёт удалить лимиты приложений Safini. Пока это включено, Safini нельзя удалить, не отключив это сначала, и родитель получит уведомление.</string>
     <string name="device_admin_explanation">Включите, чтобы лимиты нельзя было убрать без ведома родителя. Safini не блокирует, не стирает и не управляет телефоном.</string>
     <string name="device_admin_disable_warning">Лимиты приложений перестанут защищать этот телефон, и родитель получит уведомление.</string>
+
+    <!-- Closed app mode (SAF-369): the app is closed until a parent opens it. -->
+    <string name="block_ask_title">%1$s пока закрыто</string>
+    <string name="block_ask_body">Попроси родителей. Они ответят прямо в Safini.</string>
+    <string name="block_ask_button">Попросить у родителей</string>
+    <string name="block_ask_sending">Отправляем…</string>
+    <string name="block_asked_title">Ждём ответа</string>
+    <string name="block_asked_body">Родители получили твою просьбу. %1$s откроется, как только они разрешат.</string>
+    <string name="block_ask_coins_body">Родители пока не ответили. Можно открыть %1$s на время за монеты.</string>
+    <string name="block_ask_limit">Сначала дождись ответа на другие просьбы.</string>
+    <plurals name="block_ask_wait">
+        <item quantity="one">Через %d мин можно открыть за монеты</item>
+        <item quantity="few">Через %d мин можно открыть за монеты</item>
+        <item quantity="many">Через %d мин можно открыть за монеты</item>
+        <item quantity="other">Через %d мин можно открыть за монеты</item>
+    </plurals>
+    <plurals name="block_ask_unlock">
+        <item quantity="one">Открыть на %2$d мин · %1$d монета</item>
+        <item quantity="few">Открыть на %2$d мин · %1$d монеты</item>
+        <item quantity="many">Открыть на %2$d мин · %1$d монет</item>
+        <item quantity="other">Открыть на %2$d мин · %1$d монеты</item>
+    </plurals>
 </resources>
