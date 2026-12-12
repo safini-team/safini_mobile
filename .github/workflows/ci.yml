@@ -26,7 +26,7 @@ jobs:
       swift: ${{ steps.plan.outputs.swift }}
       localization: ${{ steps.plan.outputs.localization }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Verify check selection and failure handling
@@ -76,7 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # Pin the SDK: changing text metrics must be a deliberate upgrade.
       # scripts/shorebird_guard.py reads this pin for store releases.
       - uses: subosito/flutter-action@v2
@@ -119,12 +119,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           cache-read-only: ${{ github.event_name == 'pull_request' }}
       - uses: subosito/flutter-action@v2
@@ -148,7 +148,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Swift policy tests
         if: needs.checks.outputs.swift == 'true'
         run: swift test
@@ -171,7 +171,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Require every selected check to succeed
         env:
           CI_NEEDS: ${{ toJSON(needs) }}
