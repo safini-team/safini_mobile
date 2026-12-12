@@ -98,7 +98,7 @@ Shorebird adds these:
     differ between Android and iOS. Always read the number the CLI prints or the
     console shows before promoting or rolling back.
 11. **Flutter version is pinned:** `SB_FLUTTER_VERSION` in the Makefile must equal
-    `VERSION` in `.github/actions/flutter/action.yml` (the guard checks). Upgrade
+    `flutter-version` in `.github/workflows/ci.yml` (the guard checks). Upgrade
     Flutter only through a store release, and change both values in the same PR.
 12. **Build flags must stay identical between release and patch.** We use none
     today (no `--dart-define`, no `--obfuscate`). If you add one, add it to both the

@@ -1040,7 +1040,8 @@
                 },
                 "example": {
                   "flags": {
-                    "ios_child_mode_enabled": false
+                    "ios_child_mode_enabled": false,
+                    "closed_mode_enabled": false
                   }
                 }
               }
@@ -1737,16 +1738,35 @@
           "families"
         ],
         "summary": "Issue Parent Invite Code",
-        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Creates or rotates a short invite code so another parent or trusted adult can join the current family as an equal admin.\n\n**Frontend note:** The code contains 4 unambiguous characters, expires after 24 hours, and is replaced when a new code is issued.",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Returns the short invite code another parent or trusted adult uses to join the current family as an equal admin, creating one when none is live.\n\n**Frontend note:** The code contains 4 unambiguous characters and expires 24 hours after it was last requested. Asking again returns the same code while it is live, so the app can share it as `https://safini.fun/join/parent/<code>` and reopen the screen without killing that link; pass `rotate=true` to replace it. A code is used up by the first adult who joins with it.",
         "operationId": "issue_parent_invite_code_v1_families_current_parent_invite_code_post",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "rotate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Replace a code that is still live. Without it the live code is returned again, valid for another 24 hours, so a link already shared keeps working.",
+              "default": false,
+              "title": "Rotate"
+            },
+            "description": "Replace a code that is still live. Without it the live code is returned again, valid for another 24 hours, so a link already shared keeps working."
+          }
+        ],
         "responses": {
           "200": {
             "description": "Family invite code issued.",
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Issue Parent Invite Code V1 Families Current Parent Invite Code Post"
                 },
                 "example": {
@@ -1814,13 +1834,18 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
           }
-        },
-        "security": [
-          {
-            "SupabaseAuth": []
-          }
-        ]
+        }
       }
     },
     "/v1/families/join": {
@@ -1829,7 +1854,7 @@
           "families"
         ],
         "summary": "Join Family As Parent",
-        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Lets an additional parent or trusted adult join an existing family using a short family invite code.\n\n**Frontend note:** Submit the 4-character code within 24 hours of issuance. Attempts are limited to 10 per authenticated user every 5 minutes.",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Lets an additional parent or trusted adult join an existing family using a short family invite code.\n\n**Frontend note:** Submit the 4-character code within 24 hours of issuance. Attempts are limited to 10 per authenticated user every 5 minutes. A refusal names its reason in the `X-Safini-Error` header: `invite_not_found`, `invite_expired`, `already_in_family`, `already_child` or `parent_account`.",
         "operationId": "join_family_v1_families_join_post",
         "requestBody": {
           "content": {
@@ -2313,7 +2338,7 @@
           "children"
         ],
         "summary": "Claim Child By Invite Code",
-        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Links an existing child profile to the currently authenticated Supabase user using a short invite code.\n\n**Frontend note:** Submit the 4-character code within 24 hours of issuance. Attempts are limited to 10 per authenticated user every 5 minutes.",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Links an existing child profile to the currently authenticated Supabase user using a short invite code.\n\n**Frontend note:** Submit the 4-character code within 24 hours of issuance. Attempts are limited to 10 per authenticated user every 5 minutes. A refusal names its reason in the `X-Safini-Error` header: `invite_not_found`, `invite_expired`, `already_in_family`, `already_child` or `parent_account`.",
         "operationId": "claim_child_v1_children_claim_post",
         "requestBody": {
           "content": {
@@ -2442,7 +2467,7 @@
           "children"
         ],
         "summary": "Issue Child Invite Code",
-        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Creates a short invite code so a child account can later claim the profile. For an already paired child this is the re-connect code: claiming it moves the profile (coins, tasks, history) to the claiming account and revokes the old phone's app-limit pairing.\n\n**Frontend note:** The code contains 4 unambiguous characters, expires after 24 hours, and is replaced when a new code is issued. The current phone stays paired until the code is claimed.",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Returns the short invite code a child account uses to claim the profile, creating one when none is live. For an already paired child this is the re-connect code: claiming it moves the profile (coins, tasks, history) to the claiming account and revokes the old phone's app-limit pairing.\n\n**Frontend note:** The code contains 4 unambiguous characters and expires 24 hours after it was last requested. Asking again returns the same code while it is live, so the app can share it as `https://safini.fun/join/child/<code>` and reopen the screen without killing that link; pass `rotate=true` to replace it. The current phone stays paired until the code is claimed.",
         "operationId": "issue_invite_code_v1_children__child_id__invite_code_post",
         "security": [
           {
@@ -2458,6 +2483,18 @@
               "type": "string",
               "title": "Child Id"
             }
+          },
+          {
+            "name": "rotate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Replace a code that is still live. Without it the live code is returned again, valid for another 24 hours, so a link already shared keeps working.",
+              "default": false,
+              "title": "Rotate"
+            },
+            "description": "Replace a code that is still live. Without it the live code is returned again, valid for another 24 hours, so a link already shared keeps working."
           }
         ],
         "responses": {
@@ -5074,7 +5111,7 @@
           "enforcement"
         ],
         "summary": "Sync",
-        "description": "Auth: X-Safini-Device-Token from child pairing. Business requirement: native background usage, rule synchronization and heartbeat. Frontend note: cumulative whole-minute totals keyed by family-local usage_date, retried safely; do not send deltas. `usage` carries configured apps only and is capped at what the child may spend; `device_usage` carries every app opened, keyed by package and uncapped, for `GET /children/{child_id}/device-usage`. `spaces` is optional: older builds omit it and the last snapshot is kept; `count` 0 clears it so the parent Limits banner stays quiet. `device_admin_active` is the optional uninstall-guard flag; omit it or send null until the guard has been on once for this pairing (the server reads null as unknown, an explicit false as attention required). Send `X-App-Version`, `X-App-Build` and `X-App-Platform` when the binary knows them; older builds may omit them. Unknown fields are ignored so a newer client never breaks the heartbeat. Missing heartbeat means offline/unknown, not confirmed tampering. The snapshot's `tasks` lists up to three of today's open tasks (id, title, category, coin_reward), best paid first, for the block screen.",
+        "description": "Auth: X-Safini-Device-Token from child pairing. Business requirement: native background usage, rule synchronization and heartbeat. Frontend note: cumulative whole-minute totals keyed by family-local usage_date, retried safely; do not send deltas. `usage` carries configured apps only and is capped at what the child may spend; `device_usage` carries every app opened, keyed by package and uncapped, for `GET /children/{child_id}/device-usage`. `spaces` is optional: older builds omit it and the last snapshot is kept; `count` 0 clears it so the parent Limits banner stays quiet. `device_admin_active` is the optional uninstall-guard flag; omit it or send null until the guard has been on once for this pairing (the server reads null as unknown, an explicit false as attention required). Send `X-App-Version`, `X-App-Build` and `X-App-Platform` when the binary knows them; older builds may omit them. Unknown fields are ignored so a newer client never breaks the heartbeat. `location_enabled`, `location_permission` and `background_location_permission` are optional: null until location sharing is set up; an explicit false reads as attention required, so sync right away when one changes. Missing heartbeat means offline/unknown, not confirmed tampering. The snapshot's `tasks` lists up to three of today's open tasks (id, title, category, coin_reward), best paid first, for the block screen.",
         "operationId": "sync_v1_children__child_id__enforcement_sync_post",
         "parameters": [
           {
@@ -5228,13 +5265,173 @@
         }
       }
     },
+    "/v1/children/{child_id}/enforcement/app-requests": {
+      "post": {
+        "tags": [
+          "enforcement"
+        ],
+        "summary": "Ask For App",
+        "description": "Auth: X-Safini-Device-Token. Business requirement: in closed app mode (SAF-369) the child asks a parent to open an app from the block screen. Frontend note: asking again for the same app returns the same ask (`new: false`); at most three wait at once (409). Parents get one push per burst, at most every 30 minutes. Response is the ask plus the fresh snapshot.",
+        "operationId": "ask_for_app_v1_children__child_id__enforcement_app_requests_post",
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "x-safini-device-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Safini-Device-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppAskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/enforcement/app-unlock": {
+      "post": {
+        "tags": [
+          "enforcement"
+        ],
+        "summary": "Unlock App",
+        "description": "Auth: X-Safini-Device-Token. Business requirement: in closed app mode (SAF-369), when a parent has not answered an ask for 10 minutes, the child may open the app for the parent's price (`app_mode.fallback`), if the parent allows it. Frontend note: `request_id` is this purchase's key; reuse it after a timeout and the first result is replayed, never charged twice. 409 when the price changed, the wait is not over, coins are short or the parent turned it off. Response is the fresh snapshot.",
+        "operationId": "unlock_app_v1_children__child_id__enforcement_app_unlock_post",
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "x-safini-device-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Safini-Device-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppUnlockRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/children/{child_id}/enforcement/status": {
       "get": {
         "tags": [
           "enforcement"
         ],
         "summary": "Status",
-        "description": "Auth: parent or claimed child's Supabase bearer token. Business requirement: surface protection failures. Frontend note: poll every minute; offline after three missed heartbeats means unknown connectivity or stopped service, never proof of tampering. `signed_out` means the child signed out of Safini on the paired phone: limits are off until they sign back in. `app_version`, `app_build`, `app_platform` and `app_reported_at` are the last identity the child device sent; they are null on older builds. `spaces` is omitted until the child device reports it; the parent Limits banner shows when `spaces.count > 0` and stays quiet when the field is absent or `count` is 0. `used_minutes` is today in the family timezone.",
+        "description": "Auth: parent or claimed child's Supabase bearer token. Business requirement: surface protection failures. Frontend note: poll every minute; offline after three missed heartbeats means unknown connectivity or stopped service, never proof of tampering. `signed_out` means the child signed out of Safini on the paired phone: limits are off until they sign back in. `app_version`, `app_build`, `app_platform` and `app_reported_at` are the last identity the child device sent; they are null on older builds. `spaces` is omitted until the child device reports it; the parent Limits banner shows when `spaces.count > 0` and stays quiet when the field is absent or `count` is 0. `used_minutes` is today in the family timezone. `location_enabled`, `location_permission` and `background_location_permission` are the last values the phone sent, null until location sharing is set up; any of them false makes the status `attention_required`.",
         "operationId": "status_v1_children__child_id__enforcement_status_get",
         "security": [
           {
@@ -5279,6 +5476,939 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/enforcement/locations": {
+      "post": {
+        "tags": [
+          "location"
+        ],
+        "summary": "Record Child Phone Locations",
+        "description": "**Auth:** Required. Send X-Safini-Device-Token from child pairing, not a bearer token.\n\n**Business requirement:** The paired Android phone sends where it has been, so parents can see the child on a map (SAF-362).\n\n**Frontend note:** Send the queued points, up to 500 per call, with the heartbeat or as soon as the queue grows. A point is keyed by `recorded_at` (when the phone took the fix, with a timezone), so retrying a batch adds nothing twice. Clear the queue on any 200: malformed points, points older than 30 days and points more than 5 minutes in the future are dropped, not rejected. `accepted` counts the points that were new.",
+        "operationId": "record_locations_v1_children__child_id__enforcement_locations_post",
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "x-safini-device-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Safini-Device-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationBatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "How many of the points were new.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "title": "Response Record Locations V1 Children  Child Id  Enforcement Locations Post"
+                },
+                "example": {
+                  "accepted": 1,
+                  "received": 1
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired or revoked device token."
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/location": {
+      "get": {
+        "tags": [
+          "location"
+        ],
+        "summary": "Get Child Phone Location",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Where the child's phone was last seen, for the map behind the button on the parent's Today screen (SAF-362).\n\n**Frontend note:** Parents of the child's family only. `sharing` is the parent's switch (`PUT /location-sharing`); while it is off the phone sends nothing. `location` is null until the phone has sent a point. A phone standing still sends no new points, so read `recorded_at` as when the child last moved and the enforcement status `last_seen_at` as when the phone last checked in.",
+        "operationId": "get_location_v1_children__child_id__location_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The switch and the last point.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Location V1 Children  Child Id  Location Get"
+                },
+                "example": {
+                  "sharing": true,
+                  "location": {
+                    "lat": 41.3111,
+                    "lng": 69.2797,
+                    "accuracy_m": 18.5,
+                    "recorded_at": "2026-11-10T09:15:00Z"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated user does not have access to the requested child or resource.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "You do not have access to this child."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested child, task, app rule, or conversation was not found.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Task was not found."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/location-sharing": {
+      "put": {
+        "tags": [
+          "location"
+        ],
+        "summary": "Turn Location Sharing On Or Off",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** A parent chooses per child whether the child's phone shares its location (SAF-362). Off by default: until a parent turns it on, the child is not asked for location and nothing is stored.\n\n**Frontend note:** Parents of the child's family only. The child's phone learns the switch from its next sync (`location_sharing` in the snapshot) and then asks the child for location in setup. Turning it off stops new points, zone crossings and location alerts at once, and `GET /location` and `/locations` stop returning the stored trail. It is kept until it is 30 days old and shows again if sharing is turned back on.",
+        "operationId": "put_location_sharing_v1_children__child_id__location_sharing_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationSharingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The switch.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Put Location Sharing V1 Children  Child Id  Location Sharing Put"
+                },
+                "example": {
+                  "enabled": true
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated user does not have access to the requested child or resource.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "You do not have access to this child."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested child, task, app rule, or conversation was not found.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Task was not found."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/locations": {
+      "get": {
+        "tags": [
+          "location"
+        ],
+        "summary": "Get Child Phone Trail For A Day",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** The child's trail for one day on the parent's map (SAF-362).\n\n**Frontend note:** Parents of the child's family only. `date` is a calendar day in the family's timezone and defaults to today. Points are oldest first, at most 5000. History is kept for 30 days, so an older day comes back empty. Empty while the parent has sharing off.",
+        "operationId": "get_locations_v1_children__child_id__locations_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The day's points.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Locations V1 Children  Child Id  Locations Get"
+                },
+                "example": {
+                  "date": "2026-11-10",
+                  "points": [
+                    {
+                      "lat": 41.3111,
+                      "lng": 69.2797,
+                      "accuracy_m": 18.5,
+                      "recorded_at": "2026-11-10T09:15:00Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated user does not have access to the requested child or resource.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "You do not have access to this child."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested child, task, app rule, or conversation was not found.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Task was not found."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/safe-zones": {
+      "get": {
+        "tags": [
+          "location"
+        ],
+        "summary": "List Safe Zones",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** Places a parent marks on the map, like home and school; parents get a push when the child arrives or leaves (SAF-362).\n\n**Frontend note:** Parents of the child's family only. At most 10 zones per child; radius 100 to 1000 m. The paired phone picks up changes with its next sync. Oldest first.",
+        "operationId": "list_safe_zones_v1_children__child_id__safe_zones_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The zones.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Safe Zones V1 Children  Child Id  Safe Zones Get"
+                },
+                "example": {
+                  "zones": [
+                    {
+                      "id": "7d5c6a1e-4a8e-4b8b-9a51-1d2f0c3b4a5e",
+                      "name": "School",
+                      "lat": 41.3111,
+                      "lng": 69.2797,
+                      "radius_m": 200,
+                      "created_at": "2026-11-10T09:15:00Z",
+                      "updated_at": "2026-11-10T09:15:00Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated user does not have access to the requested child or resource.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "You do not have access to this child."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested child, task, app rule, or conversation was not found.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Task was not found."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "location"
+        ],
+        "summary": "Add Safe Zone",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** A parent marks a place on the map (SAF-362).\n\n**Frontend note:** Parents of the child's family only. At most 10 zones per child; radius 100 to 1000 m. The paired phone picks up changes with its next sync. A blank name is a 422; an 11th zone is a 400.",
+        "operationId": "create_safe_zone_v1_children__child_id__safe_zones_post",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SafeZoneRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The new zone.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Create Safe Zone V1 Children  Child Id  Safe Zones Post"
+                },
+                "example": {
+                  "id": "7d5c6a1e-4a8e-4b8b-9a51-1d2f0c3b4a5e",
+                  "name": "School",
+                  "lat": 41.3111,
+                  "lng": 69.2797,
+                  "radius_m": 200,
+                  "created_at": "2026-11-10T09:15:00Z",
+                  "updated_at": "2026-11-10T09:15:00Z"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated user does not have access to the requested child or resource.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "You do not have access to this child."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested child, task, app rule, or conversation was not found.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Task was not found."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/safe-zones/{zone_id}": {
+      "patch": {
+        "tags": [
+          "location"
+        ],
+        "summary": "Change Safe Zone",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** A parent renames, moves or resizes a place (SAF-362).\n\n**Frontend note:** Parents of the child's family only. At most 10 zones per child; radius 100 to 1000 m. The paired phone picks up changes with its next sync. Send only what changed; lat and lng go together.",
+        "operationId": "update_safe_zone_v1_children__child_id__safe_zones__zone_id__patch",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "zone_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Zone Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SafeZoneUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The zone.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Update Safe Zone V1 Children  Child Id  Safe Zones  Zone Id  Patch"
+                },
+                "example": {
+                  "id": "7d5c6a1e-4a8e-4b8b-9a51-1d2f0c3b4a5e",
+                  "name": "School",
+                  "lat": 41.3111,
+                  "lng": 69.2797,
+                  "radius_m": 200,
+                  "created_at": "2026-11-10T09:15:00Z",
+                  "updated_at": "2026-11-10T09:15:00Z"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated user does not have access to the requested child or resource.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "You do not have access to this child."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested child, task, app rule, or conversation was not found.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Task was not found."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "location"
+        ],
+        "summary": "Delete Safe Zone",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** A parent removes a place (SAF-362).\n\n**Frontend note:** Parents of the child's family only. At most 10 zones per child; radius 100 to 1000 m. The paired phone picks up changes with its next sync. Its arrival and departure history goes with it.",
+        "operationId": "delete_safe_zone_v1_children__child_id__safe_zones__zone_id__delete",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "zone_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Zone Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "503": {
+            "description": "Auth verification or database configuration is not available.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Supabase auth is not configured. Set SUPABASE_URL or SUPABASE_JWT_ISSUER."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired, or invalid Supabase bearer token.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid or expired token"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated user does not have access to the requested child or resource.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "You do not have access to this child."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested child, task, app rule, or conversation was not found.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Task was not found."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/enforcement/zone-events": {
+      "post": {
+        "tags": [
+          "location"
+        ],
+        "summary": "Record Safe Zone Crossings",
+        "description": "**Auth:** Required. Send X-Safini-Device-Token from child pairing, not a bearer token.\n\n**Business requirement:** The paired Android phone reports arriving at or leaving a safe zone; parents get a push (SAF-362).\n\n**Frontend note:** Watch the zones in the sync response's `safe_zones` with the geofencing API and send each transition as soon as it happens, queued while offline. A crossing is keyed by zone, kind and `recorded_at`, so retries add nothing twice. Clear the queue on any 200: malformed events and zones that no longer exist are dropped. Parents are pushed only for crossings under 30 minutes old, and not for one within 5 minutes of an earlier crossing of the same zone (the phone on the edge of the circle).",
+        "operationId": "record_zone_events_v1_children__child_id__enforcement_zone_events_post",
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "x-safini-device-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Safini-Device-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZoneEventsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "How many crossings were new, and how many pushes were queued.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "title": "Response Record Zone Events V1 Children  Child Id  Enforcement Zone Events Post"
+                },
+                "example": {
+                  "accepted": 1,
+                  "notified": 2
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired or revoked device token."
           },
           "422": {
             "description": "Validation Error",
@@ -5778,7 +6908,7 @@
           "apps"
         ],
         "summary": "Put Usage",
-        "description": "Auth: claimed child bearer token and current usage-sharing consent. Successful complete iOS 26.4+ DeviceActivityData.activityData export only; Apple data-access entitlement/approval and customer EU eligibility apply. Current family-local day, whole-app cumulative seconds; no tokens, website visits, account/device identifiers or report-extension data. Read-model only: never changes enforcement/grants. No-store.",
+        "description": "Auth: claimed child bearer token and current usage-sharing consent. source=authorized_export (default): successful complete iOS 26.4+ DeviceActivityData.activityData export only; Apple data-access entitlement/approval and customer EU eligibility apply. source=threshold_estimate: minutes the phone worked out from its own Screen Time thresholds, keyed by the child's rule slugs (app_slug, used_seconds) with total_seconds across linked apps; works in every region, rounded down to the phone's step. Current family-local day, whole-app cumulative seconds; no tokens, website visits, account/device identifiers or report-extension data. Read-model only: never changes enforcement/grants. No-store.",
         "operationId": "put_usage_v1_children__child_id__ios_usage_put",
         "security": [
           {
@@ -8799,6 +9929,593 @@
             "SupabaseAuth": []
           }
         ]
+      }
+    },
+    "/v1/children/{child_id}/app-mode": {
+      "get": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Get State",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: the closed app mode settings for one child (SAF-369). `available` is the rollout flag; `device.can_enforce` says whether the child's phone runs a build that closes apps, and the mode can only be switched on when it does. Frontend note: `requests` are the asks waiting for an answer.",
+        "operationId": "get_state_v1_children__child_id__app_mode_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Put Mode",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: switch closed app mode on or off (SAF-369). Closing starts at the family's next midnight (`since`), so the child hears about it the day before; opening is immediate and closes waiting asks. Frontend note: 409 when the rollout flag is off or the child's phone needs a Safini update first.",
+        "operationId": "put_mode_v1_children__child_id__app_mode_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/fallback": {
+      "put": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Put Fallback",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: whether, and for how much, a child may open an asked-for app with coins after 10 minutes without an answer (SAF-369).",
+        "operationId": "put_fallback_v1_children__child_id__app_mode_fallback_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FallbackRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/essentials": {
+      "put": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Put Essentials",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: the apps that stay open in closed app mode, besides Phone, Messages and Settings (SAF-369). Frontend note: the list replaces the previous one.",
+        "operationId": "put_essentials_v1_children__child_id__app_mode_essentials_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EssentialsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/week": {
+      "get": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Get Week",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: every app on the child's phone with its minutes over the last seven days, most used first, so a parent sorts the week in one screen when switching to closed app mode (SAF-369). `suggested_essential` marks the apps ticked by default.",
+        "operationId": "get_week_v1_children__child_id__app_mode_week_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/decisions": {
+      "put": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Put Decision",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: a standing answer for one app in closed app mode (SAF-369): open all day, `daily_minutes` a day, or closed. Answers any ask waiting for that app. These answers do not count against the free plan's controlled apps.",
+        "operationId": "put_decision_v1_children__child_id__app_mode_decisions_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/decisions/{package_name}": {
+      "delete": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Delete Decision",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: forget the answer for one app, so it is closed again and the child may ask (SAF-369).",
+        "operationId": "delete_decision_v1_children__child_id__app_mode_decisions__package_name__delete",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "package_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Package Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/requests/{request_id}/answer": {
+      "post": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Answer",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: answer a child's ask (SAF-369). `minutes` (with `minutes`) and `today` open the app for today only; `allow`, `limit` (with `minutes` a day) and `block` are remembered. Frontend note: 409 when another parent answered first.",
+        "operationId": "answer_v1_children__child_id__app_mode_requests__request_id__answer_post",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/v1/families/current/ai/task-suggestions": {
@@ -11992,7 +13709,7 @@
           "billing"
         ],
         "summary": "Take The Paywall Gift",
-        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** A parent who closes a soft paywall without buying is offered Safini Pro free for a while, so the family can try it before deciding. RevenueCat sets the days per country (`exit_gift_days` on the offering, 0 means no offer, 14 in Central Asia). Nothing renews and nothing is charged; when it ends the family is back on the free plan, keeping everything it set up, and every parent gets a push two days before.\n\n**Frontend note:** Offer it only when the onboarding offering's `exit_gift_days` is above 0 and the paywall has a close button, then send those days. 200 returns the family plan (same shape as `GET /v1/families/current/subscription`, `source` is `promo`, `product_id` is `pro.gift`, `is_trial` is true, `expires_at` is when it ends). 409 means this family already had Pro of any kind, a store trial or a promo code included: close the paywall as if the offer was declined.",
+        "description": "**Auth:** Required. Use the Supabase access token via `Authorization: Bearer <access_token>`.\n\n**Business requirement:** A parent who closes a soft paywall without buying is offered Safini Pro free for a while, so the family can try it before deciding. RevenueCat sets the days per country (`exit_gift_days` on the offering, 0 means no offer, 14 in Central Asia). Nothing renews and nothing is charged; when it ends the family is back on the free plan, keeping everything it set up, and every parent gets a push two days before.\n\n**Frontend note:** Offer it only when the onboarding offering's `exit_gift_days` is above 0 and the paywall has a close button, then send those days. 200 returns the family plan (same shape as `GET /v1/families/current/subscription`, `source` is `promo`, `product_id` is `pro.gift`, `is_trial` is true, `expires_at` is when it ends). 409 means this family already had Pro of any kind, a store trial or a promo code included: close the paywall as if the offer was declined. Every family created since the welcome gift shipped already got 14 days at creation, so for them this is always 409.",
         "operationId": "take_pro_gift_v1_billing_pro_gift_post",
         "requestBody": {
           "content": {
@@ -12453,7 +14170,7 @@
           "analytics"
         ],
         "summary": "Record Pre-signup Funnel Steps",
-        "description": "**Auth:** Public. No bearer token is required.\n\n**Business requirement:** Measures the influencer funnel before an account exists: landing visit, store click, first app open, onboarding screens, sign-in screen, paywall. Everything after signup is read from the app's own tables, so do not send it here.\n\n**Frontend note:** Batch up to 20 events per call and send fire-and-forget; a failure must never block the UI. Allowed names: app_first_open, landing_view, onboarding_step, paywall_dismiss, paywall_view, role_chosen, signin_view, store_click. Unknown fields or names are 422. `accepted` is 0 while collection is switched off server side. Never send a name, email, child detail or any free text.",
+        "description": "**Auth:** Public. No bearer token is required.\n\n**Business requirement:** Measures the influencer funnel before an account exists: landing visit, store click, first app open, onboarding screens, sign-in screen, paywall. Everything after signup is read from the app's own tables, so do not send it here.\n\n**Frontend note:** Batch up to 20 events per call and send fire-and-forget; a failure must never block the UI. Allowed names: app_first_open, landing_view, onboarding_step, paywall_dismiss, paywall_view, role_chosen, signin_view, store_click. Unknown fields or names are 422. `accepted` is 0 while collection is switched off server side. Never send a name, email, child detail or any free text. Once signed in, send the bearer token: the batch and the install's earlier events are tied to the user so the funnel counts a person once across reinstalls and phones. A bad or expired token is ignored, never 401.",
         "operationId": "record_events_v1_analytics_events_post",
         "requestBody": {
           "content": {
@@ -12812,7 +14529,7 @@
             "type": "string",
             "format": "uuid",
             "title": "Install Id",
-            "description": "Random id made on first open (app) or per browser tab session (web). Never an account id."
+            "description": "Random id made on first open (app) or per browser tab session (web). Never an account id; the account comes from the bearer token."
           },
           "surface": {
             "type": "string",
@@ -12999,6 +14716,68 @@
         ],
         "title": "AnalyticsEvent"
       },
+      "AnswerRequest": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "enum": [
+              "minutes",
+              "today",
+              "allow",
+              "limit",
+              "block"
+            ],
+            "title": "Answer"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1440.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "answer"
+        ],
+        "title": "AnswerRequest"
+      },
+      "AppAskRequest": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Package Name"
+          },
+          "app_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "App Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "package_name"
+        ],
+        "title": "AppAskRequest"
+      },
       "AppPlaceRequest": {
         "properties": {
           "category": {
@@ -13165,6 +14944,42 @@
           "app_slug": "youtube-kids",
           "client_request_id": "6b1f0f9e-9a6f-4a1b-8a3a-2f7f6b4d9c11"
         }
+      },
+      "AppUnlockRequest": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Package Name"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "expected_coin_cost": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Expected Coin Cost"
+          },
+          "expected_minutes": {
+            "type": "integer",
+            "maximum": 240.0,
+            "minimum": 1.0,
+            "title": "Expected Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "package_name",
+          "request_id",
+          "expected_coin_cost",
+          "expected_minutes"
+        ],
+        "title": "AppUnlockRequest"
       },
       "AppUsageReportRequest": {
         "properties": {
@@ -13513,6 +15328,45 @@
           "title": "Buddy"
         }
       },
+      "DecisionRequest": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Package Name"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "limit",
+              "block"
+            ],
+            "title": "Decision"
+          },
+          "daily_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1440.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daily Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "package_name",
+          "decision"
+        ],
+        "title": "DecisionRequest"
+      },
       "DeviceAppUsageReport": {
         "properties": {
           "package_name": {
@@ -13547,6 +15401,52 @@
           "used_minutes"
         ],
         "title": "DeviceAppUsageReport"
+      },
+      "EssentialsRequest": {
+        "properties": {
+          "package_names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Package Names"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "package_names"
+        ],
+        "title": "EssentialsRequest"
+      },
+      "FallbackRequest": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "coin_cost": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Coin Cost"
+          },
+          "minutes": {
+            "type": "integer",
+            "maximum": 240.0,
+            "minimum": 1.0,
+            "title": "Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "enabled",
+          "coin_cost",
+          "minutes"
+        ],
+        "title": "FallbackRequest"
       },
       "FamilyCreateRequest": {
         "properties": {
@@ -14327,6 +16227,30 @@
         ],
         "title": "IosUsageApp"
       },
+      "IosUsageEstimateApp": {
+        "properties": {
+          "app_slug": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "App Slug"
+          },
+          "used_seconds": {
+            "type": "integer",
+            "maximum": 90000.0,
+            "minimum": 0.0,
+            "title": "Used Seconds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "app_slug",
+          "used_seconds"
+        ],
+        "title": "IosUsageEstimateApp",
+        "description": "Time the phone worked out itself from Screen Time thresholds (SAF-363):\none of the child's rule slugs, no app identity from the device."
+      },
       "IosUsageRequest": {
         "properties": {
           "consent_id": {
@@ -14350,13 +16274,45 @@
             "format": "date-time",
             "title": "Source Updated At"
           },
+          "source": {
+            "type": "string",
+            "enum": [
+              "authorized_export",
+              "threshold_estimate"
+            ],
+            "title": "Source",
+            "default": "authorized_export"
+          },
           "apps": {
-            "items": {
-              "$ref": "#/components/schemas/IosUsageApp"
-            },
-            "type": "array",
-            "maxItems": 1000,
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/IosUsageApp"
+                },
+                "type": "array"
+              },
+              {
+                "items": {
+                  "$ref": "#/components/schemas/IosUsageEstimateApp"
+                },
+                "type": "array"
+              }
+            ],
+            "maxLength": 1000,
             "title": "Apps"
+          },
+          "total_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 90000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Seconds"
           }
         },
         "additionalProperties": false,
@@ -14405,6 +16361,106 @@
         "example": {
           "platform": "ios"
         }
+      },
+      "LocationBatchRequest": {
+        "properties": {
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/LocationPoint"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "title": "LocationBatchRequest",
+        "example": {
+          "points": [
+            {
+              "accuracy_m": 18.5,
+              "lat": 41.3111,
+              "lng": 69.2797,
+              "recorded_at": "2026-11-10T09:15:00Z"
+            }
+          ]
+        }
+      },
+      "LocationPoint": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lng"
+          },
+          "accuracy_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy M"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lat",
+          "lng",
+          "recorded_at"
+        ],
+        "title": "LocationPoint"
+      },
+      "LocationSharingRequest": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "LocationSharingRequest",
+        "example": {
+          "enabled": true
+        }
+      },
+      "ModeRequest": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ],
+            "title": "Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "ModeRequest"
       },
       "NotificationPreferencesRequest": {
         "properties": {
@@ -14963,6 +17019,11 @@
             "type": "boolean",
             "title": "Ios Child Mode Enabled",
             "default": false
+          },
+          "closed_mode_enabled": {
+            "type": "boolean",
+            "title": "Closed Mode Enabled",
+            "default": false
           }
         },
         "type": "object",
@@ -15047,6 +17108,111 @@
           "token"
         ],
         "title": "PushDeviceRevokeRequest"
+      },
+      "SafeZoneRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "lat": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lng"
+          },
+          "radius_m": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 100.0,
+            "title": "Radius M"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "lat",
+          "lng",
+          "radius_m"
+        ],
+        "title": "SafeZoneRequest",
+        "example": {
+          "lat": 41.3111,
+          "lng": 69.2797,
+          "name": "School",
+          "radius_m": 200
+        }
+      },
+      "SafeZoneUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lng": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
+          },
+          "radius_m": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000.0,
+                "minimum": 100.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Radius M"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SafeZoneUpdate",
+        "example": {
+          "radius_m": 300
+        }
       },
       "ScreenTimeStatusRequest": {
         "properties": {
@@ -15266,6 +17432,39 @@
               }
             ],
             "title": "Battery Unrestricted"
+          },
+          "location_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Enabled"
+          },
+          "location_permission": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Permission"
+          },
+          "background_location_permission": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Background Location Permission"
           }
         },
         "type": "object",
@@ -15813,6 +18012,13 @@
           "type": {
             "type": "string",
             "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
           }
         },
         "type": "object",
@@ -16041,6 +18247,58 @@
           "emoji": "⚽",
           "title": "Football"
         }
+      },
+      "ZoneEvent": {
+        "properties": {
+          "zone_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Zone Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "enter",
+              "exit"
+            ],
+            "title": "Kind"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "zone_id",
+          "kind",
+          "recorded_at"
+        ],
+        "title": "ZoneEvent"
+      },
+      "ZoneEventsRequest": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/ZoneEvent"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Events"
+          }
+        },
+        "type": "object",
+        "title": "ZoneEventsRequest",
+        "example": {
+          "events": [
+            {
+              "kind": "enter",
+              "recorded_at": "2026-11-10T03:05:00Z",
+              "zone_id": "7d5c6a1e-4a8e-4b8b-9a51-1d2f0c3b4a5e"
+            }
+          ]
+        }
       }
     },
     "securitySchemes": {
@@ -16096,6 +18354,10 @@
     {
       "name": "fini",
       "description": "Fini, the AI assistant for parental control: settings, goals, the parent's inbox of suggestions, and the activity log with Undo."
+    },
+    {
+      "name": "location",
+      "description": "Where the child's phone is, for the parent's map: the paired phone sends points with its device token, parents read the latest point and a day's trail."
     },
     {
       "name": "ai",
