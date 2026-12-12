@@ -1040,7 +1040,8 @@
                 },
                 "example": {
                   "flags": {
-                    "ios_child_mode_enabled": false
+                    "ios_child_mode_enabled": false,
+                    "closed_mode_enabled": false
                   }
                 }
               }
@@ -5220,6 +5221,166 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PurchaseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/enforcement/app-requests": {
+      "post": {
+        "tags": [
+          "enforcement"
+        ],
+        "summary": "Ask For App",
+        "description": "Auth: X-Safini-Device-Token. Business requirement: in closed app mode (SAF-369) the child asks a parent to open an app from the block screen. Frontend note: asking again for the same app returns the same ask (`new: false`); at most three wait at once (409). Parents get one push per burst, at most every 30 minutes. Response is the ask plus the fresh snapshot.",
+        "operationId": "ask_for_app_v1_children__child_id__enforcement_app_requests_post",
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "x-safini-device-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Safini-Device-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppAskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/enforcement/app-unlock": {
+      "post": {
+        "tags": [
+          "enforcement"
+        ],
+        "summary": "Unlock App",
+        "description": "Auth: X-Safini-Device-Token. Business requirement: in closed app mode (SAF-369), when a parent has not answered an ask for 10 minutes, the child may open the app for the parent's price (`app_mode.fallback`), if the parent allows it. Frontend note: `request_id` is this purchase's key; reuse it after a timeout and the first result is replayed, never charged twice. 409 when the price changed, the wait is not over, coins are short or the parent turned it off. Response is the fresh snapshot.",
+        "operationId": "unlock_app_v1_children__child_id__enforcement_app_unlock_post",
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "x-safini-device-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Safini-Device-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppUnlockRequest"
               }
             }
           }
@@ -9770,6 +9931,593 @@
         ]
       }
     },
+    "/v1/children/{child_id}/app-mode": {
+      "get": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Get State",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: the closed app mode settings for one child (SAF-369). `available` is the rollout flag; `device.can_enforce` says whether the child's phone runs a build that closes apps, and the mode can only be switched on when it does. Frontend note: `requests` are the asks waiting for an answer.",
+        "operationId": "get_state_v1_children__child_id__app_mode_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Put Mode",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: switch closed app mode on or off (SAF-369). Closing starts at the family's next midnight (`since`), so the child hears about it the day before; opening is immediate and closes waiting asks. Frontend note: 409 when the rollout flag is off or the child's phone needs a Safini update first.",
+        "operationId": "put_mode_v1_children__child_id__app_mode_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/fallback": {
+      "put": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Put Fallback",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: whether, and for how much, a child may open an asked-for app with coins after 10 minutes without an answer (SAF-369).",
+        "operationId": "put_fallback_v1_children__child_id__app_mode_fallback_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FallbackRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/essentials": {
+      "put": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Put Essentials",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: the apps that stay open in closed app mode, besides Phone, Messages and Settings (SAF-369). Frontend note: the list replaces the previous one.",
+        "operationId": "put_essentials_v1_children__child_id__app_mode_essentials_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EssentialsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/week": {
+      "get": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Get Week",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: every app on the child's phone with its minutes over the last seven days, most used first, so a parent sorts the week in one screen when switching to closed app mode (SAF-369). `suggested_essential` marks the apps ticked by default.",
+        "operationId": "get_week_v1_children__child_id__app_mode_week_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/decisions": {
+      "put": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Put Decision",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: a standing answer for one app in closed app mode (SAF-369): open all day, `daily_minutes` a day, or closed. Answers any ask waiting for that app. These answers do not count against the free plan's controlled apps.",
+        "operationId": "put_decision_v1_children__child_id__app_mode_decisions_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/decisions/{package_name}": {
+      "delete": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Delete Decision",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: forget the answer for one app, so it is closed again and the child may ask (SAF-369).",
+        "operationId": "delete_decision_v1_children__child_id__app_mode_decisions__package_name__delete",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "package_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Package Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/children/{child_id}/app-mode/requests/{request_id}/answer": {
+      "post": {
+        "tags": [
+          "closed app mode"
+        ],
+        "summary": "Answer",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: answer a child's ask (SAF-369). `minutes` (with `minutes`) and `today` open the app for today only; `allow`, `limit` (with `minutes` a day) and `block` are remembered. Frontend note: 409 when another parent answered first.",
+        "operationId": "answer_v1_children__child_id__app_mode_requests__request_id__answer_post",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/families/current/ai/task-suggestions": {
       "post": {
         "tags": [
@@ -13968,6 +14716,68 @@
         ],
         "title": "AnalyticsEvent"
       },
+      "AnswerRequest": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "enum": [
+              "minutes",
+              "today",
+              "allow",
+              "limit",
+              "block"
+            ],
+            "title": "Answer"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1440.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "answer"
+        ],
+        "title": "AnswerRequest"
+      },
+      "AppAskRequest": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Package Name"
+          },
+          "app_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "App Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "package_name"
+        ],
+        "title": "AppAskRequest"
+      },
       "AppPlaceRequest": {
         "properties": {
           "category": {
@@ -14134,6 +14944,42 @@
           "app_slug": "youtube-kids",
           "client_request_id": "6b1f0f9e-9a6f-4a1b-8a3a-2f7f6b4d9c11"
         }
+      },
+      "AppUnlockRequest": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Package Name"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "expected_coin_cost": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Expected Coin Cost"
+          },
+          "expected_minutes": {
+            "type": "integer",
+            "maximum": 240.0,
+            "minimum": 1.0,
+            "title": "Expected Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "package_name",
+          "request_id",
+          "expected_coin_cost",
+          "expected_minutes"
+        ],
+        "title": "AppUnlockRequest"
       },
       "AppUsageReportRequest": {
         "properties": {
@@ -14482,6 +15328,45 @@
           "title": "Buddy"
         }
       },
+      "DecisionRequest": {
+        "properties": {
+          "package_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Package Name"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "limit",
+              "block"
+            ],
+            "title": "Decision"
+          },
+          "daily_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1440.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daily Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "package_name",
+          "decision"
+        ],
+        "title": "DecisionRequest"
+      },
       "DeviceAppUsageReport": {
         "properties": {
           "package_name": {
@@ -14516,6 +15401,52 @@
           "used_minutes"
         ],
         "title": "DeviceAppUsageReport"
+      },
+      "EssentialsRequest": {
+        "properties": {
+          "package_names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Package Names"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "package_names"
+        ],
+        "title": "EssentialsRequest"
+      },
+      "FallbackRequest": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "coin_cost": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Coin Cost"
+          },
+          "minutes": {
+            "type": "integer",
+            "maximum": 240.0,
+            "minimum": 1.0,
+            "title": "Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "enabled",
+          "coin_cost",
+          "minutes"
+        ],
+        "title": "FallbackRequest"
       },
       "FamilyCreateRequest": {
         "properties": {
@@ -15513,6 +16444,24 @@
           "enabled": true
         }
       },
+      "ModeRequest": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ],
+            "title": "Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "ModeRequest"
+      },
       "NotificationPreferencesRequest": {
         "properties": {
           "task_submissions": {
@@ -16069,6 +17018,11 @@
           "ios_child_mode_enabled": {
             "type": "boolean",
             "title": "Ios Child Mode Enabled",
+            "default": false
+          },
+          "closed_mode_enabled": {
+            "type": "boolean",
+            "title": "Closed Mode Enabled",
             "default": false
           }
         },
@@ -17058,6 +18012,13 @@
           "type": {
             "type": "string",
             "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
           }
         },
         "type": "object",
