@@ -15,6 +15,10 @@ import 'package:safini/features/intro/after_sign_in.dart';
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
+  /// True while the splash is on screen. The parent PIN waits for it, so
+  /// the splash plays to the end before the PIN asks.
+  static final showing = ValueNotifier<bool>(false);
+
   /// Night from 21:00 to 7:00 on the phone's clock: Fini sleeps.
   static bool isNight(DateTime now) => now.hour >= 21 || now.hour < 7;
 
@@ -35,6 +39,11 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
+    // After this frame: flipping it mid-build would rebuild the PIN host
+    // while it builds. Nothing of the family is on screen meanwhile.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_hasNavigated) SplashScreen.showing.value = true;
+    });
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
@@ -63,6 +72,9 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
+    if (SplashScreen.showing.value) {
+      scheduleMicrotask(() => SplashScreen.showing.value = false);
+    }
     _splashTimer?.cancel();
     _controller.dispose();
     super.dispose();
@@ -84,6 +96,7 @@ class _SplashScreenState extends State<SplashScreen>
     if (!resolved) return;
 
     _hasNavigated = true;
+    SplashScreen.showing.value = false;
 
     switch (state.status) {
       case AuthSessionStatus.unauthenticated:

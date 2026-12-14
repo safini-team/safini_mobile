@@ -167,7 +167,36 @@ class ParentTasksView extends StatelessWidget {
       onRefresh: onRefresh,
       slivers: [
         SliverToBoxAdapter(
-          child: DsLargeTitle(title: s.tabTasks, subtitle: data.scopeLine),
+          // "New task" is a round + next to the title: always in reach,
+          // however long the list grows.
+          child: DsLargeTitle(
+            title: s.tabTasks,
+            subtitle: data.scopeLine,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            trailing: Semantics(
+              button: true,
+              label: s.newTask,
+              child: Pressable(
+                key: const ValueKey('tasks-new'),
+                onTap: onNewTask,
+                scale: 0.92,
+                child: Container(
+                  width: 52,
+                  height: 52,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                    boxShadow: AppShadows.primaryGlow,
+                  ),
+                  child: AppIcons.plus(
+                    size: 22,
+                    color: AppColors.textOnPrimary,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
         SliverToBoxAdapter(
           child: Padding(
@@ -263,15 +292,6 @@ class ParentTasksView extends StatelessWidget {
                   else
                     _EmptyLane(title: data.emptyTitle, body: data.emptyBody),
                 ],
-                const SizedBox(height: 4),
-                // Under the list, scrolling with it: a floating button sat
-                // on top of the last task.
-                DsPrimaryButton(
-                  key: const ValueKey('tasks-new'),
-                  label: s.newTask,
-                  icon: AppIcons.plus(size: 18, color: AppColors.textOnPrimary),
-                  onTap: onNewTask,
-                ),
                 const SizedBox(height: 24),
               ],
             ),
