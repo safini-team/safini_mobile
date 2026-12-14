@@ -1767,6 +1767,9 @@
   "storeEmptyNow": "Nothing here yet",
   "splashTagline": "Screen time without fights",
   "splashGoodNight": "Good night",
+  "introWhoUsesPhone": "Who will use this phone?",
+  "introImParent": "I’m a parent",
+  "introEnterAsChild": "Sign in as a child",
   "closedModeTurnOff": "Turn off",
   "@closedModeTurnOff": {"description": "Closed app mode (SAF-369)."}
 }

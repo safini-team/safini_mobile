@@ -1785,6 +1785,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introEarnTitle": MessageLookupByLibrary.simpleMessage(
       "Dapatkan waktu tambahan",
     ),
+    "introEnterAsChild": MessageLookupByLibrary.simpleMessage(
+      "Masuk sebagai anak",
+    ),
     "introFiniHello": MessageLookupByLibrary.simpleMessage(
       "Hai, aku Fini. Tiga pertanyaan singkat, lalu aku buat rencana yang pas untuk keluarga Anda.",
     ),
@@ -1825,6 +1828,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "HARI INI · 2 MENIT",
     ),
     "introImAChild": MessageLookupByLibrary.simpleMessage("Aku anak"),
+    "introImParent": MessageLookupByLibrary.simpleMessage("Saya orang tua"),
     "introInCharge": MessageLookupByLibrary.simpleMessage(
       "Anda selalu memegang kendali. Ubah batas atau beri waktu tambahan sekali ketuk.",
     ),
@@ -1937,6 +1941,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "introWhoTitle": MessageLookupByLibrary.simpleMessage(
       "Rencana ini untuk siapa?",
+    ),
+    "introWhoUsesPhone": MessageLookupByLibrary.simpleMessage(
+      "Siapa yang akan memakai ponsel ini?",
     ),
     "introWindowHow": MessageLookupByLibrary.simpleMessage(
       "Telepon dan pesan ke keluarga tetap bisa.",

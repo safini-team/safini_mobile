@@ -1796,6 +1796,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introEarnTitle": MessageLookupByLibrary.simpleMessage(
       "Кошумча убакыт табуу",
     ),
+    "introEnterAsChild": MessageLookupByLibrary.simpleMessage(
+      "Бала катары кирүү",
+    ),
     "introFiniHello": MessageLookupByLibrary.simpleMessage(
       "Салам, мен Fini. Үч кыска суроо, анан үй-бүлөңүзгө ылайык план түзөм.",
     ),
@@ -1838,6 +1841,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "БҮГҮН · 2 МҮНӨТ",
     ),
     "introImAChild": MessageLookupByLibrary.simpleMessage("Мен баламын"),
+    "introImParent": MessageLookupByLibrary.simpleMessage("Мен ата-энемин"),
     "introInCharge": MessageLookupByLibrary.simpleMessage(
       "Чечим дайыма сизде. Лимитти өзгөртүү же кошумча убакыт берүү бир басуу менен.",
     ),
@@ -1949,6 +1953,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Урушсуз экран убактысы.",
     ),
     "introWhoTitle": MessageLookupByLibrary.simpleMessage("План ким үчүн?"),
+    "introWhoUsesPhone": MessageLookupByLibrary.simpleMessage(
+      "Бул телефонду ким колдонот?",
+    ),
     "introWindowHow": MessageLookupByLibrary.simpleMessage(
       "Үй-бүлөгө чалуу жана билдирүүлөр иштейт.",
     ),

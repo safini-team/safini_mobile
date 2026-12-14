@@ -1509,5 +1509,8 @@
   "storeEmptyNow": "Rien ici pour l’instant",
   "splashTagline": "Le temps d’écran sans disputes",
   "splashGoodNight": "Bonne nuit",
+  "introWhoUsesPhone": "Qui va utiliser ce téléphone ?",
+  "introImParent": "Je suis parent",
+  "introEnterAsChild": "Entrer en tant qu’enfant",
   "closedModeTurnOff": "Désactiver"
 }

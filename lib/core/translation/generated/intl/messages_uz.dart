@@ -1807,6 +1807,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introEarnTitle": MessageLookupByLibrary.simpleMessage(
       "Qo‘shimcha vaqt topish",
     ),
+    "introEnterAsChild": MessageLookupByLibrary.simpleMessage(
+      "Bola sifatida kirish",
+    ),
     "introFiniHello": MessageLookupByLibrary.simpleMessage(
       "Salom, men Fini. Uchta qisqa savol, keyin oilangizga mos reja tuzaman.",
     ),
@@ -1849,6 +1852,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "BUGUN · 2 DAQIQA",
     ),
     "introImAChild": MessageLookupByLibrary.simpleMessage("Men bolaman"),
+    "introImParent": MessageLookupByLibrary.simpleMessage("Men ota-onaman"),
     "introInCharge": MessageLookupByLibrary.simpleMessage(
       "Qaror doim sizda. Limitni o‘zgartirish yoki qo‘shimcha vaqt berish bitta teginishda.",
     ),
@@ -1958,6 +1962,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Janjalsiz ekran vaqti.",
     ),
     "introWhoTitle": MessageLookupByLibrary.simpleMessage("Reja kim uchun?"),
+    "introWhoUsesPhone": MessageLookupByLibrary.simpleMessage(
+      "Bu telefondan kim foydalanadi?",
+    ),
     "introWindowHow": MessageLookupByLibrary.simpleMessage(
       "Oilaga qo‘ng‘iroq va xabarlar ishlaydi.",
     ),

@@ -1647,5 +1647,8 @@
   "storeEmptyNow": "Пока здесь пусто",
   "splashTagline": "Экранное время без ссор",
   "splashGoodNight": "Спокойной ночи",
+  "introWhoUsesPhone": "Кто будет пользоваться этим телефоном?",
+  "introImParent": "Я родитель",
+  "introEnterAsChild": "Войти как ребёнок",
   "closedModeTurnOff": "Выключить"
 }

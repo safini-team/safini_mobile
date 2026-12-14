@@ -1729,6 +1729,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Up to 30 minutes a day",
     ),
     "introEarnTitle": MessageLookupByLibrary.simpleMessage("Earn extra time"),
+    "introEnterAsChild": MessageLookupByLibrary.simpleMessage(
+      "Sign in as a child",
+    ),
     "introFiniHello": MessageLookupByLibrary.simpleMessage(
       "Hi, I\'m Fini. Three quick questions and I\'ll build a plan that fits your family.",
     ),
@@ -1769,6 +1772,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "TODAY · 2 MINUTES",
     ),
     "introImAChild": MessageLookupByLibrary.simpleMessage("I\'m a child"),
+    "introImParent": MessageLookupByLibrary.simpleMessage("I’m a parent"),
     "introInCharge": MessageLookupByLibrary.simpleMessage(
       "You\'re always in charge. Change a limit or give extra time in one tap.",
     ),
@@ -1881,6 +1885,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "introWhoTitle": MessageLookupByLibrary.simpleMessage(
       "Who is the plan for?",
+    ),
+    "introWhoUsesPhone": MessageLookupByLibrary.simpleMessage(
+      "Who will use this phone?",
     ),
     "introWindowHow": MessageLookupByLibrary.simpleMessage(
       "Calls and messages to family still work.",

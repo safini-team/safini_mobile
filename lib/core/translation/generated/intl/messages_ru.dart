@@ -1758,6 +1758,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introEarnTitle": MessageLookupByLibrary.simpleMessage(
       "Дополнительное время",
     ),
+    "introEnterAsChild": MessageLookupByLibrary.simpleMessage(
+      "Войти как ребёнок",
+    ),
     "introFiniHello": MessageLookupByLibrary.simpleMessage(
       "Привет, я Fini. Три коротких вопроса, и я составлю план для вашей семьи.",
     ),
@@ -1800,6 +1803,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "СЕГОДНЯ · 2 МИНУТЫ",
     ),
     "introImAChild": MessageLookupByLibrary.simpleMessage("Я ребёнок"),
+    "introImParent": MessageLookupByLibrary.simpleMessage("Я родитель"),
     "introInCharge": MessageLookupByLibrary.simpleMessage(
       "Решаете всегда вы. Изменить лимит или дать дополнительное время можно одним касанием.",
     ),
@@ -1909,6 +1913,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Экранное время без ссор.",
     ),
     "introWhoTitle": MessageLookupByLibrary.simpleMessage("Для кого план?"),
+    "introWhoUsesPhone": MessageLookupByLibrary.simpleMessage(
+      "Кто будет пользоваться этим телефоном?",
+    ),
     "introWindowHow": MessageLookupByLibrary.simpleMessage(
       "Звонки и сообщения семье работают.",
     ),

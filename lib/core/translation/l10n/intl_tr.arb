@@ -1509,5 +1509,8 @@
   "storeEmptyNow": "Burada henüz bir şey yok",
   "splashTagline": "Kavgasız ekran süresi",
   "splashGoodNight": "İyi geceler",
+  "introWhoUsesPhone": "Bu telefonu kim kullanacak?",
+  "introImParent": "Ebeveynim",
+  "introEnterAsChild": "Çocuk olarak gir",
   "closedModeTurnOff": "Kapat"
 }

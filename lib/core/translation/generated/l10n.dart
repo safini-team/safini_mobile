@@ -13577,6 +13577,36 @@ class S {
     );
   }
 
+  /// `Who will use this phone?`
+  String get introWhoUsesPhone {
+    return Intl.message(
+      'Who will use this phone?',
+      name: 'introWhoUsesPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I’m a parent`
+  String get introImParent {
+    return Intl.message(
+      'I’m a parent',
+      name: 'introImParent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in as a child`
+  String get introEnterAsChild {
+    return Intl.message(
+      'Sign in as a child',
+      name: 'introEnterAsChild',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Turn off`
   String get closedModeTurnOff {
     return Intl.message(

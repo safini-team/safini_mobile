@@ -1509,5 +1509,8 @@
   "storeEmptyNow": "Әзірге мұнда бос",
   "splashTagline": "Ұрыссыз экран уақыты",
   "splashGoodNight": "Қайырлы түн",
+  "introWhoUsesPhone": "Бұл телефонды кім қолданады?",
+  "introImParent": "Мен ата-анамын",
+  "introEnterAsChild": "Бала ретінде кіру",
   "closedModeTurnOff": "Өшіру"
 }

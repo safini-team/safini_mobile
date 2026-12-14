@@ -1769,6 +1769,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Günde en fazla 30 dakika",
     ),
     "introEarnTitle": MessageLookupByLibrary.simpleMessage("Ekstra süre kazan"),
+    "introEnterAsChild": MessageLookupByLibrary.simpleMessage(
+      "Çocuk olarak gir",
+    ),
     "introFiniHello": MessageLookupByLibrary.simpleMessage(
       "Merhaba, ben Fini. Üç kısa soru, sonra ailenize uygun bir plan kurarım.",
     ),
@@ -1811,6 +1814,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "BUGÜN · 2 DAKİKA",
     ),
     "introImAChild": MessageLookupByLibrary.simpleMessage("Ben çocuğum"),
+    "introImParent": MessageLookupByLibrary.simpleMessage("Ebeveynim"),
     "introInCharge": MessageLookupByLibrary.simpleMessage(
       "Kontrol her zaman sizde. Limiti değiştirmek ya da ekstra süre vermek tek dokunuş.",
     ),
@@ -1920,6 +1924,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Kavgasız ekran süresi.",
     ),
     "introWhoTitle": MessageLookupByLibrary.simpleMessage("Plan kimin için?"),
+    "introWhoUsesPhone": MessageLookupByLibrary.simpleMessage(
+      "Bu telefonu kim kullanacak?",
+    ),
     "introWindowHow": MessageLookupByLibrary.simpleMessage(
       "Aileyle aramalar ve mesajlar çalışmaya devam eder.",
     ),

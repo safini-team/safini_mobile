@@ -1509,5 +1509,8 @@
   "storeEmptyNow": "لا شيء هنا بعد",
   "splashTagline": "وقت الشاشة بلا خلافات",
   "splashGoodNight": "تصبح على خير",
+  "introWhoUsesPhone": "من سيستخدم هذا الهاتف؟",
+  "introImParent": "أنا ولي أمر",
+  "introEnterAsChild": "الدخول كطفل",
   "closedModeTurnOff": "إيقاف"
 }

@@ -1703,6 +1703,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "introEarnTitle": MessageLookupByLibrary.simpleMessage(
       "اكسب وقتًا إضافيًا",
     ),
+    "introEnterAsChild": MessageLookupByLibrary.simpleMessage("الدخول كطفل"),
     "introFiniHello": MessageLookupByLibrary.simpleMessage(
       "مرحبًا، أنا Fini. ثلاثة أسئلة سريعة وأبني خطة تناسب عائلتك.",
     ),
@@ -1741,6 +1742,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "اليوم · دقيقتان",
     ),
     "introImAChild": MessageLookupByLibrary.simpleMessage("أنا طفل"),
+    "introImParent": MessageLookupByLibrary.simpleMessage("أنا ولي أمر"),
     "introInCharge": MessageLookupByLibrary.simpleMessage(
       "القرار لك دائمًا. غيّر حدًا أو امنح وقتًا إضافيًا بلمسة.",
     ),
@@ -1842,6 +1844,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "وقت شاشة بلا خلافات.",
     ),
     "introWhoTitle": MessageLookupByLibrary.simpleMessage("لمن الخطة؟"),
+    "introWhoUsesPhone": MessageLookupByLibrary.simpleMessage(
+      "من سيستخدم هذا الهاتف؟",
+    ),
     "introWindowHow": MessageLookupByLibrary.simpleMessage(
       "المكالمات والرسائل مع العائلة تبقى متاحة.",
     ),
