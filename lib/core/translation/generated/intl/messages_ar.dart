@@ -663,7 +663,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "${Intl.plural(count, one: 'يوم متتالٍ', two: 'يومان متتاليان', few: 'أيام متتالية', other: 'يومًا متتاليًا')}";
 
   static String m279(coins) =>
-      "${Intl.plural(coins, one: 'ربح عملة واحدة ✨', two: 'ربح عملتين ✨', few: 'ربح ${coins} عملات ✨', other: 'ربح ${coins} عملة ✨')}";
+      "${Intl.plural(coins, one: 'ربح عملة واحدة', two: 'ربح عملتين', few: 'ربح ${coins} عملات', other: 'ربح ${coins} عملة')}";
 
   static String m280(count) =>
       "${Intl.plural(count, one: 'مهمة هذا الأسبوع', two: 'مهمتان هذا الأسبوع', few: 'مهام هذا الأسبوع', other: 'مهمة هذا الأسبوع')}";
@@ -976,7 +976,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "closedModeNewBadge": MessageLookupByLibrary.simpleMessage("جديد"),
     "closedModeNewBody": m31,
     "closedModeNewPoints": MessageLookupByLibrary.simpleMessage(
-      "✅ المكالمات والمراسلة مفتوحة دائمًا\n✅ ترتّب التطبيقات في دقيقتين\n✅ يمكن إيقافه في أي وقت",
+      "المكالمات والمراسلة مفتوحة دائمًا\nترتّب التطبيقات في دقيقتين\nيمكن إيقافه في أي وقت",
     ),
     "closedModeNext": MessageLookupByLibrary.simpleMessage("التالي"),
     "closedModeNo": MessageLookupByLibrary.simpleMessage("لا"),
@@ -3312,7 +3312,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "شاركه مع العائلة والأصدقاء",
     ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
-      "الأولى! هكذا تبدأ كل عادة 💪",
+      "الأولى! هكذا تبدأ كل عادة",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("مهمة منجزة"),
     "winShareButton": MessageLookupByLibrary.simpleMessage("مشاركة"),
@@ -3321,9 +3321,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الاسم الأول فقط. بلا صورة ولا مكان.",
     ),
     "winShareTitle": MessageLookupByLibrary.simpleMessage("شارك الإنجاز"),
-    "winStreakNote": MessageLookupByLibrary.simpleMessage(
-      "مهمة منجزة كل يوم 🎉",
-    ),
+    "winStreakNote": MessageLookupByLibrary.simpleMessage("مهمة منجزة كل يوم"),
     "winStreakUnit": m278,
     "winWeekNote": m279,
     "winWeekUnit": m280,

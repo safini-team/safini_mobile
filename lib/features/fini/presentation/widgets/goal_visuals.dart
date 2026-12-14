@@ -73,15 +73,17 @@ class GoalIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final look = goalLook(intent);
-    return Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
+    // Every icon fills the same rounded square: the Fini pictures are square
+    // tiles of their own, so they no longer shrink inside a second tile.
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.28),
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
         color: look.background,
-        borderRadius: BorderRadius.circular(size * 0.28),
+        child: SafiniArtImage(goalArt(intent), size: size),
       ),
-      child: SafiniArtImage(goalArt(intent), size: size * 0.78),
     );
   }
 }

@@ -166,6 +166,13 @@ class ParentLimitsView extends StatelessWidget {
 
     return DsScreen(
       onRefresh: onRefresh,
+      floatingAction: onAddApp == null
+          ? null
+          : DsRoundAdd(
+              key: const ValueKey('limits-add-app'),
+              label: s.addAnAppLimit,
+              onTap: onAddApp!,
+            ),
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
@@ -272,40 +279,28 @@ class ParentLimitsView extends StatelessWidget {
               ),
             ),
           ],
-          SliverToBoxAdapter(child: DsOverline(s.apps, top: 28)),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (data.apps.isNotEmpty)
-                    DsGroup(
-                      children: [
-                        for (final app in data.apps)
-                          _AppRow(
-                            usageAvailable: data.usageAvailable,
-                            app: app,
-                            onTap: () => onOpenApp(app),
-                          ),
-                      ],
-                    ),
-                  if (onAddApp != null) ...[
-                    const SizedBox(height: 12),
-                    DsPrimaryButton(
-                      key: const ValueKey('limits-add-app'),
-                      label: S.of(context).addAnAppLimit,
-                      icon: AppIcons.plus(
-                        size: 18,
-                        color: AppColors.textOnPrimary,
+          // No heading over nothing: the round + adds the first app.
+          if (data.apps.isNotEmpty) ...[
+            SliverToBoxAdapter(child: DsOverline(s.apps, top: 28)),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.gutter,
+                ),
+                child: DsGroup(
+                  children: [
+                    for (final app in data.apps)
+                      _AppRow(
+                        usageAvailable: data.usageAvailable,
+                        app: app,
+                        onTap: () => onOpenApp(app),
                       ),
-                      onTap: onAddApp,
-                    ),
                   ],
-                ],
+                ),
               ),
             ),
-          ),
+          ],
+          const SliverToBoxAdapter(child: SizedBox(height: 96)),
         ],
       ],
     );

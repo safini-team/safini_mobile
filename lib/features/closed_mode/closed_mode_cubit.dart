@@ -35,6 +35,9 @@ class ClosedModeCubit extends Cubit<ClosedModeState?> {
   String? _childId;
   String? get childId => _childId;
 
+  /// The last state seen per child, shared by every card on screen.
+  static final Map<String, ClosedModeState> _lastByChild = {};
+
   /// Request ids with an answer in flight, so a double tap sends one answer.
   final Set<String> _answering = {};
 
@@ -46,11 +49,14 @@ class ClosedModeCubit extends Cubit<ClosedModeState?> {
     }
     if (childId != _childId) {
       _childId = childId;
-      // Never show one child's asks on another child's card.
-      if (!isClosed) emit(null);
+      // Never show one child's asks on another child's card; a card built
+      // again (Limits -> Gifts -> back) shows this child's last state at
+      // once instead of blinking out while it reloads.
+      if (!isClosed) emit(_lastByChild[childId]);
     }
     try {
       final state = await _api.state(childId);
+      _lastByChild[childId] = state;
       if (!isClosed && _childId == childId) emit(state);
     } catch (_) {
       // An older server, no network: the rest of the screen still works.

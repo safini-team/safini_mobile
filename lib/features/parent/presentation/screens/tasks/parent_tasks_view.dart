@@ -165,38 +165,14 @@ class ParentTasksView extends StatelessWidget {
     final s = S.of(context);
     return DsScreen(
       onRefresh: onRefresh,
+      floatingAction: DsRoundAdd(
+        key: const ValueKey('tasks-new'),
+        label: s.newTask,
+        onTap: onNewTask,
+      ),
       slivers: [
         SliverToBoxAdapter(
-          // "New task" is a round + next to the title: always in reach,
-          // however long the list grows.
-          child: DsLargeTitle(
-            title: s.tabTasks,
-            subtitle: data.scopeLine,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            trailing: Semantics(
-              button: true,
-              label: s.newTask,
-              child: Pressable(
-                key: const ValueKey('tasks-new'),
-                onTap: onNewTask,
-                scale: 0.92,
-                child: Container(
-                  width: 52,
-                  height: 52,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    shape: BoxShape.circle,
-                    boxShadow: AppShadows.primaryGlow,
-                  ),
-                  child: AppIcons.plus(
-                    size: 22,
-                    color: AppColors.textOnPrimary,
-                  ),
-                ),
-              ),
-            ),
-          ),
+          child: DsLargeTitle(title: s.tabTasks, subtitle: data.scopeLine),
         ),
         SliverToBoxAdapter(
           child: Padding(

@@ -680,7 +680,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "${Intl.plural(count, one: 'dia seguido', other: 'dias seguidos')}";
 
   static String m279(coins) =>
-      "${Intl.plural(coins, one: '${coins} moeda ganha ✨', other: '${coins} moedas ganhas ✨')}";
+      "${Intl.plural(coins, one: '${coins} moeda ganha', other: '${coins} moedas ganhas')}";
 
   static String m280(count) =>
       "${Intl.plural(count, one: 'tarefa nesta semana', other: 'tarefas nesta semana')}";
@@ -1009,7 +1009,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "closedModeNewBadge": MessageLookupByLibrary.simpleMessage("Novo"),
     "closedModeNewBody": m31,
     "closedModeNewPoints": MessageLookupByLibrary.simpleMessage(
-      "✅ Ligações e mensageiros sempre abertos\n✅ Organiza os apps em 2 minutos\n✅ Desliga quando quiser",
+      "Ligações e mensageiros sempre abertos\nOrganiza os apps em 2 minutos\nDesliga quando quiser",
     ),
     "closedModeNext": MessageLookupByLibrary.simpleMessage("Próximo"),
     "closedModeNo": MessageLookupByLibrary.simpleMessage("Não"),
@@ -3537,7 +3537,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Compartilhe com a família e os amigos",
     ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
-      "A primeira! É assim que nasce um hábito 💪",
+      "A primeira! É assim que nasce um hábito",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("tarefa feita"),
     "winShareButton": MessageLookupByLibrary.simpleMessage("Compartilhar"),
@@ -3549,7 +3549,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Compartilhar a conquista",
     ),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
-      "Uma tarefa feita todo dia 🎉",
+      "Uma tarefa feita todo dia",
     ),
     "winStreakUnit": m278,
     "winWeekNote": m279,

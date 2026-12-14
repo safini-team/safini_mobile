@@ -678,7 +678,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "${Intl.plural(count, one: 'hari berturut-turut', other: 'hari berturut-turut')}";
 
   static String m279(coins) =>
-      "${Intl.plural(coins, one: '${coins} koin didapat ✨', other: '${coins} koin didapat ✨')}";
+      "${Intl.plural(coins, one: '${coins} koin didapat', other: '${coins} koin didapat')}";
 
   static String m280(count) =>
       "${Intl.plural(count, one: 'tugas minggu ini', other: 'tugas minggu ini')}";
@@ -1014,7 +1014,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "closedModeNewBadge": MessageLookupByLibrary.simpleMessage("Baru"),
     "closedModeNewBody": m31,
     "closedModeNewPoints": MessageLookupByLibrary.simpleMessage(
-      "✅ Panggilan dan pesan selalu terbuka\n✅ Atur aplikasi dalam 2 menit\n✅ Bisa dimatikan kapan saja",
+      "Panggilan dan pesan selalu terbuka\nAtur aplikasi dalam 2 menit\nBisa dimatikan kapan saja",
     ),
     "closedModeNext": MessageLookupByLibrary.simpleMessage("Lanjut"),
     "closedModeNo": MessageLookupByLibrary.simpleMessage("Tidak"),
@@ -3494,7 +3494,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bagikan ke keluarga dan teman",
     ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
-      "Yang pertama! Begitulah kebiasaan dimulai 💪",
+      "Yang pertama! Begitulah kebiasaan dimulai",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("tugas selesai"),
     "winShareButton": MessageLookupByLibrary.simpleMessage("Bagikan"),
@@ -3504,7 +3504,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "winShareTitle": MessageLookupByLibrary.simpleMessage("Bagikan pencapaian"),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
-      "Tugas selesai setiap hari 🎉",
+      "Tugas selesai setiap hari",
     ),
     "winStreakUnit": m278,
     "winWeekNote": m279,

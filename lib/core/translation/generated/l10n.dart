@@ -12763,10 +12763,10 @@ class S {
     );
   }
 
-  /// `A task done every day 🎉`
+  /// `A task done every day`
   String get winStreakNote {
     return Intl.message(
-      'A task done every day 🎉',
+      'A task done every day',
       name: 'winStreakNote',
       desc: '',
       args: [],
@@ -12783,10 +12783,10 @@ class S {
     );
   }
 
-  /// `The very first! Habits start like this 💪`
+  /// `The very first! Habits start like this`
   String get winFirstNote {
     return Intl.message(
-      'The very first! Habits start like this 💪',
+      'The very first! Habits start like this',
       name: 'winFirstNote',
       desc: '',
       args: [],
@@ -12805,12 +12805,12 @@ class S {
     );
   }
 
-  /// `{coins, plural, =1{{coins} coin earned ✨} other{{coins} coins earned ✨}}`
+  /// `{coins, plural, =1{{coins} coin earned} other{{coins} coins earned}}`
   String winWeekNote(num coins) {
     return Intl.plural(
       coins,
-      one: '$coins coin earned ✨',
-      other: '$coins coins earned ✨',
+      one: '$coins coin earned',
+      other: '$coins coins earned',
       name: 'winWeekNote',
       desc: 'Small line on the Sunday share card with the coins of the week.',
       args: [coins],
@@ -13332,10 +13332,10 @@ class S {
     );
   }
 
-  /// `✅ Calls and messengers always open\n✅ Sort the apps in 2 minutes\n✅ Turn it off any time`
+  /// `Calls and messengers always open\nSort the apps in 2 minutes\nTurn it off any time`
   String get closedModeNewPoints {
     return Intl.message(
-      '✅ Calls and messengers always open\n✅ Sort the apps in 2 minutes\n✅ Turn it off any time',
+      'Calls and messengers always open\nSort the apps in 2 minutes\nTurn it off any time',
       name: 'closedModeNewPoints',
       desc: 'Closed app mode (SAF-369).',
       args: [],

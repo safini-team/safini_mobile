@@ -673,7 +673,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "${Intl.plural(count, one: 'день подряд', few: 'дня подряд', many: 'дней подряд', other: 'дня подряд')}";
 
   static String m279(coins) =>
-      "${Intl.plural(coins, one: 'Заработана ${coins} монета ✨', few: 'Заработано ${coins} монеты ✨', many: 'Заработано ${coins} монет ✨', other: 'Заработано ${coins} монеты ✨')}";
+      "${Intl.plural(coins, one: 'Заработана ${coins} монета', few: 'Заработано ${coins} монеты', many: 'Заработано ${coins} монет', other: 'Заработано ${coins} монеты')}";
 
   static String m280(count) =>
       "${Intl.plural(count, one: 'задание за неделю', few: 'задания за неделю', many: 'заданий за неделю', other: 'задания за неделю')}";
@@ -999,7 +999,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "closedModeNewBadge": MessageLookupByLibrary.simpleMessage("Новое"),
     "closedModeNewBody": m31,
     "closedModeNewPoints": MessageLookupByLibrary.simpleMessage(
-      "✅ Звонки и мессенджеры всегда открыты\n✅ Разберёте приложения за 2 минуты\n✅ Можно выключить в любой момент",
+      "Звонки и мессенджеры всегда открыты\nРазберёте приложения за 2 минуты\nМожно выключить в любой момент",
     ),
     "closedModeNext": MessageLookupByLibrary.simpleMessage("Дальше"),
     "closedModeNo": MessageLookupByLibrary.simpleMessage("Нет"),
@@ -3463,7 +3463,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Поделитесь с близкими",
     ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
-      "Самое первое! С этого начинается привычка 💪",
+      "Самое первое! С этого начинается привычка",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("задание выполнено"),
     "winShareButton": MessageLookupByLibrary.simpleMessage("Поделиться"),
@@ -3473,7 +3473,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "winShareTitle": MessageLookupByLibrary.simpleMessage("Поделиться успехом"),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
-      "Задание выполнено каждый день 🎉",
+      "Задание выполнено каждый день",
     ),
     "winStreakUnit": m278,
     "winWeekNote": m279,

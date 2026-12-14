@@ -128,7 +128,7 @@ class _GoalTile extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    GoalIcon(intent: spec.intent),
+                    GoalIcon(intent: spec.intent, size: 48),
                     const Spacer(),
                     if (multiSelect && enabled) _Check(on: selected),
                   ],

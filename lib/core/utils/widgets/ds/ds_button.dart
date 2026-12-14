@@ -308,3 +308,35 @@ class DsChoiceCard extends StatelessWidget {
     );
   }
 }
+
+/// A round green + in the bottom-right corner, above the tab bar: "add"
+/// stays in reach however long the list is. [label] is read aloud.
+class DsRoundAdd extends StatelessWidget {
+  const DsRoundAdd({super.key, required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: Pressable(
+        onTap: onTap,
+        scale: 0.92,
+        child: Container(
+          width: 60,
+          height: 60,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
+            color: AppColors.primary,
+            shape: BoxShape.circle,
+            boxShadow: AppShadows.primaryGlow,
+          ),
+          child: AppIcons.plus(size: 26, color: AppColors.textOnPrimary),
+        ),
+      ),
+    );
+  }
+}

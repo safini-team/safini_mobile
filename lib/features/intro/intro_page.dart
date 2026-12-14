@@ -320,11 +320,11 @@ class _RoleCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             AnimatedContainer(
               duration: const Duration(milliseconds: 180),
-              width: 32,
-              height: 32,
+              width: 24,
+              height: 24,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: selected ? AppColors.primary : AppColors.fill,
@@ -608,8 +608,20 @@ class _ChildBoardState extends State<_ChildBoard> {
                   height: 52,
                   selected: widget.answers.age == band,
                   onTap: () => cubit.setAge(band),
+                  // "10-12" on one line: it shrinks to fit instead of wrapping.
                   child: Center(
-                    child: Text(band.label, style: AppText.rowTitleStrong),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          band.label,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: AppText.rowTitleStrong,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

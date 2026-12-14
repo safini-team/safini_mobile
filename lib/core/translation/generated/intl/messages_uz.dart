@@ -671,7 +671,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "${Intl.plural(count, one: 'kun ketma-ket', other: 'kun ketma-ket')}";
 
   static String m279(coins) =>
-      "${Intl.plural(coins, one: '${coins} tanga ishlandi ✨', other: '${coins} tanga ishlandi ✨')}";
+      "${Intl.plural(coins, one: '${coins} tanga ishlandi', other: '${coins} tanga ishlandi')}";
 
   static String m280(count) =>
       "${Intl.plural(count, one: 'ta vazifa shu haftada', other: 'ta vazifa shu haftada')}";
@@ -1016,7 +1016,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "closedModeNewBadge": MessageLookupByLibrary.simpleMessage("Yangi"),
     "closedModeNewBody": m31,
     "closedModeNewPoints": MessageLookupByLibrary.simpleMessage(
-      "✅ Qo‘ng‘iroqlar va messenjerlar doim ochiq\n✅ Ilovalarni 2 daqiqada saralaysiz\n✅ Istalgan vaqtda o‘chirish mumkin",
+      "Qo‘ng‘iroqlar va messenjerlar doim ochiq\nIlovalarni 2 daqiqada saralaysiz\nIstalgan vaqtda o‘chirish mumkin",
     ),
     "closedModeNext": MessageLookupByLibrary.simpleMessage("Keyingi"),
     "closedModeNo": MessageLookupByLibrary.simpleMessage("Yo‘q"),
@@ -3564,7 +3564,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Yaqinlaringiz bilan bo‘lishing",
     ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
-      "Eng birinchisi! Odat shunday boshlanadi 💪",
+      "Eng birinchisi! Odat shunday boshlanadi",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("vazifa bajarildi"),
     "winShareButton": MessageLookupByLibrary.simpleMessage("Ulashish"),
@@ -3578,7 +3578,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Yutuq bilan bo‘lishish",
     ),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
-      "Har kuni vazifa bajarildi 🎉",
+      "Har kuni vazifa bajarildi",
     ),
     "winStreakUnit": m278,
     "winWeekNote": m279,

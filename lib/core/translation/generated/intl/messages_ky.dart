@@ -674,7 +674,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "${Intl.plural(count, one: 'күн катары менен', other: 'күн катары менен')}";
 
   static String m279(coins) =>
-      "${Intl.plural(coins, one: '${coins} монета табылды ✨', other: '${coins} монета табылды ✨')}";
+      "${Intl.plural(coins, one: '${coins} монета табылды', other: '${coins} монета табылды')}";
 
   static String m280(count) =>
       "${Intl.plural(count, one: 'тапшырма ушул жумада', other: 'тапшырма ушул жумада')}";
@@ -1003,7 +1003,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "closedModeNewBadge": MessageLookupByLibrary.simpleMessage("Жаңы"),
     "closedModeNewBody": m31,
     "closedModeNewPoints": MessageLookupByLibrary.simpleMessage(
-      "✅ Чалуулар жана мессенджерлер дайыма ачык\n✅ Колдонмолорду 2 мүнөттө иргейсиз\n✅ Каалаган убакта өчүрсө болот",
+      "Чалуулар жана мессенджерлер дайыма ачык\nКолдонмолорду 2 мүнөттө иргейсиз\nКаалаган убакта өчүрсө болот",
     ),
     "closedModeNext": MessageLookupByLibrary.simpleMessage("Кийинки"),
     "closedModeNo": MessageLookupByLibrary.simpleMessage("Жок"),
@@ -3533,7 +3533,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жакындарыңыз менен бөлүшүңүз",
     ),
     "winFirstNote": MessageLookupByLibrary.simpleMessage(
-      "Эң биринчиси! Адат ушундай башталат 💪",
+      "Эң биринчиси! Адат ушундай башталат",
     ),
     "winFirstUnit": MessageLookupByLibrary.simpleMessage("тапшырма аткарылды"),
     "winShareButton": MessageLookupByLibrary.simpleMessage("Бөлүшүү"),
@@ -3545,7 +3545,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ийгилик менен бөлүшүү",
     ),
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
-      "Ар күнү тапшырма аткарылды 🎉",
+      "Ар күнү тапшырма аткарылды",
     ),
     "winStreakUnit": m278,
     "winWeekNote": m279,
