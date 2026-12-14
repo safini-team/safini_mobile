@@ -633,7 +633,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m259(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "Sisa ${tasks} - ${coins} menunggu";
+  static String m260(tasks, coins) => "${tasks} · ${coins}";
 
   static String m261(time) => "Sisa ${time}";
 
@@ -755,6 +755,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
       "Notifikasi tentang perlindungan di ponsel anak selalu aktif.",
     ),
+    "allAppsButton": MessageLookupByLibrary.simpleMessage("Semua aplikasi"),
     "allCaughtUp": MessageLookupByLibrary.simpleMessage("Semua beres"),
     "allDoneToday": MessageLookupByLibrary.simpleMessage(
       "Semua beres hari ini",
@@ -849,7 +850,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "askForThis": MessageLookupByLibrary.simpleMessage("Buka sekarang"),
     "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
-      "Kalau ingin akunmu dihapus, minta ke orang tuamu.",
+      "Untuk menghapus akun, minta ke orang tua.",
     ),
     "askToRedo": MessageLookupByLibrary.simpleMessage("Minta ulangi"),
     "askedToRedoBy": m9,
@@ -1414,7 +1415,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiPickGoal": MessageLookupByLibrary.simpleMessage("Pilih target"),
     "finiPromise": MessageLookupByLibrary.simpleMessage(
-      "Saya tidak pernah melonggarkan batas tanpa bertanya.",
+      "Saya tidak melonggarkan batas tanpa izin Anda.",
     ),
     "finiReportOverline": MessageLookupByLibrary.simpleMessage(
       "Laporan Minggu",
@@ -3113,6 +3114,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "store": MessageLookupByLibrary.simpleMessage("Toko"),
     "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("Waktu aplikasi"),
     "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Avatar"),
+    "storeEmptyNow": MessageLookupByLibrary.simpleMessage("Belum ada apa-apa"),
     "storeSubtitle": MessageLookupByLibrary.simpleMessage("Koinmu, pilihanmu"),
     "streakText": MessageLookupByLibrary.simpleMessage("Beruntun"),
     "sun": MessageLookupByLibrary.simpleMessage("MIN"),

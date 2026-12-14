@@ -322,11 +322,7 @@ class ParentTodayView extends StatelessWidget {
           ),
         if (data.apps.isNotEmpty) ...[
           SliverToBoxAdapter(
-            child: DsSectionHeader(
-              title: s.whereTheTimeWent,
-              trailingText: s.tabLimits,
-              onTrailingTap: onOpenLimits,
-            ),
+            child: DsSectionHeader(title: s.whereTheTimeWent),
           ),
           SliverToBoxAdapter(
             child: Padding(
@@ -347,6 +343,21 @@ class ParentTodayView extends StatelessWidget {
                       onTap: _tapFor(app),
                     ),
                 ],
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.gutter,
+                10,
+                AppSpacing.gutter,
+                0,
+              ),
+              child: DsPrimaryButton.secondary(
+                key: const ValueKey('today-all-apps'),
+                label: s.allAppsButton,
+                onTap: onOpenLimits,
               ),
             ),
           ),
@@ -613,8 +624,30 @@ class _ScreenTimeCard extends StatelessWidget {
               DsProgressBar(progress: progress, height: 8),
             ],
             if (note.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Text(note, style: AppText.meta),
+              const SizedBox(height: 12),
+              if (hasLimit && remaining > 0 && data.usageAvailable)
+                // What is left is what a parent looks for: a pill, not a
+                // grey line.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Container(
+                    key: const ValueKey('today-time-left'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 7,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryTint,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                    ),
+                    child: Text(
+                      note,
+                      style: AppText.chip.copyWith(color: AppColors.primary),
+                    ),
+                  ),
+                )
+              else
+                Text(note, style: AppText.meta),
             ],
           ],
           const SizedBox(height: 18),

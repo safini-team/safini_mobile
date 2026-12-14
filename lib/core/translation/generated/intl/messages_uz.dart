@@ -626,7 +626,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m259(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "${tasks} qoldi - ${coins} yoʻlda";
+  static String m260(tasks, coins) => "${tasks} · ${coins}";
 
   static String m261(time) => "${time} qoldi";
 
@@ -751,6 +751,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
       "Farzand telefonidagi himoya haqidagi ogohlantirishlar doim yoqilgan.",
     ),
+    "allAppsButton": MessageLookupByLibrary.simpleMessage("Barcha ilovalar"),
     "allCaughtUp": MessageLookupByLibrary.simpleMessage("Hammasi tekshirildi"),
     "allDoneToday": MessageLookupByLibrary.simpleMessage(
       "Bugungi ishlar bajarildi",
@@ -843,7 +844,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "askForThis": MessageLookupByLibrary.simpleMessage("Ochish"),
     "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
-      "Hisobingni oʻchirmoqchi boʻlsang, ota-onangdan soʻra.",
+      "Hisobni ota-ona orqali o‘chirish mumkin.",
     ),
     "askToRedo": MessageLookupByLibrary.simpleMessage(
       "Qayta bajarishni soʻrash",
@@ -1432,7 +1433,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiPickGoal": MessageLookupByLibrary.simpleMessage("Maqsad tanlang"),
     "finiPromise": MessageLookupByLibrary.simpleMessage(
-      "Sizdan so‘ramay hech qachon limitni yumshatmayman.",
+      "Roziligingizsiz limitni yumshatmayman.",
     ),
     "finiReportOverline": MessageLookupByLibrary.simpleMessage(
       "Haftalik hisobot",
@@ -3165,6 +3166,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "store": MessageLookupByLibrary.simpleMessage("Doʻkon"),
     "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("Ilova vaqti"),
     "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Avatar"),
+    "storeEmptyNow": MessageLookupByLibrary.simpleMessage(
+      "Hozircha bu yer bo‘sh",
+    ),
     "storeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Tangalaring, sening tanloving",
     ),

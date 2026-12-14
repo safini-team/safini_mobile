@@ -620,7 +620,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m259(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "تبقّى ${tasks} - ${coins} بانتظارك";
+  static String m260(tasks, coins) => "${tasks} · ${coins}";
 
   static String m261(time) => "متبقٍ ${time}";
 
@@ -732,6 +732,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
       "تنبيهات الحماية على هاتف الطفل مفعّلة دائمًا.",
     ),
+    "allAppsButton": MessageLookupByLibrary.simpleMessage("كل التطبيقات"),
     "allCaughtUp": MessageLookupByLibrary.simpleMessage("لا شيء متأخر"),
     "allDoneToday": MessageLookupByLibrary.simpleMessage("أنجزت كل شيء اليوم"),
     "allDoneTodayBody": MessageLookupByLibrary.simpleMessage(
@@ -822,7 +823,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "askForThis": MessageLookupByLibrary.simpleMessage("افتحه الآن"),
     "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
-      "إذا أردت حذف حسابك، فاطلب ذلك من والديك.",
+      "لحذف حسابك، اطلب من أحد والديك.",
     ),
     "askToRedo": MessageLookupByLibrary.simpleMessage("اطلب الإعادة"),
     "askedToRedoBy": m9,
@@ -1355,7 +1356,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiPickGoal": MessageLookupByLibrary.simpleMessage("اختر هدفًا"),
     "finiPromise": MessageLookupByLibrary.simpleMessage(
-      "لا أخفّف أي حد دون أن أسألك.",
+      "لا أخفف أي حد دون موافقتك.",
     ),
     "finiReportOverline": MessageLookupByLibrary.simpleMessage("تقرير الأحد"),
     "finiReportTitle": m74,
@@ -2970,6 +2971,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "store": MessageLookupByLibrary.simpleMessage("المتجر"),
     "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("وقت التطبيقات"),
     "storeAvatarTab": MessageLookupByLibrary.simpleMessage("الأفاتار"),
+    "storeEmptyNow": MessageLookupByLibrary.simpleMessage("لا شيء هنا بعد"),
     "storeSubtitle": MessageLookupByLibrary.simpleMessage("عملاتك، اختيارك"),
     "streakText": MessageLookupByLibrary.simpleMessage("التتابع"),
     "sun": MessageLookupByLibrary.simpleMessage("أحد"),

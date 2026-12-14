@@ -177,10 +177,6 @@ class _TaskRow extends StatelessWidget {
                         decorationColor: AppColors.textMuted,
                       ),
                     ),
-                    if (row.meta.isNotEmpty) ...[
-                      const SizedBox(height: 3),
-                      Text(row.meta, style: AppText.metaSm),
-                    ],
                   ],
                 ),
               ),
@@ -211,7 +207,7 @@ class _TaskRow extends StatelessWidget {
   }
 }
 
-/// `26px` circle: an empty 2px ring while open, amber with a tick once sent,
+/// `32px` circle, easy to hit with a finger: an empty ring while open, amber with a tick once sent,
 /// green once the parent has paid it.
 class _StateCircle extends StatelessWidget {
   const _StateCircle({required this.state});
@@ -227,19 +223,19 @@ class _StateCircle extends StatelessWidget {
     };
 
     return Container(
-      width: 26,
-      height: 26,
+      width: 32,
+      height: 32,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: fill,
         shape: BoxShape.circle,
         border: state == ChildTaskState.open
-            ? Border.all(color: AppColors.strokeQuiet, width: 2)
+            ? Border.all(color: AppColors.strokeQuiet, width: 2.5)
             : null,
       ),
       child: state == ChildTaskState.open
           ? null
-          : AppIcons.check(size: 13, strokeWidth: 2.2),
+          : AppIcons.check(size: 16, strokeWidth: 2.4),
     );
   }
 }

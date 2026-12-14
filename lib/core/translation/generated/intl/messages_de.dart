@@ -633,7 +633,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m259(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "Noch ${tasks} - ${coins} warten";
+  static String m260(tasks, coins) => "${tasks} · ${coins}";
 
   static String m261(time) => "Noch ${time}";
 
@@ -753,6 +753,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
       "Mitteilungen zum Schutz auf dem Handy eines Kindes sind immer an.",
     ),
+    "allAppsButton": MessageLookupByLibrary.simpleMessage("Alle Apps"),
     "allCaughtUp": MessageLookupByLibrary.simpleMessage("Alles erledigt"),
     "allDoneToday": MessageLookupByLibrary.simpleMessage(
       "Heute alles erledigt",
@@ -843,7 +844,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "askForThis": MessageLookupByLibrary.simpleMessage("Freischalten"),
     "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
-      "Wenn dein Konto gelöscht werden soll, frag deine Eltern.",
+      "Dein Konto löscht ein Elternteil.",
     ),
     "askToRedo": MessageLookupByLibrary.simpleMessage("Nochmal machen lassen"),
     "askedToRedoBy": m9,
@@ -1416,7 +1417,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiPickGoal": MessageLookupByLibrary.simpleMessage("Ziel wählen"),
     "finiPromise": MessageLookupByLibrary.simpleMessage(
-      "Ich lockere nie ein Limit, ohne dich zu fragen.",
+      "Ohne dein OK lockere ich kein Limit.",
     ),
     "finiReportOverline": MessageLookupByLibrary.simpleMessage(
       "Sonntagsbericht",
@@ -3119,6 +3120,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "store": MessageLookupByLibrary.simpleMessage("Shop"),
     "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("App-Zeit"),
     "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Avatar"),
+    "storeEmptyNow": MessageLookupByLibrary.simpleMessage(
+      "Hier ist noch nichts",
+    ),
     "storeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Deine Münzen, deine Wahl",
     ),

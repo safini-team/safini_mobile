@@ -239,7 +239,6 @@ class ChildMeSettings extends StatelessWidget {
               ),
               DsRow(
                 title: s.privacyPolicy,
-                subtitle: s.privacyPolicySubtitle,
                 verticalPadding: 15,
                 onTap: () => openPrivacyPolicy(context),
                 trailing: AppIcons.chevronRight(),

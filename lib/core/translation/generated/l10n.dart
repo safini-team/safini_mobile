@@ -1896,10 +1896,10 @@ class S {
     );
   }
 
-  /// `If you want your account deleted, ask your parent.`
+  /// `To delete your account, ask a parent.`
   String get askParentToDeleteAccount {
     return Intl.message(
-      'If you want your account deleted, ask your parent.',
+      'To delete your account, ask a parent.',
       name: 'askParentToDeleteAccount',
       desc: '',
       args: [],
@@ -3832,10 +3832,10 @@ class S {
     return Intl.message('of $total', name: 'ofTotal', desc: '', args: [total]);
   }
 
-  /// `{tasks} left - {coins} on the table`
+  /// `{tasks} · {coins}`
   String tasksLeftCoinsOnTable(Object tasks, Object coins) {
     return Intl.message(
-      '$tasks left - $coins on the table',
+      '$tasks · $coins',
       name: 'tasksLeftCoinsOnTable',
       desc: '',
       args: [tasks, coins],
@@ -8456,10 +8456,10 @@ class S {
     );
   }
 
-  /// `I never loosen a limit without asking you.`
+  /// `I never loosen a limit without your OK.`
   String get finiPromise {
     return Intl.message(
-      'I never loosen a limit without asking you.',
+      'I never loosen a limit without your OK.',
       name: 'finiPromise',
       desc: '',
       args: [],
@@ -13537,6 +13537,21 @@ class S {
     return Intl.message(
       'For all apps with a limit, together',
       name: 'budgetCardHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All apps`
+  String get allAppsButton {
+    return Intl.message('All apps', name: 'allAppsButton', desc: '', args: []);
+  }
+
+  /// `Nothing here yet`
+  String get storeEmptyNow {
+    return Intl.message(
+      'Nothing here yet',
+      name: 'storeEmptyNow',
       desc: '',
       args: [],
     );

@@ -630,7 +630,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m259(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "${tasks} left - ${coins} on the table";
+  static String m260(tasks, coins) => "${tasks} · ${coins}";
 
   static String m261(time) => "${time} left";
 
@@ -747,6 +747,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
       "Alerts about protection on a kid\'s phone are always on.",
     ),
+    "allAppsButton": MessageLookupByLibrary.simpleMessage("All apps"),
     "allCaughtUp": MessageLookupByLibrary.simpleMessage("All caught up"),
     "allDoneToday": MessageLookupByLibrary.simpleMessage("All done today"),
     "allDoneTodayBody": MessageLookupByLibrary.simpleMessage(
@@ -831,7 +832,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "askForThis": MessageLookupByLibrary.simpleMessage("Unlock now"),
     "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
-      "If you want your account deleted, ask your parent.",
+      "To delete your account, ask a parent.",
     ),
     "askToRedo": MessageLookupByLibrary.simpleMessage("Ask to redo"),
     "askedToRedoBy": m9,
@@ -1374,7 +1375,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiPickGoal": MessageLookupByLibrary.simpleMessage("Pick a goal"),
     "finiPromise": MessageLookupByLibrary.simpleMessage(
-      "I never loosen a limit without asking you.",
+      "I never loosen a limit without your OK.",
     ),
     "finiReportOverline": MessageLookupByLibrary.simpleMessage("Sunday report"),
     "finiReportTitle": m74,
@@ -3031,6 +3032,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "store": MessageLookupByLibrary.simpleMessage("Store"),
     "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("App time"),
     "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Avatar"),
+    "storeEmptyNow": MessageLookupByLibrary.simpleMessage("Nothing here yet"),
     "storeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Your coins, your choice",
     ),

@@ -110,10 +110,11 @@ class _ChildStoreScreen extends StatelessWidget {
             selectedTab: StoreTab.values.indexOf(tab),
             cards: cards,
             subtitle: s.storeSubtitle,
-            footnote: onPrizes ? s.prizesFootnote : s.askForSomethingNew,
-            emptyText: onPrizes ? s.noPrizesYet : null,
-            actionLabel: onPrizes ? s.wishForSomething : null,
-            onAction: onPrizes
+            footnote: onPrizes ? s.prizesFootnote : null,
+            emptyText: onPrizes ? s.noPrizesYet : s.storeEmptyNow,
+            // Asking is the way out of an empty shelf on every tab.
+            actionLabel: onPrizes || cards.isEmpty ? s.wishForSomething : null,
+            onAction: onPrizes || cards.isEmpty
                 ? () => showWishSheet(
                     context,
                     onSend: ({required title, required coinCost, emoji}) =>

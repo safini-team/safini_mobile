@@ -630,7 +630,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m259(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "${tasks} қалды - ${coins} күтіп тұр";
+  static String m260(tasks, coins) => "${tasks} · ${coins}";
 
   static String m261(time) => "${time} қалды";
 
@@ -749,6 +749,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
       "Бала телефонындағы қорғаныс туралы хабарландырулар әрқашан келеді.",
     ),
+    "allAppsButton": MessageLookupByLibrary.simpleMessage("Барлық қолданбалар"),
     "allCaughtUp": MessageLookupByLibrary.simpleMessage("Барлығы тексерілді"),
     "allDoneToday": MessageLookupByLibrary.simpleMessage(
       "Бүгінге бәрі орындалды",
@@ -841,7 +842,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "askForThis": MessageLookupByLibrary.simpleMessage("Қазір ашу"),
     "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
-      "Аккаунтыңды жойғың келсе, ата-анаңнан сұра.",
+      "Аккаунтты ата-ана арқылы жоюға болады.",
     ),
     "askToRedo": MessageLookupByLibrary.simpleMessage("Қайта істеуді сұрау"),
     "askedToRedoBy": m9,
@@ -1422,7 +1423,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiPickGoal": MessageLookupByLibrary.simpleMessage("Мақсат таңдаңыз"),
     "finiPromise": MessageLookupByLibrary.simpleMessage(
-      "Сізден сұрамай лимитті ешқашан босатпаймын.",
+      "Келісіміңізсіз лимитті босатпаймын.",
     ),
     "finiReportOverline": MessageLookupByLibrary.simpleMessage("Апталық есеп"),
     "finiReportTitle": m74,
@@ -3119,6 +3120,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "store": MessageLookupByLibrary.simpleMessage("Дүкен"),
     "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("Уақыт"),
     "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Аватар"),
+    "storeEmptyNow": MessageLookupByLibrary.simpleMessage("Әзірге мұнда бос"),
     "storeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Сенің монеталарың, сенің таңдауың",
     ),

@@ -629,7 +629,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m259(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "${tasks} калды - ${coins} күтүп турат";
+  static String m260(tasks, coins) => "${tasks} · ${coins}";
 
   static String m261(time) => "${time} калды";
 
@@ -746,6 +746,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
       "Баланын телефонундагы коргоо тууралуу эскертмелер ар дайым келет.",
     ),
+    "allAppsButton": MessageLookupByLibrary.simpleMessage("Бардык колдонмолор"),
     "allCaughtUp": MessageLookupByLibrary.simpleMessage("Баары текшерилди"),
     "allDoneToday": MessageLookupByLibrary.simpleMessage(
       "Бүгүнкүнү баары аткарылды",
@@ -836,7 +837,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "askForThis": MessageLookupByLibrary.simpleMessage("Азыр ачуу"),
     "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
-      "Аккаунтуңду өчүргүң келсе, ата-энеңден сура.",
+      "Аккаунтту ата-эне аркылуу өчүрсө болот.",
     ),
     "askToRedo": MessageLookupByLibrary.simpleMessage("Кайра аткарууну суроо"),
     "askedToRedoBy": m9,
@@ -1419,7 +1420,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiPickGoal": MessageLookupByLibrary.simpleMessage("Максат тандаңыз"),
     "finiPromise": MessageLookupByLibrary.simpleMessage(
-      "Сизден сурабай лимитти эч качан бошотпойм.",
+      "Макулдугуңузсуз лимитти бошотпойм.",
     ),
     "finiReportOverline": MessageLookupByLibrary.simpleMessage("Жумалык отчет"),
     "finiReportTitle": m74,
@@ -3140,6 +3141,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "store": MessageLookupByLibrary.simpleMessage("Дүкөн"),
     "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("Убакыт"),
     "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Аватар"),
+    "storeEmptyNow": MessageLookupByLibrary.simpleMessage(
+      "Азырынча бул жер бош",
+    ),
     "storeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Сенин монеталарың, сенин тандооң",
     ),

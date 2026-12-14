@@ -567,14 +567,9 @@ class _NextQuestCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      // The title is enough here; the full description is
+                      // one tap away in the task's sheet.
                       Text(quest.title, style: AppText.headline),
-                      if (quest.meta.isNotEmpty) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          quest.meta,
-                          style: AppText.meta.copyWith(fontSize: 14),
-                        ),
-                      ],
                     ],
                   ),
                 ),
@@ -585,6 +580,8 @@ class _NextQuestCard extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           DsHoldButton(
+            padding: const EdgeInsets.all(20),
+            fontSize: 18,
             label: quest.needsPhoto
                 ? s.addPhoto
                 : (holdToComplete ? s.holdToMarkDone : s.markItDone),

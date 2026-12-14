@@ -645,7 +645,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m259(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "Encore ${tasks} - ${coins} à gagner";
+  static String m260(tasks, coins) => "${tasks} · ${coins}";
 
   static String m261(time) => "${time} restant";
 
@@ -771,6 +771,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
       "Les alertes de protection du téléphone d\'un enfant restent toujours actives.",
     ),
+    "allAppsButton": MessageLookupByLibrary.simpleMessage("Toutes les applis"),
     "allCaughtUp": MessageLookupByLibrary.simpleMessage("Tout est à jour"),
     "allDoneToday": MessageLookupByLibrary.simpleMessage(
       "Tout est fait aujourd\'hui",
@@ -869,7 +870,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "askForThis": MessageLookupByLibrary.simpleMessage("Débloquer"),
     "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
-      "Si tu veux supprimer ton compte, demande à ton parent.",
+      "Pour supprimer ton compte, demande à un parent.",
     ),
     "askToRedo": MessageLookupByLibrary.simpleMessage("Demander de refaire"),
     "askedToRedoBy": m9,
@@ -1456,7 +1457,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiPickGoal": MessageLookupByLibrary.simpleMessage("Choisir un objectif"),
     "finiPromise": MessageLookupByLibrary.simpleMessage(
-      "Je n\'assouplis jamais une limite sans vous demander.",
+      "Je n’assouplis jamais une limite sans ton accord.",
     ),
     "finiReportOverline": MessageLookupByLibrary.simpleMessage(
       "Bilan du dimanche",
@@ -3207,6 +3208,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "store": MessageLookupByLibrary.simpleMessage("Boutique"),
     "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("Temps d\'app"),
     "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Avatar"),
+    "storeEmptyNow": MessageLookupByLibrary.simpleMessage(
+      "Rien ici pour l’instant",
+    ),
     "storeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Tes pièces, ton choix",
     ),

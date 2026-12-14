@@ -165,11 +165,6 @@ class ParentTasksView extends StatelessWidget {
     final s = S.of(context);
     return DsScreen(
       onRefresh: onRefresh,
-      floatingAction: DsFloatingAction(
-        label: s.newTask,
-        icon: AppIcons.plus(size: 15, color: AppColors.textOnPrimary),
-        onTap: onNewTask,
-      ),
       slivers: [
         SliverToBoxAdapter(
           child: DsLargeTitle(title: s.tabTasks, subtitle: data.scopeLine),
@@ -268,14 +263,16 @@ class ParentTasksView extends StatelessWidget {
                   else
                     _EmptyLane(title: data.emptyTitle, body: data.emptyBody),
                 ],
-                const SizedBox(height: 2),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: Text(
-                    s.coinsPaidAfterApproval,
-                    style: AppText.footnote,
-                  ),
+                const SizedBox(height: 4),
+                // Under the list, scrolling with it: a floating button sat
+                // on top of the last task.
+                DsPrimaryButton(
+                  key: const ValueKey('tasks-new'),
+                  label: s.newTask,
+                  icon: AppIcons.plus(size: 18, color: AppColors.textOnPrimary),
+                  onTap: onNewTask,
                 ),
+                const SizedBox(height: 24),
               ],
             ),
           ),
@@ -454,10 +451,6 @@ class _TaskRow extends StatelessWidget {
                       color: isDone ? AppColors.textMuted : AppColors.ink,
                     ),
                   ),
-                  if (row.meta.isNotEmpty) ...[
-                    const SizedBox(height: 3),
-                    Text(row.meta, style: AppText.metaSm),
-                  ],
                   if (row.fini != null) ...[
                     const SizedBox(height: 4),
                     Row(

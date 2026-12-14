@@ -245,7 +245,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('1 h 10 m left today'), findsOneWidget);
-    expect(find.text('Shared by the apps your parent manages'), findsOneWidget);
+    // Time left needs no line about which apps share it.
+    expect(find.text('Shared by the apps your parent manages'), findsNothing);
 
     await tester.pumpWidget(
       _host(

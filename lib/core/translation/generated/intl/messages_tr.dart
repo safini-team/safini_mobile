@@ -628,7 +628,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m259(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "${tasks} kaldı - ${coins} seni bekliyor";
+  static String m260(tasks, coins) => "${tasks} · ${coins}";
 
   static String m261(time) => "${time} kaldı";
 
@@ -747,6 +747,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
       "Çocuğun telefonundaki korumayla ilgili bildirimler her zaman açıktır.",
     ),
+    "allAppsButton": MessageLookupByLibrary.simpleMessage("Tüm uygulamalar"),
     "allCaughtUp": MessageLookupByLibrary.simpleMessage("Hepsi tamam"),
     "allDoneToday": MessageLookupByLibrary.simpleMessage(
       "Bugünlük hepsi tamam",
@@ -837,7 +838,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "askForThis": MessageLookupByLibrary.simpleMessage("Şimdi aç"),
     "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
-      "Hesabının silinmesini istiyorsan ebeveynine sor.",
+      "Hesabı silmek için bir ebeveynine sor.",
     ),
     "askToRedo": MessageLookupByLibrary.simpleMessage("Tekrar yapmasını iste"),
     "askedToRedoBy": m9,
@@ -1404,7 +1405,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiPickGoal": MessageLookupByLibrary.simpleMessage("Bir hedef seç"),
     "finiPromise": MessageLookupByLibrary.simpleMessage(
-      "Size sormadan hiçbir limiti gevşetmem.",
+      "Onayın olmadan limiti gevşetmem.",
     ),
     "finiReportOverline": MessageLookupByLibrary.simpleMessage("Pazar raporu"),
     "finiReportTitle": m74,
@@ -3097,6 +3098,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "store": MessageLookupByLibrary.simpleMessage("Mağaza"),
     "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("Uygulama süresi"),
     "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Avatar"),
+    "storeEmptyNow": MessageLookupByLibrary.simpleMessage(
+      "Burada henüz bir şey yok",
+    ),
     "storeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Jetonların, seçim senin",
     ),

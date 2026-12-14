@@ -628,7 +628,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m259(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "${tasks} осталось - ${coins} на кону";
+  static String m260(tasks, coins) => "${tasks} · ${coins}";
 
   static String m261(time) => "${time} осталось";
 
@@ -746,6 +746,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alertsAlwaysOn": MessageLookupByLibrary.simpleMessage(
       "Оповещения о защите на телефоне ребёнка приходят всегда.",
     ),
+    "allAppsButton": MessageLookupByLibrary.simpleMessage("Все приложения"),
     "allCaughtUp": MessageLookupByLibrary.simpleMessage("Всё проверено"),
     "allDoneToday": MessageLookupByLibrary.simpleMessage(
       "На сегодня всё сделано",
@@ -834,7 +835,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "askForThis": MessageLookupByLibrary.simpleMessage("Открыть"),
     "askParentToDeleteAccount": MessageLookupByLibrary.simpleMessage(
-      "Если хочешь удалить аккаунт, попроси родителя.",
+      "Удалить аккаунт можно через родителя.",
     ),
     "askToRedo": MessageLookupByLibrary.simpleMessage("Переделать"),
     "askedToRedoBy": m9,
@@ -1399,7 +1400,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiPickGoal": MessageLookupByLibrary.simpleMessage("Выберите цель"),
     "finiPromise": MessageLookupByLibrary.simpleMessage(
-      "Я никогда не ослабляю лимит без вашего согласия.",
+      "Без вашего согласия лимит не ослаблю.",
     ),
     "finiReportOverline": MessageLookupByLibrary.simpleMessage(
       "Отчёт за неделю",
@@ -3074,6 +3075,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "store": MessageLookupByLibrary.simpleMessage("Магазин"),
     "storeAppTimeTab": MessageLookupByLibrary.simpleMessage("Время"),
     "storeAvatarTab": MessageLookupByLibrary.simpleMessage("Аватар"),
+    "storeEmptyNow": MessageLookupByLibrary.simpleMessage("Пока здесь пусто"),
     "storeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Твои монеты, твой выбор",
     ),

@@ -279,17 +279,29 @@ class ParentLimitsView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  DsGroup(
-                    children: [
-                      for (final app in data.apps)
-                        _AppRow(
-                          usageAvailable: data.usageAvailable,
-                          app: app,
-                          onTap: () => onOpenApp(app),
-                        ),
-                      if (onAddApp != null) _AddAppRow(onTap: onAddApp!),
-                    ],
-                  ),
+                  if (data.apps.isNotEmpty)
+                    DsGroup(
+                      children: [
+                        for (final app in data.apps)
+                          _AppRow(
+                            usageAvailable: data.usageAvailable,
+                            app: app,
+                            onTap: () => onOpenApp(app),
+                          ),
+                      ],
+                    ),
+                  if (onAddApp != null) ...[
+                    const SizedBox(height: 12),
+                    DsPrimaryButton(
+                      key: const ValueKey('limits-add-app'),
+                      label: S.of(context).addAnAppLimit,
+                      icon: AppIcons.plus(
+                        size: 18,
+                        color: AppColors.textOnPrimary,
+                      ),
+                      onTap: onAddApp,
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -405,48 +417,6 @@ class _AppRow extends StatelessWidget {
   }
 }
 
-class _AddAppRow extends StatelessWidget {
-  const _AddAppRow({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Pressable.row(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: AppColors.primaryTint,
-                shape: BoxShape.circle,
-              ),
-              child: AppIcons.plus(size: 16),
-            ),
-            const SizedBox(width: 13),
-            Expanded(
-              child: Text(
-                S.of(context).addAnAppLimit,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.rowTitleStrong.copyWith(
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Empty and loading states, kept next to the view they belong to.
 class ParentLimitsSkeleton extends StatelessWidget {
   const ParentLimitsSkeleton({super.key});
 
