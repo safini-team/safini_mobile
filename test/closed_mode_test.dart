@@ -338,35 +338,18 @@ void main() {
       await open(tester, api);
       await tester.tap(find.byKey(const ValueKey('closed-mode-next')));
       await tester.pumpAndSettle();
-      // Telegram is suggested as needed and starts on.
+      // Telegram is suggested as needed and starts on. Roblox and TikTok
+      // stay closed: the child asks for them.
       expect(find.text('Telegram'), findsOneWidget);
+      expect(find.text('Step 2 of 3'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('closed-mode-next')));
       await tester.pumpAndSettle();
 
-      // Roblox: a daily limit. TikTok: left alone, so the child asks.
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(const ValueKey('closed-mode-week-com.roblox.client')),
-          matching: find.text('Limit'),
-        ),
-      );
-      await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('closed-mode-next')));
-      await tester.pumpAndSettle();
-
-      expect(api.calls, [
-        'essentials:org.telegram.messenger',
-        'decide:com.roblox.client:limit:60',
-        'mode:closed',
-      ]);
+      expect(api.calls, ['essentials:org.telegram.messenger', 'mode:closed']);
       expect(find.text('Starting tomorrow'), findsOneWidget);
     });
 
-    Future<void> openEditing(
-      WidgetTester tester,
-      _FakeApi api, {
-      bool answers = false,
-    }) async {
+    Future<void> openEditing(WidgetTester tester, _FakeApi api) async {
       await tester.pumpWidget(
         _host(
           Builder(
@@ -376,7 +359,6 @@ void main() {
                 childId: _child,
                 childName: 'Ali',
                 editing: true,
-                editAnswers: answers,
                 api: api,
               ),
               child: const Text('open'),
@@ -411,21 +393,7 @@ void main() {
       // Maps is suggested but was unticked: it stays off, so saving keeps it so.
       await tester.tap(find.byKey(const ValueKey('closed-mode-next')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('closed-mode-next')));
-      await tester.pumpAndSettle();
       expect(api.calls.first, 'essentials:org.telegram.messenger');
-    });
-
-    testWidgets('the answers row starts at the apps and backs out to Limits', (
-      tester,
-    ) async {
-      final api = _FakeApi(_stateJson(), weekApps: week);
-      await openEditing(tester, api, answers: true);
-      expect(find.text('Roblox'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('closed-mode-back')));
-      await tester.pumpAndSettle();
-      expect(find.byType(ClosedModeSetupScreen), findsNothing);
-      expect(api.calls, isEmpty);
     });
 
     testWidgets('apps are icons to tap, without package names', (
@@ -477,52 +445,6 @@ void main() {
       expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
     });
 
-    testWidgets('a limit set before the mode is the starting choice', (
-      tester,
-    ) async {
-      final api = _FakeApi(
-        _stateJson(),
-        weekApps: [
-          {
-            'package_name': 'com.roblox.client',
-            'app_name': 'Roblox',
-            'week_minutes': 600,
-            'current_limit': {'blocked': false, 'daily_minutes': 30},
-          },
-          {
-            'package_name': 'com.supercell.brawlstars',
-            'app_name': 'Brawl Stars',
-            'week_minutes': 300,
-            'current_limit': {'blocked': false, 'daily_minutes': 0},
-          },
-          {
-            'package_name': 'com.zhiliaoapp.musically',
-            'app_name': 'TikTok',
-            'week_minutes': 120,
-            'current_limit': {'blocked': true, 'daily_minutes': null},
-          },
-        ],
-      );
-      await open(tester, api);
-      await tester.tap(find.byKey(const ValueKey('closed-mode-next')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('closed-mode-next')));
-      await tester.pumpAndSettle();
-
-      expect(find.textContaining('Limit until now: 30'), findsOneWidget);
-      expect(find.text('Paused until now'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('closed-mode-next')));
-      await tester.pumpAndSettle();
-
-      // No minutes left or paused means closed; a daily limit stays a limit.
-      expect(api.calls, [
-        'essentials:',
-        'decide:com.roblox.client:limit:30',
-        'decide:com.supercell.brawlstars:block:',
-        'decide:com.zhiliaoapp.musically:block:',
-        'mode:closed',
-      ]);
-    });
   });
 
   group('Limits', () {

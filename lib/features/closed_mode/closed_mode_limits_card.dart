@@ -65,13 +65,12 @@ class _ClosedModeLimitsCardState extends State<ClosedModeLimitsCard> {
     if (on) await _cubit.reload();
   }
 
-  Future<void> _edit({bool answers = false}) async {
+  Future<void> _edit() async {
     final saved = await openClosedModeSetup(
       context,
       childId: widget.childId,
       childName: widget.childName,
       editing: true,
-      editAnswers: answers,
     );
     if (saved) await _cubit.reload();
   }
@@ -182,9 +181,6 @@ class _ClosedModeLimitsCardState extends State<ClosedModeLimitsCard> {
             !(state.closed || state.offerable)) {
           return const SizedBox.shrink();
         }
-        final allowed = state.decisions
-            .where((d) => d.kind != ClosedModeDecisionKind.block)
-            .length;
         return Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.gutter,
@@ -257,15 +253,6 @@ class _ClosedModeLimitsCardState extends State<ClosedModeLimitsCard> {
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(
                         child: _Tile(
-                          key: const ValueKey('closed-mode-answers-row'),
-                          value: '$allowed',
-                          label: s.closedModeTileAllowed,
-                          onTap: () => _edit(answers: true),
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                        child: _Tile(
                           key: const ValueKey('closed-mode-fallback-row'),
                           value: state.fallback.enabled
                               ? '${state.fallback.coinCost}'
@@ -287,7 +274,7 @@ class _ClosedModeLimitsCardState extends State<ClosedModeLimitsCard> {
   }
 }
 
-/// A number the parent can tap to change: always open, allowed, coins.
+/// A number the parent can tap to change: always open, coins.
 class _Tile extends StatelessWidget {
   const _Tile({
     super.key,
@@ -321,11 +308,17 @@ class _Tile extends StatelessWidget {
                     const DsCoinToken(size: 16),
                     const SizedBox(width: 4),
                   ],
+                  // "200" with a coin is wider than a tile on a small phone:
+                  // shrink the number rather than cut its last digit.
                   Expanded(
-                    child: Text(
-                      value,
-                      maxLines: 1,
-                      style: AppText.title3.copyWith(color: AppColors.ink),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        value,
+                        maxLines: 1,
+                        style: AppText.title3.copyWith(color: AppColors.ink),
+                      ),
                     ),
                   ),
                   const Icon(
