@@ -129,6 +129,7 @@ const Map<String, Set<String>> _sameAsEnglishInLocale = {
     'unitHour',
   },
   'de': {
+    'closedModeFilterLimit',
     'apps',
     'outfitsAndItems',
     'admin',
@@ -181,6 +182,7 @@ const Map<String, Set<String>> _sameAsEnglishInLocale = {
     'unitMinute',
   },
   'ar': {'emailHint'},
+  'uz': {'closedModeFilterLimit'},
 };
 
 void main() {

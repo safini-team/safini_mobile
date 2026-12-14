@@ -981,7 +981,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "closedModeDone": MessageLookupByLibrary.simpleMessage("Дайын"),
     "closedModeEssentialsNote": MessageLookupByLibrary.simpleMessage(
-      "Қоңыраулар, хабарламалар және баптаулар әрқашан ашық.",
+      "Түрлі түстілері ашық қалады. Жабу үшін басыңыз. Қоңырау мен хабарлар әрқашан жұмыс істейді.",
     ),
     "closedModeEssentialsTitle": MessageLookupByLibrary.simpleMessage(
       "Не ашық қалсын?",
@@ -1039,7 +1039,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "closedModeStepOf": m35,
     "closedModeSubtitle": MessageLookupByLibrary.simpleMessage(
-      "Қажеттісі ашық, қалғаны — сұрау бойынша",
+      "Қажеттісі ашық, қалғаны сұрау бойынша",
     ),
     "closedModeTileAllowed": MessageLookupByLibrary.simpleMessage("рұқсат"),
     "closedModeTileNoAnswer": MessageLookupByLibrary.simpleMessage("жауапсыз"),

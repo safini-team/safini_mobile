@@ -1447,7 +1447,7 @@
   "closedModeOpenBody": "Les applis marchent, jeux et réseaux ont une limite par jour.",
   "closedModeNext": "Suivant",
   "closedModeEssentialsTitle": "Qu’est-ce qui reste ouvert ?",
-  "closedModeEssentialsNote": "Appels, messages et réglages sont toujours ouverts.",
+  "closedModeEssentialsNote": "Les applis en couleur restent ouvertes. Touchez pour fermer. Appels et messages marchent toujours.",
   "closedModeUsuallyNeeded": "Souvent utiles",
   "closedModeOtherApps": "Autres applis",
   "closedModeWeekTitle": "Ce que {name} a utilisé cette semaine",

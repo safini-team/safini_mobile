@@ -1009,7 +1009,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "closedModeDone": MessageLookupByLibrary.simpleMessage("Terminé"),
     "closedModeEssentialsNote": MessageLookupByLibrary.simpleMessage(
-      "Appels, messages et réglages sont toujours ouverts.",
+      "Les applis en couleur restent ouvertes. Touchez pour fermer. Appels et messages marchent toujours.",
     ),
     "closedModeEssentialsTitle": MessageLookupByLibrary.simpleMessage(
       "Qu’est-ce qui reste ouvert ?",

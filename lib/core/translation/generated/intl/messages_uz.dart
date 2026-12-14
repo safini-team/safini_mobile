@@ -989,7 +989,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "closedModeDone": MessageLookupByLibrary.simpleMessage("Tayyor"),
     "closedModeEssentialsNote": MessageLookupByLibrary.simpleMessage(
-      "Qo‘ng‘iroqlar, xabarlar va sozlamalar doim ochiq.",
+      "Rangli ilovalar ochiq qoladi. Yopish uchun bosing. Qo‘ng‘iroq va xabarlar doim ishlaydi.",
     ),
     "closedModeEssentialsTitle": MessageLookupByLibrary.simpleMessage(
       "Nima ochiq qolsin?",
@@ -1047,7 +1047,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "closedModeStepOf": m35,
     "closedModeSubtitle": MessageLookupByLibrary.simpleMessage(
-      "Keraklisi ochiq, qolgani — so‘rov bo‘yicha",
+      "Keraklisi ochiq, qolgani so‘rov bo‘yicha",
     ),
     "closedModeTileAllowed": MessageLookupByLibrary.simpleMessage("ruxsat"),
     "closedModeTileNoAnswer": MessageLookupByLibrary.simpleMessage("javobsiz"),

@@ -987,7 +987,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "closedModeDone": MessageLookupByLibrary.simpleMessage("Selesai"),
     "closedModeEssentialsNote": MessageLookupByLibrary.simpleMessage(
-      "Panggilan, pesan, dan pengaturan selalu terbuka.",
+      "Aplikasi berwarna tetap terbuka. Ketuk untuk menutup. Panggilan dan pesan selalu bisa.",
     ),
     "closedModeEssentialsTitle": MessageLookupByLibrary.simpleMessage(
       "Apa yang tetap terbuka?",

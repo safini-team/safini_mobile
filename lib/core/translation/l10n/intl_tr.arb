@@ -1447,7 +1447,7 @@
   "closedModeOpenBody": "Uygulamalar çalışır, oyunlar ve sosyal medya günlük limit alır.",
   "closedModeNext": "İleri",
   "closedModeEssentialsTitle": "Ne açık kalsın?",
-  "closedModeEssentialsNote": "Aramalar, mesajlar ve ayarlar her zaman açık.",
+  "closedModeEssentialsNote": "Renkli olanlar açık kalır. Kapatmak için dokunun. Aramalar ve mesajlar her zaman çalışır.",
   "closedModeUsuallyNeeded": "Genelde gerekenler",
   "closedModeOtherApps": "Diğer uygulamalar",
   "closedModeWeekTitle": "{name} bu hafta neler kullandı",

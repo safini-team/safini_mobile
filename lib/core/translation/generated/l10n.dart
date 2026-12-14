@@ -12952,10 +12952,10 @@ class S {
     );
   }
 
-  /// `Calls, messages and settings are always open.`
+  /// `Coloured apps stay open. Tap one to close it. Calls and messages always work.`
   String get closedModeEssentialsNote {
     return Intl.message(
-      'Calls, messages and settings are always open.',
+      'Coloured apps stay open. Tap one to close it. Calls and messages always work.',
       name: 'closedModeEssentialsNote',
       desc: 'Closed app mode (SAF-369).',
       args: [],
@@ -13382,10 +13382,10 @@ class S {
     );
   }
 
-  /// `No answer in {wait} min — {name} can open it for {coins}`
+  /// `No answer in {wait} min, and {name} can open it for {coins}`
   String closedModeFallbackShort(int wait, String name, String coins) {
     return Intl.message(
-      'No answer in $wait min — $name can open it for $coins',
+      'No answer in $wait min, and $name can open it for $coins',
       name: 'closedModeFallbackShort',
       desc: 'By permission mode (SAF-369).',
       args: [wait, name, coins],

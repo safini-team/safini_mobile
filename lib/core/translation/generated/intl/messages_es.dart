@@ -988,7 +988,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "closedModeDone": MessageLookupByLibrary.simpleMessage("Listo"),
     "closedModeEssentialsNote": MessageLookupByLibrary.simpleMessage(
-      "Llamadas, mensajes y ajustes siempre están abiertos.",
+      "Las apps en color siguen abiertas. Toca una para cerrarla. Llamadas y mensajes siempre funcionan.",
     ),
     "closedModeEssentialsTitle": MessageLookupByLibrary.simpleMessage(
       "¿Qué queda abierto?",

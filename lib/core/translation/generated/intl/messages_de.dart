@@ -86,7 +86,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Kann sie ${minutes} Min. für ${coins} öffnen";
 
   static String m29(wait, name, coins) =>
-      "Keine Antwort in ${wait} Min. — ${name} kann es für ${coins} öffnen";
+      "Ohne Antwort in ${wait} Min. kann ${name} es für ${coins} öffnen";
 
   static String m30(wait) => "Ohne Antwort in ${wait} Minuten";
 
@@ -981,7 +981,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "closedModeDone": MessageLookupByLibrary.simpleMessage("Fertig"),
     "closedModeEssentialsNote": MessageLookupByLibrary.simpleMessage(
-      "Anrufe, Nachrichten und Einstellungen sind immer offen.",
+      "Farbige Apps bleiben offen. Tippe, um eine zu schließen. Anrufe und Nachrichten gehen immer.",
     ),
     "closedModeEssentialsTitle": MessageLookupByLibrary.simpleMessage(
       "Was bleibt offen?",

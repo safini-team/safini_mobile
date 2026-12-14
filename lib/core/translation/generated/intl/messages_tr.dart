@@ -969,7 +969,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "closedModeClosedTitle": MessageLookupByLibrary.simpleMessage("İzinle"),
     "closedModeDone": MessageLookupByLibrary.simpleMessage("Bitti"),
     "closedModeEssentialsNote": MessageLookupByLibrary.simpleMessage(
-      "Aramalar, mesajlar ve ayarlar her zaman açık.",
+      "Renkli olanlar açık kalır. Kapatmak için dokunun. Aramalar ve mesajlar her zaman çalışır.",
     ),
     "closedModeEssentialsTitle": MessageLookupByLibrary.simpleMessage(
       "Ne açık kalsın?",

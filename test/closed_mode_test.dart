@@ -428,7 +428,7 @@ void main() {
       expect(api.calls, isEmpty);
     });
 
-    testWidgets('two apps with one name show their package names', (
+    testWidgets('apps are icons to tap, without package names', (
       tester,
     ) async {
       final api = _FakeApi(
@@ -463,9 +463,18 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('closed-mode-next')));
       await tester.pumpAndSettle();
 
-      expect(find.text('com.amboss.medical.knowledge'), findsOneWidget);
-      expect(find.text('com.amboss.medical.qbank'), findsOneWidget);
-      expect(find.text('com.zhiliaoapp.musically'), findsNothing);
+      // Two apps with one name are two icons; no package names on screen.
+      expect(find.text('AMBOSS'), findsNWidgets(2));
+      expect(find.text('com.amboss.medical.knowledge'), findsNothing);
+      const tiktok = ValueKey('closed-mode-essential-com.zhiliaoapp.musically');
+      expect(find.byKey(tiktok), findsOneWidget);
+      // A tap keeps an app open, another closes it again.
+      await tester.tap(find.byKey(tiktok));
+      await tester.pump();
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(3));
+      await tester.tap(find.byKey(tiktok));
+      await tester.pump();
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
     });
 
     testWidgets('a limit set before the mode is the starting choice', (

@@ -86,7 +86,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Можно открыть на ${minutes} мин за ${coins}";
 
   static String m29(wait, name, coins) =>
-      "Не ответите ${wait} мин — ${name} сможет открыть за ${coins}";
+      "Не ответите ${wait} мин, и ${name} сможет открыть за ${coins}";
 
   static String m30(wait) => "Если не ответить ${wait} минут";
 
@@ -972,7 +972,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "closedModeDone": MessageLookupByLibrary.simpleMessage("Готово"),
     "closedModeEssentialsNote": MessageLookupByLibrary.simpleMessage(
-      "Звонки, сообщения и настройки открыты всегда.",
+      "Цветные остаются открытыми. Нажмите, чтобы закрыть. Звонки и сообщения работают всегда.",
     ),
     "closedModeEssentialsTitle": MessageLookupByLibrary.simpleMessage(
       "Что оставить открытым?",
@@ -1028,7 +1028,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "closedModeStepOf": m35,
     "closedModeSubtitle": MessageLookupByLibrary.simpleMessage(
-      "Нужное открыто, остальное — по просьбе",
+      "Нужное открыто, остальное по просьбе",
     ),
     "closedModeTileAllowed": MessageLookupByLibrary.simpleMessage("разрешены"),
     "closedModeTileNoAnswer": MessageLookupByLibrary.simpleMessage(

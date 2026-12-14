@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/app_icons/app_icon_grid.dart';
 import 'package:safini/core/app_icons/app_icon_tile.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
@@ -436,34 +437,35 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
         if (apps.isEmpty) Text(s.closedModeWeekEmpty, style: AppText.subtitle),
         if (suggested.isNotEmpty) ...[
           _SectionLabel(s.closedModeUsuallyNeeded),
-          _Group(children: [for (final app in suggested) _essentialRow(app)]),
+          AppIconGrid(items: [for (final app in suggested) _essentialItem(app)]),
           const SizedBox(height: AppSpacing.lg),
         ],
         if (others.isNotEmpty) ...[
           _SectionLabel(s.closedModeOtherApps),
-          _Group(children: [for (final app in others) _essentialRow(app)]),
+          AppIconGrid(items: [for (final app in others) _essentialItem(app)]),
         ],
         const SizedBox(height: AppSpacing.lg),
       ],
     );
   }
 
-  Widget _essentialRow(ClosedModeWeekApp app) {
+  /// In colour with a tick when it stays open; grey when it closes.
+  AppGridItem _essentialItem(ClosedModeWeekApp app) {
     final on = _essentials.contains(app.packageName);
-    void toggle(bool value) => setState(() {
-      if (value) {
-        _essentials.add(app.packageName);
-      } else {
-        _essentials.remove(app.packageName);
-      }
-    });
-    return DsRow(
+    return AppGridItem(
       key: ValueKey('closed-mode-essential-${app.packageName}'),
-      leading: _AppGlyph(app: app),
-      title: app.appName,
-      subtitle: _sharesName(app) ? app.packageName : null,
-      trailing: DsSwitch(value: on, onChanged: toggle),
-      onTap: () => toggle(!on),
+      name: app.appName,
+      emoji: AppData.getEmojiForApp(app.appName),
+      iconUrl: app.iconUrl,
+      dimmed: !on,
+      badge: on ? AppGridBadge.chosen : null,
+      onTap: () => setState(() {
+        if (on) {
+          _essentials.remove(app.packageName);
+        } else {
+          _essentials.add(app.packageName);
+        }
+      }),
     );
   }
 

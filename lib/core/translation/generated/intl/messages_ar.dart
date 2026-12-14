@@ -952,7 +952,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "closedModeClosedTitle": MessageLookupByLibrary.simpleMessage("بإذن"),
     "closedModeDone": MessageLookupByLibrary.simpleMessage("تم"),
     "closedModeEssentialsNote": MessageLookupByLibrary.simpleMessage(
-      "المكالمات والرسائل والإعدادات مفتوحة دائمًا.",
+      "التطبيقات الملونة تبقى مفتوحة. اضغط لإغلاق أحدها. المكالمات والرسائل تعمل دائمًا.",
     ),
     "closedModeEssentialsTitle": MessageLookupByLibrary.simpleMessage(
       "ما الذي يبقى مفتوحًا؟",

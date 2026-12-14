@@ -581,9 +581,11 @@ class _ScreenTimeCard extends StatelessWidget {
           if (!data.configurationAvailable)
             Text(s.budgetUnavailable, style: AppText.meta)
           else ...[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
+            // Wraps the "of 2 h" under the number on a small phone in a long
+            // language instead of running off the card.
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.end,
               children: [
                 Text(
                   data.usageAvailable ? formatHm(s, used) : '—',
@@ -595,8 +597,8 @@ class _ScreenTimeCard extends StatelessWidget {
                     fontFeatures: AppText.tabular,
                   ),
                 ),
-                const SizedBox(width: 8),
-                Flexible(
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 5),
                   child: Text(
                     hasLimit
                         ? s.ofTotal(formatHm(s, limit))

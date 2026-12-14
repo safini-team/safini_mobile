@@ -1447,7 +1447,7 @@
   "closedModeOpenBody": "تعمل التطبيقات، وتحصل الألعاب ووسائل التواصل على حد يومي.",
   "closedModeNext": "التالي",
   "closedModeEssentialsTitle": "ما الذي يبقى مفتوحًا؟",
-  "closedModeEssentialsNote": "المكالمات والرسائل والإعدادات مفتوحة دائمًا.",
+  "closedModeEssentialsNote": "التطبيقات الملونة تبقى مفتوحة. اضغط لإغلاق أحدها. المكالمات والرسائل تعمل دائمًا.",
   "closedModeUsuallyNeeded": "عادةً ما تكون ضرورية",
   "closedModeOtherApps": "تطبيقات أخرى",
   "closedModeWeekTitle": "ما استخدمه {name} هذا الأسبوع",
