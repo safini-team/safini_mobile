@@ -304,7 +304,12 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              _TopBar(step: _step, onBack: _step == _Step.done ? null : _back),
+              _TopBar(
+                step: _step,
+                // Editing opens one step on its own: no "step 3 of 4" there.
+                showSteps: !widget.editing,
+                onBack: _step == _Step.done ? null : _back,
+              ),
               Expanded(
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 220),
@@ -610,9 +615,10 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.step, this.onBack});
+  const _TopBar({required this.step, required this.showSteps, this.onBack});
 
   final _Step step;
+  final bool showSteps;
   final VoidCallback? onBack;
 
   @override
@@ -638,24 +644,34 @@ class _TopBar extends StatelessWidget {
                   ),
           ),
           Expanded(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (final s in _Step.values)
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    width: s == step ? 22 : 7,
-                    height: 7,
-                    decoration: BoxDecoration(
-                      color: s.index <= step.index
-                          ? AppColors.primary
-                          : AppColors.trackAlt,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
+            child: !showSteps
+                ? const SizedBox.shrink()
+                : Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        S
+                            .of(context)
+                            .closedModeStepOf(
+                              step.index + 1,
+                              _Step.values.length,
+                            ),
+                        key: const ValueKey('closed-mode-step'),
+                        style: AppText.metaSm.copyWith(
+                          color: AppColors.textTertiary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      SizedBox(
+                        width: 120,
+                        child: DsProgressBar(
+                          progress: (step.index + 1) / _Step.values.length,
+                          height: 6,
+                        ),
+                      ),
+                    ],
                   ),
-              ],
-            ),
           ),
           const SizedBox(width: 52),
         ],

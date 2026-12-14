@@ -1540,5 +1540,8 @@
   "closedModeFilterLimit": "Limit",
   "closedModeOnRequest": "So‘rov bo‘yicha",
   "closedModeSave": "Saqlash",
+  "closedModeStepOf": "{step}-qadam, jami {total}",
+  "budgetCardTitle": "Kunlik vaqt",
+  "budgetCardHint": "Limitli barcha ilovalar uchun birga",
   "closedModeTurnOff": "O‘chirish"
 }

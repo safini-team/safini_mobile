@@ -1502,5 +1502,8 @@
   "closedModeFilterLimit": "حد",
   "closedModeOnRequest": "عند الطلب",
   "closedModeSave": "حفظ",
+  "closedModeStepOf": "الخطوة {step} من {total}",
+  "budgetCardTitle": "الوقت في اليوم",
+  "budgetCardHint": "لكل التطبيقات ذات الحد معًا",
   "closedModeTurnOff": "إيقاف"
 }

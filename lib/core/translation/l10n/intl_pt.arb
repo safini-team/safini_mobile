@@ -1502,5 +1502,8 @@
   "closedModeFilterLimit": "Limite",
   "closedModeOnRequest": "A pedido",
   "closedModeSave": "Salvar",
+  "closedModeStepOf": "Passo {step} de {total}",
+  "budgetCardTitle": "Tempo por dia",
+  "budgetCardHint": "Para todos os apps com limite, no total",
   "closedModeTurnOff": "Desativar"
 }

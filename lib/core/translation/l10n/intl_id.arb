@@ -1502,5 +1502,8 @@
   "closedModeFilterLimit": "Batas",
   "closedModeOnRequest": "Atas permintaan",
   "closedModeSave": "Simpan",
+  "closedModeStepOf": "Langkah {step} dari {total}",
+  "budgetCardTitle": "Waktu per hari",
+  "budgetCardHint": "Untuk semua aplikasi berbatas, totalnya",
   "closedModeTurnOff": "Matikan"
 }

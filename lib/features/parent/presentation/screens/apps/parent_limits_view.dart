@@ -290,8 +290,6 @@ class ParentLimitsView extends StatelessWidget {
                       if (onAddApp != null) _AddAppRow(onTap: onAddApp!),
                     ],
                   ),
-                  DsFootnote(s.limitsFootnote),
-                  DsFootnote(s.limitsNotYetEnforced),
                 ],
               ),
             ),

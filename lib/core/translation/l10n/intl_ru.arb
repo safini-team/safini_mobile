@@ -1640,5 +1640,8 @@
   "closedModeFilterLimit": "Лимит",
   "closedModeOnRequest": "По запросу",
   "closedModeSave": "Сохранить",
+  "closedModeStepOf": "Шаг {step} из {total}",
+  "budgetCardTitle": "Время в день",
+  "budgetCardHint": "На все приложения с лимитом вместе",
   "closedModeTurnOff": "Выключить"
 }

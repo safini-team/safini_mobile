@@ -1754,6 +1754,15 @@
   "@closedModeOnRequest": {"description": "By permission mode (SAF-369)."},
   "closedModeSave": "Save",
   "@closedModeSave": {"description": "By permission mode (SAF-369)."},
+  "closedModeStepOf": "Step {step} of {total}",
+  "@closedModeStepOf": {
+    "placeholders": {
+      "step": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "budgetCardTitle": "Time a day",
+  "budgetCardHint": "For all apps with a limit, together",
   "closedModeTurnOff": "Turn off",
   "@closedModeTurnOff": {"description": "Closed app mode (SAF-369)."}
 }

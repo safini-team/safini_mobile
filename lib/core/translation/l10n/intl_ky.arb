@@ -1502,5 +1502,8 @@
   "closedModeFilterLimit": "Чек",
   "closedModeOnRequest": "Сурам менен",
   "closedModeSave": "Сактоо",
+  "closedModeStepOf": "{total} кадамдын {step}-кадамы",
+  "budgetCardTitle": "Күнүнө убакыт",
+  "budgetCardHint": "Лимити бар бардык колдонмолорго чогуу",
   "closedModeTurnOff": "Өчүрүү"
 }

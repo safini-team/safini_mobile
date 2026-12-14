@@ -13512,6 +13512,36 @@ class S {
     );
   }
 
+  /// `Step {step} of {total}`
+  String closedModeStepOf(int step, int total) {
+    return Intl.message(
+      'Step $step of $total',
+      name: 'closedModeStepOf',
+      desc: '',
+      args: [step, total],
+    );
+  }
+
+  /// `Time a day`
+  String get budgetCardTitle {
+    return Intl.message(
+      'Time a day',
+      name: 'budgetCardTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For all apps with a limit, together`
+  String get budgetCardHint {
+    return Intl.message(
+      'For all apps with a limit, together',
+      name: 'budgetCardHint',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Turn off`
   String get closedModeTurnOff {
     return Intl.message(

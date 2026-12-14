@@ -1,4 +1,3 @@
-import 'package:safini/features/parent/presentation/widgets/apps/overall_budget_card.dart';
 import 'package:flutter/material.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -272,39 +271,41 @@ class ParentTodayView extends StatelessWidget {
             child: _ScreenTimeCard(data: data),
           ),
         ),
-        SliverToBoxAdapter(
-          child: DsSectionHeader(
-            title: s.needsYourReview,
-            trailingText: data.reviews.isEmpty
-                ? null
-                : s.waitingCount(data.reviews.length),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
-            child: KeyedSubtree(
-              key: reviewKey,
-              child: data.reviews.isEmpty
-                  ? const _AllCaughtUp()
-                  : DsGroup(
-                      horizontalPadding: 0,
-                      verticalPadding: 0,
-                      children: [
-                        for (final review in data.reviews)
-                          _ReviewRow(
-                            review: review,
-                            onOpen: () => onOpenReview(review),
-                            onApprove: () => onApproveReview(review),
-                            onDecline: onDeclineReview == null
-                                ? null
-                                : () => onDeclineReview!(review),
-                          ),
-                      ],
-                    ),
+        // Shown only while something waits: an empty "all caught up" card
+        // drew the eye to nothing.
+        if (data.reviews.isNotEmpty) ...[
+          SliverToBoxAdapter(
+            child: DsSectionHeader(
+              title: s.needsYourReview,
+              trailingText: s.waitingCount(data.reviews.length),
             ),
           ),
-        ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.gutter,
+              ),
+              child: KeyedSubtree(
+                key: reviewKey,
+                child: DsGroup(
+                  horizontalPadding: 0,
+                  verticalPadding: 0,
+                  children: [
+                    for (final review in data.reviews)
+                      _ReviewRow(
+                        review: review,
+                        onOpen: () => onOpenReview(review),
+                        onApprove: () => onApproveReview(review),
+                        onDecline: onDeclineReview == null
+                            ? null
+                            : () => onDeclineReview!(review),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
         // iPhone keeps usage on the phone (Apple shares it only in the EU),
         // so instead of an empty report, say it is coming and what works now.
         if (!data.usageAvailable)
@@ -546,6 +547,28 @@ class _ScreenTimeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
+    final hasLimit = data.limitMinutes != null;
+    final limit = data.limitMinutes ?? 0;
+    final used = data.usedMinutes;
+    final remaining =
+        data.remainingMinutes ?? (limit - used).clamp(0, limit).toInt();
+    final progress = !hasLimit
+        ? 0.0
+        : limit == 0
+        ? 1.0
+        : (used / limit).clamp(0.0, 1.0);
+    final String note;
+    if (!data.usageAvailable) {
+      note = s.budgetUsageUnknown;
+    } else if (hasLimit && remaining == 0) {
+      note = s.budgetNoFreeTime;
+    } else if (hasLimit) {
+      note = s.timeLeft(formatHm(s, remaining));
+    } else if (data.topApp.isNotEmpty) {
+      note = s.mostOfItIn(data.topApp);
+    } else {
+      note = '';
+    }
 
     return DsCard(
       radius: AppRadius.feature,
@@ -553,15 +576,45 @@ class _ScreenTimeCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          OverallBudgetSummary(
-            limitMinutes: data.limitMinutes,
-            usedMinutes: data.usedMinutes,
-            remainingMinutes: data.remainingMinutes,
-            usageAvailable: data.usageAvailable,
-            topApp: data.topApp,
-            configurationAvailable: data.configurationAvailable,
-            nextResetAt: data.nextResetAt,
-          ),
+          Text(s.screenTime.toUpperCase(), style: AppText.overline),
+          const SizedBox(height: 8),
+          if (!data.configurationAvailable)
+            Text(s.budgetUnavailable, style: AppText.meta)
+          else ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(
+                  data.usageAvailable ? formatHm(s, used) : '—',
+                  key: const ValueKey('today-screen-time'),
+                  style: AppText.title2.copyWith(
+                    fontSize: 32,
+                    letterSpacing: -0.8,
+                    color: AppColors.ink,
+                    fontFeatures: AppText.tabular,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    hasLimit
+                        ? s.ofTotal(formatHm(s, limit))
+                        : s.noLimitLabel.toLowerCase(),
+                    style: AppText.meta,
+                  ),
+                ),
+              ],
+            ),
+            if (hasLimit && data.usageAvailable) ...[
+              const SizedBox(height: 12),
+              DsProgressBar(progress: progress, height: 8),
+            ],
+            if (note.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(note, style: AppText.meta),
+            ],
+          ],
           const SizedBox(height: 18),
           const DsDivider(),
           const SizedBox(height: 14),
@@ -569,13 +622,8 @@ class _ScreenTimeCard extends StatelessWidget {
             child: Row(
               children: [
                 _Stat(
-                  value: '${data.tasksDone}/${data.tasksTotal}',
+                  value: '${data.tasksDone} ${s.ofTotal('${data.tasksTotal}')}',
                   label: s.statTasksDone,
-                ),
-                const _StatDivider(),
-                _Stat(
-                  value: data.streakDays?.toString() ?? '-',
-                  label: s.statDayStreak,
                 ),
                 const _StatDivider(),
                 _Stat(
@@ -763,36 +811,3 @@ class _ReviewRow extends StatelessWidget {
   }
 }
 
-class _AllCaughtUp extends StatelessWidget {
-  const _AllCaughtUp();
-
-  @override
-  Widget build(BuildContext context) {
-    return DsCard(
-      shadow: AppShadows.flat,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 26),
-      child: Column(
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: AppColors.successBg,
-              shape: BoxShape.circle,
-            ),
-            child: AppIcons.checkLarge(color: const Color(0xFF00A85A)),
-          ),
-          const SizedBox(height: 12),
-          Text(S.of(context).allCaughtUp, style: AppText.rowTitleStrong),
-          const SizedBox(height: 4),
-          Text(
-            S.of(context).newSubmissionsLandHere,
-            style: AppText.meta,
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-}

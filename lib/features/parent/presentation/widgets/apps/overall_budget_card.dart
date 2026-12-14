@@ -212,7 +212,7 @@ class _OverallBudgetCardState extends State<OverallBudgetCard> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          s.overallDailyBudget.toUpperCase(),
+                          s.budgetCardTitle.toUpperCase(),
                           style: AppText.overline.copyWith(
                             color: const Color(0xA6FFFFFF),
                           ),
@@ -228,6 +228,13 @@ class _OverallBudgetCardState extends State<OverallBudgetCard> {
                               letterSpacing: -0.8,
                               color: AppColors.textOnPrimary,
                             ),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          s.budgetCardHint,
+                          style: AppText.meta.copyWith(
+                            color: const Color(0xC7FFFFFF),
                           ),
                         ),
                       ],

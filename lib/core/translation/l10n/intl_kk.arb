@@ -1502,5 +1502,8 @@
   "closedModeFilterLimit": "Шектеу",
   "closedModeOnRequest": "Сұрау бойынша",
   "closedModeSave": "Сақтау",
+  "closedModeStepOf": "{total} қадамның {step}-қадамы",
+  "budgetCardTitle": "Күніне уақыт",
+  "budgetCardHint": "Лимиті бар барлық қолданбаларға бірге",
   "closedModeTurnOff": "Өшіру"
 }

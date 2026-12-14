@@ -1502,5 +1502,8 @@
   "closedModeFilterLimit": "Sınır",
   "closedModeOnRequest": "İstek üzerine",
   "closedModeSave": "Kaydet",
+  "closedModeStepOf": "Adım {step} / {total}",
+  "budgetCardTitle": "Günlük süre",
+  "budgetCardHint": "Limitli tüm uygulamalar için toplam",
   "closedModeTurnOff": "Kapat"
 }

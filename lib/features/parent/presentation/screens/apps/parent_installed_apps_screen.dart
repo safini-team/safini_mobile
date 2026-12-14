@@ -10,7 +10,6 @@ import 'package:safini/core/theme/app_shadows.dart';
 import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
-import 'package:safini/core/utils/relative_date.dart';
 import 'package:safini/core/utils/widgets/app_snack_bar.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
@@ -162,7 +161,6 @@ class _AppsListState extends State<_AppsList> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final syncedAt = widget.updatedAt;
     final cubit = context.read<ParentAppsCubit>();
     final filtered = widget.apps.where((app) {
       final query = _query.trim().toLowerCase();
@@ -177,45 +175,6 @@ class _AppsListState extends State<_AppsList> {
       ),
       padding: const EdgeInsets.only(bottom: 40),
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.textGutter,
-            14,
-            AppSpacing.textGutter,
-            0,
-          ),
-          child: Text(
-            s.installedAppsSubtitle(widget.childName),
-            style: AppText.subtitle,
-          ),
-        ),
-        if (syncedAt != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.textGutter,
-              4,
-              AppSpacing.textGutter,
-              0,
-            ),
-            child: Text(
-              s.installedAppsLastSynced(
-                relativeDateLabel(context, s, syncedAt.toLocal()),
-              ),
-              style: AppText.metaSm.copyWith(color: AppColors.textTertiary),
-            ),
-          ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.textGutter,
-            8,
-            AppSpacing.textGutter,
-            0,
-          ),
-          child: Text(
-            s.installedAppsTapHint,
-            style: AppText.metaSm.copyWith(color: AppColors.textTertiary),
-          ),
-        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.gutter,
