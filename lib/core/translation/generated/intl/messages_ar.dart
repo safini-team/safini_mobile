@@ -3172,53 +3172,64 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "todaysQuests": MessageLookupByLibrary.simpleMessage("مهام اليوم"),
     "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
-      "أضف صديقًا بمعرّف Safini المكوّن من 6 أرقام وتابع أخباره.",
+      "أضف صديقًا برقم Safini المكوّن من 6 أرقام.",
     ),
     "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage("أصدقاؤك"),
     "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
-      "اجعل الأفاتار على ذوقك وتابع تقدّمك هنا.",
+      "صورتك الرمزية ومستواك وشاراتك.",
     ),
     "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("مساحتك"),
     "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
-      "استخدم العملات لوقت تطبيقات إضافي أو أغراض أفاتار أو هدايا حقيقية. يتولى والداك طلبات الهدايا.",
+      "بدّل العملات بوقت لعب أو ملابس للصورة الرمزية أو هدايا.",
     ),
     "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage("أنفق عملاتك"),
     "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
-      "أنجز مهمة وأرسلها لوالديك. تصل العملات بعد موافقتهما.",
+      "أنجز المهمة واضغط الزر مطولًا واحصل على العملات بعد المراجعة.",
     ),
     "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage("مهامك"),
     "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
-      "شاهد وقتك وعملاتك وأيامك المتتالية وما عليك فعله بعد ذلك. يرى والداك أيضًا التطبيقات التي تستخدمها.",
+      "وقتك وعملاتك ومهمتك التالية. والداك يريان التطبيقات التي تستخدمها.",
     ),
     "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage("صفحتك اليوم"),
     "tourDone": MessageLookupByLibrary.simpleMessage("فهمت"),
     "tourNext": MessageLookupByLibrary.simpleMessage("التالي"),
+    "tourParentAddBody": MessageLookupByLibrary.simpleMessage(
+      "زر «+» الأخضر يضيف مهمة. هو دائمًا أسفل اليمين.",
+    ),
+    "tourParentAddTitle": MessageLookupByLibrary.simpleMessage("إضافة"),
     "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
-      "أضف الأطفال واربط هواتفهم هنا. تبقى قائمة الإعداد في اليوم حتى تنتهي.",
+      "أضف طفلًا واربط هاتفه وادعُ الوالد الآخر. الإعدادات هنا أيضًا.",
     ),
     "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("العائلة"),
+    "tourParentFiniBody": MessageLookupByLibrary.simpleMessage(
+      "اختر هدفًا مثل ألعاب أقل. يخفض Fini الحد تدريجيًا ويعرض الحصيلة كل أسبوع.",
+    ),
+    "tourParentFiniTitle": MessageLookupByLibrary.simpleMessage("Fini"),
     "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
-      "أضف هدايا حقيقية يدّخر لها طفلك. عند طلبها، تُحجز العملات حتى تعلّمها كمُسلّمة أو ترفضها.",
+      "هدايا حقيقية يدخر لها الطفل: آيس كريم، سينما، نزهة.",
     ),
     "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("الهدايا"),
     "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
-      "ضع رصيدًا يوميًا لوقت الشاشة وقواعد للتطبيقات. أنت تقرر إن كانت العملات تشتري وقتًا إضافيًا.",
+      "الوقت اليومي وقواعد كل تطبيق. زر «+» الأخضر يحد تطبيقًا.",
     ),
     "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("الحدود"),
+    "tourParentMapBody": MessageLookupByLibrary.simpleMessage(
+      "مكان طفلك الآن. أضف المنزل أو المدرسة لتصلك رسالة عند وصوله.",
+    ),
+    "tourParentMapTitle": MessageLookupByLibrary.simpleMessage("الخريطة"),
     "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
-      "تصل هنا المهام المنجزة وطلبات الهدايا. وافق على مهمة لدفع عملاتها، أو انظر عن قرب أولًا.",
+      "المهام المنجزة والطلبات تنتظر هنا. وافق فتذهب العملات للطفل.",
     ),
-    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
-      "بانتظار مراجعتك",
-    ),
+    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage("للمراجعة"),
     "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
-      "أنشئ المهام واختر مكافآتها وراجع ما يرسله طفلك.",
+      "أعمال وواجبات مقابل العملات. الطفل يحدد وأنت تراجع.",
     ),
     "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("المهام"),
     "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
-      "شاهد هنا وقت الشاشة والمهام والأيام المتتالية ورصيد العملات لكل طفل اليوم.",
+      "وقت الشاشة والمهام والعملات لطفلك في شاشة واحدة.",
     ),
-    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("لوحتك"),
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("اليوم"),
+    "tourReplay": MessageLookupByLibrary.simpleMessage("عرض النصائح مجددًا"),
     "tourSkip": MessageLookupByLibrary.simpleMessage("تخطَّ الجولة"),
     "tourStep": m264,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage("لا دفع الآن"),

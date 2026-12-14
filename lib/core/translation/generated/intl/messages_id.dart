@@ -3338,57 +3338,70 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "todaysQuests": MessageLookupByLibrary.simpleMessage("Misi hari ini"),
     "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
-      "Tambah teman dengan ID Safini 6 digit dan lihat kabarnya.",
+      "Tambah teman dengan ID Safini 6 digit.",
     ),
     "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage(
       "Teman-temanmu",
     ),
     "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
-      "Buat avatarmu sesuai gayamu dan lihat kemajuanmu di sini.",
+      "Avatar, level, dan lencanamu.",
     ),
     "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Ruangmu"),
     "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
-      "Pakai koin untuk waktu aplikasi tambahan, barang avatar, atau hadiah nyata. Orang tuamu yang mengurus permintaan hadiah.",
+      "Tukar koin dengan waktu main, baju avatar, atau hadiah.",
     ),
     "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage("Pakai koinmu"),
     "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Selesaikan tugas dan kirim ke orang tuamu. Koin masuk setelah disetujui.",
+      "Kerjakan tugas, tahan tombol, dapat koin setelah orang tua memeriksa.",
     ),
     "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage("Tugasmu"),
     "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Lihat waktumu, koin, hari beruntun, dan tugas berikutnya. Orang tuamu juga bisa melihat aplikasi yang kamu pakai.",
+      "Waktumu, koin, dan tugas berikutnya. Orang tuamu melihat aplikasi yang kamu pakai.",
     ),
     "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
       "Halaman hari inimu",
     ),
     "tourDone": MessageLookupByLibrary.simpleMessage("Mengerti"),
     "tourNext": MessageLookupByLibrary.simpleMessage("Berikutnya"),
+    "tourParentAddBody": MessageLookupByLibrary.simpleMessage(
+      "Tombol «+» hijau menambah tugas. Selalu di kanan bawah.",
+    ),
+    "tourParentAddTitle": MessageLookupByLibrary.simpleMessage("Tambah"),
     "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
-      "Tambah anak dan hubungkan ponselnya di sini. Daftar penyiapan tetap di Hari ini sampai Anda siap.",
+      "Tambah anak, hubungkan ponselnya, undang orang tua kedua. Pengaturan juga di sini.",
     ),
     "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Keluarga"),
+    "tourParentFiniBody": MessageLookupByLibrary.simpleMessage(
+      "Pilih tujuan, misalnya lebih sedikit game. Fini menurunkan batas bertahap dan melapor tiap minggu.",
+    ),
+    "tourParentFiniTitle": MessageLookupByLibrary.simpleMessage("Fini"),
     "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
-      "Tambah hadiah nyata yang bisa ditabung anak. Saat ia meminta, koin ditahan sampai Anda menandai sudah diberikan atau menolaknya.",
+      "Hadiah nyata yang ditabung anak: es krim, bioskop, jalan-jalan.",
     ),
     "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Hadiah"),
     "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
-      "Atur anggaran waktu layar harian dan aturan aplikasi. Anda yang menentukan apakah koin bisa membeli waktu tambahan.",
+      "Waktu per hari dan aturan aplikasi. «+» hijau membatasi aplikasi.",
     ),
     "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Batas"),
+    "tourParentMapBody": MessageLookupByLibrary.simpleMessage(
+      "Di mana anak sekarang. Tambah rumah atau sekolah, dan dapat kabar saat ia tiba.",
+    ),
+    "tourParentMapTitle": MessageLookupByLibrary.simpleMessage("Peta"),
     "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
-      "Tugas selesai dan permintaan hadiah masuk ke sini. Setujui tugas untuk membayar koinnya, atau lihat lebih dekat dulu.",
+      "Tugas selesai dan permintaan menunggu di sini. Terima, koin masuk ke anak.",
     ),
     "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
-      "Perlu Anda periksa",
+      "Perlu dicek",
     ),
     "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Buat tugas, pilih hadiah koinnya, dan periksa kiriman anak Anda.",
+      "Tugas rumah dan PR untuk koin. Anak menandai, Anda memeriksa.",
     ),
     "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Tugas"),
     "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Lihat waktu layar, tugas, hari beruntun, dan saldo koin tiap anak hari ini di sini.",
+      "Waktu layar, tugas, dan koin anak dalam satu layar.",
     ),
-    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Dasbor Anda"),
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Hari ini"),
+    "tourReplay": MessageLookupByLibrary.simpleMessage("Tampilkan tips lagi"),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Lewati tur"),
     "tourStep": m264,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage(

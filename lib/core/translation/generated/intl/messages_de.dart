@@ -3352,63 +3352,72 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "todaysQuests": MessageLookupByLibrary.simpleMessage("Heutige Aufgaben"),
     "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
-      "Füge Freunde mit ihrer 6-stelligen Safini-ID hinzu und sieh, wie es ihnen geht.",
+      "Füge Freunde mit ihrer 6-stelligen Safini-ID hinzu.",
     ),
     "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage(
       "Deine Freunde",
     ),
     "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
-      "Gestalte deinen Avatar und sieh hier deinen Fortschritt.",
+      "Dein Avatar, Level und Abzeichen.",
     ),
     "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Dein Bereich"),
     "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
-      "Nutze Münzen für mehr App-Zeit, Avatar-Items oder echte Geschenke. Um Geschenkwünsche kümmern sich deine Eltern.",
+      "Tausche Münzen gegen Spielzeit, Avatar-Kleidung oder Geschenke.",
     ),
     "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage(
       "Münzen ausgeben",
     ),
     "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Erledige eine Aufgabe und schick sie deinen Eltern. Münzen gibt es nach der Freigabe.",
+      "Erledige die Aufgabe, halte den Knopf und bekomme Münzen nach der Prüfung.",
     ),
     "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage(
       "Deine Aufgaben",
     ),
     "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Sieh deine Zeit, Münzen, Serie und was als Nächstes dran ist. Deine Eltern sehen auch, welche Apps du nutzt.",
+      "Deine Zeit, Münzen und nächste Aufgabe. Deine Eltern sehen, welche Apps du nutzt.",
     ),
     "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
       "Deine Heute-Seite",
     ),
     "tourDone": MessageLookupByLibrary.simpleMessage("Verstanden"),
     "tourNext": MessageLookupByLibrary.simpleMessage("Weiter"),
+    "tourParentAddBody": MessageLookupByLibrary.simpleMessage(
+      "Das grüne «+» fügt eine Aufgabe hinzu. Es ist immer unten rechts.",
+    ),
+    "tourParentAddTitle": MessageLookupByLibrary.simpleMessage("Hinzufügen"),
     "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
-      "Füge hier Kinder hinzu und verbinde ihre Handys. Deine Checkliste bleibt unter Heute, bis alles steht.",
+      "Kind hinzufügen, Handy verbinden, zweiten Elternteil einladen. Hier sind auch die Einstellungen.",
     ),
     "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Familie"),
+    "tourParentFiniBody": MessageLookupByLibrary.simpleMessage(
+      "Wähle ein Ziel, etwa weniger Spiele. Fini senkt das Limit schrittweise und zeigt jede Woche das Ergebnis.",
+    ),
+    "tourParentFiniTitle": MessageLookupByLibrary.simpleMessage("Fini"),
     "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
-      "Füge echte Geschenke hinzu, auf die dein Kind sparen kann. Bei einem Wunsch werden Münzen reserviert, bis du übergibst oder ablehnst.",
+      "Echte Geschenke, für die das Kind spart: Eis, Kino, Ausflug.",
     ),
     "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Geschenke"),
     "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
-      "Lege ein Tagesbudget und App-Regeln fest. Du entscheidest, ob Münzen Extrazeit kaufen dürfen.",
+      "Zeit pro Tag und Regeln pro App. Das grüne «+» begrenzt eine App.",
     ),
     "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Limits"),
+    "tourParentMapBody": MessageLookupByLibrary.simpleMessage(
+      "Wo dein Kind gerade ist. Füge Zuhause oder Schule hinzu und erhalte eine Nachricht bei Ankunft.",
+    ),
+    "tourParentMapTitle": MessageLookupByLibrary.simpleMessage("Karte"),
     "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
-      "Erledigte Aufgaben und Geschenkwünsche landen hier. Gib eine Aufgabe frei, um Münzen zu zahlen, oder sieh sie dir erst genauer an.",
+      "Erledigte Aufgaben und Wünsche warten hier. Bestätige, dann gehen die Münzen ans Kind.",
     ),
-    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
-      "Wartet auf dich",
-    ),
+    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage("Zu prüfen"),
     "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Erstelle Aufgaben, wähle die Münz-Belohnung und prüfe, was dein Kind einreicht.",
+      "Aufgaben und Hausaufgaben gegen Münzen. Das Kind hakt ab, du prüfst.",
     ),
     "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Aufgaben"),
     "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Hier siehst du Bildschirmzeit, Aufgaben, Serie und Münzen jedes Kindes für heute.",
+      "Bildschirmzeit, Aufgaben und Münzen deines Kindes auf einen Blick.",
     ),
-    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage(
-      "Deine Übersicht",
-    ),
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Heute"),
+    "tourReplay": MessageLookupByLibrary.simpleMessage("Tipps erneut zeigen"),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Überspringen"),
     "tourStep": m264,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage(

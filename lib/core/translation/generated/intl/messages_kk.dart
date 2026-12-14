@@ -3345,62 +3345,73 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "todaysQuests": MessageLookupByLibrary.simpleMessage("Бүгінгі тапсырмалар"),
     "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
-      "Досыңды оның 6 таңбалы Safini ID-і арқылы қосып, жағдайын көр.",
+      "Досыңды 6 таңбалы Safini ID арқылы қос.",
     ),
     "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage(
       "Сенің достарың",
     ),
     "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
-      "Аватарыңды баптап, жетістіктеріңді осы жерден көр.",
+      "Аватарың, деңгейің және белгілерің.",
     ),
     "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Сенің бетің"),
     "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
-      "Монеталарды қолданбалардағы қосымша уақытқа, аватар заттарына немесе нағыз сыйлықтарға айырбаста. Сыйлық сұрауларын ата-анаң қарайды.",
+      "Тиындарды ойын уақытына, аватар киіміне не сыйлыққа айырбаста.",
     ),
     "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage(
       "Монеталарыңды жұмса",
     ),
     "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Тапсырманы орындап, ата-анаңа жібер. Ол мақұлдағаннан кейін монеталар келеді.",
+      "Тапсырманы орында, түймені бас, ата-анаң тексергенде тиын ал.",
     ),
     "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage(
       "Сенің тапсырмаларың",
     ),
     "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Мұнда уақытың, монеталарың, қатарынан күндерің және келесі қадамың көрінеді. Ата-анаң қай қолданбаларды пайдаланатыныңды да көреді.",
+      "Уақытың, тиындарың және келесі тапсырмаң. Ата-анаң қай қолданбаларды қолданатыныңды көреді.",
     ),
     "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
       "Сенің басты бетің",
     ),
     "tourDone": MessageLookupByLibrary.simpleMessage("Түсіндім"),
     "tourNext": MessageLookupByLibrary.simpleMessage("Келесі"),
+    "tourParentAddBody": MessageLookupByLibrary.simpleMessage(
+      "Жасыл «+» жаңа тапсырма қосады. Ол әрқашан төменде оң жақта.",
+    ),
+    "tourParentAddTitle": MessageLookupByLibrary.simpleMessage("Қосу"),
     "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
-      "Мұнда балаларды қосып, олардың телефондарын қоса аласыз. Баптау қадамдарының тізімі басты бетте қалады.",
+      "Бала қосыңыз, телефонын қосыңыз, екінші ата-ананы шақырыңыз. Баптаулар да осында.",
     ),
     "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Отбасы"),
+    "tourParentFiniBody": MessageLookupByLibrary.simpleMessage(
+      "Мақсат таңдаңыз, мысалы азырақ ойын. Fini лимитті біртіндеп азайтады және апта сайын қорытынды көрсетеді.",
+    ),
+    "tourParentFiniTitle": MessageLookupByLibrary.simpleMessage("Fini"),
     "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
-      "Бала монета жинай алатын нағыз сыйлықтар қосыңыз. Бала сыйлық сұрағанда, сіз оны бергенше немесе бас тартқанша монеталар ұсталып тұрады.",
+      "Бала тиын жинайтын нағыз сыйлықтар: балмұздақ, кино, серуен.",
     ),
     "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Сыйлықтар"),
     "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
-      "Күнделікті экран уақыты лимиті мен қолданба ережелерін қойыңыз. Монетаға қосымша уақыт сатып алуға бола ма, оны сіз шешесіз.",
+      "Күніне уақыт және қолданба ережелері. Жасыл «+» қолданбаға лимит қояды.",
     ),
     "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Лимиттер"),
+    "tourParentMapBody": MessageLookupByLibrary.simpleMessage(
+      "Бала қазір қайда. Үй не мектепті қосыңыз, жеткенде хабарлама келеді.",
+    ),
+    "tourParentMapTitle": MessageLookupByLibrary.simpleMessage("Карта"),
     "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
-      "Орындалған тапсырмалар мен сыйлық сұраулары осында түседі. Монета беру үшін тапсырманы мақұлдаңыз немесе алдымен ашып көріңіз.",
+      "Орындалған тапсырмалар мен өтініштер осында. Қабылдаңыз, тиындар балаға өтеді.",
     ),
-    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
-      "Тексеру керек",
-    ),
+    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage("Тексеру"),
     "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Тапсырмалар құрып, монета сыйлығын белгілеп, баланың жұмысын тексеріңіз.",
+      "Тиын үшін үй жұмыстары мен сабақтар. Бала белгілейді, сіз тексересіз.",
     ),
     "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Тапсырмалар"),
     "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Мұнда әр баланың бүгінгі экран уақыты, тапсырмалары, қатарынан күндері және монеталары көрінеді.",
+      "Баланың экран уақыты, тапсырмалары мен тиындары бір экранда.",
     ),
-    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage(
-      "Басты бетіңіз",
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Бүгін"),
+    "tourReplay": MessageLookupByLibrary.simpleMessage(
+      "Кеңестерді қайта көрсету",
     ),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Өткізіп жіберу"),
     "tourStep": m264,

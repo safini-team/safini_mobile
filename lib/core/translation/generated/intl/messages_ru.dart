@@ -3305,58 +3305,69 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "todaysQuests": MessageLookupByLibrary.simpleMessage("Сегодняшние задания"),
     "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
-      "Добавь друга по его 6-значному ID Safini и посмотри, как у него дела.",
+      "Добавь друга по его 6-значному ID Safini.",
     ),
     "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage(
       "Твои друзья",
     ),
     "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
-      "Настрой аватар и смотри свои успехи здесь.",
+      "Твой аватар, уровень и значки.",
     ),
     "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Твоя страница"),
     "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
-      "Меняй монеты на время в приложениях, вещи для аватара или подарки. Запросы на подарки получает родитель.",
+      "Меняй монеты на время в играх, одежду для аватара или подарки.",
     ),
     "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage("Трать монеты"),
     "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Выполни задание и отправь родителю. Монеты придут после подтверждения.",
+      "Сделай задание, удержи кнопку и получи монеты, когда родитель проверит.",
     ),
     "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage("Твои задания"),
     "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Здесь видно твоё время, монеты, серию дней и следующий шаг. Родитель также видит, какими приложениями ты пользуешься.",
+      "Твоё время, монеты и следующее задание. Родители видят, какими приложениями ты пользуешься.",
     ),
     "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
       "Твоя главная страница",
     ),
     "tourDone": MessageLookupByLibrary.simpleMessage("Понятно"),
     "tourNext": MessageLookupByLibrary.simpleMessage("Далее"),
+    "tourParentAddBody": MessageLookupByLibrary.simpleMessage(
+      "Зелёный «+» добавляет новое задание. Он всегда здесь, внизу справа.",
+    ),
+    "tourParentAddTitle": MessageLookupByLibrary.simpleMessage("Добавить"),
     "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
-      "Здесь можно добавить детей и подключить их телефоны. Список шагов настройки остаётся на главной странице.",
+      "Добавьте ребёнка, подключите его телефон, пригласите второго родителя. Здесь же настройки.",
     ),
     "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Семья"),
+    "tourParentFiniBody": MessageLookupByLibrary.simpleMessage(
+      "Выберите цель, например меньше игр. Fini понемногу снижает лимит и раз в неделю показывает итог.",
+    ),
+    "tourParentFiniTitle": MessageLookupByLibrary.simpleMessage("Fini"),
     "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
-      "Добавляйте настоящие подарки. Когда ребёнок просит подарок, монеты резервируются, пока вы не вручите его или не отклоните запрос.",
+      "Настоящие подарки, на которые ребёнок копит монеты: мороженое, кино, прогулка.",
     ),
     "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Подарки"),
     "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
-      "Установите дневной бюджет экранного времени и правила для приложений. Вы решаете, можно ли покупать дополнительное время за монеты.",
+      "Время в день и правила для приложений. Зелёный «+» ставит лимит приложению.",
     ),
     "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Лимиты"),
+    "tourParentMapBody": MessageLookupByLibrary.simpleMessage(
+      "Где сейчас ребёнок. Добавьте дом или школу, и придёт уведомление, когда он на месте.",
+    ),
+    "tourParentMapTitle": MessageLookupByLibrary.simpleMessage("Карта"),
     "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
-      "Сюда попадают выполненные задания и запросы на подарки. Подтвердите задание, чтобы начислить монеты, или сначала откройте его.",
+      "Здесь ждут выполненные задания и просьбы. Примите, и монеты уйдут ребёнку.",
     ),
-    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
-      "Нужно проверить",
-    ),
+    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage("Проверить"),
     "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Создавайте задания, назначайте награду в монетах и проверяйте работу ребёнка.",
+      "Дела и уроки за монеты. Ребёнок отмечает, вы проверяете.",
     ),
     "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Задания"),
     "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Здесь видно экранное время, задания, серию дней и монеты каждого ребёнка.",
+      "Экранное время, задания и монеты ребёнка на одном экране.",
     ),
-    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage(
-      "Ваша главная страница",
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Сегодня"),
+    "tourReplay": MessageLookupByLibrary.simpleMessage(
+      "Показать подсказки ещё раз",
     ),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Пропустить"),
     "tourStep": m264,

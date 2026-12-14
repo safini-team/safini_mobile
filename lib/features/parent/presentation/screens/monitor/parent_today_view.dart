@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:safini/features/onboarding/first_run_tour.dart'
+    show TourTargets;
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_shadows.dart';
@@ -481,7 +483,10 @@ class _Header extends StatelessWidget {
           : Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (map != null) ...[map, const SizedBox(width: 10)],
+                if (map != null) ...[
+                  KeyedSubtree(key: TourTargets.map, child: map),
+                  const SizedBox(width: 10),
+                ],
                 if (onOpenNotifications != null) ...[
                   Semantics(
                     identifier: QaIds.openNotifications,

@@ -3375,59 +3375,72 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "todaysQuests": MessageLookupByLibrary.simpleMessage("Missões de hoje"),
     "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
-      "Adicione um amigo com o ID Safini de 6 dígitos e veja como ele está indo.",
+      "Adicione um amigo pelo ID Safini de 6 dígitos.",
     ),
     "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage(
       "Seus amigos",
     ),
     "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
-      "Deixe o avatar do seu jeito e veja seu progresso aqui.",
+      "Seu avatar, nível e medalhas.",
     ),
     "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Seu espaço"),
     "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
-      "Use moedas em tempo extra de app, itens de avatar ou presentes de verdade. Seu responsável cuida dos pedidos de presente.",
+      "Troque moedas por tempo de jogo, roupas do avatar ou presentes.",
     ),
     "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage(
       "Gaste suas moedas",
     ),
     "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Termine uma tarefa e envie ao seu responsável. As moedas chegam depois da aprovação.",
+      "Faça a tarefa, segure o botão e ganhe moedas quando seus pais conferirem.",
     ),
     "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage("Suas tarefas"),
     "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Veja seu tempo, moedas, sequência e o que fazer agora. Seu responsável também vê quais apps você usa.",
+      "Seu tempo, moedas e próxima tarefa. Seus pais veem quais apps você usa.",
     ),
     "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
       "Sua página de hoje",
     ),
     "tourDone": MessageLookupByLibrary.simpleMessage("Entendi"),
     "tourNext": MessageLookupByLibrary.simpleMessage("Próximo"),
+    "tourParentAddBody": MessageLookupByLibrary.simpleMessage(
+      "O «+» verde adiciona uma tarefa. Fica sempre no canto inferior direito.",
+    ),
+    "tourParentAddTitle": MessageLookupByLibrary.simpleMessage("Adicionar"),
     "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
-      "Adicione crianças e conecte os celulares aqui. Sua lista de configuração fica em Hoje até você terminar.",
+      "Adicione a criança, conecte o celular, convide o outro responsável. As configurações ficam aqui.",
     ),
     "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Família"),
+    "tourParentFiniBody": MessageLookupByLibrary.simpleMessage(
+      "Escolha uma meta, como menos jogos. Fini baixa o limite aos poucos e mostra o resumo toda semana.",
+    ),
+    "tourParentFiniTitle": MessageLookupByLibrary.simpleMessage("Fini"),
     "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
-      "Adicione presentes de verdade para a criança juntar moedas. Quando ela pede, as moedas ficam reservadas até você marcar como entregue ou recusar.",
+      "Presentes de verdade para juntar moedas: sorvete, cinema, passeio.",
     ),
     "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Presentes"),
     "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
-      "Defina um orçamento diário de tela e regras por app. Você escolhe se as moedas compram tempo extra.",
+      "Tempo por dia e regras por app. O «+» verde limita um app.",
     ),
     "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Limites"),
+    "tourParentMapBody": MessageLookupByLibrary.simpleMessage(
+      "Onde a criança está agora. Adicione casa ou escola e receba um aviso na chegada.",
+    ),
+    "tourParentMapTitle": MessageLookupByLibrary.simpleMessage("Mapa"),
     "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
-      "Tarefas concluídas e pedidos de presente chegam aqui. Aprove uma tarefa para pagar as moedas, ou veja de perto antes.",
+      "Tarefas feitas e pedidos esperam aqui. Aceite e as moedas vão para a criança.",
     ),
     "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
-      "Precisa da sua revisão",
+      "Para conferir",
     ),
     "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Crie tarefas, escolha as moedas de prêmio e revise o que a criança envia.",
+      "Tarefas e lições por moedas. A criança marca, você confere.",
     ),
     "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Tarefas"),
     "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Veja aqui o tempo de tela, tarefas, sequência e moedas de cada criança hoje.",
+      "Tempo de tela, tarefas e moedas da criança num só lugar.",
     ),
-    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Seu painel"),
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Hoje"),
+    "tourReplay": MessageLookupByLibrary.simpleMessage("Mostrar dicas de novo"),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Pular tour"),
     "tourStep": m264,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage(

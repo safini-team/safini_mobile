@@ -4,6 +4,7 @@ import 'package:safini/core/di/injection.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:safini/features/onboarding/first_run_tour.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/app/locale_cubit.dart';
 import 'package:safini/core/theme/app_colors.dart';
@@ -236,6 +237,13 @@ class ChildMeSettings extends StatelessWidget {
                     AppIcons.chevronRight(),
                   ],
                 ),
+              ),
+              DsRow(
+                key: const ValueKey('me-replay-tips'),
+                title: s.tourReplay,
+                verticalPadding: 15,
+                onTap: () => FirstRunTour.replay.value++,
+                trailing: AppIcons.chevronRight(),
               ),
               DsRow(
                 title: s.privacyPolicy,

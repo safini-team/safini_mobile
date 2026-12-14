@@ -3248,61 +3248,70 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "todaysQuests": MessageLookupByLibrary.simpleMessage("Today\'s Quests"),
     "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
-      "Add a friend with their 6-digit Safini ID and see how they are doing.",
+      "Add a friend by their 6-digit Safini ID.",
     ),
     "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage(
       "Your friends",
     ),
     "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
-      "Make your avatar yours and check your progress here.",
+      "Your avatar, level and badges.",
     ),
     "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Your space"),
     "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
-      "Use coins for extra app time, avatar items, or real gifts. Your parent handles gift requests.",
+      "Trade coins for game time, avatar clothes or real gifts.",
     ),
     "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage(
       "Spend your coins",
     ),
     "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Finish a task and send it to your parent. Coins arrive after they approve it.",
+      "Do a task, hold the button, and get coins once your parent checks.",
     ),
     "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage("Your tasks"),
     "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
-      "See your time, coins, streak, and what to do next. Your parent can also see which apps you use.",
+      "Your time, coins and next task. Your parents see which apps you use.",
     ),
     "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
       "Your Today page",
     ),
     "tourDone": MessageLookupByLibrary.simpleMessage("Got it"),
     "tourNext": MessageLookupByLibrary.simpleMessage("Next"),
+    "tourParentAddBody": MessageLookupByLibrary.simpleMessage(
+      "The green + adds a new task. It is always here, at the bottom right.",
+    ),
+    "tourParentAddTitle": MessageLookupByLibrary.simpleMessage("Add"),
     "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
-      "Add children and connect their phones here. Your setup checklist stays on Today until you\'re ready.",
+      "Add a child, connect their phone, invite the second parent. Settings are here too.",
     ),
     "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Family"),
+    "tourParentFiniBody": MessageLookupByLibrary.simpleMessage(
+      "Pick a goal, like fewer games. Fini lowers the limit step by step and reports each week.",
+    ),
+    "tourParentFiniTitle": MessageLookupByLibrary.simpleMessage("Fini"),
     "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
-      "Add real gifts your child can save for. When they ask, coins are held until you mark the gift given or decline it.",
+      "Real gifts the child saves coins for: ice cream, cinema, a day out.",
     ),
     "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Gifts"),
     "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
-      "Set a daily screen time budget and app rules. You choose whether coins can buy extra time.",
+      "Time a day and rules for each app. The green + limits an app.",
     ),
     "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Limits"),
+    "tourParentMapBody": MessageLookupByLibrary.simpleMessage(
+      "Where your child is now. Add home or school, and you get a note when they arrive.",
+    ),
+    "tourParentMapTitle": MessageLookupByLibrary.simpleMessage("Map"),
     "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
-      "Finished tasks and gift requests land here. Approve a task to pay its coins, or look closer first.",
+      "Done tasks and asks wait here. Accept, and the coins go to the child.",
     ),
-    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
-      "Needs your review",
-    ),
+    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage("To check"),
     "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Create tasks, choose their coin rewards, and review what your child submits.",
+      "Chores and homework for coins. The child marks them, you check.",
     ),
     "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Tasks"),
     "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
-      "See today\'s screen time, tasks, streak, and coin balance for each child here.",
+      "Screen time, tasks and coins of your child at a glance.",
     ),
-    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage(
-      "Your dashboard",
-    ),
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Today"),
+    "tourReplay": MessageLookupByLibrary.simpleMessage("Show tips again"),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Skip tour"),
     "tourStep": m264,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage(

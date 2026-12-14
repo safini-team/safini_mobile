@@ -13,6 +13,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 enum TourRole { parent, child }
 
+/// Things the parent tour points at besides the tabs.
+abstract final class TourTargets {
+  static final map = GlobalKey(debugLabel: 'tour-map');
+  static final addTask = GlobalKey(debugLabel: 'tour-add-task');
+}
+
+/// One stop of the parent tour: the tab it opens and what it lights up.
+enum _ParentStop { today, review, map, tasks, add, limits, gifts, fini, family }
+
 /// A short, account-scoped walk through the actual tabs. The parent setup
 /// checklist remains on Today; this only explains where things live.
 class FirstRunTour extends StatefulWidget {
@@ -43,6 +52,9 @@ class FirstRunTour extends StatefulWidget {
   final VoidCallback? onOpenGifts;
   final Widget child;
 
+  /// "Show tips again" bumps this; the tour starts over from Today.
+  static final replay = ValueNotifier<int>(0);
+
   @override
   State<FirstRunTour> createState() => _FirstRunTourState();
 }
@@ -51,12 +63,34 @@ class _FirstRunTourState extends State<FirstRunTour> {
   int? _step;
   String? _checkedUserId;
 
-  int get _total => widget.role == TourRole.parent ? 6 : 5;
+  int get _total =>
+      widget.role == TourRole.parent ? _ParentStop.values.length : 5;
+
+  /// The parent tour grew from 6 stops to 9 (map, +, Fini). Its progress has
+  /// its own key so an account that finished the old one is left alone.
+  String get _progressKey =>
+      widget.role == TourRole.parent ? 'parent2' : widget.role.name;
+
 
   @override
   void initState() {
     super.initState();
+    FirstRunTour.replay.addListener(_replay);
     WidgetsBinding.instance.addPostFrameCallback((_) => _startIfNeeded());
+  }
+
+  @override
+  void dispose() {
+    FirstRunTour.replay.removeListener(_replay);
+    super.dispose();
+  }
+
+  void _replay() {
+    if (!mounted) return;
+    widget.onSelectTab(0);
+    setState(() => _step = 0);
+    _save(0);
+    _showStep(0);
   }
 
   @override
@@ -83,7 +117,12 @@ class _FirstRunTourState extends State<FirstRunTour> {
       return;
     }
     _checkedUserId = userId;
-    final saved = getIt<OnboardingStore>().tourStep(widget.role.name, userId);
+    final store = getIt<OnboardingStore>();
+    if (widget.role == TourRole.parent) {
+      final old = store.tourStep(TourRole.parent.name, userId);
+      if (old != null && old >= 6) return;
+    }
+    final saved = store.tourStep(_progressKey, userId);
     if (saved != null && saved >= _total) return;
     if (saved == null && !_recentAccount()) return;
     final step = (saved ?? 0).clamp(0, _total - 1);
@@ -106,13 +145,14 @@ class _FirstRunTourState extends State<FirstRunTour> {
   }
 
   void _showStep(int step) {
-    if (widget.role == TourRole.parent && step == 4) {
+    if (widget.role == TourRole.parent &&
+        _ParentStop.values[step] == _ParentStop.gifts) {
       widget.onOpenGifts?.call();
     } else {
       widget.onSelectTab(_tabFor(step));
     }
     if (widget.role == TourRole.parent &&
-        step == 1 &&
+        _ParentStop.values[step] == _ParentStop.review &&
         widget.reviewKey != null) {
       _revealReview();
     }
@@ -122,9 +162,9 @@ class _FirstRunTourState extends State<FirstRunTour> {
     // The setup checklist can push review below the fold on a new account,
     // and Today may still be loading. Keep looking until the section exists.
     final deadline = DateTime.now().add(const Duration(seconds: 12));
-    while (mounted && _step == 1 && DateTime.now().isBefore(deadline)) {
+    while (mounted && _step == _ParentStop.review.index && DateTime.now().isBefore(deadline)) {
       await Future<void>.delayed(const Duration(milliseconds: 300));
-      if (!mounted || _step != 1) return;
+      if (!mounted || _step != _ParentStop.review.index) return;
       final target = widget.reviewKey?.currentContext;
       if (target == null || !target.mounted) continue;
       await Scrollable.ensureVisible(
@@ -133,20 +173,30 @@ class _FirstRunTourState extends State<FirstRunTour> {
         duration: const Duration(milliseconds: 350),
         curve: Curves.easeInOut,
       );
-      if (mounted && _step == 1) setState(() {});
+      if (mounted && _step == _ParentStop.review.index) setState(() {});
       return;
     }
   }
 
   int _tabFor(int step) => widget.role == TourRole.parent
-      ? switch (step) {
-          0 || 1 => 0,
-          2 => 1,
-          3 || 4 => 2,
-          // Family, after Fini (SAF-271).
-          _ => 4,
+      ? switch (_ParentStop.values[step]) {
+          _ParentStop.today || _ParentStop.review || _ParentStop.map => 0,
+          _ParentStop.tasks || _ParentStop.add => 1,
+          _ParentStop.limits || _ParentStop.gifts => 2,
+          _ParentStop.fini => 3,
+          _ParentStop.family => 4,
         }
       : step;
+
+  /// What a stop lights up instead of its tab, when it is on screen.
+  GlobalKey? _focusKey(int step) => widget.role != TourRole.parent
+      ? null
+      : switch (_ParentStop.values[step]) {
+          _ParentStop.review => widget.reviewKey,
+          _ParentStop.map => TourTargets.map,
+          _ParentStop.add => TourTargets.addTask,
+          _ => null,
+        };
 
   void _advance() {
     final next = _step! + 1;
@@ -167,7 +217,7 @@ class _FirstRunTourState extends State<FirstRunTour> {
   void _save(int step) {
     final userId = widget.userId;
     if (userId != null) {
-      getIt<OnboardingStore>().saveTourStep(widget.role.name, userId, step);
+      getIt<OnboardingStore>().saveTourStep(_progressKey, userId, step);
     }
   }
 
@@ -183,9 +233,7 @@ class _FirstRunTourState extends State<FirstRunTour> {
               builder: (context, constraints) {
                 final size = constraints.biggest;
                 final bar = _rectFor(widget.tabBarKey, context);
-                final review = step == 1 && widget.role == TourRole.parent
-                    ? _rectFor(widget.reviewKey, context)
-                    : null;
+                final review = _rectFor(_focusKey(step), context);
                 // The tabs share the bar's width minus its side padding.
                 final viewPadding = MediaQuery.viewPaddingOf(context);
                 final rowLeft =
@@ -313,13 +361,25 @@ class _TourCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = S.of(context);
     final (title, body) = role == TourRole.parent
-        ? switch (step) {
-            0 => (s.tourParentTodayTitle, s.tourParentTodayBody),
-            1 => (s.tourParentReviewTitle, s.tourParentReviewBody),
-            2 => (s.tourParentTasksTitle, s.tourParentTasksBody),
-            3 => (s.tourParentLimitsTitle, s.tourParentLimitsBody),
-            4 => (s.tourParentGiftsTitle, s.tourParentGiftsBody),
-            _ => (s.tourParentFamilyTitle, s.tourParentFamilyBody),
+        ? switch (_ParentStop.values[step]) {
+            _ParentStop.today => (s.tourParentTodayTitle, s.tourParentTodayBody),
+            _ParentStop.review => (
+              s.tourParentReviewTitle,
+              s.tourParentReviewBody,
+            ),
+            _ParentStop.map => (s.tourParentMapTitle, s.tourParentMapBody),
+            _ParentStop.tasks => (s.tourParentTasksTitle, s.tourParentTasksBody),
+            _ParentStop.add => (s.tourParentAddTitle, s.tourParentAddBody),
+            _ParentStop.limits => (
+              s.tourParentLimitsTitle,
+              s.tourParentLimitsBody,
+            ),
+            _ParentStop.gifts => (s.tourParentGiftsTitle, s.tourParentGiftsBody),
+            _ParentStop.fini => (s.tourParentFiniTitle, s.tourParentFiniBody),
+            _ParentStop.family => (
+              s.tourParentFamilyTitle,
+              s.tourParentFamilyBody,
+            ),
           }
         : switch (step) {
             0 => (s.tourChildTodayTitle, s.tourChildTodayBody),

@@ -3400,66 +3400,75 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bugungi topshiriqlar",
     ),
     "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
-      "Doʻstingni 6 xonali Safini ID orqali qoʻsh va u qanday ketayotganini koʻr.",
+      "Do‘stingni 6 xonali Safini ID orqali qo‘sh.",
     ),
     "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage(
       "Doʻstlaring",
     ),
     "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
-      "Bu yerda avataringni bezat va yutuqlaringni koʻr.",
+      "Avataring, darajang va nishonlaring.",
     ),
     "tourChildMeTitle": MessageLookupByLibrary.simpleMessage(
       "Shaxsiy sahifang",
     ),
     "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
-      "Tangalarni qoʻshimcha ilova vaqti, avatar buyumlari yoki sovgʻalarga sarfla. Sovgʻa soʻrovini ota-onang koʻradi.",
+      "Tangalarni o‘yin vaqti, avatar kiyimi yoki sovg‘aga almashtir.",
     ),
     "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage(
       "Tangalaringni sarfla",
     ),
     "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Topshiriqni bajarib ota-onangga yubor. Ular tasdiqlagach tangalar keladi.",
+      "Vazifani bajar, tugmani bos, ota-ona tekshirgach tanga ol.",
     ),
     "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage(
       "Topshiriqlaring",
     ),
     "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Vaqting, tangalaring, ketma-ket kunlaring va keyingi ishing shu yerda. Ota-onang qaysi ilovalardan foydalanganingni ham koʻra oladi.",
+      "Vaqting, tangalaring va keyingi vazifang. Ota-onang qaysi ilovalardan foydalanishingni ko‘radi.",
     ),
     "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
       "Bugungi sahifang",
     ),
     "tourDone": MessageLookupByLibrary.simpleMessage("Tushunarli"),
     "tourNext": MessageLookupByLibrary.simpleMessage("Keyingi"),
+    "tourParentAddBody": MessageLookupByLibrary.simpleMessage(
+      "Yashil «+» yangi vazifa qo‘shadi. U doim pastda o‘ngda.",
+    ),
+    "tourParentAddTitle": MessageLookupByLibrary.simpleMessage("Qo‘shish"),
     "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
-      "Bu yerda bolalarni qoʻshing va telefonlarini ulang. Sozlash roʻyxati Bosh sahifada qoladi.",
+      "Bola qo‘shing, telefonini ulang, ikkinchi ota-onani taklif qiling. Sozlamalar ham shu yerda.",
     ),
     "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Oila"),
+    "tourParentFiniBody": MessageLookupByLibrary.simpleMessage(
+      "Maqsad tanlang, masalan kamroq o‘yin. Fini limitni asta kamaytiradi va har hafta natija ko‘rsatadi.",
+    ),
+    "tourParentFiniTitle": MessageLookupByLibrary.simpleMessage("Fini"),
     "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
-      "Bola yigʻishi mumkin boʻlgan haqiqiy sovgʻalarni qoʻshing. Soʻrov kelganda tangalar sovgʻani berguningizcha yoki rad etguningizcha band boʻladi.",
+      "Bola tanga yig‘adigan haqiqiy sovg‘alar: muzqaymoq, kino, sayr.",
     ),
-    "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Sovgʻalar"),
+    "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Sovg‘alar"),
     "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
-      "Kunlik ekran vaqtini va ilova qoidalarini belgilang. Tangalar evaziga qoʻshimcha vaqt olish mumkinligini siz tanlaysiz.",
+      "Kunlik vaqt va ilovalar qoidalari. Yashil «+» ilovaga limit qo‘yadi.",
     ),
-    "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Cheklovlar"),
+    "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Limitlar"),
+    "tourParentMapBody": MessageLookupByLibrary.simpleMessage(
+      "Bola hozir qayerda. Uy yoki maktabni qo‘shing, yetib kelganda xabar keladi.",
+    ),
+    "tourParentMapTitle": MessageLookupByLibrary.simpleMessage("Xarita"),
     "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
-      "Bajarilgan topshiriqlar va sovgʻa soʻrovlari shu yerga keladi. Tangalarni berish uchun topshiriqni tasdiqlang yoki avval batafsil koʻring.",
+      "Bajarilgan vazifalar va so‘rovlar shu yerda. Qabul qiling, tangalar bolaga o‘tadi.",
     ),
-    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
-      "Tekshirish kerak",
-    ),
+    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage("Tekshirish"),
     "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Topshiriq yarating, tanga mukofotini belgilang va bolaning ishini tekshiring.",
+      "Tangalar uchun uy ishlari va darslar. Bola belgilaydi, siz tekshirasiz.",
     ),
-    "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage(
-      "Topshiriqlar",
-    ),
+    "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Vazifalar"),
     "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Bu yerda har bir bolaning ekran vaqti, topshiriqlari, ketma-ket kunlari va tangalarini koʻrasiz.",
+      "Bolaning ekran vaqti, vazifalari va tangalari bir ekranda.",
     ),
-    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage(
-      "Bosh sahifangiz",
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Bugun"),
+    "tourReplay": MessageLookupByLibrary.simpleMessage(
+      "Maslahatlarni qayta ko‘rsatish",
     ),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Oʻtkazib yuborish"),
     "tourStep": m264,

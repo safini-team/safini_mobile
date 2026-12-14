@@ -3326,57 +3326,70 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "todaysQuests": MessageLookupByLibrary.simpleMessage("Bugünün görevleri"),
     "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
-      "6 haneli Safini kimliğiyle arkadaş ekle ve neler yaptığını gör.",
+      "Arkadaşını 6 haneli Safini kimliğiyle ekle.",
     ),
     "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage(
       "Arkadaşların",
     ),
     "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
-      "Avatarını kendine göre yap ve ilerlemeni burada gör.",
+      "Avatarın, seviyen ve rozetlerin.",
     ),
     "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Senin alanın"),
     "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
-      "Jetonları ekstra uygulama süresi, avatar eşyaları ya da gerçek hediyeler için kullan. Hediye isteklerine ebeveynin bakar.",
+      "Jetonları oyun süresine, avatar kıyafetine veya hediyeye çevir.",
     ),
     "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage(
       "Jetonlarını harca",
     ),
     "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Bir görevi bitir ve ebeveynine gönder. Jetonlar onayladıktan sonra gelir.",
+      "Görevi yap, düğmeyi basılı tut, ailen kontrol edince jeton al.",
     ),
     "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage("Görevlerin"),
     "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Süreni, jetonlarını, serini ve sıradaki işi gör. Ebeveynin hangi uygulamaları kullandığını da görebilir.",
+      "Süren, jetonların ve sıradaki görevin. Ailen hangi uygulamaları kullandığını görür.",
     ),
     "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage("Bugün sayfan"),
     "tourDone": MessageLookupByLibrary.simpleMessage("Anladım"),
     "tourNext": MessageLookupByLibrary.simpleMessage("İleri"),
+    "tourParentAddBody": MessageLookupByLibrary.simpleMessage(
+      "Yeşil «+» yeni görev ekler. Hep sağ altta durur.",
+    ),
+    "tourParentAddTitle": MessageLookupByLibrary.simpleMessage("Ekle"),
     "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
-      "Çocukları ekleyin ve telefonlarını burada bağlayın. Kurulum listeniz hazır olana kadar Bugün\'de kalır.",
+      "Çocuk ekle, telefonunu bağla, diğer ebeveyni davet et. Ayarlar da burada.",
     ),
     "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Aile"),
+    "tourParentFiniBody": MessageLookupByLibrary.simpleMessage(
+      "Bir hedef seç, örneğin daha az oyun. Fini limiti azar azar düşürür ve her hafta sonucu gösterir.",
+    ),
+    "tourParentFiniTitle": MessageLookupByLibrary.simpleMessage("Fini"),
     "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
-      "Çocuğunuzun biriktirebileceği gerçek hediyeler ekleyin. İstediğinde, siz verildi deyene ya da reddedene kadar jetonlar ayrılır.",
+      "Çocuğun jeton biriktirdiği gerçek hediyeler: dondurma, sinema, gezi.",
     ),
     "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Hediyeler"),
     "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
-      "Günlük ekran süresi bütçesi ve uygulama kuralları koyun. Jetonla ekstra süre alınıp alınamayacağını siz seçin.",
+      "Günlük süre ve uygulama kuralları. Yeşil «+» bir uygulamaya limit koyar.",
     ),
     "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Limitler"),
+    "tourParentMapBody": MessageLookupByLibrary.simpleMessage(
+      "Çocuğun şu an nerede. Ev ya da okul ekle, varınca bildirim gelir.",
+    ),
+    "tourParentMapTitle": MessageLookupByLibrary.simpleMessage("Harita"),
     "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
-      "Biten görevler ve hediye istekleri buraya gelir. Jetonu ödemek için görevi onaylayın ya da önce yakından bakın.",
+      "Biten görevler ve istekler burada. Onayla, jetonlar çocuğa gider.",
     ),
-    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
-      "İncelemeniz gerekiyor",
-    ),
+    "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage("Kontrol et"),
     "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Görev oluşturun, jeton ödüllerini seçin ve çocuğunuzun gönderdiklerini inceleyin.",
+      "Jeton için işler ve ödevler. Çocuk işaretler, sen kontrol edersin.",
     ),
     "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Görevler"),
     "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Her çocuğun bugünkü ekran süresini, görevlerini, serisini ve jeton bakiyesini burada görün.",
+      "Çocuğunun ekran süresi, görevleri ve jetonları tek ekranda.",
     ),
-    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Paneliniz"),
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Bugün"),
+    "tourReplay": MessageLookupByLibrary.simpleMessage(
+      "İpuçlarını yeniden göster",
+    ),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Turu atla"),
     "tourStep": m264,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage("Şimdi ödeme yok"),

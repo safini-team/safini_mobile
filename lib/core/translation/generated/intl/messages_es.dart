@@ -3354,57 +3354,70 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "todaysQuests": MessageLookupByLibrary.simpleMessage("Misiones de hoy"),
     "tourChildFriendsBody": MessageLookupByLibrary.simpleMessage(
-      "Añade a un amigo con su ID de Safini de 6 dígitos y mira cómo le va.",
+      "Añade a un amigo con su ID de Safini de 6 dígitos.",
     ),
     "tourChildFriendsTitle": MessageLookupByLibrary.simpleMessage("Tus amigos"),
     "tourChildMeBody": MessageLookupByLibrary.simpleMessage(
-      "Haz tuyo tu avatar y mira tu progreso aquí.",
+      "Tu avatar, nivel e insignias.",
     ),
     "tourChildMeTitle": MessageLookupByLibrary.simpleMessage("Tu espacio"),
     "tourChildStoreBody": MessageLookupByLibrary.simpleMessage(
-      "Usa monedas para tiempo extra de apps, objetos de avatar o regalos de verdad. Tu padre o madre gestiona los pedidos de regalos.",
+      "Cambia monedas por tiempo de juego, ropa de avatar o regalos.",
     ),
     "tourChildStoreTitle": MessageLookupByLibrary.simpleMessage(
       "Gasta tus monedas",
     ),
     "tourChildTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Termina una tarea y envíasela a tu padre o madre. Las monedas llegan cuando la aprueba.",
+      "Haz la tarea, mantén el botón y recibe monedas cuando tu padre revise.",
     ),
     "tourChildTasksTitle": MessageLookupByLibrary.simpleMessage("Tus tareas"),
     "tourChildTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Mira tu tiempo, monedas, racha y lo siguiente que toca. Tu padre o madre también ve qué apps usas.",
+      "Tu tiempo, monedas y siguiente tarea. Tus padres ven qué apps usas.",
     ),
     "tourChildTodayTitle": MessageLookupByLibrary.simpleMessage(
       "Tu página de hoy",
     ),
     "tourDone": MessageLookupByLibrary.simpleMessage("Entendido"),
     "tourNext": MessageLookupByLibrary.simpleMessage("Siguiente"),
+    "tourParentAddBody": MessageLookupByLibrary.simpleMessage(
+      "El «+» verde añade una tarea. Siempre está abajo a la derecha.",
+    ),
+    "tourParentAddTitle": MessageLookupByLibrary.simpleMessage("Añadir"),
     "tourParentFamilyBody": MessageLookupByLibrary.simpleMessage(
-      "Añade hijos y conecta sus teléfonos aquí. Tu lista de configuración sigue en Hoy hasta que termines.",
+      "Añade un hijo, conecta su teléfono, invita al otro padre. Los ajustes también están aquí.",
     ),
     "tourParentFamilyTitle": MessageLookupByLibrary.simpleMessage("Familia"),
+    "tourParentFiniBody": MessageLookupByLibrary.simpleMessage(
+      "Elige un objetivo, como menos juegos. Fini baja el límite poco a poco y resume cada semana.",
+    ),
+    "tourParentFiniTitle": MessageLookupByLibrary.simpleMessage("Fini"),
     "tourParentGiftsBody": MessageLookupByLibrary.simpleMessage(
-      "Añade regalos de verdad para que tu hijo ahorre. Cuando los pide, las monedas se reservan hasta que lo marques como entregado o lo rechaces.",
+      "Regalos reales por los que ahorra: helado, cine, un paseo.",
     ),
     "tourParentGiftsTitle": MessageLookupByLibrary.simpleMessage("Regalos"),
     "tourParentLimitsBody": MessageLookupByLibrary.simpleMessage(
-      "Fija un presupuesto diario de pantalla y reglas por app. Tú decides si las monedas compran tiempo extra.",
+      "Tiempo al día y reglas por app. El «+» verde limita una app.",
     ),
     "tourParentLimitsTitle": MessageLookupByLibrary.simpleMessage("Límites"),
+    "tourParentMapBody": MessageLookupByLibrary.simpleMessage(
+      "Dónde está tu hijo ahora. Añade casa o escuela y te avisamos al llegar.",
+    ),
+    "tourParentMapTitle": MessageLookupByLibrary.simpleMessage("Mapa"),
     "tourParentReviewBody": MessageLookupByLibrary.simpleMessage(
-      "Aquí llegan las tareas terminadas y los pedidos de regalos. Aprueba una tarea para pagar sus monedas o mírala antes.",
+      "Aquí esperan las tareas hechas y las peticiones. Acepta y las monedas van al niño.",
     ),
     "tourParentReviewTitle": MessageLookupByLibrary.simpleMessage(
-      "Pendiente de revisar",
+      "Por revisar",
     ),
     "tourParentTasksBody": MessageLookupByLibrary.simpleMessage(
-      "Crea tareas, elige cuántas monedas dan y revisa lo que envía tu hijo.",
+      "Tareas y deberes por monedas. El niño las marca, tú revisas.",
     ),
     "tourParentTasksTitle": MessageLookupByLibrary.simpleMessage("Tareas"),
     "tourParentTodayBody": MessageLookupByLibrary.simpleMessage(
-      "Aquí ves el tiempo de pantalla, tareas, racha y monedas de cada hijo hoy.",
+      "Tiempo de pantalla, tareas y monedas de tu hijo de un vistazo.",
     ),
-    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Tu panel"),
+    "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Hoy"),
+    "tourReplay": MessageLookupByLibrary.simpleMessage("Ver consejos otra vez"),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Saltar"),
     "tourStep": m264,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage(

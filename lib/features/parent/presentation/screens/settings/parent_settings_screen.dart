@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:safini/features/onboarding/first_run_tour.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:safini/core/di/injection.dart';
@@ -136,6 +137,16 @@ class ParentSettingsScreen extends StatelessWidget {
                               ],
                             ),
                           ),
+                        ),
+                        DsRow(
+                          key: const ValueKey('settings-replay-tips'),
+                          onTap: () {
+                            Navigator.of(context).popUntil((r) => r.isFirst);
+                            FirstRunTour.replay.value++;
+                          },
+                          title: s.tourReplay,
+                          verticalPadding: 15,
+                          trailing: AppIcons.chevronRight(),
                         ),
                         DsRow(
                           onTap: () => openPrivacyPolicy(context),

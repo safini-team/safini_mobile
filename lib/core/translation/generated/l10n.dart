@@ -7064,40 +7064,40 @@ class S {
     return Intl.message('Got it', name: 'tourDone', desc: '', args: []);
   }
 
-  /// `Your dashboard`
+  /// `Today`
   String get tourParentTodayTitle {
     return Intl.message(
-      'Your dashboard',
+      'Today',
       name: 'tourParentTodayTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `See today's screen time, tasks, streak, and coin balance for each child here.`
+  /// `Screen time, tasks and coins of your child at a glance.`
   String get tourParentTodayBody {
     return Intl.message(
-      'See today\'s screen time, tasks, streak, and coin balance for each child here.',
+      'Screen time, tasks and coins of your child at a glance.',
       name: 'tourParentTodayBody',
       desc: '',
       args: [],
     );
   }
 
-  /// `Needs your review`
+  /// `To check`
   String get tourParentReviewTitle {
     return Intl.message(
-      'Needs your review',
+      'To check',
       name: 'tourParentReviewTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `Finished tasks and gift requests land here. Approve a task to pay its coins, or look closer first.`
+  /// `Done tasks and asks wait here. Accept, and the coins go to the child.`
   String get tourParentReviewBody {
     return Intl.message(
-      'Finished tasks and gift requests land here. Approve a task to pay its coins, or look closer first.',
+      'Done tasks and asks wait here. Accept, and the coins go to the child.',
       name: 'tourParentReviewBody',
       desc: '',
       args: [],
@@ -7114,10 +7114,10 @@ class S {
     );
   }
 
-  /// `Create tasks, choose their coin rewards, and review what your child submits.`
+  /// `Chores and homework for coins. The child marks them, you check.`
   String get tourParentTasksBody {
     return Intl.message(
-      'Create tasks, choose their coin rewards, and review what your child submits.',
+      'Chores and homework for coins. The child marks them, you check.',
       name: 'tourParentTasksBody',
       desc: '',
       args: [],
@@ -7134,10 +7134,10 @@ class S {
     );
   }
 
-  /// `Set a daily screen time budget and app rules. You choose whether coins can buy extra time.`
+  /// `Time a day and rules for each app. The green + limits an app.`
   String get tourParentLimitsBody {
     return Intl.message(
-      'Set a daily screen time budget and app rules. You choose whether coins can buy extra time.',
+      'Time a day and rules for each app. The green + limits an app.',
       name: 'tourParentLimitsBody',
       desc: '',
       args: [],
@@ -7154,10 +7154,10 @@ class S {
     );
   }
 
-  /// `Add real gifts your child can save for. When they ask, coins are held until you mark the gift given or decline it.`
+  /// `Real gifts the child saves coins for: ice cream, cinema, a day out.`
   String get tourParentGiftsBody {
     return Intl.message(
-      'Add real gifts your child can save for. When they ask, coins are held until you mark the gift given or decline it.',
+      'Real gifts the child saves coins for: ice cream, cinema, a day out.',
       name: 'tourParentGiftsBody',
       desc: '',
       args: [],
@@ -7174,10 +7174,10 @@ class S {
     );
   }
 
-  /// `Add children and connect their phones here. Your setup checklist stays on Today until you're ready.`
+  /// `Add a child, connect their phone, invite the second parent. Settings are here too.`
   String get tourParentFamilyBody {
     return Intl.message(
-      'Add children and connect their phones here. Your setup checklist stays on Today until you\'re ready.',
+      'Add a child, connect their phone, invite the second parent. Settings are here too.',
       name: 'tourParentFamilyBody',
       desc: '',
       args: [],
@@ -7194,10 +7194,10 @@ class S {
     );
   }
 
-  /// `See your time, coins, streak, and what to do next. Your parent can also see which apps you use.`
+  /// `Your time, coins and next task. Your parents see which apps you use.`
   String get tourChildTodayBody {
     return Intl.message(
-      'See your time, coins, streak, and what to do next. Your parent can also see which apps you use.',
+      'Your time, coins and next task. Your parents see which apps you use.',
       name: 'tourChildTodayBody',
       desc: '',
       args: [],
@@ -7214,10 +7214,10 @@ class S {
     );
   }
 
-  /// `Finish a task and send it to your parent. Coins arrive after they approve it.`
+  /// `Do a task, hold the button, and get coins once your parent checks.`
   String get tourChildTasksBody {
     return Intl.message(
-      'Finish a task and send it to your parent. Coins arrive after they approve it.',
+      'Do a task, hold the button, and get coins once your parent checks.',
       name: 'tourChildTasksBody',
       desc: '',
       args: [],
@@ -7234,10 +7234,10 @@ class S {
     );
   }
 
-  /// `Use coins for extra app time, avatar items, or real gifts. Your parent handles gift requests.`
+  /// `Trade coins for game time, avatar clothes or real gifts.`
   String get tourChildStoreBody {
     return Intl.message(
-      'Use coins for extra app time, avatar items, or real gifts. Your parent handles gift requests.',
+      'Trade coins for game time, avatar clothes or real gifts.',
       name: 'tourChildStoreBody',
       desc: '',
       args: [],
@@ -7254,10 +7254,10 @@ class S {
     );
   }
 
-  /// `Add a friend with their 6-digit Safini ID and see how they are doing.`
+  /// `Add a friend by their 6-digit Safini ID.`
   String get tourChildFriendsBody {
     return Intl.message(
-      'Add a friend with their 6-digit Safini ID and see how they are doing.',
+      'Add a friend by their 6-digit Safini ID.',
       name: 'tourChildFriendsBody',
       desc: '',
       args: [],
@@ -7274,10 +7274,10 @@ class S {
     );
   }
 
-  /// `Make your avatar yours and check your progress here.`
+  /// `Your avatar, level and badges.`
   String get tourChildMeBody {
     return Intl.message(
-      'Make your avatar yours and check your progress here.',
+      'Your avatar, level and badges.',
       name: 'tourChildMeBody',
       desc: '',
       args: [],
@@ -13602,6 +13602,66 @@ class S {
     return Intl.message(
       'Sign in as a child',
       name: 'introEnterAsChild',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Map`
+  String get tourParentMapTitle {
+    return Intl.message('Map', name: 'tourParentMapTitle', desc: '', args: []);
+  }
+
+  /// `Where your child is now. Add home or school, and you get a note when they arrive.`
+  String get tourParentMapBody {
+    return Intl.message(
+      'Where your child is now. Add home or school, and you get a note when they arrive.',
+      name: 'tourParentMapBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add`
+  String get tourParentAddTitle {
+    return Intl.message('Add', name: 'tourParentAddTitle', desc: '', args: []);
+  }
+
+  /// `The green + adds a new task. It is always here, at the bottom right.`
+  String get tourParentAddBody {
+    return Intl.message(
+      'The green + adds a new task. It is always here, at the bottom right.',
+      name: 'tourParentAddBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini`
+  String get tourParentFiniTitle {
+    return Intl.message(
+      'Fini',
+      name: 'tourParentFiniTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a goal, like fewer games. Fini lowers the limit step by step and reports each week.`
+  String get tourParentFiniBody {
+    return Intl.message(
+      'Pick a goal, like fewer games. Fini lowers the limit step by step and reports each week.',
+      name: 'tourParentFiniBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show tips again`
+  String get tourReplay {
+    return Intl.message(
+      'Show tips again',
+      name: 'tourReplay',
       desc: '',
       args: [],
     );
