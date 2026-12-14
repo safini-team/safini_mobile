@@ -170,7 +170,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m65(name) => "Sent a note to ${name}";
 
-  static String m66(app, category) => "Moved ${app} to ${category}";
+  static String m66(app, category) => "${app} → ${category}";
 
   static String m67(app, category) => "Added ${app} to ${category}";
 
@@ -190,7 +190,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m75(name) => "Turn Fini back on for ${name}";
 
-  static String m76(minutes) => "Up to ${minutes} min a day, once";
+  static String m76(minutes) =>
+      "Up to ${minutes} min a day when the child tried hard";
 
   static String m77(name) =>
       "Pick a goal for ${name} and I\'ll take it from here.";
@@ -1247,10 +1248,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "familyLabel": MessageLookupByLibrary.simpleMessage("Family"),
     "finiActAlone": MessageLookupByLibrary.simpleMessage(
-      "Let Fini act on its own",
+      "Fini acts on his own",
     ),
     "finiActAloneSub": MessageLookupByLibrary.simpleMessage(
-      "Off: every change waits for you as a card",
+      "Off: Fini asks you before every step",
     ),
     "finiActivity": MessageLookupByLibrary.simpleMessage("Activity"),
     "finiActivityEmpty": MessageLookupByLibrary.simpleMessage(
@@ -1387,26 +1388,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiResultUndone": MessageLookupByLibrary.simpleMessage("Undone"),
     "finiResumeFor": m75,
     "finiRuleLower": MessageLookupByLibrary.simpleMessage(
-      "Lower limits on the plan",
+      "Lower the limit bit by bit",
     ),
     "finiRuleLowerSub": MessageLookupByLibrary.simpleMessage(
-      "Never faster than the pace you chose",
+      "Every Monday, as in the plan",
     ),
-    "finiRulePhoto": MessageLookupByLibrary.simpleMessage("Check photo proof"),
+    "finiRulePhoto": MessageLookupByLibrary.simpleMessage("Check task photos"),
     "finiRulePhotoSub": MessageLookupByLibrary.simpleMessage(
-      "Approves only a clear photo; otherwise asks you",
+      "A clear photo is approved, otherwise Fini asks you",
     ),
     "finiRuleSort": MessageLookupByLibrary.simpleMessage("Sort new apps"),
     "finiRuleSortSub": MessageLookupByLibrary.simpleMessage(
-      "A new game gets a limit right away",
+      "A new game falls under the games limit at once",
     ),
-    "finiRuleTime": MessageLookupByLibrary.simpleMessage("Give extra time"),
+    "finiRuleTime": MessageLookupByLibrary.simpleMessage("Give bonus time"),
     "finiRuleTimeSub": m76,
     "finiRuleUsage": MessageLookupByLibrary.simpleMessage(
-      "Approve tasks with app proof",
+      "Check tasks done in apps",
     ),
     "finiRuleUsageSub": MessageLookupByLibrary.simpleMessage(
-      "Duolingo 10 min done? Paid. Undo for 24 h",
+      "10 minutes in Duolingo, coins come on their own",
     ),
     "finiStatusNoGoals": m77,
     "finiStatusOnTrack": m78,

@@ -8811,40 +8811,40 @@ class S {
     return Intl.message('On its own', name: 'finiOnItsOwn', desc: '', args: []);
   }
 
-  /// `Let Fini act on its own`
+  /// `Fini acts on his own`
   String get finiActAlone {
     return Intl.message(
-      'Let Fini act on its own',
+      'Fini acts on his own',
       name: 'finiActAlone',
       desc: '',
       args: [],
     );
   }
 
-  /// `Off: every change waits for you as a card`
+  /// `Off: Fini asks you before every step`
   String get finiActAloneSub {
     return Intl.message(
-      'Off: every change waits for you as a card',
+      'Off: Fini asks you before every step',
       name: 'finiActAloneSub',
       desc: '',
       args: [],
     );
   }
 
-  /// `Lower limits on the plan`
+  /// `Lower the limit bit by bit`
   String get finiRuleLower {
     return Intl.message(
-      'Lower limits on the plan',
+      'Lower the limit bit by bit',
       name: 'finiRuleLower',
       desc: '',
       args: [],
     );
   }
 
-  /// `Never faster than the pace you chose`
+  /// `Every Monday, as in the plan`
   String get finiRuleLowerSub {
     return Intl.message(
-      'Never faster than the pace you chose',
+      'Every Monday, as in the plan',
       name: 'finiRuleLowerSub',
       desc: '',
       args: [],
@@ -8861,70 +8861,70 @@ class S {
     );
   }
 
-  /// `A new game gets a limit right away`
+  /// `A new game falls under the games limit at once`
   String get finiRuleSortSub {
     return Intl.message(
-      'A new game gets a limit right away',
+      'A new game falls under the games limit at once',
       name: 'finiRuleSortSub',
       desc: '',
       args: [],
     );
   }
 
-  /// `Approve tasks with app proof`
+  /// `Check tasks done in apps`
   String get finiRuleUsage {
     return Intl.message(
-      'Approve tasks with app proof',
+      'Check tasks done in apps',
       name: 'finiRuleUsage',
       desc: '',
       args: [],
     );
   }
 
-  /// `Duolingo 10 min done? Paid. Undo for 24 h`
+  /// `10 minutes in Duolingo, coins come on their own`
   String get finiRuleUsageSub {
     return Intl.message(
-      'Duolingo 10 min done? Paid. Undo for 24 h',
+      '10 minutes in Duolingo, coins come on their own',
       name: 'finiRuleUsageSub',
       desc: '',
       args: [],
     );
   }
 
-  /// `Check photo proof`
+  /// `Check task photos`
   String get finiRulePhoto {
     return Intl.message(
-      'Check photo proof',
+      'Check task photos',
       name: 'finiRulePhoto',
       desc: '',
       args: [],
     );
   }
 
-  /// `Approves only a clear photo; otherwise asks you`
+  /// `A clear photo is approved, otherwise Fini asks you`
   String get finiRulePhotoSub {
     return Intl.message(
-      'Approves only a clear photo; otherwise asks you',
+      'A clear photo is approved, otherwise Fini asks you',
       name: 'finiRulePhotoSub',
       desc: '',
       args: [],
     );
   }
 
-  /// `Give extra time`
+  /// `Give bonus time`
   String get finiRuleTime {
     return Intl.message(
-      'Give extra time',
+      'Give bonus time',
       name: 'finiRuleTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `Up to {minutes} min a day, once`
+  /// `Up to {minutes} min a day when the child tried hard`
   String finiRuleTimeSub(Object minutes) {
     return Intl.message(
-      'Up to $minutes min a day, once',
+      'Up to $minutes min a day when the child tried hard',
       name: 'finiRuleTimeSub',
       desc: '',
       args: [minutes],
@@ -10208,10 +10208,10 @@ class S {
     );
   }
 
-  /// `Moved {app} to {category}`
+  /// `{app} → {category}`
   String finiDidMoveApp(Object app, Object category) {
     return Intl.message(
-      'Moved $app to $category',
+      '$app → $category',
       name: 'finiDidMoveApp',
       desc: '',
       args: [app, category],

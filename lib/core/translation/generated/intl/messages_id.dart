@@ -169,7 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m65(name) => "Mengirim catatan ke ${name}";
 
-  static String m66(app, category) => "Memindahkan ${app} ke ${category}";
+  static String m66(app, category) => "${app} → ${category}";
 
   static String m67(app, category) => "Menambahkan ${app} ke ${category}";
 
@@ -189,7 +189,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m75(name) => "Aktifkan lagi Fini untuk ${name}";
 
-  static String m76(minutes) => "Maksimal ${minutes} mnt per hari, sekali";
+  static String m76(minutes) =>
+      "Hingga ${minutes} menit sehari jika anak berusaha";
 
   static String m77(name) => "Pilih target untuk ${name}, sisanya biar saya.";
 
@@ -1279,10 +1280,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "familyLabel": MessageLookupByLibrary.simpleMessage("Keluarga"),
     "finiActAlone": MessageLookupByLibrary.simpleMessage(
-      "Biarkan Fini bertindak sendiri",
+      "Fini bertindak sendiri",
     ),
     "finiActAloneSub": MessageLookupByLibrary.simpleMessage(
-      "Mati: setiap perubahan menunggu Anda sebagai kartu",
+      "Mati: Fini bertanya sebelum tiap langkah",
     ),
     "finiActivity": MessageLookupByLibrary.simpleMessage("Aktivitas"),
     "finiActivityEmpty": MessageLookupByLibrary.simpleMessage(
@@ -1429,28 +1430,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiResultUndone": MessageLookupByLibrary.simpleMessage("Diurungkan"),
     "finiResumeFor": m75,
     "finiRuleLower": MessageLookupByLibrary.simpleMessage(
-      "Turunkan batas sesuai rencana",
+      "Turunkan batas sedikit demi sedikit",
     ),
     "finiRuleLowerSub": MessageLookupByLibrary.simpleMessage(
-      "Tidak pernah lebih cepat dari tempo pilihan Anda",
+      "Tiap Senin, sesuai rencana",
     ),
-    "finiRulePhoto": MessageLookupByLibrary.simpleMessage("Periksa bukti foto"),
+    "finiRulePhoto": MessageLookupByLibrary.simpleMessage("Periksa foto tugas"),
     "finiRulePhotoSub": MessageLookupByLibrary.simpleMessage(
-      "Hanya menyetujui foto yang jelas; jika tidak, bertanya ke Anda",
+      "Foto jelas disetujui, kalau tidak Fini bertanya",
     ),
     "finiRuleSort": MessageLookupByLibrary.simpleMessage(
-      "Kelompokkan aplikasi baru",
+      "Urutkan aplikasi baru",
     ),
     "finiRuleSortSub": MessageLookupByLibrary.simpleMessage(
-      "Gim baru langsung mendapat batas",
+      "Game baru langsung masuk batas game",
     ),
-    "finiRuleTime": MessageLookupByLibrary.simpleMessage("Beri waktu tambahan"),
+    "finiRuleTime": MessageLookupByLibrary.simpleMessage("Beri waktu bonus"),
     "finiRuleTimeSub": m76,
     "finiRuleUsage": MessageLookupByLibrary.simpleMessage(
-      "Setujui tugas dengan bukti aplikasi",
+      "Periksa tugas di aplikasi",
     ),
     "finiRuleUsageSub": MessageLookupByLibrary.simpleMessage(
-      "Duolingo 10 mnt selesai? Dibayar. Bisa diurungkan 24 jam",
+      "10 menit di Duolingo, koin datang sendiri",
     ),
     "finiStatusNoGoals": m77,
     "finiStatusOnTrack": m78,

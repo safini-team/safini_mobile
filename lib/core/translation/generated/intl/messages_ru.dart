@@ -169,7 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m65(name) => "Записка для ${name}";
 
-  static String m66(app, category) => "${app} перенесено в «${category}»";
+  static String m66(app, category) => "${app} → ${category}";
 
   static String m67(app, category) => "${app} теперь в «${category}»";
 
@@ -190,7 +190,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m75(name) => "Снова включить Fini для ${name}";
 
-  static String m76(minutes) => "До ${minutes} мин в день, один раз";
+  static String m76(minutes) =>
+      "До ${minutes} мин в день, если ребёнок старался";
 
   static String m77(name) => "Выберите цель для ${name}, дальше я сам.";
 
@@ -1273,7 +1274,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "familyLabel": MessageLookupByLibrary.simpleMessage("Семья"),
     "finiActAlone": MessageLookupByLibrary.simpleMessage("Fini действует сам"),
     "finiActAloneSub": MessageLookupByLibrary.simpleMessage(
-      "Выкл.: каждое изменение ждёт вас карточкой",
+      "Если выключить, Fini будет спрашивать вас о каждом шаге",
     ),
     "finiActivity": MessageLookupByLibrary.simpleMessage("Активность"),
     "finiActivityEmpty": MessageLookupByLibrary.simpleMessage(
@@ -1414,30 +1415,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiResultUndone": MessageLookupByLibrary.simpleMessage("Отменено"),
     "finiResumeFor": m75,
     "finiRuleLower": MessageLookupByLibrary.simpleMessage(
-      "Снижать лимиты по плану",
+      "Понемногу снижать лимит",
     ),
     "finiRuleLowerSub": MessageLookupByLibrary.simpleMessage(
-      "Не быстрее выбранного темпа",
+      "Каждый понедельник, как в плане",
     ),
-    "finiRulePhoto": MessageLookupByLibrary.simpleMessage("Проверять фото"),
+    "finiRulePhoto": MessageLookupByLibrary.simpleMessage(
+      "Проверять фото заданий",
+    ),
     "finiRulePhotoSub": MessageLookupByLibrary.simpleMessage(
-      "Одобряет только чёткое фото, иначе спросит вас",
+      "Чёткое фото одобрит сам, иначе спросит вас",
     ),
     "finiRuleSort": MessageLookupByLibrary.simpleMessage(
-      "Распределять новые приложения",
+      "Сортировать новые приложения",
     ),
     "finiRuleSortSub": MessageLookupByLibrary.simpleMessage(
-      "Новая игра сразу получает лимит",
+      "Новая игра сразу попадёт под лимит игр",
     ),
     "finiRuleTime": MessageLookupByLibrary.simpleMessage(
-      "Давать дополнительное время",
+      "Дарить бонусное время",
     ),
     "finiRuleTimeSub": m76,
     "finiRuleUsage": MessageLookupByLibrary.simpleMessage(
-      "Одобрять задания по данным приложений",
+      "Сам проверять задания в приложениях",
     ),
     "finiRuleUsageSub": MessageLookupByLibrary.simpleMessage(
-      "Duolingo 10 мин сделано? Оплачено. Отмена 24 ч",
+      "10 минут в Duolingo, и монеты придут сами",
     ),
     "finiStatusNoGoals": m77,
     "finiStatusOnTrack": m78,

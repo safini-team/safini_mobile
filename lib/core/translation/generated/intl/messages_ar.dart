@@ -168,7 +168,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m65(name) => "أرسل ملاحظة إلى ${name}";
 
-  static String m66(app, category) => "نقل ${app} إلى ${category}";
+  static String m66(app, category) => "${app} → ${category}";
 
   static String m67(app, category) => "أضاف ${app} إلى ${category}";
 
@@ -188,7 +188,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m75(name) => "إعادة تشغيل Fini لـ${name}";
 
-  static String m76(minutes) => "حتى ${minutes} د يوميًا، مرة واحدة";
+  static String m76(minutes) => "حتى ${minutes} دقيقة يوميًا إذا اجتهد الطفل";
 
   static String m77(name) => "اختر هدفًا لـ${name} وسأتولى الباقي.";
 
@@ -1233,11 +1233,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "أنشئ مساحة عائلتك وادعُ أطفالك ليبدؤوا بكسب وقت الشاشة.",
     ),
     "familyLabel": MessageLookupByLibrary.simpleMessage("العائلة"),
-    "finiActAlone": MessageLookupByLibrary.simpleMessage(
-      "دع Fini يتصرّف بمفرده",
-    ),
+    "finiActAlone": MessageLookupByLibrary.simpleMessage("Fini يتصرف بنفسه"),
     "finiActAloneSub": MessageLookupByLibrary.simpleMessage(
-      "إيقاف: كل تغيير ينتظرك كبطاقة",
+      "عند الإيقاف يسألك Fini قبل كل خطوة",
     ),
     "finiActivity": MessageLookupByLibrary.simpleMessage("النشاط"),
     "finiActivityEmpty": MessageLookupByLibrary.simpleMessage(
@@ -1367,29 +1365,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiResultUndone": MessageLookupByLibrary.simpleMessage("تم التراجع"),
     "finiResumeFor": m75,
-    "finiRuleLower": MessageLookupByLibrary.simpleMessage(
-      "خفض الحدود حسب الخطة",
-    ),
+    "finiRuleLower": MessageLookupByLibrary.simpleMessage("خفض الحد تدريجيًا"),
     "finiRuleLowerSub": MessageLookupByLibrary.simpleMessage(
-      "ليس أسرع أبدًا من الوتيرة التي اخترتها",
+      "كل يوم اثنين كما في الخطة",
     ),
-    "finiRulePhoto": MessageLookupByLibrary.simpleMessage("فحص الصورة"),
+    "finiRulePhoto": MessageLookupByLibrary.simpleMessage(
+      "التحقق من صور المهام",
+    ),
     "finiRulePhotoSub": MessageLookupByLibrary.simpleMessage(
-      "يوافق على الصورة الواضحة فقط؛ وإلا يسألك",
+      "يوافق على الصورة الواضحة وإلا يسألك",
     ),
     "finiRuleSort": MessageLookupByLibrary.simpleMessage(
-      "تصنيف التطبيقات الجديدة",
+      "ترتيب التطبيقات الجديدة",
     ),
     "finiRuleSortSub": MessageLookupByLibrary.simpleMessage(
-      "تحصل اللعبة الجديدة على حد فورًا",
+      "اللعبة الجديدة تدخل حد الألعاب فورًا",
     ),
     "finiRuleTime": MessageLookupByLibrary.simpleMessage("منح وقت إضافي"),
     "finiRuleTimeSub": m76,
     "finiRuleUsage": MessageLookupByLibrary.simpleMessage(
-      "الموافقة على المهام بدليل من التطبيق",
+      "التحقق من المهام في التطبيقات",
     ),
     "finiRuleUsageSub": MessageLookupByLibrary.simpleMessage(
-      "أنجز 10 د من Duolingo؟ دُفعت. يمكن التراجع خلال 24 ساعة",
+      "10 دقائق في Duolingo والعملات تصل وحدها",
     ),
     "finiStatusNoGoals": m77,
     "finiStatusOnTrack": m78,

@@ -169,7 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m65(name) => "Notiz an ${name} gesendet";
 
-  static String m66(app, category) => "${app} nach ${category} verschoben";
+  static String m66(app, category) => "${app} → ${category}";
 
   static String m67(app, category) => "${app} zu ${category} hinzugefügt";
 
@@ -190,7 +190,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m75(name) => "Fini für ${name} wieder an";
 
-  static String m76(minutes) => "Bis ${minutes} Min. pro Tag, einmal";
+  static String m76(minutes) =>
+      "Bis ${minutes} Min. am Tag, wenn sich das Kind bemüht hat";
 
   static String m77(name) => "Wähle ein Ziel für ${name}, den Rest mache ich.";
 
@@ -1280,11 +1281,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Lege deinen Familienbereich an und lade deine Kinder ein, Bildschirmzeit zu verdienen.",
     ),
     "familyLabel": MessageLookupByLibrary.simpleMessage("Familie"),
-    "finiActAlone": MessageLookupByLibrary.simpleMessage(
-      "Fini selbst handeln lassen",
-    ),
+    "finiActAlone": MessageLookupByLibrary.simpleMessage("Fini handelt selbst"),
     "finiActAloneSub": MessageLookupByLibrary.simpleMessage(
-      "Aus: Jede Änderung wartet als Karte auf dich",
+      "Aus: Fini fragt dich vor jedem Schritt",
     ),
     "finiActivity": MessageLookupByLibrary.simpleMessage("Aktivität"),
     "finiActivityEmpty": MessageLookupByLibrary.simpleMessage(
@@ -1437,28 +1436,30 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "finiResumeFor": m75,
     "finiRuleLower": MessageLookupByLibrary.simpleMessage(
-      "Limits nach Plan senken",
+      "Limit Schritt für Schritt senken",
     ),
     "finiRuleLowerSub": MessageLookupByLibrary.simpleMessage(
-      "Nie schneller als dein gewähltes Tempo",
+      "Jeden Montag, wie im Plan",
     ),
     "finiRulePhoto": MessageLookupByLibrary.simpleMessage(
-      "Foto-Nachweis prüfen",
+      "Aufgabenfotos prüfen",
     ),
     "finiRulePhotoSub": MessageLookupByLibrary.simpleMessage(
-      "Gibt nur klare Fotos frei, sonst fragt er dich",
+      "Ein klares Foto bestätigt er, sonst fragt er dich",
     ),
-    "finiRuleSort": MessageLookupByLibrary.simpleMessage("Neue Apps einordnen"),
+    "finiRuleSort": MessageLookupByLibrary.simpleMessage(
+      "Neue Apps einsortieren",
+    ),
     "finiRuleSortSub": MessageLookupByLibrary.simpleMessage(
-      "Ein neues Spiel bekommt sofort ein Limit",
+      "Ein neues Spiel fällt gleich unters Spiele-Limit",
     ),
-    "finiRuleTime": MessageLookupByLibrary.simpleMessage("Extrazeit geben"),
+    "finiRuleTime": MessageLookupByLibrary.simpleMessage("Bonuszeit schenken"),
     "finiRuleTimeSub": m76,
     "finiRuleUsage": MessageLookupByLibrary.simpleMessage(
-      "Aufgaben mit App-Nachweis freigeben",
+      "Aufgaben in Apps selbst prüfen",
     ),
     "finiRuleUsageSub": MessageLookupByLibrary.simpleMessage(
-      "10 Min. Duolingo? Bezahlt. 24 Std. rückgängig",
+      "10 Minuten Duolingo, die Münzen kommen von selbst",
     ),
     "finiStatusNoGoals": m77,
     "finiStatusOnTrack": m78,

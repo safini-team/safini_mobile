@@ -171,7 +171,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m65(name) => "${name} үчүн кат жөнөтүлдү";
 
-  static String m66(app, category) => "${app} «${category}» тобуна которулду";
+  static String m66(app, category) => "${app} → ${category}";
 
   static String m67(app, category) => "${app} «${category}» тобуна кошулду";
 
@@ -192,7 +192,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m75(name) => "${name} үчүн Fini\'ни кайра күйгүзүү";
 
-  static String m76(minutes) => "Күнүнө бир жолу ${minutes} мүнөткө чейин";
+  static String m76(minutes) =>
+      "Бала аракет кылса, күнүнө ${minutes} мүнөткө чейин";
 
   static String m77(name) =>
       "${name} үчүн максат тандаңыз, калганын мен жасайм.";
@@ -1280,10 +1281,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "familyLabel": MessageLookupByLibrary.simpleMessage("Үй-бүлө"),
     "finiActAlone": MessageLookupByLibrary.simpleMessage(
-      "Fini өзү аракет кылсын",
+      "Fini өзү аракет кылат",
     ),
     "finiActAloneSub": MessageLookupByLibrary.simpleMessage(
-      "Өчүк: ар бир өзгөртүү сизди карточкада күтөт",
+      "Өчүрсөңүз, Fini ар бир кадамда сизден сурайт",
     ),
     "finiActivity": MessageLookupByLibrary.simpleMessage("Аракеттер"),
     "finiActivityEmpty": MessageLookupByLibrary.simpleMessage(
@@ -1436,32 +1437,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "finiResultUndone": MessageLookupByLibrary.simpleMessage("Жокко чыгарылды"),
     "finiResumeFor": m75,
     "finiRuleLower": MessageLookupByLibrary.simpleMessage(
-      "План боюнча лимиттерди азайтуу",
+      "Лимитти акырындап азайтуу",
     ),
     "finiRuleLowerSub": MessageLookupByLibrary.simpleMessage(
-      "Сиз тандаган темптен тез эмес",
+      "Ар дүйшөмбү, пландагыдай",
     ),
     "finiRulePhoto": MessageLookupByLibrary.simpleMessage(
-      "Сүрөт далилин текшерүү",
+      "Тапшырма сүрөттөрүн текшерүү",
     ),
     "finiRulePhotoSub": MessageLookupByLibrary.simpleMessage(
-      "Так сүрөттү гана макулдайт, болбосо сизден сурайт",
+      "Так сүрөттү өзү бекитет, болбосо сизден сурайт",
     ),
     "finiRuleSort": MessageLookupByLibrary.simpleMessage(
-      "Жаңы колдонмолорду бөлүштүрүү",
+      "Жаңы колдонмолорду иреттөө",
     ),
     "finiRuleSortSub": MessageLookupByLibrary.simpleMessage(
-      "Жаңы оюн дароо лимит алат",
+      "Жаңы оюн дароо оюндар лимитине кирет",
     ),
-    "finiRuleTime": MessageLookupByLibrary.simpleMessage(
-      "Кошумча убакыт берүү",
-    ),
+    "finiRuleTime": MessageLookupByLibrary.simpleMessage("Бонус убакыт берүү"),
     "finiRuleTimeSub": m76,
     "finiRuleUsage": MessageLookupByLibrary.simpleMessage(
-      "Колдонмо далили менен тапшырмаларды макулдоо",
+      "Колдонмодогу тапшырмаларды өзү текшерүү",
     ),
     "finiRuleUsageSub": MessageLookupByLibrary.simpleMessage(
-      "Duolingo 10 мүн бүттүбү? Төлөндү. 24 саат жокко чыгарса болот",
+      "Duolingo’до 10 мүнөт, тыйындар өзү келет",
     ),
     "finiStatusNoGoals": m77,
     "finiStatusOnTrack": m78,
