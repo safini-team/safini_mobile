@@ -1645,5 +1645,7 @@
   "budgetCardHint": "На все приложения с лимитом вместе",
   "allAppsButton": "Все приложения",
   "storeEmptyNow": "Пока здесь пусто",
+  "splashTagline": "Экранное время без ссор",
+  "splashGoodNight": "Спокойной ночи",
   "closedModeTurnOff": "Выключить"
 }

@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/config/supabase_config.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_typography.dart';
+import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
 import 'package:safini/features/intro/after_sign_in.dart';
@@ -13,6 +14,9 @@ import 'package:safini/features/intro/after_sign_in.dart';
 @RoutePage()
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  /// Night from 21:00 to 7:00 on the phone's clock: Fini sleeps.
+  static bool isNight(DateTime now) => now.hour >= 21 || now.hour < 7;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -115,36 +119,90 @@ class _SplashScreenState extends State<SplashScreen>
   Future<void> _routeByAccountType(String? accountType) =>
       routeSignedIn(context, accountType);
 
+  static const _dayGround = Color(0xFFF7F5F0);
+  static const _nightGround = Color(0xFF0E3A2E);
+
   @override
   Widget build(BuildContext context) {
+    final night = SplashScreen.isNight(DateTime.now());
     return BlocListener<AuthSessionCubit, AuthSessionState>(
       listener: (context, state) {
         _navigateIfReady();
       },
       child: Scaffold(
-        // Same ground as the iOS launch screen, so the handoff does not flash.
-        backgroundColor: AppColors.bgParent,
-        body: Center(
-          child: FadeTransition(
-            opacity: _fadeAnimation,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+        backgroundColor: night ? _nightGround : _dayGround,
+        body: LayoutBuilder(
+          builder: (context, box) {
+            final h = box.maxHeight;
+            return Stack(
+              fit: StackFit.expand,
               children: [
-                ScaleTransition(
-                  scale: _scaleAnimation,
-                  // Fini alone - the wordmark is right below in the Text.
-                  child: const Image(
-                    image: AssetImage('assets/logo/safini-mascot.png'),
-                    width: 132,
-                    height: 132,
-                    fit: BoxFit.contain,
+                // Antarctica, drawn once for day and once for night.
+                Image.asset(
+                  night
+                      ? 'assets/splash/antarctica_night.png'
+                      : 'assets/splash/antarctica_day.png',
+                  fit: BoxFit.cover,
+                  alignment: Alignment.bottomCenter,
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: h * (night ? 0.625 : 0.525),
+                  height: h * (night ? 0.17 : 0.27),
+                  child: FadeTransition(
+                    opacity: _fadeAnimation,
+                    child: ScaleTransition(
+                      scale: _scaleAnimation,
+                      alignment: Alignment.bottomCenter,
+                      child: Image.asset(
+                        night
+                            ? 'assets/mascot/fini-sleep-zzz.png'
+                            : 'assets/mascot/fini-wave.png',
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(height: 20),
-                const Text('Safini', style: AppText.title2),
+                Positioned(
+                  left: 24,
+                  right: 24,
+                  top: h * 0.83,
+                  child: FadeTransition(
+                    opacity: _fadeAnimation,
+                    child: Column(
+                      children: [
+                        Text(
+                          'Safini',
+                          style: AppText.title2.copyWith(
+                            fontSize: 40,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: -1,
+                            color: night
+                                ? AppColors.primaryTint
+                                : AppColors.primary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          night
+                              ? S.of(context).splashGoodNight
+                              : S.of(context).splashTagline,
+                          textAlign: TextAlign.center,
+                          style: AppText.meta.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: night
+                                ? AppColors.primaryPale
+                                : AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ],
-            ),
-          ),
+            );
+          },
         ),
       ),
     );

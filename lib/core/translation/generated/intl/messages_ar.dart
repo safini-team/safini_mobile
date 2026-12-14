@@ -2950,6 +2950,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "أنفق عملات الوقت",
     ),
+    "splashGoodNight": MessageLookupByLibrary.simpleMessage("تصبح على خير"),
+    "splashTagline": MessageLookupByLibrary.simpleMessage(
+      "وقت الشاشة بلا خلافات",
+    ),
     "statCoins": MessageLookupByLibrary.simpleMessage("العملات"),
     "statDayStreak": MessageLookupByLibrary.simpleMessage("أيام متتالية"),
     "statTasksDone": MessageLookupByLibrary.simpleMessage("مهام منجزة"),

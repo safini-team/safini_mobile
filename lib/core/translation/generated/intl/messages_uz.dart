@@ -3145,6 +3145,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Vaqt tangalaringni sarfla",
     ),
+    "splashGoodNight": MessageLookupByLibrary.simpleMessage("Xayrli tun"),
+    "splashTagline": MessageLookupByLibrary.simpleMessage(
+      "Janjalsiz ekran vaqti",
+    ),
     "statCoins": MessageLookupByLibrary.simpleMessage("Tanga"),
     "statDayStreak": MessageLookupByLibrary.simpleMessage("Kun ketma-ket"),
     "statTasksDone": MessageLookupByLibrary.simpleMessage("Vazifalar"),

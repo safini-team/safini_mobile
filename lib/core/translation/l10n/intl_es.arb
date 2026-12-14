@@ -1507,5 +1507,7 @@
   "budgetCardHint": "Para todas las apps con límite, en total",
   "allAppsButton": "Todas las apps",
   "storeEmptyNow": "Aún no hay nada",
+  "splashTagline": "Tiempo de pantalla sin peleas",
+  "splashGoodNight": "Buenas noches",
   "closedModeTurnOff": "Desactivar"
 }

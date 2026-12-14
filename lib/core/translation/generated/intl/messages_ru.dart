@@ -3054,6 +3054,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Потратьте свои монеты времени",
     ),
+    "splashGoodNight": MessageLookupByLibrary.simpleMessage("Спокойной ночи"),
+    "splashTagline": MessageLookupByLibrary.simpleMessage(
+      "Экранное время без ссор",
+    ),
     "statCoins": MessageLookupByLibrary.simpleMessage("Монет"),
     "statDayStreak": MessageLookupByLibrary.simpleMessage("Дней подряд"),
     "statTasksDone": MessageLookupByLibrary.simpleMessage("Заданий"),

@@ -3189,6 +3189,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Dépense tes Pièces de Temps",
     ),
+    "splashGoodNight": MessageLookupByLibrary.simpleMessage("Bonne nuit"),
+    "splashTagline": MessageLookupByLibrary.simpleMessage(
+      "Le temps d’écran sans disputes",
+    ),
     "statCoins": MessageLookupByLibrary.simpleMessage("Pièces"),
     "statDayStreak": MessageLookupByLibrary.simpleMessage("Série"),
     "statTasksDone": MessageLookupByLibrary.simpleMessage("Tâches faites"),

@@ -1765,6 +1765,8 @@
   "budgetCardHint": "For all apps with a limit, together",
   "allAppsButton": "All apps",
   "storeEmptyNow": "Nothing here yet",
+  "splashTagline": "Screen time without fights",
+  "splashGoodNight": "Good night",
   "closedModeTurnOff": "Turn off",
   "@closedModeTurnOff": {"description": "Closed app mode (SAF-369)."}
 }

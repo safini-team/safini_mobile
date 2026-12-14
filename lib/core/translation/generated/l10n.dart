@@ -13557,6 +13557,26 @@ class S {
     );
   }
 
+  /// `Screen time without fights`
+  String get splashTagline {
+    return Intl.message(
+      'Screen time without fights',
+      name: 'splashTagline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good night`
+  String get splashGoodNight {
+    return Intl.message(
+      'Good night',
+      name: 'splashGoodNight',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Turn off`
   String get closedModeTurnOff {
     return Intl.message(
