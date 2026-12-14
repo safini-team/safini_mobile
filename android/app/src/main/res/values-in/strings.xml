@@ -104,6 +104,13 @@
     <string name="block_asked_title">Menunggu jawaban</string>
     <string name="block_asked_body">Orang tuamu sudah menerima permintaanmu. %1$s terbuka begitu mereka mengizinkan.</string>
     <string name="block_ask_coins_body">Orang tuamu belum menjawab. Kamu bisa membuka %1$s sebentar dengan koin.</string>
+    <string name="block_ask_declined_title">Belum sekarang</string>
+    <plurals name="block_ask_declined_body">
+        <item quantity="other">Orang tuamu bilang tidak. Kamu bisa minta %d kali lagi hari ini.</item>
+    </plurals>
+    <string name="block_ask_again">Minta lagi</string>
+    <string name="block_ask_closed_title">Tutup sampai besok</string>
+    <string name="block_ask_closed_body">Hari ini orang tuamu bilang tidak. Besok kamu bisa minta lagi.</string>
     <string name="block_ask_limit">Tunggu dulu jawaban untuk permintaanmu yang lain.</string>
     <plurals name="block_ask_wait">
         <item quantity="other">Bisa dibuka dengan koin dalam %d mnt</item>

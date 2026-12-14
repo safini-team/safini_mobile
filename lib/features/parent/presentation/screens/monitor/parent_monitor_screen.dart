@@ -62,6 +62,7 @@ Future<void> refreshParentToday({
   required ParentTasksCubit tasks,
   SignoutAsksCubit? signouts,
 }) async {
+  closedModeTodayRefresh.value++;
   await Future.wait([
     monitor.loadMonitorData(),
     asks.load(),

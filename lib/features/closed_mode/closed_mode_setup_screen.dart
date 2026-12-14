@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/app_icons/app_icon_tile.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -20,6 +21,7 @@ Future<bool> openClosedModeSetup(
   required String childId,
   required String childName,
   bool editing = false,
+  bool editAnswers = false,
   ClosedModeApi? api,
 }) async {
   final done = await Navigator.of(context).push<bool>(
@@ -29,6 +31,7 @@ Future<bool> openClosedModeSetup(
         childId: childId,
         childName: childName,
         editing: editing,
+        editAnswers: editAnswers,
         api: api ?? getIt<ClosedModeApi>(),
       ),
     ),
@@ -49,6 +52,7 @@ class ClosedModeSetupScreen extends StatefulWidget {
     required this.childName,
     required this.api,
     this.editing = false,
+    this.editAnswers = false,
   });
 
   final String childId;
@@ -58,12 +62,20 @@ class ClosedModeSetupScreen extends StatefulWidget {
   /// The mode is already on: start at the apps and close after saving.
   final bool editing;
 
+  /// With [editing]: start at the apps' answers instead of the essentials.
+  final bool editAnswers;
+
   @override
   State<ClosedModeSetupScreen> createState() => _ClosedModeSetupScreenState();
 }
 
 class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
-  late _Step _step = widget.editing ? _Step.essentials : _Step.choice;
+  late final _Step _first = !widget.editing
+      ? _Step.choice
+      : widget.editAnswers
+      ? _Step.week
+      : _Step.essentials;
+  late _Step _step = _first;
   bool _closedChosen = true;
 
   List<ClosedModeWeekApp>? _apps;
@@ -76,6 +88,10 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
 
   bool _saving = false;
   String? _error;
+
+  /// The review shows one kind of answer, or every app while null.
+  ClosedModeDecisionKind? _filter;
+  bool _filterUndecided = false;
 
   @override
   void initState() {
@@ -90,20 +106,29 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
       if (!mounted) return;
       setState(() {
         _apps = apps;
+        // Switching on, the suggestions start ticked. Once it is on, the list
+        // is what the parent saved: an unticked suggestion stays unticked.
         _essentials
           ..clear()
           ..addAll(
             apps
-                .where((a) => a.essential || a.suggestedEssential)
+                .where(
+                  (a) =>
+                      a.essential || (!widget.editing && a.suggestedEssential),
+                )
                 .map((a) => a.packageName),
           );
         for (final app in apps) {
           final decision = app.decision;
+          final limit = app.currentLimit;
           if (decision != null) {
             _decisions[app.packageName] = (
               decision.kind,
               decision.dailyMinutes,
             );
+          } else if (limit != null) {
+            // Start from the limit the parent already set; saving replaces it.
+            _decisions[app.packageName] = limit.asDecision;
           }
         }
       });
@@ -111,6 +136,14 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
       if (mounted) setState(() => _loadFailed = true);
     }
   }
+
+  /// Two apps with one name (a course and its question bank) are told apart
+  /// by their package name.
+  bool _sharesName(ClosedModeWeekApp app) =>
+      (_apps ?? const <ClosedModeWeekApp>[])
+          .where((a) => a.appName == app.appName)
+          .length >
+      1;
 
   List<ClosedModeWeekApp> get _reviewApps {
     final apps = (_apps ?? const <ClosedModeWeekApp>[])
@@ -158,6 +191,10 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
           }
           _step = _Step.choice;
         case _Step.week:
+          if (_first == _Step.week) {
+            Navigator.of(context).pop(false);
+            return;
+          }
           _step = _Step.essentials;
         case _Step.done:
           Navigator.of(context).pop(true);
@@ -258,8 +295,7 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
     return PopScope(
       canPop:
           !_saving &&
-          (_step == _Step.choice ||
-              (widget.editing && _step == _Step.essentials)),
+          (_step == _Step.choice || (widget.editing && _step == _first)),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
@@ -293,7 +329,9 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
 
   Widget _buildFooter(S s) {
     final waitingForApps =
-        _step == _Step.essentials && _apps == null && !_loadFailed;
+        (_step == _Step.essentials || _step == _Step.week) &&
+        _apps == null &&
+        !_loadFailed;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.gutter,
@@ -318,7 +356,8 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
             key: const ValueKey('closed-mode-next'),
             label: switch (_step) {
               _Step.choice || _Step.essentials => s.closedModeNext,
-              _Step.week => s.closedModeDone,
+              _Step.week =>
+                widget.editing ? s.closedModeSave : s.closedModeDone,
               _Step.done => s.closedModeGotIt,
             },
             busy: _saving,
@@ -415,26 +454,95 @@ class _ClosedModeSetupScreenState extends State<ClosedModeSetupScreen> {
     });
     return DsRow(
       key: ValueKey('closed-mode-essential-${app.packageName}'),
-      leading: _AppGlyph(name: app.appName),
+      leading: _AppGlyph(app: app),
       title: app.appName,
+      subtitle: _sharesName(app) ? app.packageName : null,
       trailing: DsSwitch(value: on, onChanged: toggle),
       onTap: () => toggle(!on),
     );
   }
 
   Widget _buildWeek(S s) {
-    final apps = _reviewApps;
+    if (_apps == null) return _buildEssentials(s);
+    final all = _reviewApps;
+    int count(ClosedModeDecisionKind kind) =>
+        all.where((a) => _decisions[a.packageName]?.$1 == kind).length;
+    final apps = all.where((a) {
+      if (_filterUndecided) return _decisions[a.packageName] == null;
+      final filter = _filter;
+      return filter == null || _decisions[a.packageName]?.$1 == filter;
+    }).toList();
+    Widget chip(String label, bool on, VoidCallback onTap, String key) =>
+        _FilterChip(
+          key: ValueKey('closed-mode-filter-$key'),
+          label: label,
+          selected: on,
+          onTap: onTap,
+        );
+    final none = _filter == null && !_filterUndecided;
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
       children: [
-        Text(s.closedModeWeekTitle(widget.childName), style: AppText.title2),
-        const SizedBox(height: AppSpacing.lg),
+        Text(
+          widget.editAnswers
+              ? s.closedModeAllowedTitle(widget.childName)
+              : s.closedModeWeekTitle(widget.childName),
+          style: AppText.title2,
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          s.closedModeAllowedNote(widget.childName),
+          style: AppText.subtitle,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              chip(
+                '${s.closedModeFilterAll} ${all.length}',
+                none,
+                () => setState(() {
+                  _filter = null;
+                  _filterUndecided = false;
+                }),
+                'all',
+              ),
+              for (final (kind, label) in [
+                (ClosedModeDecisionKind.allow, s.closedModeAllow),
+                (ClosedModeDecisionKind.limit, s.closedModeFilterLimit),
+                (ClosedModeDecisionKind.block, s.closedModeBlock),
+              ])
+                chip(
+                  '$label ${count(kind)}',
+                  _filter == kind,
+                  () => setState(() {
+                    _filter = _filter == kind ? null : kind;
+                    _filterUndecided = false;
+                  }),
+                  kind.name,
+                ),
+              chip(
+                '${s.closedModeOnRequest} '
+                    '${all.where((a) => _decisions[a.packageName] == null).length}',
+                _filterUndecided,
+                () => setState(() {
+                  _filterUndecided = !_filterUndecided;
+                  _filter = null;
+                }),
+                'request',
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
         _Group(
           children: [
             for (final app in apps)
               _WeekRow(
                 key: ValueKey('closed-mode-week-${app.packageName}'),
                 app: app,
+                showPackage: _sharesName(app),
                 decision: _decisions[app.packageName],
                 onAllow: () => setState(
                   () => _decisions[app.packageName] = (
@@ -662,9 +770,11 @@ class _WeekRow extends StatelessWidget {
     required this.onAllow,
     required this.onLimit,
     required this.onBlock,
+    this.showPackage = false,
   });
 
   final ClosedModeWeekApp app;
+  final bool showPackage;
   final (ClosedModeDecisionKind, int?)? decision;
   final VoidCallback onAllow;
   final VoidCallback onLimit;
@@ -689,7 +799,7 @@ class _WeekRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              _AppGlyph(name: app.appName),
+              _AppGlyph(app: app),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -701,10 +811,37 @@ class _WeekRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppText.rowTitle,
                     ),
+                    if (showPackage)
+                      Text(
+                        app.packageName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.metaSm,
+                      ),
                     Text(
-                      s.closedModeWeekTime(formatHm(s, app.weekMinutes)),
-                      style: AppText.metaSm,
+                      '${switch (decision?.$1) {
+                        ClosedModeDecisionKind.allow => s.closedModeAllow,
+                        ClosedModeDecisionKind.limit => s.closedModePerDay(formatHm(s, minutes)),
+                        ClosedModeDecisionKind.block => s.closedModeBlock,
+                        null => s.closedModeOnRequest,
+                      }} · ${s.closedModeWeekTime(formatHm(s, app.weekMinutes))}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.metaSm.copyWith(
+                        color: decision?.$1 == ClosedModeDecisionKind.block
+                            ? AppColors.dangerDeep
+                            : null,
+                      ),
                     ),
+                    if (app.currentLimit case final limit?)
+                      Text(
+                        limit.blocked
+                            ? s.closedModeWeekWasPaused
+                            : s.closedModeWeekWasLimit(
+                                formatHm(s, limit.dailyMinutes),
+                              ),
+                        style: AppText.metaSm,
+                      ),
                   ],
                 ),
               ),
@@ -714,7 +851,9 @@ class _WeekRow extends StatelessWidget {
           DsSegmentedControl(
             labels: [
               s.closedModeAllow,
-              s.closedModePerDay(formatHm(s, minutes)),
+              selected == 1
+                  ? s.closedModePerDay(formatHm(s, minutes))
+                  : s.closedModeFilterLimit,
               s.closedModeBlock,
             ],
             selectedIndex: selected,
@@ -768,22 +907,57 @@ class _Group extends StatelessWidget {
 }
 
 class _AppGlyph extends StatelessWidget {
-  const _AppGlyph({required this.name});
+  const _AppGlyph({required this.app});
 
-  final String name;
+  final ClosedModeWeekApp app;
+
+  /// The icon the child's phone uploaded; the emoji tile until it loads.
+  @override
+  Widget build(BuildContext context) => AppIconTile(
+    emoji: AppData.getEmojiForApp(app.appName),
+    iconUrl: app.iconUrl,
+    size: 36,
+    radius: AppRadius.tile,
+    fontSize: 19,
+  );
+}
+
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: 36,
-    height: 36,
-    alignment: Alignment.center,
-    decoration: BoxDecoration(
-      color: AppColors.fill,
-      borderRadius: BorderRadius.circular(AppRadius.tile),
-    ),
-    child: Text(
-      AppData.getEmojiForApp(name),
-      style: const TextStyle(fontSize: 19),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(right: AppSpacing.sm),
+    child: Material(
+      color: selected ? AppColors.primary : AppColors.surface,
+      shape: StadiumBorder(
+        side: selected
+            ? BorderSide.none
+            : const BorderSide(color: AppColors.divider, width: 1.2),
+      ),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          child: Text(
+            label,
+            style: AppText.metaSm.copyWith(
+              fontWeight: FontWeight.w800,
+              color: selected ? AppColors.textOnPrimary : AppColors.ink,
+            ),
+          ),
+        ),
+      ),
     ),
   );
 }

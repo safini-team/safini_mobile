@@ -12892,10 +12892,10 @@ class S {
     );
   }
 
-  /// `Close everything but the essentials`
+  /// `By permission`
   String get closedModeClosedTitle {
     return Intl.message(
-      'Close everything but the essentials',
+      'By permission',
       name: 'closedModeClosedTitle',
       desc: 'Closed app mode (SAF-369).',
       args: [],
@@ -13009,6 +13009,28 @@ class S {
       name: 'closedModeWeekTime',
       desc: 'Closed app mode (SAF-369).',
       args: [time],
+    );
+  }
+
+  /// `Limit until now: {time} a day`
+  String closedModeWeekWasLimit(String time) {
+    return Intl.message(
+      'Limit until now: $time a day',
+      name: 'closedModeWeekWasLimit',
+      desc:
+          'Closed app mode (SAF-369): the limit the parent set before the mode, shown under an app in the week review.',
+      args: [time],
+    );
+  }
+
+  /// `Paused until now`
+  String get closedModeWeekWasPaused {
+    return Intl.message(
+      'Paused until now',
+      name: 'closedModeWeekWasPaused',
+      desc:
+          'Closed app mode (SAF-369): the app was paused before the mode, shown under it in the week review.',
+      args: [],
     );
   }
 
@@ -13162,20 +13184,20 @@ class S {
     );
   }
 
-  /// `For today`
+  /// `All day`
   String get closedModeForToday {
     return Intl.message(
-      'For today',
+      'All day',
       name: 'closedModeForToday',
       desc: 'Closed app mode (SAF-369).',
       args: [],
     );
   }
 
-  /// `Always {time} a day`
+  /// `{time} every day`
   String closedModeAlways(String time) {
     return Intl.message(
-      'Always $time a day',
+      '$time every day',
       name: 'closedModeAlways',
       desc: 'Closed app mode (SAF-369).',
       args: [time],
@@ -13347,6 +13369,146 @@ class S {
       name: 'closedModeTurnOffAsk',
       desc: 'Closed app mode (SAF-369).',
       args: [name],
+    );
+  }
+
+  /// `Asking to open · {count}`
+  String closedModeAsksSection(int count) {
+    return Intl.message(
+      'Asking to open · $count',
+      name: 'closedModeAsksSection',
+      desc: 'By permission mode (SAF-369).',
+      args: [count],
+    );
+  }
+
+  /// `No answer in {wait} min — {name} can open it for {coins}`
+  String closedModeFallbackShort(int wait, String name, String coins) {
+    return Intl.message(
+      'No answer in $wait min — $name can open it for $coins',
+      name: 'closedModeFallbackShort',
+      desc: 'By permission mode (SAF-369).',
+      args: [wait, name, coins],
+    );
+  }
+
+  /// `{name} is asking · now`
+  String closedModeAskedNow(String name) {
+    return Intl.message(
+      '$name is asking · now',
+      name: 'closedModeAskedNow',
+      desc: 'By permission mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `{name} is asking · {time} ago`
+  String closedModeAskedAgo(String name, String time) {
+    return Intl.message(
+      '$name is asking · $time ago',
+      name: 'closedModeAskedAgo',
+      desc: 'By permission mode (SAF-369).',
+      args: [name, time],
+    );
+  }
+
+  /// `What’s needed stays open, the rest on request`
+  String get closedModeSubtitle {
+    return Intl.message(
+      'What’s needed stays open, the rest on request',
+      name: 'closedModeSubtitle',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `always open`
+  String get closedModeTileOpen {
+    return Intl.message(
+      'always open',
+      name: 'closedModeTileOpen',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `allowed`
+  String get closedModeTileAllowed {
+    return Intl.message(
+      'allowed',
+      name: 'closedModeTileAllowed',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `no answer`
+  String get closedModeTileNoAnswer {
+    return Intl.message(
+      'no answer',
+      name: 'closedModeTileNoAnswer',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `What {name} can use`
+  String closedModeAllowedTitle(String name) {
+    return Intl.message(
+      'What $name can use',
+      name: 'closedModeAllowedTitle',
+      desc: 'By permission mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Anything else, {name} asks you first`
+  String closedModeAllowedNote(String name) {
+    return Intl.message(
+      'Anything else, $name asks you first',
+      name: 'closedModeAllowedNote',
+      desc: 'By permission mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `All`
+  String get closedModeFilterAll {
+    return Intl.message(
+      'All',
+      name: 'closedModeFilterAll',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Limit`
+  String get closedModeFilterLimit {
+    return Intl.message(
+      'Limit',
+      name: 'closedModeFilterLimit',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `On request`
+  String get closedModeOnRequest {
+    return Intl.message(
+      'On request',
+      name: 'closedModeOnRequest',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get closedModeSave {
+    return Intl.message(
+      'Save',
+      name: 'closedModeSave',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
     );
   }
 

@@ -106,6 +106,14 @@
     <string name="block_asked_title">Жооп күтүлүүдө</string>
     <string name="block_asked_body">Ата-энең сурооңду алды. Уруксат беришер замат %1$s ачылат.</string>
     <string name="block_ask_coins_body">Ата-энең али жооп бере элек. %1$s тыйындар менен убактылуу ачсаң болот.</string>
+    <string name="block_ask_declined_title">Азыр болбойт</string>
+    <plurals name="block_ask_declined_body">
+        <item quantity="one">Ата-энең «жок» деди. Бүгүн дагы %d жолу сурасаң болот.</item>
+        <item quantity="other">Ата-энең «жок» деди. Бүгүн дагы %d жолу сурасаң болот.</item>
+    </plurals>
+    <string name="block_ask_again">Дагы суроо</string>
+    <string name="block_ask_closed_title">Эртеңге чейин жабык</string>
+    <string name="block_ask_closed_body">Бүгүн ата-энең «жок» деди. Эртең кайра сурасаң болот.</string>
     <string name="block_ask_limit">Адегенде башка сурооңо жооп күт.</string>
     <plurals name="block_ask_wait">
         <item quantity="one">%d мүнөттөн кийин тыйындар менен ачса болот</item>

@@ -116,4 +116,60 @@ class ClosedModeTest {
         // Without an ask, the screens are exactly what they were.
         assertEquals(BlockScreen.OUT_OF_TIME, facts.copy(ask = null).screen)
     }
+
+    @Test
+    fun asksReadTheTimestampTheApiWrites() {
+        // FastAPI writes UTC as `+00:00` with microseconds; older Android rejects that in Instant.parse.
+        val written = "2026-12-12T11:37:49.277794+00:00"
+        val ms = Instant.parse("2026-12-12T11:37:49.277Z").toEpochMilli()
+        assertEquals(ms, ClosedMode.serverTime(written))
+        assertEquals(ms, ClosedMode.serverTime("2026-12-12T11:37:49.277Z"))
+        assertNull(ClosedMode.serverTime(""))
+        assertNull(ClosedMode.serverTime("not a time"))
+
+        val requests = JSONArray().put(JSONObject().put("id", "r1").put("package_name", game).put("created_at", written))
+        val asked = mode(snapshot(requests = requests)).ask(game, ms + 60_000)
+        assertTrue(asked.asked)
+        assertEquals(9, asked.minutesToFallback)
+    }
+
+    @Test
+    fun aNoIsForTodayAndThreeAsksCloseTheDay() {
+        fun withAsks(count: Int, last: String?, requests: JSONArray = JSONArray()): ClosedMode {
+            val snap = snapshot(requests = requests)
+            snap.getJSONObject("app_mode")
+                .put("max_asks_per_day", 3)
+                .put("asks_today", JSONArray().put(JSONObject().put("package_name", game)
+                    .put("count", count).put("last_answer", last ?: JSONObject.NULL)))
+            return mode(snap)
+        }
+        val now = Instant.parse("2026-12-11T12:00:00Z").toEpochMilli()
+
+        // One "no": turned down, two asks left, no coins.
+        val once = withAsks(1, "no").ask(game, now)
+        assertTrue(once.declined)
+        assertFalse(once.closedToday)
+        assertEquals(2, once.asksLeft)
+        assertEquals(3, once.asksMax)
+        assertFalse(once.fallbackReady)
+
+        // The third "no": closed until tomorrow.
+        val spent = withAsks(3, "no").ask(game, now)
+        assertTrue(spent.closedToday)
+        assertEquals(0, spent.asksLeft)
+
+        // The third ask still waiting: not closed, the wait and coins still apply.
+        val waiting = JSONArray().put(JSONObject().put("id", "r3").put("package_name", game)
+            .put("created_at", "2026-12-11T11:00:00+00:00"))
+        val third = withAsks(3, null, waiting).ask(game, now)
+        assertFalse(third.closedToday)
+        assertTrue(third.asked)
+        assertTrue(third.fallbackReady)
+
+        // An older server sends no cap: nothing changes.
+        val old = mode(snapshot()).ask(game, now)
+        assertNull(old.asksLeft)
+        assertFalse(old.declined)
+        assertFalse(old.closedToday)
+    }
 }

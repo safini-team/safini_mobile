@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -66,12 +65,13 @@ class _ClosedModeLimitsCardState extends State<ClosedModeLimitsCard> {
     if (on) await _cubit.reload();
   }
 
-  Future<void> _edit() async {
+  Future<void> _edit({bool answers = false}) async {
     final saved = await openClosedModeSetup(
       context,
       childId: widget.childId,
       childName: widget.childName,
       editing: true,
+      editAnswers: answers,
     );
     if (saved) await _cubit.reload();
   }
@@ -182,7 +182,6 @@ class _ClosedModeLimitsCardState extends State<ClosedModeLimitsCard> {
             !(state.closed || state.offerable)) {
           return const SizedBox.shrink();
         }
-        final since = state.since;
         final allowed = state.decisions
             .where((d) => d.kind != ClosedModeDecisionKind.block)
             .length;
@@ -195,74 +194,88 @@ class _ClosedModeLimitsCardState extends State<ClosedModeLimitsCard> {
           ),
           child: Container(
             key: const ValueKey('closed-mode-limits'),
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.circular(AppRadius.card),
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                DsRow(
-                  leading: const Icon(
-                    Icons.lock_rounded,
-                    color: AppColors.primary,
-                  ),
-                  title: s.closedModeClosedTitle,
-                  subtitle: !state.closed
-                      ? s.closedModeOff
-                      : since == null
-                      ? null
-                      : s.closedModeOnSince(
-                          DateFormat.MMMd(
-                            Localizations.localeOf(context).toString(),
-                          ).format(since),
-                        ),
-                  trailing: DsSwitch(
-                    key: const ValueKey('closed-mode-switch'),
-                    value: state.closed,
-                    onChanged: (on) => on ? _turnOn() : _turnOff(),
-                  ),
+                Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryTint,
+                        borderRadius: BorderRadius.circular(AppRadius.tile),
+                      ),
+                      child: const Icon(
+                        Icons.verified_user_rounded,
+                        color: AppColors.primary,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            s.closedModeClosedTitle,
+                            style: AppText.cardTitle,
+                          ),
+                          Text(
+                            state.closed
+                                ? s.closedModeSubtitle
+                                : s.closedModeOff,
+                            style: AppText.metaSm,
+                          ),
+                        ],
+                      ),
+                    ),
+                    DsSwitch(
+                      key: const ValueKey('closed-mode-switch'),
+                      value: state.closed,
+                      onChanged: (on) => on ? _turnOn() : _turnOff(),
+                    ),
+                  ],
                 ),
                 if (state.closed) ...[
-                  const Divider(height: 1, color: AppColors.divider),
-                  DsRow(
-                    key: const ValueKey('closed-mode-essentials-row'),
-                    title: s.closedModeAlwaysOpen,
-                    subtitle: s.closedModeAppCount(state.essentials.length),
-                    trailing: const Icon(
-                      Icons.chevron_right_rounded,
-                      color: AppColors.chevron,
-                    ),
-                    onTap: _edit,
-                  ),
-                  const Divider(height: 1, color: AppColors.divider),
-                  DsRow(
-                    key: const ValueKey('closed-mode-answers-row'),
-                    title: s.closedModeAnswers,
-                    subtitle: s.closedModeAppCount(allowed),
-                    trailing: const Icon(
-                      Icons.chevron_right_rounded,
-                      color: AppColors.chevron,
-                    ),
-                    onTap: _edit,
-                  ),
-                  const Divider(height: 1, color: AppColors.divider),
-                  DsRow(
-                    key: const ValueKey('closed-mode-fallback-row'),
-                    title: s.closedModeFallbackTitle(
-                      state.fallback.afterMinutes,
-                    ),
-                    subtitle: state.fallback.enabled
-                        ? s.closedModeFallbackOn(
-                            s.coinCount(state.fallback.coinCost),
-                            state.fallback.minutes,
-                          )
-                        : s.closedModeFallbackOff,
-                    trailing: const Icon(
-                      Icons.chevron_right_rounded,
-                      color: AppColors.chevron,
-                    ),
-                    onTap: () => _editFallback(state.fallback),
+                  const SizedBox(height: AppSpacing.md),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _Tile(
+                          key: const ValueKey('closed-mode-essentials-row'),
+                          value: '${state.essentials.length}',
+                          label: s.closedModeTileOpen,
+                          onTap: _edit,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: _Tile(
+                          key: const ValueKey('closed-mode-answers-row'),
+                          value: '$allowed',
+                          label: s.closedModeTileAllowed,
+                          onTap: () => _edit(answers: true),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: _Tile(
+                          key: const ValueKey('closed-mode-fallback-row'),
+                          value: state.fallback.enabled
+                              ? '${state.fallback.coinCost}'
+                              : '—',
+                          coin: state.fallback.enabled,
+                          label: s.closedModeTileNoAnswer,
+                          onTap: () => _editFallback(state.fallback),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ],
@@ -270,6 +283,69 @@ class _ClosedModeLimitsCardState extends State<ClosedModeLimitsCard> {
           ),
         );
       },
+    );
+  }
+}
+
+/// A number the parent can tap to change: always open, allowed, coins.
+class _Tile extends StatelessWidget {
+  const _Tile({
+    super.key,
+    required this.value,
+    required this.label,
+    required this.onTap,
+    this.coin = false,
+  });
+
+  final String value;
+  final String label;
+  final VoidCallback onTap;
+  final bool coin;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.bgParent,
+      borderRadius: BorderRadius.circular(AppRadius.tile),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadius.tile),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 8, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  if (coin) ...[
+                    const DsCoinToken(size: 16),
+                    const SizedBox(width: 4),
+                  ],
+                  Expanded(
+                    child: Text(
+                      value,
+                      maxLines: 1,
+                      style: AppText.title3.copyWith(color: AppColors.ink),
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    size: 18,
+                    color: AppColors.chevron,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 2),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.metaSm,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -5,6 +5,7 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.Color
@@ -260,6 +261,9 @@ class BlockOverlay(private val context: Context, private val host: Host) {
         PixelFormat.TRANSLUCENT,
     ).apply {
         title = "Safini block"
+        // Always upright, even over a landscape game: the screen is laid out for portrait, and the
+        // phone turns back when the takeover goes.
+        screenOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         // Full bleed: pine runs under the status bar and the cutout, the sheet under the gesture bar.
         if (Build.VERSION.SDK_INT >= 30) {
             fitInsetsTypes = 0
@@ -375,7 +379,11 @@ class BlockOverlay(private val context: Context, private val host: Host) {
             BlockScreen.DAY_CAP, BlockScreen.POOL_CAP -> R.drawable.mascot_relaxed
             BlockScreen.NEED_COINS -> R.drawable.mascot_encouraging
             BlockScreen.OUT_OF_TIME -> R.drawable.mascot_firm
-            BlockScreen.ASK -> R.drawable.mascot_encouraging
+            BlockScreen.ASK -> when {
+                f.ask?.closedToday == true -> R.drawable.mascot_relaxed
+                f.ask?.declined == true -> R.drawable.mascot_unimpressed
+                else -> R.drawable.mascot_encouraging
+            }
         }
     }
 
@@ -428,7 +436,9 @@ class BlockOverlay(private val context: Context, private val host: Host) {
             }
             f.screen == BlockScreen.DAY_CAP || f.screen == BlockScreen.POOL_CAP -> parts += backInPill(f, night) to 22
             f.screen == BlockScreen.ASK -> {
-                val wait = f.ask?.minutesToFallback
+                val a = f.ask
+                if (a != null && (a.declined || a.closedToday) && a.asksMax != null) parts += askDots(a) to 22
+                val wait = a?.minutesToFallback
                 if (wait != null) parts += pill(res.getQuantityString(R.plurals.block_ask_wait, wait, wait), COIN, white(.10f), Color.WHITE) to 22
                 askNotice?.let { parts += pill(it, COIN, DANGER_TINT, Color.WHITE) to 16 }
             }
@@ -460,6 +470,9 @@ class BlockOverlay(private val context: Context, private val host: Host) {
             BlockScreen.ASK -> {
                 val a = f.ask
                 when {
+                    a != null && a.closedToday -> res.getString(R.string.block_ask_closed_title) to res.getString(R.string.block_ask_closed_body)
+                    a != null && a.declined -> res.getString(R.string.block_ask_declined_title) to
+                        (a.asksLeft ?: 1).let { res.getQuantityString(R.plurals.block_ask_declined_body, it, it) }
                     a == null || !a.asked -> res.getString(R.string.block_ask_title, f.appName) to res.getString(R.string.block_ask_body)
                     a.fallbackReady -> res.getString(R.string.block_asked_title) to res.getString(R.string.block_ask_coins_body, f.appName)
                     else -> res.getString(R.string.block_asked_title) to res.getString(R.string.block_asked_body, f.appName)
@@ -517,6 +530,19 @@ class BlockOverlay(private val context: Context, private val host: Host) {
         }
     }
 
+    /** One dot per ask of the day: gold for each spent, quiet for each left. */
+    private fun askDots(a: AskFacts): View = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER
+        tag = WIDE
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        val total = a.asksMax ?: return@apply
+        val spent = total - (a.asksLeft ?: 0)
+        for (i in 0 until total) addView(View(context).apply {
+            background = oval(if (i < spent) COIN else white(.22f))
+        }, LinearLayout.LayoutParams(px(10), px(10)).apply { if (i > 0) marginStart = px(8) })
+    }
+
     /** Closed app mode: ask once; while waiting, Safini or close; after the wait, coins if the parent allows. */
     private fun askFooter(f: BlockFacts, close: () -> View): View {
         val a = f.ask ?: return sheet(primary(res.getString(R.string.block_open_safini)) { leave(safini()) } to 0, close() to 10)
@@ -526,8 +552,12 @@ class BlockOverlay(private val context: Context, private val host: Host) {
             addView(close(), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { marginStart = px(10) })
         }
         return when {
+            // Every ask of the day spent: no button, just earn coins meanwhile, Safini or close.
+            a.closedToday -> sheet(
+                (f.tasks.firstOrNull()?.let { taskRow(it, res.getString(R.string.block_task_meanwhile)) } ?: earnRow()) to 0,
+                safiniRow to 16)
             !a.asked -> sheet(
-                primary(res.getString(R.string.block_ask_button), busyTarget = true) { ask() } to 0,
+                primary(res.getString(if (a.declined) R.string.block_ask_again else R.string.block_ask_button), busyTarget = true) { ask() } to 0,
                 (f.tasks.firstOrNull()?.let { taskRow(it, res.getString(R.string.block_task_meanwhile)) } ?: earnRow()) to 10,
                 safiniRow to 16)
             a.fallbackReady && f.balance >= a.fallbackCost -> sheet(

@@ -45,12 +45,16 @@ class ClosedModeRequest {
     required this.packageName,
     required this.appName,
     required this.createdAt,
+    this.iconUrl,
   });
 
   final String id;
   final String packageName;
   final String appName;
   final DateTime? createdAt;
+
+  /// The icon the child's phone uploaded, or null.
+  final String? iconUrl;
 
   static ClosedModeRequest? fromJson(Map<String, dynamic> json) {
     final id = json['id'];
@@ -62,9 +66,13 @@ class ClosedModeRequest {
       packageName: package,
       appName: name is String && name.trim().isNotEmpty ? name : package,
       createdAt: DateTime.tryParse('${json['created_at']}'),
+      iconUrl: _iconUrl(json['icon_url']),
     );
   }
 }
+
+String? _iconUrl(Object? value) =>
+    value is String && value.trim().isNotEmpty ? value : null;
 
 /// Coins may open an asked-for app after the wait, for this price.
 class ClosedModeFallback {
@@ -174,6 +182,8 @@ class ClosedModeWeekApp {
     required this.essential,
     required this.suggestedEssential,
     required this.decision,
+    this.currentLimit,
+    this.iconUrl,
   });
 
   final String packageName;
@@ -183,6 +193,13 @@ class ClosedModeWeekApp {
   final bool essential;
   final bool suggestedEssential;
   final ClosedModeDecision? decision;
+
+  /// The limit the parent set before the mode (Limits screen or Fini), or null.
+  /// Saving a decision for the app replaces it on the server.
+  final ClosedModeCurrentLimit? currentLimit;
+
+  /// The icon the child's phone uploaded, or null.
+  final String? iconUrl;
 
   static ClosedModeWeekApp? fromJson(Map<String, dynamic> json) {
     final package = json['package_name'];
@@ -203,12 +220,39 @@ class ClosedModeWeekApp {
               kind: kind,
               dailyMinutes: (json['daily_minutes'] as num?)?.toInt(),
             ),
+      currentLimit: ClosedModeCurrentLimit.fromJson(json['current_limit']),
+      iconUrl: _iconUrl(json['icon_url']),
     );
   }
 }
 
+/// A limit set before closed mode: paused, or minutes a day.
+class ClosedModeCurrentLimit {
+  const ClosedModeCurrentLimit({
+    required this.blocked,
+    required this.dailyMinutes,
+  });
+
+  final bool blocked;
+  final int dailyMinutes;
+
+  static ClosedModeCurrentLimit? fromJson(Object? json) {
+    if (json is! Map) return null;
+    return ClosedModeCurrentLimit(
+      blocked: json['blocked'] == true,
+      dailyMinutes: (json['daily_minutes'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  /// The review's starting choice: no minutes left means closed.
+  (ClosedModeDecisionKind, int?) get asDecision => blocked || dailyMinutes <= 0
+      ? (ClosedModeDecisionKind.block, null)
+      : (ClosedModeDecisionKind.limit, dailyMinutes.clamp(1, 1440));
+}
+
 /// A parent's answer to an ask.
-enum ClosedModeAnswer { minutes, today, allow, limit, block }
+/// `no` turns one ask down for today; `block` (from the review) is lasting.
+enum ClosedModeAnswer { minutes, today, allow, limit, block, no }
 
 /// The parent's routes. Errors surface as [DioException]; callers read
 /// `response.statusCode` (409: the flag is off, the child's phone needs an

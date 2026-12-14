@@ -136,6 +136,7 @@ class ParentLimitsView extends StatelessWidget {
     this.showingPrizes = false,
     this.onShowPrizes,
     this.prizeSlivers = const [],
+    this.appsHeader,
   });
 
   final ParentLimitsData data;
@@ -154,6 +155,10 @@ class ParentLimitsView extends StatelessWidget {
   final bool showingPrizes;
   final ValueChanged<bool>? onShowPrizes;
   final List<Widget> prizeSlivers;
+
+  /// Shown above the day's budget on the Apps side and scrolls with it, such as
+  /// the closed app mode card (SAF-369). Absent in the design preview.
+  final Widget? appsHeader;
 
   @override
   Widget build(BuildContext context) {
@@ -225,6 +230,7 @@ class ParentLimitsView extends StatelessWidget {
         if (showingPrizes)
           ...prizeSlivers
         else ...[
+          if (appsHeader != null) SliverToBoxAdapter(child: appsHeader),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(

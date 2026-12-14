@@ -222,14 +222,15 @@ class _ParentLimitsViewState extends State<_ParentLimitsView> {
                 key: ValueKey(selectedId),
                 childId: selectedId,
               ),
-            if (selectedId != null && !_showingPrizes)
-              ClosedModeLimitsCard(
-                key: ValueKey('closed-mode-$selectedId'),
-                childId: selectedId,
-                childName: childName,
-              ),
             Expanded(
               child: ParentLimitsView(
+                appsHeader: selectedId == null
+                    ? null
+                    : ClosedModeLimitsCard(
+                        key: ValueKey('closed-mode-$selectedId'),
+                        childId: selectedId,
+                        childName: childName,
+                      ),
                 data: ParentLimitsData(
                   usageAvailable: state.screenTime.usageAvailable,
                   configurationAvailable:

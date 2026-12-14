@@ -36,9 +36,10 @@ class EnforcementClient(private val context: Context) {
             .putString("token", Base64.encodeToString(encrypted, Base64.NO_WRAP)).commit()
     }
     fun childId(): String? = prefs.getString("childId", null)
-    fun configured(childId: String): Boolean = this.childId() == childId && runCatching {
-        java.time.Instant.parse(prefs.getString("expiresAt", "")).toEpochMilli() > System.currentTimeMillis()+86_400_000
-    }.getOrDefault(false)
+    // The API writes `+00:00` offsets, which Instant.parse rejects on older Android: the phone then paired
+    // again on every launch, replacing its token each time Safini opened.
+    fun configured(childId: String): Boolean = this.childId() == childId &&
+        (ClosedMode.serverTime(prefs.getString("expiresAt", "")) ?: 0L) > System.currentTimeMillis()+86_400_000
     private fun token(): String {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply {
             init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, Base64.decode(prefs.getString("iv", ""), Base64.NO_WRAP)))
