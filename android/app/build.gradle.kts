@@ -107,6 +107,10 @@ flutter {
 dependencies {
     // Fused location and geofencing for the parent's map (SAF-362).
     implementation("com.google.android.gms:play-services-location:21.3.0")
+    // SafiniMessagingService reads the silent "sync your rules" push. The same
+    // BOM firebase_core uses, so the plugin and the app share one version.
+    implementation(platform("com.google.firebase:firebase-bom:34.18.0"))
+    implementation("com.google.firebase:firebase-messaging")
     testImplementation("junit:junit:4.13.2")
     // The real org.json: android.jar only has stubs, and the widget day is JSON.
     testImplementation("org.json:json:20240303")

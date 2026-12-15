@@ -104,6 +104,15 @@
     <string name="block_asked_title">Esperando respuesta</string>
     <string name="block_asked_body">Tus padres recibieron tu petición. %1$s se abrirá en cuanto digan que sí.</string>
     <string name="block_ask_coins_body">Tus padres aún no responden. Puedes abrir %1$s un rato con monedas.</string>
+    <string name="block_ask_declined_title">Ahora no</string>
+    <plurals name="block_ask_declined_body">
+        <item quantity="one">Tus padres dijeron que no. Puedes pedirlo %d vez más hoy.</item>
+        <item quantity="many">Tus padres dijeron que no. Puedes pedirlo %d veces más hoy.</item>
+        <item quantity="other">Tus padres dijeron que no. Puedes pedirlo %d veces más hoy.</item>
+    </plurals>
+    <string name="block_ask_again">Pedir otra vez</string>
+    <string name="block_ask_closed_title">Cerrada hasta mañana</string>
+    <string name="block_ask_closed_body">Hoy tus padres dijeron que no. Mañana puedes volver a pedirlo.</string>
     <string name="block_ask_limit">Primero espera la respuesta a tus otras peticiones.</string>
     <plurals name="block_ask_wait">
         <item quantity="one">Con monedas se abre en %d min</item>

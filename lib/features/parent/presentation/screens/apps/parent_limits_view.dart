@@ -136,6 +136,7 @@ class ParentLimitsView extends StatelessWidget {
     this.showingPrizes = false,
     this.onShowPrizes,
     this.prizeSlivers = const [],
+    this.appsHeader,
   });
 
   final ParentLimitsData data;
@@ -155,12 +156,23 @@ class ParentLimitsView extends StatelessWidget {
   final ValueChanged<bool>? onShowPrizes;
   final List<Widget> prizeSlivers;
 
+  /// Shown above the day's budget on the Apps side and scrolls with it, such as
+  /// the closed app mode card (SAF-369). Absent in the design preview.
+  final Widget? appsHeader;
+
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
 
     return DsScreen(
       onRefresh: onRefresh,
+      floatingAction: onAddApp == null
+          ? null
+          : DsRoundAdd(
+              key: const ValueKey('limits-add-app'),
+              label: s.addAnAppLimit,
+              onTap: onAddApp!,
+            ),
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
@@ -225,6 +237,7 @@ class ParentLimitsView extends StatelessWidget {
         if (showingPrizes)
           ...prizeSlivers
         else ...[
+          if (appsHeader != null) SliverToBoxAdapter(child: appsHeader),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(
@@ -266,30 +279,28 @@ class ParentLimitsView extends StatelessWidget {
               ),
             ),
           ],
-          SliverToBoxAdapter(child: DsOverline(s.apps, top: 28)),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  DsGroup(
-                    children: [
-                      for (final app in data.apps)
-                        _AppRow(
-                          usageAvailable: data.usageAvailable,
-                          app: app,
-                          onTap: () => onOpenApp(app),
-                        ),
-                      if (onAddApp != null) _AddAppRow(onTap: onAddApp!),
-                    ],
-                  ),
-                  DsFootnote(s.limitsFootnote),
-                  DsFootnote(s.limitsNotYetEnforced),
-                ],
+          // No heading over nothing: the round + adds the first app.
+          if (data.apps.isNotEmpty) ...[
+            SliverToBoxAdapter(child: DsOverline(s.apps, top: 28)),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.gutter,
+                ),
+                child: DsGroup(
+                  children: [
+                    for (final app in data.apps)
+                      _AppRow(
+                        usageAvailable: data.usageAvailable,
+                        app: app,
+                        onTap: () => onOpenApp(app),
+                      ),
+                  ],
+                ),
               ),
             ),
-          ),
+          ],
+          const SliverToBoxAdapter(child: SizedBox(height: 96)),
         ],
       ],
     );
@@ -401,48 +412,6 @@ class _AppRow extends StatelessWidget {
   }
 }
 
-class _AddAppRow extends StatelessWidget {
-  const _AddAppRow({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Pressable.row(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: AppColors.primaryTint,
-                shape: BoxShape.circle,
-              ),
-              child: AppIcons.plus(size: 16),
-            ),
-            const SizedBox(width: 13),
-            Expanded(
-              child: Text(
-                S.of(context).addAnAppLimit,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.rowTitleStrong.copyWith(
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Empty and loading states, kept next to the view they belong to.
 class ParentLimitsSkeleton extends StatelessWidget {
   const ParentLimitsSkeleton({super.key});
 

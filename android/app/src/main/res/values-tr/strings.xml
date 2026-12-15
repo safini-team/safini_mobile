@@ -104,6 +104,14 @@
     <string name="block_asked_title">Yanıt bekleniyor</string>
     <string name="block_asked_body">Ailen isteğini aldı. İzin verdikleri anda %1$s açılır.</string>
     <string name="block_ask_coins_body">Ailen henüz yanıt vermedi. %1$s uygulamasını jetonla bir süre açabilirsin.</string>
+    <string name="block_ask_declined_title">Şimdi olmaz</string>
+    <plurals name="block_ask_declined_body">
+        <item quantity="one">Ailen «hayır» dedi. Bugün %d kez daha isteyebilirsin.</item>
+        <item quantity="other">Ailen «hayır» dedi. Bugün %d kez daha isteyebilirsin.</item>
+    </plurals>
+    <string name="block_ask_again">Tekrar iste</string>
+    <string name="block_ask_closed_title">Yarına kadar kapalı</string>
+    <string name="block_ask_closed_body">Ailen bugün «hayır» dedi. Yarın tekrar isteyebilirsin.</string>
     <string name="block_ask_limit">Önce diğer isteklerinin yanıtını bekle.</string>
     <plurals name="block_ask_wait">
         <item quantity="one">%d dk sonra jetonla açılabilir</item>

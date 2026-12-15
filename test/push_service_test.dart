@@ -241,6 +241,10 @@ void main() {
           PushDestination.parentToday,
           childId: _child,
         ),
+        'app_requests': const PushTarget(
+          PushDestination.parentToday,
+          childId: _child,
+        ),
         'fini_trial_ending': const PushTarget(PushDestination.parentFini),
         'store_trial_ending': const PushTarget(PushDestination.parentFini),
         'promo_ending': const PushTarget(PushDestination.parentFini),

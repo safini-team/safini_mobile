@@ -72,7 +72,7 @@ class ChildStoreData {
     required this.selectedTab,
     required this.cards,
     required this.subtitle,
-    required this.footnote,
+    this.footnote,
     this.emptyText,
     this.actionLabel,
     this.onAction,
@@ -83,7 +83,7 @@ class ChildStoreData {
   final int selectedTab;
   final List<StoreCardData> cards;
   final String subtitle;
-  final String footnote;
+  final String? footnote;
 
   /// Shown instead of the grid when this tab has no cards.
   final String? emptyText;
@@ -142,14 +142,31 @@ class ChildStoreView extends StatelessWidget {
               ),
             ),
           ),
+        // An empty shelf is Fini waiting and one plain line, not a grey
+        // sentence on a blank page.
         if (data.cards.isEmpty && data.emptyText != null)
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(28, 32, 28, 0),
-              child: Text(
-                data.emptyText!,
-                textAlign: TextAlign.center,
-                style: AppText.meta,
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.gutter,
+                20,
+                AppSpacing.gutter,
+                0,
+              ),
+              child: DsCard(
+                key: const ValueKey('store-empty'),
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 22),
+                child: Column(
+                  children: [
+                    Image.asset('assets/mascot/fini-wait.png', height: 120),
+                    const SizedBox(height: 12),
+                    Text(
+                      data.emptyText!,
+                      textAlign: TextAlign.center,
+                      style: AppText.title3,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -187,19 +204,20 @@ class ChildStoreView extends StatelessWidget {
                 AppSpacing.gutter,
                 0,
               ),
-              child: DsPrimaryButton.secondary(
+              child: DsPrimaryButton(
                 label: data.actionLabel!,
                 icon: const SafiniArtImage(SafiniArt.sparkles, size: 22),
                 onTap: data.onAction!,
               ),
             ),
           ),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 18, 24, 0),
-            child: Text(data.footnote, style: AppText.footnote),
+        if (data.footnote != null)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 18, 24, 0),
+              child: Text(data.footnote!, style: AppText.footnote),
+            ),
           ),
-        ),
       ],
     );
   }

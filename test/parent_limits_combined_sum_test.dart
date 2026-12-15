@@ -82,7 +82,7 @@ void main() {
     expect(find.text('Amir · daily allowance'), findsNothing);
     expect(find.text("Amir's apps"), findsNothing);
     expect(find.text('Today'), findsOneWidget);
-    expect(find.text('OVERALL DAILY BUDGET'), findsOneWidget);
+    expect(find.text('TIME A DAY'), findsOneWidget);
     expect(find.text('APPS'), findsOneWidget);
   });
 

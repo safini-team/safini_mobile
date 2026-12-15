@@ -103,6 +103,17 @@
 
         <!-- Foreground service that polls the foreground app and draws the block
              overlay when a limit/manual block applies. -->
+        <!-- Our subclass handles the silent "sync your rules" push first. -->
+        <service
+            android:name="io.flutter.plugins.firebase.messaging.FlutterFirebaseMessagingService"
+            tools:node="remove" />
+        <service
+            android:name=".SafiniMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
         <service
             android:name=".AppBlockForegroundService"
             android:directBootAware="true"

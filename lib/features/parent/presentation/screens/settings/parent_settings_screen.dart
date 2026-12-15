@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:safini/features/onboarding/first_run_tour.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:safini/core/di/injection.dart';
@@ -95,9 +96,21 @@ class ParentSettingsScreen extends StatelessWidget {
                               const NamedRoute('parentAppLock'),
                             ),
                             title: s.appLock,
-                            subtitle: lock.enabled ? s.appLockOn : s.appLockOff,
                             verticalPadding: 15,
-                            trailing: AppIcons.chevronRight(),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  lock.enabled ? s.appLockOn : s.appLockOff,
+                                  style: AppText.body.copyWith(
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.textTertiary,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                AppIcons.chevronRight(),
+                              ],
+                            ),
                           ),
                         ),
                         Semantics(
@@ -126,16 +139,24 @@ class ParentSettingsScreen extends StatelessWidget {
                           ),
                         ),
                         DsRow(
+                          key: const ValueKey('settings-replay-tips'),
+                          onTap: () {
+                            Navigator.of(context).popUntil((r) => r.isFirst);
+                            FirstRunTour.replay.value++;
+                          },
+                          title: s.tourReplay,
+                          verticalPadding: 15,
+                          trailing: AppIcons.chevronRight(),
+                        ),
+                        DsRow(
                           onTap: () => openPrivacyPolicy(context),
                           title: s.privacyPolicy,
-                          subtitle: s.privacyPolicySubtitle,
                           verticalPadding: 15,
                           trailing: AppIcons.chevronRight(),
                         ),
                         DsRow(
                           onTap: () => shareApp(context),
                           title: s.shareApp,
-                          subtitle: s.shareAppSubtitle,
                           verticalPadding: 15,
                           trailing: AppIcons.chevronRight(),
                         ),
@@ -161,9 +182,24 @@ class ParentSettingsScreen extends StatelessWidget {
                       AppSpacing.gutter,
                       0,
                     ),
-                    child: DsDestructiveButton(
-                      label: s.deleteAccount,
-                      onTap: () => showAccountDeletionFlow(context),
+                    child: Center(
+                      child: Pressable(
+                        key: const ValueKey('settings-delete-account'),
+                        onTap: () => showAccountDeletionFlow(context),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 10,
+                          ),
+                          child: Text(
+                            s.deleteAccount,
+                            style: AppText.meta.copyWith(
+                              color: AppColors.textTertiary,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -296,10 +332,10 @@ class _AlertsSectionState extends State<_AlertsSection> {
         listenWhen: (_, state) => state.saveFailed,
         listener: (context, _) => AppSnackBar.error(context, s.alertSaveFailed),
         builder: (context, state) {
+          // The titles say enough; the grey line under each repeated them.
           Widget toggle(AlertSwitch key, String title, String subtitle) => DsRow(
             title: title,
-            subtitle: subtitle,
-            verticalPadding: 14,
+            verticalPadding: 16,
             trailing: DsSwitch(
               value: state.preferences[key],
               onChanged: state.loaded
@@ -347,7 +383,6 @@ class _AlertsSectionState extends State<_AlertsSection> {
                   ],
                 ),
               ),
-              DsFootnote(s.alertsAlwaysOn, top: 10),
             ],
           );
         },

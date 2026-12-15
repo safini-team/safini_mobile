@@ -151,8 +151,17 @@ class _Next extends StatelessWidget {
 
 // ── 1 · welcome ──
 
-class _Welcome extends StatelessWidget {
+/// Who holds this phone: two big cards with Fini, the button below says
+/// what happens next ("Make a plan for my child" / "Sign in as a child").
+class _Welcome extends StatefulWidget {
   const _Welcome();
+
+  @override
+  State<_Welcome> createState() => _WelcomeState();
+}
+
+class _WelcomeState extends State<_Welcome> {
+  bool _child = false;
 
   @override
   Widget build(BuildContext context) {
@@ -182,35 +191,48 @@ class _Welcome extends StatelessWidget {
                 ),
               ),
             ),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+            const SizedBox(height: 8),
+            Text(s.introWelcomeTitle, style: AppText.largeTitle),
+            const SizedBox(height: 10),
+            Text(s.introWhoUsesPhone, style: AppText.lede),
+            const Spacer(),
+            SizedBox(
+              height: 300,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  _PreviewCard(name: sampleChildName(code)),
-                  const SizedBox(height: 18),
-                  Image.asset(FiniPose.wave.asset, width: 150),
+                  Expanded(
+                    child: _RoleCard(
+                      id: 'intro.role.parent',
+                      label: s.introImParent,
+                      pose: FiniPose.point,
+                      selected: !_child,
+                      onTap: () => setState(() => _child = false),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 44),
+                      child: _RoleCard(
+                        id: 'intro.role.child',
+                        label: s.introImAChild,
+                        pose: FiniPose.cheer,
+                        selected: _child,
+                        onTap: () => setState(() => _child = true),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
-            Text(s.introWelcomeTitle, style: AppText.largeTitle),
-            const SizedBox(height: 12),
-            Text(s.introWelcomeBody, style: AppText.lede),
-            const SizedBox(height: 28),
+            const SizedBox(height: 22),
             _Next(
-              id: 'intro.start',
-              label: s.introMakePlan,
-              onTap: context.read<IntroCubit>().next,
-            ),
-            const SizedBox(height: 10),
-            Semantics(
-              identifier: 'intro.child',
-              container: true,
-              child: DsPrimaryButton(
-                key: const ValueKey('intro.child'),
-                label: s.introImAChild,
-                background: AppColors.info,
-                onTap: () => _startAsChild(context),
-              ),
+              id: _child ? 'intro.child' : 'intro.start',
+              label: _child ? s.introEnterAsChild : s.introMakePlan,
+              onTap: _child
+                  ? () => _startAsChild(context)
+                  : context.read<IntroCubit>().next,
             ),
             const SizedBox(height: 6),
             Semantics(
@@ -237,6 +259,84 @@ class _Welcome extends StatelessWidget {
   }
 }
 
+/// One of the two doors: Fini in a big card, green border and a dot when
+/// chosen.
+class _RoleCard extends StatelessWidget {
+  const _RoleCard({
+    required this.id,
+    required this.label,
+    required this.pose,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String id;
+  final String label;
+  final FiniPose pose;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      identifier: id,
+      container: true,
+      button: true,
+      selected: selected,
+      child: Pressable(
+        key: ValueKey(id),
+        onTap: onTap,
+        scale: 0.97,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              height: 220,
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              decoration: BoxDecoration(
+                color: selected ? AppColors.primaryTint : AppColors.fill,
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(
+                  color: selected ? AppColors.primary : Colors.transparent,
+                  width: 2.5,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    label,
+                    style: AppText.title3.copyWith(
+                      color: selected ? AppColors.primary : AppColors.ink,
+                    ),
+                  ),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Image.asset(pose.asset, height: 140),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              width: 24,
+              height: 24,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: selected ? AppColors.primary : AppColors.fill,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// A child holding the phone skips the parent's plan: sign in, then enter the
 /// parent's code (SAF-307).
 Future<void> _startAsChild(BuildContext context) async {
@@ -252,70 +352,6 @@ Future<void> _startAsChild(BuildContext context) async {
 }
 
 /// A day of the plan, as the parent will see it: time used against the
-/// budget, homework done, coins earned.
-class _PreviewCard extends StatelessWidget {
-  const _PreviewCard({required this.name});
-
-  final String name;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-    return Container(
-      width: 280,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.panel),
-        boxShadow: AppShadows.cardSoft,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(s.introPreviewToday(name), style: AppText.meta),
-              ),
-              Text(
-                s.introPreviewCoins,
-                style: AppText.meta.copyWith(color: AppColors.coinInk),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(99),
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: 0.62),
-              duration: const Duration(milliseconds: 1400),
-              curve: Curves.easeOutCubic,
-              builder: (context, value, _) => LinearProgressIndicator(
-                value: value,
-                minHeight: 10,
-                backgroundColor: AppColors.track,
-                color: AppColors.primary,
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(child: Text(s.introPreviewUsed, style: AppText.meta)),
-              Text(
-                s.introPreviewHomework,
-                style: AppText.meta.copyWith(color: AppColors.successDeep),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ── 2 to 11 · the boards ──
-
 class _Board extends StatelessWidget {
   const _Board({required this.state, required this.today});
 
@@ -572,8 +608,20 @@ class _ChildBoardState extends State<_ChildBoard> {
                   height: 52,
                   selected: widget.answers.age == band,
                   onTap: () => cubit.setAge(band),
+                  // "10-12" on one line: it shrinks to fit instead of wrapping.
                   child: Center(
-                    child: Text(band.label, style: AppText.rowTitleStrong),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          band.label,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: AppText.rowTitleStrong,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

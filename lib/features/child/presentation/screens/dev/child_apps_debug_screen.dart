@@ -225,7 +225,7 @@ class _ChildAppsDebugScreenState extends State<ChildAppsDebugScreen> {
                 )
               else if (!_service.isSupported)
                 const _MessageBlock(
-                  emoji: '🤖',
+                  emoji: '📱',
                   title: 'Android only',
                   body:
                       'installedApps() returns an empty list on this platform. '
@@ -233,7 +233,7 @@ class _ChildAppsDebugScreenState extends State<ChildAppsDebugScreen> {
                 )
               else if (_apps.isEmpty)
                 const _MessageBlock(
-                  emoji: '📭',
+                  emoji: '💬',
                   title: 'No apps returned',
                   body:
                       'The native handler returned nothing. Check that '

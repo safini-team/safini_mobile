@@ -223,7 +223,7 @@ class _ChildScreenTimeDebugScreenState
             const SizedBox(height: 16),
             if (!supported)
               const _MessageBlock(
-                emoji: '🍏',
+                emoji: '📱',
                 title: 'iOS only',
                 body:
                     'Screen Time / FamilyControls exists only on iOS. Run on an '

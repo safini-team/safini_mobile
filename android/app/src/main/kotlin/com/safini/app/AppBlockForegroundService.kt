@@ -169,12 +169,15 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
 
     private fun account(now: Long) {
         if (now < store.cursor) { store.cursor = now; gap.reset(); return }
-        val events = getSystemService(UsageStatsManager::class.java).queryEvents(store.cursor, now) ?: return
+        val cursor = store.cursor
+        val events = getSystemService(UsageStatsManager::class.java).queryEvents(late.readFrom(cursor), now) ?: return
         val event = UsageEvents.Event()
-        var from = store.cursor
+        var from = cursor
         val overlays = Settings.canDrawOverlays(this)
         val spaceOpen = spaces.any { it.open }
         fun accrue(until: Long) {
+            // A late event changes who is in front from now on; the time before it is already counted.
+            if (until <= from) return
             val pkg = store.foreground
             if (pkg != null && !store.covered) {
                 // Do not charge more usage than the budget, including during restart recovery.
@@ -203,7 +206,7 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
         }
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
-            if (event.timeStamp < from) continue
+            if (!late.first(cursor, event.timeStamp, event.eventType, event.packageName, event.className)) continue
             accrue(event.timeStamp)
             when (event.eventType) {
                 // MOVE_TO_FOREGROUND == ACTIVITY_RESUMED.
@@ -269,6 +272,8 @@ class AppBlockForegroundService : Service(), BlockOverlay.Host {
                 ((store.limited(it) && store.remaining(it, now) == 0L) ||
                     (countsAsApp(it) && store.windowNow(now) != null))
         }
+
+    private val late = LateEvents()
 
     private val launchable = HashMap<String, Boolean>()
 

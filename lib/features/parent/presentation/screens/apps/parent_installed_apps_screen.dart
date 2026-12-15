@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:safini/core/app_icons/app_icon_grid.dart';
 import 'package:safini/core/art/safini_art.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:safini/core/app_icons/app_icon_tile.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
@@ -10,7 +10,6 @@ import 'package:safini/core/theme/app_shadows.dart';
 import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
-import 'package:safini/core/utils/relative_date.dart';
 import 'package:safini/core/utils/widgets/app_snack_bar.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/models/domain/models/installed_app.dart';
@@ -162,7 +161,6 @@ class _AppsListState extends State<_AppsList> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final syncedAt = widget.updatedAt;
     final cubit = context.read<ParentAppsCubit>();
     final filtered = widget.apps.where((app) {
       final query = _query.trim().toLowerCase();
@@ -177,45 +175,6 @@ class _AppsListState extends State<_AppsList> {
       ),
       padding: const EdgeInsets.only(bottom: 40),
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.textGutter,
-            14,
-            AppSpacing.textGutter,
-            0,
-          ),
-          child: Text(
-            s.installedAppsSubtitle(widget.childName),
-            style: AppText.subtitle,
-          ),
-        ),
-        if (syncedAt != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.textGutter,
-              4,
-              AppSpacing.textGutter,
-              0,
-            ),
-            child: Text(
-              s.installedAppsLastSynced(
-                relativeDateLabel(context, s, syncedAt.toLocal()),
-              ),
-              style: AppText.metaSm.copyWith(color: AppColors.textTertiary),
-            ),
-          ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.textGutter,
-            8,
-            AppSpacing.textGutter,
-            0,
-          ),
-          child: Text(
-            s.installedAppsTapHint,
-            style: AppText.metaSm.copyWith(color: AppColors.textTertiary),
-          ),
-        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.gutter,
@@ -262,13 +221,17 @@ class _AppsListState extends State<_AppsList> {
                     style: AppText.meta,
                   ),
                 )
-              : DsGroup(
-                  children: [
+              : AppIconGrid(
+                  items: [
                     for (final app in filtered)
-                      _InstalledAppRow(
-                        app: app,
-                        slug: app.ruleSlug,
-                        configured: _hasActiveRule(cubit, app),
+                      AppGridItem(
+                        key: ValueKey('installed-app-${app.packageName}'),
+                        name: app.appName.isEmpty
+                            ? app.packageName
+                            : app.appName,
+                        emoji: AppData.getEmojiForApp(app.appName),
+                        iconUrl: app.iconUrl,
+                        badge: _badge(cubit, app),
                         onTap: () => _handleTap(context, app),
                       ),
                   ],
@@ -278,10 +241,15 @@ class _AppsListState extends State<_AppsList> {
     );
   }
 
-  bool _hasActiveRule(ParentAppsCubit cubit, InstalledApp app) {
+  /// Always open, blocked or limited; nothing for an app with no rule.
+  AppGridBadge? _badge(ParentAppsCubit cubit, InstalledApp app) {
+    if (app.alwaysAllowed) return AppGridBadge.chosen;
     final slug = app.ruleSlug;
     final rule = slug == null ? null : cubit.ruleForSlug(slug);
-    return rule != null && (rule.isLimited || rule.isBlocked);
+    if (rule == null) return null;
+    if (rule.isBlocked) return AppGridBadge.blocked;
+    if (rule.isLimited) return AppGridBadge.limited;
+    return null;
   }
 
   /// Opens an existing rule or a draft that is persisted only when saved.
@@ -361,61 +329,6 @@ class _AppsListState extends State<_AppsList> {
       redeemCoinCost: rule.redeemCoinCost,
       redeemRewardMinutes: rule.redeemRewardMinutes,
       iconUrl: rule.iconUrl ?? fallbackIconUrl,
-    );
-  }
-}
-
-class _InstalledAppRow extends StatelessWidget {
-  const _InstalledAppRow({
-    required this.app,
-    required this.slug,
-    required this.onTap,
-    required this.configured,
-  });
-
-  final InstalledApp app;
-  final String? slug;
-  final VoidCallback onTap;
-  final bool configured;
-
-  @override
-  Widget build(BuildContext context) {
-    return DsRow(
-      title: app.appName.isEmpty ? app.packageName : app.appName,
-      subtitle: app.packageName,
-      subtitleStyle: AppText.metaSm.copyWith(color: AppColors.textTertiary),
-      leading: AppIconTile(
-        emoji: AppData.getEmojiForApp(app.appName),
-        iconUrl: app.iconUrl,
-        size: 36,
-        radius: AppRadius.sm,
-        fontSize: 18,
-      ),
-      trailing: app.alwaysAllowed
-          ? Text(
-              S.of(context).installedAppsAlwaysAllowed,
-              style: AppText.metaSm.copyWith(color: AppColors.textTertiary),
-            )
-          : slug != null
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (configured) ...[
-                  Text(
-                    S.of(context).installedAppsLimited,
-                    style: AppText.metaSm.copyWith(color: AppColors.primary),
-                  ),
-                  const SizedBox(width: 4),
-                ],
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  size: 20,
-                  color: AppColors.textTertiary,
-                ),
-              ],
-            )
-          : null,
-      onTap: onTap,
     );
   }
 }

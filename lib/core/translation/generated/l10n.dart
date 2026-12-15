@@ -1896,10 +1896,10 @@ class S {
     );
   }
 
-  /// `If you want your account deleted, ask your parent.`
+  /// `To delete your account, ask a parent.`
   String get askParentToDeleteAccount {
     return Intl.message(
-      'If you want your account deleted, ask your parent.',
+      'To delete your account, ask a parent.',
       name: 'askParentToDeleteAccount',
       desc: '',
       args: [],
@@ -3832,10 +3832,10 @@ class S {
     return Intl.message('of $total', name: 'ofTotal', desc: '', args: [total]);
   }
 
-  /// `{tasks} left - {coins} on the table`
+  /// `{tasks} · {coins}`
   String tasksLeftCoinsOnTable(Object tasks, Object coins) {
     return Intl.message(
-      '$tasks left - $coins on the table',
+      '$tasks · $coins',
       name: 'tasksLeftCoinsOnTable',
       desc: '',
       args: [tasks, coins],
@@ -7064,40 +7064,40 @@ class S {
     return Intl.message('Got it', name: 'tourDone', desc: '', args: []);
   }
 
-  /// `Your dashboard`
+  /// `Today`
   String get tourParentTodayTitle {
     return Intl.message(
-      'Your dashboard',
+      'Today',
       name: 'tourParentTodayTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `See today's screen time, tasks, streak, and coin balance for each child here.`
+  /// `Screen time, tasks and coins of your child at a glance.`
   String get tourParentTodayBody {
     return Intl.message(
-      'See today\'s screen time, tasks, streak, and coin balance for each child here.',
+      'Screen time, tasks and coins of your child at a glance.',
       name: 'tourParentTodayBody',
       desc: '',
       args: [],
     );
   }
 
-  /// `Needs your review`
+  /// `To check`
   String get tourParentReviewTitle {
     return Intl.message(
-      'Needs your review',
+      'To check',
       name: 'tourParentReviewTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `Finished tasks and gift requests land here. Approve a task to pay its coins, or look closer first.`
+  /// `Done tasks and asks wait here. Accept, and the coins go to the child.`
   String get tourParentReviewBody {
     return Intl.message(
-      'Finished tasks and gift requests land here. Approve a task to pay its coins, or look closer first.',
+      'Done tasks and asks wait here. Accept, and the coins go to the child.',
       name: 'tourParentReviewBody',
       desc: '',
       args: [],
@@ -7114,10 +7114,10 @@ class S {
     );
   }
 
-  /// `Create tasks, choose their coin rewards, and review what your child submits.`
+  /// `Chores and homework for coins. The child marks them, you check.`
   String get tourParentTasksBody {
     return Intl.message(
-      'Create tasks, choose their coin rewards, and review what your child submits.',
+      'Chores and homework for coins. The child marks them, you check.',
       name: 'tourParentTasksBody',
       desc: '',
       args: [],
@@ -7134,10 +7134,10 @@ class S {
     );
   }
 
-  /// `Set a daily screen time budget and app rules. You choose whether coins can buy extra time.`
+  /// `Time a day and rules for each app. The green + limits an app.`
   String get tourParentLimitsBody {
     return Intl.message(
-      'Set a daily screen time budget and app rules. You choose whether coins can buy extra time.',
+      'Time a day and rules for each app. The green + limits an app.',
       name: 'tourParentLimitsBody',
       desc: '',
       args: [],
@@ -7154,10 +7154,10 @@ class S {
     );
   }
 
-  /// `Add real gifts your child can save for. When they ask, coins are held until you mark the gift given or decline it.`
+  /// `Real gifts the child saves coins for: ice cream, cinema, a day out.`
   String get tourParentGiftsBody {
     return Intl.message(
-      'Add real gifts your child can save for. When they ask, coins are held until you mark the gift given or decline it.',
+      'Real gifts the child saves coins for: ice cream, cinema, a day out.',
       name: 'tourParentGiftsBody',
       desc: '',
       args: [],
@@ -7174,10 +7174,10 @@ class S {
     );
   }
 
-  /// `Add children and connect their phones here. Your setup checklist stays on Today until you're ready.`
+  /// `Add a child, connect their phone, invite the second parent. Settings are here too.`
   String get tourParentFamilyBody {
     return Intl.message(
-      'Add children and connect their phones here. Your setup checklist stays on Today until you\'re ready.',
+      'Add a child, connect their phone, invite the second parent. Settings are here too.',
       name: 'tourParentFamilyBody',
       desc: '',
       args: [],
@@ -7194,10 +7194,10 @@ class S {
     );
   }
 
-  /// `See your time, coins, streak, and what to do next. Your parent can also see which apps you use.`
+  /// `Your time, coins and next task. Your parents see which apps you use.`
   String get tourChildTodayBody {
     return Intl.message(
-      'See your time, coins, streak, and what to do next. Your parent can also see which apps you use.',
+      'Your time, coins and next task. Your parents see which apps you use.',
       name: 'tourChildTodayBody',
       desc: '',
       args: [],
@@ -7214,10 +7214,10 @@ class S {
     );
   }
 
-  /// `Finish a task and send it to your parent. Coins arrive after they approve it.`
+  /// `Do a task, hold the button, and get coins once your parent checks.`
   String get tourChildTasksBody {
     return Intl.message(
-      'Finish a task and send it to your parent. Coins arrive after they approve it.',
+      'Do a task, hold the button, and get coins once your parent checks.',
       name: 'tourChildTasksBody',
       desc: '',
       args: [],
@@ -7234,10 +7234,10 @@ class S {
     );
   }
 
-  /// `Use coins for extra app time, avatar items, or real gifts. Your parent handles gift requests.`
+  /// `Trade coins for game time, avatar clothes or real gifts.`
   String get tourChildStoreBody {
     return Intl.message(
-      'Use coins for extra app time, avatar items, or real gifts. Your parent handles gift requests.',
+      'Trade coins for game time, avatar clothes or real gifts.',
       name: 'tourChildStoreBody',
       desc: '',
       args: [],
@@ -7254,10 +7254,10 @@ class S {
     );
   }
 
-  /// `Add a friend with their 6-digit Safini ID and see how they are doing.`
+  /// `Add a friend by their 6-digit Safini ID.`
   String get tourChildFriendsBody {
     return Intl.message(
-      'Add a friend with their 6-digit Safini ID and see how they are doing.',
+      'Add a friend by their 6-digit Safini ID.',
       name: 'tourChildFriendsBody',
       desc: '',
       args: [],
@@ -7274,10 +7274,10 @@ class S {
     );
   }
 
-  /// `Make your avatar yours and check your progress here.`
+  /// `Your avatar, level and badges.`
   String get tourChildMeBody {
     return Intl.message(
-      'Make your avatar yours and check your progress here.',
+      'Your avatar, level and badges.',
       name: 'tourChildMeBody',
       desc: '',
       args: [],
@@ -8456,10 +8456,10 @@ class S {
     );
   }
 
-  /// `I never loosen a limit without asking you.`
+  /// `I never loosen a limit without your OK.`
   String get finiPromise {
     return Intl.message(
-      'I never loosen a limit without asking you.',
+      'I never loosen a limit without your OK.',
       name: 'finiPromise',
       desc: '',
       args: [],
@@ -8811,40 +8811,40 @@ class S {
     return Intl.message('On its own', name: 'finiOnItsOwn', desc: '', args: []);
   }
 
-  /// `Let Fini act on its own`
+  /// `Fini acts on his own`
   String get finiActAlone {
     return Intl.message(
-      'Let Fini act on its own',
+      'Fini acts on his own',
       name: 'finiActAlone',
       desc: '',
       args: [],
     );
   }
 
-  /// `Off: every change waits for you as a card`
+  /// `Off: Fini asks you before every step`
   String get finiActAloneSub {
     return Intl.message(
-      'Off: every change waits for you as a card',
+      'Off: Fini asks you before every step',
       name: 'finiActAloneSub',
       desc: '',
       args: [],
     );
   }
 
-  /// `Lower limits on the plan`
+  /// `Lower the limit bit by bit`
   String get finiRuleLower {
     return Intl.message(
-      'Lower limits on the plan',
+      'Lower the limit bit by bit',
       name: 'finiRuleLower',
       desc: '',
       args: [],
     );
   }
 
-  /// `Never faster than the pace you chose`
+  /// `Every Monday, as in the plan`
   String get finiRuleLowerSub {
     return Intl.message(
-      'Never faster than the pace you chose',
+      'Every Monday, as in the plan',
       name: 'finiRuleLowerSub',
       desc: '',
       args: [],
@@ -8861,70 +8861,70 @@ class S {
     );
   }
 
-  /// `A new game gets a limit right away`
+  /// `A new game falls under the games limit at once`
   String get finiRuleSortSub {
     return Intl.message(
-      'A new game gets a limit right away',
+      'A new game falls under the games limit at once',
       name: 'finiRuleSortSub',
       desc: '',
       args: [],
     );
   }
 
-  /// `Approve tasks with app proof`
+  /// `Check tasks done in apps`
   String get finiRuleUsage {
     return Intl.message(
-      'Approve tasks with app proof',
+      'Check tasks done in apps',
       name: 'finiRuleUsage',
       desc: '',
       args: [],
     );
   }
 
-  /// `Duolingo 10 min done? Paid. Undo for 24 h`
+  /// `10 minutes in Duolingo, coins come on their own`
   String get finiRuleUsageSub {
     return Intl.message(
-      'Duolingo 10 min done? Paid. Undo for 24 h',
+      '10 minutes in Duolingo, coins come on their own',
       name: 'finiRuleUsageSub',
       desc: '',
       args: [],
     );
   }
 
-  /// `Check photo proof`
+  /// `Check task photos`
   String get finiRulePhoto {
     return Intl.message(
-      'Check photo proof',
+      'Check task photos',
       name: 'finiRulePhoto',
       desc: '',
       args: [],
     );
   }
 
-  /// `Approves only a clear photo; otherwise asks you`
+  /// `A clear photo is approved, otherwise Fini asks you`
   String get finiRulePhotoSub {
     return Intl.message(
-      'Approves only a clear photo; otherwise asks you',
+      'A clear photo is approved, otherwise Fini asks you',
       name: 'finiRulePhotoSub',
       desc: '',
       args: [],
     );
   }
 
-  /// `Give extra time`
+  /// `Give bonus time`
   String get finiRuleTime {
     return Intl.message(
-      'Give extra time',
+      'Give bonus time',
       name: 'finiRuleTime',
       desc: '',
       args: [],
     );
   }
 
-  /// `Up to {minutes} min a day, once`
+  /// `Up to {minutes} min a day when the child tried hard`
   String finiRuleTimeSub(Object minutes) {
     return Intl.message(
-      'Up to $minutes min a day, once',
+      'Up to $minutes min a day when the child tried hard',
       name: 'finiRuleTimeSub',
       desc: '',
       args: [minutes],
@@ -10208,10 +10208,10 @@ class S {
     );
   }
 
-  /// `Moved {app} to {category}`
+  /// `{app} → {category}`
   String finiDidMoveApp(Object app, Object category) {
     return Intl.message(
-      'Moved $app to $category',
+      '$app → $category',
       name: 'finiDidMoveApp',
       desc: '',
       args: [app, category],
@@ -12763,10 +12763,10 @@ class S {
     );
   }
 
-  /// `A task done every day 🎉`
+  /// `A task done every day`
   String get winStreakNote {
     return Intl.message(
-      'A task done every day 🎉',
+      'A task done every day',
       name: 'winStreakNote',
       desc: '',
       args: [],
@@ -12783,10 +12783,10 @@ class S {
     );
   }
 
-  /// `The very first! Habits start like this 💪`
+  /// `The very first! Habits start like this`
   String get winFirstNote {
     return Intl.message(
-      'The very first! Habits start like this 💪',
+      'The very first! Habits start like this',
       name: 'winFirstNote',
       desc: '',
       args: [],
@@ -12805,12 +12805,12 @@ class S {
     );
   }
 
-  /// `{coins, plural, =1{{coins} coin earned ✨} other{{coins} coins earned ✨}}`
+  /// `{coins, plural, =1{{coins} coin earned} other{{coins} coins earned}}`
   String winWeekNote(num coins) {
     return Intl.plural(
       coins,
-      one: '$coins coin earned ✨',
-      other: '$coins coins earned ✨',
+      one: '$coins coin earned',
+      other: '$coins coins earned',
       name: 'winWeekNote',
       desc: 'Small line on the Sunday share card with the coins of the week.',
       args: [coins],
@@ -12858,6 +12858,821 @@ class S {
       'Share it with family and friends',
       name: 'winBannerHint',
       desc: '',
+      args: [],
+    );
+  }
+
+  /// `How will {name}'s phone work?`
+  String closedModeChoiceTitle(String name) {
+    return Intl.message(
+      'How will $name\'s phone work?',
+      name: 'closedModeChoiceTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `You can change this any time in Limits.`
+  String get closedModeChangeLater {
+    return Intl.message(
+      'You can change this any time in Limits.',
+      name: 'closedModeChangeLater',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Recommended under 12`
+  String get closedModeRecommended {
+    return Intl.message(
+      'Recommended under 12',
+      name: 'closedModeRecommended',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `By permission`
+  String get closedModeClosedTitle {
+    return Intl.message(
+      'By permission',
+      name: 'closedModeClosedTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Calls, messengers and school apps stay open. Everything else only with your permission: {name} will ask.`
+  String closedModeClosedBody(String name) {
+    return Intl.message(
+      'Calls, messengers and school apps stay open. Everything else only with your permission: $name will ask.',
+      name: 'closedModeClosedBody',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Everything open, Fini sets limits`
+  String get closedModeOpenTitle {
+    return Intl.message(
+      'Everything open, Fini sets limits',
+      name: 'closedModeOpenTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Apps work, and games and social media get a daily limit.`
+  String get closedModeOpenBody {
+    return Intl.message(
+      'Apps work, and games and social media get a daily limit.',
+      name: 'closedModeOpenBody',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Next`
+  String get closedModeNext {
+    return Intl.message(
+      'Next',
+      name: 'closedModeNext',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `What stays open?`
+  String get closedModeEssentialsTitle {
+    return Intl.message(
+      'What stays open?',
+      name: 'closedModeEssentialsTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Coloured apps stay open. Tap one to close it. Calls and messages always work.`
+  String get closedModeEssentialsNote {
+    return Intl.message(
+      'Coloured apps stay open. Tap one to close it. Calls and messages always work.',
+      name: 'closedModeEssentialsNote',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Usually needed`
+  String get closedModeUsuallyNeeded {
+    return Intl.message(
+      'Usually needed',
+      name: 'closedModeUsuallyNeeded',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Other apps`
+  String get closedModeOtherApps {
+    return Intl.message(
+      'Other apps',
+      name: 'closedModeOtherApps',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `What {name} used this week`
+  String closedModeWeekTitle(String name) {
+    return Intl.message(
+      'What $name used this week',
+      name: 'closedModeWeekTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Nothing used yet. You can sort apps later in Limits.`
+  String get closedModeWeekEmpty {
+    return Intl.message(
+      'Nothing used yet. You can sort apps later in Limits.',
+      name: 'closedModeWeekEmpty',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `{time} this week`
+  String closedModeWeekTime(String time) {
+    return Intl.message(
+      '$time this week',
+      name: 'closedModeWeekTime',
+      desc: 'Closed app mode (SAF-369).',
+      args: [time],
+    );
+  }
+
+  /// `Limit until now: {time} a day`
+  String closedModeWeekWasLimit(String time) {
+    return Intl.message(
+      'Limit until now: $time a day',
+      name: 'closedModeWeekWasLimit',
+      desc:
+          'Closed app mode (SAF-369): the limit the parent set before the mode, shown under an app in the week review.',
+      args: [time],
+    );
+  }
+
+  /// `Paused until now`
+  String get closedModeWeekWasPaused {
+    return Intl.message(
+      'Paused until now',
+      name: 'closedModeWeekWasPaused',
+      desc:
+          'Closed app mode (SAF-369): the app was paused before the mode, shown under it in the week review.',
+      args: [],
+    );
+  }
+
+  /// `Allowed`
+  String get closedModeAllow {
+    return Intl.message(
+      'Allowed',
+      name: 'closedModeAllow',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `{time} a day`
+  String closedModePerDay(String time) {
+    return Intl.message(
+      '$time a day',
+      name: 'closedModePerDay',
+      desc: 'Closed app mode (SAF-369).',
+      args: [time],
+    );
+  }
+
+  /// `Closed`
+  String get closedModeBlock {
+    return Intl.message(
+      'Closed',
+      name: 'closedModeBlock',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Fini suggests`
+  String get closedModeFiniSuggests {
+    return Intl.message(
+      'Fini suggests',
+      name: 'closedModeFiniSuggests',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Games: 1 h a day for all of them`
+  String get closedModeFiniGames {
+    return Intl.message(
+      'Games: 1 h a day for all of them',
+      name: 'closedModeFiniGames',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Accept`
+  String get closedModeAccept {
+    return Intl.message(
+      'Accept',
+      name: 'closedModeAccept',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Done`
+  String get closedModeDone {
+    return Intl.message(
+      'Done',
+      name: 'closedModeDone',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Starting tomorrow`
+  String get closedModeStartsTitle {
+    return Intl.message(
+      'Starting tomorrow',
+      name: 'closedModeStartsTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Today everything on {name}'s phone works as before. Tell {name} about the new rules, for example:`
+  String closedModeStartsBody(String name) {
+    return Intl.message(
+      'Today everything on $name\'s phone works as before. Tell $name about the new rules, for example:',
+      name: 'closedModeStartsBody',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `“From tomorrow, games and apps are by agreement with us. If you need one, tap Ask on the screen.”`
+  String get closedModeChildMessage {
+    return Intl.message(
+      '“From tomorrow, games and apps are by agreement with us. If you need one, tap Ask on the screen.”',
+      name: 'closedModeChildMessage',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Got it`
+  String get closedModeGotIt {
+    return Intl.message(
+      'Got it',
+      name: 'closedModeGotIt',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Update Safini on {name}'s phone to turn this on.`
+  String closedModeUpdateChild(String name) {
+    return Intl.message(
+      'Update Safini on $name\'s phone to turn this on.',
+      name: 'closedModeUpdateChild',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Could not save. Check the internet and try again.`
+  String get closedModeSaveFailed {
+    return Intl.message(
+      'Could not save. Check the internet and try again.',
+      name: 'closedModeSaveFailed',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Waiting for an answer`
+  String get closedModeAsksTitle {
+    return Intl.message(
+      'Waiting for an answer',
+      name: 'closedModeAsksTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `{name} asks for {app}`
+  String closedModeAsksFor(String app, String name) {
+    return Intl.message(
+      '$name asks for $app',
+      name: 'closedModeAsksFor',
+      desc: 'Closed app mode (SAF-369).',
+      args: [app, name],
+    );
+  }
+
+  /// `All day`
+  String get closedModeForToday {
+    return Intl.message(
+      'All day',
+      name: 'closedModeForToday',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `{time} every day`
+  String closedModeAlways(String time) {
+    return Intl.message(
+      '$time every day',
+      name: 'closedModeAlways',
+      desc: 'Closed app mode (SAF-369).',
+      args: [time],
+    );
+  }
+
+  /// `No`
+  String get closedModeNo {
+    return Intl.message(
+      'No',
+      name: 'closedModeNo',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `No answer in {wait} min, and {name} can open it for {minutes} min for {coins}.`
+  String closedModeFallbackNote(
+    String coins,
+    int minutes,
+    String name,
+    int wait,
+  ) {
+    return Intl.message(
+      'No answer in $wait min, and $name can open it for $minutes min for $coins.',
+      name: 'closedModeFallbackNote',
+      desc: 'Closed app mode (SAF-369).',
+      args: [coins, minutes, name, wait],
+    );
+  }
+
+  /// `On since {date}`
+  String closedModeOnSince(String date) {
+    return Intl.message(
+      'On since $date',
+      name: 'closedModeOnSince',
+      desc: 'Closed app mode (SAF-369).',
+      args: [date],
+    );
+  }
+
+  /// `Off`
+  String get closedModeOff {
+    return Intl.message(
+      'Off',
+      name: 'closedModeOff',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Always open`
+  String get closedModeAlwaysOpen {
+    return Intl.message(
+      'Always open',
+      name: 'closedModeAlwaysOpen',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Allowed apps`
+  String get closedModeAnswers {
+    return Intl.message(
+      'Allowed apps',
+      name: 'closedModeAnswers',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0{None yet} =1{1 app} other{{count} apps}}`
+  String closedModeAppCount(int count) {
+    return Intl.plural(
+      count,
+      zero: 'None yet',
+      one: '1 app',
+      other: '$count apps',
+      name: 'closedModeAppCount',
+      desc: 'Closed app mode (SAF-369).',
+      args: [count],
+    );
+  }
+
+  /// `No answer in {wait} minutes`
+  String closedModeFallbackTitle(int wait) {
+    return Intl.message(
+      'No answer in $wait minutes',
+      name: 'closedModeFallbackTitle',
+      desc: 'Closed app mode (SAF-369).',
+      args: [wait],
+    );
+  }
+
+  /// `Can open it for {minutes} min for {coins}`
+  String closedModeFallbackOn(String coins, int minutes) {
+    return Intl.message(
+      'Can open it for $minutes min for $coins',
+      name: 'closedModeFallbackOn',
+      desc: 'Closed app mode (SAF-369).',
+      args: [coins, minutes],
+    );
+  }
+
+  /// `Waits for your answer`
+  String get closedModeFallbackOff {
+    return Intl.message(
+      'Waits for your answer',
+      name: 'closedModeFallbackOff',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `New`
+  String get closedModeNewBadge {
+    return Intl.message(
+      'New',
+      name: 'closedModeNewBadge',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `New games and apps on {name}'s phone stay closed until you allow them. {name} asks, you answer with one tap.`
+  String closedModeNewBody(String name) {
+    return Intl.message(
+      'New games and apps on $name\'s phone stay closed until you allow them. $name asks, you answer with one tap.',
+      name: 'closedModeNewBody',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Calls and messengers always open\nSort the apps in 2 minutes\nTurn it off any time`
+  String get closedModeNewPoints {
+    return Intl.message(
+      'Calls and messengers always open\nSort the apps in 2 minutes\nTurn it off any time',
+      name: 'closedModeNewPoints',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Try it`
+  String get closedModeTry {
+    return Intl.message(
+      'Try it',
+      name: 'closedModeTry',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Not now`
+  String get closedModeNotNow {
+    return Intl.message(
+      'Not now',
+      name: 'closedModeNotNow',
+      desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Open all apps on {name}'s phone now? Turning it back on starts the next day.`
+  String closedModeTurnOffAsk(String name) {
+    return Intl.message(
+      'Open all apps on $name\'s phone now? Turning it back on starts the next day.',
+      name: 'closedModeTurnOffAsk',
+      desc: 'Closed app mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Asking to open · {count}`
+  String closedModeAsksSection(int count) {
+    return Intl.message(
+      'Asking to open · $count',
+      name: 'closedModeAsksSection',
+      desc: 'By permission mode (SAF-369).',
+      args: [count],
+    );
+  }
+
+  /// `No answer in {wait} min, and {name} can open it for {coins}`
+  String closedModeFallbackShort(int wait, String name, String coins) {
+    return Intl.message(
+      'No answer in $wait min, and $name can open it for $coins',
+      name: 'closedModeFallbackShort',
+      desc: 'By permission mode (SAF-369).',
+      args: [wait, name, coins],
+    );
+  }
+
+  /// `{name} is asking · now`
+  String closedModeAskedNow(String name) {
+    return Intl.message(
+      '$name is asking · now',
+      name: 'closedModeAskedNow',
+      desc: 'By permission mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `{name} is asking · {time} ago`
+  String closedModeAskedAgo(String name, String time) {
+    return Intl.message(
+      '$name is asking · $time ago',
+      name: 'closedModeAskedAgo',
+      desc: 'By permission mode (SAF-369).',
+      args: [name, time],
+    );
+  }
+
+  /// `What’s needed stays open, the rest on request`
+  String get closedModeSubtitle {
+    return Intl.message(
+      'What’s needed stays open, the rest on request',
+      name: 'closedModeSubtitle',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `always open`
+  String get closedModeTileOpen {
+    return Intl.message(
+      'always open',
+      name: 'closedModeTileOpen',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `allowed`
+  String get closedModeTileAllowed {
+    return Intl.message(
+      'allowed',
+      name: 'closedModeTileAllowed',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `no answer`
+  String get closedModeTileNoAnswer {
+    return Intl.message(
+      'no answer',
+      name: 'closedModeTileNoAnswer',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `What {name} can use`
+  String closedModeAllowedTitle(String name) {
+    return Intl.message(
+      'What $name can use',
+      name: 'closedModeAllowedTitle',
+      desc: 'By permission mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `Anything else, {name} asks you first`
+  String closedModeAllowedNote(String name) {
+    return Intl.message(
+      'Anything else, $name asks you first',
+      name: 'closedModeAllowedNote',
+      desc: 'By permission mode (SAF-369).',
+      args: [name],
+    );
+  }
+
+  /// `All`
+  String get closedModeFilterAll {
+    return Intl.message(
+      'All',
+      name: 'closedModeFilterAll',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Limit`
+  String get closedModeFilterLimit {
+    return Intl.message(
+      'Limit',
+      name: 'closedModeFilterLimit',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `On request`
+  String get closedModeOnRequest {
+    return Intl.message(
+      'On request',
+      name: 'closedModeOnRequest',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get closedModeSave {
+    return Intl.message(
+      'Save',
+      name: 'closedModeSave',
+      desc: 'By permission mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `Step {step} of {total}`
+  String closedModeStepOf(int step, int total) {
+    return Intl.message(
+      'Step $step of $total',
+      name: 'closedModeStepOf',
+      desc: '',
+      args: [step, total],
+    );
+  }
+
+  /// `Time a day`
+  String get budgetCardTitle {
+    return Intl.message(
+      'Time a day',
+      name: 'budgetCardTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For all apps with a limit, together`
+  String get budgetCardHint {
+    return Intl.message(
+      'For all apps with a limit, together',
+      name: 'budgetCardHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All apps`
+  String get allAppsButton {
+    return Intl.message('All apps', name: 'allAppsButton', desc: '', args: []);
+  }
+
+  /// `Nothing here yet`
+  String get storeEmptyNow {
+    return Intl.message(
+      'Nothing here yet',
+      name: 'storeEmptyNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Screen time without fights`
+  String get splashTagline {
+    return Intl.message(
+      'Screen time without fights',
+      name: 'splashTagline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good night`
+  String get splashGoodNight {
+    return Intl.message(
+      'Good night',
+      name: 'splashGoodNight',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Who will use this phone?`
+  String get introWhoUsesPhone {
+    return Intl.message(
+      'Who will use this phone?',
+      name: 'introWhoUsesPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I’m a parent`
+  String get introImParent {
+    return Intl.message(
+      'I’m a parent',
+      name: 'introImParent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in as a child`
+  String get introEnterAsChild {
+    return Intl.message(
+      'Sign in as a child',
+      name: 'introEnterAsChild',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Map`
+  String get tourParentMapTitle {
+    return Intl.message('Map', name: 'tourParentMapTitle', desc: '', args: []);
+  }
+
+  /// `Where your child is now. Add home or school, and you get a note when they arrive.`
+  String get tourParentMapBody {
+    return Intl.message(
+      'Where your child is now. Add home or school, and you get a note when they arrive.',
+      name: 'tourParentMapBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add`
+  String get tourParentAddTitle {
+    return Intl.message('Add', name: 'tourParentAddTitle', desc: '', args: []);
+  }
+
+  /// `The green + adds a new task. It is always here, at the bottom right.`
+  String get tourParentAddBody {
+    return Intl.message(
+      'The green + adds a new task. It is always here, at the bottom right.',
+      name: 'tourParentAddBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini`
+  String get tourParentFiniTitle {
+    return Intl.message(
+      'Fini',
+      name: 'tourParentFiniTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a goal, like fewer games. Fini lowers the limit step by step and reports each week.`
+  String get tourParentFiniBody {
+    return Intl.message(
+      'Pick a goal, like fewer games. Fini lowers the limit step by step and reports each week.',
+      name: 'tourParentFiniBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show tips again`
+  String get tourReplay {
+    return Intl.message(
+      'Show tips again',
+      name: 'tourReplay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn off`
+  String get closedModeTurnOff {
+    return Intl.message(
+      'Turn off',
+      name: 'closedModeTurnOff',
+      desc: 'Closed app mode (SAF-369).',
       args: [],
     );
   }

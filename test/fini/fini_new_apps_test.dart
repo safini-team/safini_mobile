@@ -75,7 +75,7 @@ void main() {
     );
     expect(
       finiActivityTitle(s, moved, childName: 'Amir'),
-      'Moved Dragon Dash to No limit',
+      'Dragon Dash → No limit',
     );
   });
 

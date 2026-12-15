@@ -106,6 +106,14 @@
     <string name="block_asked_title">Javob kutilmoqda</string>
     <string name="block_asked_body">Ota-onang so‘rovingni oldi. Ruxsat berishlari bilan %1$s ochiladi.</string>
     <string name="block_ask_coins_body">Ota-onang hali javob bermadi. %1$s ni tangalar evaziga vaqtincha ochish mumkin.</string>
+    <string name="block_ask_declined_title">Hozir mumkin emas</string>
+    <plurals name="block_ask_declined_body">
+        <item quantity="one">Ota-onang «yo‘q» deyishdi. Bugun yana %d marta so‘rash mumkin.</item>
+        <item quantity="other">Ota-onang «yo‘q» deyishdi. Bugun yana %d marta so‘rash mumkin.</item>
+    </plurals>
+    <string name="block_ask_again">Yana so‘rash</string>
+    <string name="block_ask_closed_title">Ertagacha yopiq</string>
+    <string name="block_ask_closed_body">Bugun ota-onang «yo‘q» deyishdi. Ertaga yana so‘rash mumkin.</string>
     <string name="block_ask_limit">Avval boshqa so‘rovlaringga javob kut.</string>
     <plurals name="block_ask_wait">
         <item quantity="one">%d daqiqadan so‘ng tangalar bilan ochish mumkin</item>

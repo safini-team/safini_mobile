@@ -122,6 +122,16 @@
     <string name="block_asked_title">Ждём ответа</string>
     <string name="block_asked_body">Родители получили твою просьбу. %1$s откроется, как только они разрешат.</string>
     <string name="block_ask_coins_body">Родители пока не ответили. Можно открыть %1$s на время за монеты.</string>
+    <string name="block_ask_declined_title">Сейчас нельзя</string>
+    <plurals name="block_ask_declined_body">
+        <item quantity="one">Родители ответили «нет». Можно попросить ещё %d раз.</item>
+        <item quantity="few">Родители ответили «нет». Можно попросить ещё %d раза.</item>
+        <item quantity="many">Родители ответили «нет». Можно попросить ещё %d раз.</item>
+        <item quantity="other">Родители ответили «нет». Можно попросить ещё %d раза.</item>
+    </plurals>
+    <string name="block_ask_again">Попросить ещё раз</string>
+    <string name="block_ask_closed_title">Закрыто до завтра</string>
+    <string name="block_ask_closed_body">Сегодня родители ответили «нет». Завтра можно попросить снова.</string>
     <string name="block_ask_limit">Сначала дождись ответа на другие просьбы.</string>
     <plurals name="block_ask_wait">
         <item quantity="one">Через %d мин можно открыть за монеты</item>

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_motion.dart';
+import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
@@ -413,28 +414,35 @@ class DsNavBar extends StatelessWidget {
                   style: AppText.rowTitleStrong,
                 ),
               ),
-              SizedBox(
-                width: sideWidth,
-                child: actionLabel == null
-                    ? const SizedBox.shrink()
-                    : Pressable(
-                        onTap: onAction,
-                        scale: 0.96,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 6,
-                          ),
-                          child: Text(
-                            actionLabel!,
-                            textAlign: TextAlign.right,
-                            style: AppText.button.copyWith(
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ),
+              if (actionLabel == null)
+                SizedBox(width: sideWidth)
+              else
+                // A filled green pill sized to its word: a plain "Save" in a
+                // fixed 66px column broke over three lines in Russian.
+                Pressable(
+                  key: const ValueKey('nav-action'),
+                  onTap: onAction,
+                  scale: 0.96,
+                  child: Container(
+                    constraints: BoxConstraints(minWidth: sideWidth),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                    ),
+                    child: Text(
+                      actionLabel!,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                      style: AppText.button.copyWith(
+                        color: AppColors.textOnPrimary,
                       ),
-              ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),

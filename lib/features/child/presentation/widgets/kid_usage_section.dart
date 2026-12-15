@@ -262,8 +262,10 @@ class _BudgetCard extends StatelessWidget {
       headline = s.kidScreenTimeUp;
       meta = resetLabel == null ? null : s.kidScreenTimeBackAt(resetLabel);
     } else {
+      // "Time left" says it all; the line about which apps share it was
+      // small print a child skips.
       headline = s.kidScreenTimeLeft(formatHm(s, remaining));
-      meta = s.kidBudgetShared;
+      meta = null;
     }
 
     return DsCard(

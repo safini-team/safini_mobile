@@ -1,3 +1,4 @@
+import 'package:safini/features/closed_mode/closed_mode_today.dart';
 import 'package:safini/features/parent/presentation/widgets/family/open_add_child.dart';
 import 'package:safini/features/parent/presentation/cubit/home/home_state.dart';
 import 'dart:async';
@@ -61,6 +62,7 @@ Future<void> refreshParentToday({
   required ParentTasksCubit tasks,
   SignoutAsksCubit? signouts,
 }) async {
+  closedModeTodayRefresh.value++;
   await Future.wait([
     monitor.loadMonitorData(),
     asks.load(),
@@ -294,6 +296,10 @@ class _ParentMonitorView extends StatelessWidget {
                           hasLimit:
                               state.appLimits.isNotEmpty ||
                               (state.screenTime.limitMinutes ?? 0) > 0,
+                        ),
+                        ClosedModeTodayHost(
+                          childId: state.selectedChild?.id,
+                          childName: state.selectedChild?.nickname ?? '',
                         ),
                         WinBannerHost(
                           childId: state.selectedChild?.id,
