@@ -931,6 +931,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "changeOutfit": MessageLookupByLibrary.simpleMessage(
       "Киімді, шашты және т.б. ауыстыр",
     ),
+    "childCodeSub": MessageLookupByLibrary.simpleMessage(
+      "Ол олардың телефонында, Safini-де",
+    ),
+    "childCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Ата-анаңның кодын енгіз",
+    ),
     "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
       "Баланы шақыру коды",
     ),
@@ -1700,6 +1706,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Google Web Client ID жоқ. GOOGLE_WEB_CLIENT_ID көрсетіңіз (Google Cloud ішіндегі OAuth Web).",
     ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Түсінікті"),
     "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
       "Белгілеу үшін басып тұр",
     ),
@@ -1886,6 +1893,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introPaceTitle": MessageLookupByLibrary.simpleMessage(
       "Fini қаншалықты жылдам жүрсін?",
     ),
+    "introPainHint": MessageLookupByLibrary.simpleMessage(
+      "Сәйкес келетіннің бәрін таңдаңыз",
+    ),
     "introPainSub": MessageLookupByLibrary.simpleMessage(
       "Сәйкес келетіннің бәрін таңдаңыз. Әрқайсысы Fini жүргізетін мақсатқа айналады.",
     ),
@@ -1926,6 +1936,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жоспарды аккаунтыңызға сақтаңыз",
     ),
     "introScreenTimeBody": m134,
+    "introScreenTimeHint": MessageLookupByLibrary.simpleMessage(
+      "Шамамен жазсаңыз болады. Кейін Fini нақты көреді.",
+    ),
     "introScreenTimeTitle": m135,
     "introSeePlan": MessageLookupByLibrary.simpleMessage("Жоспарды көру"),
     "introSetGoals": m136,
@@ -3501,6 +3514,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekdayWed": MessageLookupByLibrary.simpleMessage("Ср"),
     "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
       "Апталық экран уақыты",
+    ),
+    "whereIsCode": MessageLookupByLibrary.simpleMessage("Кодты қайдан аламын?"),
+    "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Ата-анаңнан Safini-ді ашып, «Отбасы» → «Бала қосу» түймесін басуды сұра. Сонда 4 таңбалы код шығады, мысалы K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "Уақыт қайда кетті",

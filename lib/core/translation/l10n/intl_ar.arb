@@ -1520,5 +1520,12 @@
   "tourParentFiniBody": "اختر هدفًا مثل ألعاب أقل. يخفض Fini الحد تدريجيًا ويعرض الحصيلة كل أسبوع.",
   "tourReplay": "عرض النصائح مجددًا",
   "closedModeTurnOff": "إيقاف",
-  "rateApp": "قيّم Safini"
+  "rateApp": "قيّم Safini",
+  "introScreenTimeHint": "يكفي التقدير. سيرى Fini الرقم الحقيقي لاحقًا.",
+  "introPainHint": "اختر كل ما ينطبق",
+  "childCodeTitle": "اكتب الرمز من والديك",
+  "childCodeSub": "تجده على هاتفهما في Safini",
+  "whereIsCode": "أين الرمز؟",
+  "whereIsCodeBody": "اطلب من أحد والديك فتح Safini ← العائلة ← إضافة طفل. سيظهر رمز من 4 خانات مثل K7PW.",
+  "gotIt": "فهمت"
 }

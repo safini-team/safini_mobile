@@ -1520,5 +1520,12 @@
   "tourParentFiniBody": "Elige un objetivo, como menos juegos. Fini baja el límite poco a poco y resume cada semana.",
   "tourReplay": "Ver consejos otra vez",
   "closedModeTurnOff": "Desactivar",
-  "rateApp": "Valorar Safini"
+  "rateApp": "Valorar Safini",
+  "introScreenTimeHint": "Puedes calcularlo a ojo. Fini verá el dato real después.",
+  "introPainHint": "Elige todo lo que encaje",
+  "childCodeTitle": "Escribe el código de tus padres",
+  "childCodeSub": "Está en su teléfono, en Safini",
+  "whereIsCode": "¿Dónde está el código?",
+  "whereIsCodeBody": "Pide a tu madre o padre que abra Safini → Familia → Añadir hijo. Aparecerá un código de 4 caracteres, como K7PW.",
+  "gotIt": "Entendido"
 }

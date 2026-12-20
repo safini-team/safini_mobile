@@ -1558,5 +1558,12 @@
   "tourParentFiniTitle": "Fini",
   "tourParentFiniBody": "Maqsad tanlang, masalan kamroq o‘yin. Fini limitni asta kamaytiradi va har hafta natija ko‘rsatadi.",
   "tourReplay": "Maslahatlarni qayta ko‘rsatish",
-  "closedModeTurnOff": "O‘chirish"
+  "closedModeTurnOff": "O‘chirish",
+  "introScreenTimeHint": "Taxminan yozsangiz bo‘ladi. Keyin Fini aniq ko‘radi.",
+  "introPainHint": "Mos keladiganlarning hammasini tanlang",
+  "childCodeTitle": "Ota-onangdan olgan kodni kirit",
+  "childCodeSub": "U ularning telefonida, Safini’da",
+  "whereIsCode": "Kod qayerda?",
+  "whereIsCodeBody": "Ota-onangdan Safini’ni ochib, «Oila» → «Farzand qoʻshish»ni bosishini so‘ra. U yerda 4 belgili kod chiqadi, masalan K7PW.",
+  "gotIt": "Tushunarli"
 }

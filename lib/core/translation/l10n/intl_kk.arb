@@ -1520,5 +1520,12 @@
   "tourParentFiniTitle": "Fini",
   "tourParentFiniBody": "Мақсат таңдаңыз, мысалы азырақ ойын. Fini лимитті біртіндеп азайтады және апта сайын қорытынды көрсетеді.",
   "tourReplay": "Кеңестерді қайта көрсету",
-  "closedModeTurnOff": "Өшіру"
+  "closedModeTurnOff": "Өшіру",
+  "introScreenTimeHint": "Шамамен жазсаңыз болады. Кейін Fini нақты көреді.",
+  "introPainHint": "Сәйкес келетіннің бәрін таңдаңыз",
+  "childCodeTitle": "Ата-анаңның кодын енгіз",
+  "childCodeSub": "Ол олардың телефонында, Safini-де",
+  "whereIsCode": "Кодты қайдан аламын?",
+  "whereIsCodeBody": "Ата-анаңнан Safini-ді ашып, «Отбасы» → «Бала қосу» түймесін басуды сұра. Сонда 4 таңбалы код шығады, мысалы K7PW.",
+  "gotIt": "Түсінікті"
 }

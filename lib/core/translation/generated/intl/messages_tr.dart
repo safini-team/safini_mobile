@@ -924,6 +924,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "changeOutfit": MessageLookupByLibrary.simpleMessage(
       "Kıyafet, saç ve dahası",
     ),
+    "childCodeSub": MessageLookupByLibrary.simpleMessage(
+      "Onların telefonunda, Safini\'de",
+    ),
+    "childCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Ailenden aldığın kodu yaz",
+    ),
     "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
       "Çocuk davet kodu",
     ),
@@ -1677,6 +1683,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Google Web Client ID eksik. GOOGLE_WEB_CLIENT_ID değerini ayarlayın (Google Cloud\'daki OAuth Web istemcisi).",
     ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Anladım"),
     "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
       "Bitti demek için basılı tut",
     ),
@@ -1861,6 +1868,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introPaceTitle": MessageLookupByLibrary.simpleMessage(
       "Fini ne kadar hızlı gitsin?",
     ),
+    "introPainHint": MessageLookupByLibrary.simpleMessage(
+      "Uyan her şeyi seçin",
+    ),
     "introPainSub": MessageLookupByLibrary.simpleMessage(
       "Uyanların hepsini seçin. Her biri Fini\'nin yürüttüğü bir hedef olur.",
     ),
@@ -1901,6 +1911,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Planı hesabınıza kaydedin",
     ),
     "introScreenTimeBody": m134,
+    "introScreenTimeHint": MessageLookupByLibrary.simpleMessage(
+      "Tahmini yazabilirsiniz. Fini gerçek süreyi sonra görür.",
+    ),
     "introScreenTimeTitle": m135,
     "introSeePlan": MessageLookupByLibrary.simpleMessage("Planı gör"),
     "introSetGoals": m136,
@@ -3480,6 +3493,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekdayWed": MessageLookupByLibrary.simpleMessage("Çar"),
     "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
       "Haftalık ekran süresi",
+    ),
+    "whereIsCode": MessageLookupByLibrary.simpleMessage("Kod nerede?"),
+    "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Annenden ya da babandan Safini\'yi açıp Aile → Çocuk ekle\'ye dokunmasını iste. 4 karakterlik bir kod çıkar, örneğin K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "Zaman nereye gitti",

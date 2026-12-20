@@ -1779,5 +1779,12 @@
   "tourParentFiniBody": "Pick a goal, like fewer games. Fini lowers the limit step by step and reports each week.",
   "tourReplay": "Show tips again",
   "closedModeTurnOff": "Turn off",
-  "@closedModeTurnOff": {"description": "Closed app mode (SAF-369)."}
+  "@closedModeTurnOff": {"description": "Closed app mode (SAF-369)."},
+  "introScreenTimeHint": "You can guess. Fini will see the real number later.",
+  "introPainHint": "Pick everything that fits",
+  "childCodeTitle": "Type the code from your parents",
+  "childCodeSub": "It's on their phone in Safini",
+  "whereIsCode": "Where's the code?",
+  "whereIsCodeBody": "Ask a parent to open Safini → Family → Add child. A code of 4 characters will show up, like K7PW.",
+  "gotIt": "Got it"
 }

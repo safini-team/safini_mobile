@@ -940,6 +940,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "changeOutfit": MessageLookupByLibrary.simpleMessage(
       "Kiyim, soch va boshqalarni oʻzgartir",
     ),
+    "childCodeSub": MessageLookupByLibrary.simpleMessage(
+      "U ularning telefonida, Safini’da",
+    ),
+    "childCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Ota-onangdan olgan kodni kirit",
+    ),
     "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
       "Farzand taklif kodi",
     ),
@@ -1711,6 +1717,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Google Web Client ID topilmadi. GOOGLE_WEB_CLIENT_ID ni belgilang (Google Cloud OAuth Web mijozi).",
     ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Tushunarli"),
     "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
       "Bajarildi deb belgilash uchun ushlab turing",
     ),
@@ -1899,6 +1906,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introPaceTitle": MessageLookupByLibrary.simpleMessage(
       "Fini qanchalik tez harakat qilsin?",
     ),
+    "introPainHint": MessageLookupByLibrary.simpleMessage(
+      "Mos keladiganlarning hammasini tanlang",
+    ),
     "introPainSub": MessageLookupByLibrary.simpleMessage(
       "Mos keladiganlarning hammasini tanlang. Har biri Fini yuritadigan maqsadga aylanadi.",
     ),
@@ -1939,6 +1949,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Rejani hisobingizga saqlang",
     ),
     "introScreenTimeBody": m134,
+    "introScreenTimeHint": MessageLookupByLibrary.simpleMessage(
+      "Taxminan yozsangiz bo‘ladi. Keyin Fini aniq ko‘radi.",
+    ),
     "introScreenTimeTitle": m135,
     "introSeePlan": MessageLookupByLibrary.simpleMessage("Rejani ko‘rish"),
     "introSetGoals": m136,
@@ -3562,6 +3575,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekdayWed": MessageLookupByLibrary.simpleMessage("Ch"),
     "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
       "Haftalik ekran vaqti",
+    ),
+    "whereIsCode": MessageLookupByLibrary.simpleMessage("Kod qayerda?"),
+    "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Ota-onangdan Safini’ni ochib, «Oila» → «Farzand qoʻshish»ni bosishini so‘ra. U yerda 4 belgili kod chiqadi, masalan K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "Vaqt qayerga ketdi",

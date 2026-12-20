@@ -925,6 +925,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "changeOutfit": MessageLookupByLibrary.simpleMessage(
       "Сменить одежду, прическу и др.",
     ),
+    "childCodeSub": MessageLookupByLibrary.simpleMessage(
+      "Он на их телефоне в Safini",
+    ),
+    "childCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Введи код от родителей",
+    ),
     "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
       "Код приглашения ребенка",
     ),
@@ -1666,6 +1672,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Не задан Google Web Client ID. Укажите GOOGLE_WEB_CLIENT_ID (OAuth Web в Google Cloud).",
     ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Понятно"),
     "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
       "Удерживай, чтобы отметить",
     ),
@@ -1850,6 +1857,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introPaceTitle": MessageLookupByLibrary.simpleMessage(
       "Как быстро двигаться?",
     ),
+    "introPainHint": MessageLookupByLibrary.simpleMessage(
+      "Выберите всё, что подходит",
+    ),
     "introPainSub": MessageLookupByLibrary.simpleMessage(
       "Выберите всё, что подходит. Каждый пункт станет целью, которую ведёт Fini.",
     ),
@@ -1890,6 +1900,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Сохраните план в аккаунте",
     ),
     "introScreenTimeBody": m134,
+    "introScreenTimeHint": MessageLookupByLibrary.simpleMessage(
+      "Можно примерно. Потом Fini увидит точно.",
+    ),
     "introScreenTimeTitle": m135,
     "introSeePlan": MessageLookupByLibrary.simpleMessage("Посмотреть план"),
     "introSetGoals": m136,
@@ -3465,6 +3478,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekdayWed": MessageLookupByLibrary.simpleMessage("Ср"),
     "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
       "Экранное время за неделю",
+    ),
+    "whereIsCode": MessageLookupByLibrary.simpleMessage("Где взять код?"),
+    "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Попроси родителя открыть Safini → «Семья» → «Добавить ребенка». Там появится код из 4 знаков, например K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage("Куда ушло время"),
     "whoAreWeSettingUp": MessageLookupByLibrary.simpleMessage(

@@ -21,8 +21,12 @@ class GoalTileGrid extends StatelessWidget {
     this.added = const {},
     this.selected = const {},
     this.multiSelect = false,
+    this.showSubtitles = true,
     this.tileColor = AppColors.surface,
   });
+
+  /// False shows the icon and the name only, as in the first questions.
+  final bool showSubtitles;
 
   /// White on the page; a warm fill on a white sheet.
   final Color tileColor;
@@ -53,6 +57,7 @@ class GoalTileGrid extends StatelessWidget {
                   added: added.contains(spec.intent),
                   selected: selected.contains(spec.intent),
                   multiSelect: multiSelect,
+                  showSubtitle: showSubtitles,
                   color: tileColor,
                   onTap: () => onTap(spec),
                 ),
@@ -84,9 +89,12 @@ class _GoalTile extends StatelessWidget {
     required this.added,
     required this.selected,
     required this.multiSelect,
+    required this.showSubtitle,
     required this.color,
     required this.onTap,
   });
+
+  final bool showSubtitle;
 
   final Color color;
   final GoalIntentSpec spec;
@@ -116,7 +124,7 @@ class _GoalTile extends StatelessWidget {
             duration: const Duration(milliseconds: 160),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: color,
+              color: selected ? AppColors.primaryTint : color,
               borderRadius: BorderRadius.circular(AppRadius.card),
               border: Border.all(
                 color: selected ? AppColors.primary : Colors.transparent,
@@ -143,22 +151,24 @@ class _GoalTile extends StatelessWidget {
                     height: 1.25,
                   ),
                 ),
-                const SizedBox(height: 4),
-                // One short line: the title says what the goal is, the
-                // numbers come on the next board.
-                Text(
-                  subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.3,
-                    fontWeight: added ? FontWeight.w600 : FontWeight.w400,
-                    color: added
-                        ? AppColors.successDeep
-                        : AppColors.textSecondary,
+                if (showSubtitle || added) ...[
+                  const SizedBox(height: 4),
+                  // One short line: the title says what the goal is, the
+                  // numbers come on the next board.
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13,
+                      height: 1.3,
+                      fontWeight: added ? FontWeight.w600 : FontWeight.w400,
+                      color: added
+                          ? AppColors.successDeep
+                          : AppColors.textSecondary,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

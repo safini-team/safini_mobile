@@ -1658,5 +1658,12 @@
   "tourParentFiniTitle": "Fini",
   "tourParentFiniBody": "Выберите цель, например меньше игр. Fini понемногу снижает лимит и раз в неделю показывает итог.",
   "tourReplay": "Показать подсказки ещё раз",
-  "closedModeTurnOff": "Выключить"
+  "closedModeTurnOff": "Выключить",
+  "introScreenTimeHint": "Можно примерно. Потом Fini увидит точно.",
+  "introPainHint": "Выберите всё, что подходит",
+  "childCodeTitle": "Введи код от родителей",
+  "childCodeSub": "Он на их телефоне в Safini",
+  "whereIsCode": "Где взять код?",
+  "whereIsCodeBody": "Попроси родителя открыть Safini → «Семья» → «Добавить ребенка». Там появится код из 4 знаков, например K7PW.",
+  "gotIt": "Понятно"
 }

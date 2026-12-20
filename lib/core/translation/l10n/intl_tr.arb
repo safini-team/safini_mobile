@@ -1520,5 +1520,12 @@
   "tourParentFiniBody": "Bir hedef seç, örneğin daha az oyun. Fini limiti azar azar düşürür ve her hafta sonucu gösterir.",
   "tourReplay": "İpuçlarını yeniden göster",
   "closedModeTurnOff": "Kapat",
-  "rateApp": "Safini'yi değerlendir"
+  "rateApp": "Safini'yi değerlendir",
+  "introScreenTimeHint": "Tahmini yazabilirsiniz. Fini gerçek süreyi sonra görür.",
+  "introPainHint": "Uyan her şeyi seçin",
+  "childCodeTitle": "Ailenden aldığın kodu yaz",
+  "childCodeSub": "Onların telefonunda, Safini'de",
+  "whereIsCode": "Kod nerede?",
+  "whereIsCodeBody": "Annenden ya da babandan Safini'yi açıp Aile → Çocuk ekle'ye dokunmasını iste. 4 karakterlik bir kod çıkar, örneğin K7PW.",
+  "gotIt": "Anladım"
 }
