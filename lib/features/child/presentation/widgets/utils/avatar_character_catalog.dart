@@ -168,11 +168,20 @@ const List<SafiniCharacter> safiniiCharacters = [
   ),
 ];
 
-const String defaultCharacterId = 'char_01';
+/// A girl with no saved character starts as Bow.
+const String defaultGirlCharacterId = 'char_01';
 
 /// Drawn for a child with no saved character, so nobody is ever an emoji.
-/// The server gives a child with no gender the same one.
+/// The server gives a boy, "other" or no gender the same one (Blue Cap).
 const String fallbackCharacterId = 'char_02';
+
+/// The starting penguin for [gender]: Bow for a girl, Blue Cap otherwise.
+/// Mirrors `default_character_id` in safini-api, which stores it on the child
+/// at creation, so this only matters until a saved character has loaded.
+String defaultCharacterFor(String? gender) =>
+    gender?.trim().toLowerCase() == 'girl'
+    ? defaultGirlCharacterId
+    : fallbackCharacterId;
 
 SafiniCharacter? characterById(String id) {
   try {
@@ -183,4 +192,5 @@ SafiniCharacter? characterById(String id) {
 }
 
 SafiniCharacter resolvedCharacter(String? id) =>
-    characterById(id ?? defaultCharacterId) ?? safiniiCharacters.first;
+    characterById(id ?? fallbackCharacterId) ??
+    characterById(fallbackCharacterId)!;

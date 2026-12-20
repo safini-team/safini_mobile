@@ -30,6 +30,7 @@ import 'package:safini/features/parent/presentation/cubit/parent_monitor_cubit.d
 import 'package:safini/features/parent/presentation/cubit/parent_apps_cubit.dart';
 import 'package:safini/features/models/data/services/device_usage_service.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_installed_apps_cubit.dart';
+import 'package:safini/features/app_rating/app_rating_service.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_tasks_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/home/home_cubit.dart';
@@ -107,6 +108,9 @@ void registerParentDependencies(GetIt sl) {
       sl<IParentTaskRepository>(),
       sl<ParentFamilyCubit>(),
       sl<TaskController>(),
+      rating: sl.isRegistered<AppRatingService>()
+          ? sl<AppRatingService>()
+          : null,
     ),
   );
   sl.registerLazySingleton<ParentFamilyCubit>(

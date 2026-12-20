@@ -2904,6 +2904,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwYears": m240,
     "questsDone": MessageLookupByLibrary.simpleMessage("Erledigt"),
     "questsText": MessageLookupByLibrary.simpleMessage("Aufgaben"),
+    "rateApp": MessageLookupByLibrary.simpleMessage("Safini bewerten"),
     "readFor20Mins": MessageLookupByLibrary.simpleMessage("20 Min. lesen"),
     "readyToSpend": MessageLookupByLibrary.simpleMessage(
       "Bereit, deine Münzen auszugeben?",

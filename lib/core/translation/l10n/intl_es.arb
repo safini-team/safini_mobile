@@ -1519,5 +1519,6 @@
   "tourParentFiniTitle": "Fini",
   "tourParentFiniBody": "Elige un objetivo, como menos juegos. Fini baja el límite poco a poco y resume cada semana.",
   "tourReplay": "Ver consejos otra vez",
-  "closedModeTurnOff": "Desactivar"
+  "closedModeTurnOff": "Desactivar",
+  "rateApp": "Valorar Safini"
 }

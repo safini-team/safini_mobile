@@ -1519,5 +1519,6 @@
   "tourParentFiniTitle": "Fini",
   "tourParentFiniBody": "Wähle ein Ziel, etwa weniger Spiele. Fini senkt das Limit schrittweise und zeigt jede Woche das Ergebnis.",
   "tourReplay": "Tipps erneut zeigen",
-  "closedModeTurnOff": "Ausschalten"
+  "closedModeTurnOff": "Ausschalten",
+  "rateApp": "Safini bewerten"
 }

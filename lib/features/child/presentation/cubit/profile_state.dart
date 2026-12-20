@@ -11,8 +11,8 @@ class ProfileState {
   final double xpProgress;
 
   /// v2: illustrated character ID ('char_01' … 'char_24'). Non-null once
-  /// loaded from the backend; surfaces should fall back to [defaultCharacterId]
-  /// from avatar_character_catalog.dart when null.
+  /// loaded from the backend; surfaces should fall back to
+  /// `defaultCharacterFor` from avatar_character_catalog.dart when null.
   final String? characterId;
 
   /// Legacy: emoji face (kept for parent surfaces not yet on the illustrated renderer).
@@ -89,8 +89,13 @@ class AvatarState {
   final int level;
 
   /// v2: stable illustrated character ID ('char_01' … 'char_24').
-  /// Null before the child has chosen a character (UI defaults to char_01).
+  /// Null until the child row loads; the UI then shows
+  /// `defaultCharacterFor(gender)`, the same penguin the server assigns.
   final String? characterId;
+
+  /// The child's gender from the child row ('boy' / 'girl' / 'other'), only
+  /// used to pick the starting penguin while [characterId] is null.
+  final String? gender;
 
   /// Legacy: emoji face (kept for backward compat with parent surfaces that
   /// have not yet migrated to the illustrated renderer).
@@ -105,6 +110,7 @@ class AvatarState {
     this.selectedCategory = AvatarCategory.character,
     this.level = 0,
     this.characterId,
+    this.gender,
     this.selectedFaceEmoji = '😊',
     this.characterPrices = const {},
   });
@@ -114,6 +120,7 @@ class AvatarState {
       selectedCategory = AvatarCategory.character,
       level = 0,
       characterId = null,
+      gender = null,
       selectedFaceEmoji = '😊',
       characterPrices = const {};
 
@@ -128,6 +135,7 @@ class AvatarState {
     int? level,
     String? characterId,
     bool clearCharacterId = false,
+    String? gender,
     String? selectedFaceEmoji,
     Map<String, int>? characterPrices,
   }) {
@@ -136,6 +144,7 @@ class AvatarState {
       selectedCategory: selectedCategory ?? this.selectedCategory,
       level: level ?? this.level,
       characterId: clearCharacterId ? null : (characterId ?? this.characterId),
+      gender: gender ?? this.gender,
       selectedFaceEmoji: selectedFaceEmoji ?? this.selectedFaceEmoji,
       characterPrices: characterPrices ?? this.characterPrices,
     );

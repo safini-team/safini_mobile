@@ -438,6 +438,7 @@ class AvatarCubit extends Cubit<AvatarState> {
           level: _intValue(child, ['level']) ?? 0,
           selectedFaceEmoji: _extractFaceEmoji(avatarState),
           characterId: _extractCharacterId(avatarState),
+          gender: child['gender']?.toString(),
         ),
       );
     } catch (_) {

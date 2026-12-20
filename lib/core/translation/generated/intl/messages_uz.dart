@@ -2946,6 +2946,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bajarilgan topshiriqlar",
     ),
     "questsText": MessageLookupByLibrary.simpleMessage("Topshiriqlar"),
+    "rateApp": MessageLookupByLibrary.simpleMessage("Safini’ni baholash"),
     "readFor20Mins": MessageLookupByLibrary.simpleMessage(
       "20 daqiqa kitob oʻqi",
     ),

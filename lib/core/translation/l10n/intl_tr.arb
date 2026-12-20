@@ -1519,5 +1519,6 @@
   "tourParentFiniTitle": "Fini",
   "tourParentFiniBody": "Bir hedef seç, örneğin daha az oyun. Fini limiti azar azar düşürür ve her hafta sonucu gösterir.",
   "tourReplay": "İpuçlarını yeniden göster",
-  "closedModeTurnOff": "Kapat"
+  "closedModeTurnOff": "Kapat",
+  "rateApp": "Safini'yi değerlendir"
 }
