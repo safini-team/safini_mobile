@@ -204,8 +204,22 @@ void main() {
       }
     });
 
-    test('defaultCharacterId resolves to a known character', () {
-      expect(characterById(defaultCharacterId), isNotNull);
+    test('the starting penguins resolve to known characters', () {
+      expect(characterById(defaultGirlCharacterId), isNotNull);
+      expect(characterById(fallbackCharacterId), isNotNull);
+    });
+
+    test('starting penguin follows the server rule: Bow for girls', () {
+      expect(defaultCharacterFor('girl'), 'char_01');
+      expect(defaultCharacterFor(' Girl '), 'char_01');
+      expect(defaultCharacterFor('boy'), 'char_02');
+      expect(defaultCharacterFor('other'), 'char_02');
+      expect(defaultCharacterFor(null), 'char_02');
+      expect(defaultCharacterFor(''), 'char_02');
+    });
+
+    test('a missing character draws Blue Cap, the no-gender default', () {
+      expect(resolvedCharacter(null).id, fallbackCharacterId);
     });
 
     test('resolvedCharacter falls back to first character for unknown id', () {

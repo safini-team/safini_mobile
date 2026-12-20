@@ -91,7 +91,7 @@ class ChildModel {
 class AvatarStateModel {
   /// v2: identifies the base illustrated character ('char_01' … 'char_24').
   /// Null for children who have not yet picked a character; callers should
-  /// fall back to [defaultCharacterId] from avatar_character_catalog.dart.
+  /// fall back to `defaultCharacterFor` from avatar_character_catalog.dart.
   final String? characterId;
 
   /// Legacy + v2 equipped items, keyed by slot.

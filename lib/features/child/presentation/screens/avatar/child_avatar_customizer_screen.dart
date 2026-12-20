@@ -142,7 +142,9 @@ class _AvatarScreen extends StatelessWidget {
                         child:
                             state.selectedCategory == AvatarCategory.character
                             ? _CharacterGrid(
-                                selectedId: state.characterId,
+                                selectedId:
+                                    state.characterId ??
+                                    defaultCharacterFor(state.gender),
                                 prices: state.characterPrices,
                                 onSelect: cubit.selectCharacter,
                                 onBuy: (id) => _buyCharacter(
@@ -194,7 +196,7 @@ class _Stage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final child = context.watch<ChildClaimCubit>().state.child;
-    final charId = state.characterId ?? defaultCharacterId;
+    final charId = state.characterId ?? defaultCharacterFor(state.gender);
 
     final headItem = state.avatarItems
         .where((i) => i.category == AvatarCategory.head && i.isEquipped)
@@ -325,14 +327,16 @@ class _CharacterGrid extends StatelessWidget {
     required this.onBuy,
   });
 
-  final String? selectedId;
+  /// Already resolved: the saved character, or the starting penguin for the
+  /// child's gender.
+  final String selectedId;
   final Map<String, int> prices;
   final ValueChanged<String> onSelect;
   final ValueChanged<String> onBuy;
 
   @override
   Widget build(BuildContext context) {
-    final effectiveId = selectedId ?? defaultCharacterId;
+    final effectiveId = selectedId;
 
     return GridView.builder(
       shrinkWrap: true,
