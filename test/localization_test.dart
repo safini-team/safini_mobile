@@ -91,6 +91,7 @@ String _stripBranchBodies(String message) {
 /// that are spelled the same in the target language.
 const Set<String> _sameAsEnglishByDesign = {
   'appName',
+  'tourParentFiniTitle', // Fini is a name
   'nameHintExample', // a person's name in the placeholder
   'storeAvatarTab', // "Avatar" is the same word in Uzbek
   'ok',
@@ -129,6 +130,7 @@ const Map<String, Set<String>> _sameAsEnglishInLocale = {
     'unitHour',
   },
   'de': {
+    'closedModeFilterLimit',
     'apps',
     'outfitsAndItems',
     'admin',
@@ -181,6 +183,7 @@ const Map<String, Set<String>> _sameAsEnglishInLocale = {
     'unitMinute',
   },
   'ar': {'emailHint'},
+  'uz': {'closedModeFilterLimit'},
 };
 
 void main() {

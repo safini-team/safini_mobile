@@ -156,9 +156,10 @@ class DsStepper extends StatelessWidget {
   });
 
   /// On the deep-purple allowance panel: `rgba(255,255,255,.14)`, 44×38.
+  // Big enough to hit with a thumb on the dark daily-limit card.
   const DsStepper.onDeep({super.key, this.onLess, this.onMore})
-    : width = 44,
-      height = 38,
+    : width = 56,
+      height = 52,
       radius = AppRadius.md,
       background = const Color(0x24FFFFFF),
       pressedBackground = const Color(0x1AFFFFFF),

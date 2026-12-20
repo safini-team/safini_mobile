@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:safini/features/onboarding/first_run_tour.dart'
+    show TourTargets;
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_shadows.dart';
@@ -165,10 +167,13 @@ class ParentTasksView extends StatelessWidget {
     final s = S.of(context);
     return DsScreen(
       onRefresh: onRefresh,
-      floatingAction: DsFloatingAction(
-        label: s.newTask,
-        icon: AppIcons.plus(size: 15, color: AppColors.textOnPrimary),
-        onTap: onNewTask,
+      floatingAction: KeyedSubtree(
+        key: TourTargets.addTask,
+        child: DsRoundAdd(
+          key: const ValueKey('tasks-new'),
+          label: s.newTask,
+          onTap: onNewTask,
+        ),
       ),
       slivers: [
         SliverToBoxAdapter(
@@ -268,14 +273,7 @@ class ParentTasksView extends StatelessWidget {
                   else
                     _EmptyLane(title: data.emptyTitle, body: data.emptyBody),
                 ],
-                const SizedBox(height: 2),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: Text(
-                    s.coinsPaidAfterApproval,
-                    style: AppText.footnote,
-                  ),
-                ),
+                const SizedBox(height: 24),
               ],
             ),
           ),
@@ -454,10 +452,6 @@ class _TaskRow extends StatelessWidget {
                       color: isDone ? AppColors.textMuted : AppColors.ink,
                     ),
                   ),
-                  if (row.meta.isNotEmpty) ...[
-                    const SizedBox(height: 3),
-                    Text(row.meta, style: AppText.metaSm),
-                  ],
                   if (row.fini != null) ...[
                     const SizedBox(height: 4),
                     Row(

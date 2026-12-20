@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safini/features/common/splash/splash_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/utils/constants/app_constants.dart';
@@ -64,25 +65,30 @@ class _ParentAppLockHostState extends State<ParentAppLockHost>
                   auth.accountType == AppConstants.accountTypeParent;
               final showLock = isParent && lock.blocksParent;
 
-              return PopScope(
-                canPop: !showLock,
-                child: Stack(
-                  children: [
-                    widget.child,
-                    if (isParent && !lock.ready)
-                      const Positioned.fill(
-                        child: ColoredBox(
-                          color: AppColors.bgParent,
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: AppColors.primary,
+              // The splash plays to the end first; it shows nothing of the
+              // family, and the PIN asks the moment it is done.
+              return ValueListenableBuilder<bool>(
+                valueListenable: SplashScreen.showing,
+                builder: (context, splash, _) => PopScope(
+                  canPop: !showLock,
+                  child: Stack(
+                    children: [
+                      widget.child,
+                      if (!splash && isParent && !lock.ready)
+                        const Positioned.fill(
+                          child: ColoredBox(
+                            color: AppColors.bgParent,
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: AppColors.primary,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    if (showLock && lock.ready)
-                      const Positioned.fill(child: ParentAppLockGate()),
-                  ],
+                      if (!splash && showLock && lock.ready)
+                        const Positioned.fill(child: ParentAppLockGate()),
+                    ],
+                  ),
                 ),
               );
             },

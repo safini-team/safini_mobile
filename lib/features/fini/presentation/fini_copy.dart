@@ -191,10 +191,11 @@ String finiCardYes(S s, FiniProposal p) =>
     p.kind == 'time_grant' ? s.finiGive(_minutes(p, 'minutes')) : s.finiApprove;
 
 /// How a settled entry ended, when it was not Fini acting alone.
+/// Only what changed the outcome: an undo, a dismissal, a refusal. "You
+/// approved" under every row was noise.
 String? finiResultLine(S s, FiniProposal p) => switch (p.status) {
   FiniProposalStatus.undone => s.finiResultUndone,
   FiniProposalStatus.dismissed => s.finiResultDismissed,
-  FiniProposalStatus.accepted => s.finiResultAccepted,
   FiniProposalStatus.rejected => s.finiResultRefused,
   _ => null,
 };

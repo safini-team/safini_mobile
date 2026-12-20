@@ -147,22 +147,18 @@ class _Row extends StatelessWidget {
                                   formatHm(S.of(context), app.limitMinutes),
                                 )
                           : formatHm(S.of(context), app.usedMinutes),
+                      // The time is the point of the row: big, no bar under it.
                       style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
                         height: 1.2,
                         color: app.isOver
                             ? AppColors.dangerDeep
-                            : AppColors.textSecondary,
+                            : AppColors.ink,
                         fontFeatures: AppText.tabular,
                       ),
                     ),
                   ],
-                ),
-                const SizedBox(height: 7),
-                DsProgressBar(
-                  progress: app.usedMinutes / scaleMinutes,
-                  color: app.isOver ? AppColors.danger : AppColors.primary,
                 ),
               ],
             ),

@@ -69,6 +69,7 @@ flutter:
     - assets/icons/
     - assets/logo/
     - assets/mascot/
+    - assets/splash/
     # Safini object art (no emoji anywhere): lib/core/art/safini_art.dart
     - assets/art/
     - assets/env/app.env

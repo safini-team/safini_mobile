@@ -28,10 +28,15 @@ class FiniOnboardingFlow extends StatelessWidget {
     super.key,
     required this.onDone,
     required this.onLeave,
+    this.startsAt = OnboardingStep.child,
   });
 
   final VoidCallback onDone;
   final VoidCallback onLeave;
+
+  /// The first board this flow shows. From the Fini tab the child exists, so
+  /// it starts at the goals and the bar counts from there: "step 1", not 2.
+  final OnboardingStep startsAt;
 
   @override
   Widget build(BuildContext context) {
@@ -118,6 +123,7 @@ class FiniOnboardingFlow extends StatelessWidget {
             children: [
               _Header(
                 step: data.step,
+                startsAt: startsAt,
                 onBack: data.previous == null ? onLeave : cubit.back,
               ),
               Expanded(
@@ -614,9 +620,14 @@ class _TimePill extends StatelessWidget {
 
 /// Back, and the five boards as a progress bar.
 class _Header extends StatelessWidget {
-  const _Header({required this.step, required this.onBack});
+  const _Header({
+    required this.step,
+    required this.onBack,
+    this.startsAt = OnboardingStep.child,
+  });
 
   final OnboardingStep step;
+  final OnboardingStep startsAt;
   final VoidCallback onBack;
 
   @override
@@ -641,8 +652,10 @@ class _Header extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-                for (final board in OnboardingStep.values) ...[
-                  if (board.index > 0) const SizedBox(width: 6),
+                for (final board in OnboardingStep.values.where(
+                  (b) => b.index >= startsAt.index,
+                )) ...[
+                  if (board.index > startsAt.index) const SizedBox(width: 6),
                   Expanded(
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 220),
@@ -860,6 +873,7 @@ Future<void> openFiniOnboarding(
         ),
       ),
       child: FiniOnboardingFlow(
+        startsAt: OnboardingStep.goals,
         onDone: () => Navigator.of(route).pop(),
         onLeave: () => Navigator.of(route).pop(),
       ),

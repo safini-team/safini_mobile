@@ -202,7 +202,9 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 400));
 
-      expect(find.text('New Task'), findsOneWidget);
+      // New Task is the round + next to the title.
+      expect(find.byKey(const ValueKey('tasks-new')), findsOneWidget);
+      expect(find.bySemanticsLabel('New Task'), findsOneWidget);
       expect(find.text('Complete a Duolingo lesson'), findsNothing);
     });
   });

@@ -293,48 +293,52 @@ class _FiniHomeScreenState extends State<FiniHomeScreen> {
         SliverToBoxAdapter(
           child: FiniNewAppCard(proposal: sorted, childName: child.nickname),
         ),
-      SliverToBoxAdapter(child: DsOverline(s.finiGoalsHeader, top: 24)),
+      if (state.goals.isNotEmpty) ...[
+        SliverToBoxAdapter(child: DsOverline(s.finiGoalsHeader, top: 24)),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
+            child: DsGroup(
+              children: [
+                for (final (index, goal) in state.goals.indexed)
+                  Semantics(
+                    identifier: index == 0 ? QaIds.finiFirstGoal : null,
+                    container: index == 0,
+                    child: DsRow(
+                      key: ValueKey('fini-goal-${goal.id}'),
+                      onTap: () => openFiniGoal(context, goal, child.nickname),
+                      leading: GoalIcon(intent: goal.intent),
+                      title: goalTitle(s, goal.intent),
+                      subtitle: goalValueLine(s, goal),
+                      trailing: AppIcons.chevronRight(),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
+      // One big button: "pick a goal" was a link-coloured row that read as
+      // a heading.
       SliverToBoxAdapter(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
-          child: DsGroup(
-            children: [
-              for (final (index, goal) in state.goals.indexed)
-                Semantics(
-                  identifier: index == 0 ? QaIds.finiFirstGoal : null,
-                  container: index == 0,
-                  child: DsRow(
-                    key: ValueKey('fini-goal-${goal.id}'),
-                    onTap: () => openFiniGoal(context, goal, child.nickname),
-                    leading: GoalIcon(intent: goal.intent),
-                    title: goalTitle(s, goal.intent),
-                    subtitle: goalValueLine(s, goal),
-                    trailing: AppIcons.chevronRight(),
-                  ),
-                ),
-              Semantics(
-                identifier: QaIds.finiAddGoal,
-                container: true,
-                child: DsRow(
-                  key: const ValueKey('fini-add-goal'),
-                  onTap: () => state.goals.isEmpty
-                      ? _setUp(context, child)
-                      : showAddGoalSheet(context, childName: child.nickname),
-                  leading: Container(
-                    width: 36,
-                    height: 36,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryTint,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: AppIcons.plus(size: 16, color: AppColors.primary),
-                  ),
-                  title: state.goals.isEmpty ? s.finiPickGoal : s.finiAddGoal,
-                  titleColor: AppColors.primary,
-                ),
-              ),
-            ],
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.gutter,
+            state.goals.isEmpty ? 14 : 12,
+            AppSpacing.gutter,
+            0,
+          ),
+          child: Semantics(
+            identifier: QaIds.finiAddGoal,
+            container: true,
+            child: DsPrimaryButton(
+              key: const ValueKey('fini-add-goal'),
+              label: state.goals.isEmpty ? s.finiPickGoal : s.finiAddGoal,
+              icon: AppIcons.plus(size: 18, color: AppColors.textOnPrimary),
+              onTap: () => state.goals.isEmpty
+                  ? _setUp(context, child)
+                  : showAddGoalSheet(context, childName: child.nickname),
+            ),
           ),
         ),
       ),

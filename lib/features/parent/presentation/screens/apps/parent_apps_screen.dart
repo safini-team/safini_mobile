@@ -1,3 +1,4 @@
+import 'package:safini/features/closed_mode/closed_mode_limits_card.dart';
 import 'package:safini/features/parent/presentation/widgets/family/oldest_first.dart';
 import 'package:safini/features/parent/presentation/widgets/family/open_add_child.dart';
 import 'dart:async';
@@ -223,6 +224,13 @@ class _ParentLimitsViewState extends State<_ParentLimitsView> {
               ),
             Expanded(
               child: ParentLimitsView(
+                appsHeader: selectedId == null
+                    ? null
+                    : ClosedModeLimitsCard(
+                        key: ValueKey('closed-mode-$selectedId'),
+                        childId: selectedId,
+                        childName: childName,
+                      ),
                 data: ParentLimitsData(
                   usageAvailable: state.screenTime.usageAvailable,
                   configurationAvailable:

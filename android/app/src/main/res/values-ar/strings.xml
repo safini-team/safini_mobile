@@ -128,6 +128,18 @@
     <string name="block_asked_title">بانتظار الرد</string>
     <string name="block_asked_body">وصل طلبك إلى والديك. سيفتح %1$s بمجرد موافقتهما.</string>
     <string name="block_ask_coins_body">لم يرد والداك بعد. يمكنك فتح %1$s لبعض الوقت بالعملات.</string>
+    <string name="block_ask_declined_title">ليس الآن</string>
+    <plurals name="block_ask_declined_body">
+        <item quantity="zero">قال والداك لا. يمكنك الطلب %d مرة أخرى اليوم.</item>
+        <item quantity="one">قال والداك لا. يمكنك الطلب %d مرة أخرى اليوم.</item>
+        <item quantity="two">قال والداك لا. يمكنك الطلب %d مرة أخرى اليوم.</item>
+        <item quantity="few">قال والداك لا. يمكنك الطلب %d مرة أخرى اليوم.</item>
+        <item quantity="many">قال والداك لا. يمكنك الطلب %d مرة أخرى اليوم.</item>
+        <item quantity="other">قال والداك لا. يمكنك الطلب %d مرة أخرى اليوم.</item>
+    </plurals>
+    <string name="block_ask_again">اطلب مرة أخرى</string>
+    <string name="block_ask_closed_title">مغلق حتى الغد</string>
+    <string name="block_ask_closed_body">قال والداك لا اليوم. يمكنك الطلب مجدداً غداً.</string>
     <string name="block_ask_limit">انتظر أولًا الرد على طلباتك الأخرى.</string>
     <plurals name="block_ask_wait">
         <item quantity="zero">يمكن فتحه بالعملات بعد %d دقيقة</item>

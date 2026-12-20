@@ -173,7 +173,7 @@ void main() {
     );
     expect(find.text('12'), findsOneWidget);
     expect(find.text('заданий за неделю'), findsOneWidget);
-    expect(find.text('Заработано 340 монет ✨'), findsOneWidget);
+    expect(find.text('Заработано 340 монет'), findsOneWidget);
   });
 
   testWidgets('writes card previews', (tester) async {

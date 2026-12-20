@@ -235,14 +235,9 @@ class _ParentFamilyScreenState extends State<ParentFamilyScreen> {
     );
   }
 
-  String _parentSubtitle(S s, ParentSummaryModel parent, FamilyModel family) {
-    final email = parent.email;
-    final role = _roleLabel(s, parent.userId == family.ownerUserId);
-    if (email != null && email.trim().isNotEmpty) {
-      return '$role · ${email.trim()}';
-    }
-    return role;
-  }
+  /// The role only: the email made the row long and small.
+  String _parentSubtitle(S s, ParentSummaryModel parent, FamilyModel family) =>
+      _roleLabel(s, parent.userId == family.ownerUserId);
 
   String _roleLabel(S s, bool isOwner) =>
       isOwner ? s.roleOwner : s.roleParent;

@@ -21,13 +21,13 @@ class SampleData {
   const SampleData._();
 
   static const _amirAvatar = ChildAvatarLook(
-    faceEmoji: '😎',
+    faceEmoji: '⭐',
     accessoryEmoji: '🦸',
     hasCustomFace: true,
   );
   static const _laylaAvatar = ChildAvatarLook(
-    faceEmoji: '🥰',
-    accessoryEmoji: '🚀',
+    faceEmoji: '⭐',
+    accessoryEmoji: '🦸',
     hasCustomFace: true,
   );
 
@@ -493,12 +493,12 @@ class SampleData {
         id: 'q5',
         title: 'Brush teeth, evening',
         meta: 'Health · 21:00',
-        emoji: '🪥',
+        emoji: '🦷',
         coins: 5,
       ),
     ],
-    faceEmoji: '🦊',
-    accessoryEmoji: '🧢',
+    faceEmoji: '⭐',
+    accessoryEmoji: '🎓',
     avatarColor: const Color(0xFF1A5C4A),
     level: 4,
     teaser: const TodayTeaser(
@@ -674,9 +674,9 @@ class SampleData {
 
   static ChildMeData kidMe(S s) => ChildMeData(
     name: 'Amir',
-    faceEmoji: '🦊',
+    faceEmoji: '⭐',
     avatarColor: Color(0xFF1A5C4A),
-    accessoryEmoji: '🧢',
+    accessoryEmoji: '🎓',
     levelLine: s.levelValue(4),
     xpProgress: 0.64,
     xpCaption: s.percentToNextLevel(64),

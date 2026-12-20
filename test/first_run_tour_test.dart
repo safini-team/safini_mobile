@@ -90,7 +90,7 @@ void main() {
     tester,
   ) async {
     await _pumpTour(tester, TourRole.parent, 'new-parent');
-    expect(find.text('Your dashboard'), findsOneWidget);
+    expect(find.text('1 of 9'), findsOneWidget);
     await tester.tap(find.text('behind the tour'), warnIfMissed: false);
     await tester.pump();
     final harness = tester.state<_TourHarnessState>(find.byType(_TourHarness));
@@ -98,10 +98,13 @@ void main() {
     expect(harness.tab, 0);
 
     for (final title in [
-      'Needs your review',
+      'To check',
+      'Map',
       'Tasks',
+      'Add',
       'Limits',
       'Gifts',
+      'Fini',
       'Family',
     ]) {
       await tester.tap(find.byKey(const ValueKey('tour-next')));
@@ -114,11 +117,11 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('tour-next')));
     await tester.pump();
     expect(find.text('Skip tour'), findsNothing);
-    expect(store.tourStep('parent', 'new-parent'), 6);
+    expect(store.tourStep('parent2', 'new-parent'), 9);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await _pumpTour(tester, TourRole.parent, 'new-parent');
-    expect(find.text('Your dashboard'), findsNothing);
+    expect(find.text('1 of 9'), findsNothing);
   });
 
   testWidgets('child can skip without affecting another account', (
@@ -167,10 +170,27 @@ void main() {
   testWidgets('an interrupted tour resumes at Gifts inside Limits', (
     tester,
   ) async {
-    await store.saveTourStep('parent', 'paused-parent', 4);
+    await store.saveTourStep('parent2', 'paused-parent', 6);
     await _pumpTour(tester, TourRole.parent, 'paused-parent');
     expect(find.text('Gifts'), findsOneWidget);
     expect(find.text('tab 2 gifts'), findsOneWidget);
-    expect(find.text('5 of 6'), findsOneWidget);
+    expect(find.text('7 of 9'), findsOneWidget);
+  });
+
+  testWidgets('a parent who finished the old six-stop tour is left alone', (
+    tester,
+  ) async {
+    await store.saveTourStep('parent', 'old-parent', 6);
+    await _pumpTour(tester, TourRole.parent, 'old-parent');
+    expect(find.text('1 of 9'), findsNothing);
+  });
+
+  testWidgets('show tips again starts the tour over', (tester) async {
+    await store.saveTourStep('parent2', 'done-parent', 9);
+    await _pumpTour(tester, TourRole.parent, 'done-parent');
+    expect(find.text('1 of 9'), findsNothing);
+    FirstRunTour.replay.value++;
+    await tester.pump();
+    expect(find.text('1 of 9'), findsOneWidget);
   });
 }

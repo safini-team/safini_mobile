@@ -346,8 +346,8 @@ void main() {
       await tester.pumpWidget(_host(IntroPage(cubit: cubit, today: _today)));
       await tester.pumpAndSettle();
       expect(find.text('Screen time without the fights.'), findsOneWidget);
-      expect(find.text('Mark · today'), findsOneWidget);
-      // A child holding the phone has its own way in (SAF-307).
+      expect(find.text('Who will use this phone?'), findsOneWidget);
+      // A child holding the phone has its own card (SAF-307).
       expect(find.text("I'm a child"), findsOneWidget);
 
       await tester.tap(find.text('Make a plan for my child'));

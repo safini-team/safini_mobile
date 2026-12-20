@@ -109,6 +109,14 @@
     <string name="block_asked_title">Waiting for an answer</string>
     <string name="block_asked_body">Your parents got your ask. %1$s opens as soon as they say yes.</string>
     <string name="block_ask_coins_body">Your parents have not answered yet. You can open %1$s for a while with coins.</string>
+    <string name="block_ask_declined_title">Not right now</string>
+    <plurals name="block_ask_declined_body">
+        <item quantity="one">Your parents said no. You can ask %d more time today.</item>
+        <item quantity="other">Your parents said no. You can ask %d more times today.</item>
+    </plurals>
+    <string name="block_ask_again">Ask again</string>
+    <string name="block_ask_closed_title">Closed until tomorrow</string>
+    <string name="block_ask_closed_body">Your parents said no today. You can ask again tomorrow.</string>
     <string name="block_ask_limit">Wait for an answer to your other asks first.</string>
     <plurals name="block_ask_wait">
         <item quantity="one">Coins can open it in %d min</item>

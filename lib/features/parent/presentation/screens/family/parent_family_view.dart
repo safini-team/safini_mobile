@@ -152,16 +152,12 @@ class ParentFamilyView extends StatelessWidget {
                     ),
                   ],
                 ),
-                DsFootnote(s.bothParentsSee, top: 12),
               ],
             ),
           ),
         ),
         SliverToBoxAdapter(
-          child: DsOverline(
-            s.yourChildren,
-            trailing: _AddPill(onTap: onAddChild),
-          ),
+          child: DsOverline(s.yourChildren),
         ),
         SliverToBoxAdapter(
           child: Padding(
@@ -178,6 +174,14 @@ class ParentFamilyView extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                       ],
+                      // A full-width button under the children instead of a
+                      // small pill next to the header.
+                      DsPrimaryButton.secondary(
+                        key: const ValueKey('family-add-child'),
+                        label: s.addChild,
+                        icon: AppIcons.plus(size: 18),
+                        onTap: onAddChild,
+                      ),
                     ],
                   ),
           ),
@@ -267,44 +271,6 @@ class _InviteParentRow extends StatelessWidget {
                 style: AppText.rowTitleStrong.copyWith(
                   color: AppColors.primary,
                 ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _AddPill extends StatelessWidget {
-  const _AddPill({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Pressable(
-      onTap: onTap,
-      scale: 0.95,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: AppColors.primaryTint,
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AppIcons.plus(size: 12),
-            const SizedBox(width: 5),
-            Text(
-              S.of(context).addShort,
-              style: const TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.125,
-                height: 1.2,
-                color: AppColors.primary,
               ),
             ),
           ],

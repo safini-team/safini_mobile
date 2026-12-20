@@ -104,6 +104,14 @@
     <string name="block_asked_title">Warten auf Antwort</string>
     <string name="block_asked_body">Deine Eltern haben deine Frage bekommen. %1$s öffnet sich, sobald sie Ja sagen.</string>
     <string name="block_ask_coins_body">Deine Eltern haben noch nicht geantwortet. Du kannst %1$s mit Münzen eine Weile öffnen.</string>
+    <string name="block_ask_declined_title">Gerade nicht</string>
+    <plurals name="block_ask_declined_body">
+        <item quantity="one">Deine Eltern haben Nein gesagt. Du kannst heute noch %d-mal fragen.</item>
+        <item quantity="other">Deine Eltern haben Nein gesagt. Du kannst heute noch %d-mal fragen.</item>
+    </plurals>
+    <string name="block_ask_again">Nochmal fragen</string>
+    <string name="block_ask_closed_title">Bis morgen geschlossen</string>
+    <string name="block_ask_closed_body">Deine Eltern haben heute Nein gesagt. Morgen kannst du wieder fragen.</string>
     <string name="block_ask_limit">Warte zuerst auf die Antwort zu deinen anderen Fragen.</string>
     <plurals name="block_ask_wait">
         <item quantity="one">In %d Min. mit Münzen zu öffnen</item>

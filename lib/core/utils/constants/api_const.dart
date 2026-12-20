@@ -52,6 +52,20 @@ class ApiConst {
   static const String children = '/v1/families/current/children';
 
   static String childById(String childId) => '/v1/children/$childId';
+
+  /// Closed app mode (SAF-369): the parent's settings for one child.
+  static String childAppMode(String childId) =>
+      '/v1/children/$childId/app-mode';
+  static String childAppModeFallback(String childId) =>
+      '/v1/children/$childId/app-mode/fallback';
+  static String childAppModeEssentials(String childId) =>
+      '/v1/children/$childId/app-mode/essentials';
+  static String childAppModeWeek(String childId) =>
+      '/v1/children/$childId/app-mode/week';
+  static String childAppModeDecisions(String childId) =>
+      '/v1/children/$childId/app-mode/decisions';
+  static String childAppModeAnswer(String childId, String requestId) =>
+      '/v1/children/$childId/app-mode/requests/$requestId/answer';
   static String childTasks(String childId) => '/v1/children/$childId/tasks';
   static String task(String taskId) => '/v1/tasks/$taskId';
   static String childHome(String childId) => '/v1/children/$childId/home';

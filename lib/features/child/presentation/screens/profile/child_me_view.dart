@@ -104,7 +104,8 @@ class ChildMeView extends StatelessWidget {
             child: _WeekStrip(streakDays: data.streakDays),
           ),
         ),
-        if (data.badges.isNotEmpty) ...[
+        // A badge not earned yet ("0 days in a row") waits until it is.
+        if (data.badges.any((b) => b.earned)) ...[
           SliverToBoxAdapter(child: DsOverline(s.badges)),
           SliverToBoxAdapter(
             child: Padding(
@@ -113,9 +114,11 @@ class ChildMeView extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  for (var i = 0; i < data.badges.length; i++) ...[
+                  for (final (i, badge) in data.badges
+                      .where((b) => b.earned)
+                      .indexed) ...[
                     if (i > 0) const SizedBox(width: 12),
-                    Expanded(child: _BadgeTile(badge: data.badges[i])),
+                    Expanded(child: _BadgeTile(badge: badge)),
                   ],
                 ],
               ),
@@ -178,33 +181,17 @@ class _ProfileCard extends StatelessWidget {
             style: AppText.meta.copyWith(fontSize: 14),
           ),
           const SizedBox(height: 16),
-          DsProgressBar(progress: data.xpProgress, height: 7),
-          const SizedBox(height: 8),
-          Text(
-            data.xpCaption,
-            textAlign: TextAlign.center,
-            style: AppText.caption,
+          // The bar shows the way to the next level; the "50% to go" line
+          // under it said the same thing again.
+          Semantics(
+            label: data.xpCaption,
+            child: DsProgressBar(progress: data.xpProgress, height: 10),
           ),
           const SizedBox(height: 18),
-          Center(
-            child: Pressable(
-              onTap: onChangeAvatar,
-              scale: 0.96,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.fill,
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                ),
-                child: Text(
-                  S.of(context).changeAvatar,
-                  style: AppText.chip.copyWith(letterSpacing: -0.087),
-                ),
-              ),
-            ),
+          DsPrimaryButton.secondary(
+            key: const ValueKey('me-change-avatar'),
+            label: S.of(context).changeAvatar,
+            onTap: onChangeAvatar,
           ),
         ],
       ),

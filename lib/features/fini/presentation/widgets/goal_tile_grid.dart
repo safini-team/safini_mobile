@@ -7,8 +7,6 @@ import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/fini/domain/fini_goal_specs.dart';
 import 'package:safini/features/fini/domain/fini_models.dart';
 import 'package:safini/features/fini/presentation/widgets/goal_visuals.dart';
-import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
-    show formatHm;
 
 /// The goal tiles, two to a row: the Fini tab's Add-a-goal sheet (one tap
 /// adds) and onboarding step B (several picked, then Next).
@@ -102,7 +100,6 @@ class _GoalTile extends StatelessWidget {
     final s = S.of(context);
     final enabled = !added && !spec.comingSoon;
     final subtitle = added ? s.goalAdded : goalTileSubtitle(s, spec);
-    final minutes = spec.minutesPerDay;
     return Semantics(
       identifier: QaIds.goalTile(spec.intent.name),
       container: true,
@@ -131,7 +128,7 @@ class _GoalTile extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    GoalIcon(intent: spec.intent),
+                    GoalIcon(intent: spec.intent, size: 48),
                     const Spacer(),
                     if (multiSelect && enabled) _Check(on: selected),
                   ],
@@ -147,9 +144,11 @@ class _GoalTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
+                // One short line: the title says what the goal is, the
+                // numbers come on the next board.
                 Text(
                   subtitle,
-                  maxLines: 2,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 13,
@@ -160,17 +159,6 @@ class _GoalTile extends StatelessWidget {
                         : AppColors.textSecondary,
                   ),
                 ),
-                if (multiSelect && minutes != null && !added)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Text(
-                      s.goalMinutesADay(formatHm(s, minutes)),
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: AppColors.textTertiary,
-                      ),
-                    ),
-                  ),
               ],
             ),
           ),

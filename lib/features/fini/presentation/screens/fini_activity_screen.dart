@@ -13,7 +13,12 @@ import 'package:safini/features/fini/domain/fini_models.dart';
 import 'package:safini/features/fini/presentation/cubit/fini_cubit.dart';
 import 'package:safini/features/fini/presentation/fini_copy.dart';
 import 'package:safini/features/fini/presentation/widgets/new_app_actions.dart';
-import 'package:safini/features/fini/presentation/widgets/report_card.dart';
+import 'package:safini/core/di/injection.dart';
+import 'package:safini/features/models/data/services/device_usage_service.dart';
+import 'package:safini/features/models/domain/models/device_usage.dart';
+import 'package:safini/features/models/presentation/widgets/week_bars.dart';
+import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart'
+    show formatHm;
 
 Future<void> openFiniActivity(BuildContext context, String childName) =>
     Navigator.of(context).push(
@@ -38,7 +43,6 @@ class FiniActivityScreen extends StatelessWidget {
     final s = S.of(context);
     final state = context.watch<FiniCubit>().state;
     final items = state.activity;
-    final report = state.reports.firstOrNull;
     final now = DateTime.now();
     bool isToday(FiniProposal p) =>
         p.createdAt.year == now.year &&
@@ -76,7 +80,10 @@ class FiniActivityScreen extends StatelessWidget {
                     style: AppText.subtitle,
                   ),
                 ),
-                if (report != null)
+                // The week as a chart: screen time per day and the average.
+                // It reads at a glance; the written report said the same in
+                // three sentences.
+                if (state.childId case final childId?)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
                       AppSpacing.gutter,
@@ -84,7 +91,7 @@ class FiniActivityScreen extends StatelessWidget {
                       AppSpacing.gutter,
                       0,
                     ),
-                    child: FiniReportCard(report: report, childName: childName),
+                    child: _WeekChart(childId: childId),
                   ),
                 if (items.isEmpty)
                   Padding(
@@ -237,6 +244,63 @@ class _Entry extends StatelessWidget {
               onTap: () => _undo(context),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The last seven days of screen time as bars, with the daily average.
+class _WeekChart extends StatefulWidget {
+  const _WeekChart({required this.childId});
+
+  final String childId;
+
+  @override
+  State<_WeekChart> createState() => _WeekChartState();
+}
+
+class _WeekChartState extends State<_WeekChart> {
+  WeekUsage? _week;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    if (!getIt.isRegistered<DeviceUsageService>()) return;
+    final now = DateTime.now();
+    final today =
+        '${now.year.toString().padLeft(4, '0')}-'
+        '${now.month.toString().padLeft(2, '0')}-'
+        '${now.day.toString().padLeft(2, '0')}';
+    final result = await getIt<DeviceUsageService>().fetchWeek(
+      widget.childId,
+      today,
+    );
+    if (!mounted) return;
+    result.fold((_) {}, (week) => setState(() => _week = week));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final week = _week;
+    if (week == null || week.days.isEmpty) return const SizedBox.shrink();
+    final total = week.days.fold(0, (sum, day) => sum + day.minutes);
+    final average = (total / week.days.length).round();
+    return DsCard(
+      key: const ValueKey('fini-week-chart'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.screenTime.toUpperCase(), style: AppText.overline),
+          const SizedBox(height: 6),
+          Text(s.averagePerDay(formatHm(s, average)), style: AppText.title3),
+          const SizedBox(height: 16),
+          WeekBars(days: week.days),
         ],
       ),
     );
