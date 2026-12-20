@@ -48,6 +48,7 @@ dependencies:
   home_widget: ^0.10.0
   google_maps_flutter: ^2.18.1
   workmanager: ^0.10.10
+  in_app_review: ^2.0.12
 dev_dependencies:
   integration_test:
     sdk: flutter

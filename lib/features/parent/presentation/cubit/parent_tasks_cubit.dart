@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart' show Either;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safini/features/app_rating/app_rating_service.dart';
 import 'package:safini/core/utils/tab_freshness.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/models/data/dto/task_dto.dart';
@@ -16,8 +19,16 @@ class ParentTasksCubit extends Cubit<ParentTasksState> {
   final ParentFamilyCubit _familyCubit;
   final TaskController _taskController;
 
-  ParentTasksCubit(this._repository, this._familyCubit, this._taskController)
-    : super(const ParentTasksInitial());
+  /// Told about each approval; asks for a store rating on the third.
+  final AppRatingService? _rating;
+
+  ParentTasksCubit(
+    this._repository,
+    this._familyCubit,
+    this._taskController, {
+    AppRatingService? rating,
+  }) : _rating = rating,
+       super(const ParentTasksInitial());
 
   // Remembers how the list was last loaded so refreshes after
   // create/edit/delete/review reload in the same mode.
@@ -181,6 +192,8 @@ class ParentTasksCubit extends Cubit<ParentTasksState> {
       (failure) async => emit(_actionError(current, failure)),
       (_) async {
         emit(ParentTaskReviewed(current, isApproved: approve));
+        // Not awaited: the rating sheet waits for the review sheet to close.
+        if (approve) unawaited(_rating?.taskApproved());
         await _reload();
       },
     );

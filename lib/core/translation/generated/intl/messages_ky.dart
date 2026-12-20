@@ -2929,6 +2929,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Аткарылган тапшырмалар",
     ),
     "questsText": MessageLookupByLibrary.simpleMessage("Тапшырмалар"),
+    "rateApp": MessageLookupByLibrary.simpleMessage("Safini\'ге баа берүү"),
     "readFor20Mins": MessageLookupByLibrary.simpleMessage(
       "20 мүнөт китеп окуу",
     ),

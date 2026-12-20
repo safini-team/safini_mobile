@@ -238,6 +238,7 @@
   "deleteAccountFailed": "Сессияңыз жарамсыз. Аккаунтты жоймас бұрын қайта кіріңіз.",
   "privacyPolicy": "Құпиялылық саясаты",
   "privacyPolicySubtitle": "Safini отбасы деректерін қалай өңдейді",
+  "rateApp": "Safini-ге баға беру",
   "privacyPolicyOpenFailed": "Құпиялылық саясатын ашу мүмкін болмады.",
   "shareApp": "Safini бөлісу",
   "shareAppSubtitle": "Достарыңызды шақырыңыз",
