@@ -12,41 +12,41 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  cupertino_icons: ^1.0.8
-  flutter_svg: ^2.0.17
-  flutter_bloc: ^9.1.1
-  get_it: ^8.2.0
-  http: ^1.6.0
-  auto_route: ^11.1.0
+  cupertino_icons: ^2.0.0
+  flutter_svg: ^2.5.1
+  flutter_bloc: ^9.1.4
+  get_it: ^9.3.0
+  http: ^1.7.0
+  auto_route: ^11.2.0
 
-  freezed_annotation: ^2.4.4
-  json_annotation: ^4.9.0
-  injectable: ^2.5.0
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  injectable: ^3.0.0
   dartz: ^0.10.1
-  dio: ^5.8.0
+  dio: ^5.11.1
   intl: any
   supabase_flutter: ^2.12.2
   google_sign_in: ^7.2.0
-  flutter_dotenv: ^5.2.1
-  shared_preferences: ^2.5.3
-  gotrue: ^2.19.0
-  image_picker: ^1.1.2
-  record: ^6.1.2
-  audioplayers: ^6.5.1
-  url_launcher: ^6.3.2
-  firebase_core: ^4.1.1
-  firebase_messaging: ^16.0.2
-  sign_in_with_apple: ^8.1.0
-  crypto: ^3.0.7
-  package_info_plus: ^10.2.1
-  flutter_secure_storage: ^10.0.0
-  in_app_update: ^4.2.5
+  flutter_dotenv: ^6.0.2
+  shared_preferences: ^2.5.6
+  gotrue: ^2.27.4
+  image_picker: ^1.2.4
+  record: ^7.2.0
+  audioplayers: ^6.8.1
+  url_launcher: ^6.3.3
+  firebase_core: ^4.15.2
+  firebase_messaging: ^16.7.1
+  sign_in_with_apple: ^8.2.0
+  crypto: ^3.0.8
+  package_info_plus: ^10.2.2
+  flutter_secure_storage: ^11.2.0
+  in_app_update: ^5.0.0
   shorebird_code_push: ^2.0.7
   purchases_flutter: 10.13.2
   purchases_ui_flutter: 10.13.2
   share_plus: ^13.3.1
-  home_widget: ^0.10.0
-  google_maps_flutter: ^2.18.1
+  home_widget: ^0.11.0
+  google_maps_flutter: ^2.20.1
   workmanager: ^0.10.10
   in_app_review: ^2.0.12
 dev_dependencies:
@@ -55,13 +55,13 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  intl_utils: ^2.8.7
+  intl_utils: ^2.8.17
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
-  build_runner: ^2.5.4
-  freezed: ^2.5.8
-  json_serializable: ^6.9.5
-  injectable_generator: ^2.7.0
+  build_runner: ^2.16.2+1
+  freezed: ^4.0.3
+  json_serializable: ^6.15.2
+  injectable_generator: ^3.1.4
 
 flutter:
   uses-material-design: true
