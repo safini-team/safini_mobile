@@ -4,3 +4,5 @@
 "shield.open" = "Safini’ни ачуу";
 "shield.app" = "Бул колдонмо";
 "shield.website" = "Бул сайт";
+"shield.window.title" = "Экрандар эс алууда";
+"shield.window.body" = "Экрансыз убакыт бүткөндө колдонмолор кайтып келет. Качан экенин билүү үчүн Safini’ни ач.";

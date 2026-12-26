@@ -55,6 +55,15 @@ class _TrackingCubit extends IosScreenTimeCubit {
   }
 }
 
+/// The phone has answered and Screen Time is not set up.
+class _UnsetCubit extends IosScreenTimeCubit {
+  _UnsetCubit() : super(const ScreenTimeService(), Dio());
+  @override
+  Future<void> start(String childId) async {
+    emit(const IosScreenTimeState(checked: true));
+  }
+}
+
 class _SelectionNative extends ScreenTimeService {
   @override
   bool get isSupported => true;
@@ -83,6 +92,37 @@ class _SelectionNative extends ScreenTimeService {
 }
 
 void main() {
+  testWidgets('unfinished Screen Time setup does not lock the child out', (
+    tester,
+  ) async {
+    final session = _Session();
+    final cubit = _UnsetCubit();
+    getIt.registerSingleton<IosScreenTimeCubit>(cubit);
+    getIt.registerSingleton<ProfileController>(_Profiles());
+    await tester.pumpWidget(
+      BlocProvider<AuthSessionCubit>.value(
+        value: session,
+        child: MaterialApp(
+          localizationsDelegates: const [S.delegate],
+          supportedLocales: S.delegate.supportedLocales,
+          home: const IosScreenTimeGate(child: Text('child-home')),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(cubit.state.ready, isFalse);
+    expect(find.text('child-home'), findsOneWidget);
+    await tester.tap(
+      find.byKey(const ValueKey('ios-screen-time-setup-banner')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(IosScreenTimeScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await getIt.reset();
+    await cubit.close();
+    await session.close();
+  });
   for (final wrongUser in [false, true]) {
     testWidgets(
       wrongUser

@@ -2123,6 +2123,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosSetAppLimits": MessageLookupByLibrary.simpleMessage(
       "Лимиттерді орнату",
     ),
+    "iosUsageSharingBody": MessageLookupByLibrary.simpleMessage(
+      "Ата-анаң лимиті бар қолданбаларды шамамен қанша қолданғаныңды көреді. Кез келген уақытта өшіре аласың, бөліскен дерек жойылады.",
+    ),
+    "iosUsageSharingTitle": MessageLookupByLibrary.simpleMessage(
+      "Қолданбалардағы уақытты ата-анама көрсету",
+    ),
     "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
       "Қолданбаларға арналған күнделікті лимиттер iPhone-да жұмыс істейді, оларды қазір орнатуға болады.",
     ),

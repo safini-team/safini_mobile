@@ -2133,6 +2133,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosSetAppLimits": MessageLookupByLibrary.simpleMessage(
       "Definir limites de apps",
     ),
+    "iosUsageSharingBody": MessageLookupByLibrary.simpleMessage(
+      "Seus pais veem mais ou menos quanto você usa os apps com limite. Você pode desativar quando quiser e o que foi compartilhado é apagado.",
+    ),
+    "iosUsageSharingTitle": MessageLookupByLibrary.simpleMessage(
+      "Compartilhar meu tempo nos apps com meus pais",
+    ),
     "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
       "Os limites diários de apps já funcionam no iPhone, então você já pode definir.",
     ),

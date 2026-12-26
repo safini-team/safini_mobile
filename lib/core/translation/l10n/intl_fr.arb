@@ -636,6 +636,8 @@
   "iosScreenTimeDone": "Terminé",
   "iosScreenTimeReport": "Voir le rapport d'activité",
   "iosScreenTimeSyncHint": "Ouvrez Safini sur cet appareil pour recevoir les nouvelles règles. Les limites enregistrées continuent quand Safini est fermé. Les minutes gagnées expirent à minuit (heure de la famille) ; les limites s'appliquent à cet appareil.",
+  "iosUsageSharingTitle": "Partager mon temps d’applis avec mes parents",
+  "iosUsageSharingBody": "Tes parents voient à peu près combien de temps tu utilises les applis limitées. Tu peux désactiver à tout moment et ce qui a été partagé est supprimé.",
   "iosScreenTimeRetry": "Mise à jour de Temps d'écran impossible. Vérifiez la connexion et les autorisations, puis réessayez. Les limites enregistrées restent actives.",
   "iosScreenTimeSync": "Synchroniser règles et état",
   "iosScreenTimeParent": "Temps d'écran iOS · dernier état",

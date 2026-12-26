@@ -2018,6 +2018,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosSetAppLimits": MessageLookupByLibrary.simpleMessage(
       "ضع حدود التطبيقات",
     ),
+    "iosUsageSharingBody": MessageLookupByLibrary.simpleMessage(
+      "يرى والداك تقريبًا مدة استخدامك للتطبيقات التي لها حدود. يمكنك الإيقاف في أي وقت وسيُحذف ما تمت مشاركته.",
+    ),
+    "iosUsageSharingTitle": MessageLookupByLibrary.simpleMessage(
+      "مشاركة وقت التطبيقات مع والديّ",
+    ),
     "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
       "الحدود اليومية للتطبيقات تعمل على iPhone، فيمكنك ضبطها الآن.",
     ),

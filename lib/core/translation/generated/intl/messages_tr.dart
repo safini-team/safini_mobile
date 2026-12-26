@@ -2096,6 +2096,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "iosSetAppLimits": MessageLookupByLibrary.simpleMessage(
       "Uygulama limitlerini koy",
     ),
+    "iosUsageSharingBody": MessageLookupByLibrary.simpleMessage(
+      "Ailen, limitli uygulamaları yaklaşık ne kadar kullandığını görür. İstediğin zaman kapatabilirsin; paylaşılanlar silinir.",
+    ),
+    "iosUsageSharingTitle": MessageLookupByLibrary.simpleMessage(
+      "Uygulama süremi ailemle paylaş",
+    ),
     "iosUsageSoonBody": MessageLookupByLibrary.simpleMessage(
       "Uygulamalar için günlük limitler iPhone\'da zaten çalışıyor, şimdi koyabilirsiniz.",
     ),
