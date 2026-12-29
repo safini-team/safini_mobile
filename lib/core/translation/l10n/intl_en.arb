@@ -1785,6 +1785,8 @@
   "childCodeTitle": "Type the code from your parents",
   "childCodeSub": "It's on their phone in Safini",
   "whereIsCode": "Where's the code?",
-  "whereIsCodeBody": "Ask a parent to open Safini → Family → Add child. A code of 4 characters will show up, like K7PW.",
-  "gotIt": "Got it"
+  "whereIsCodeBody": "Ask a parent to open Safini → Family → Add child. Point your camera at the QR code there, or type the 4-character code, like K7PW.",
+  "gotIt": "Got it",
+  "pairScanWithCamera": "Open the camera on your child's phone and point it at the code",
+  "pairOrTypeCode": "or type the code"
 }

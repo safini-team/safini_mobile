@@ -141,6 +141,7 @@ class _AddChildPageState extends State<AddChildPage> {
                   caption: s.pairingCodeCaption,
                   code: code,
                   codeSize: 40,
+                  qrLink: InviteLink(InviteKind.child, code).url,
                 ),
         ),
         Padding(

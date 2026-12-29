@@ -2589,6 +2589,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceSteady": MessageLookupByLibrary.simpleMessage("Constante"),
     "paidCoinsTo": m186,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("Pagada. ¡Bien hecho!"),
+    "pairOrTypeCode": MessageLookupByLibrary.simpleMessage(
+      "o escribe el código",
+    ),
+    "pairScanWithCamera": MessageLookupByLibrary.simpleMessage(
+      "Abre la cámara del teléfono de tu hijo y apunta al código",
+    ),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "Permite el acceso al tiempo de pantalla cuando se pida",
     ),
@@ -3534,7 +3540,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "¿Dónde está el código?",
     ),
     "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
-      "Pide a tu madre o padre que abra Safini → Familia → Añadir hijo. Aparecerá un código de 4 caracteres, como K7PW.",
+      "Pide a tu madre o padre que abra Safini → Familia → Añadir hijo. Apunta la cámara al código QR o escribe el código de 4 caracteres, como K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "En qué se fue el tiempo",

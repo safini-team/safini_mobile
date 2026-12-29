@@ -1526,6 +1526,8 @@
   "childCodeTitle": "Saisis le code de tes parents",
   "childCodeSub": "Il est sur leur téléphone, dans Safini",
   "whereIsCode": "Où trouver le code ?",
-  "whereIsCodeBody": "Demande à un parent d'ouvrir Safini → Famille → Ajouter un enfant. Un code de 4 caractères s'affiche, comme K7PW.",
-  "gotIt": "Compris"
+  "whereIsCodeBody": "Demande à un parent d'ouvrir Safini → Famille → Ajouter un enfant. Vise le QR code avec l'appareil photo ou saisis le code de 4 caractères, comme K7PW.",
+  "gotIt": "Compris",
+  "pairScanWithCamera": "Ouvrez l'appareil photo du téléphone de votre enfant et visez le code",
+  "pairOrTypeCode": "ou saisissez le code"
 }

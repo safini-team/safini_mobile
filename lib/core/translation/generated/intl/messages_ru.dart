@@ -2560,6 +2560,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceSteady": MessageLookupByLibrary.simpleMessage("Ровно"),
     "paidCoinsTo": m186,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("Оплачено. Отлично."),
+    "pairOrTypeCode": MessageLookupByLibrary.simpleMessage("или введите код"),
+    "pairScanWithCamera": MessageLookupByLibrary.simpleMessage(
+      "Откройте камеру на телефоне ребёнка и наведите на код",
+    ),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "Разрешите доступ к экранному времени",
     ),
@@ -3481,7 +3485,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "whereIsCode": MessageLookupByLibrary.simpleMessage("Где взять код?"),
     "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
-      "Попроси родителя открыть Safini → «Семья» → «Добавить ребенка». Там появится код из 4 знаков, например K7PW.",
+      "Попроси родителя открыть Safini → «Семья» → «Добавить ребенка». Наведи камеру на QR-код или введи код из 4 знаков, например K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage("Куда ушло время"),
     "whoAreWeSettingUp": MessageLookupByLibrary.simpleMessage(

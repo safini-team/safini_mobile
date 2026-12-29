@@ -1564,6 +1564,8 @@
   "childCodeTitle": "Ota-onangdan olgan kodni kirit",
   "childCodeSub": "U ularning telefonida, Safini’da",
   "whereIsCode": "Kod qayerda?",
-  "whereIsCodeBody": "Ota-onangdan Safini’ni ochib, «Oila» → «Farzand qoʻshish»ni bosishini so‘ra. U yerda 4 belgili kod chiqadi, masalan K7PW.",
-  "gotIt": "Tushunarli"
+  "whereIsCodeBody": "Ota-onangdan Safini’ni ochib, «Oila» → «Farzand qoʻshish»ni bosishini so‘ra. U yerdagi QR-kodga kamerani qarat yoki 4 belgili kodni kirit, masalan K7PW.",
+  "gotIt": "Tushunarli",
+  "pairScanWithCamera": "Farzandingiz telefonida kamerani ochib, kodga qarating",
+  "pairOrTypeCode": "yoki kodni kiriting"
 }

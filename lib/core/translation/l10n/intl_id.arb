@@ -1526,6 +1526,8 @@
   "childCodeTitle": "Ketik kode dari orang tuamu",
   "childCodeSub": "Ada di ponsel mereka, di Safini",
   "whereIsCode": "Di mana kodenya?",
-  "whereIsCodeBody": "Minta orang tua membuka Safini → Keluarga → Tambah anak. Akan muncul kode 4 karakter, misalnya K7PW.",
-  "gotIt": "Mengerti"
+  "whereIsCodeBody": "Minta orang tua membuka Safini → Keluarga → Tambah anak. Arahkan kamera ke kode QR di sana atau ketik kode 4 karakter, misalnya K7PW.",
+  "gotIt": "Mengerti",
+  "pairScanWithCamera": "Buka kamera di ponsel anak dan arahkan ke kode",
+  "pairOrTypeCode": "atau ketik kodenya"
 }
