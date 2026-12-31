@@ -2388,6 +2388,106 @@ class S {
     );
   }
 
+  /// `{name} hasn't used the phone today`
+  String quietNotUsed(Object name) {
+    return Intl.message(
+      '$name hasn\'t used the phone today',
+      name: 'quietNotUsed',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `{name} hasn't used the phone today`
+  String quietNotUsedGirl(Object name) {
+    return Intl.message(
+      '$name hasn\'t used the phone today',
+      name: 'quietNotUsedGirl',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Lost contact with {name}'s phone`
+  String quietLost(Object name) {
+    return Intl.message(
+      'Lost contact with $name\'s phone',
+      name: 'quietLost',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Check that the phone is on and has internet.`
+  String get quietLostBody {
+    return Intl.message(
+      'Check that the phone is on and has internet.',
+      name: 'quietLostBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name}'s phone is signed out of Safini`
+  String quietSignedOut(Object name) {
+    return Intl.message(
+      '$name\'s phone is signed out of Safini',
+      name: 'quietSignedOut',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Limits don't work until someone signs in on it again.`
+  String get quietSignedOutBody {
+    return Intl.message(
+      'Limits don\'t work until someone signs in on it again.',
+      name: 'quietSignedOutBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name}'s phone isn't connected to Safini`
+  String quietNotConnected(Object name) {
+    return Intl.message(
+      '$name\'s phone isn\'t connected to Safini',
+      name: 'quietNotConnected',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Open Family to connect it.`
+  String get quietNotConnectedBody {
+    return Intl.message(
+      'Open Family to connect it.',
+      name: 'quietNotConnectedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini can't see the time on {name}'s phone`
+  String quietNoAccess(Object name) {
+    return Intl.message(
+      'Safini can\'t see the time on $name\'s phone',
+      name: 'quietNoAccess',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Open Safini on the child's phone and turn on the access it asks for.`
+  String get quietNoAccessBody {
+    return Intl.message(
+      'Open Safini on the child\'s phone and turn on the access it asks for.',
+      name: 'quietNoAccessBody',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Set one up and their day shows here.`
   String get noChildYetBody {
     return Intl.message(

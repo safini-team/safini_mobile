@@ -6,6 +6,7 @@ import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/models/data/services/device_usage_service.dart';
 import 'package:safini/features/models/domain/models/device_usage.dart';
 import 'package:safini/features/models/domain/models/family_model.dart';
+import 'package:safini/features/models/domain/models/phone_status.dart';
 import 'package:safini/features/parent/domain/models/child_app_usage_model.dart';
 import 'package:safini/features/parent/domain/repositories/i_parent_app_usage_repository.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
@@ -68,6 +69,9 @@ class _Usage extends Fake implements IParentAppUsageRepository {
 }
 
 class _DeviceUsage extends Fake implements DeviceUsageService {
+  @override
+  Future<PhoneStatus?> fetchPhoneStatus(String childId) async => null;
+
   _DeviceUsage({this.today});
 
   /// The family-local day the API answers with; null like an older fake.
@@ -100,6 +104,21 @@ class _DeviceUsage extends Fake implements DeviceUsageService {
         apps: [DeviceUsageApp(displayName: childId, usedMinutes: 40)],
       ),
     );
+  }
+}
+
+/// A phone with no app time today.
+class _QuietUsage extends _DeviceUsage {
+  final asked = <String>[];
+
+  @override
+  Future<Either<Failure, DeviceUsage>> fetch(String childId) async =>
+      const Right(DeviceUsage.empty);
+
+  @override
+  Future<PhoneStatus?> fetchPhoneStatus(String childId) async {
+    asked.add(childId);
+    return const PhoneStatus(status: 'signed_out');
   }
 }
 
@@ -213,6 +232,26 @@ void main() {
 
     expect((cubit.state as ParentMonitorLoaded).selectedChild?.id, 'zilola');
     expect(usage.requested.last, 'zilola');
+  });
+
+  test('a day with no apps asks why, for every child', () async {
+    final family = _Family(_family({'amir': 25, 'zilola': 40}));
+    final usage = _QuietUsage();
+    final cubit = ParentMonitorCubit(family, _Usage(), deviceUsage: usage);
+    addTearDown(cubit.close);
+
+    await cubit.loadMonitorData();
+    await pumpEventQueue();
+
+    expect(
+      (cubit.state as ParentMonitorLoaded).phoneStatus?.status,
+      'signed_out',
+    );
+    // The other child is loaded ahead, so switching shows the reason at once.
+    expect(usage.asked, ['amir', 'zilola']);
+    await cubit.selectChild(1);
+    expect((cubit.state as ParentMonitorLoaded).selectedChild?.id, 'zilola');
+    expect((cubit.state as ParentMonitorLoaded).phoneStatus, isNotNull);
   });
 
   test('it falls back to the first child when that one is gone', () async {

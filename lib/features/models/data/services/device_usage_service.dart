@@ -5,6 +5,7 @@ import 'package:safini/core/network/dio_error_mapper.dart';
 import 'package:safini/core/utils/constants/api_const.dart';
 import 'package:safini/core/utils/error/failures.dart';
 import 'package:safini/features/models/domain/models/device_usage.dart';
+import 'package:safini/features/models/domain/models/phone_status.dart';
 
 /// Reads where a child's time went today. Parent and child both call it: the
 /// API lets either read their own child.
@@ -38,6 +39,19 @@ class DeviceUsageService {
       if (failure != null) return Left(failure);
     }
     return Right(WeekUsage.fromDays(days));
+  }
+
+  /// Whether the child's phone reports in. Null when that is not known, so
+  /// nothing is claimed about the phone.
+  Future<PhoneStatus?> fetchPhoneStatus(String childId) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        ApiConst.childEnforcementStatus(childId),
+      );
+      return PhoneStatus.fromJson(response.data);
+    } catch (_) {
+      return null;
+    }
   }
 
   static String _date(DateTime day) =>

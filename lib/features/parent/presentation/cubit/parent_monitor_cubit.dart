@@ -159,6 +159,9 @@ class ParentMonitorCubit extends Cubit<ParentMonitorState> {
     final keptWeek = shown?.selectedChild?.id == child.id
         ? shown?.weekUsage
         : null;
+    final keptStatus = shown?.selectedChild?.id == child.id
+        ? shown?.phoneStatus
+        : null;
     // All three together: face emoji used to wait for the usage call.
     final deviceUsage = _fetchDeviceUsage(child.id);
     final faceEmojiFuture = _appUsageRepo.fetchChildFaceEmoji(child.id);
@@ -190,9 +193,13 @@ class ParentMonitorCubit extends Cubit<ParentMonitorState> {
         screenTime: _screenTime,
         deviceUsage: deviceSnapshot,
         weekUsage: keptWeek,
+        phoneStatus: keptStatus,
       ),
     );
-    await _loadWeek(generation, child.id, deviceSnapshot);
+    await Future.wait([
+      _loadWeek(generation, child.id, deviceSnapshot),
+      _loadPhoneStatus(generation, child.id, deviceSnapshot),
+    ]);
     if (!_prefetched && !isClosed) {
       _prefetched = true;
       unawaited(_prefetch());
@@ -220,6 +227,9 @@ class ParentMonitorCubit extends Cubit<ParentMonitorState> {
               date,
             )).fold((_) => null, (week) => week)
           : null;
+      final phoneStatus = _isQuiet(deviceSnapshot)
+          ? await _deviceUsage?.fetchPhoneStatus(child.id)
+          : null;
       if (isClosed || _byChild.containsKey(child.id)) continue;
       final usage = result.fold(
         (_) => ChildAppUsageSnapshot.empty,
@@ -242,6 +252,7 @@ class ParentMonitorCubit extends Cubit<ParentMonitorState> {
         screenTime: usage.screenTime,
         deviceUsage: deviceSnapshot,
         weekUsage: week,
+        phoneStatus: phoneStatus,
       );
     }
   }
@@ -260,6 +271,25 @@ class ParentMonitorCubit extends Cubit<ParentMonitorState> {
     final current = state;
     if (current is! ParentMonitorLoaded) return;
     result.fold((_) {}, (week) => emit(current.copyWith(weekUsage: week)));
+  }
+
+  /// No app time to show, on a phone that would report it.
+  static bool _isQuiet(DeviceUsage? today) =>
+      today == null || (today.usageAvailable && today.apps.isEmpty);
+
+  /// Only when Today has no apps: the reason is all the screen can show.
+  Future<void> _loadPhoneStatus(
+    int generation,
+    String childId,
+    DeviceUsage? today,
+  ) async {
+    final service = _deviceUsage;
+    if (service == null || !_isQuiet(today)) return;
+    final status = await service.fetchPhoneStatus(childId);
+    if (isClosed || generation != _loadGeneration || status == null) return;
+    final current = state;
+    if (current is! ParentMonitorLoaded) return;
+    emit(current.copyWith(phoneStatus: status));
   }
 
   /// Started before the other requests and awaited after them, so the three
