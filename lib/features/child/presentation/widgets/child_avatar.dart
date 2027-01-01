@@ -13,6 +13,7 @@ class ChildAvatar extends StatelessWidget {
     this.characterId,
     this.level,
     this.size = 88,
+    this.alive = false,
   });
 
   final Color color;
@@ -23,6 +24,9 @@ class ChildAvatar extends StatelessWidget {
   /// Shown as "★ 4" under the disc when set.
   final int? level;
   final double size;
+
+  /// The penguin moves. For the child's own avatar, not for lists.
+  final bool alive;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +41,7 @@ class ChildAvatar extends StatelessWidget {
               characterId: characterId,
               color: color,
               size: size,
+              alive: alive,
             ),
           ),
           if (level != null)

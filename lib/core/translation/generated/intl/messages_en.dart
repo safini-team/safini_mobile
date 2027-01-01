@@ -3016,6 +3016,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Waiting for an answer…",
     ),
     "signoutWrongCode": m254,
+    "snowAwayBody": MessageLookupByLibrary.simpleMessage("Fini got snowed in"),
+    "snowAwayTitle": MessageLookupByLibrary.simpleMessage("Long time no see"),
+    "snowBackBody": MessageLookupByLibrary.simpleMessage(
+      "Fini woke up and was waiting for you",
+    ),
+    "snowBackTitle": MessageLookupByLibrary.simpleMessage("Yay, you\'re back!"),
+    "snowWipeBody": MessageLookupByLibrary.simpleMessage(
+      "Slide your finger across the screen",
+    ),
+    "snowWipeTitle": MessageLookupByLibrary.simpleMessage("Wipe off the snow"),
     "spanish": MessageLookupByLibrary.simpleMessage("Spanish"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Spend your Time Coins",

@@ -3082,6 +3082,22 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage("Cevap bekleniyor…"),
     "signoutWrongCode": m254,
+    "snowAwayBody": MessageLookupByLibrary.simpleMessage(
+      "Fini karın altında kaldı",
+    ),
+    "snowAwayTitle": MessageLookupByLibrary.simpleMessage(
+      "Uzun zamandır yoktun",
+    ),
+    "snowBackBody": MessageLookupByLibrary.simpleMessage(
+      "Fini uyandı ve seni bekliyordu",
+    ),
+    "snowBackTitle": MessageLookupByLibrary.simpleMessage(
+      "Yaşasın, geri döndün!",
+    ),
+    "snowWipeBody": MessageLookupByLibrary.simpleMessage(
+      "Parmağını ekranda gezdir",
+    ),
+    "snowWipeTitle": MessageLookupByLibrary.simpleMessage("Karı sil"),
     "spanish": MessageLookupByLibrary.simpleMessage("İspanyolca"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Zaman Jetonlarını harca",

@@ -9,7 +9,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await configureDependencies();
     await tester.pumpWidget(const MyApp());
-    await tester.pumpAndSettle();
+    // Fini keeps waving on the splash, so it never settles; let it fade in.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
 
     // The splash wordmark follows the design's own casing.
     expect(find.text('Safini'), findsOneWidget);

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:safini/core/theme/app_colors.dart';
+import 'package:safini/core/utils/widgets/fini_alive.dart';
 import 'package:safini/features/child/presentation/widgets/utils/avatar_character_catalog.dart';
 
 /// Layer ordering (bottom → top):
@@ -19,6 +21,7 @@ class SafiniAvatar extends StatelessWidget {
     this.vehicleItemId,
     this.size = 88,
     this.showPlaceholderRing = false,
+    this.alive = false,
   });
 
   final String characterId;
@@ -30,9 +33,14 @@ class SafiniAvatar extends StatelessWidget {
   /// Draws an orange selection ring (used in the character grid).
   final bool showPlaceholderRing;
 
+  /// The penguin rocks on its feet. Only for the one avatar a screen is
+  /// about: a grid of moving ones would be noise, and work for the phone.
+  final bool alive;
+
   @override
   Widget build(BuildContext context) {
     final character = resolvedCharacter(characterId);
+    final image = _CharacterImage(character: character, size: size);
 
     return SizedBox(
       width: size,
@@ -40,6 +48,17 @@ class SafiniAvatar extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
+          // The art has no background of its own: every penguin stands on the
+          // same clean white disc.
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.surface,
+              ),
+            ),
+          ),
+
           // Placeholder ring (selection indicator in the character grid)
           if (showPlaceholderRing)
             Positioned.fill(
@@ -67,7 +86,7 @@ class SafiniAvatar extends StatelessWidget {
 
           // Base character
           Positioned.fill(
-            child: _CharacterImage(character: character, size: size),
+            child: alive ? RockingArt(child: image) : image,
           ),
 
           // Accessory layer (e.g. glasses, watch — overlaid on character body)

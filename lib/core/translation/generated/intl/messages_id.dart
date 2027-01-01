@@ -3098,6 +3098,22 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage("Menunggu jawaban…"),
     "signoutWrongCode": m254,
+    "snowAwayBody": MessageLookupByLibrary.simpleMessage(
+      "Fini tertimbun salju",
+    ),
+    "snowAwayTitle": MessageLookupByLibrary.simpleMessage(
+      "Sudah lama tidak ketemu",
+    ),
+    "snowBackBody": MessageLookupByLibrary.simpleMessage(
+      "Fini sudah bangun dan menunggumu",
+    ),
+    "snowBackTitle": MessageLookupByLibrary.simpleMessage(
+      "Hore, kamu kembali!",
+    ),
+    "snowWipeBody": MessageLookupByLibrary.simpleMessage(
+      "Geser jarimu di layar",
+    ),
+    "snowWipeTitle": MessageLookupByLibrary.simpleMessage("Hapus saljunya"),
     "spanish": MessageLookupByLibrary.simpleMessage("Spanyol"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Pakai Koin Waktumu",

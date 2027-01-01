@@ -7,6 +7,7 @@ import 'package:safini/core/config/supabase_config.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
+import 'package:safini/core/utils/widgets/fini_alive.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:safini/features/common/auth/presentation/cubit/auth_session_state.dart';
 import 'package:safini/features/intro/after_sign_in.dart';
@@ -168,12 +169,7 @@ class _SplashScreenState extends State<SplashScreen>
                     child: ScaleTransition(
                       scale: _scaleAnimation,
                       alignment: Alignment.bottomCenter,
-                      child: Image.asset(
-                        night
-                            ? 'assets/mascot/fini-sleep-zzz.png'
-                            : 'assets/mascot/fini-wave.png',
-                        fit: BoxFit.contain,
-                      ),
+                      child: night ? const SleepingFini() : const WavingFini(),
                     ),
                   ),
                 ),
