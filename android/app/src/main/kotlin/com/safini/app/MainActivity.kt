@@ -7,6 +7,11 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import com.google.android.gms.common.api.ResolvableApiException
+import com.google.android.gms.location.LocationRequest
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.LocationSettingsRequest
+import com.google.android.gms.location.Priority
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -14,6 +19,39 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
+    /** Waiting for the parent's answer to the "turn on location" dialog. */
+    private var locationAnswer: MethodChannel.Result? = null
+
+    /** True once location is on. False when refused, or when this phone cannot ask in place. */
+    private fun turnOnLocation(result: MethodChannel.Result) {
+        if (LocationSharing.enabled(this)) { result.success(true); return }
+        locationAnswer?.success(false)
+        locationAnswer = result
+        val request = LocationSettingsRequest.Builder()
+            .addLocationRequest(LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000L).build())
+            .setAlwaysShow(true)
+            .build()
+        LocationServices.getSettingsClient(this).checkLocationSettings(request)
+            .addOnSuccessListener { answerLocation(true) }
+            .addOnFailureListener { error ->
+                val asked = error is ResolvableApiException &&
+                    runCatching { error.startResolutionForResult(this, TURN_ON_LOCATION) }.isSuccess
+                if (!asked) answerLocation(false)
+            }
+    }
+
+    private fun answerLocation(on: Boolean) {
+        locationAnswer?.success(on)
+        locationAnswer = null
+    }
+
+    @Deprecated("The dialog above still answers this way.")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == TURN_ON_LOCATION) { answerLocation(resultCode == RESULT_OK); return }
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Before the first push can arrive; the manifest names the protection
@@ -108,6 +146,8 @@ class MainActivity : FlutterActivity() {
                         }
                         // A build without MAPS_API_KEY shows the map's "not available" state instead of a grey map.
                         "hasMapsKey" -> result.success(BuildConfig.HAS_MAPS_KEY)
+                        // Google's own "turn on location" dialog, over the app.
+                        "turnOnLocation" -> turnOnLocation(result)
                         "openLocationSettings" -> {
                             startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)); result.success(null)
                         }
@@ -205,6 +245,7 @@ class MainActivity : FlutterActivity() {
     }
 
     private companion object {
+        private const val TURN_ON_LOCATION = 4715
         /** Two, so a single icon for a tile does not queue behind a full sync. */
         val iconWorkers: ExecutorService = Executors.newFixedThreadPool(2)
     }

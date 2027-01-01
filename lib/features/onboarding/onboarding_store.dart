@@ -14,6 +14,7 @@ class OnboardingStore {
   static String _doneKey(String familyId) => 'onboarding.done.$familyId';
   static String _hiddenKey(String familyId) => 'onboarding.hidden.$familyId';
   static String _helloKey(String childId) => 'onboarding.kidHello.$childId';
+  static String _placesKey(String childId) => 'onboarding.places.$childId';
   static String _tourKey(String role, String userId) =>
       'onboarding.tour.v1.$role.$userId';
 
@@ -34,6 +35,13 @@ class OnboardingStore {
 
   Future<void> markKidHelloSeen(String childId) async =>
       _prefs?.setBool(_helloKey(childId), true);
+
+  /// The parent closed the "mark the school" card for this child.
+  bool placesHidden(String childId) =>
+      _prefs?.getBool(_placesKey(childId)) ?? false;
+
+  Future<void> hidePlaces(String childId) async =>
+      _prefs?.setBool(_placesKey(childId), true);
 
   /// Null means this account has not completed the walkthrough. A saved step
   /// lets a first-time user resume after the app closes mid-tour.

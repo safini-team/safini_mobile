@@ -70,6 +70,10 @@ class AppBlockService {
   Future<bool> isLocationEnabled() => _bool('isLocationEnabled');
   Future<void> openLocationSettings() => _call('openLocationSettings');
 
+  /// Asks to switch location on in a dialog over the app, and waits for the
+  /// answer. True once it is on.
+  Future<bool> turnOnLocation() => _bool('turnOnLocation');
+
   /// Where this phone is now, for the parent's "my location" button. Shown on
   /// this phone only. Null off Android or when the phone has no fix.
   Future<({double lat, double lng})?> currentLocation() async {

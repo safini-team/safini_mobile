@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/features/location/location_service.dart';
+import 'package:safini/features/subscription/free_limit.dart';
 
 class ParentMapState {
   const ParentMapState({
@@ -78,6 +80,10 @@ class ParentMapCubit extends Cubit<ParentMapState> {
   final DateTime Function() _clock;
   final Duration _refreshEvery;
   Timer? _timer;
+
+  /// The last save failed because the free plan has no more places. The
+  /// parent was already offered Pro (see [FreeLimitAlerts]).
+  bool hitFreeLimit = false;
 
   /// History is kept 30 days on the server.
   static const historyDays = 30;
@@ -205,11 +211,21 @@ class ParentMapCubit extends Cubit<ParentMapState> {
 
   Future<bool> _save(Future<void> Function() change) async {
     if (state.saving) return false;
+    hitFreeLimit = false;
     emit(state.copyWith(saving: true));
     try {
       await change();
       return true;
-    } catch (_) {
+    } catch (error) {
+      if (error is DioException) {
+        final response = error.response;
+        hitFreeLimit =
+            FreeLimit.fromResponse(
+              response?.statusCode,
+              response?.headers.value(FreeLimit.header),
+            ) !=
+            null;
+      }
       return false;
     } finally {
       if (!isClosed) emit(state.copyWith(saving: false));

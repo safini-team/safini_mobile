@@ -12,6 +12,7 @@ enum PushType {
   appLimitReached('app_limit_reached'),
   screenTimeReached('screen_time_reached'),
   weeklyDigest('weekly_digest'),
+  dailySummary('daily_summary'),
   childConnected('child_connected'),
   parentJoined('parent_joined'),
   taskApproved('task_approved'),
@@ -157,6 +158,7 @@ class PushEvent {
       childId: childId,
     ),
     PushType.weeklyDigest ||
+    PushType.dailySummary ||
     PushType.prizeRequested ||
     PushType.wishRequested ||
     PushType.comeback ||

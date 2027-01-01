@@ -153,6 +153,7 @@ const Map<String, Set<String>> _sameAsEnglishInLocale = {
     'mapZoneRadius',
   },
   'fr': {
+    'pause30',
     'notificationsTitle',
     'apps',
     'kazakh',

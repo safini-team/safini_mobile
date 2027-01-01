@@ -3667,20 +3667,20 @@ class S {
     );
   }
 
-  /// `Weekly digest`
+  /// `Daily and weekly summary`
   String get alertDigestTitle {
     return Intl.message(
-      'Weekly digest',
+      'Daily and weekly summary',
       name: 'alertDigestTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `Sunday evening summary`
+  /// `Every evening, and the whole week on Sunday`
   String get alertDigestSubtitle {
     return Intl.message(
-      'Sunday evening summary',
+      'Every evening, and the whole week on Sunday',
       name: 'alertDigestSubtitle',
       desc: '',
       args: [],
@@ -9968,16 +9968,6 @@ class S {
     );
   }
 
-  /// `One shared limit for every app in the group. A new game joins the day Fini sees it.`
-  String get limitsPoolsNote {
-    return Intl.message(
-      'One shared limit for every app in the group. A new game joins the day Fini sees it.',
-      name: 'limitsPoolsNote',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `{used} of {limit} today`
   String poolUsedOf(Object used, Object limit) {
     return Intl.message(
@@ -12616,10 +12606,10 @@ class S {
     return Intl.message('Safe zones', name: 'mapZones', desc: '', args: []);
   }
 
-  /// `Long-press the map to add a place. You'll get a notification when {child} arrives or leaves.`
+  /// `You'll get a notification when {child} arrives or leaves.`
   String mapZonesHint(Object child) {
     return Intl.message(
-      'Long-press the map to add a place. You\'ll get a notification when $child arrives or leaves.',
+      'You\'ll get a notification when $child arrives or leaves.',
       name: 'mapZonesHint',
       desc: '',
       args: [child],
@@ -13924,6 +13914,176 @@ class S {
       name: 'pairOrTypeCode',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `Paused until {time}`
+  String pauseUntil(Object time) {
+    return Intl.message(
+      'Paused until $time',
+      name: 'pauseUntil',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `{name}'s apps are closed. Calls and messages still work.`
+  String pauseOnBody(Object name) {
+    return Intl.message(
+      '$name\'s apps are closed. Calls and messages still work.',
+      name: 'pauseOnBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `End the pause`
+  String get pauseEnd {
+    return Intl.message('End the pause', name: 'pauseEnd', desc: '', args: []);
+  }
+
+  /// `How long should {name} take a break?`
+  String pauseSheetTitle(Object name) {
+    return Intl.message(
+      'How long should $name take a break?',
+      name: 'pauseSheetTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `All apps close right away. Calls and messages still work.`
+  String get pauseSheetBody {
+    return Intl.message(
+      'All apps close right away. Calls and messages still work.',
+      name: 'pauseSheetBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `30 minutes`
+  String get pause30 {
+    return Intl.message('30 minutes', name: 'pause30', desc: '', args: []);
+  }
+
+  /// `1 hour`
+  String get pause60 {
+    return Intl.message('1 hour', name: 'pause60', desc: '', args: []);
+  }
+
+  /// `2 hours`
+  String get pause120 {
+    return Intl.message('2 hours', name: 'pause120', desc: '', args: []);
+  }
+
+  /// `Know when {child} gets to school`
+  String placesCardTitle(Object child) {
+    return Intl.message(
+      'Know when $child gets to school',
+      name: 'placesCardTitle',
+      desc: '',
+      args: [child],
+    );
+  }
+
+  /// `Mark the school on the map. You'll get a notification when {child} arrives or leaves.`
+  String placesCardBody(Object child) {
+    return Intl.message(
+      'Mark the school on the map. You\'ll get a notification when $child arrives or leaves.',
+      name: 'placesCardBody',
+      desc: '',
+      args: [child],
+    );
+  }
+
+  /// `Mark the school`
+  String get placesCardAction {
+    return Intl.message(
+      'Mark the school',
+      name: 'placesCardAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add a place`
+  String get mapAddPlace {
+    return Intl.message('Add a place', name: 'mapAddPlace', desc: '', args: []);
+  }
+
+  /// `Choose this place`
+  String get mapPlaceHere {
+    return Intl.message(
+      'Choose this place',
+      name: 'mapPlaceHere',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Move the map so the pin is on the right place.`
+  String get mapPlaceMove {
+    return Intl.message(
+      'Move the map so the pin is on the right place.',
+      name: 'mapPlaceMove',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The free plan has one place per child. Safini Pro adds up to 10.`
+  String get freeLimitPlaces {
+    return Intl.message(
+      'The free plan has one place per child. Safini Pro adds up to 10.',
+      name: 'freeLimitPlaces',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Up to 10 places on the map, not just one`
+  String get proFeaturePlaces {
+    return Intl.message(
+      'Up to 10 places on the map, not just one',
+      name: 'proFeaturePlaces',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today, in every app`
+  String get screenTimeAllApps {
+    return Intl.message(
+      'Today, in every app',
+      name: 'screenTimeAllApps',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Counted toward the limit`
+  String get limitCounted {
+    return Intl.message(
+      'Counted toward the limit',
+      name: 'limitCounted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pause`
+  String get pauseShort {
+    return Intl.message('Pause', name: 'pauseShort', desc: '', args: []);
+  }
+
+  /// `Delete {name}?`
+  String mapZoneDeleteAsk(Object name) {
+    return Intl.message(
+      'Delete $name?',
+      name: 'mapZoneDeleteAsk',
+      desc: '',
+      args: [name],
     );
   }
 }

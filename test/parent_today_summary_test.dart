@@ -14,6 +14,7 @@ void main() {
       selectedIndex: 0,
       kidName: 'Amir',
       usedMinutes: 10,
+      deviceMinutes: 95,
       limitMinutes: 240,
       remainingMinutes: 230,
       topApp: 'Roblox',
@@ -47,6 +48,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Amir'), findsOneWidget);
+    // The big number is every app, the limit line only what it counted.
+    expect(find.text('1 h 35 m'), findsOneWidget);
+    expect(find.text('10 m of 4 h'), findsOneWidget);
     expect(find.text('3 h 50 m left'), findsOneWidget);
     expect(find.textContaining('Amir has'), findsNothing);
     expect(find.byType(DsCoinToken), findsOneWidget);

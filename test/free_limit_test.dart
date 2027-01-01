@@ -63,6 +63,7 @@ void main() {
         FreeLimit.fromResponse(402, 'recurring_tasks'),
         FreeLimit.recurringTasks,
       );
+      expect(FreeLimit.fromResponse(402, 'safe_zones'), FreeLimit.safeZones);
       expect(FreeLimit.fromResponse(402, null), isNull);
       expect(FreeLimit.fromResponse(409, 'children'), isNull);
     });

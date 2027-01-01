@@ -224,6 +224,10 @@ void main() {
           PushDestination.parentToday,
           childId: _child,
         ),
+        'daily_summary': const PushTarget(
+          PushDestination.parentToday,
+          childId: _child,
+        ),
         'child_connected': const PushTarget(
           PushDestination.parentFamily,
           childId: _child,
