@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
+import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/child/presentation/cubit/app_block_state.dart';
 import 'package:safini/features/onboarding/getting_started_card.dart';
 import 'package:safini/features/onboarding/getting_started_cubit.dart';
@@ -388,6 +389,33 @@ void main() {
       await tester.pumpAndSettle();
       return asked;
     }
+
+    testWidgets('the bar fills in order and matches the number', (
+      tester,
+    ) async {
+      // Location itself is often on before its step comes up.
+      await pump(
+        tester,
+        const AppBlockState(
+          status: AppBlockStatus.needsPermissions,
+          hasUsageAccess: true,
+          hasOverlayPermission: true,
+          hasDeviceAdmin: true,
+          locationSharing: true,
+          hasLocationPermission: false,
+          hasBackgroundLocation: false,
+          locationEnabled: true,
+        ),
+      );
+
+      expect(find.text('5 of 6'), findsOneWidget);
+      expect(
+        tester
+            .widgetList<DsProgressBar>(find.byType(DsProgressBar))
+            .map((bar) => bar.progress),
+        [1, 1, 1, 1, 0.35, 0],
+      );
+    });
 
     testWidgets('one permission at a time, in order', (tester) async {
       var asked = await pump(

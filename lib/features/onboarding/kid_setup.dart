@@ -100,15 +100,16 @@ class KidSetup extends StatelessWidget {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  for (final p in steps) ...[
-                    if (p != steps.first) const SizedBox(width: 6),
+                  // Filled by how many are done, like the "5 of 6" above it. A
+                  // later step can already be granted (location is often on);
+                  // lighting it in its own place left a hole in the bar.
+                  for (var i = 0; i < steps.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 6),
                     Expanded(
                       child: DsProgressBar(
-                        progress: _granted(p) ? 1 : (p == current ? 0.35 : 0),
+                        progress: i < done ? 1 : (i == done ? 0.35 : 0),
                         height: 6,
-                        color: _granted(p)
-                            ? AppColors.success
-                            : AppColors.primary,
+                        color: i < done ? AppColors.success : AppColors.primary,
                       ),
                     ),
                   ],
