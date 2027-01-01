@@ -1520,5 +1520,12 @@
   "tourParentFiniBody": "Pilih tujuan, misalnya lebih sedikit game. Fini menurunkan batas bertahap dan melapor tiap minggu.",
   "tourReplay": "Tampilkan tips lagi",
   "closedModeTurnOff": "Matikan",
-  "rateApp": "Beri nilai Safini"
+  "rateApp": "Beri nilai Safini",
+  "introScreenTimeHint": "Boleh perkiraan. Fini akan melihat angka sebenarnya nanti.",
+  "introPainHint": "Pilih semua yang sesuai",
+  "childCodeTitle": "Ketik kode dari orang tuamu",
+  "childCodeSub": "Ada di ponsel mereka, di Safini",
+  "whereIsCode": "Di mana kodenya?",
+  "whereIsCodeBody": "Minta orang tua membuka Safini → Keluarga → Tambah anak. Akan muncul kode 4 karakter, misalnya K7PW.",
+  "gotIt": "Mengerti"
 }

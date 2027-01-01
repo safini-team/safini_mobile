@@ -908,6 +908,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "changeOutfit": MessageLookupByLibrary.simpleMessage(
       "غيّر الملابس والشعر والمزيد",
     ),
+    "childCodeSub": MessageLookupByLibrary.simpleMessage(
+      "تجده على هاتفهما في Safini",
+    ),
+    "childCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "اكتب الرمز من والديك",
+    ),
     "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
       "رمز دعوة الطفل",
     ),
@@ -1613,6 +1619,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "معرّف Google Web Client مفقود. اضبط GOOGLE_WEB_CLIENT_ID (عميل OAuth للويب من Google Cloud).",
     ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("فهمت"),
     "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
       "اضغط مطولًا لتعليمها كمنجزة",
     ),
@@ -1787,6 +1794,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "introPaceTitle": MessageLookupByLibrary.simpleMessage(
       "بأي سرعة يمضي Fini؟",
     ),
+    "introPainHint": MessageLookupByLibrary.simpleMessage("اختر كل ما ينطبق"),
     "introPainSub": MessageLookupByLibrary.simpleMessage(
       "اختر كل ما ينطبق. يصبح كل واحد هدفًا يديره Fini.",
     ),
@@ -1821,6 +1829,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "احفظ الخطة في حسابك",
     ),
     "introScreenTimeBody": m134,
+    "introScreenTimeHint": MessageLookupByLibrary.simpleMessage(
+      "يكفي التقدير. سيرى Fini الرقم الحقيقي لاحقًا.",
+    ),
     "introScreenTimeTitle": m135,
     "introSeePlan": MessageLookupByLibrary.simpleMessage("اعرض الخطة"),
     "introSetGoals": m136,
@@ -3316,6 +3327,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekdayWed": MessageLookupByLibrary.simpleMessage("أربعاء"),
     "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
       "وقت الشاشة الأسبوعي",
+    ),
+    "whereIsCode": MessageLookupByLibrary.simpleMessage("أين الرمز؟"),
+    "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
+      "اطلب من أحد والديك فتح Safini ← العائلة ← إضافة طفل. سيظهر رمز من 4 خانات مثل K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage("أين ذهب الوقت"),
     "whoAreWeSettingUp": MessageLookupByLibrary.simpleMessage("من سنُعِدّ؟"),

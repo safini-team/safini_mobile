@@ -13681,6 +13681,71 @@ class S {
       args: [],
     );
   }
+
+  /// `You can guess. Fini will see the real number later.`
+  String get introScreenTimeHint {
+    return Intl.message(
+      'You can guess. Fini will see the real number later.',
+      name: 'introScreenTimeHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick everything that fits`
+  String get introPainHint {
+    return Intl.message(
+      'Pick everything that fits',
+      name: 'introPainHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Type the code from your parents`
+  String get childCodeTitle {
+    return Intl.message(
+      'Type the code from your parents',
+      name: 'childCodeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It's on their phone in Safini`
+  String get childCodeSub {
+    return Intl.message(
+      'It\'s on their phone in Safini',
+      name: 'childCodeSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Where's the code?`
+  String get whereIsCode {
+    return Intl.message(
+      'Where\'s the code?',
+      name: 'whereIsCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ask a parent to open Safini → Family → Add child. A code of 4 characters will show up, like K7PW.`
+  String get whereIsCodeBody {
+    return Intl.message(
+      'Ask a parent to open Safini → Family → Add child. A code of 4 characters will show up, like K7PW.',
+      name: 'whereIsCodeBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Got it`
+  String get gotIt {
+    return Intl.message('Got it', name: 'gotIt', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

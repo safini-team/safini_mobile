@@ -938,6 +938,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "changeOutfit": MessageLookupByLibrary.simpleMessage(
       "Ganti baju, rambut & lainnya",
     ),
+    "childCodeSub": MessageLookupByLibrary.simpleMessage(
+      "Ada di ponsel mereka, di Safini",
+    ),
+    "childCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Ketik kode dari orang tuamu",
+    ),
     "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
       "Kode undangan anak",
     ),
@@ -1689,6 +1695,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Google Web Client ID tidak ada. Atur GOOGLE_WEB_CLIENT_ID (klien Web OAuth dari Google Cloud).",
     ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Mengerti"),
     "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
       "Tahan untuk menandai selesai",
     ),
@@ -1875,6 +1882,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introPaceTitle": MessageLookupByLibrary.simpleMessage(
       "Seberapa cepat Fini sebaiknya bergerak?",
     ),
+    "introPainHint": MessageLookupByLibrary.simpleMessage(
+      "Pilih semua yang sesuai",
+    ),
     "introPainSub": MessageLookupByLibrary.simpleMessage(
       "Pilih semua yang sesuai. Masing-masing jadi target yang dijalankan Fini.",
     ),
@@ -1915,6 +1925,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Simpan rencana ke akun Anda",
     ),
     "introScreenTimeBody": m134,
+    "introScreenTimeHint": MessageLookupByLibrary.simpleMessage(
+      "Boleh perkiraan. Fini akan melihat angka sebenarnya nanti.",
+    ),
     "introScreenTimeTitle": m135,
     "introSeePlan": MessageLookupByLibrary.simpleMessage("Lihat rencana"),
     "introSetGoals": m136,
@@ -3496,6 +3509,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekdayWed": MessageLookupByLibrary.simpleMessage("Rab"),
     "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
       "Waktu layar mingguan",
+    ),
+    "whereIsCode": MessageLookupByLibrary.simpleMessage("Di mana kodenya?"),
+    "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Minta orang tua membuka Safini → Keluarga → Tambah anak. Akan muncul kode 4 karakter, misalnya K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "Ke mana waktunya habis",

@@ -935,6 +935,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "changeOutfit": MessageLookupByLibrary.simpleMessage(
       "Mude roupa, cabelo e mais",
     ),
+    "childCodeSub": MessageLookupByLibrary.simpleMessage(
+      "Ele está no celular deles, no Safini",
+    ),
+    "childCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Digite o código dos seus pais",
+    ),
     "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage(
       "Código para criança",
     ),
@@ -1698,6 +1704,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Falta o Google Web Client ID. Defina GOOGLE_WEB_CLIENT_ID (cliente Web OAuth do Google Cloud).",
     ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Entendi"),
     "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
       "Segure para marcar como feita",
     ),
@@ -1886,6 +1893,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introPaceTitle": MessageLookupByLibrary.simpleMessage(
       "Em que ritmo o Fini deve ir?",
     ),
+    "introPainHint": MessageLookupByLibrary.simpleMessage(
+      "Escolha tudo o que se aplica",
+    ),
     "introPainSub": MessageLookupByLibrary.simpleMessage(
       "Escolha tudo o que se aplica. Cada um vira uma meta que o Fini cuida.",
     ),
@@ -1928,6 +1938,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Salve o plano na sua conta",
     ),
     "introScreenTimeBody": m134,
+    "introScreenTimeHint": MessageLookupByLibrary.simpleMessage(
+      "Pode ser aproximado. O Fini verá o número real depois.",
+    ),
     "introScreenTimeTitle": m135,
     "introSeePlan": MessageLookupByLibrary.simpleMessage("Ver o plano"),
     "introSetGoals": m136,
@@ -3539,6 +3552,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekdayWed": MessageLookupByLibrary.simpleMessage("Qua"),
     "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
       "Tempo de tela semanal",
+    ),
+    "whereIsCode": MessageLookupByLibrary.simpleMessage("Onde está o código?"),
+    "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Peça a um responsável para abrir o Safini → Família → Adicionar criança. Vai aparecer um código de 4 caracteres, como K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "Onde o tempo foi parar",
