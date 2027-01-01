@@ -48,6 +48,7 @@ import 'package:safini/features/share_win/win_cubit.dart';
 import 'package:safini/features/share_win/win_store.dart';
 import 'package:safini/features/subscription/pro_locked_card.dart';
 import 'package:safini/core/notifications/notification_inbox.dart';
+import 'package:safini/features/models/domain/models/phone_status.dart';
 import 'package:safini/features/parent/presentation/screens/notifications/parent_notifications_screen.dart';
 
 /// Pull-to-refresh on Today. It takes the cubits rather than a BuildContext:
@@ -633,6 +634,13 @@ class _ParentMonitorView extends StatelessWidget {
       streakDays: child?.currentStreakDays,
       reviews: reviews,
       apps: state.screenTime.usageAvailable ? apps : [],
+      // With no usage answer, "not used today" would be a guess.
+      quietReason: switch (state.phoneStatus?.reason(DateTime.now())) {
+        QuietReason.notUsed when device == null => null,
+        final reason => reason,
+      },
+      quietSince: state.phoneStatus?.lastSeenAt,
+      kidIsGirl: child?.gender?.toLowerCase() == 'girl',
       week: switch (state.weekUsage) {
         final week? when state.screenTime.usageAvailable => TodayWeek(
           days: week.days,

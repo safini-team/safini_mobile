@@ -2388,6 +2388,106 @@ class S {
     );
   }
 
+  /// `{name} hasn't used the phone today`
+  String quietNotUsed(Object name) {
+    return Intl.message(
+      '$name hasn\'t used the phone today',
+      name: 'quietNotUsed',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `{name} hasn't used the phone today`
+  String quietNotUsedGirl(Object name) {
+    return Intl.message(
+      '$name hasn\'t used the phone today',
+      name: 'quietNotUsedGirl',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Lost contact with {name}'s phone`
+  String quietLost(Object name) {
+    return Intl.message(
+      'Lost contact with $name\'s phone',
+      name: 'quietLost',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Check that the phone is on and has internet.`
+  String get quietLostBody {
+    return Intl.message(
+      'Check that the phone is on and has internet.',
+      name: 'quietLostBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name}'s phone is signed out of Safini`
+  String quietSignedOut(Object name) {
+    return Intl.message(
+      '$name\'s phone is signed out of Safini',
+      name: 'quietSignedOut',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Limits don't work until someone signs in on it again.`
+  String get quietSignedOutBody {
+    return Intl.message(
+      'Limits don\'t work until someone signs in on it again.',
+      name: 'quietSignedOutBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name}'s phone isn't connected to Safini`
+  String quietNotConnected(Object name) {
+    return Intl.message(
+      '$name\'s phone isn\'t connected to Safini',
+      name: 'quietNotConnected',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Open Family to connect it.`
+  String get quietNotConnectedBody {
+    return Intl.message(
+      'Open Family to connect it.',
+      name: 'quietNotConnectedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safini can't see the time on {name}'s phone`
+  String quietNoAccess(Object name) {
+    return Intl.message(
+      'Safini can\'t see the time on $name\'s phone',
+      name: 'quietNoAccess',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Open Safini on the child's phone and turn on the access it asks for.`
+  String get quietNoAccessBody {
+    return Intl.message(
+      'Open Safini on the child\'s phone and turn on the access it asks for.',
+      name: 'quietNoAccessBody',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Set one up and their day shows here.`
   String get noChildYetBody {
     return Intl.message(
@@ -13738,6 +13838,91 @@ class S {
       'Turn off',
       name: 'closedModeTurnOff',
       desc: 'Closed app mode (SAF-369).',
+      args: [],
+    );
+  }
+
+  /// `You can guess. Fini will see the real number later.`
+  String get introScreenTimeHint {
+    return Intl.message(
+      'You can guess. Fini will see the real number later.',
+      name: 'introScreenTimeHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick everything that fits`
+  String get introPainHint {
+    return Intl.message(
+      'Pick everything that fits',
+      name: 'introPainHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Type the code from your parents`
+  String get childCodeTitle {
+    return Intl.message(
+      'Type the code from your parents',
+      name: 'childCodeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It's on their phone in Safini`
+  String get childCodeSub {
+    return Intl.message(
+      'It\'s on their phone in Safini',
+      name: 'childCodeSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Where's the code?`
+  String get whereIsCode {
+    return Intl.message(
+      'Where\'s the code?',
+      name: 'whereIsCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ask a parent to open Safini → Family → Add child. Point your camera at the QR code there, or type the 4-character code, like K7PW.`
+  String get whereIsCodeBody {
+    return Intl.message(
+      'Ask a parent to open Safini → Family → Add child. Point your camera at the QR code there, or type the 4-character code, like K7PW.',
+      name: 'whereIsCodeBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Got it`
+  String get gotIt {
+    return Intl.message('Got it', name: 'gotIt', desc: '', args: []);
+  }
+
+  /// `Open the camera on your child's phone and point it at the code`
+  String get pairScanWithCamera {
+    return Intl.message(
+      'Open the camera on your child\'s phone and point it at the code',
+      name: 'pairScanWithCamera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `or type the code`
+  String get pairOrTypeCode {
+    return Intl.message(
+      'or type the code',
+      name: 'pairOrTypeCode',
+      desc: '',
       args: [],
     );
   }

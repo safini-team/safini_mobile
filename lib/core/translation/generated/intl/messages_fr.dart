@@ -600,115 +600,132 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m240(count) =>
       "${Intl.plural(count, one: '1 an', other: '${count} ans')}";
 
-  static String m241(name) =>
-      "Saisissez-le sur le nouveau téléphone de ${name}, sous \"Je suis un enfant\". Pièces, tâches et historique suivent, et l\'ancien téléphone n\'a plus de limites.";
+  static String m241(name) => "Contact perdu avec le téléphone de ${name}";
 
-  static String m242(cost, time) =>
-      "L\'enfant peut dépenser ${cost} pièces pour débloquer ${time} au-delà de la limite quotidienne.";
+  static String m242(name) =>
+      "Safini ne voit pas le temps sur le téléphone de ${name}";
 
-  static String m243(minutes) => "${minutes} min restantes";
+  static String m243(name) =>
+      "Le téléphone de ${name} n\'est pas relié à Safini";
 
   static String m244(name) =>
-      "Le compte de ${name} et toutes ses données, tâches, pièces et réglages d\'apps compris, seront définitivement supprimés. Action irréversible.";
+      "${name} n\'a pas encore utilisé le téléphone aujourd\'hui";
 
-  static String m245(name) => "Supprimer le compte de ${name} ?";
+  static String m245(name) =>
+      "${name} n\'a pas encore utilisé le téléphone aujourd\'hui";
 
   static String m246(name) =>
+      "Safini est déconnecté sur le téléphone de ${name}";
+
+  static String m247(name) =>
+      "Saisissez-le sur le nouveau téléphone de ${name}, sous \"Je suis un enfant\". Pièces, tâches et historique suivent, et l\'ancien téléphone n\'a plus de limites.";
+
+  static String m248(cost, time) =>
+      "L\'enfant peut dépenser ${cost} pièces pour débloquer ${time} au-delà de la limite quotidienne.";
+
+  static String m249(minutes) => "${minutes} min restantes";
+
+  static String m250(name) =>
+      "Le compte de ${name} et toutes ses données, tâches, pièces et réglages d\'apps compris, seront définitivement supprimés. Action irréversible.";
+
+  static String m251(name) => "Supprimer le compte de ${name} ?";
+
+  static String m252(name) =>
       "Le compte de ${name} a été définitivement supprimé.";
 
-  static String m247(name) => "Enregistrer pour ${name}";
+  static String m253(name) => "Enregistrer pour ${name}";
 
-  static String m248(name) => "Enregistré pour ${name}";
+  static String m254(name) => "Enregistré pour ${name}";
 
-  static String m249(name) => "Envoyer sur le téléphone de ${name}";
+  static String m255(name) => "Envoyer sur le téléphone de ${name}";
 
-  static String m250(time) =>
+  static String m256(time) =>
       "Temps passé dans cet espace aujourd\'hui : environ ${time}";
 
-  static String m251(count) => "Afficher les ${count} apps";
+  static String m257(count) => "Afficher les ${count} apps";
 
-  static String m252(code) => "Code ${code} · les limites se désactivent";
+  static String m258(code) => "Code ${code} · les limites se désactivent";
 
-  static String m253(name) => "${name} veut se déconnecter";
+  static String m259(name) => "${name} veut se déconnecter";
 
-  static String m254(count) =>
+  static String m260(count) =>
       "${Intl.plural(count, one: 'Code incorrect. Encore 1 essai.', other: 'Code incorrect. Encore ${count} essais.')}";
 
-  static String m255(count) =>
+  static String m261(count) =>
       "${Intl.plural(count, one: '1 tâche', other: '${count} tâches')}";
 
-  static String m256(app, used, needed) =>
+  static String m262(app, used, needed) =>
       "Fini : ${app}, ${used} sur ${needed} aujourd\'hui";
 
-  static String m257(note) => "Fini : ${note}";
+  static String m263(note) => "Fini : ${note}";
 
-  static String m258(tasks, coins) => "${tasks} · ${coins}";
+  static String m264(tasks, coins) => "${tasks} · ${coins}";
 
-  static String m259(scope, tasks) => "${scope} · ${tasks}";
+  static String m265(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m260(tasks, coins) => "${tasks} · ${coins}";
+  static String m266(tasks, coins) => "${tasks} · ${coins}";
 
-  static String m261(time) => "${time} restant";
+  static String m267(time) => "${time} restant";
 
-  static String m262(time) => "${time} utilisé";
+  static String m268(time) => "${time} utilisé";
 
-  static String m263(count) => "Encore ${count}";
+  static String m269(count) => "Encore ${count}";
 
-  static String m264(step, total) => "${step} sur ${total}";
+  static String m270(step, total) => "${step} sur ${total}";
 
-  static String m265(name) =>
+  static String m271(name) =>
       "Pas de mauvaise surprise. Activez les notifications pour recevoir le rappel et les demandes de tâches de ${name}.";
 
-  static String m266(date) => "${date}, 2 jours avant";
+  static String m272(date) => "${date}, 2 jours avant";
 
-  static String m267(name) => "${name} demande du temps";
+  static String m273(name) => "${name} demande du temps";
 
-  static String m268(name, length) =>
+  static String m274(name, length) =>
       "Fini suit le plan de ${name} gratuitement pendant ${length}. Si ça n\'aide pas à la maison, vous ne payez rien.";
 
-  static String m269(name) =>
+  static String m275(name) =>
       "Saisissez-le sur le téléphone de ${name}, sous \"Je suis un enfant\".";
 
-  static String m270(used, limit) => "${used} utilisé / ${limit} limite";
+  static String m276(used, limit) => "${used} utilisé / ${limit} limite";
 
-  static String m271(used) => "${used} · sans limite";
+  static String m277(used) => "${used} · sans limite";
 
-  static String m272(used, limit) => "${used} sur ${limit}";
+  static String m278(used, limit) => "${used} sur ${limit}";
 
-  static String m273(used, limit) => "${used} sur ${limit} · dépassé";
+  static String m279(used, limit) => "${used} sur ${limit} · dépassé";
 
-  static String m274(time) => "${time} aujourd\'hui";
+  static String m280(time) => "${time} aujourd\'hui";
 
-  static String m275(seconds) => "${seconds} s restantes";
+  static String m281(seconds) => "${seconds} s restantes";
 
-  static String m276(count) =>
+  static String m282(count) =>
       "${Intl.plural(count, one: '1 en attente', other: '${count} en attente')}";
 
-  static String m277(name) => "En attente du téléphone de ${name}…";
+  static String m283(name) => "En attente du téléphone de ${name}…";
 
-  static String m278(count) =>
+  static String m284(count) =>
       "${Intl.plural(count, one: 'jour d’affilée', other: 'jours d’affilée')}";
 
-  static String m279(coins) =>
+  static String m285(coins) =>
       "${Intl.plural(coins, one: '${coins} pièce gagnée', other: '${coins} pièces gagnées')}";
 
-  static String m280(count) =>
+  static String m286(count) =>
       "${Intl.plural(count, one: 'tâche cette semaine', other: 'tâches cette semaine')}";
 
-  static String m281(name) =>
+  static String m287(name) =>
       "Fixez un prix et il arrive dans la boutique de ${name}.";
 
-  static String m282(name, prize) => "${name} rêve de ${prize}";
+  static String m288(name, prize) => "${name} rêve de ${prize}";
 
-  static String m283(name, coins) => "${name} · vaut ${coins}";
+  static String m289(name, coins) => "${name} · vaut ${coins}";
 
-  static String m284(age) =>
+  static String m290(age) =>
       "${Intl.plural(age, one: '1 an', other: '${age} ans')}";
 
-  static String m285(count) =>
+  static String m291(count) =>
       "${Intl.plural(count, one: 'Il te manque 1 pièce.', other: 'Il te manque ${count} pièces.')}";
 
-  static String m286(name) => "${name} (vous)";
+  static String m292(name) => "${name} (vous)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -961,6 +978,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "changeLanguage": MessageLookupByLibrary.simpleMessage("Changer de langue"),
     "changeOutfit": MessageLookupByLibrary.simpleMessage(
       "Tenue, coiffure et plus",
+    ),
+    "childCodeSub": MessageLookupByLibrary.simpleMessage(
+      "Il est sur leur téléphone, dans Safini",
+    ),
+    "childCodeTitle": MessageLookupByLibrary.simpleMessage(
+      "Saisis le code de tes parents",
     ),
     "childInviteCodeTitle": MessageLookupByLibrary.simpleMessage("Code enfant"),
     "childProgressTitle": m15,
@@ -1739,6 +1762,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "googleClientIdMissing": MessageLookupByLibrary.simpleMessage(
       "Google Web Client ID manquant. Définissez GOOGLE_WEB_CLIENT_ID (client Web OAuth de Google Cloud).",
     ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Compris"),
     "holdToMarkDone": MessageLookupByLibrary.simpleMessage(
       "Maintiens pour valider",
     ),
@@ -1925,6 +1949,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "introPaceTitle": MessageLookupByLibrary.simpleMessage(
       "À quel rythme Fini doit-il aller ?",
     ),
+    "introPainHint": MessageLookupByLibrary.simpleMessage(
+      "Choisissez tout ce qui correspond",
+    ),
     "introPainSub": MessageLookupByLibrary.simpleMessage(
       "Cochez tout ce qui s\'applique. Chacun devient un objectif suivi par Fini.",
     ),
@@ -1967,6 +1994,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enregistrer le plan dans votre compte",
     ),
     "introScreenTimeBody": m134,
+    "introScreenTimeHint": MessageLookupByLibrary.simpleMessage(
+      "Une estimation suffit. Fini verra le vrai chiffre plus tard.",
+    ),
     "introScreenTimeTitle": m135,
     "introSeePlan": MessageLookupByLibrary.simpleMessage("Voir le plan"),
     "introSetGoals": m136,
@@ -2650,6 +2680,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceSteady": MessageLookupByLibrary.simpleMessage("Régulier"),
     "paidCoinsTo": m186,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("Payé. Bravo !"),
+    "pairOrTypeCode": MessageLookupByLibrary.simpleMessage(
+      "ou saisissez le code",
+    ),
+    "pairScanWithCamera": MessageLookupByLibrary.simpleMessage(
+      "Ouvrez l\'appareil photo du téléphone de votre enfant et visez le code",
+    ),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "Autorisez l\'accès au temps d\'écran",
     ),
@@ -2988,6 +3024,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwYears": m240,
     "questsDone": MessageLookupByLibrary.simpleMessage("Missions faites"),
     "questsText": MessageLookupByLibrary.simpleMessage("Missions"),
+    "quietLost": m241,
+    "quietLostBody": MessageLookupByLibrary.simpleMessage(
+      "Vérifiez que le téléphone est allumé et connecté à internet.",
+    ),
+    "quietNoAccess": m242,
+    "quietNoAccessBody": MessageLookupByLibrary.simpleMessage(
+      "Ouvrez Safini sur le téléphone de l\'enfant et activez l\'accès demandé.",
+    ),
+    "quietNotConnected": m243,
+    "quietNotConnectedBody": MessageLookupByLibrary.simpleMessage(
+      "Ouvrez Famille pour le relier.",
+    ),
+    "quietNotUsed": m244,
+    "quietNotUsedGirl": m245,
+    "quietSignedOut": m246,
+    "quietSignedOutBody": MessageLookupByLibrary.simpleMessage(
+      "Les limites ne marchent plus tant que personne ne s\'y reconnecte.",
+    ),
     "rateApp": MessageLookupByLibrary.simpleMessage("Noter Safini"),
     "readFor20Mins": MessageLookupByLibrary.simpleMessage("Lire 20 min"),
     "readyToSpend": MessageLookupByLibrary.simpleMessage(
@@ -3002,7 +3056,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reconnectCodeValid": MessageLookupByLibrary.simpleMessage(
       "Code de reconnexion · valable 24 h",
     ),
-    "reconnectMovesProfile": m241,
+    "reconnectMovesProfile": m247,
     "reconnectWithCode": MessageLookupByLibrary.simpleMessage(
       "Reconnecter avec un code",
     ),
@@ -3010,19 +3064,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enregistrer une consigne vocale",
     ),
     "recordingVoice": MessageLookupByLibrary.simpleMessage("Enregistrement"),
-    "redeemExplainer": m242,
+    "redeemExplainer": m248,
     "redoNoteHint": MessageLookupByLibrary.simpleMessage(
       "Que faut-il corriger ? Facultatif.",
     ),
     "reject": MessageLookupByLibrary.simpleMessage("Refuser"),
     "remaining": MessageLookupByLibrary.simpleMessage("Restant"),
-    "remainingTime": m243,
+    "remainingTime": m249,
     "removeChild": MessageLookupByLibrary.simpleMessage(
       "Supprimer le compte enfant",
     ),
-    "removeChildConfirmBody": m244,
-    "removeChildConfirmTitle": m245,
-    "removeChildDeletedSuccess": m246,
+    "removeChildConfirmBody": m250,
+    "removeChildConfirmTitle": m251,
+    "removeChildDeletedSuccess": m252,
     "removeChildError": MessageLookupByLibrary.simpleMessage(
       "Impossible de supprimer ce compte. Réessayez.",
     ),
@@ -3095,9 +3149,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "sat": MessageLookupByLibrary.simpleMessage("SAM"),
     "save": MessageLookupByLibrary.simpleMessage("Enregistrer"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Enregistrer"),
-    "saveForName": m247,
+    "saveForName": m253,
     "saveMyLook": MessageLookupByLibrary.simpleMessage("Garder ce look !"),
-    "savedForName": m248,
+    "savedForName": m254,
     "scopeEveryone": MessageLookupByLibrary.simpleMessage("Tout le monde"),
     "screenTime": MessageLookupByLibrary.simpleMessage("Temps d\'écran"),
     "screenTimeCap": MessageLookupByLibrary.simpleMessage(
@@ -3114,7 +3168,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "seeAllRewards": MessageLookupByLibrary.simpleMessage("Tout voir"),
     "selectLanguage": MessageLookupByLibrary.simpleMessage("Choisir la langue"),
-    "sendCodeToPhone": m249,
+    "sendCodeToPhone": m255,
     "sendWish": MessageLookupByLibrary.simpleMessage("Envoyer le vœu"),
     "sentForApproval": MessageLookupByLibrary.simpleMessage(
       "Envoyée pour validation",
@@ -3122,7 +3176,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "separateSpaceBody": MessageLookupByLibrary.simpleMessage(
       "Le téléphone de votre enfant a un dossier sécurisé, un espace privé, un profil professionnel ou des apps clonées. Safini ne peut ni voir ni limiter les apps qui s\'y trouvent.",
     ),
-    "separateSpaceTime": m250,
+    "separateSpaceTime": m256,
     "separateSpaceTitle": MessageLookupByLibrary.simpleMessage(
       "Les apps d\'un espace séparé ne sont pas limitées",
     ),
@@ -3160,7 +3214,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shareInviteLink": MessageLookupByLibrary.simpleMessage(
       "Partager le lien d\'invitation",
     ),
-    "showAllAppsCount": m251,
+    "showAllAppsCount": m257,
     "showFewerApps": MessageLookupByLibrary.simpleMessage("Afficher moins"),
     "signInAction": MessageLookupByLibrary.simpleMessage("Se connecter"),
     "signInError": MessageLookupByLibrary.simpleMessage(
@@ -3185,15 +3239,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Cette demande a expiré. Redemande si tu dois encore te déconnecter.",
     ),
     "signoutKeep": MessageLookupByLibrary.simpleMessage("Rester connecté"),
-    "signoutReviewMeta": m252,
-    "signoutReviewTitle": m253,
+    "signoutReviewMeta": m258,
+    "signoutReviewTitle": m259,
     "signoutTypeCode": MessageLookupByLibrary.simpleMessage(
       "Ou saisis le code que ton parent te donne",
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage(
       "En attente de réponse…",
     ),
-    "signoutWrongCode": m254,
+    "signoutWrongCode": m260,
     "snowAwayBody": MessageLookupByLibrary.simpleMessage(
       "Fini est sous la neige",
     ),
@@ -3266,7 +3320,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Maîtrise l\'échiquier",
     ),
     "taskChessTitle": MessageLookupByLibrary.simpleMessage("Leçon d\'échecs"),
-    "taskCount": m255,
+    "taskCount": m261,
     "taskCreatedMessage": MessageLookupByLibrary.simpleMessage("Tâche créée !"),
     "taskDeletedMessage": MessageLookupByLibrary.simpleMessage(
       "Tâche supprimée.",
@@ -3292,10 +3346,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskFiniNoSignals": MessageLookupByLibrary.simpleMessage(
       "Fini : pas de temps d\'app ni de photo à vérifier aujourd\'hui",
     ),
-    "taskFiniSawApp": m256,
-    "taskFiniSawPhoto": m257,
+    "taskFiniSawApp": m262,
+    "taskFiniSawPhoto": m263,
     "taskFiniUndo": MessageLookupByLibrary.simpleMessage("Annuler"),
-    "taskGroupSummary": m258,
+    "taskGroupSummary": m264,
     "taskIdeaBrushTeethDetails": MessageLookupByLibrary.simpleMessage(
       "Brosse-toi deux minutes au réveil, puis envoie une photo.",
     ),
@@ -3402,7 +3456,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskRoomSub": MessageLookupByLibrary.simpleMessage("Corvée du jour"),
     "taskRoomTitle": MessageLookupByLibrary.simpleMessage("Ranger ta chambre"),
-    "taskScopeLine": m259,
+    "taskScopeLine": m265,
     "taskStepsSub": MessageLookupByLibrary.simpleMessage(
       "Continue de bouger !",
     ),
@@ -3421,7 +3475,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tasksAndRewards": MessageLookupByLibrary.simpleMessage(
       "Tâches et récompenses",
     ),
-    "tasksLeftCoinsOnTable": m260,
+    "tasksLeftCoinsOnTable": m266,
     "theirNote": MessageLookupByLibrary.simpleMessage("Son mot"),
     "theyInstallSafini": MessageLookupByLibrary.simpleMessage(
       "Installer Safini, se connecter, puis saisir ce code.",
@@ -3429,8 +3483,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "thisWeek": MessageLookupByLibrary.simpleMessage("Cette semaine"),
     "thu": MessageLookupByLibrary.simpleMessage("JEU"),
     "timeCoins": MessageLookupByLibrary.simpleMessage("Pièces de Temps"),
-    "timeLeft": m261,
-    "timeUsed": m262,
+    "timeLeft": m267,
+    "timeUsed": m268,
     "tip1": MessageLookupByLibrary.simpleMessage(
       "Proposez des tâches utiles qui apprennent la responsabilité",
     ),
@@ -3446,7 +3500,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tipsForParents": MessageLookupByLibrary.simpleMessage(
       "Conseils aux parents",
     ),
-    "toGo": m263,
+    "toGo": m269,
     "todayOffline": MessageLookupByLibrary.simpleMessage("Pas de connexion"),
     "todayOfflineBody": MessageLookupByLibrary.simpleMessage(
       "Tes tâches s\'affichent une fois en ligne. Tire vers le bas pour réessayer.",
@@ -3516,22 +3570,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Aujourd’hui"),
     "tourReplay": MessageLookupByLibrary.simpleMessage("Revoir les astuces"),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Passer"),
-    "tourStep": m264,
+    "tourStep": m270,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage(
       "Aucun paiement maintenant",
     ),
-    "trialRemindBody": m265,
+    "trialRemindBody": m271,
     "trialRemindEnds": MessageLookupByLibrary.simpleMessage(
       "L\'essai se termine bientôt",
     ),
-    "trialRemindEndsSub": m266,
+    "trialRemindEndsSub": m272,
     "trialRemindReport": MessageLookupByLibrary.simpleMessage(
       "Bilan du dimanche",
     ),
     "trialRemindReportSub": MessageLookupByLibrary.simpleMessage(
       "La semaine, objectif par objectif",
     ),
-    "trialRemindTasks": m267,
+    "trialRemindTasks": m273,
     "trialRemindTasksSub": MessageLookupByLibrary.simpleMessage(
       "Validez les tâches d\'un geste",
     ),
@@ -3541,7 +3595,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialThenAllow": MessageLookupByLibrary.simpleMessage(
       "Puis touchez Autoriser",
     ),
-    "trialTryBody": m268,
+    "trialTryBody": m274,
     "trialTryTitle": MessageLookupByLibrary.simpleMessage(
       "Essayez Safini Pro gratuitement",
     ),
@@ -3554,7 +3608,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "typeCodeFromParent": MessageLookupByLibrary.simpleMessage(
       "Saisis le code de ton parent",
     ),
-    "typeItOnPhone": m269,
+    "typeItOnPhone": m275,
     "unitHour": MessageLookupByLibrary.simpleMessage("h"),
     "unitMinute": MessageLookupByLibrary.simpleMessage("min"),
     "unlockExtraTime": MessageLookupByLibrary.simpleMessage(
@@ -3578,11 +3632,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
       "Mise à jour disponible",
     ),
-    "usedLimit": m270,
-    "usedNoLimit": m271,
-    "usedOfLimit": m272,
-    "usedOfLimitOver": m273,
-    "usedTodayShort": m274,
+    "usedLimit": m276,
+    "usedNoLimit": m277,
+    "usedOfLimit": m278,
+    "usedOfLimitOver": m279,
+    "usedTodayShort": m280,
     "uzbek": MessageLookupByLibrary.simpleMessage("Ouzbek"),
     "viewAsKid": MessageLookupByLibrary.simpleMessage("Voir comme l\'enfant"),
     "viewPhoto": MessageLookupByLibrary.simpleMessage("Voir la photo"),
@@ -3595,12 +3649,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "voicePlaybackFailed": MessageLookupByLibrary.simpleMessage(
       "Impossible de lire le message vocal.",
     ),
-    "voiceSecondsLeft": m275,
-    "waitingCount": m276,
+    "voiceSecondsLeft": m281,
+    "waitingCount": m282,
     "waitingForParentCheck": MessageLookupByLibrary.simpleMessage(
       "En attente de la vérification de ton parent",
     ),
-    "waitingForPhone": m277,
+    "waitingForPhone": m283,
     "wearLabel": MessageLookupByLibrary.simpleMessage("Porter"),
     "wed": MessageLookupByLibrary.simpleMessage("MER"),
     "weekdayFri": MessageLookupByLibrary.simpleMessage("Ven"),
@@ -3612,6 +3666,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekdayWed": MessageLookupByLibrary.simpleMessage("Mer"),
     "weeklyScreenTime": MessageLookupByLibrary.simpleMessage(
       "Temps d\'écran de la semaine",
+    ),
+    "whereIsCode": MessageLookupByLibrary.simpleMessage("Où trouver le code ?"),
+    "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
+      "Demande à un parent d\'ouvrir Safini → Famille → Ajouter un enfant. Vise le QR code avec l\'appareil photo ou saisis le code de 4 caractères, comme K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "Où le temps est passé",
@@ -3640,15 +3698,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
       "Une tâche faite chaque jour",
     ),
-    "winStreakUnit": m278,
-    "winWeekNote": m279,
-    "winWeekUnit": m280,
+    "winStreakUnit": m284,
+    "winWeekNote": m285,
+    "winWeekUnit": m286,
     "wishForSomething": MessageLookupByLibrary.simpleMessage("Faire un vœu"),
     "wishLabel": MessageLookupByLibrary.simpleMessage("Vœu"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Un ballon de foot"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Valeur"),
-    "wishReviewBody": m281,
-    "wishReviewTitle": m282,
+    "wishReviewBody": m287,
+    "wishReviewTitle": m288,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Vœu envoyé. Ton parent va le voir.",
     ),
@@ -3659,10 +3717,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Qu\'est-ce qui te ferait plaisir ?",
     ),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Porté"),
-    "worthCoins": m283,
-    "yearsOld": m284,
-    "youNeedMoreCoins": m285,
-    "youSuffix": m286,
+    "worthCoins": m289,
+    "yearsOld": m290,
+    "youNeedMoreCoins": m291,
+    "youSuffix": m292,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Votre compte"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Ton avatar"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("VOS ENFANTS"),

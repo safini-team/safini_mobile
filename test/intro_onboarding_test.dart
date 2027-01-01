@@ -369,7 +369,8 @@ void main() {
       await tester.tap(find.text('Less gaming'));
       await tester.tap(find.text('Bedtime'));
       await tester.pump();
-      await tester.tap(find.text('Build my plan'));
+      // The button counts what was picked.
+      await tester.tap(find.text('Build my plan · 2'));
       await settle();
       expect(find.text('Let\'s be honest for a second'), findsOneWidget);
 

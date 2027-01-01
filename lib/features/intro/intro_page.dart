@@ -381,7 +381,10 @@ class _Board extends StatelessWidget {
       IntroStep.pain => (
         _PainBoard(answers: answers),
         _Next(
-          label: s.introBuildMyPlan,
+          // How many were picked, so the parent sees the choice counted.
+          label: answers.picked.isEmpty
+              ? s.introBuildMyPlan
+              : '${s.introBuildMyPlan} · ${answers.picked.length}',
           enabled: state.canContinue,
           onTap: cubit.next,
         ),
@@ -551,9 +554,7 @@ class _ChildBoardState extends State<_ChildBoard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 12),
-        FiniSays(pose: FiniPose.point, text: s.introFiniHello),
-        const SizedBox(height: 26),
+        const SizedBox(height: 14),
         Text(s.introWhoTitle, style: AppText.title1),
         const SizedBox(height: 18),
         Text(s.obChildName, style: AppText.meta),
@@ -628,6 +629,9 @@ class _ChildBoardState extends State<_ChildBoard> {
             ],
           ],
         ),
+        const SizedBox(height: 32),
+        // Fini says hello under the questions, next to the button.
+        FiniSays(pose: FiniPose.point, text: s.introFiniHello),
       ],
     );
   }
@@ -659,10 +663,7 @@ class _ScreenTimeBoard extends StatelessWidget {
           style: AppText.title1,
         ),
         const SizedBox(height: 10),
-        Text(
-          s.introScreenTimeBody(answers.trimmedName),
-          style: AppText.subtitle,
-        ),
+        Text(s.introScreenTimeHint, style: AppText.subtitle),
         const SizedBox(height: 24),
         for (final band in ScreenTimeBand.values) ...[
           IntroOption(
@@ -701,10 +702,11 @@ class _PainBoard extends StatelessWidget {
         const SizedBox(height: 14),
         Text(s.introPainTitle, style: AppText.title1),
         const SizedBox(height: 6),
-        Text(s.introPainSub, style: AppText.subtitle),
+        Text(s.introPainHint, style: AppText.subtitle),
         const SizedBox(height: 16),
         GoalTileGrid(
           multiSelect: true,
+          showSubtitles: false,
           selected: answers.picked.toSet(),
           onTap: (spec) => cubit.toggleGoal(spec.intent, order),
         ),
@@ -1058,21 +1060,23 @@ class _PaceBoard extends StatelessWidget {
     final s = S.of(context);
     final cubit = context.read<IntroCubit>();
     final name = answers.trimmedName;
-    final reached = answers.reachedOn(today);
+    // Fini shows the pace: resting, walking on, all in.
     final options = [
       (
+        FiniPose.relax,
         FiniPace.gentle,
         s.introPaceGentle,
         s.introPaceGentleSub(answers.copyWith(pace: FiniPace.gentle).weeks),
         true,
       ),
       (
+        FiniPose.point,
         FiniPace.steady,
         s.introPaceSteady,
         s.introPaceSteadySub(answers.copyWith(pace: FiniPace.steady).weeks),
         false,
       ),
-      (FiniPace.now, s.introPaceNow, s.introPaceNowSub, false),
+      (FiniPose.cheer, FiniPace.now, s.introPaceNow, s.introPaceNowSub, false),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1082,7 +1086,7 @@ class _PaceBoard extends StatelessWidget {
         const SizedBox(height: 8),
         Text(s.introPaceBody(name), style: AppText.subtitle),
         const SizedBox(height: 20),
-        for (final (pace, title, sub, recommended) in options) ...[
+        for (final (pose, pace, title, sub, recommended) in options) ...[
           IntroOption(
             key: ValueKey('intro.pace.${pace.name}'),
             height: 76,
@@ -1090,6 +1094,8 @@ class _PaceBoard extends StatelessWidget {
             onTap: () => cubit.setPace(pace),
             child: Row(
               children: [
+                Image.asset(pose.asset, width: 40, height: 40),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1134,42 +1140,6 @@ class _PaceBoard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
         ],
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(AppRadius.card),
-          ),
-          child: Row(
-            children: [
-              Image.asset(FiniPose.point.asset, width: 46),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      s.introReaches(name, formatHm(s, answers.targetMinutes)),
-                      style: AppText.meta.copyWith(
-                        color: AppColors.primaryPale,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      reached == null || answers.pace == FiniPace.now
-                          ? s.introFromTomorrow
-                          : s.introByDate(_date(context, reached)),
-                      style: AppText.title3.copyWith(
-                        color: AppColors.textOnPrimary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }

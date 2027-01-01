@@ -1,5 +1,6 @@
 import 'package:safini/features/models/domain/models/device_usage.dart';
 import 'package:safini/features/models/domain/models/family_model.dart';
+import 'package:safini/features/models/domain/models/phone_status.dart';
 import 'package:safini/features/parent/domain/models/screen_time_model.dart';
 
 abstract class ParentMonitorState {
@@ -42,6 +43,10 @@ class ParentMonitorLoaded extends ParentMonitorState {
   /// it failed, and for an iPhone, whose usage stays on the device.
   final WeekUsage? weekUsage;
 
+  /// Asked for only when the child has no app time today, to say why. Null
+  /// until it loads and when it could not be read.
+  final PhoneStatus? phoneStatus;
+
   /// The selected child's chosen face emoji (null → default avatar).
   final String? faceEmoji;
 
@@ -63,6 +68,7 @@ class ParentMonitorLoaded extends ParentMonitorState {
     this.hasActivityData = false,
     this.deviceUsage,
     this.weekUsage,
+    this.phoneStatus,
     this.faceEmoji,
   });
 
@@ -80,6 +86,7 @@ class ParentMonitorLoaded extends ParentMonitorState {
     DeviceUsage? deviceUsage,
     bool clearDeviceUsage = false,
     WeekUsage? weekUsage,
+    PhoneStatus? phoneStatus,
     String? faceEmoji,
     bool clearFaceEmoji = false,
   }) {
@@ -96,6 +103,7 @@ class ParentMonitorLoaded extends ParentMonitorState {
       hasActivityData: hasActivityData ?? this.hasActivityData,
       deviceUsage: clearDeviceUsage ? null : (deviceUsage ?? this.deviceUsage),
       weekUsage: weekUsage ?? this.weekUsage,
+      phoneStatus: phoneStatus ?? this.phoneStatus,
       faceEmoji: clearFaceEmoji ? null : (faceEmoji ?? this.faceEmoji),
     );
   }
