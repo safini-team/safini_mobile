@@ -6,6 +6,20 @@ import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/parent/presentation/screens/monitor/parent_today_view.dart';
 
 void main() {
+  // Fini on the screen time card never stops moving, and pumpAndSettle waits
+  // for stillness.
+  setUp(
+    () => TestWidgetsFlutterBinding.ensureInitialized()
+        .platformDispatcher
+        .accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+      disableAnimations: true,
+    ),
+  );
+  tearDown(
+    () => TestWidgetsFlutterBinding.instance.platformDispatcher
+        .clearAccessibilityFeaturesTestValue(),
+  );
+
   testWidgets('Today relies on the selector for identity and brands coins', (
     tester,
   ) async {

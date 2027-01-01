@@ -120,10 +120,36 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
     private fun globalRemaining(date: String, sameDay: Boolean): Long? {
         val cap = snapshot.optJSONObject("screen_time")
         if (cap == null || cap.isNull("global_limit_minutes")) return null
+        if (cap.optString("budget_scope") == ALL_APPS) {
+            val packages = device.optJSONObject(date)?.keys()?.asSequence()?.toSet().orEmpty() +
+                apps().map { it.optString("package_name") }.filter { it.isNotEmpty() && it != "null" }
+            val local = packages.filterNot { AlwaysAllowed.contains(appContext, it) }
+                .associateWith { maxOf(used(it, date), deviceUsed(it, date)) }
+            return BlockingPolicy.dayRemaining(cap.optLong("global_limit_minutes"), cap.optLong("global_used_minutes"),
+                local, exemptPackages(), sameDay)
+        }
+        // A server from before every app counted: only apps with a rule use up the day.
         val localTotal = apps().sumOf { used(it.optString("package_name"), date) }
         val knownServer = apps().filter { it.optString("package_name").isNotEmpty() && it.optString("package_name") != "null" }.sumOf { it.optLong("used_minutes")*60000 }
         val other = if (sameDay) (cap.optLong("global_used_minutes")*60000-knownServer).coerceAtLeast(0) else 0
         return cap.optLong("global_limit_minutes")*60000-localTotal-other
+    }
+
+    /** Learning apps Fini keeps out of the daily cap: they neither use it up nor close with it. */
+    private fun exemptPackages(): Set<String> = snapshot.optJSONObject("screen_time")?.optJSONArray("exempt_packages")
+        ?.let { list -> (0 until list.length()).map { list.getString(it) }.toSet() }.orEmpty()
+
+    /**
+     * The daily cap left for [pkg], or null when the cap does not close it. An app without a rule is only
+     * closed when every app counts, and never the home screen, Safini, Phone, Messages or Settings.
+     */
+    private fun capFor(pkg: String, date: String, sameDay: Boolean): Long? {
+        if (pkg in exemptPackages()) return null
+        if (app(pkg) == null) {
+            if (snapshot.optJSONObject("screen_time")?.optString("budget_scope") != ALL_APPS) return null
+            if (launchable?.invoke(pkg) != true || AlwaysAllowed.contains(appContext, pkg)) return null
+        }
+        return globalRemaining(date, sameDay)
     }
 
     /** Whole minutes of the daily cap left now, for the home-screen widget; null without a cap. */
@@ -197,14 +223,14 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
         val date = day(now)
         val sameDay = date == snapshot.optString("usage_date")
         val pool = tightestPool(pkg, date, sameDay)?.second
-        val app = app(pkg) ?: return pool?.coerceAtLeast(0) ?: closedRemaining(pkg, now)
-        val shared = listOfNotNull(globalRemaining(date, sameDay), pool).minOrNull()
+        val cap = capFor(pkg, date, sameDay)
+        val app = app(pkg) ?: return listOfNotNull(cap, pool ?: closedRemaining(pkg, now)).minOrNull()?.coerceAtLeast(0)
+        val shared = listOfNotNull(cap, pool).minOrNull()
         return BlockingPolicy.remaining(rule(app), used(pkg, date), sameDay, shared)
     }
 
-    /** Whether [pkg] is limited at all: its own rule, a pool, or closed app mode. */
-    fun limited(pkg: String): Boolean = app(pkg) != null || poolsOf(pkg).isNotEmpty() ||
-        closedRemaining(pkg, System.currentTimeMillis()) != null
+    /** Whether [pkg] is limited at all: its own rule, a pool, closed app mode or the daily cap. */
+    fun limited(pkg: String): Boolean = app(pkg) != null || remaining(pkg, System.currentTimeMillis()) != null
 
     /** Closed app mode only applies to a launchable app that no rule, pool or Phone/Messages/Settings covers. */
     private fun closes(pkg: String): Boolean {
@@ -227,9 +253,14 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
         val sameDay = date == snapshot.optString("usage_date")
         val tightest = tightestPool(pkg, date, sameDay)
         val pool = tightest?.takeIf { it.second <= 0 }?.first
-        val app = app(pkg) ?: return pool?.let { poolFacts(pkg, it, now) } ?: closedFacts(pkg, now)
+        val global = capFor(pkg, date, sameDay)
+        val app = app(pkg) ?: return when {
+            // Asking a parent cannot help once the day is spent, so the cap's reason wins over closed mode's.
+            global != null && global <= 0 && !(closes(pkg) && closedMode?.blocked(pkg) == true) -> dayCapFacts(pkg, now)
+            pool != null -> poolFacts(pkg, pool, now)
+            else -> closedFacts(pkg, now)
+        }
         val rule = rule(app)
-        val global = globalRemaining(date, sameDay)
         // The server refuses purchases once the overall cap is spent, so that reason wins over the app's own.
         val dayCap = !rule.blocked && global != null && global <= 0
         // A spent pool closes every app in it; coins buy one app's minutes, not the pool's.
@@ -253,11 +284,30 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
             resetInMinutes = (reset-now+59_999)/60_000,
             remainingSeconds = BlockingPolicy.remaining(rule, used(pkg, date), sameDay,
                 listOfNotNull(global, tightest?.second).minOrNull())?.let { it/1000 },
-            tasks = snapshot.optJSONArray("tasks")?.let { list -> (0 until list.length()).map { list.getJSONObject(it) } }.orEmpty()
-                .map { BlockTask(it.optString("title"), it.optString("category"), it.optInt("coin_reward")) }
-                .filter { it.title.isNotBlank() }.sortedByDescending { it.coins },
+            tasks = tasks(),
         )
     }
+
+    private fun tasks(): List<BlockTask> = snapshot.optJSONArray("tasks")
+        ?.let { list -> (0 until list.length()).map { list.getJSONObject(it) } }.orEmpty()
+        .map { BlockTask(it.optString("title"), it.optString("category"), it.optInt("coin_reward")) }
+        .filter { it.title.isNotBlank() }.sortedByDescending { it.coins }
+
+    /** The block screen for an app without a rule once the day's limit is spent: back tomorrow. */
+    private fun dayCapFacts(pkg: String, now: Long): BlockFacts = BlockFacts(
+        slug = "",
+        appName = label(pkg),
+        paused = false,
+        dayCap = true,
+        canUnlock = false,
+        cost = 0,
+        minutes = 0,
+        balance = snapshot.optInt("balance"),
+        allowanceMinutes = snapshot.getJSONObject("screen_time").optLong("global_limit_minutes"),
+        resetInMinutes = (startOfDay(now, -1)-now+59_999)/60_000,
+        remainingSeconds = 0,
+        tasks = tasks(),
+    )
 
     /** The block screen for an app closed by closed app mode: ask a parent, or wait, or coins after the wait. */
     private fun closedFacts(pkg: String, now: Long): BlockFacts? {
@@ -277,9 +327,7 @@ class EnforcementStore(context: Context) : FrontApp, InstalledAppsStore {
             allowanceMinutes = 0,
             resetInMinutes = (reset-now+59_999)/60_000,
             remainingSeconds = 0,
-            tasks = snapshot.optJSONArray("tasks")?.let { list -> (0 until list.length()).map { list.getJSONObject(it) } }.orEmpty()
-                .map { BlockTask(it.optString("title"), it.optString("category"), it.optInt("coin_reward")) }
-                .filter { it.title.isNotBlank() }.sortedByDescending { it.coins },
+            tasks = tasks(),
             ask = if (blocked) null else mode.ask(pkg, now),
         )
     }
@@ -389,6 +437,8 @@ const val BACKFILL_NONE = 0
 const val BACKFILL_READ = 1
 const val BACKFILL_SENT = 2
 private const val SPACE = "space"
+/** `screen_time.budget_scope` when every app uses up the daily cap. */
+private const val ALL_APPS = "all_apps"
 
 /** Device default for the block screen until Flutter sends the app language. Uzbek, Kyrgyz and Kazakh are never inferred. */
 internal fun resolvePhoneLanguage(languageCodes: Iterable<String>): String =

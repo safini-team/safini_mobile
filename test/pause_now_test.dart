@@ -59,8 +59,12 @@ Future<void> _show(WidgetTester tester, _Api api) async {
           childId: 'kid',
           childName: 'Umar',
           cubit: cubit,
-          builder: (context, card, button) =>
-              Column(children: [card, const SizedBox(height: 80), ?button]),
+          builder: (context, pausedUntil, button) => Column(
+            children: [
+              if (pausedUntil != null) Text(S.of(context).pauseUntil(pausedUntil)),
+              ?button,
+            ],
+          ),
         ),
       ),
     ),
@@ -68,7 +72,6 @@ Future<void> _show(WidgetTester tester, _Api api) async {
   await _settle(tester);
 }
 
-// Sleeping Fini never stops breathing, so pumpAndSettle would wait for ever.
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 100));

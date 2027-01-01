@@ -36,6 +36,20 @@ ParentTodayData _today({required bool usageAvailable}) => ParentTodayData(
 );
 
 void main() {
+  // Fini on the screen time card never stops moving, and pumpAndSettle waits
+  // for stillness.
+  setUp(
+    () => TestWidgetsFlutterBinding.ensureInitialized()
+        .platformDispatcher
+        .accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+      disableAnimations: true,
+    ),
+  );
+  tearDown(
+    () => TestWidgetsFlutterBinding.instance.platformDispatcher
+        .clearAccessibilityFeaturesTestValue(),
+  );
+
   for (final lang in ['en', 'ru', 'uz', 'ky', 'kk']) {
     testWidgets('an iPhone kid gets usage-coming-soon and a limits button '
         '($lang)', (tester) async {

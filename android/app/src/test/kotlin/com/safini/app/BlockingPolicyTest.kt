@@ -46,4 +46,16 @@ class BlockingPolicyTest {
         assertEquals(10*minute, BlockingPolicy.remaining(rule, 30*minute, true, 10*minute))
         assertEquals(0L, BlockingPolicy.remaining(rule, 30*minute, true, -5*minute))
     }
+    @Test fun everyAppUsesUpTheDay() {
+        val used = mapOf("com.game" to 3*minute, "com.video" to 15*minute)
+        assertEquals(12*minute, BlockingPolicy.dayRemaining(30, 0, used, emptySet(), true))
+        // The server saw more, for example before this phone was paired again.
+        assertEquals(5*minute, BlockingPolicy.dayRemaining(30, 25, used, emptySet(), true))
+        // Its figure for yesterday does not spend today.
+        assertEquals(12*minute, BlockingPolicy.dayRemaining(30, 25, used, emptySet(), false))
+    }
+    @Test fun learningAppsStayOutOfTheDay() {
+        val used = mapOf("com.books" to 20*minute, "com.video" to 5*minute)
+        assertEquals(25*minute, BlockingPolicy.dayRemaining(30, 5, used, setOf("com.books"), true))
+    }
 }

@@ -13927,19 +13927,19 @@ class S {
     );
   }
 
-  /// `{name}'s apps are closed. Calls and messages still work.`
-  String pauseOnBody(Object name) {
+  /// `Apps are closed. Calls and messages still work.`
+  String get pauseOnBody {
     return Intl.message(
-      '$name\'s apps are closed. Calls and messages still work.',
+      'Apps are closed. Calls and messages still work.',
       name: 'pauseOnBody',
       desc: '',
-      args: [name],
+      args: [],
     );
   }
 
-  /// `End the pause`
-  String get pauseEnd {
-    return Intl.message('End the pause', name: 'pauseEnd', desc: '', args: []);
+  /// `Resume`
+  String get pauseStop {
+    return Intl.message('Resume', name: 'pauseStop', desc: '', args: []);
   }
 
   /// `How long should {name} take a break?`

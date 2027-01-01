@@ -5,6 +5,8 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:safini/features/onboarding/first_run_tour.dart'
     show TourTargets;
 import 'package:safini/core/theme/app_colors.dart';
+import 'package:safini/core/utils/widgets/fini_scene.dart';
+import 'package:safini/core/theme/app_motion.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_shadows.dart';
 import 'package:safini/core/theme/app_spacing.dart';
@@ -211,6 +213,7 @@ class ParentTodayView extends StatelessWidget {
     this.onRefresh,
     this.banner,
     this.screenTimeAction,
+    this.pausedUntil,
     this.reviewKey,
   });
 
@@ -242,8 +245,12 @@ class ParentTodayView extends StatelessWidget {
   /// family sets up. It brings its own padding, so it can collapse to nothing.
   final Widget? banner;
 
-  /// In the corner of the screen-time card: the pause button.
+  /// In the corner of the screen-time card: the button that pauses the
+  /// child's phone, and the same button to lift the pause.
   final Widget? screenTimeAction;
+
+  /// HH:mm while the child's phone is paused; the card turns to night.
+  final String? pausedUntil;
   final GlobalKey? reviewKey;
 
   @override
@@ -301,7 +308,11 @@ class ParentTodayView extends StatelessWidget {
               AppSpacing.gutter,
               0,
             ),
-            child: _ScreenTimeCard(data: data, action: screenTimeAction),
+            child: _ScreenTimeCard(
+              data: data,
+              action: screenTimeAction,
+              pausedUntil: pausedUntil,
+            ),
           ),
         ),
         // Shown only while something waits: an empty "all caught up" card
@@ -675,14 +686,31 @@ class _QuietPhone extends StatelessWidget {
 /// The day at a glance: everything the child did on the phone on green, with
 /// Fini, then what the limit has counted of it, then tasks and coins.
 class _ScreenTimeCard extends StatelessWidget {
-  const _ScreenTimeCard({required this.data, this.action});
+  const _ScreenTimeCard({required this.data, this.action, this.pausedUntil});
 
   final ParentTodayData data;
   final Widget? action;
+  final String? pausedUntil;
+
+  /// Day turning to night and back.
+  static const Duration _dusk = Duration(milliseconds: 700);
+
+  FiniMood _mood(int? remaining) {
+    if (pausedUntil != null) return FiniMood.asleep;
+    return switch (data.apps.isEmpty ? data.quietReason : null) {
+      QuietReason.lostContact ||
+      QuietReason.signedOut ||
+      QuietReason.noAccess => FiniMood.lost,
+      QuietReason.notConnected => FiniMood.waiting,
+      _ => remaining == 0 ? FiniMood.waiting : FiniMood.relax,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
+    final until = pausedUntil;
+    final paused = until != null;
     final known = data.usageAvailable && data.configurationAvailable;
     final limit = data.limitMinutes;
     final remaining = limit == null
@@ -695,12 +723,16 @@ class _ScreenTimeCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            decoration: const BoxDecoration(
+          AnimatedContainer(
+            duration: _dusk,
+            curve: AppMotion.ease,
+            decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: AlignmentDirectional.topEnd,
                 end: AlignmentDirectional.bottomStart,
-                colors: [AppColors.success, AppColors.primary],
+                colors: paused
+                    ? const [AppColors.primaryDeep, AppColors.ink]
+                    : const [AppColors.success, AppColors.primary],
               ),
             ),
             padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 14, 0),
@@ -713,7 +745,7 @@ class _ScreenTimeCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          s.screenTime,
+                          paused ? s.pauseUntil(until) : s.screenTime,
                           style: AppText.rowTitleStrong.copyWith(
                             color: AppColors.textOnPrimary,
                           ),
@@ -747,14 +779,21 @@ class _ScreenTimeCard extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 4),
-                            Text(
-                              !data.configurationAvailable
-                                  ? s.budgetUnavailable
-                                  : !data.usageAvailable
-                                  ? s.budgetUsageUnknown
-                                  : s.screenTimeAllApps,
-                              style: AppText.meta.copyWith(
-                                color: AppColors.textOnPrimary,
+                            AnimatedSize(
+                              duration: _dusk,
+                              curve: AppMotion.spring,
+                              alignment: AlignmentDirectional.topStart,
+                              child: Text(
+                                paused
+                                    ? s.pauseOnBody
+                                    : !data.configurationAvailable
+                                    ? s.budgetUnavailable
+                                    : !data.usageAvailable
+                                    ? s.budgetUsageUnknown
+                                    : s.screenTimeAllApps,
+                                style: AppText.meta.copyWith(
+                                  color: AppColors.textOnPrimary,
+                                ),
                               ),
                             ),
                           ],
@@ -763,10 +802,7 @@ class _ScreenTimeCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     // Stands on the edge of the white half.
-                    Image.asset(
-                      (remaining == 0 ? FiniPose.wait : FiniPose.relax).asset,
-                      height: 96,
-                    ),
+                    FiniScene(mood: _mood(remaining)),
                   ],
                 ),
               ],
