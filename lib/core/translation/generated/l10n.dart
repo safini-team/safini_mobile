@@ -9491,6 +9491,66 @@ class S {
     return Intl.message('Skip', name: 'obSkip', desc: '', args: []);
   }
 
+  /// `Long time no see`
+  String get snowAwayTitle {
+    return Intl.message(
+      'Long time no see',
+      name: 'snowAwayTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini got snowed in`
+  String get snowAwayBody {
+    return Intl.message(
+      'Fini got snowed in',
+      name: 'snowAwayBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wipe off the snow`
+  String get snowWipeTitle {
+    return Intl.message(
+      'Wipe off the snow',
+      name: 'snowWipeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Slide your finger across the screen`
+  String get snowWipeBody {
+    return Intl.message(
+      'Slide your finger across the screen',
+      name: 'snowWipeBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Yay, you're back!`
+  String get snowBackTitle {
+    return Intl.message(
+      'Yay, you\'re back!',
+      name: 'snowBackTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fini woke up and was waiting for you`
+  String get snowBackBody {
+    return Intl.message(
+      'Fini woke up and was waiting for you',
+      name: 'snowBackBody',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `What would you like to change for {name}?`
   String obGoalsTitle(Object name) {
     return Intl.message(

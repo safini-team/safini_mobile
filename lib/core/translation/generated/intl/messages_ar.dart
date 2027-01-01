@@ -2995,6 +2995,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage("بانتظار الرد…"),
     "signoutWrongCode": m260,
+    "snowAwayBody": MessageLookupByLibrary.simpleMessage("غطّى الثلج Fini"),
+    "snowAwayTitle": MessageLookupByLibrary.simpleMessage("مضى وقت طويل"),
+    "snowBackBody": MessageLookupByLibrary.simpleMessage(
+      "استيقظ Fini وكان ينتظرك",
+    ),
+    "snowBackTitle": MessageLookupByLibrary.simpleMessage("رائع، لقد عدت!"),
+    "snowWipeBody": MessageLookupByLibrary.simpleMessage(
+      "مرّر إصبعك على الشاشة",
+    ),
+    "snowWipeTitle": MessageLookupByLibrary.simpleMessage("امسح الثلج"),
     "spanish": MessageLookupByLibrary.simpleMessage("الإسبانية"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "أنفق عملات الوقت",

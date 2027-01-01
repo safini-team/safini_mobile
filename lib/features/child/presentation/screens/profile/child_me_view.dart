@@ -161,8 +161,9 @@ class _ProfileCard extends StatelessWidget {
                 ? SafiniAvatar(
                     characterId: data.characterId!,
                     size: 88,
+                    alive: true,
                   )
-                : ChildAvatar(color: data.avatarColor),
+                : ChildAvatar(color: data.avatarColor, alive: true),
           ),
           const SizedBox(height: 14),
           Pressable(

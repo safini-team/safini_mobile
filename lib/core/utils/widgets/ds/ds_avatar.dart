@@ -86,6 +86,7 @@ class DsChildAvatar extends StatelessWidget {
     this.accessoryItemId,
     this.vehicleItemId,
     this.size = 38,
+    this.alive = false,
   });
 
   factory DsChildAvatar.fromLook({
@@ -114,6 +115,9 @@ class DsChildAvatar extends StatelessWidget {
   final String? vehicleItemId;
   final double size;
 
+  /// See [SafiniAvatar.alive].
+  final bool alive;
+
   @override
   Widget build(BuildContext context) {
     final id = characterId;
@@ -123,6 +127,7 @@ class DsChildAvatar extends StatelessWidget {
       accessoryItemId: accessoryItemId,
       vehicleItemId: vehicleItemId,
       size: size,
+      alive: alive,
     );
   }
 }

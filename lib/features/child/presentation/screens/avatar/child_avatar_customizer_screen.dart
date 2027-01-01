@@ -223,6 +223,7 @@ class _Stage extends StatelessWidget {
             accessoryItemId: accessoryItem?.assetKey ?? accessoryItem?.id,
             vehicleItemId: vehicleItem?.assetKey ?? vehicleItem?.id,
             size: 132,
+            alive: true,
           ),
           const SizedBox(height: 16),
           Text(

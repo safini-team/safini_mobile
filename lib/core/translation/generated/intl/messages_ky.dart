@@ -3173,6 +3173,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жоопту күтүүдөбүз…",
     ),
     "signoutWrongCode": m260,
+    "snowAwayBody": MessageLookupByLibrary.simpleMessage(
+      "Fini кардын астында калды",
+    ),
+    "snowAwayTitle": MessageLookupByLibrary.simpleMessage(
+      "Көптөн бери жок элең",
+    ),
+    "snowBackBody": MessageLookupByLibrary.simpleMessage(
+      "Fini ойгонуп, сени күтүп жатат",
+    ),
+    "snowBackTitle": MessageLookupByLibrary.simpleMessage("Ура, кайра келдиң!"),
+    "snowWipeBody": MessageLookupByLibrary.simpleMessage(
+      "Манжаңды экран боюнча жүргүз",
+    ),
+    "snowWipeTitle": MessageLookupByLibrary.simpleMessage("Карды аарчып сал"),
     "spanish": MessageLookupByLibrary.simpleMessage("Испанча"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Убакыт монеталарыңды сарпта",

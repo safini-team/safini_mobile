@@ -3198,6 +3198,22 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage("Javob kutilmoqda…"),
     "signoutWrongCode": m260,
+    "snowAwayBody": MessageLookupByLibrary.simpleMessage(
+      "Fini qor ostida qoldi",
+    ),
+    "snowAwayTitle": MessageLookupByLibrary.simpleMessage(
+      "Anchadan beri yo‘q eding",
+    ),
+    "snowBackBody": MessageLookupByLibrary.simpleMessage(
+      "Fini uyg‘ondi va seni kutmoqda",
+    ),
+    "snowBackTitle": MessageLookupByLibrary.simpleMessage(
+      "Ura, yana shu yerdasan!",
+    ),
+    "snowWipeBody": MessageLookupByLibrary.simpleMessage(
+      "Barmog‘ingni ekran bo‘ylab yurgiz",
+    ),
+    "snowWipeTitle": MessageLookupByLibrary.simpleMessage("Qorni artib tashla"),
     "spanish": MessageLookupByLibrary.simpleMessage("Ispan"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Vaqt tangalaringni sarfla",

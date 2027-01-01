@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_shadows.dart';
 import 'package:safini/core/theme/app_typography.dart';
+import 'package:safini/core/utils/widgets/fini_alive.dart';
 
 /// What Fini is doing. [phone] is the brand art from the splash screen; the
 /// rest were drawn from it (assets/mascot/).
@@ -93,13 +94,15 @@ class _FiniState extends State<Fini> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final image = Image.asset(
-      widget.pose.asset,
-      width: widget.size,
-      height: widget.size,
-      fit: BoxFit.contain,
-      excludeFromSemantics: true,
-    );
+    final image = widget.pose == FiniPose.wave
+        ? SizedBox.square(dimension: widget.size, child: const WavingFini())
+        : Image.asset(
+            widget.pose.asset,
+            width: widget.size,
+            height: widget.size,
+            fit: BoxFit.contain,
+            excludeFromSemantics: true,
+          );
     return AnimatedBuilder(
       animation: Listenable.merge([_pop, _idle]),
       child: AnimatedSwitcher(

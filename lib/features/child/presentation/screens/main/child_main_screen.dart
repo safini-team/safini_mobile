@@ -23,6 +23,8 @@ import 'package:safini/features/common/auth/presentation/cubit/child_claim_cubit
 import 'package:safini/features/common/profile/data/repositories/profile_repository.dart';
 import 'package:safini/features/onboarding/first_run_tour.dart';
 import 'package:safini/features/child/friends/child_friends_screen.dart';
+import 'package:safini/features/child/snow_return/snow_return.dart';
+import 'package:safini/features/child/snow_return/snow_visits.dart';
 import 'package:safini/features/child/presentation/screens/home/child_home_screen.dart';
 import 'package:safini/features/child/presentation/screens/tasks/child_tasks_screen.dart';
 import 'package:safini/features/child/presentation/screens/store/child_reward_store_screen.dart';
@@ -139,7 +141,7 @@ class _ChildMainViewState extends State<_ChildMainView> {
           ),
         ];
 
-        return FirstRunTour(
+        final tour = FirstRunTour(
           role: TourRole.child,
           userId: context.read<AuthSessionCubit>().state.userId,
           selectedTab: state.selectedIndex,
@@ -152,7 +154,11 @@ class _ChildMainViewState extends State<_ChildMainView> {
             extendBody: true,
             body: IndexedStack(
               index: state.selectedIndex,
-              children: ChildMainScreen._screens,
+              children: [
+                // A hidden tab stays built; its animations need not run.
+                for (final (i, screen) in ChildMainScreen._screens.indexed)
+                  TickerMode(enabled: i == state.selectedIndex, child: screen),
+              ],
             ),
             bottomNavigationBar: KeyedSubtree(
               key: _tabBarKey,
@@ -163,6 +169,13 @@ class _ChildMainViewState extends State<_ChildMainView> {
               ),
             ),
           ),
+        );
+        return SnowReturnHost(
+          userId: context.read<AuthSessionCubit>().state.userId,
+          visits: getIt.isRegistered<SnowVisits>()
+              ? getIt<SnowVisits>()
+              : null,
+          child: tour,
         );
       },
     );

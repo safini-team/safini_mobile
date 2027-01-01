@@ -3169,6 +3169,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "Esperando respuesta…",
     ),
     "signoutWrongCode": m260,
+    "snowAwayBody": MessageLookupByLibrary.simpleMessage(
+      "Fini quedó cubierto de nieve",
+    ),
+    "snowAwayTitle": MessageLookupByLibrary.simpleMessage(
+      "Cuánto tiempo sin verte",
+    ),
+    "snowBackBody": MessageLookupByLibrary.simpleMessage(
+      "Fini se despertó y te esperaba",
+    ),
+    "snowBackTitle": MessageLookupByLibrary.simpleMessage("¡Bien, has vuelto!"),
+    "snowWipeBody": MessageLookupByLibrary.simpleMessage(
+      "Pasa el dedo por la pantalla",
+    ),
+    "snowWipeTitle": MessageLookupByLibrary.simpleMessage("Quita la nieve"),
     "spanish": MessageLookupByLibrary.simpleMessage("Español"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Gasta tus Monedas de Tiempo",

@@ -19,6 +19,7 @@ import 'package:safini/core/version_gate/version_gate_cubit.dart';
 import 'package:safini/core/version_gate/version_policy_client.dart';
 import 'package:safini/core/version_gate/version_policy_store.dart';
 import 'package:safini/core/version_gate/version_update_launcher.dart';
+import 'package:safini/features/child/snow_return/snow_visits.dart';
 import 'package:safini/features/onboarding/onboarding_store.dart';
 import 'package:safini/features/app_rating/app_rating_service.dart';
 import 'package:safini/features/child/child_injection.dart';
@@ -202,6 +203,16 @@ Future<void> configureDependencies({bool firebaseReady = false}) async {
   if (!getIt.isRegistered<OnboardingStore>()) {
     getIt.registerLazySingleton<OnboardingStore>(
       () => OnboardingStore(
+        getIt.isRegistered<SharedPreferences>()
+            ? getIt<SharedPreferences>()
+            : null,
+      ),
+    );
+  }
+
+  if (!getIt.isRegistered<SnowVisits>()) {
+    getIt.registerLazySingleton<SnowVisits>(
+      () => SnowVisits(
         getIt.isRegistered<SharedPreferences>()
             ? getIt<SharedPreferences>()
             : null,

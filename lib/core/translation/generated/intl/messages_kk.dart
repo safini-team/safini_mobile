@@ -3155,6 +3155,22 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жауапты күтудеміз…",
     ),
     "signoutWrongCode": m260,
+    "snowAwayBody": MessageLookupByLibrary.simpleMessage(
+      "Fini қар астында қалды",
+    ),
+    "snowAwayTitle": MessageLookupByLibrary.simpleMessage(
+      "Көптен бері көрінбедің",
+    ),
+    "snowBackBody": MessageLookupByLibrary.simpleMessage(
+      "Fini оянып, сені күтіп тұр",
+    ),
+    "snowBackTitle": MessageLookupByLibrary.simpleMessage(
+      "Алақай, қайта келдің!",
+    ),
+    "snowWipeBody": MessageLookupByLibrary.simpleMessage(
+      "Саусағыңды экранмен жүргіз",
+    ),
+    "snowWipeTitle": MessageLookupByLibrary.simpleMessage("Қарды сүртіп таста"),
     "spanish": MessageLookupByLibrary.simpleMessage("Испанша"),
     "spendYourTimeCoins": MessageLookupByLibrary.simpleMessage(
       "Уақыт монеталарыңды жұмса",
