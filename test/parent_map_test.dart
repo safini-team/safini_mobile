@@ -25,6 +25,7 @@ class FakeLocationService extends LocationService {
   List<SafeZone> stored = [];
   PhoneLocationStatus status = const PhoneLocationStatus();
   bool failSave = false;
+  bool freeLimit = false;
   final days = <DateTime>[];
   final switches = <bool>[];
 
@@ -60,6 +61,19 @@ class FakeLocationService extends LocationService {
     required int radiusM,
   }) async {
     if (failSave) throw StateError('offline');
+    if (freeLimit) {
+      final options = RequestOptions();
+      throw DioException(
+        requestOptions: options,
+        response: Response(
+          requestOptions: options,
+          statusCode: 402,
+          headers: Headers.fromMap({
+            'x-safini-limit': ['safe_zones'],
+          }),
+        ),
+      );
+    }
     final zone = SafeZone(
       id: 'z${stored.length + 1}',
       name: name,
@@ -133,6 +147,7 @@ Widget standIn(
   ParentMapCallbacks on,
 ) => GestureDetector(
   key: const ValueKey('map-stand-in'),
+  onTap: () => on.onCameraMove(41.5, 69.5),
   onLongPress: () => on.onLongPress(41.3, 69.2),
   child: const ColoredBox(color: Colors.white),
 );
@@ -389,6 +404,62 @@ void main() {
       expect(asked, 3);
       expect(find.textContaining('see where you are'), findsNothing);
       await tester.pumpAndSettle();
+    });
+
+    testWidgets('the button adds a place in the middle of the map', (
+      tester,
+    ) async {
+      final service = FakeLocationService()..sharing = true;
+      await pumpMap(tester, service);
+      await tester.tap(find.byKey(const ValueKey('map-add-place')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('map-centre-pin')), findsOneWidget);
+      await tester.tapAt(const Offset(200, 200));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('map-place-here')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('map-zone-name')),
+        'School',
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('map-zone-save')));
+      await tester.pumpAndSettle();
+      expect(service.stored.single.lat, 41.5);
+      expect(service.stored.single.lng, 69.5);
+      expect(find.byKey(const ValueKey('map-centre-pin')), findsNothing);
+    });
+
+    testWidgets('choosing a place can be cancelled', (tester) async {
+      final service = FakeLocationService()..sharing = true;
+      await pumpMap(tester, service);
+      await tester.tap(find.byKey(const ValueKey('map-add-place')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('map-place-cancel')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('map-centre-pin')), findsNothing);
+      expect(find.byKey(const ValueKey('map-add-place')), findsOneWidget);
+      expect(service.stored, isEmpty);
+    });
+
+    testWidgets('past the free place the form leaves without an error', (
+      tester,
+    ) async {
+      final service = FakeLocationService()
+        ..sharing = true
+        ..freeLimit = true;
+      await pumpMap(tester, service);
+      await tester.longPress(find.byKey(const ValueKey('map-stand-in')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('map-zone-name')),
+        'Home',
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('map-zone-save')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('map-zone-name')), findsNothing);
+      expect(find.textContaining('save'), findsNothing);
     });
 
     testWidgets('no zone is added while sharing is off', (tester) async {

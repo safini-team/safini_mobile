@@ -27,10 +27,16 @@ typedef ParentMapBuilder =
     );
 
 class ParentMapCallbacks {
-  const ParentMapCallbacks({required this.onLongPress});
+  const ParentMapCallbacks({
+    required this.onLongPress,
+    required this.onCameraMove,
+  });
 
   /// Long-press on the map: add a safe zone there.
   final void Function(double lat, double lng) onLongPress;
+
+  /// The middle of the visible map, as the parent moves it.
+  final void Function(double lat, double lng) onCameraMove;
 }
 
 /// Where the camera starts before the child's first point: the family's
@@ -193,6 +199,27 @@ class _ParentMapScreenState extends State<ParentMapScreen> {
   final ValueNotifier<LatLng?> _me = ValueNotifier(null);
   bool _locating = false;
 
+  /// "Add a place": a pin stays in the middle while the map moves under it.
+  bool _placing = false;
+  LatLng? _centre;
+
+  void _place(ParentMapCubit cubit) {
+    final latest = cubit.state.latest;
+    final at =
+        _centre ??
+        (latest == null
+            ? widget.fallbackCenter
+            : LatLng(latest.lat, latest.lng));
+    setState(() => _placing = false);
+    _editZone(
+      context,
+      cubit,
+      widget.childName,
+      lat: at.latitude,
+      lng: at.longitude,
+    );
+  }
+
   @override
   void dispose() {
     _me.dispose();
@@ -229,92 +256,196 @@ class _ParentMapScreenState extends State<ParentMapScreen> {
       onLongPress: (lat, lng) {
         final state = cubit.state;
         if (!state.sharing || !state.canAddZone || state.saving) return;
+        setState(() => _placing = false);
         _editZone(context, cubit, childName, lat: lat, lng: lng);
       },
+      onCameraMove: (lat, lng) => _centre = LatLng(lat, lng),
     );
-    return Scaffold(
-      backgroundColor: AppColors.bgParent,
-      body: BlocBuilder<ParentMapCubit, ParentMapState>(
-        builder: (context, state) => Stack(
-          children: [
-            Positioned.fill(
-              child:
-                  mapBuilder?.call(context, state, on) ??
-                  _GoogleMapView(
-                    state: state,
-                    on: on,
-                    fallbackCenter: widget.fallbackCenter,
-                    me: _me,
-                  ),
-            ),
-            // Above the panel's resting height, on the right.
-            Positioned(
-              right: 16,
-              bottom: MediaQuery.sizeOf(context).height * 0.38 + 12,
-              child: Semantics(
-                button: true,
-                label: S.of(context).mapMyLocation,
-                child: Pressable(
-                  key: const ValueKey('map-my-location'),
-                  onTap: _findMe,
-                  scale: 0.94,
-                  child: ParentMapScreen._circle(
-                    _locating
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
+    return PopScope(
+      canPop: !_placing,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) setState(() => _placing = false);
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.bgParent,
+        body: BlocBuilder<ParentMapCubit, ParentMapState>(
+          builder: (context, state) => Stack(
+            children: [
+              Positioned.fill(
+                child:
+                    mapBuilder?.call(context, state, on) ??
+                    _GoogleMapView(
+                      state: state,
+                      on: on,
+                      fallbackCenter: widget.fallbackCenter,
+                      me: _me,
+                    ),
+              ),
+              // Above the panel's resting height, on the right.
+              Positioned(
+                right: 16,
+                bottom: MediaQuery.sizeOf(context).height * 0.38 + 12,
+                child: Semantics(
+                  button: true,
+                  label: S.of(context).mapMyLocation,
+                  child: Pressable(
+                    key: const ValueKey('map-my-location'),
+                    onTap: _findMe,
+                    scale: 0.94,
+                    child: ParentMapScreen._circle(
+                      _locating
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: AppColors.primary,
+                              ),
+                            )
+                          : const Icon(
+                              Icons.my_location_rounded,
+                              size: 20,
                               color: AppColors.primary,
                             ),
-                          )
-                        : const Icon(
-                            Icons.my_location_rounded,
-                            size: 20,
-                            color: AppColors.primary,
-                          ),
+                    ),
                   ),
                 ),
               ),
-            ),
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Row(
-                  children: [
-                    Pressable(
-                      key: const ValueKey('map-back'),
-                      onTap: () => Navigator.of(context).maybePop(),
-                      scale: 0.94,
-                      child: ParentMapScreen._circle(
-                        const Icon(
-                          Icons.arrow_back_rounded,
-                          size: 20,
-                          color: AppColors.ink,
+              SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Row(
+                    children: [
+                      Pressable(
+                        key: const ValueKey('map-back'),
+                        onTap: () => Navigator.of(context).maybePop(),
+                        scale: 0.94,
+                        child: ParentMapScreen._circle(
+                          const Icon(
+                            Icons.arrow_back_rounded,
+                            size: 20,
+                            color: AppColors.ink,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 9,
+                      const SizedBox(width: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 9,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.surface,
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                          boxShadow: AppShadows.hairline,
+                        ),
+                        child: Text(
+                          S.of(context).mapTitle,
+                          style: AppText.rowTitleStrong,
+                        ),
                       ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                        boxShadow: AppShadows.hairline,
-                      ),
-                      child: Text(
-                        S.of(context).mapTitle,
-                        style: AppText.rowTitleStrong,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
+              if (_placing) ...[
+                const _CentrePin(),
+                _PlacePicker(
+                  onPick: () => _place(cubit),
+                  onCancel: () => setState(() => _placing = false),
+                ),
+              ] else
+                _Panel(
+                  childName: childName,
+                  state: state,
+                  onAddPlace: () => setState(() => _placing = true),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The map's padding: the panel covers the bottom, the title the top. The
+/// camera's middle is the middle of what is left, and so is [_CentrePin].
+EdgeInsets _mapPadding(BuildContext context) =>
+    EdgeInsets.only(bottom: MediaQuery.sizeOf(context).height * 0.34, top: 56);
+
+/// Points at the place being added. Taps go through to the map.
+class _CentrePin extends StatelessWidget {
+  const _CentrePin();
+
+  static const double _size = 48;
+
+  @override
+  Widget build(BuildContext context) => Positioned.fill(
+    child: IgnorePointer(
+      child: Padding(
+        padding: _mapPadding(context),
+        child: Center(
+          // The icon's tip is its lower edge: lift it onto the middle.
+          child: Transform.translate(
+            offset: const Offset(0, -_size * 5 / 12),
+            child: const Icon(
+              Icons.place_rounded,
+              key: ValueKey('map-centre-pin'),
+              size: _size,
+              color: AppColors.primary,
             ),
-            _Panel(childName: childName, state: state),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Takes the panel's place while a place is being chosen.
+class _PlacePicker extends StatelessWidget {
+  const _PlacePicker({required this.onPick, required this.onCancel});
+
+  final VoidCallback onPick;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: Container(
+        decoration: const BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          boxShadow: AppShadows.hairline,
+        ),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          20,
+          20,
+          20 + MediaQuery.viewPaddingOf(context).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              s.mapPlaceMove,
+              style: AppText.bodyRegular,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            DsPrimaryButton(
+              key: const ValueKey('map-place-here'),
+              label: s.mapPlaceHere,
+              onTap: onPick,
+            ),
+            const SizedBox(height: 10),
+            DsPrimaryButton.secondary(
+              key: const ValueKey('map-place-cancel'),
+              label: s.cancel,
+              onTap: onCancel,
+            ),
           ],
         ),
       ),
@@ -389,7 +520,6 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
   Widget build(BuildContext context) {
     final state = widget.state;
     final latest = state.latest;
-    final height = MediaQuery.sizeOf(context).height;
     return GoogleMap(
       initialCameraPosition: CameraPosition(
         target: latest == null
@@ -410,13 +540,17 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
         }
       },
       // The panel covers the bottom of the map; keep the pin above it.
-      padding: EdgeInsets.only(bottom: height * 0.34, top: 56),
+      padding: _mapPadding(context),
       // Our own round button finds the parent; the system one stays hidden.
       myLocationEnabled: _showMe,
       myLocationButtonEnabled: false,
       zoomControlsEnabled: false,
       mapToolbarEnabled: false,
       compassEnabled: false,
+      onCameraMove: (camera) => widget.on.onCameraMove(
+        camera.target.latitude,
+        camera.target.longitude,
+      ),
       onLongPress: (point) =>
           widget.on.onLongPress(point.latitude, point.longitude),
       markers: {
@@ -461,10 +595,48 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
 }
 
 class _Panel extends StatelessWidget {
-  const _Panel({required this.childName, required this.state});
+  const _Panel({
+    required this.childName,
+    required this.state,
+    required this.onAddPlace,
+  });
 
   final String childName;
   final ParentMapState state;
+  final VoidCallback onAddPlace;
+
+  List<Widget> _places(BuildContext context) {
+    final s = S.of(context);
+    final cubit = context.read<ParentMapCubit>();
+    return [
+      Text(s.mapZones, style: AppText.rowTitleStrong),
+      const SizedBox(height: 4),
+      Text(
+        s.mapZonesHint(childName),
+        style: AppText.meta.copyWith(color: AppColors.textSecondary),
+      ),
+      for (final zone in state.zones)
+        DsRow(
+          key: ValueKey('map-zone-${zone.id}'),
+          title: zone.name,
+          subtitle: s.mapZoneRadius(zone.radiusM),
+          trailing: AppIcons.chevronRight(),
+          onTap: () => _editZone(context, cubit, childName, zone: zone),
+        ),
+      const SizedBox(height: 12),
+      if (state.canAddZone)
+        DsPrimaryButton(
+          key: const ValueKey('map-add-place'),
+          label: s.mapAddPlace,
+          onTap: state.saving || state.loading ? null : onAddPlace,
+        )
+      else
+        Text(
+          s.mapZonesFull,
+          style: AppText.meta.copyWith(color: AppColors.textSecondary),
+        ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -548,6 +720,11 @@ class _Panel extends StatelessWidget {
               ),
             if (state.sharing) ...[
               const SizedBox(height: 6),
+              // Until there is a place, adding one comes before the trail.
+              if (state.zones.isEmpty && !state.loading) ...[
+                ..._places(context),
+                const SizedBox(height: 22),
+              ],
               _Days(state: state),
               if (!state.loading && state.trail.isEmpty) ...[
                 const SizedBox(height: 10),
@@ -556,27 +733,9 @@ class _Panel extends StatelessWidget {
                   style: AppText.meta.copyWith(color: AppColors.textSecondary),
                 ),
               ],
-              const SizedBox(height: 22),
-              Text(s.mapZones, style: AppText.rowTitleStrong),
-              const SizedBox(height: 4),
-              Text(
-                s.mapZonesHint(childName),
-                style: AppText.meta.copyWith(color: AppColors.textSecondary),
-              ),
-              for (final zone in state.zones)
-                DsRow(
-                  key: ValueKey('map-zone-${zone.id}'),
-                  title: zone.name,
-                  subtitle: s.mapZoneRadius(zone.radiusM),
-                  trailing: AppIcons.chevronRight(),
-                  onTap: () => _editZone(context, cubit, childName, zone: zone),
-                ),
-              if (!state.canAddZone) ...[
-                const SizedBox(height: 8),
-                Text(
-                  s.mapZonesFull,
-                  style: AppText.meta.copyWith(color: AppColors.textSecondary),
-                ),
+              if (state.zones.isNotEmpty) ...[
+                const SizedBox(height: 22),
+                ..._places(context),
               ],
             ],
           ],
@@ -710,6 +869,10 @@ class _ZoneFormState extends State<_ZoneForm> {
     if (!mounted) return;
     if (ok) {
       Navigator.of(context).pop();
+    } else if (cubit.hitFreeLimit) {
+      // The Safini Pro sheet is already on top: take this one from under it.
+      final route = ModalRoute.of(context);
+      if (route != null) Navigator.of(context).removeRoute(route);
     } else {
       DsToast.show(context, s.mapSaveFailed, success: false);
     }

@@ -8,6 +8,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:safini/features/location/parent_map_screen.dart';
+import 'package:safini/features/location/places_today.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/home_widgets/home_widget_sync.dart';
@@ -222,6 +223,15 @@ class _ParentMonitorView extends StatelessWidget {
             builder: (context, tasksState) {
               final data = _buildData(context, state, tasksState, asks, signouts);
               _feedHomeWidget(context, state, data);
+              final child = state.selectedChild;
+              // The map needs a Maps key per platform (SAF-362); a build
+              // without one opens "Map unavailable".
+              final openMap =
+                  (defaultTargetPlatform == TargetPlatform.android ||
+                          defaultTargetPlatform == TargetPlatform.iOS) &&
+                      child != null
+                  ? () => _openMap(context, child.id, child.nickname)
+                  : null;
               return ParentTodayView(
               reviewKey: reviewKey,
               data: data,
@@ -232,23 +242,7 @@ class _ParentMonitorView extends StatelessWidget {
               onOpenSettings: () =>
                   context.router.push(const NamedRoute('parentSettings')),
               onOpenNotifications: () => openParentNotifications(context),
-              // The map needs a Maps key per platform (SAF-362); a build
-              // without one opens "Map unavailable".
-              onOpenMap:
-                  (defaultTargetPlatform == TargetPlatform.android ||
-                          defaultTargetPlatform == TargetPlatform.iOS) &&
-                      state.selectedChild != null
-                  ? () => openParentMap(
-                      context,
-                      childId: state.selectedChild!.id,
-                      childName: state.selectedChild!.nickname,
-                      timezone: context
-                          .read<ParentFamilyCubit>()
-                          .state
-                          .family
-                          ?.timezone,
-                    )
-                  : null,
+              onOpenMap: openMap,
               unreadNotifications: context
                   .watch<NotificationInboxCubit>()
                   .state
@@ -303,6 +297,12 @@ class _ParentMonitorView extends StatelessWidget {
                           childId: state.selectedChild?.id,
                           childName: state.selectedChild?.nickname ?? '',
                         ),
+                        PlacesTodayHost(
+                          childId: child?.id,
+                          childName: child?.nickname ?? '',
+                          connected: (child?.claimedByUserId ?? '').isNotEmpty,
+                          onOpenMap: openMap,
+                        ),
                         ClosedModeTodayHost(
                           childId: state.selectedChild?.id,
                           childName: state.selectedChild?.nickname ?? '',
@@ -327,6 +327,21 @@ class _ParentMonitorView extends StatelessWidget {
         },
       ),
     );
+  }
+
+  Future<void> _openMap(
+    BuildContext context,
+    String childId,
+    String childName,
+  ) async {
+    await openParentMap(
+      context,
+      childId: childId,
+      childName: childName,
+      timezone: context.read<ParentFamilyCubit>().state.family?.timezone,
+    );
+    // A place added there closes its card on Today.
+    closedModeTodayRefresh.value++;
   }
 
   /// The parent's home-screen widget shows the child on Today. Deduplicated

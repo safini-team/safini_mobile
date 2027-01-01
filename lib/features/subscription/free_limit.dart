@@ -15,7 +15,8 @@ enum FreeLimit {
   parents,
   children,
   controlledApps,
-  recurringTasks;
+  recurringTasks,
+  safeZones;
 
   static const String header = 'x-safini-limit';
 
@@ -26,6 +27,7 @@ enum FreeLimit {
       'children' => FreeLimit.children,
       'controlled_apps' => FreeLimit.controlledApps,
       'recurring_tasks' => FreeLimit.recurringTasks,
+      'safe_zones' => FreeLimit.safeZones,
       _ => null,
     };
   }
@@ -75,6 +77,7 @@ Future<void> showFreeLimitSheet(
         FreeLimit.children => s.freeLimitChildren,
         FreeLimit.controlledApps => s.freeLimitApps,
         FreeLimit.recurringTasks => s.freeLimitTasks,
+        FreeLimit.safeZones => s.freeLimitPlaces,
       };
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

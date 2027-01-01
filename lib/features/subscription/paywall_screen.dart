@@ -247,6 +247,7 @@ class _Features extends StatelessWidget {
       s.proFeatureChildren,
       s.proFeatureApps,
       s.proFeatureTasks,
+      s.proFeaturePlaces,
       s.proFeatureParents,
       s.proFeatureFini,
     ];
