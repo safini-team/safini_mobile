@@ -4,3 +4,5 @@
 "shield.open" = "Buka Safini";
 "shield.app" = "Aplikasi ini";
 "shield.website" = "Situs web ini";
+"shield.window.title" = "Layar sedang istirahat";
+"shield.window.body" = "Aplikasi kembali saat waktu tanpa layar selesai. Buka Safini untuk melihat kapan.";

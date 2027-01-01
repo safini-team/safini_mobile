@@ -4,3 +4,5 @@
 "shield.open" = "Open Safini";
 "shield.app" = "This app";
 "shield.website" = "This website";
+"shield.window.title" = "Screens are resting";
+"shield.window.body" = "Apps come back when screen-free time ends. Open Safini to see when.";

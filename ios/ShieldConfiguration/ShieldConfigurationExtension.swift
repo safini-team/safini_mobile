@@ -5,7 +5,9 @@ import UIKit
 /// Apple's native layout, with the same mascot and Pine & Sand palette as
 /// Android's BlockOverlay. No policy, tokens, reports or networking here.
 final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
-  private func configuration(name: String?) -> ShieldConfiguration {
+  /// Safini shields a whole category only while a time window (bedtime,
+  /// school, dinner) rests every app; a parent's rule shields single apps.
+  private func configuration(name: String?, window: Bool = false) -> ShieldConfiguration {
     let name = name?.isEmpty == false ? name! : text("shield.app")
     let pineDeep = UIColor(red: 16 / 255, green: 59 / 255, blue: 47 / 255, alpha: 1)
     let sand = UIColor(red: 251 / 255, green: 250 / 255, blue: 246 / 255, alpha: 1)
@@ -15,9 +17,9 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
       backgroundBlurStyle: .dark,
       backgroundColor: pineDeep,
       icon: mascot(),
-      title: .init(text: String(format: text("shield.title"), name), color: .white),
+      title: .init(text: window ? text("shield.window.title") : String(format: text("shield.title"), name), color: .white),
       // Do not claim that coins or tomorrow can override a parent's manual block.
-      subtitle: .init(text: text("shield.body"), color: .white.withAlphaComponent(0.78)),
+      subtitle: .init(text: text(window ? "shield.window.body" : "shield.body"), color: .white.withAlphaComponent(0.78)),
       primaryButtonLabel: .init(text: opensSafini ? text("shield.open") : text("shield.close"), color: pineDeep),
       primaryButtonBackgroundColor: sand,
       secondaryButtonLabel: opensSafini ? .init(text: text("shield.close"), color: .white) : nil)
@@ -42,7 +44,7 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     configuration(name: application.localizedDisplayName)
   }
   override func configuration(shielding application: Application, in category: ActivityCategory) -> ShieldConfiguration {
-    configuration(name: application.localizedDisplayName)
+    configuration(name: application.localizedDisplayName, window: true)
   }
   override func configuration(shielding webDomain: WebDomain) -> ShieldConfiguration {
     configuration(name: text("shield.website"))

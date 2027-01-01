@@ -301,6 +301,11 @@ import UIKit
           try manager.configurePolicy(data)
           result(manager.releaseStatus())
         } catch { result(FlutterError(code: "policy_failed", message: error.localizedDescription, details: nil)) }
+      case "usageTracking":
+        do {
+          let enabled = (call.arguments as? [String: Any])?["enabled"] as? Bool
+          result(try manager.usageTracking(enabled))
+        } catch { result(FlutterError(code: "usage_failed", message: error.localizedDescription, details: nil)) }
       case "releaseStatus":
         manager.whenAuthorizationSettled { result(manager.releaseStatus()) }
       case "selectRule":

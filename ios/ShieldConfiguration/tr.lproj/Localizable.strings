@@ -4,3 +4,5 @@
 "shield.open" = "Safini'yi aç";
 "shield.app" = "Bu uygulama";
 "shield.website" = "Bu web sitesi";
+"shield.window.title" = "Ekranlar dinleniyor";
+"shield.window.body" = "Ekransız zaman bitince uygulamalar geri gelir. Ne zaman olduğunu görmek için Safini’yi aç.";
