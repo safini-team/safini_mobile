@@ -2567,6 +2567,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceSteady": MessageLookupByLibrary.simpleMessage("Dengeli"),
     "paidCoinsTo": m186,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("Ödendi. Harika!"),
+    "pairOrTypeCode": MessageLookupByLibrary.simpleMessage("ya da kodu yazın"),
+    "pairScanWithCamera": MessageLookupByLibrary.simpleMessage(
+      "Çocuğunuzun telefonunda kamerayı açıp koda doğrultun",
+    ),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "İstendiğinde ekran süresi erişimine izin verin",
     ),
@@ -3496,7 +3500,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "whereIsCode": MessageLookupByLibrary.simpleMessage("Kod nerede?"),
     "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
-      "Annenden ya da babandan Safini\'yi açıp Aile → Çocuk ekle\'ye dokunmasını iste. 4 karakterlik bir kod çıkar, örneğin K7PW.",
+      "Annenden ya da babandan Safini\'yi açıp Aile → Çocuk ekle\'ye dokunmasını iste. Oradaki QR koda kamerayı doğrult ya da 4 karakterlik kodu yaz, örneğin K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "Zaman nereye gitti",

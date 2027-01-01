@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:safini/core/invites/invite_link.dart';
 import 'package:safini/core/invites/invite_share.dart';
 import 'package:safini/core/theme/app_colors.dart';
@@ -325,6 +326,7 @@ class _ChildSheetState extends State<_ChildSheet> {
           DsCodePanel(
             caption: s.reconnectCodeValid,
             code: _code!,
+            qrLink: InviteLink(InviteKind.child, _code!).url,
             // A paired child's code moves the profile to the phone that
             // claims it; say so before the parent hands it over.
             footnote: child.paired
@@ -418,12 +420,18 @@ class DsCodePanel extends StatelessWidget {
     required this.code,
     this.footnote,
     this.codeSize = 34,
+    this.qrLink,
   });
 
   final String caption;
   final String code;
   final String? footnote;
   final double codeSize;
+
+  /// The join link as a QR code over the typed code (SAF-380). The child
+  /// points the phone's camera at it and Safini opens with the code filled
+  /// in; a phone without Safini lands on the page with the store links.
+  final Uri? qrLink;
 
   @override
   Widget build(BuildContext context) {
@@ -446,6 +454,46 @@ class DsCodePanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
+          if (qrLink case final link?) ...[
+            Container(
+              key: const ValueKey('code-panel-qr'),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(AppRadius.tile),
+              ),
+              child: QrImageView(
+                data: link.toString(),
+                size: 176,
+                padding: EdgeInsets.zero,
+                semanticsLabel: S.of(context).pairScanWithCamera,
+                eyeStyle: const QrEyeStyle(
+                  eyeShape: QrEyeShape.square,
+                  color: AppColors.primaryDeep,
+                ),
+                dataModuleStyle: const QrDataModuleStyle(
+                  dataModuleShape: QrDataModuleShape.square,
+                  color: AppColors.primaryDeep,
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              S.of(context).pairScanWithCamera,
+              textAlign: TextAlign.center,
+              style: AppText.metaSm.copyWith(color: const Color(0xCCFFFFFF)),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              S.of(context).pairOrTypeCode,
+              textAlign: TextAlign.center,
+              style: AppText.overline.copyWith(
+                letterSpacing: 0.96,
+                color: const Color(0x8CFFFFFF),
+              ),
+            ),
+            const SizedBox(height: 6),
+          ],
           Text(
             code,
             textAlign: TextAlign.center,

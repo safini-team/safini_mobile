@@ -1526,6 +1526,8 @@
   "childCodeTitle": "Ailenden aldığın kodu yaz",
   "childCodeSub": "Onların telefonunda, Safini'de",
   "whereIsCode": "Kod nerede?",
-  "whereIsCodeBody": "Annenden ya da babandan Safini'yi açıp Aile → Çocuk ekle'ye dokunmasını iste. 4 karakterlik bir kod çıkar, örneğin K7PW.",
-  "gotIt": "Anladım"
+  "whereIsCodeBody": "Annenden ya da babandan Safini'yi açıp Aile → Çocuk ekle'ye dokunmasını iste. Oradaki QR koda kamerayı doğrult ya da 4 karakterlik kodu yaz, örneğin K7PW.",
+  "gotIt": "Anladım",
+  "pairScanWithCamera": "Çocuğunuzun telefonunda kamerayı açıp koda doğrultun",
+  "pairOrTypeCode": "ya da kodu yazın"
 }

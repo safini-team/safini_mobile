@@ -143,10 +143,19 @@ class AppRouter {
 
   RouterConfig<Object> config() {
     return _router.config(
+      deepLinkTransformer: _matchable,
       deepLinkBuilder: _deepLink,
       navigatorObservers: () => [FunnelRouteObserver()],
     );
   }
+
+  /// Our links name no route of their own. A running app drops an address
+  /// that matches none before [_deepLink] is asked, so match them to the
+  /// splash screen, where [_deepLink] sends them anyway.
+  static Future<Uri> _matchable(Uri uri) async =>
+      InviteLink.parse(uri) != null || PushDeepLinks.parseChildId(uri) != null
+      ? Uri(path: '/')
+      : uri;
 
   DeepLink _deepLink(PlatformDeepLink deepLink) {
     final path =

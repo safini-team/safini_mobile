@@ -2587,6 +2587,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "paidOutNice": MessageLookupByLibrary.simpleMessage(
       "Sudah dibayar. Keren!",
     ),
+    "pairOrTypeCode": MessageLookupByLibrary.simpleMessage(
+      "atau ketik kodenya",
+    ),
+    "pairScanWithCamera": MessageLookupByLibrary.simpleMessage(
+      "Buka kamera di ponsel anak dan arahkan ke kode",
+    ),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "Izinkan akses waktu layar saat diminta",
     ),
@@ -3512,7 +3518,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "whereIsCode": MessageLookupByLibrary.simpleMessage("Di mana kodenya?"),
     "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
-      "Minta orang tua membuka Safini → Keluarga → Tambah anak. Akan muncul kode 4 karakter, misalnya K7PW.",
+      "Minta orang tua membuka Safini → Keluarga → Tambah anak. Arahkan kamera ke kode QR di sana atau ketik kode 4 karakter, misalnya K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "Ke mana waktunya habis",

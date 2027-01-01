@@ -2621,6 +2621,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceSteady": MessageLookupByLibrary.simpleMessage("Bir tekis"),
     "paidCoinsTo": m186,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("Toʻlandi. Zoʻr."),
+    "pairOrTypeCode": MessageLookupByLibrary.simpleMessage(
+      "yoki kodni kiriting",
+    ),
+    "pairScanWithCamera": MessageLookupByLibrary.simpleMessage(
+      "Farzandingiz telefonida kamerani ochib, kodga qarating",
+    ),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "Soʻralganda ekran vaqtiga ruxsat bering",
     ),
@@ -3578,7 +3584,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "whereIsCode": MessageLookupByLibrary.simpleMessage("Kod qayerda?"),
     "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
-      "Ota-onangdan Safini’ni ochib, «Oila» → «Farzand qoʻshish»ni bosishini so‘ra. U yerda 4 belgili kod chiqadi, masalan K7PW.",
+      "Ota-onangdan Safini’ni ochib, «Oila» → «Farzand qoʻshish»ni bosishini so‘ra. U yerdagi QR-kodga kamerani qarat yoki 4 belgili kodni kirit, masalan K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "Vaqt qayerga ketdi",

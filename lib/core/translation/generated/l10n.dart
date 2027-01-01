@@ -13732,10 +13732,10 @@ class S {
     );
   }
 
-  /// `Ask a parent to open Safini → Family → Add child. A code of 4 characters will show up, like K7PW.`
+  /// `Ask a parent to open Safini → Family → Add child. Point your camera at the QR code there, or type the 4-character code, like K7PW.`
   String get whereIsCodeBody {
     return Intl.message(
-      'Ask a parent to open Safini → Family → Add child. A code of 4 characters will show up, like K7PW.',
+      'Ask a parent to open Safini → Family → Add child. Point your camera at the QR code there, or type the 4-character code, like K7PW.',
       name: 'whereIsCodeBody',
       desc: '',
       args: [],
@@ -13745,6 +13745,26 @@ class S {
   /// `Got it`
   String get gotIt {
     return Intl.message('Got it', name: 'gotIt', desc: '', args: []);
+  }
+
+  /// `Open the camera on your child's phone and point it at the code`
+  String get pairScanWithCamera {
+    return Intl.message(
+      'Open the camera on your child\'s phone and point it at the code',
+      name: 'pairScanWithCamera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `or type the code`
+  String get pairOrTypeCode {
+    return Intl.message(
+      'or type the code',
+      name: 'pairOrTypeCode',
+      desc: '',
+      args: [],
+    );
   }
 }
 

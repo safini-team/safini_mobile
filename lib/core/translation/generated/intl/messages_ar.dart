@@ -2459,6 +2459,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceSteady": MessageLookupByLibrary.simpleMessage("ثابت"),
     "paidCoinsTo": m186,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("تم الدفع. أحسنت!"),
+    "pairOrTypeCode": MessageLookupByLibrary.simpleMessage("أو اكتب الرمز"),
+    "pairScanWithCamera": MessageLookupByLibrary.simpleMessage(
+      "افتح الكاميرا على هاتف طفلك ووجّهها إلى الرمز",
+    ),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "اسمح بالوصول إلى وقت الشاشة عند الطلب",
     ),
@@ -3330,7 +3334,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "whereIsCode": MessageLookupByLibrary.simpleMessage("أين الرمز؟"),
     "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
-      "اطلب من أحد والديك فتح Safini ← العائلة ← إضافة طفل. سيظهر رمز من 4 خانات مثل K7PW.",
+      "اطلب من أحد والديك فتح Safini ← العائلة ← إضافة طفل. وجّه الكاميرا إلى رمز QR هناك أو اكتب الرمز المكوّن من 4 خانات مثل K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage("أين ذهب الوقت"),
     "whoAreWeSettingUp": MessageLookupByLibrary.simpleMessage("من سنُعِدّ؟"),

@@ -2590,6 +2590,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "paceSteady": MessageLookupByLibrary.simpleMessage("Біркелкі"),
     "paidCoinsTo": m186,
     "paidOutNice": MessageLookupByLibrary.simpleMessage("Төленді. Жарайсың."),
+    "pairOrTypeCode": MessageLookupByLibrary.simpleMessage(
+      "немесе кодты енгізіңіз",
+    ),
+    "pairScanWithCamera": MessageLookupByLibrary.simpleMessage(
+      "Баланың телефонында камераны ашып, кодқа бағыттаңыз",
+    ),
     "pairStepAllow": MessageLookupByLibrary.simpleMessage(
       "Сұралғанда экран уақытына рұқсат беріңіз",
     ),
@@ -3517,7 +3523,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "whereIsCode": MessageLookupByLibrary.simpleMessage("Кодты қайдан аламын?"),
     "whereIsCodeBody": MessageLookupByLibrary.simpleMessage(
-      "Ата-анаңнан Safini-ді ашып, «Отбасы» → «Бала қосу» түймесін басуды сұра. Сонда 4 таңбалы код шығады, мысалы K7PW.",
+      "Ата-анаңнан Safini-ді ашып, «Отбасы» → «Бала қосу» түймесін басуды сұра. Сондағы QR-кодқа камераны бағытта немесе 4 таңбалы кодты енгіз, мысалы K7PW.",
     ),
     "whereTheTimeWent": MessageLookupByLibrary.simpleMessage(
       "Уақыт қайда кетті",
