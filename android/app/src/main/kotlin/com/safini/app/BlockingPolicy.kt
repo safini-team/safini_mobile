@@ -26,6 +26,14 @@ object BlockingPolicy {
         return limitMinutes*60000-used
     }
 
+    /**
+     * Time left of the whole-day limit, which every app opened today uses up. [localMs] is what each
+     * package ran here; [exempt] holds learning apps Fini keeps out of the limit.
+     */
+    fun dayRemaining(limitMinutes: Long, serverUsedMinutes: Long, localMs: Map<String, Long>, exempt: Set<String>,
+        sameDay: Boolean): Long =
+        poolRemaining(limitMinutes, serverUsedMinutes, localMs.filterKeys { it !in exempt }.values.sum(), sameDay)
+
     fun remaining(rule: BlockingRule, usedMs: Long, sameDay: Boolean, globalRemaining: Long?): Long? {
         val appRemaining = rule.remaining(usedMs, sameDay)
         return when {

@@ -235,7 +235,8 @@ class _ParentMonitorView extends StatelessWidget {
               return PauseTodayHost(
                 childId: child?.id,
                 childName: child?.nickname ?? '',
-                builder: (context, pauseCard, pauseButton) => ParentTodayView(
+                builder: (context, pausedUntil, pauseButton) => ParentTodayView(
+              pausedUntil: pausedUntil,
               screenTimeAction: pauseButton,
               reviewKey: reviewKey,
               data: data,
@@ -297,7 +298,6 @@ class _ParentMonitorView extends StatelessWidget {
                               state.appLimits.isNotEmpty ||
                               (state.screenTime.limitMinutes ?? 0) > 0,
                         ),
-                        pauseCard,
                         PlacesTodayHost(
                           childId: child?.id,
                           childName: child?.nickname ?? '',

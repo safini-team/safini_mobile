@@ -2,22 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
-import 'package:safini/core/theme/app_motion.dart';
 import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
-import 'package:safini/core/utils/widgets/fini_alive.dart';
 import 'package:safini/core/utils/widgets/on_app_resume.dart';
 import 'package:safini/features/closed_mode/closed_mode_today.dart';
 import 'package:safini/features/onboarding/fini.dart';
 import 'package:safini/features/pause/child_pause.dart';
 
-/// Builds Today around the pause: [card] goes above the screen time while a
-/// pause is on, [button] inside it while one can be started.
+/// Builds Today around the pause: [pausedUntil] is HH:mm while one is on, and
+/// [button] starts or ends it. Both belong to the screen time card.
 typedef PauseTodayBuilder =
-    Widget Function(BuildContext context, Widget card, Widget? button);
+    Widget Function(BuildContext context, String? pausedUntil, Widget? button);
 
 /// "Pause" on Today, for the selected child. Nothing at all until the server
 /// says the child's phone can be paused.
@@ -93,40 +91,28 @@ class _PauseTodayHostState extends State<PauseTodayHost> {
         builder: (context, state) {
           final pause = state.pause;
           final on = pause != null && pause.isOn(DateTime.now());
-          final card = AnimatedSize(
-            duration: const Duration(milliseconds: 320),
-            curve: AppMotion.spring,
-            alignment: Alignment.topCenter,
-            child: !on
-                ? const SizedBox(width: double.infinity)
-                : Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.gutter,
-                      14,
-                      AppSpacing.gutter,
-                      0,
-                    ),
-                    child: PauseCard(
-                      childName: widget.childName,
-                      until: pause.until ?? '',
-                      busy: state.busy,
-                      onResume: _resume,
-                    ),
-                  ),
-          );
-          final button = on || pause == null || !pause.available
+          final button = on
+              ? PauseButton.stop(busy: state.busy, onTap: _resume)
+              : pause == null || !pause.available
               ? null
               : PauseButton(busy: state.busy, onTap: _pause);
-          return widget.builder(context, card, button);
+          return widget.builder(context, on ? pause.until ?? '' : null, button);
         },
       ),
     );
   }
 }
 
-/// The white pill in the corner of the screen time card.
+/// The white pill in the corner of the screen time card. The same spot pauses
+/// and lifts the pause.
 class PauseButton extends StatelessWidget {
-  const PauseButton({super.key, required this.onTap, this.busy = false});
+  const PauseButton({super.key, required this.onTap, this.busy = false})
+    : stop = false;
+
+  const PauseButton.stop({super.key, required this.onTap, this.busy = false})
+    : stop = true;
+
+  final bool stop;
 
   final VoidCallback onTap;
   final bool busy;
@@ -136,7 +122,7 @@ class PauseButton extends StatelessWidget {
     return Semantics(
       button: true,
       child: Pressable(
-        key: const ValueKey('pause-start'),
+        key: ValueKey(stop ? 'pause-stop' : 'pause-start'),
         onTap: busy ? null : onTap,
         scale: 0.95,
         child: Container(
@@ -160,15 +146,15 @@ class PauseButton extends StatelessWidget {
                           color: AppColors.primary,
                         ),
                       )
-                    : const Icon(
-                        Icons.pause_rounded,
+                    : Icon(
+                        stop ? Icons.play_arrow_rounded : Icons.pause_rounded,
                         size: 22,
                         color: AppColors.primary,
                       ),
               ),
               const SizedBox(width: 6),
               Text(
-                S.of(context).pauseShort,
+                stop ? S.of(context).pauseStop : S.of(context).pauseShort,
                 style: AppText.rowTitleStrong.copyWith(
                   color: AppColors.primary,
                 ),
@@ -176,59 +162,6 @@ class PauseButton extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class PauseCard extends StatelessWidget {
-  const PauseCard({
-    super.key,
-    required this.childName,
-    required this.until,
-    required this.onResume,
-    this.busy = false,
-  });
-
-  final String childName;
-
-  /// HH:mm.
-  final String until;
-  final bool busy;
-  final VoidCallback onResume;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-    return DsCard(
-      key: const ValueKey('pause-on'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              const SizedBox(width: 68, height: 64, child: SleepingFini()),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(s.pauseUntil(until), style: AppText.rowTitleLg),
-                    const SizedBox(height: 4),
-                    Text(s.pauseOnBody(childName), style: AppText.meta),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          DsPrimaryButton.secondary(
-            key: const ValueKey('pause-stop'),
-            label: s.pauseEnd,
-            busy: busy,
-            onTap: onResume,
-          ),
-        ],
       ),
     );
   }

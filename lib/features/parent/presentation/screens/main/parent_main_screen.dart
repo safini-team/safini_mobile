@@ -20,6 +20,7 @@ import 'package:safini/core/code_push/code_push_info.dart';
 import 'package:safini/features/interview/interview_offer.dart';
 import 'package:safini/features/interview/interview_offer_screen.dart';
 import 'package:safini/features/location/parent_map_screen.dart';
+import 'package:safini/features/parent/presentation/cubit/app_lock/parent_app_lock_cubit.dart';
 import 'package:safini/features/parent/presentation/cubit/parent_family_cubit.dart';
 import 'package:safini/core/notifications/push_service.dart';
 import 'package:safini/core/notifications/notification_inbox.dart';
@@ -304,6 +305,9 @@ class _ParentMainViewState extends State<_ParentMainView> {
                     builder: (color) => AppIcons.tabFamily(color: color),
                   ),
                 ];
+                final covered = context.select<ParentAppLockCubit, bool>(
+                  (lock) => lock.state.blocksParent,
+                );
                 return FirstRunTour(
                   role: TourRole.parent,
                   userId: context.read<AuthSessionCubit>().state.userId,
@@ -319,11 +323,18 @@ class _ParentMainViewState extends State<_ParentMainView> {
                     body: IndexedStack(
                       index: state.selectedIndex,
                       children: [
-                        ParentMonitorScreen(reviewKey: _reviewKey),
-                        const ParentTasksScreen(),
-                        const ParentAppsScreen(),
-                        const FiniTab(),
-                        const ParentFamilyScreen(),
+                        // Nothing moves on a hidden tab or under the PIN.
+                        for (final (index, screen) in [
+                          ParentMonitorScreen(reviewKey: _reviewKey),
+                          const ParentTasksScreen(),
+                          const ParentAppsScreen(),
+                          const FiniTab(),
+                          const ParentFamilyScreen(),
+                        ].indexed)
+                          TickerMode(
+                            enabled: index == state.selectedIndex && !covered,
+                            child: screen,
+                          ),
                       ],
                     ),
                     bottomNavigationBar: KeyedSubtree(

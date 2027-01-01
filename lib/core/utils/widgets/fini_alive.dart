@@ -8,17 +8,17 @@ import 'package:flutter/material.dart';
 /// scale), which the GPU does on its own layer: nothing is laid out or drawn
 /// again per frame, so it stays smooth on a cheap phone. It stops with
 /// reduced motion and while its tab or screen is hidden.
-class _Loop extends StatefulWidget {
-  const _Loop({required this.period, required this.builder});
+class FiniLoop extends StatefulWidget {
+  const FiniLoop({super.key, required this.period, required this.builder});
 
   final Duration period;
   final Widget Function(BuildContext context, Animation<double> clock) builder;
 
   @override
-  State<_Loop> createState() => _LoopState();
+  State<FiniLoop> createState() => _FiniLoopState();
 }
 
-class _LoopState extends State<_Loop> with SingleTickerProviderStateMixin {
+class _FiniLoopState extends State<FiniLoop> with SingleTickerProviderStateMixin {
   late final AnimationController _clock = AnimationController(
     vsync: this,
     duration: widget.period,
@@ -47,9 +47,10 @@ class _LoopState extends State<_Loop> with SingleTickerProviderStateMixin {
       RepaintBoundary(child: widget.builder(context, _clock));
 }
 
-Widget _art(String name) => Image.asset(
+/// A layer of Fini from `assets/mascot/`.
+Widget finiArt(String name, {BoxFit fit = BoxFit.fill}) => Image.asset(
   'assets/mascot/$name.png',
-  fit: BoxFit.fill,
+  fit: fit,
   filterQuality: FilterQuality.medium,
   excludeFromSemantics: true,
 );
@@ -77,12 +78,12 @@ class WavingFini extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final arm = _art('fini-wave-arm');
-    final body = _art('fini-wave-body');
+    final arm = finiArt('fini-wave-arm');
+    final body = finiArt('fini-wave-body');
     return FittedBox(
       child: SizedBox.fromSize(
         size: _canvas,
-        child: _Loop(
+        child: FiniLoop(
           period: const Duration(milliseconds: 2000),
           builder: (context, clock) => Stack(
             clipBehavior: Clip.none,
@@ -114,12 +115,12 @@ class SleepingFini extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final body = _art('fini-sleep-body');
-    final z = _art('fini-z');
+    final body = finiArt('fini-sleep-body');
+    final z = finiArt('fini-z');
     return FittedBox(
       child: SizedBox.fromSize(
         size: _canvas,
-        child: _Loop(
+        child: FiniLoop(
           period: const Duration(milliseconds: 3600),
           builder: (context, clock) => Stack(
             clipBehavior: Clip.none,
@@ -180,7 +181,7 @@ class RockingArt extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => _Loop(
+  Widget build(BuildContext context) => FiniLoop(
     period: const Duration(milliseconds: 2800),
     builder: (context, clock) => AnimatedBuilder(
       animation: clock,
