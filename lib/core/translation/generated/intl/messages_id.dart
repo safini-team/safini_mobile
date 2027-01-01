@@ -467,249 +467,256 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m189(link, code) =>
       "Bergabunglah dengan keluarga kami di Safini: ${link}\nJika diminta kode, masukkan ${code}. Undangan berlaku 24 jam.";
 
-  static String m190(percent) => "${percent}% menuju level berikutnya";
+  static String m190(name) =>
+      "${name}: aplikasi ditutup. Telepon dan pesan tetap bisa.";
 
-  static String m191(name) => "Ponsel ${name} sudah terhubung!";
+  static String m191(name) => "${name}: jeda berapa lama?";
 
-  static String m192(to) => "Target langsung berlaku: ${to} per hari.";
+  static String m192(time) => "Jeda sampai ${time}";
 
-  static String m193(from, to) =>
+  static String m193(percent) => "${percent}% menuju level berikutnya";
+
+  static String m194(name) => "Ponsel ${name} sudah terhubung!";
+
+  static String m195(to) => "Target langsung berlaku: ${to} per hari.";
+
+  static String m196(from, to) =>
       "${from} habis setiap hari minggu lalu. Longgarkan ke ${to} selama seminggu?";
 
-  static String m194(to) =>
+  static String m197(to) =>
       "Minggu lalu batas tidak pernah habis. Langsung ke ${to} per hari?";
 
-  static String m195(to) => "Langsung ke target: ${to} per hari.";
+  static String m198(to) => "Langsung ke target: ${to} per hari.";
 
-  static String m196(to) =>
+  static String m199(to) =>
       "Rencana dimulai dari ${to} per hari, setelah pengamatan.";
 
-  static String m197(from, to, target) =>
+  static String m200(from, to, target) =>
       "Langkah Senin: ${from} ke ${to} per hari, menuju ${target}.";
 
-  static String m198(used, limit) => "${used} dari ${limit} hari ini";
+  static String m201(used, limit) => "${used} dari ${limit} hari ini";
 
-  static String m199(limit) => "${limit} habis hari ini";
+  static String m202(limit) => "${limit} habis hari ini";
 
-  static String m200(coins) =>
+  static String m203(coins) =>
       "${coins} ditahan. Tandai sudah diberikan setelah Anda memberikannya.";
 
-  static String m201(name, prize) => "${name} meminta ${prize}";
+  static String m204(name, prize) => "${name} meminta ${prize}";
 
-  static String m202(name) =>
+  static String m205(name) =>
       "Saat ${name} meminta hadiah, koinnya ditahan. Tandai sudah diberikan saat Anda memberikannya, atau tolak dan koin kembali.";
 
-  static String m203(name) => "${name} memintanya";
-
-  static String m204(name) =>
-      "Hadiah nyata yang bisa ditabung ${name} dengan koin. Anda yang memberikannya.";
-
-  static String m205(name) => "Hadiah ${name}";
-
-  static String m206(date) => "Aktif sampai ${date}";
+  static String m206(name) => "${name} memintanya";
 
   static String m207(name) =>
+      "Hadiah nyata yang bisa ditabung ${name} dengan koin. Anda yang memberikannya.";
+
+  static String m208(name) => "Hadiah ${name}";
+
+  static String m209(date) => "Aktif sampai ${date}";
+
+  static String m210(name) =>
       "Safini Pro telah berakhir. Paket gratis hanya untuk satu anak, jadi batas aplikasi, waktu harian, dan tugas berulang ${name} dijeda. Tidak ada yang dihapus: dengan Pro, semuanya kembali seperti semula.";
 
-  static String m208(name) => "Batas ${name} dijeda";
+  static String m211(name) => "Batas ${name} dijeda";
 
-  static String m209(price) => "${price} per bulan";
+  static String m212(price) => "${price} per bulan";
 
-  static String m210(price) => "${price} per tahun";
+  static String m213(price) => "${price} per tahun";
 
-  static String m211(date) => "Diperpanjang pada ${date}";
+  static String m214(date) => "Diperpanjang pada ${date}";
 
-  static String m212(percent) => "Hemat ${percent}%";
+  static String m215(percent) => "Hemat ${percent}%";
 
-  static String m213(count) =>
+  static String m216(count) =>
       "${Intl.plural(count, one: 'Gratis ${count} hari', other: 'Gratis ${count} hari')}";
 
-  static String m214(count) =>
+  static String m217(count) =>
       "${Intl.plural(count, one: 'Gratis ${count} bulan', other: 'Gratis ${count} bulan')}";
 
-  static String m215(trial, price) => "${trial}, lalu ${price}";
+  static String m218(trial, price) => "${trial}, lalu ${price}";
 
-  static String m216(date) => "Uji coba gratis sampai ${date}";
+  static String m219(date) => "Uji coba gratis sampai ${date}";
 
-  static String m217(count) =>
+  static String m220(count) =>
       "${Intl.plural(count, one: 'Gratis ${count} minggu', other: 'Gratis ${count} minggu')}";
 
-  static String m218(count) =>
+  static String m221(count) =>
       "${Intl.plural(count, one: 'Gratis ${count} tahun', other: 'Gratis ${count} tahun')}";
 
-  static String m219(name) => "Apa yang berubah untuk ${name}";
+  static String m222(name) => "Apa yang berubah untuk ${name}";
 
-  static String m220(price) =>
+  static String m223(price) =>
       "${price} untuk sebulan. Batalkan sebelumnya dan Anda tidak membayar apa pun.";
 
-  static String m221(price) =>
+  static String m224(price) =>
       "${price} untuk setahun. Batalkan sebelumnya dan Anda tidak membayar apa pun.";
 
-  static String m222(code) => "Kode ${code} diterapkan";
+  static String m225(code) => "Kode ${code} diterapkan";
 
-  static String m223(count) =>
+  static String m226(count) =>
       "${Intl.plural(count, one: '1 hari', other: '${count} hari')}";
 
-  static String m224(name, target, date) =>
+  static String m227(name, target, date) =>
       "Rencana ${name} · ${target} per hari pada ${date}";
 
-  static String m225(length) => "Gratis ${length}";
+  static String m228(length) => "Gratis ${length}";
 
-  static String m226(length) => "Diskon selama ${length}";
+  static String m229(length) => "Diskon selama ${length}";
 
-  static String m227(count) =>
+  static String m230(count) =>
       "${Intl.plural(count, one: '1 bulan', other: '${count} bulan')}";
 
-  static String m228(price) => "${price} per bulan";
+  static String m231(price) => "${price} per bulan";
 
-  static String m229(price) => "Hanya ${price} per minggu";
+  static String m232(price) => "Hanya ${price} per minggu";
 
-  static String m230(price) => "${price} per tahun";
+  static String m233(price) => "${price} per tahun";
 
-  static String m231(length) => "Malam lebih tenang, gratis selama ${length}";
+  static String m234(length) => "Malam lebih tenang, gratis selama ${length}";
 
-  static String m232(length) => "Mulai rencana gratis selama ${length}";
+  static String m235(length) => "Mulai rencana gratis selama ${length}";
 
-  static String m233(length) => "Coba Safini Pro gratis selama ${length}";
+  static String m236(length) => "Coba Safini Pro gratis selama ${length}";
 
-  static String m234(date) => "Hari ini, ${date}";
+  static String m237(date) => "Hari ini, ${date}";
 
-  static String m235(first, length, price) =>
+  static String m238(first, length, price) =>
       "${first} selama ${length}, lalu ${price} per bulan. Batalkan kapan saja.";
 
-  static String m236(first, length, price) =>
+  static String m239(first, length, price) =>
       "${first} selama ${length}, lalu ${price} per tahun. Batalkan kapan saja.";
 
-  static String m237(price) => "${price} per bulan. Batalkan kapan saja.";
+  static String m240(price) => "${price} per bulan. Batalkan kapan saja.";
 
-  static String m238(length, price) =>
+  static String m241(length, price) =>
       "Gratis ${length}, lalu ${price} per tahun. Batalkan kapan saja.";
 
-  static String m239(price) => "${price} per tahun. Batalkan kapan saja.";
+  static String m242(price) => "${price} per tahun. Batalkan kapan saja.";
 
-  static String m240(count) =>
+  static String m243(count) =>
       "${Intl.plural(count, one: '1 tahun', other: '${count} tahun')}";
 
-  static String m241(name) => "Kontak dengan ponsel ${name} terputus";
+  static String m244(name) => "Kontak dengan ponsel ${name} terputus";
 
-  static String m242(name) =>
+  static String m245(name) =>
       "Safini tidak bisa melihat waktu di ponsel ${name}";
 
-  static String m243(name) => "Ponsel ${name} tidak terhubung ke Safini";
+  static String m246(name) => "Ponsel ${name} tidak terhubung ke Safini";
 
-  static String m244(name) => "${name} belum memakai ponsel hari ini";
+  static String m247(name) => "${name} belum memakai ponsel hari ini";
 
-  static String m245(name) => "${name} belum memakai ponsel hari ini";
+  static String m248(name) => "${name} belum memakai ponsel hari ini";
 
-  static String m246(name) => "Safini di ponsel ${name} sudah keluar akun";
-
-  static String m247(name) =>
-      "Ketik di ponsel baru ${name}, di bagian \"Aku anak\". Koin, tugas, dan riwayat ikut pindah, dan ponsel lama tidak lagi mendapat batas.";
-
-  static String m248(cost, time) =>
-      "Anak bisa memakai ${cost} koin untuk membuka ${time} di luar batas harian.";
-
-  static String m249(minutes) => "Sisa ${minutes} mnt";
+  static String m249(name) => "Safini di ponsel ${name} sudah keluar akun";
 
   static String m250(name) =>
+      "Ketik di ponsel baru ${name}, di bagian \"Aku anak\". Koin, tugas, dan riwayat ikut pindah, dan ponsel lama tidak lagi mendapat batas.";
+
+  static String m251(cost, time) =>
+      "Anak bisa memakai ${cost} koin untuk membuka ${time} di luar batas harian.";
+
+  static String m252(minutes) => "Sisa ${minutes} mnt";
+
+  static String m253(name) =>
       "Ini menghapus permanen akun anak ${name} dan semua datanya, termasuk tugas, koin, dan pengaturan aplikasi. Tidak bisa dibatalkan.";
 
-  static String m251(name) => "Hapus akun ${name}?";
+  static String m254(name) => "Hapus akun ${name}?";
 
-  static String m252(name) => "Akun ${name} sudah dihapus permanen.";
+  static String m255(name) => "Akun ${name} sudah dihapus permanen.";
 
-  static String m253(name) => "Simpan untuk ${name}";
+  static String m256(name) => "Simpan untuk ${name}";
 
-  static String m254(name) => "Tersimpan untuk ${name}";
+  static String m257(name) => "Tersimpan untuk ${name}";
 
-  static String m255(name) => "Kirim ke ponsel ${name}";
+  static String m258(name) => "Kirim ke ponsel ${name}";
 
-  static String m256(time) => "Sekitar ${time} di sana hari ini";
+  static String m259(time) => "Sekitar ${time} di sana hari ini";
 
-  static String m257(count) => "Tampilkan semua ${count} aplikasi";
+  static String m260(count) => "Tampilkan semua ${count} aplikasi";
 
-  static String m258(code) => "Kode ${code} · batas aplikasi mati";
+  static String m261(code) => "Kode ${code} · batas aplikasi mati";
 
-  static String m259(name) => "${name} ingin keluar";
+  static String m262(name) => "${name} ingin keluar";
 
-  static String m260(count) =>
+  static String m263(count) =>
       "${Intl.plural(count, one: 'Kode salah. Sisa 1 percobaan.', other: 'Kode salah. Sisa ${count} percobaan.')}";
 
-  static String m261(count) =>
+  static String m264(count) =>
       "${Intl.plural(count, one: '1 tugas', other: '${count} tugas')}";
 
-  static String m262(app, used, needed) =>
+  static String m265(app, used, needed) =>
       "Fini: ${app}, ${used} dari ${needed} hari ini";
 
-  static String m263(note) => "Fini: ${note}";
+  static String m266(note) => "Fini: ${note}";
 
-  static String m264(tasks, coins) => "${tasks} · ${coins}";
+  static String m267(tasks, coins) => "${tasks} · ${coins}";
 
-  static String m265(scope, tasks) => "${scope} · ${tasks}";
+  static String m268(scope, tasks) => "${scope} · ${tasks}";
 
-  static String m266(tasks, coins) => "${tasks} · ${coins}";
+  static String m269(tasks, coins) => "${tasks} · ${coins}";
 
-  static String m267(time) => "Sisa ${time}";
+  static String m270(time) => "Sisa ${time}";
 
-  static String m268(time) => "${time} terpakai";
+  static String m271(time) => "${time} terpakai";
 
-  static String m269(count) => "Kurang ${count}";
+  static String m272(count) => "Kurang ${count}";
 
-  static String m270(step, total) => "${step} dari ${total}";
+  static String m273(step, total) => "${step} dari ${total}";
 
-  static String m271(name) =>
+  static String m274(name) =>
       "Tanpa tagihan kejutan. Nyalakan notifikasi agar pengingat dan permintaan tugas ${name} sampai ke Anda.";
 
-  static String m272(date) => "${date}, 2 hari sebelumnya";
+  static String m275(date) => "${date}, 2 hari sebelumnya";
 
-  static String m273(name) => "${name} minta waktu";
+  static String m276(name) => "${name} minta waktu";
 
-  static String m274(name, length) =>
+  static String m277(name, length) =>
       "Fini menjalankan rencana ${name} gratis selama ${length}. Jika tidak membantu di rumah, Anda tidak membayar apa pun.";
 
-  static String m275(name) =>
+  static String m278(name) =>
       "Ketik di ponsel ${name}, di bagian \"Aku anak\".";
 
-  static String m276(used, limit) => "${used} terpakai / batas ${limit}";
+  static String m279(used, limit) => "${used} terpakai / batas ${limit}";
 
-  static String m277(used) => "${used} · tanpa batas";
+  static String m280(used) => "${used} · tanpa batas";
 
-  static String m278(used, limit) => "${used} dari ${limit}";
+  static String m281(used, limit) => "${used} dari ${limit}";
 
-  static String m279(used, limit) => "${used} dari ${limit} · lewat";
+  static String m282(used, limit) => "${used} dari ${limit} · lewat";
 
-  static String m280(time) => "${time} hari ini";
+  static String m283(time) => "${time} hari ini";
 
-  static String m281(seconds) => "Sisa ${seconds} dtk";
+  static String m284(seconds) => "Sisa ${seconds} dtk";
 
-  static String m282(count) =>
+  static String m285(count) =>
       "${Intl.plural(count, one: '1 menunggu', other: '${count} menunggu')}";
 
-  static String m283(name) => "Menunggu ponsel ${name}…";
+  static String m286(name) => "Menunggu ponsel ${name}…";
 
-  static String m284(count) =>
+  static String m287(count) =>
       "${Intl.plural(count, one: 'hari berturut-turut', other: 'hari berturut-turut')}";
 
-  static String m285(coins) =>
+  static String m288(coins) =>
       "${Intl.plural(coins, one: '${coins} koin didapat', other: '${coins} koin didapat')}";
 
-  static String m286(count) =>
+  static String m289(count) =>
       "${Intl.plural(count, one: 'tugas minggu ini', other: 'tugas minggu ini')}";
 
-  static String m287(name) =>
+  static String m290(name) =>
       "Tentukan harga dan hadiah masuk ke toko ${name}.";
 
-  static String m288(name, prize) => "${name} ingin ${prize}";
+  static String m291(name, prize) => "${name} ingin ${prize}";
 
-  static String m289(name, coins) => "${name} · senilai ${coins}";
+  static String m292(name, coins) => "${name} · senilai ${coins}";
 
-  static String m290(age) =>
+  static String m293(age) =>
       "${Intl.plural(age, one: '1 tahun', other: '${age} tahun')}";
 
-  static String m291(count) =>
+  static String m294(count) =>
       "${Intl.plural(count, one: 'Kamu butuh 1 koin lagi.', other: 'Kamu butuh ${count} koin lagi.')}";
 
-  static String m292(name) => "${name} (Anda)";
+  static String m295(name) => "${name} (Anda)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -2641,15 +2648,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordRequired": MessageLookupByLibrary.simpleMessage(
       "Masukkan kata sandi Anda",
     ),
+    "pause120": MessageLookupByLibrary.simpleMessage("2 jam"),
+    "pause30": MessageLookupByLibrary.simpleMessage("30 menit"),
+    "pause60": MessageLookupByLibrary.simpleMessage("1 jam"),
+    "pauseEnd": MessageLookupByLibrary.simpleMessage("Akhiri jeda"),
+    "pauseNow": MessageLookupByLibrary.simpleMessage("Jeda sekarang"),
+    "pauseOnBody": m190,
+    "pauseSheetBody": MessageLookupByLibrary.simpleMessage(
+      "Semua aplikasi langsung ditutup. Telepon dan pesan tetap bisa.",
+    ),
+    "pauseSheetTitle": m191,
+    "pauseUntil": m192,
     "pauseVoice": MessageLookupByLibrary.simpleMessage("Jeda"),
     "pendingApproval": MessageLookupByLibrary.simpleMessage(
       "Menunggu persetujuan",
     ),
-    "percentToNextLevel": m190,
+    "percentToNextLevel": m193,
     "phoneConnectedBody": MessageLookupByLibrary.simpleMessage(
       "Tugas dan batas kini sampai ke sana.",
     ),
-    "phoneConnectedTitle": m191,
+    "phoneConnectedTitle": m194,
     "photoProofAsked": MessageLookupByLibrary.simpleMessage(
       "Diminta bukti foto",
     ),
@@ -2666,15 +2684,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "pillPaid": MessageLookupByLibrary.simpleMessage("Dibayar"),
     "pillWaiting": MessageLookupByLibrary.simpleMessage("Menunggu"),
     "planAccountTitle": MessageLookupByLibrary.simpleMessage("Paket dan akun"),
-    "planLineAtTarget": m192,
-    "planLineEase": m193,
-    "planLineJump": m194,
-    "planLineJumped": m195,
-    "planLineStart": m196,
-    "planLineStep": m197,
+    "planLineAtTarget": m195,
+    "planLineEase": m196,
+    "planLineJump": m197,
+    "planLineJumped": m198,
+    "planLineStart": m199,
+    "planLineStep": m200,
     "playVoice": MessageLookupByLibrary.simpleMessage("Putar"),
-    "poolUsedOf": m198,
-    "poolUsedUp": m199,
+    "poolUsedOf": m201,
+    "poolUsedUp": m202,
     "portuguese": MessageLookupByLibrary.simpleMessage("Portugis"),
     "priceLabel": MessageLookupByLibrary.simpleMessage("Harga"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Kebijakan Privasi"),
@@ -2684,15 +2702,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicySubtitle": MessageLookupByLibrary.simpleMessage(
       "Cara Safini menangani data keluarga",
     ),
-    "prizeAskReviewBody": m200,
-    "prizeAskReviewTitle": m201,
+    "prizeAskReviewBody": m203,
+    "prizeAskReviewTitle": m204,
     "prizeAsked": MessageLookupByLibrary.simpleMessage(
       "Sudah diminta! Orang tuamu akan melihatnya.",
     ),
     "prizeBlurb": MessageLookupByLibrary.simpleMessage(
       "Orang tuamu yang memberikannya. Sampai saat itu koinmu ditahan.",
     ),
-    "prizeHoldExplainer": m202,
+    "prizeHoldExplainer": m205,
     "prizeIdeaBackpack": MessageLookupByLibrary.simpleMessage("Ransel baru"),
     "prizeIdeaBike": MessageLookupByLibrary.simpleMessage("Sepeda baru"),
     "prizeIdeaBook": MessageLookupByLibrary.simpleMessage("Buku baru"),
@@ -2716,12 +2734,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "prizeWaitingBody": MessageLookupByLibrary.simpleMessage(
       "Orang tuamu akan melihatnya. Koinmu ditahan sampai mereka menjawab.",
     ),
-    "prizeWaitingForYou": m203,
-    "prizesBody": m204,
+    "prizeWaitingForYou": m206,
+    "prizesBody": m207,
     "prizesFootnote": MessageLookupByLibrary.simpleMessage(
       "Hadiah nyata dari orang tuamu. Menabung, minta, lalu mereka memberikannya.",
     ),
-    "prizesFor": m205,
+    "prizesFor": m208,
     "prizesTab": MessageLookupByLibrary.simpleMessage("Hadiah"),
     "proActivating": MessageLookupByLibrary.simpleMessage(
       "Pembayaran diterima. Pro aktif dalam satu menit.",
@@ -2729,7 +2747,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "proActiveTitle": MessageLookupByLibrary.simpleMessage(
       "Keluarga Anda punya Safini Pro",
     ),
-    "proActiveUntil": m206,
+    "proActiveUntil": m209,
     "proBuyOnWeb": MessageLookupByLibrary.simpleMessage("Kelola akun"),
     "proFailed": MessageLookupByLibrary.simpleMessage(
       "Pembelian gagal. Coba lagi.",
@@ -2764,8 +2782,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "proLegalWeb": MessageLookupByLibrary.simpleMessage(
       "Anda membayar di safini.fun melalui Paddle, reseller kami. Langganan diperpanjang otomatis dengan harga yang sama sampai Anda membatalkan. Kelola atau batalkan di akun Safini Anda di safini.fun.",
     ),
-    "proLockedBody": m207,
-    "proLockedTitle": m208,
+    "proLockedBody": m210,
+    "proLockedTitle": m211,
     "proManage": MessageLookupByLibrary.simpleMessage("Kelola langganan"),
     "proManageOnWeb": MessageLookupByLibrary.simpleMessage(
       "Kelola di safini.fun",
@@ -2783,14 +2801,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "proPending": MessageLookupByLibrary.simpleMessage(
       "Menunggu persetujuan. Pro aktif setelah disetujui.",
     ),
-    "proPerMonth": m209,
-    "proPerYear": m210,
-    "proRenewsOn": m211,
+    "proPerMonth": m212,
+    "proPerYear": m213,
+    "proRenewsOn": m214,
     "proRestore": MessageLookupByLibrary.simpleMessage("Pulihkan pembelian"),
     "proRestored": MessageLookupByLibrary.simpleMessage(
       "Safini Pro dipulihkan.",
     ),
-    "proSave": m212,
+    "proSave": m215,
     "proSettingsFree": MessageLookupByLibrary.simpleMessage("Paket gratis"),
     "proStartTrial": MessageLookupByLibrary.simpleMessage(
       "Mulai uji coba gratis",
@@ -2801,12 +2819,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "proSubscribe": MessageLookupByLibrary.simpleMessage("Berlangganan"),
     "proTerms": MessageLookupByLibrary.simpleMessage("Ketentuan Penggunaan"),
     "proTitle": MessageLookupByLibrary.simpleMessage("Safini Pro"),
-    "proTrialDays": m213,
-    "proTrialMonths": m214,
-    "proTrialThen": m215,
-    "proTrialUntil": m216,
-    "proTrialWeeks": m217,
-    "proTrialYears": m218,
+    "proTrialDays": m216,
+    "proTrialMonths": m217,
+    "proTrialThen": m218,
+    "proTrialUntil": m219,
+    "proTrialWeeks": m220,
+    "proTrialYears": m221,
     "proWebFailed": MessageLookupByLibrary.simpleMessage(
       "Tidak bisa membuka safini.fun. Coba lagi.",
     ),
@@ -2853,16 +2871,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Foto tidak bisa dimuat",
     ),
     "pwAll": MessageLookupByLibrary.simpleMessage("Semua"),
-    "pwChangesTitle": m219,
-    "pwChargeMonth": m220,
-    "pwChargeYear": m221,
+    "pwChangesTitle": m222,
+    "pwChargeMonth": m223,
+    "pwChargeYear": m224,
     "pwClose": MessageLookupByLibrary.simpleMessage("Tutup"),
-    "pwCodeApplied": m222,
+    "pwCodeApplied": m225,
     "pwCompareTitle": MessageLookupByLibrary.simpleMessage(
       "Gratis vs Safini Pro",
     ),
-    "pwDays": m223,
-    "pwEyebrowPlan": m224,
+    "pwDays": m226,
+    "pwEyebrowPlan": m227,
     "pwFaqCancelA": MessageLookupByLibrary.simpleMessage(
       "Di Pengaturan iPhone, di nama Anda lalu Langganan, dengan dua ketukan. Batalkan sebelum uji coba berakhir dan Anda tidak pernah ditagih.",
     ),
@@ -2894,9 +2912,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Pertanyaan para orang tua",
     ),
     "pwFree": MessageLookupByLibrary.simpleMessage("Gratis"),
-    "pwFreeFlag": m225,
-    "pwIntroFor": m226,
-    "pwMonths": m227,
+    "pwFreeFlag": m228,
+    "pwIntroFor": m229,
+    "pwMonths": m230,
     "pwNoTrial": MessageLookupByLibrary.simpleMessage("Tanpa uji coba gratis"),
     "pwNoTrialMonthly": MessageLookupByLibrary.simpleMessage(
       "Tanpa uji coba gratis, ditagih bulanan",
@@ -2904,9 +2922,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwNowCard": MessageLookupByLibrary.simpleMessage(
       "per hari sekarang, menurut tebakan Anda",
     ),
-    "pwPerMonth": m228,
-    "pwPerWeek": m229,
-    "pwPerYear": m230,
+    "pwPerMonth": m231,
+    "pwPerWeek": m232,
+    "pwPerYear": m233,
     "pwRemindBody": MessageLookupByLibrary.simpleMessage(
       "Kami ingatkan sebelum uji coba berakhir.",
     ),
@@ -2920,39 +2938,39 @@ class MessageLookup extends MessageLookupByLibrary {
     "pwSecuredWeb": MessageLookupByLibrary.simpleMessage(
       "Pembayaran aman lewat Paddle",
     ),
-    "pwShortTitle": m231,
+    "pwShortTitle": m234,
     "pwTargetCard": MessageLookupByLibrary.simpleMessage(
       "per hari, waktu tambahan dari tugas",
     ),
-    "pwTitlePlanTrial": m232,
-    "pwTitleTrial": m233,
-    "pwToday": m234,
+    "pwTitlePlanTrial": m235,
+    "pwTitleTrial": m236,
+    "pwToday": m237,
     "pwTodayBody": MessageLookupByLibrary.simpleMessage(
       "Semua fitur Pro terbuka. Fini memulai rencana.",
     ),
-    "pwUnderIntroMonth": m235,
-    "pwUnderIntroYear": m236,
-    "pwUnderMonth": m237,
-    "pwUnderTrialYear": m238,
-    "pwUnderYear": m239,
-    "pwYears": m240,
+    "pwUnderIntroMonth": m238,
+    "pwUnderIntroYear": m239,
+    "pwUnderMonth": m240,
+    "pwUnderTrialYear": m241,
+    "pwUnderYear": m242,
+    "pwYears": m243,
     "questsDone": MessageLookupByLibrary.simpleMessage("Misi selesai"),
     "questsText": MessageLookupByLibrary.simpleMessage("Misi"),
-    "quietLost": m241,
+    "quietLost": m244,
     "quietLostBody": MessageLookupByLibrary.simpleMessage(
       "Pastikan ponsel menyala dan ada internet.",
     ),
-    "quietNoAccess": m242,
+    "quietNoAccess": m245,
     "quietNoAccessBody": MessageLookupByLibrary.simpleMessage(
       "Buka Safini di ponsel anak dan aktifkan akses yang dimintanya.",
     ),
-    "quietNotConnected": m243,
+    "quietNotConnected": m246,
     "quietNotConnectedBody": MessageLookupByLibrary.simpleMessage(
       "Buka Keluarga untuk menghubungkannya.",
     ),
-    "quietNotUsed": m244,
-    "quietNotUsedGirl": m245,
-    "quietSignedOut": m246,
+    "quietNotUsed": m247,
+    "quietNotUsedGirl": m248,
+    "quietSignedOut": m249,
     "quietSignedOutBody": MessageLookupByLibrary.simpleMessage(
       "Batas tidak berlaku sampai ada yang masuk lagi di sana.",
     ),
@@ -2970,7 +2988,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reconnectCodeValid": MessageLookupByLibrary.simpleMessage(
       "Kode sambung ulang · berlaku 24 jam",
     ),
-    "reconnectMovesProfile": m247,
+    "reconnectMovesProfile": m250,
     "reconnectWithCode": MessageLookupByLibrary.simpleMessage(
       "Sambung ulang dengan kode",
     ),
@@ -2978,17 +2996,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "Rekam instruksi suara",
     ),
     "recordingVoice": MessageLookupByLibrary.simpleMessage("Merekam"),
-    "redeemExplainer": m248,
+    "redeemExplainer": m251,
     "redoNoteHint": MessageLookupByLibrary.simpleMessage(
       "Apa yang perlu diperbaiki? Opsional.",
     ),
     "reject": MessageLookupByLibrary.simpleMessage("Tolak"),
     "remaining": MessageLookupByLibrary.simpleMessage("Tersisa"),
-    "remainingTime": m249,
+    "remainingTime": m252,
     "removeChild": MessageLookupByLibrary.simpleMessage("Hapus akun anak"),
-    "removeChildConfirmBody": m250,
-    "removeChildConfirmTitle": m251,
-    "removeChildDeletedSuccess": m252,
+    "removeChildConfirmBody": m253,
+    "removeChildConfirmTitle": m254,
+    "removeChildDeletedSuccess": m255,
     "removeChildError": MessageLookupByLibrary.simpleMessage(
       "Akun anak ini gagal dihapus. Silakan coba lagi.",
     ),
@@ -3057,9 +3075,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "sat": MessageLookupByLibrary.simpleMessage("SAB"),
     "save": MessageLookupByLibrary.simpleMessage("Simpan"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Simpan perubahan"),
-    "saveForName": m253,
+    "saveForName": m256,
     "saveMyLook": MessageLookupByLibrary.simpleMessage("Simpan gayaku!"),
-    "savedForName": m254,
+    "savedForName": m257,
     "scopeEveryone": MessageLookupByLibrary.simpleMessage("Semua"),
     "screenTime": MessageLookupByLibrary.simpleMessage("Waktu layar"),
     "screenTimeCap": MessageLookupByLibrary.simpleMessage("Waktu layar harian"),
@@ -3074,7 +3092,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "seeAllRewards": MessageLookupByLibrary.simpleMessage("Lihat semua"),
     "selectLanguage": MessageLookupByLibrary.simpleMessage("Pilih bahasa"),
-    "sendCodeToPhone": m255,
+    "sendCodeToPhone": m258,
     "sendWish": MessageLookupByLibrary.simpleMessage("Kirim permintaan"),
     "sentForApproval": MessageLookupByLibrary.simpleMessage(
       "Dikirim untuk disetujui",
@@ -3082,7 +3100,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "separateSpaceBody": MessageLookupByLibrary.simpleMessage(
       "Ponsel anak Anda punya folder aman, ruang pribadi, profil kerja, atau aplikasi ganda. Safini tidak bisa melihat atau membatasi aplikasi di sana.",
     ),
-    "separateSpaceTime": m256,
+    "separateSpaceTime": m259,
     "separateSpaceTitle": MessageLookupByLibrary.simpleMessage(
       "Aplikasi di ruang terpisah tidak dibatasi",
     ),
@@ -3116,7 +3134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shareInviteLink": MessageLookupByLibrary.simpleMessage(
       "Bagikan tautan undangan",
     ),
-    "showAllAppsCount": m257,
+    "showAllAppsCount": m260,
     "showFewerApps": MessageLookupByLibrary.simpleMessage(
       "Tampilkan lebih sedikit",
     ),
@@ -3141,13 +3159,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Permintaan ini sudah berakhir. Minta lagi kalau masih perlu keluar.",
     ),
     "signoutKeep": MessageLookupByLibrary.simpleMessage("Tetap masuk"),
-    "signoutReviewMeta": m258,
-    "signoutReviewTitle": m259,
+    "signoutReviewMeta": m261,
+    "signoutReviewTitle": m262,
     "signoutTypeCode": MessageLookupByLibrary.simpleMessage(
       "Atau ketik kode dari orang tuamu",
     ),
     "signoutWaiting": MessageLookupByLibrary.simpleMessage("Menunggu jawaban…"),
-    "signoutWrongCode": m260,
+    "signoutWrongCode": m263,
     "snowAwayBody": MessageLookupByLibrary.simpleMessage(
       "Fini tertimbun salju",
     ),
@@ -3218,7 +3236,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskChessSub": MessageLookupByLibrary.simpleMessage("Kuasai papan catur"),
     "taskChessTitle": MessageLookupByLibrary.simpleMessage("Les catur"),
-    "taskCount": m261,
+    "taskCount": m264,
     "taskCreatedMessage": MessageLookupByLibrary.simpleMessage("Tugas dibuat!"),
     "taskDeletedMessage": MessageLookupByLibrary.simpleMessage(
       "Tugas dihapus.",
@@ -3246,10 +3264,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskFiniNoSignals": MessageLookupByLibrary.simpleMessage(
       "Fini: tidak ada waktu aplikasi atau foto untuk diperiksa hari ini",
     ),
-    "taskFiniSawApp": m262,
-    "taskFiniSawPhoto": m263,
+    "taskFiniSawApp": m265,
+    "taskFiniSawPhoto": m266,
     "taskFiniUndo": MessageLookupByLibrary.simpleMessage("Urungkan"),
-    "taskGroupSummary": m264,
+    "taskGroupSummary": m267,
     "taskIdeaBrushTeethDetails": MessageLookupByLibrary.simpleMessage(
       "Sikat gigi dua menit setelah bangun, lalu kirim foto.",
     ),
@@ -3358,7 +3376,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "taskRoomSub": MessageLookupByLibrary.simpleMessage("Tugas harian"),
     "taskRoomTitle": MessageLookupByLibrary.simpleMessage("Rapikan kamarmu"),
-    "taskScopeLine": m265,
+    "taskScopeLine": m268,
     "taskStepsSub": MessageLookupByLibrary.simpleMessage("Terus bergerak!"),
     "taskStepsTitle": MessageLookupByLibrary.simpleMessage(
       "Jalan 5.000 langkah",
@@ -3373,7 +3391,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tasks": MessageLookupByLibrary.simpleMessage("Tugas"),
     "tasksAndRewards": MessageLookupByLibrary.simpleMessage("Tugas & hadiah"),
-    "tasksLeftCoinsOnTable": m266,
+    "tasksLeftCoinsOnTable": m269,
     "theirNote": MessageLookupByLibrary.simpleMessage("Catatannya"),
     "theyInstallSafini": MessageLookupByLibrary.simpleMessage(
       "Pasang Safini, masuk, lalu masukkan kode ini.",
@@ -3381,8 +3399,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "thisWeek": MessageLookupByLibrary.simpleMessage("Minggu ini"),
     "thu": MessageLookupByLibrary.simpleMessage("KAM"),
     "timeCoins": MessageLookupByLibrary.simpleMessage("Koin Waktu"),
-    "timeLeft": m267,
-    "timeUsed": m268,
+    "timeLeft": m270,
+    "timeUsed": m271,
     "tip1": MessageLookupByLibrary.simpleMessage(
       "Beri tugas bermakna yang mengajarkan tanggung jawab",
     ),
@@ -3398,7 +3416,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tipsForParents": MessageLookupByLibrary.simpleMessage(
       "Tips untuk orang tua",
     ),
-    "toGo": m269,
+    "toGo": m272,
     "todayOffline": MessageLookupByLibrary.simpleMessage("Tidak ada koneksi"),
     "todayOfflineBody": MessageLookupByLibrary.simpleMessage(
       "Tugasmu muncul saat kamu online. Tarik ke bawah untuk coba lagi.",
@@ -3470,20 +3488,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "tourParentTodayTitle": MessageLookupByLibrary.simpleMessage("Hari ini"),
     "tourReplay": MessageLookupByLibrary.simpleMessage("Tampilkan tips lagi"),
     "tourSkip": MessageLookupByLibrary.simpleMessage("Lewati tur"),
-    "tourStep": m270,
+    "tourStep": m273,
     "trialNoPayment": MessageLookupByLibrary.simpleMessage(
       "Tidak ada pembayaran sekarang",
     ),
-    "trialRemindBody": m271,
+    "trialRemindBody": m274,
     "trialRemindEnds": MessageLookupByLibrary.simpleMessage(
       "Uji coba segera berakhir",
     ),
-    "trialRemindEndsSub": m272,
+    "trialRemindEndsSub": m275,
     "trialRemindReport": MessageLookupByLibrary.simpleMessage("Laporan Minggu"),
     "trialRemindReportSub": MessageLookupByLibrary.simpleMessage(
       "Seminggu, per target",
     ),
-    "trialRemindTasks": m273,
+    "trialRemindTasks": m276,
     "trialRemindTasksSub": MessageLookupByLibrary.simpleMessage(
       "Setujui tugas sekali ketuk",
     ),
@@ -3493,7 +3511,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "trialThenAllow": MessageLookupByLibrary.simpleMessage(
       "Lalu ketuk Izinkan",
     ),
-    "trialTryBody": m274,
+    "trialTryBody": m277,
     "trialTryTitle": MessageLookupByLibrary.simpleMessage(
       "Kami ingin Anda mencoba Safini Pro gratis",
     ),
@@ -3506,7 +3524,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "typeCodeFromParent": MessageLookupByLibrary.simpleMessage(
       "Ketik kode dari orang tuamu",
     ),
-    "typeItOnPhone": m275,
+    "typeItOnPhone": m278,
     "unitHour": MessageLookupByLibrary.simpleMessage("j"),
     "unitMinute": MessageLookupByLibrary.simpleMessage("m"),
     "unlockExtraTime": MessageLookupByLibrary.simpleMessage(
@@ -3528,11 +3546,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
       "Pembaruan tersedia",
     ),
-    "usedLimit": m276,
-    "usedNoLimit": m277,
-    "usedOfLimit": m278,
-    "usedOfLimitOver": m279,
-    "usedTodayShort": m280,
+    "usedLimit": m279,
+    "usedNoLimit": m280,
+    "usedOfLimit": m281,
+    "usedOfLimitOver": m282,
+    "usedTodayShort": m283,
     "uzbek": MessageLookupByLibrary.simpleMessage("Uzbek"),
     "viewAsKid": MessageLookupByLibrary.simpleMessage("Lihat sebagai anak"),
     "viewPhoto": MessageLookupByLibrary.simpleMessage("Lihat foto"),
@@ -3545,12 +3563,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "voicePlaybackFailed": MessageLookupByLibrary.simpleMessage(
       "Pesan suara tidak bisa diputar.",
     ),
-    "voiceSecondsLeft": m281,
-    "waitingCount": m282,
+    "voiceSecondsLeft": m284,
+    "waitingCount": m285,
     "waitingForParentCheck": MessageLookupByLibrary.simpleMessage(
       "Menunggu dicek orang tuamu",
     ),
-    "waitingForPhone": m283,
+    "waitingForPhone": m286,
     "wearLabel": MessageLookupByLibrary.simpleMessage("Pakai"),
     "wed": MessageLookupByLibrary.simpleMessage("RAB"),
     "weekdayFri": MessageLookupByLibrary.simpleMessage("Jum"),
@@ -3590,15 +3608,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "winStreakNote": MessageLookupByLibrary.simpleMessage(
       "Tugas selesai setiap hari",
     ),
-    "winStreakUnit": m284,
-    "winWeekNote": m285,
-    "winWeekUnit": m286,
+    "winStreakUnit": m287,
+    "winWeekNote": m288,
+    "winWeekUnit": m289,
     "wishForSomething": MessageLookupByLibrary.simpleMessage("Buat permintaan"),
     "wishLabel": MessageLookupByLibrary.simpleMessage("Keinginan"),
     "wishNameHint": MessageLookupByLibrary.simpleMessage("Bola sepak"),
     "wishPriceLabel": MessageLookupByLibrary.simpleMessage("Nilai"),
-    "wishReviewBody": m287,
-    "wishReviewTitle": m288,
+    "wishReviewBody": m290,
+    "wishReviewTitle": m291,
     "wishSent": MessageLookupByLibrary.simpleMessage(
       "Permintaan terkirim. Orang tuamu akan melihatnya.",
     ),
@@ -3609,10 +3627,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Apa yang kamu inginkan?",
     ),
     "wornLabel": MessageLookupByLibrary.simpleMessage("Dipakai"),
-    "worthCoins": m289,
-    "yearsOld": m290,
-    "youNeedMoreCoins": m291,
-    "youSuffix": m292,
+    "worthCoins": m292,
+    "yearsOld": m293,
+    "youNeedMoreCoins": m294,
+    "youSuffix": m295,
     "yourAccount": MessageLookupByLibrary.simpleMessage("Akun Anda"),
     "yourAvatar": MessageLookupByLibrary.simpleMessage("Avatarmu"),
     "yourChildren": MessageLookupByLibrary.simpleMessage("ANAK ANDA"),

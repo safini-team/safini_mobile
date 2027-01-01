@@ -1545,5 +1545,14 @@
   "whereIsCodeBody": "Pide a tu madre o padre que abra Safini → Familia → Añadir hijo. Apunta la cámara al código QR o escribe el código de 4 caracteres, como K7PW.",
   "gotIt": "Entendido",
   "pairScanWithCamera": "Abre la cámara del teléfono de tu hijo y apunta al código",
-  "pairOrTypeCode": "o escribe el código"
+  "pairOrTypeCode": "o escribe el código",
+  "pauseNow": "Pausa ahora",
+  "pauseUntil": "En pausa hasta las {time}",
+  "pauseOnBody": "{name}: las apps están cerradas. Llamadas y mensajes funcionan.",
+  "pauseEnd": "Terminar la pausa",
+  "pauseSheetTitle": "{name}: ¿cuánto dura la pausa?",
+  "pauseSheetBody": "Todas las apps se cierran al momento. Llamadas y mensajes siguen funcionando.",
+  "pause30": "30 minutos",
+  "pause60": "1 hora",
+  "pause120": "2 horas"
 }

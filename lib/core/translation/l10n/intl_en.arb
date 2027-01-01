@@ -1804,5 +1804,14 @@
   "whereIsCodeBody": "Ask a parent to open Safini → Family → Add child. Point your camera at the QR code there, or type the 4-character code, like K7PW.",
   "gotIt": "Got it",
   "pairScanWithCamera": "Open the camera on your child's phone and point it at the code",
-  "pairOrTypeCode": "or type the code"
+  "pairOrTypeCode": "or type the code",
+  "pauseNow": "Pause now",
+  "pauseUntil": "Paused until {time}",
+  "pauseOnBody": "{name}'s apps are closed. Calls and messages still work.",
+  "pauseEnd": "End the pause",
+  "pauseSheetTitle": "How long should {name} take a break?",
+  "pauseSheetBody": "All apps close right away. Calls and messages still work.",
+  "pause30": "30 minutes",
+  "pause60": "1 hour",
+  "pause120": "2 hours"
 }

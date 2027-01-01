@@ -103,6 +103,7 @@ class ApiConst {
       '/v1/children/$childId/safe-zones/$zoneId';
   static String childEnforcementStatus(String childId) =>
       '/v1/children/$childId/enforcement/status';
+  static String childPause(String childId) => '/v1/children/$childId/pause';
   static String childStore(String childId) => '/v1/children/$childId/store';
   static String redeemAppTime(String childId) =>
       '/v1/children/$childId/redemptions/app-time';

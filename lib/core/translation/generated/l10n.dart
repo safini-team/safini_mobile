@@ -13926,6 +13926,71 @@ class S {
       args: [],
     );
   }
+
+  /// `Pause now`
+  String get pauseNow {
+    return Intl.message('Pause now', name: 'pauseNow', desc: '', args: []);
+  }
+
+  /// `Paused until {time}`
+  String pauseUntil(Object time) {
+    return Intl.message(
+      'Paused until $time',
+      name: 'pauseUntil',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `{name}'s apps are closed. Calls and messages still work.`
+  String pauseOnBody(Object name) {
+    return Intl.message(
+      '$name\'s apps are closed. Calls and messages still work.',
+      name: 'pauseOnBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `End the pause`
+  String get pauseEnd {
+    return Intl.message('End the pause', name: 'pauseEnd', desc: '', args: []);
+  }
+
+  /// `How long should {name} take a break?`
+  String pauseSheetTitle(Object name) {
+    return Intl.message(
+      'How long should $name take a break?',
+      name: 'pauseSheetTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `All apps close right away. Calls and messages still work.`
+  String get pauseSheetBody {
+    return Intl.message(
+      'All apps close right away. Calls and messages still work.',
+      name: 'pauseSheetBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `30 minutes`
+  String get pause30 {
+    return Intl.message('30 minutes', name: 'pause30', desc: '', args: []);
+  }
+
+  /// `1 hour`
+  String get pause60 {
+    return Intl.message('1 hour', name: 'pause60', desc: '', args: []);
+  }
+
+  /// `2 hours`
+  String get pause120 {
+    return Intl.message('2 hours', name: 'pause120', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

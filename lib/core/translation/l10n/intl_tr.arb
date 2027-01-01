@@ -1545,5 +1545,14 @@
   "whereIsCodeBody": "Annenden ya da babandan Safini'yi açıp Aile → Çocuk ekle'ye dokunmasını iste. Oradaki QR koda kamerayı doğrult ya da 4 karakterlik kodu yaz, örneğin K7PW.",
   "gotIt": "Anladım",
   "pairScanWithCamera": "Çocuğunuzun telefonunda kamerayı açıp koda doğrultun",
-  "pairOrTypeCode": "ya da kodu yazın"
+  "pairOrTypeCode": "ya da kodu yazın",
+  "pauseNow": "Şimdi mola",
+  "pauseUntil": "Mola: {time} saatine kadar",
+  "pauseOnBody": "{name}: uygulamalar kapalı. Aramalar ve mesajlar çalışır.",
+  "pauseEnd": "Molayı bitir",
+  "pauseSheetTitle": "{name}: mola ne kadar sürsün?",
+  "pauseSheetBody": "Tüm uygulamalar hemen kapanır. Aramalar ve mesajlar açık kalır.",
+  "pause30": "30 dakika",
+  "pause60": "1 saat",
+  "pause120": "2 saat"
 }

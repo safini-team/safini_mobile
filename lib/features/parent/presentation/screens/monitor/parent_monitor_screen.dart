@@ -1,4 +1,5 @@
 import 'package:safini/features/closed_mode/closed_mode_today.dart';
+import 'package:safini/features/pause/pause_today.dart';
 import 'package:safini/features/parent/presentation/widgets/family/open_add_child.dart';
 import 'package:safini/features/parent/presentation/cubit/home/home_state.dart';
 import 'dart:async';
@@ -297,6 +298,10 @@ class _ParentMonitorView extends StatelessWidget {
                           hasLimit:
                               state.appLimits.isNotEmpty ||
                               (state.screenTime.limitMinutes ?? 0) > 0,
+                        ),
+                        PauseTodayHost(
+                          childId: state.selectedChild?.id,
+                          childName: state.selectedChild?.nickname ?? '',
                         ),
                         ClosedModeTodayHost(
                           childId: state.selectedChild?.id,

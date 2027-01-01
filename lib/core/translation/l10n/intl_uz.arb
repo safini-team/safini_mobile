@@ -1583,5 +1583,14 @@
   "whereIsCodeBody": "Ota-onangdan Safini’ni ochib, «Oila» → «Farzand qoʻshish»ni bosishini so‘ra. U yerdagi QR-kodga kamerani qarat yoki 4 belgili kodni kirit, masalan K7PW.",
   "gotIt": "Tushunarli",
   "pairScanWithCamera": "Farzandingiz telefonida kamerani ochib, kodga qarating",
-  "pairOrTypeCode": "yoki kodni kiriting"
+  "pairOrTypeCode": "yoki kodni kiriting",
+  "pauseNow": "Hozir pauza",
+  "pauseUntil": "Pauza {time} gacha",
+  "pauseOnBody": "{name}: ilovalar yopiq. Qo‘ng‘iroq va xabarlar ishlaydi.",
+  "pauseEnd": "Pauzani tugatish",
+  "pauseSheetTitle": "{name}: qancha vaqt pauza?",
+  "pauseSheetBody": "Barcha ilovalar darhol yopiladi. Qo‘ng‘iroq va xabarlar qoladi.",
+  "pause30": "30 daqiqa",
+  "pause60": "1 soat",
+  "pause120": "2 soat"
 }

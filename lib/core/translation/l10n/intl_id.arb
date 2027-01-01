@@ -1545,5 +1545,14 @@
   "whereIsCodeBody": "Minta orang tua membuka Safini → Keluarga → Tambah anak. Arahkan kamera ke kode QR di sana atau ketik kode 4 karakter, misalnya K7PW.",
   "gotIt": "Mengerti",
   "pairScanWithCamera": "Buka kamera di ponsel anak dan arahkan ke kode",
-  "pairOrTypeCode": "atau ketik kodenya"
+  "pairOrTypeCode": "atau ketik kodenya",
+  "pauseNow": "Jeda sekarang",
+  "pauseUntil": "Jeda sampai {time}",
+  "pauseOnBody": "{name}: aplikasi ditutup. Telepon dan pesan tetap bisa.",
+  "pauseEnd": "Akhiri jeda",
+  "pauseSheetTitle": "{name}: jeda berapa lama?",
+  "pauseSheetBody": "Semua aplikasi langsung ditutup. Telepon dan pesan tetap bisa.",
+  "pause30": "30 menit",
+  "pause60": "1 jam",
+  "pause120": "2 jam"
 }
