@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:safini/features/onboarding/first_run_tour.dart'
     show TourTargets;
 import 'package:safini/core/theme/app_colors.dart';
@@ -11,8 +12,10 @@ import 'package:safini/core/utils/child_avatar_look.dart';
 import 'package:safini/core/utils/qa_ids.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/models/domain/models/device_usage.dart';
+import 'package:safini/features/models/domain/models/phone_status.dart';
 import 'package:safini/features/models/presentation/widgets/app_time_list.dart';
 import 'package:safini/features/models/presentation/widgets/week_bars.dart';
+import 'package:safini/features/onboarding/fini.dart' show FiniPose;
 
 /// One kid in the scope strip.
 class TodayKid {
@@ -119,6 +122,9 @@ class ParentTodayData {
     required this.apps,
     this.streakDays,
     this.week,
+    this.quietReason,
+    this.quietSince,
+    this.kidIsGirl = false,
     this.remainingMinutes,
     this.nextResetAt,
   });
@@ -136,6 +142,16 @@ class ParentTodayData {
   final int coins;
   final List<TodayReview> reviews;
   final List<TodayApp> apps;
+
+  /// Why [apps] is empty, so Today says it instead of leaving a blank page.
+  /// Null when the reason is not known.
+  final QuietReason? quietReason;
+
+  /// When the phone last reported in, for [QuietReason.lostContact].
+  final DateTime? quietSince;
+
+  /// Picks the verb form in the languages that need it.
+  final bool kidIsGirl;
 
   /// Null, or no minutes in it, and the section is not shown.
   final TodayWeek? week;
@@ -320,6 +336,19 @@ class ParentTodayView extends StatelessWidget {
                 0,
               ),
               child: _IosUsageSoon(onOpenLimits: onOpenLimits),
+            ),
+          ),
+        if (data.quietReason case final reason?
+            when data.usageAvailable && data.apps.isEmpty)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.gutter,
+                24,
+                AppSpacing.gutter,
+                0,
+              ),
+              child: _QuietPhone(data: data, reason: reason),
             ),
           ),
         if (data.apps.isNotEmpty) ...[
@@ -552,6 +581,79 @@ class _IosUsageSoon extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Fini in place of the app list, with the real reason there is none.
+class _QuietPhone extends StatelessWidget {
+  const _QuietPhone({required this.data, required this.reason});
+
+  final ParentTodayData data;
+  final QuietReason reason;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final name = data.kidName;
+    final since = data.quietSince;
+    final (pose, title, body) = switch (reason) {
+      QuietReason.notUsed => (
+        FiniPose.relax,
+        data.kidIsGirl ? s.quietNotUsedGirl(name) : s.quietNotUsed(name),
+        null,
+      ),
+      QuietReason.lostContact => (
+        FiniPose.oops,
+        s.quietLost(name),
+        since == null
+            ? s.quietLostBody
+            : '${s.mapOffline(_when(context, since))}. ${s.quietLostBody}',
+      ),
+      QuietReason.signedOut => (
+        FiniPose.oops,
+        s.quietSignedOut(name),
+        s.quietSignedOutBody,
+      ),
+      QuietReason.notConnected => (
+        FiniPose.kidPhone,
+        s.quietNotConnected(name),
+        s.quietNotConnectedBody,
+      ),
+      QuietReason.noAccess => (
+        FiniPose.oops,
+        s.quietNoAccess(name),
+        s.quietNoAccessBody,
+      ),
+    };
+    return DsCard(
+      key: ValueKey('today-quiet-${reason.name}'),
+      child: Row(
+        children: [
+          Image.asset(pose.asset, height: 72),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: AppText.rowTitleLg),
+                if (body != null) ...[
+                  const SizedBox(height: 6),
+                  Text(body, style: AppText.meta),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// "14:05" today, "12 Nov 14:05" before that, like the map.
+  static String _when(BuildContext context, DateTime at) {
+    final locale = Localizations.localeOf(context).toString();
+    return DateUtils.isSameDay(at, DateTime.now())
+        ? DateFormat.Hm(locale).format(at)
+        : DateFormat.MMMd(locale).add_Hm().format(at);
   }
 }
 

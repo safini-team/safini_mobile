@@ -7,6 +7,7 @@ import 'package:safini/features/models/data/services/device_usage_service.dart';
 import 'package:safini/features/models/domain/controllers/task_controller.dart';
 import 'package:safini/features/models/domain/models/device_usage.dart';
 import 'package:safini/features/models/domain/models/family_model.dart';
+import 'package:safini/features/models/domain/models/phone_status.dart';
 import 'package:safini/features/parent/domain/models/child_app_usage_model.dart';
 import 'package:safini/features/parent/domain/models/parent_tasks_response_model.dart';
 import 'package:safini/features/parent/domain/repositories/i_parent_app_usage_repository.dart';
@@ -79,6 +80,9 @@ class _Usage extends Fake implements IParentAppUsageRepository {
 }
 
 class _DeviceUsage extends Fake implements DeviceUsageService {
+  @override
+  Future<PhoneStatus?> fetchPhoneStatus(String childId) async => null;
+
   Completer<Either<Failure, WeekUsage>>? week;
 
   @override
