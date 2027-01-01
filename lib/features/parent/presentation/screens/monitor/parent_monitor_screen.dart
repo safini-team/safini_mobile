@@ -232,7 +232,11 @@ class _ParentMonitorView extends StatelessWidget {
                       child != null
                   ? () => _openMap(context, child.id, child.nickname)
                   : null;
-              return ParentTodayView(
+              return PauseTodayHost(
+                childId: child?.id,
+                childName: child?.nickname ?? '',
+                builder: (context, pauseCard, pauseButton) => ParentTodayView(
+              screenTimeAction: pauseButton,
               reviewKey: reviewKey,
               data: data,
               onSelectKid: (index) => context
@@ -293,10 +297,7 @@ class _ParentMonitorView extends StatelessWidget {
                               state.appLimits.isNotEmpty ||
                               (state.screenTime.limitMinutes ?? 0) > 0,
                         ),
-                        PauseTodayHost(
-                          childId: state.selectedChild?.id,
-                          childName: state.selectedChild?.nickname ?? '',
-                        ),
+                        pauseCard,
                         PlacesTodayHost(
                           childId: child?.id,
                           childName: child?.nickname ?? '',
@@ -321,7 +322,8 @@ class _ParentMonitorView extends StatelessWidget {
                 tasks: context.read<ParentTasksCubit>(),
                 signouts: context.read<SignoutAsksCubit>(),
               ),
-            );
+                ),
+              );
             },
           );
         },
@@ -642,6 +644,7 @@ class _ParentMonitorView extends StatelessWidget {
       selectedIndex: state.selectedIndex,
       kidName: child?.nickname ?? '',
       usedMinutes: state.screenTime.usedMinutes,
+      deviceMinutes: device?.totalMinutes,
       limitMinutes: state.screenTime.limitMinutes,
       remainingMinutes: state.screenTime.remainingMinutes,
       nextResetAt: state.screenTime.nextResetAt,

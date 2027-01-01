@@ -273,7 +273,6 @@ class ParentLimitsView extends StatelessWidget {
                         for (final pool in data.pools) _PoolRow(pool: pool),
                       ],
                     ),
-                    DsFootnote(s.limitsPoolsNote),
                   ],
                 ),
               ),

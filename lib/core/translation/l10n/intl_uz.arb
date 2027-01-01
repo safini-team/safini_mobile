@@ -1177,7 +1177,6 @@
   "goalJumpNow": "Hoziroq {target}",
   "goalJumpNote": "Qolgan bosqichlarni oʻtkazib yuboradi. Dastlabki kunlarda norozilik boʻlishi mumkin.",
   "limitsPools": "Fini byudjetlari",
-  "limitsPoolsNote": "Guruhdagi barcha ilovalar uchun bitta umumiy limit. Yangi oʻyin Fini uni koʻrgan kuni qoʻshiladi.",
   "poolUsedOf": "Bugun {limit} dan {used}",
   "poolUsedUp": "Bugungi {limit} tugadi",
   "planLineStart": "Kuzatuvdan keyin reja kuniga {to} dan boshlandi.",
@@ -1584,7 +1583,6 @@
   "gotIt": "Tushunarli",
   "pairScanWithCamera": "Farzandingiz telefonida kamerani ochib, kodga qarating",
   "pairOrTypeCode": "yoki kodni kiriting",
-  "pauseNow": "Hozir pauza",
   "pauseUntil": "Pauza {time} gacha",
   "pauseOnBody": "{name}: ilovalar yopiq. Qo‘ng‘iroq va xabarlar ishlaydi.",
   "pauseEnd": "Pauzani tugatish",
@@ -1600,5 +1598,9 @@
   "mapPlaceHere": "Shu joyni tanlash",
   "mapPlaceMove": "Belgi kerakli joyga tushishi uchun xaritani suring.",
   "freeLimitPlaces": "Bepul tarifda har bir farzand uchun bitta joy bor. Safini Pro bilan 10 tagacha qoʻshish mumkin.",
-  "proFeaturePlaces": "Xaritada bitta emas, 10 tagacha joy"
+  "proFeaturePlaces": "Xaritada bitta emas, 10 tagacha joy",
+  "screenTimeAllApps": "Bugun barcha ilovalarda",
+  "limitCounted": "Limit hisobiga",
+  "pauseShort": "Pauza",
+  "mapZoneDeleteAsk": "“{name}” oʻchirilsinmi?"
 }

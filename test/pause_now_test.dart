@@ -55,7 +55,13 @@ Future<void> _show(WidgetTester tester, _Api api) async {
       ],
       supportedLocales: S.delegate.supportedLocales,
       home: Scaffold(
-        body: PauseTodayHost(childId: 'kid', childName: 'Umar', cubit: cubit),
+        body: PauseTodayHost(
+          childId: 'kid',
+          childName: 'Umar',
+          cubit: cubit,
+          builder: (context, card, button) =>
+              Column(children: [card, const SizedBox(height: 80), ?button]),
+        ),
       ),
     ),
   );

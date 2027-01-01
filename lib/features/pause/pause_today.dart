@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safini/core/di/injection.dart';
 import 'package:safini/core/theme/app_colors.dart';
 import 'package:safini/core/theme/app_motion.dart';
+import 'package:safini/core/theme/app_radius.dart';
 import 'package:safini/core/theme/app_spacing.dart';
 import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
@@ -13,18 +14,26 @@ import 'package:safini/features/closed_mode/closed_mode_today.dart';
 import 'package:safini/features/onboarding/fini.dart';
 import 'package:safini/features/pause/child_pause.dart';
 
-/// "Pause now" on Today, for the selected child. Nothing at all until the
-/// server says the child's phone can be paused.
+/// Builds Today around the pause: [card] goes above the screen time while a
+/// pause is on, [button] inside it while one can be started.
+typedef PauseTodayBuilder =
+    Widget Function(BuildContext context, Widget card, Widget? button);
+
+/// "Pause" on Today, for the selected child. Nothing at all until the server
+/// says the child's phone can be paused.
 class PauseTodayHost extends StatefulWidget {
   const PauseTodayHost({
     super.key,
     required this.childId,
     required this.childName,
+    required this.builder,
     this.cubit,
   });
 
   final String? childId;
   final String childName;
+
+  final PauseTodayBuilder builder;
 
   /// For tests; the app builds its own.
   final ChildPauseCubit? cubit;
@@ -84,12 +93,11 @@ class _PauseTodayHostState extends State<PauseTodayHost> {
         builder: (context, state) {
           final pause = state.pause;
           final on = pause != null && pause.isOn(DateTime.now());
-          final shown = pause != null && (pause.available || on);
-          return AnimatedSize(
+          final card = AnimatedSize(
             duration: const Duration(milliseconds: 320),
             curve: AppMotion.spring,
             alignment: Alignment.topCenter,
-            child: !shown
+            child: !on
                 ? const SizedBox(width: double.infinity)
                 : Padding(
                     padding: const EdgeInsets.fromLTRB(
@@ -100,14 +108,74 @@ class _PauseTodayHostState extends State<PauseTodayHost> {
                     ),
                     child: PauseCard(
                       childName: widget.childName,
-                      until: on ? pause.until : null,
+                      until: pause.until ?? '',
                       busy: state.busy,
-                      onPause: _pause,
                       onResume: _resume,
                     ),
                   ),
           );
+          final button = on || pause == null || !pause.available
+              ? null
+              : PauseButton(busy: state.busy, onTap: _pause);
+          return widget.builder(context, card, button);
         },
+      ),
+    );
+  }
+}
+
+/// The white pill in the corner of the screen time card.
+class PauseButton extends StatelessWidget {
+  const PauseButton({super.key, required this.onTap, this.busy = false});
+
+  final VoidCallback onTap;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      child: Pressable(
+        key: const ValueKey('pause-start'),
+        onTap: busy ? null : onTap,
+        scale: 0.95,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 16, 8),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 22,
+                height: 22,
+                child: busy
+                    ? const Padding(
+                        padding: EdgeInsets.all(3),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.primary,
+                        ),
+                      )
+                    : const Icon(
+                        Icons.pause_rounded,
+                        size: 22,
+                        color: AppColors.primary,
+                      ),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                S.of(context).pauseShort,
+                style: AppText.rowTitleStrong.copyWith(
+                  color: AppColors.primary,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -118,36 +186,20 @@ class PauseCard extends StatelessWidget {
     super.key,
     required this.childName,
     required this.until,
-    required this.onPause,
     required this.onResume,
     this.busy = false,
   });
 
   final String childName;
 
-  /// HH:mm while the pause is on, null while it is not.
-  final String? until;
+  /// HH:mm.
+  final String until;
   final bool busy;
-  final VoidCallback onPause;
   final VoidCallback onResume;
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final until = this.until;
-    if (until == null) {
-      return DsPrimaryButton(
-        key: const ValueKey('pause-start'),
-        label: s.pauseNow,
-        icon: const Icon(
-          Icons.pause_rounded,
-          color: AppColors.textOnPrimary,
-          size: 22,
-        ),
-        busy: busy,
-        onTap: onPause,
-      );
-    }
     return DsCard(
       key: const ValueKey('pause-on'),
       child: Column(

@@ -1138,7 +1138,6 @@
   "goalJumpNow": "Langsung ke {target}",
   "goalJumpNote": "Melewati sisa tahapan. Mungkin ada penolakan di hari-hari awal.",
   "limitsPools": "Anggaran Fini",
-  "limitsPoolsNote": "Satu batas bersama untuk semua aplikasi di grup. Gim baru bergabung saat Fini melihatnya.",
   "poolUsedOf": "{used} dari {limit} hari ini",
   "poolUsedUp": "{limit} habis hari ini",
   "planLineStart": "Rencana dimulai dari {to} per hari, setelah pengamatan.",
@@ -1546,7 +1545,6 @@
   "gotIt": "Mengerti",
   "pairScanWithCamera": "Buka kamera di ponsel anak dan arahkan ke kode",
   "pairOrTypeCode": "atau ketik kodenya",
-  "pauseNow": "Jeda sekarang",
   "pauseUntil": "Jeda sampai {time}",
   "pauseOnBody": "{name}: aplikasi ditutup. Telepon dan pesan tetap bisa.",
   "pauseEnd": "Akhiri jeda",
@@ -1562,5 +1560,9 @@
   "mapPlaceHere": "Pilih tempat ini",
   "mapPlaceMove": "Geser peta sampai penanda berada di tempat yang tepat.",
   "freeLimitPlaces": "Paket gratis punya satu tempat per anak. Dengan Safini Pro bisa sampai 10.",
-  "proFeaturePlaces": "Sampai 10 tempat di peta, bukan hanya satu"
+  "proFeaturePlaces": "Sampai 10 tempat di peta, bukan hanya satu",
+  "screenTimeAllApps": "Hari ini di semua aplikasi",
+  "limitCounted": "Dihitung ke batas",
+  "pauseShort": "Jeda",
+  "mapZoneDeleteAsk": "Hapus “{name}”?"
 }

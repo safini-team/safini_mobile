@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:safini/features/onboarding/first_run_tour.dart'
@@ -113,6 +115,7 @@ class ParentTodayData {
     required this.selectedIndex,
     required this.kidName,
     required this.usedMinutes,
+    this.deviceMinutes,
     required this.limitMinutes,
     required this.topApp,
     required this.tasksDone,
@@ -132,7 +135,15 @@ class ParentTodayData {
   final List<TodayKid> kids;
   final int selectedIndex;
   final String kidName;
+  /// What the daily limit has counted: apps without a limit are not in it.
   final int usedMinutes;
+
+  /// Every app the child had open today. Null when the phone's report is
+  /// missing, and then the card shows [usedMinutes].
+  final int? deviceMinutes;
+
+  int get totalMinutes => math.max(deviceMinutes ?? 0, usedMinutes);
+
   final int? limitMinutes;
   final int? remainingMinutes;
   final DateTime? nextResetAt;
@@ -199,6 +210,7 @@ class ParentTodayView extends StatelessWidget {
     this.onDeclineReview,
     this.onRefresh,
     this.banner,
+    this.screenTimeAction,
     this.reviewKey,
   });
 
@@ -229,6 +241,9 @@ class ParentTodayView extends StatelessWidget {
   /// Above the screen-time card: the getting-started checklist while a new
   /// family sets up. It brings its own padding, so it can collapse to nothing.
   final Widget? banner;
+
+  /// In the corner of the screen-time card: the pause button.
+  final Widget? screenTimeAction;
   final GlobalKey? reviewKey;
 
   @override
@@ -286,7 +301,7 @@ class ParentTodayView extends StatelessWidget {
               AppSpacing.gutter,
               0,
             ),
-            child: _ScreenTimeCard(data: data),
+            child: _ScreenTimeCard(data: data, action: screenTimeAction),
           ),
         ),
         // Shown only while something waits: an empty "all caught up" card
@@ -657,122 +672,145 @@ class _QuietPhone extends StatelessWidget {
   }
 }
 
+/// The day at a glance: everything the child did on the phone on green, with
+/// Fini, then what the limit has counted of it, then tasks and coins.
 class _ScreenTimeCard extends StatelessWidget {
-  const _ScreenTimeCard({required this.data});
+  const _ScreenTimeCard({required this.data, this.action});
 
   final ParentTodayData data;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final hasLimit = data.limitMinutes != null;
-    final limit = data.limitMinutes ?? 0;
-    final used = data.usedMinutes;
-    final remaining =
-        data.remainingMinutes ?? (limit - used).clamp(0, limit).toInt();
-    final progress = !hasLimit
-        ? 0.0
-        : limit == 0
-        ? 1.0
-        : (used / limit).clamp(0.0, 1.0);
-    final String note;
-    if (!data.usageAvailable) {
-      note = s.budgetUsageUnknown;
-    } else if (hasLimit && remaining == 0) {
-      note = s.budgetNoFreeTime;
-    } else if (hasLimit) {
-      note = s.timeLeft(formatHm(s, remaining));
-    } else if (data.topApp.isNotEmpty) {
-      note = s.mostOfItIn(data.topApp);
-    } else {
-      note = '';
-    }
-
+    final known = data.usageAvailable && data.configurationAvailable;
+    final limit = data.limitMinutes;
+    final remaining = limit == null
+        ? null
+        : data.remainingMinutes ?? math.max(0, limit - data.usedMinutes);
     return DsCard(
       radius: AppRadius.feature,
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.zero,
+      clip: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(s.screenTime.toUpperCase(), style: AppText.overline),
-          const SizedBox(height: 8),
-          if (!data.configurationAvailable)
-            Text(s.budgetUnavailable, style: AppText.meta)
-          else ...[
-            // Wraps the "of 2 h" under the number on a small phone in a long
-            // language instead of running off the card.
-            Wrap(
-              spacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.end,
+          Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: AlignmentDirectional.topEnd,
+                end: AlignmentDirectional.bottomStart,
+                colors: [AppColors.success, AppColors.primary],
+              ),
+            ),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 14, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  data.usageAvailable ? formatHm(s, used) : '—',
-                  key: const ValueKey('today-screen-time'),
-                  style: AppText.title2.copyWith(
-                    fontSize: 32,
-                    letterSpacing: -0.8,
-                    color: AppColors.ink,
-                    fontFeatures: AppText.tabular,
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 44),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          s.screenTime,
+                          style: AppText.rowTitleStrong.copyWith(
+                            color: AppColors.textOnPrimary,
+                          ),
+                        ),
+                      ),
+                      ?action,
+                    ],
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 5),
-                  child: Text(
-                    hasLimit
-                        ? s.ofTotal(formatHm(s, limit))
-                        : s.noLimitLabel.toLowerCase(),
-                    style: AppText.meta,
-                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 6, bottom: 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                known ? formatHm(s, data.totalMinutes) : '—',
+                                key: const ValueKey('today-screen-time'),
+                                style: AppText.title1.copyWith(
+                                  fontSize: 44,
+                                  height: 1.1,
+                                  letterSpacing: -1.2,
+                                  color: AppColors.textOnPrimary,
+                                  fontFeatures: AppText.tabular,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              !data.configurationAvailable
+                                  ? s.budgetUnavailable
+                                  : !data.usageAvailable
+                                  ? s.budgetUsageUnknown
+                                  : s.screenTimeAllApps,
+                              style: AppText.meta.copyWith(
+                                color: AppColors.textOnPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    // Stands on the edge of the white half.
+                    Image.asset(
+                      (remaining == 0 ? FiniPose.wait : FiniPose.relax).asset,
+                      height: 96,
+                    ),
+                  ],
                 ),
               ],
             ),
-            if (hasLimit && data.usageAvailable) ...[
-              const SizedBox(height: 12),
-              DsProgressBar(progress: progress, height: 8),
-            ],
-            if (note.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              if (hasLimit && remaining > 0 && data.usageAvailable)
-                // What is left is what a parent looks for: a pill, not a
-                // grey line.
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Container(
-                    key: const ValueKey('today-time-left'),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryTint,
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                    ),
-                    child: Text(
-                      note,
-                      style: AppText.chip.copyWith(color: AppColors.primary),
-                    ),
-                  ),
-                )
-              else
-                Text(note, style: AppText.meta),
-            ],
-          ],
-          const SizedBox(height: 18),
-          const DsDivider(),
-          const SizedBox(height: 14),
-          IntrinsicHeight(
-            child: Row(
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Stat(
-                  value: '${data.tasksDone} ${s.ofTotal('${data.tasksTotal}')}',
-                  label: s.statTasksDone,
-                ),
-                const _StatDivider(),
-                _Stat(
-                  value: '${data.coins}',
-                  label: s.statCoins,
-                  valueColor: AppColors.primary,
-                  valueLeading: const DsCoinToken(size: 18),
+                if (known && limit != null && remaining != null) ...[
+                  _LimitLine(
+                    used: data.usedMinutes,
+                    limit: limit,
+                    remaining: remaining,
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _Stat(
+                        value:
+                            '${data.tasksDone} ${s.ofTotal('${data.tasksTotal}')}',
+                        label: s.statTasksDone,
+                        color: AppColors.successBg,
+                        valueColor: AppColors.primary,
+                        leading: const Icon(
+                          Icons.check_circle_rounded,
+                          size: 26,
+                          color: AppColors.success,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      _Stat(
+                        value: '${data.coins}',
+                        label: s.statCoins,
+                        color: AppColors.coinPillBg,
+                        valueColor: AppColors.coinPillFg,
+                        leading: const DsCoinToken(size: 26),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -783,72 +821,111 @@ class _ScreenTimeCard extends StatelessWidget {
   }
 }
 
+/// "Counted toward the limit: 20 m of 1 h", the bar, and what is left.
+class _LimitLine extends StatelessWidget {
+  const _LimitLine({
+    required this.used,
+    required this.limit,
+    required this.remaining,
+  });
+
+  final int used;
+  final int limit;
+  final int remaining;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final over = remaining == 0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: 8,
+          children: [
+            Text(s.limitCounted, style: AppText.meta),
+            Text(
+              '${formatHm(s, used)} ${s.ofTotal(formatHm(s, limit))}',
+              style: AppText.meta.copyWith(
+                color: AppColors.ink,
+                fontWeight: FontWeight.w700,
+                fontFeatures: AppText.tabular,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        DsProgressBar(
+          progress: limit == 0 ? 1 : (used / limit).clamp(0.0, 1.0),
+          height: 10,
+          color: over ? AppColors.danger : AppColors.success,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          over ? s.budgetNoFreeTime : s.timeLeft(formatHm(s, remaining)),
+          key: const ValueKey('today-time-left'),
+          style: AppText.rowTitleStrong.copyWith(
+            color: over ? AppColors.danger : AppColors.primary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A tinted half of the card's last row.
 class _Stat extends StatelessWidget {
   const _Stat({
     required this.value,
     required this.label,
-    this.valueColor = AppColors.ink,
-    this.valueLeading,
+    required this.color,
+    required this.valueColor,
+    required this.leading,
   });
 
   final String value;
   final String label;
+  final Color color;
   final Color valueColor;
-  final Widget? valueLeading;
+  final Widget leading;
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            width: double.infinity,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(AppRadius.control),
+        ),
+        child: Row(
+          children: [
+            leading,
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (valueLeading != null) ...[
-                    valueLeading!,
-                    const SizedBox(width: 6),
-                  ],
-                  Text(
-                    value,
-                    style: TextStyle(
-                      fontSize: 19,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.285,
-                      height: 1.15,
-                      color: valueColor,
-                      fontFeatures: AppText.tabular,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      value,
+                      style: AppText.rowTitleLg.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: valueColor,
+                        fontFeatures: AppText.tabular,
+                      ),
                     ),
                   ),
+                  Text(label, style: AppText.caption),
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 2),
-          Text(label, style: AppText.caption),
-        ],
+          ],
+        ),
       ),
-    );
-  }
-}
-
-/// The 1px vertical rule between stat cells, with the design's 16px lead-in on
-/// the cell that follows it.
-class _StatDivider extends StatelessWidget {
-  const _StatDivider();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 1,
-      margin: const EdgeInsets.only(right: 16),
-      color: AppColors.divider,
     );
   }
 }

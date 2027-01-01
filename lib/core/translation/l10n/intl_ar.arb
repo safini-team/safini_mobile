@@ -1138,7 +1138,6 @@
   "goalJumpNow": "انتقل إلى {target} الآن",
   "goalJumpNote": "يتخطى بقية الخطوات. توقّع بعض الاعتراض في الأيام الأولى.",
   "limitsPools": "أرصدة Fini",
-  "limitsPoolsNote": "حد مشترك واحد لكل تطبيقات المجموعة. تنضم اللعبة الجديدة يوم يراها Fini.",
   "poolUsedOf": "{used} من {limit} اليوم",
   "poolUsedUp": "نفد {limit} اليوم",
   "planLineStart": "بدأت الخطة عند {to} يوميًا بعد المراقبة.",
@@ -1546,7 +1545,6 @@
   "gotIt": "فهمت",
   "pairScanWithCamera": "افتح الكاميرا على هاتف طفلك ووجّهها إلى الرمز",
   "pairOrTypeCode": "أو اكتب الرمز",
-  "pauseNow": "إيقاف مؤقت الآن",
   "pauseUntil": "متوقف حتى {time}",
   "pauseOnBody": "{name}: التطبيقات مغلقة. المكالمات والرسائل تعمل.",
   "pauseEnd": "إنهاء الإيقاف",
@@ -1562,5 +1560,9 @@
   "mapPlaceHere": "اختيار هذا المكان",
   "mapPlaceMove": "حرّك الخريطة حتى تصبح العلامة على المكان الصحيح.",
   "freeLimitPlaces": "الخطة المجانية فيها مكان واحد لكل طفل. مع Safini Pro حتى 10 أماكن.",
-  "proFeaturePlaces": "حتى 10 أماكن على الخريطة بدل مكان واحد"
+  "proFeaturePlaces": "حتى 10 أماكن على الخريطة بدل مكان واحد",
+  "screenTimeAllApps": "اليوم في كل التطبيقات",
+  "limitCounted": "المحسوب من الحد",
+  "pauseShort": "إيقاف مؤقت",
+  "mapZoneDeleteAsk": "حذف «{name}»؟"
 }

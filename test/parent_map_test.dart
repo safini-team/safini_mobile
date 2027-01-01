@@ -430,6 +430,35 @@ void main() {
       expect(find.byKey(const ValueKey('map-centre-pin')), findsNothing);
     });
 
+    testWidgets('a place is deleted from the list, after asking', (
+      tester,
+    ) async {
+      final service = FakeLocationService()
+        ..sharing = true
+        ..stored = [school];
+      await pumpMap(tester, service);
+      await tester.drag(find.text('Ali'), const Offset(0, -500));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('map-zone-remove-z1')));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete School?'), findsOneWidget);
+      expect(service.stored, hasLength(1));
+      await tester.tap(find.byKey(const ValueKey('map-zone-remove-yes')));
+      await tester.pumpAndSettle();
+      expect(service.stored, isEmpty);
+    });
+
+    testWidgets('the location button rides on the edge of the panel', (
+      tester,
+    ) async {
+      await pumpMap(tester, FakeLocationService()..sharing = true);
+      final button = find.byKey(const ValueKey('map-my-location'));
+      final resting = tester.getBottomLeft(button).dy;
+      await tester.drag(find.text('Ali'), const Offset(0, 120));
+      await tester.pumpAndSettle();
+      expect(tester.getBottomLeft(button).dy, greaterThan(resting + 60));
+    });
+
     testWidgets('choosing a place can be cancelled', (tester) async {
       final service = FakeLocationService()..sharing = true;
       await pumpMap(tester, service);

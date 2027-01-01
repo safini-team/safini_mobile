@@ -10518,6 +10518,207 @@
         }
       }
     },
+    "/v1/children/{child_id}/pause": {
+      "get": {
+        "tags": [
+          "pause"
+        ],
+        "summary": "Get Pause",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: whether the child's apps are paused now. `paused_until` is null when they are not; `until` is the same moment as HH:MM in the family's time zone. Frontend note: `available` is false when no Android phone is connected or the child is locked after Pro ended; hide the button then.",
+        "operationId": "get_pause_v1_children__child_id__pause_get",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "pause"
+        ],
+        "summary": "Start Pause",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: close every app on the child's phone for `minutes`, except phone, messages and settings. The phone is woken and closes them within seconds. A pause already on is replaced. Frontend note: 409 `phone_not_connected` or `pro_locked`.",
+        "operationId": "start_pause_v1_children__child_id__pause_put",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PauseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "pause"
+        ],
+        "summary": "End Pause",
+        "description": "Auth: a parent's Supabase bearer. Business requirement: end the pause early. Bedtime, limits and blocks stay as they are. Calling it with no pause on changes nothing.",
+        "operationId": "end_pause_v1_children__child_id__pause_delete",
+        "security": [
+          {
+            "SupabaseAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "child_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Child Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Database unavailable or request wait deadline exceeded. Retry reads after Retry-After; reconcile non-idempotent writes before replaying.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 1
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Service is temporarily unavailable."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/families/current/ai/task-suggestions": {
       "post": {
         "tags": [
@@ -14725,7 +14926,8 @@
               "today",
               "allow",
               "limit",
-              "block"
+              "block",
+              "no"
             ],
             "title": "Answer"
           },
@@ -16498,7 +16700,7 @@
               }
             ],
             "title": "Weekly Digest",
-            "description": "Sunday evening summary of each child's week."
+            "description": "Evening summaries: each child's day at 20:00, and the week on Sunday."
           },
           "phone_offline": {
             "anyOf": [
@@ -16578,6 +16780,22 @@
           "focus_area": "fitness",
           "prompt": "Suggest 3 quick after-school tasks for a 10-year-old."
         }
+      },
+      "PauseRequest": {
+        "properties": {
+          "minutes": {
+            "type": "integer",
+            "maximum": 720.0,
+            "minimum": 5.0,
+            "title": "Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "minutes"
+        ],
+        "title": "PauseRequest"
       },
       "PrizeAskRequest": {
         "properties": {

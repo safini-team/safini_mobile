@@ -9968,16 +9968,6 @@ class S {
     );
   }
 
-  /// `One shared limit for every app in the group. A new game joins the day Fini sees it.`
-  String get limitsPoolsNote {
-    return Intl.message(
-      'One shared limit for every app in the group. A new game joins the day Fini sees it.',
-      name: 'limitsPoolsNote',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `{used} of {limit} today`
   String poolUsedOf(Object used, Object limit) {
     return Intl.message(
@@ -13927,11 +13917,6 @@ class S {
     );
   }
 
-  /// `Pause now`
-  String get pauseNow {
-    return Intl.message('Pause now', name: 'pauseNow', desc: '', args: []);
-  }
-
   /// `Paused until {time}`
   String pauseUntil(Object time) {
     return Intl.message(
@@ -14064,6 +14049,41 @@ class S {
       name: 'proFeaturePlaces',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `Today, in every app`
+  String get screenTimeAllApps {
+    return Intl.message(
+      'Today, in every app',
+      name: 'screenTimeAllApps',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Counted toward the limit`
+  String get limitCounted {
+    return Intl.message(
+      'Counted toward the limit',
+      name: 'limitCounted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pause`
+  String get pauseShort {
+    return Intl.message('Pause', name: 'pauseShort', desc: '', args: []);
+  }
+
+  /// `Delete {name}?`
+  String mapZoneDeleteAsk(Object name) {
+    return Intl.message(
+      'Delete $name?',
+      name: 'mapZoneDeleteAsk',
+      desc: '',
+      args: [name],
     );
   }
 }

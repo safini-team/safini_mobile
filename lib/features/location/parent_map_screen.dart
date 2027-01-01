@@ -132,9 +132,15 @@ Future<(MyLocation, LatLng?)> locateThisPhone() async {
     }
     if (!await phone.hasLocationPermission()) return (MyLocation.denied, null);
   }
-  if (!await phone.isLocationEnabled()) return (MyLocation.off, null);
   try {
-    final here = await phone.currentLocation();
+    final wasOff = !await phone.isLocationEnabled();
+    if (wasOff && !await phone.turnOnLocation()) return (MyLocation.off, null);
+    var here = await phone.currentLocation();
+    // Just switched on, the phone needs a few seconds for its first fix.
+    for (var i = 0; wasOff && here == null && i < 8; i++) {
+      await Future<void>.delayed(const Duration(seconds: 1));
+      here = await phone.currentLocation();
+    }
     if (here == null) return (MyLocation.unknown, null);
     return (MyLocation.found, LatLng(here.lat, here.lng));
   } catch (_) {
@@ -199,6 +205,9 @@ class _ParentMapScreenState extends State<ParentMapScreen> {
   final ValueNotifier<LatLng?> _me = ValueNotifier(null);
   bool _locating = false;
 
+  /// How much of the screen the panel covers: the button rides on its edge.
+  final ValueNotifier<double> _panel = ValueNotifier(_Panel.resting);
+
   /// "Add a place": a pin stays in the middle while the map moves under it.
   bool _placing = false;
   LatLng? _centre;
@@ -223,6 +232,7 @@ class _ParentMapScreenState extends State<ParentMapScreen> {
   @override
   void dispose() {
     _me.dispose();
+    _panel.dispose();
     super.dispose();
   }
 
@@ -281,36 +291,28 @@ class _ParentMapScreenState extends State<ParentMapScreen> {
                       me: _me,
                     ),
               ),
-              // Above the panel's resting height, on the right.
-              Positioned(
-                right: 16,
-                bottom: MediaQuery.sizeOf(context).height * 0.38 + 12,
-                child: Semantics(
-                  button: true,
-                  label: S.of(context).mapMyLocation,
-                  child: Pressable(
-                    key: const ValueKey('map-my-location'),
-                    onTap: _findMe,
-                    scale: 0.94,
-                    child: ParentMapScreen._circle(
-                      _locating
-                          ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: AppColors.primary,
-                              ),
-                            )
-                          : const Icon(
-                              Icons.my_location_rounded,
-                              size: 20,
-                              color: AppColors.primary,
-                            ),
-                    ),
-                  ),
+              if (!_placing)
+                ValueListenableBuilder(
+                  valueListenable: _panel,
+                  builder: (context, covered, button) {
+                    // With the panel pulled up there is no map left to find
+                    // yourself on.
+                    final shown = covered < 0.7;
+                    return Positioned(
+                      right: 16,
+                      bottom: MediaQuery.sizeOf(context).height * covered + 12,
+                      child: IgnorePointer(
+                        ignoring: !shown,
+                        child: AnimatedOpacity(
+                          opacity: shown ? 1 : 0,
+                          duration: const Duration(milliseconds: 160),
+                          child: button,
+                        ),
+                      ),
+                    );
+                  },
+                  child: _MyLocationButton(busy: _locating, onTap: _findMe),
                 ),
-              ),
               SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -351,14 +353,27 @@ class _ParentMapScreenState extends State<ParentMapScreen> {
               if (_placing) ...[
                 const _CentrePin(),
                 _PlacePicker(
+                  myLocation: _MyLocationButton(
+                    busy: _locating,
+                    onTap: _findMe,
+                  ),
                   onPick: () => _place(cubit),
                   onCancel: () => setState(() => _placing = false),
                 ),
               ] else
-                _Panel(
-                  childName: childName,
-                  state: state,
-                  onAddPlace: () => setState(() => _placing = true),
+                NotificationListener<DraggableScrollableNotification>(
+                  onNotification: (panel) {
+                    _panel.value = panel.extent;
+                    return false;
+                  },
+                  child: _Panel(
+                    childName: childName,
+                    state: state,
+                    onAddPlace: () {
+                      _panel.value = _Panel.resting;
+                      setState(() => _placing = true);
+                    },
+                  ),
                 ),
             ],
           ),
@@ -401,10 +416,58 @@ class _CentrePin extends StatelessWidget {
   );
 }
 
+/// Finds the parent's own phone. Sits on the edge of whatever covers the map.
+class _MyLocationButton extends StatelessWidget {
+  const _MyLocationButton({required this.busy, required this.onTap});
+
+  final bool busy;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: S.of(context).mapMyLocation,
+    child: Pressable(
+      key: const ValueKey('map-my-location'),
+      onTap: onTap,
+      scale: 0.94,
+      child: Container(
+        width: 48,
+        height: 48,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(
+          color: AppColors.surface,
+          shape: BoxShape.circle,
+          boxShadow: AppShadows.cardSoft,
+        ),
+        child: busy
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: AppColors.primary,
+                ),
+              )
+            : const Icon(
+                Icons.my_location_rounded,
+                size: 24,
+                color: AppColors.primary,
+              ),
+      ),
+    ),
+  );
+}
+
 /// Takes the panel's place while a place is being chosen.
 class _PlacePicker extends StatelessWidget {
-  const _PlacePicker({required this.onPick, required this.onCancel});
+  const _PlacePicker({
+    required this.myLocation,
+    required this.onPick,
+    required this.onCancel,
+  });
 
+  final Widget myLocation;
   final VoidCallback onPick;
   final VoidCallback onCancel;
 
@@ -413,41 +476,54 @@ class _PlacePicker extends StatelessWidget {
     final s = S.of(context);
     return Align(
       alignment: Alignment.bottomCenter,
-      child: Container(
-        decoration: const BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-          boxShadow: AppShadows.hairline,
-        ),
-        padding: EdgeInsets.fromLTRB(
-          20,
-          20,
-          20,
-          20 + MediaQuery.viewPaddingOf(context).bottom,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              s.mapPlaceMove,
-              style: AppText.bodyRegular,
-              textAlign: TextAlign.center,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(0, 0, 16, 12),
+              child: myLocation,
             ),
-            const SizedBox(height: 16),
-            DsPrimaryButton(
-              key: const ValueKey('map-place-here'),
-              label: s.mapPlaceHere,
-              onTap: onPick,
+          ),
+          Container(
+            decoration: const BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+              boxShadow: AppShadows.hairline,
             ),
-            const SizedBox(height: 10),
-            DsPrimaryButton.secondary(
-              key: const ValueKey('map-place-cancel'),
-              label: s.cancel,
-              onTap: onCancel,
+            padding: EdgeInsets.fromLTRB(
+              20,
+              20,
+              20,
+              20 + MediaQuery.viewPaddingOf(context).bottom,
             ),
-          ],
-        ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  s.mapPlaceMove,
+                  style: AppText.bodyRegular,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                DsPrimaryButton(
+                  key: const ValueKey('map-place-here'),
+                  label: s.mapPlaceHere,
+                  onTap: onPick,
+                ),
+                const SizedBox(height: 10),
+                DsPrimaryButton.secondary(
+                  key: const ValueKey('map-place-cancel'),
+                  label: s.cancel,
+                  onTap: onCancel,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -605,6 +681,9 @@ class _Panel extends StatelessWidget {
   final ParentMapState state;
   final VoidCallback onAddPlace;
 
+  /// Where the panel opens, as a share of the screen.
+  static const double resting = 0.38;
+
   List<Widget> _places(BuildContext context) {
     final s = S.of(context);
     final cubit = context.read<ParentMapCubit>();
@@ -620,7 +699,23 @@ class _Panel extends StatelessWidget {
           key: ValueKey('map-zone-${zone.id}'),
           title: zone.name,
           subtitle: s.mapZoneRadius(zone.radiusM),
-          trailing: AppIcons.chevronRight(),
+          trailing: Semantics(
+            button: true,
+            label: s.mapZoneDelete,
+            child: Pressable(
+              key: ValueKey('map-zone-remove-${zone.id}'),
+              onTap: state.saving ? null : () => _removeZone(context, zone),
+              scale: 0.9,
+              child: const Padding(
+                padding: EdgeInsets.all(10),
+                child: Icon(
+                  Icons.delete_outline_rounded,
+                  size: 24,
+                  color: AppColors.danger,
+                ),
+              ),
+            ),
+          ),
           onTap: () => _editZone(context, cubit, childName, zone: zone),
         ),
       const SizedBox(height: 12),
@@ -643,7 +738,7 @@ class _Panel extends StatelessWidget {
     final s = S.of(context);
     final cubit = context.read<ParentMapCubit>();
     return DraggableScrollableSheet(
-      initialChildSize: 0.38,
+      initialChildSize: resting,
       minChildSize: 0.2,
       maxChildSize: 0.85,
       builder: (context, scroll) => Container(
@@ -809,6 +904,39 @@ class _Days extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Asks first: the alerts for the place stop with it.
+Future<void> _removeZone(BuildContext context, SafeZone zone) async {
+  final cubit = context.read<ParentMapCubit>();
+  final sure = await showDsSheet<bool>(
+    context: context,
+    builder: (sheetContext) {
+      final s = S.of(sheetContext);
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(s.mapZoneDeleteAsk(zone.name), style: AppText.title3),
+          const SizedBox(height: 20),
+          DsPrimaryButton(
+            key: const ValueKey('map-zone-remove-yes'),
+            label: s.mapZoneDelete,
+            background: AppColors.danger,
+            shadow: const [],
+            onTap: () => Navigator.of(sheetContext).pop(true),
+          ),
+          const SizedBox(height: 10),
+          DsPrimaryButton.secondary(
+            label: s.cancel,
+            onTap: () => Navigator.of(sheetContext).pop(false),
+          ),
+        ],
+      );
+    },
+  );
+  if (sure != true || await cubit.deleteZone(zone) || !context.mounted) return;
+  DsToast.show(context, S.of(context).mapSaveFailed, success: false);
 }
 
 /// Adds a zone at [lat]/[lng], or edits [zone].
