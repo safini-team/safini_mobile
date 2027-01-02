@@ -3663,16 +3663,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateCta": MessageLookupByLibrary.simpleMessage("Mettre à jour"),
     "updateDismiss": MessageLookupByLibrary.simpleMessage("Plus tard"),
     "updateHardBody": MessageLookupByLibrary.simpleMessage(
-      "Cette version n\'est plus prise en charge. Mettez à jour pour continuer.",
+      "L’ancienne version ne fonctionne plus. Mettez Safini à jour et reprenez là où vous en étiez.",
     ),
     "updateHardTitle": MessageLookupByLibrary.simpleMessage(
-      "Mise à jour requise",
+      "Fini apporte une mise à jour",
+    ),
+    "updateKeeps": MessageLookupByLibrary.simpleMessage(
+      "Pièces, tâches et limites restent en place",
     ),
     "updateSoftBody": MessageLookupByLibrary.simpleMessage(
-      "Une nouvelle version est prête.",
+      "Fini apporte des nouveautés et des corrections.",
     ),
     "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
-      "Mise à jour disponible",
+      "Le nouveau Safini est là",
     ),
     "usedLimit": m281,
     "usedNoLimit": m282,

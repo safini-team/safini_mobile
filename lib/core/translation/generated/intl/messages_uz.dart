@@ -3629,13 +3629,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateCta": MessageLookupByLibrary.simpleMessage("Yangilash"),
     "updateDismiss": MessageLookupByLibrary.simpleMessage("Hozir emas"),
     "updateHardBody": MessageLookupByLibrary.simpleMessage(
-      "Bu versiya endi ishlamaydi. Davom etish uchun ilovani yangilang.",
+      "Eski versiya endi ishlamaydi. Safini ilovasini yangilang va kelgan joyingizdan davom eting.",
     ),
-    "updateHardTitle": MessageLookupByLibrary.simpleMessage("Yangilash shart"),
+    "updateHardTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini yangilanish olib keldi",
+    ),
+    "updateKeeps": MessageLookupByLibrary.simpleMessage(
+      "Tangalar, topshiriqlar va cheklovlar joyida qoladi",
+    ),
     "updateSoftBody": MessageLookupByLibrary.simpleMessage(
-      "Yangi versiya tayyor.",
+      "Fini yangi imkoniyatlar va tuzatishlar olib keldi.",
     ),
-    "updateSoftTitle": MessageLookupByLibrary.simpleMessage("Yangilanish bor"),
+    "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
+      "Yangi Safini chiqdi",
+    ),
     "usedLimit": m281,
     "usedNoLimit": m282,
     "usedOfLimit": m283,

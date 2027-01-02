@@ -8,6 +8,7 @@ import 'package:safini/core/theme/app_typography.dart';
 import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/core/version_gate/hard_update_gate.dart';
+import 'package:safini/core/version_gate/update_rocket.dart';
 import 'package:safini/core/version_gate/version_gate_cubit.dart';
 import 'package:safini/core/version_gate/version_gate_state.dart';
 
@@ -44,57 +45,88 @@ class SoftUpdateBanner extends StatelessWidget {
             color: Colors.transparent,
             child: Container(
               key: const ValueKey('version-gate-soft-banner'),
-              padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(AppRadius.card),
+                gradient: const LinearGradient(
+                  colors: [AppColors.primaryDeep, AppColors.primary],
+                ),
+                borderRadius: BorderRadius.circular(AppRadius.feature),
                 boxShadow: AppShadows.card,
               ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Stack(
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
+                  const Positioned.fill(child: UpdateSky()),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      18,
+                      16,
+                      12,
+                      16,
+                    ),
+                    child: Row(
                       children: [
-                        Text(title, style: AppText.rowTitleStrong),
-                        const SizedBox(height: 2),
-                        Text(body, style: AppText.meta),
-                        const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            DsInlineButton(
-                              key: const ValueKey('version-gate-soft-update'),
-                              label: s.updateCta,
-                              onTap: state.openingStore
-                                  ? null
-                                  : () => context
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                title,
+                                style: AppText.section.copyWith(
+                                  color: AppColors.textOnPrimary,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                body,
+                                style: AppText.meta.copyWith(
+                                  color: AppColors.primaryTint,
+                                ),
+                              ),
+                              const SizedBox(height: 14),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  DsInlineButton(
+                                    key: const ValueKey(
+                                      'version-gate-soft-update',
+                                    ),
+                                    label: s.updateCta,
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 10,
+                                      horizontal: 18,
+                                    ),
+                                    background: AppColors.surface,
+                                    foreground: AppColors.primary,
+                                    onTap: state.openingStore
+                                        ? null
+                                        : () => context
+                                              .read<VersionGateCubit>()
+                                              .openStore(),
+                                  ),
+                                  DsInlineButton(
+                                    key: const ValueKey(
+                                      'version-gate-soft-dismiss',
+                                    ),
+                                    label: s.updateDismiss,
+                                    background: Colors.transparent,
+                                    foreground: AppColors.primaryTint,
+                                    onTap: () => context
                                         .read<VersionGateCubit>()
-                                        .openStore(),
-                            ),
-                            const SizedBox(width: 8),
-                            DsInlineButton.quiet(
-                              key: const ValueKey('version-gate-soft-dismiss'),
-                              label: s.updateDismiss,
-                              onTap: () => context
-                                  .read<VersionGateCubit>()
-                                  .dismissSoft(),
-                            ),
-                          ],
+                                        .dismissSoft(),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const SizedBox.square(
+                          dimension: 116,
+                          child: UpdateRocket(),
                         ),
                       ],
-                    ),
-                  ),
-                  Pressable(
-                    onTap: () => context.read<VersionGateCubit>().dismissSoft(),
-                    child: Padding(
-                      padding: const EdgeInsets.all(6),
-                      child: Semantics(
-                        label: s.updateDismiss,
-                        button: true,
-                        child: AppIcons.close(size: 14),
-                      ),
                     ),
                   ),
                 ],

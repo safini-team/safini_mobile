@@ -3570,11 +3570,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateCta": MessageLookupByLibrary.simpleMessage("Жаңарту"),
     "updateDismiss": MessageLookupByLibrary.simpleMessage("Кейін"),
     "updateHardBody": MessageLookupByLibrary.simpleMessage(
-      "Бұл нұсқа енді қолдау көрсетілмейді. Жалғастыру үшін қолданбаны жаңартыңыз.",
+      "Ескі нұсқа енді жұмыс істемейді. Safini қолданбасын жаңартып, тоқтаған жерден жалғастырыңыз.",
     ),
-    "updateHardTitle": MessageLookupByLibrary.simpleMessage("Жаңарту керек"),
-    "updateSoftBody": MessageLookupByLibrary.simpleMessage("Жаңа нұсқа шықты."),
-    "updateSoftTitle": MessageLookupByLibrary.simpleMessage("Жаңарту бар"),
+    "updateHardTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini жаңарту әкелді",
+    ),
+    "updateKeeps": MessageLookupByLibrary.simpleMessage(
+      "Монеталар, тапсырмалар мен лимиттер орнында қалады",
+    ),
+    "updateSoftBody": MessageLookupByLibrary.simpleMessage(
+      "Fini жаңалықтар мен түзетулер әкелді.",
+    ),
+    "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
+      "Жаңа Safini шықты",
+    ),
     "usedLimit": m281,
     "usedNoLimit": m282,
     "usedOfLimit": m283,

@@ -108,16 +108,19 @@ class DsInlineButton extends StatelessWidget {
     this.onTap,
     this.background = AppColors.primary,
     this.foreground = AppColors.textOnPrimary,
+    this.padding = const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
   });
 
   const DsInlineButton.quiet({super.key, required this.label, this.onTap})
     : background = AppColors.fill,
-      foreground = AppColors.ink;
+      foreground = AppColors.ink,
+      padding = const EdgeInsets.symmetric(vertical: 10, horizontal: 8);
 
   final String label;
   final VoidCallback? onTap;
   final Color background;
   final Color foreground;
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +128,7 @@ class DsInlineButton extends StatelessWidget {
       onTap: onTap,
       scale: 0.96,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+        padding: padding,
         decoration: BoxDecoration(
           color: background,
           borderRadius: BorderRadius.circular(AppRadius.action),

@@ -3521,14 +3521,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateCta": MessageLookupByLibrary.simpleMessage("Обновить"),
     "updateDismiss": MessageLookupByLibrary.simpleMessage("Позже"),
     "updateHardBody": MessageLookupByLibrary.simpleMessage(
-      "Эта версия больше не поддерживается. Обновите приложение, чтобы продолжить.",
+      "Старая версия больше не работает. Обновите Safini и продолжайте с того же места.",
     ),
-    "updateHardTitle": MessageLookupByLibrary.simpleMessage("Нужно обновить"),
+    "updateHardTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini привёз обновление",
+    ),
+    "updateKeeps": MessageLookupByLibrary.simpleMessage(
+      "Монеты, задания и лимиты останутся на месте",
+    ),
     "updateSoftBody": MessageLookupByLibrary.simpleMessage(
-      "Вышла более новая версия.",
+      "Fini привёз новинки и исправления.",
     ),
     "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
-      "Доступно обновление",
+      "Вышел новый Safini",
     ),
     "usedLimit": m281,
     "usedNoLimit": m282,

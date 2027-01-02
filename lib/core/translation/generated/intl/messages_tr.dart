@@ -3546,15 +3546,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateCta": MessageLookupByLibrary.simpleMessage("Güncelle"),
     "updateDismiss": MessageLookupByLibrary.simpleMessage("Şimdi değil"),
     "updateHardBody": MessageLookupByLibrary.simpleMessage(
-      "Bu sürüm artık desteklenmiyor. Devam etmek için lütfen güncelleyin.",
+      "Eski sürüm artık çalışmıyor. Safini uygulamasını güncelleyin ve kaldığınız yerden devam edin.",
     ),
     "updateHardTitle": MessageLookupByLibrary.simpleMessage(
-      "Güncelleme gerekli",
+      "Fini bir güncelleme getirdi",
+    ),
+    "updateKeeps": MessageLookupByLibrary.simpleMessage(
+      "Jetonlar, görevler ve limitler olduğu gibi kalır",
     ),
     "updateSoftBody": MessageLookupByLibrary.simpleMessage(
-      "Yeni bir sürüm hazır.",
+      "Fini yenilikler ve düzeltmeler getirdi.",
     ),
-    "updateSoftTitle": MessageLookupByLibrary.simpleMessage("Güncelleme var"),
+    "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
+      "Yeni Safini geldi",
+    ),
     "usedLimit": m281,
     "usedNoLimit": m282,
     "usedOfLimit": m283,

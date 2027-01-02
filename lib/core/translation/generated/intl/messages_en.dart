@@ -3460,13 +3460,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateCta": MessageLookupByLibrary.simpleMessage("Update"),
     "updateDismiss": MessageLookupByLibrary.simpleMessage("Not now"),
     "updateHardBody": MessageLookupByLibrary.simpleMessage(
-      "This version is no longer supported. Please update to continue.",
+      "This version no longer works. Update Safini and pick up right where you left off.",
     ),
-    "updateHardTitle": MessageLookupByLibrary.simpleMessage("Update required"),
+    "updateHardTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini brought an update",
+    ),
+    "updateKeeps": MessageLookupByLibrary.simpleMessage(
+      "Your coins, tasks and limits stay as they are",
+    ),
     "updateSoftBody": MessageLookupByLibrary.simpleMessage(
-      "A newer version is ready.",
+      "Fini brought new features and fixes.",
     ),
-    "updateSoftTitle": MessageLookupByLibrary.simpleMessage("Update available"),
+    "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
+      "A new Safini is here",
+    ),
     "usedLimit": m281,
     "usedNoLimit": m282,
     "usedOfLimit": m283,
