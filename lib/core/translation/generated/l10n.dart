@@ -7598,41 +7598,51 @@ class S {
     );
   }
 
-  /// `Update required`
+  /// `Fini brought an update`
   String get updateHardTitle {
     return Intl.message(
-      'Update required',
+      'Fini brought an update',
       name: 'updateHardTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `This version is no longer supported. Please update to continue.`
+  /// `This version no longer works. Update Safini and pick up right where you left off.`
   String get updateHardBody {
     return Intl.message(
-      'This version is no longer supported. Please update to continue.',
+      'This version no longer works. Update Safini and pick up right where you left off.',
       name: 'updateHardBody',
       desc: '',
       args: [],
     );
   }
 
-  /// `Update available`
+  /// `A new Safini is here`
   String get updateSoftTitle {
     return Intl.message(
-      'Update available',
+      'A new Safini is here',
       name: 'updateSoftTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `A newer version is ready.`
+  /// `Fini brought new features and fixes.`
   String get updateSoftBody {
     return Intl.message(
-      'A newer version is ready.',
+      'Fini brought new features and fixes.',
       name: 'updateSoftBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your coins, tasks and limits stay as they are`
+  String get updateKeeps {
+    return Intl.message(
+      'Your coins, tasks and limits stay as they are',
+      name: 'updateKeeps',
       desc: '',
       args: [],
     );

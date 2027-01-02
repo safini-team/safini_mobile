@@ -3373,11 +3373,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateCta": MessageLookupByLibrary.simpleMessage("تحديث"),
     "updateDismiss": MessageLookupByLibrary.simpleMessage("ليس الآن"),
     "updateHardBody": MessageLookupByLibrary.simpleMessage(
-      "هذا الإصدار لم يعد مدعومًا. حدّث التطبيق للمتابعة.",
+      "الإصدار القديم لم يعد يعمل. حدّث Safini وتابع من حيث توقفت.",
     ),
-    "updateHardTitle": MessageLookupByLibrary.simpleMessage("التحديث مطلوب"),
-    "updateSoftBody": MessageLookupByLibrary.simpleMessage("إصدار أحدث جاهز."),
-    "updateSoftTitle": MessageLookupByLibrary.simpleMessage("يتوفر تحديث"),
+    "updateHardTitle": MessageLookupByLibrary.simpleMessage(
+      "أحضر Fini تحديثًا",
+    ),
+    "updateKeeps": MessageLookupByLibrary.simpleMessage(
+      "ستبقى العملات والمهام والحدود كما هي",
+    ),
+    "updateSoftBody": MessageLookupByLibrary.simpleMessage(
+      "أحضر Fini ميزات جديدة وإصلاحات.",
+    ),
+    "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
+      "وصل Safini الجديد",
+    ),
     "usedLimit": m281,
     "usedNoLimit": m282,
     "usedOfLimit": m283,

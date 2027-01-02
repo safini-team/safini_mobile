@@ -48,7 +48,7 @@ void main() {
     await tester.pump();
 
     expect(find.byType(HardUpdateGate), findsOneWidget);
-    expect(find.text('Update required'), findsOneWidget);
+    expect(find.text('Fini brought an update'), findsOneWidget);
     expect(find.text('Today'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('version-gate-hard-update')),
@@ -78,7 +78,7 @@ void main() {
       find.byKey(const ValueKey('version-gate-soft-banner')),
       findsOneWidget,
     );
-    expect(find.text('Update available'), findsOneWidget);
+    expect(find.text('A new Safini is here'), findsOneWidget);
     expect(find.text('Today'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('version-gate-soft-dismiss')));
@@ -131,7 +131,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
-    expect(find.text('Нужно обновить'), findsOneWidget);
+    expect(find.text('Fini привёз обновление'), findsOneWidget);
     expect(find.text('Remote update required'), findsNothing);
   });
 
@@ -151,7 +151,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
-    expect(find.text('Доступно обновление'), findsOneWidget);
+    expect(find.text('Вышел новый Safini'), findsOneWidget);
     expect(find.text('Remote update available'), findsNothing);
   });
 }

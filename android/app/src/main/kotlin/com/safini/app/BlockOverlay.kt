@@ -1,6 +1,5 @@
 package com.safini.app
 
-import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
@@ -173,7 +172,6 @@ class BlockOverlay(private val context: Context, private val host: Host) {
     private var backIn: TextView? = null
     private var busyLabel: TextView? = null
     private var meterFill: View? = null
-    private var idle: ValueAnimator? = null
     private var back: Any? = null
     private var facts: BlockFacts? = null
     private var step: Step = Step.Base
@@ -241,8 +239,6 @@ class BlockOverlay(private val context: Context, private val host: Host) {
 
     fun hide() {
         val root = root ?: return
-        idle?.cancel()
-        idle = null
         if (Build.VERSION.SDK_INT >= 33) (back as? OnBackInvokedCallback)?.let {
             root.findOnBackInvokedDispatcher()?.unregisterOnBackInvokedCallback(it)
         }
@@ -318,8 +314,6 @@ class BlockOverlay(private val context: Context, private val host: Host) {
     private fun render(entrance: Boolean, celebrate: Boolean = false) {
         val root = root ?: return
         val f = facts ?: return
-        idle?.cancel()
-        idle = null
         root.removeAllViews()
         padTop.clear(); padBottom.clear()
         confirm = null; backIn = null; busyLabel = null; meterFill = null
@@ -332,12 +326,12 @@ class BlockOverlay(private val context: Context, private val host: Host) {
             addUpdateListener { root.setBackgroundColor(it.animatedValue as Int) }
         }.start() else root.setBackgroundColor(ground)
 
-        val mascot = ImageView(context).apply {
-            setImageResource(art(f))
+        val mascot = FiniView(context, pose(f), px(124)).apply {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         val halo = FrameLayout(context).apply { background = oval(white(when { unlocked -> .16f; night -> .07f; else -> .10f })) }
-        halo.addView(mascot, FrameLayout.LayoutParams(px(124), px(124), Gravity.CENTER))
+        // The view is as big as the halo: the drawing moves past its own edges.
+        halo.addView(mascot, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         val hero = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
@@ -367,22 +361,22 @@ class BlockOverlay(private val context: Context, private val host: Host) {
             root.addView(confirmLayer(f).also { confirm = it })
         }
         root.post { if (this.root === root) systemBars(root, lightNav = !night) }
-        if (entrance) enter(parts.map { it.first }, halo, mascot, footer, celebrate) else breathe(mascot)
+        if (entrance) enter(parts.map { it.first }, halo, mascot, footer, celebrate) else mascot.post { mascot.play() }
     }
 
     /** One SAF-166 mood per state. */
-    private fun art(f: BlockFacts) = when (step) {
-        is Step.Unlocked -> R.drawable.mascot_superhero
-        is Step.Failed -> R.drawable.mascot_unimpressed
+    private fun pose(f: BlockFacts) = when (step) {
+        is Step.Unlocked -> FiniPose.SUPERHERO
+        is Step.Failed -> FiniPose.UNIMPRESSED
         else -> when (f.screen) {
-            BlockScreen.PAUSED -> R.drawable.mascot_stop
-            BlockScreen.DAY_CAP, BlockScreen.POOL_CAP -> R.drawable.mascot_relaxed
-            BlockScreen.NEED_COINS -> R.drawable.mascot_encouraging
-            BlockScreen.OUT_OF_TIME -> R.drawable.mascot_firm
+            BlockScreen.PAUSED -> FiniPose.STOP
+            BlockScreen.DAY_CAP, BlockScreen.POOL_CAP -> FiniPose.RELAXED
+            BlockScreen.NEED_COINS -> FiniPose.ENCOURAGING
+            BlockScreen.OUT_OF_TIME -> FiniPose.FIRM
             BlockScreen.ASK -> when {
-                f.ask?.closedToday == true -> R.drawable.mascot_relaxed
-                f.ask?.declined == true -> R.drawable.mascot_unimpressed
-                else -> R.drawable.mascot_encouraging
+                f.ask?.closedToday == true -> FiniPose.RELAXED
+                f.ask?.declined == true -> FiniPose.UNIMPRESSED
+                else -> FiniPose.ENCOURAGING
             }
         }
     }
@@ -747,7 +741,7 @@ class BlockOverlay(private val context: Context, private val host: Host) {
     private fun animations() = ValueAnimator.areAnimatorsEnabled()
 
     /** Screen entrance from app_motion.dart: rows rise 8dp and fade in turn, the mascot pops, the sheet slides up. */
-    private fun enter(rows: List<View>, halo: View, mascot: View, footer: View, celebrate: Boolean) {
+    private fun enter(rows: List<View>, halo: View, mascot: FiniView, footer: View, celebrate: Boolean) {
         if (!animations()) return
         rows.forEachIndexed { i, view ->
             view.alpha = 0f
@@ -765,7 +759,7 @@ class BlockOverlay(private val context: Context, private val host: Host) {
             halo.animate().scaleX(1f).scaleY(1f).setDuration(520).setInterpolator(SPRING).start()
         }
         mascot.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f).setDuration(if (celebrate) 560 else 420)
-            .setInterpolator(SPRING).withEndAction { breathe(mascot) }.start()
+            .setInterpolator(SPRING).withEndAction { mascot.play() }.start()
         meterFill?.apply {
             scaleX = 0f
             animate().scaleX(1f).setStartDelay(260).setDuration(560).setInterpolator(SPRING).start()
@@ -784,19 +778,6 @@ class BlockOverlay(private val context: Context, private val host: Host) {
                 return true
             }
         })
-    }
-
-    /** A slow float so the mascot reads as alive while the child decides. */
-    private fun breathe(mascot: View) {
-        if (!animations() || !mascot.isAttachedToWindow || mascot.parent == null) return
-        idle?.cancel()
-        idle = ObjectAnimator.ofFloat(mascot, View.TRANSLATION_Y, 0f, -dp(3)).apply {
-            duration = 1600
-            repeatMode = ValueAnimator.REVERSE
-            repeatCount = ValueAnimator.INFINITE
-            interpolator = EASE
-            start()
-        }
     }
 
     // ── pieces ──

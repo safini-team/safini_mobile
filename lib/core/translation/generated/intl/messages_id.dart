@@ -3559,14 +3559,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateCta": MessageLookupByLibrary.simpleMessage("Perbarui"),
     "updateDismiss": MessageLookupByLibrary.simpleMessage("Nanti"),
     "updateHardBody": MessageLookupByLibrary.simpleMessage(
-      "Versi ini sudah tidak didukung. Silakan perbarui untuk melanjutkan.",
+      "Versi lama sudah tidak berfungsi. Perbarui Safini dan lanjutkan dari tempat terakhir.",
     ),
-    "updateHardTitle": MessageLookupByLibrary.simpleMessage("Perlu pembaruan"),
+    "updateHardTitle": MessageLookupByLibrary.simpleMessage(
+      "Fini membawa pembaruan",
+    ),
+    "updateKeeps": MessageLookupByLibrary.simpleMessage(
+      "Koin, tugas, dan batas waktu tetap aman",
+    ),
     "updateSoftBody": MessageLookupByLibrary.simpleMessage(
-      "Versi baru sudah siap.",
+      "Fini membawa hal baru dan perbaikan.",
     ),
     "updateSoftTitle": MessageLookupByLibrary.simpleMessage(
-      "Pembaruan tersedia",
+      "Safini baru sudah hadir",
     ),
     "usedLimit": m281,
     "usedNoLimit": m282,
