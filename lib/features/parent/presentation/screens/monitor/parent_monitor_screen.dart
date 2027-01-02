@@ -230,7 +230,12 @@ class _ParentMonitorView extends StatelessWidget {
                   (defaultTargetPlatform == TargetPlatform.android ||
                           defaultTargetPlatform == TargetPlatform.iOS) &&
                       child != null
-                  ? () => _openMap(context, child.id, child.nickname)
+                  ? () => _openMap(
+                        context,
+                        child.id,
+                        child.nickname,
+                        child.avatarLook.characterId,
+                      )
                   : null;
               return PauseTodayHost(
                 childId: child?.id,
@@ -335,11 +340,13 @@ class _ParentMonitorView extends StatelessWidget {
     BuildContext context,
     String childId,
     String childName,
+    String? characterId,
   ) async {
     await openParentMap(
       context,
       childId: childId,
       childName: childName,
+      characterId: characterId,
       timezone: context.read<ParentFamilyCubit>().state.family?.timezone,
     );
     // A place added there closes its card on Today.

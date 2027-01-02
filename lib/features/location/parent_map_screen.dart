@@ -15,6 +15,8 @@ import 'package:safini/core/translation/generated/l10n.dart';
 import 'package:safini/core/utils/widgets/ds/ds.dart';
 import 'package:safini/features/child/data/services/app_block_service.dart';
 import 'package:safini/features/location/location_service.dart';
+import 'package:safini/features/location/map_marks.dart';
+import 'package:safini/features/location/map_style.dart';
 import 'package:safini/features/location/parent_map_cubit.dart';
 
 /// Builds the map itself. Tests and previews pass a stand-in, since the
@@ -72,6 +74,7 @@ Future<void> openParentMap(
   BuildContext context, {
   required String childId,
   required String childName,
+  String? characterId,
   String? timezone,
 }) async {
   final mapsAvailable = await const AppBlockService().hasMapsKey();
@@ -83,6 +86,7 @@ Future<void> openParentMap(
             ParentMapCubit(LocationService(getIt<Dio>()), childId)..start(),
         child: ParentMapScreen(
           childName: childName,
+          characterId: characterId,
           fallbackCenter: mapCenterFor(timezone),
           mapBuilder: mapsAvailable ? null : unavailableMap,
         ),
@@ -172,12 +176,16 @@ class ParentMapScreen extends StatefulWidget {
   const ParentMapScreen({
     super.key,
     required this.childName,
+    this.characterId,
     this.mapBuilder,
     this.fallbackCenter = const LatLng(42.8746, 74.5698),
     this.locate = locateThisPhone,
   });
 
   final String childName;
+
+  /// The child's penguin, which marks their place on the map.
+  final String? characterId;
   final ParentMapBuilder? mapBuilder;
 
   /// Where the camera starts before the first point; see [mapCenterFor].
@@ -287,6 +295,7 @@ class _ParentMapScreenState extends State<ParentMapScreen> {
                     _GoogleMapView(
                       state: state,
                       on: on,
+                      characterId: widget.characterId,
                       fallbackCenter: widget.fallbackCenter,
                       me: _me,
                     ),
@@ -534,12 +543,14 @@ class _GoogleMapView extends StatefulWidget {
   const _GoogleMapView({
     required this.state,
     required this.on,
+    required this.characterId,
     required this.fallbackCenter,
     required this.me,
   });
 
   final ParentMapState state;
   final ParentMapCallbacks on;
+  final String? characterId;
   final LatLng fallbackCenter;
 
   /// The parent's own place after "my location"; the camera flies there.
@@ -556,6 +567,62 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
   /// Turned on the first time the parent finds themselves; the system then
   /// draws its blue dot. The permission is granted by then.
   bool _showMe = false;
+
+  /// The child's mark. Null while it is being drawn: nothing is better than a
+  /// red pin that turns into a penguin.
+  BitmapDescriptor? _childIcon;
+
+  /// Labels of the places, by name.
+  final Map<String, BitmapDescriptor> _placeIcons = {};
+  final Set<String> _drawing = {};
+  double? _pixelRatio;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final ratio = MediaQuery.devicePixelRatioOf(context);
+    if (ratio == _pixelRatio) return;
+    _pixelRatio = ratio;
+    _drawChild();
+    _drawPlaces();
+  }
+
+  Future<void> _drawChild() async {
+    BitmapDescriptor icon;
+    try {
+      icon = _icon(await drawChildMark(widget.characterId, _pixelRatio!));
+    } catch (_) {
+      // The place matters more than the picture.
+      icon = BitmapDescriptor.defaultMarker;
+    }
+    if (mounted) setState(() => _childIcon = icon);
+  }
+
+  Future<void> _drawPlaces() async {
+    final direction = Directionality.of(context);
+    for (final name in {for (final zone in widget.state.zones) zone.name}) {
+      if (_placeIcons.containsKey(name) || !_drawing.add(name)) continue;
+      try {
+        final mark = await drawPlaceMark(
+          name,
+          _pixelRatio!,
+          direction: direction,
+        );
+        if (!mounted) return;
+        setState(() => _placeIcons[name] = _icon(mark));
+      } catch (_) {
+        // The circle still shows the place, and the panel names it.
+      } finally {
+        _drawing.remove(name);
+      }
+    }
+  }
+
+  static BitmapDescriptor _icon(MapMark mark) => BitmapDescriptor.bytes(
+    mark.png,
+    width: mark.size.width,
+    height: mark.size.height,
+  );
 
   @override
   void initState() {
@@ -582,6 +649,8 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
   @override
   void didUpdateWidget(covariant _GoogleMapView old) {
     super.didUpdateWidget(old);
+    if (old.characterId != widget.characterId) _drawChild();
+    _drawPlaces();
     // Once, when the first point arrives; after that the parent pans freely.
     final latest = widget.state.latest;
     if (!_centred && latest != null && _controller != null) {
@@ -597,6 +666,7 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
     final state = widget.state;
     final latest = state.latest;
     return GoogleMap(
+      style: safiniMapStyle,
       initialCameraPosition: CameraPosition(
         target: latest == null
             ? widget.fallbackCenter
@@ -630,11 +700,24 @@ class _GoogleMapViewState extends State<_GoogleMapView> {
       onLongPress: (point) =>
           widget.on.onLongPress(point.latitude, point.longitude),
       markers: {
-        if (latest != null)
+        if (latest != null && _childIcon != null)
           Marker(
             markerId: const MarkerId('child'),
             position: LatLng(latest.lat, latest.lng),
+            icon: _childIcon!,
+            anchor: childMarkAnchor,
+            zIndexInt: 1,
           ),
+        if (state.sharing)
+          for (final zone in state.zones)
+            if (_placeIcons[zone.name] case final icon?)
+              Marker(
+                markerId: MarkerId('place-${zone.id}'),
+                position: LatLng(zone.lat, zone.lng),
+                icon: icon,
+                anchor: const Offset(0.5, 0),
+                consumeTapEvents: true,
+              ),
       },
       circles: {
         // Zones belong to sharing too: nothing of it is drawn while it is off.
