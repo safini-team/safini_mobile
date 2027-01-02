@@ -158,6 +158,7 @@ class _ParentMainScreenState extends State<ParentMainScreen>
       context,
       childId: childId,
       childName: child?.nickname ?? '',
+      characterId: child?.avatarLook.characterId,
       timezone: family?.timezone,
     );
     _mapOpen = false;
